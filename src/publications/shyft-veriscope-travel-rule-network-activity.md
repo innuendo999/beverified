@@ -18,7 +18,7 @@ takeaways:
   - 'Before relying on any Travel Rule network, ask for a recent production record for the counterparties you need, with a timestamp and a confirmation of receipt.'
 topics: [Travel Rule, Shyft Veriscope, Travel Rule Interoperability, Counterparty Due Diligence]
 about_terms: [travel-rule, travel-rule-interoperability]
-provider_slugs: [width, block-infrastructure, notabene]
+provider_slugs: [21analytics, width, block-infrastructure, notabene]
 ranking_keys: [travel-rule, crypto]
 mention_orgs:
   - name: "Financial Intelligence Unit, India"
