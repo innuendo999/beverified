@@ -1,5 +1,5 @@
 {
-  "_backlog": "NOT APPLIED. Owner, 30 Nov 2026: collect fraud data for the unreviewed Fraud Prevention candidates now, use it later when each review is done (then re-check, fix statuses, run set-capabilities.py and rescore-fraud.mjs). Vendor pages only, read through a fetch tool, so treat partial and not_disclosed as provisional until a manual re-check. Pages not reached: featurespace.com product pages, datavisor.com/platform/* (fetch needed approval).",
+  "_backlog": "NOT APPLIED. Owner, 30 Nov 2026: collect fraud data for the unreviewed Fraud Prevention candidates now, use it later when each review is done (then re-check, fix statuses, run set-capabilities.py and rescore-fraud.mjs). Vendor pages only, read through a fetch tool, so treat partial and not_disclosed as provisional until a manual re-check. Featurespace evidence is mostly 2021-2022 vendor PDFs: re-check the current site.",
   "featurespace": {
     "sources": [
       {
@@ -12,6 +12,30 @@
         "title": "A smarter future for fraud prevention: why detection models need to learn people",
         "publisher": "Visa",
         "url": "https://corporate.visa.com/en/sites/visa-perspectives/security-trust/a-smarter-future-for-fraud-prevention-why-detection-models-need-to-learn-people-not-just-fraudsters.html",
+        "accessed": "2026-11"
+      },
+      {
+        "title": "Protect against Scams with ARIC Risk Hub (fact sheet, 2022)",
+        "publisher": "Featurespace",
+        "url": "https://www.featurespace.com/wp-content/uploads/2022/08/Protect-against-Scams-with-ARIC-Risk-Hub.pdf",
+        "accessed": "2026-11"
+      },
+      {
+        "title": "ARIC Risk Hub brochure (Feb 2021)",
+        "publisher": "Featurespace",
+        "url": "https://www.featurespace.com/wp-content/uploads/2021/04/ARIC-Risk-Hub-brochure-updated-Feb2021_1.pdf",
+        "accessed": "2026-11"
+      },
+      {
+        "title": "ARIC Risk Hub product page",
+        "publisher": "Featurespace",
+        "url": "https://www.featurespace.com/aric-risk-hub/",
+        "accessed": "2026-11"
+      },
+      {
+        "title": "Leading UK Bank Strengthens Fight Against Rising Payments Fraud and Financial Crime with Featurespace (NatWest, 2020)",
+        "publisher": "Featurespace via Business Wire",
+        "url": "https://www.businesswire.com/news/home/20201006005008/en/",
         "accessed": "2026-11"
       }
     ],
@@ -28,10 +52,10 @@
         "checked": "2026-11-30"
       },
       "fraud_scam": {
-        "status": "partial",
-        "note": "\"fraud and scams\" in general; Eika case is about phishing losses",
-        "checked": "2026-11-30",
-        "source": "@1"
+        "status": "yes",
+        "note": "scams detected with adaptive behavioural analytics and ML (2022 fact sheet); NatWest deployment covers APP and scams",
+        "source": "@3",
+        "checked": "2026-11-30"
       },
       "fraud_check": {
         "status": "not_disclosed",
@@ -39,8 +63,9 @@
         "checked": "2026-11-30"
       },
       "fraud_onboarding": {
-        "status": "not_disclosed",
-        "note": "not described",
+        "status": "partial",
+        "note": "\"ARIC for Application Fraud\" listed as a solution, no detail read",
+        "source": "@4",
         "checked": "2026-11-30"
       },
       "fraud_mule": {
@@ -88,13 +113,14 @@
       },
       "payment_interventions": {
         "status": "partial",
-        "note": "suspicious payments stopped and flagged for investigation",
-        "checked": "2026-11-30",
-        "source": "@1"
+        "note": "risk-based \"Effective Warning\" messages in the payment journey (2022 fact sheet)",
+        "source": "@3",
+        "checked": "2026-11-30"
       },
       "explainability": {
-        "status": "not_disclosed",
-        "note": "not on these pages (LinkedIn profile says \"explainable anomaly detection\"; check the product page)",
+        "status": "yes",
+        "note": "alerts that are explainable for decision making (2021 brochure; LinkedIn: explainable anomaly detection)",
+        "source": "@4",
         "checked": "2026-11-30"
       },
       "ai_investigation": {
@@ -108,8 +134,9 @@
         "checked": "2026-11-30"
       },
       "alert_prioritisation": {
-        "status": "not_disclosed",
-        "note": "not described",
+        "status": "yes",
+        "note": "prioritise alerts (2021 brochure)",
+        "source": "@4",
         "checked": "2026-11-30"
       },
       "payee_verification": {
@@ -123,8 +150,9 @@
         "checked": "2026-11-30"
       },
       "custom_models": {
-        "status": "not_disclosed",
-        "note": "not described",
+        "status": "yes",
+        "note": "out-of-the-box rules and models as well as customised models (2021 brochure)",
+        "source": "@4",
         "checked": "2026-11-30"
       },
       "data_orchestration": {
@@ -134,16 +162,17 @@
       },
       "named_fi_customers": {
         "status": "yes",
-        "note": "Eika Gruppen, alliance of 46 Norwegian local banks",
-        "checked": "2026-11-30",
-        "source": "@1"
+        "note": "Eika Gruppen (46 Norwegian banks, 2025); NatWest (2020)",
+        "source": "@1",
+        "checked": "2026-11-30"
       },
       "fraud_pricing": {
         "status": "quote",
         "note": "no price on the pages checked",
         "checked": "2026-11-30"
       }
-    }
+    },
+    "_note": "featurespace.com product page renders almost no text through the fetch tool; most evidence is 2021-2022 PDFs and Visa pages. Re-check the current site by hand before use."
   },
   "biocatch": {
     "sources": [
@@ -473,6 +502,12 @@
         "publisher": "DataVisor",
         "url": "https://www.datavisor.com/fraud-platform-ppc",
         "accessed": "2026-11"
+      },
+      {
+        "title": "Rules, features and workflows",
+        "publisher": "DataVisor",
+        "url": "https://www.datavisor.com/platform/rules-features-workflows",
+        "accessed": "2026-11"
       }
     ],
     "capabilities": {
@@ -543,14 +578,15 @@
         "source": "@1"
       },
       "fraud_rules": {
-        "status": "partial",
-        "note": "rules engine and AI-assisted rule optimisation; authoring not described",
-        "checked": "2026-11-30",
-        "source": "@1"
+        "status": "yes",
+        "note": "low/no-code rule and feature authoring by authorised users",
+        "source": "@3",
+        "checked": "2026-11-30"
       },
       "rule_testing": {
-        "status": "not_disclosed",
-        "note": "not described on the pages reached (check /platform/rules-features-workflows)",
+        "status": "yes",
+        "note": "historical backtesting, A/B and champion/challenger between strategy versions (rules, features, workflows; models not stated)",
+        "source": "@3",
         "checked": "2026-11-30"
       },
       "payment_interventions": {
@@ -595,9 +631,9 @@
       },
       "custom_models": {
         "status": "partial",
-        "note": "customer testimonial on data studio, feature store and ML engine; customer model-building not described",
-        "checked": "2026-11-30",
-        "source": "@1"
+        "note": "customers build reusable features shared across rules and ML; bringing own models not stated",
+        "source": "@3",
+        "checked": "2026-11-30"
       },
       "data_orchestration": {
         "status": "yes",
