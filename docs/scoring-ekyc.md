@@ -1,6 +1,6 @@
-# eKYC scoring methodology, eKYC 1.0 (proposal, 2026-11-30, revised the same day)
+# eKYC scoring methodology, eKYC 1.0 (2026-11-30)
 
-Status: **proposal for owner review. No site change.** Buyer profile, eligibility, criteria and weights below need the owner's approval before anything goes on /methodology/ or any provider gets an eKYC score. Revised after a second research pass on the buyer (ICP, buying group, jobs, what supervisors fined for); the first draft's weights are replaced.
+Status: **approved by the owner on 2026-11-30** (buyer profile, eligibility, criteria, weights and vendor transparency as scored evidence). Not yet on /methodology/. No provider has an eKYC score yet.
 
 Applies to the ranking `/providers/e-kyc/`. The H1 and title stay as they are.
 
@@ -10,7 +10,7 @@ Today the eKYC ranking sorts by the shared v3.1 identity score, so it ranks almo
 
 The rule of 2026-11-05 applies: a separate score per category, the ranking sorts by it, the overall score on reviews is unchanged.
 
-## Buyer profile (ICP), proposed
+## Buyer profile (ICP)
 
 **Firm:** an obliged entity under AML law that onboards retail customers remotely: bank, e-money or payment institution, investment firm or broker, lender, crypto-asset service provider. **Main markets: EU/EEA and UK.** Firms in markets with their own prescribed route (India V-CIP) are served by `segments`.
 
@@ -46,7 +46,7 @@ What the evidence says does **not** decide the choice, so it stays out of the sc
 - **Country counts.** These buyers need the documents and eIDs of the markets they are licensed in; "180+ countries" is IDV's criterion.
 - **Vendor pass rates, accuracy and "conversion uplift" figures.** Not comparable; same rule as IDV 1.0. Signicat's "Battle to Onboard" abandonment surveys are vendor research and Signicat is ranked here: not used.
 
-## Ranking eligibility, proposed
+## Ranking eligibility
 
 All must hold, each stored with a source and a date:
 1. Published BeVerified review, scored on v3.1.
@@ -60,7 +60,7 @@ A provider that fails a rule is left out, not scored low.
 
 As IDV 1.0: sub-score 1 to 5 in steps of 0.5; evidence level per sub-score; no public data = "Not publicly disclosed", weight shared out over the scored criteria; a register we checked that does not list the provider scores as "not listed"; eKYC score = weighted average rounded to 0.1, stored in `category_scores.e-kyc`; user ratings, payment, affiliate, paid-link and sponsored status never enter. Values are read from the record, never retyped.
 
-## Criteria and weights, proposed (revised)
+## Criteria and weights
 
 | Criterion | Weight | Buyer question | Who asks |
 |---|---|---|---|
@@ -152,16 +152,16 @@ Data gaps on 30 Nov 2026 in the 10 ranked records: no record holds eID schemes, 
 4. `scripts/rescore-ekyc.mjs` reuses v3.1 and IDV 1.0 functions, writes `reports/rescore-ekyc-1.0.csv`. Owner reviews; manual overrides only with a written reason.
 5. One PR: ranking re-ordered, top 10 only, cards and quick answer rewritten from the records (humanizer, invisible-characters, pre-publish check).
 
-## Questions for the owner
+## Owner decisions (2026-11-30)
 
-1. ICP: EU/EEA and UK regulated firms, other markets through `segments`?
-2. Weights as in the revised table?
-3. Eligibility rule 3 (at least one route beyond document and selfie)?
-4. Vendor transparency (subprocessors, own or named biometric engine, public SLA) as scored evidence?
+1. ICP: regulated firms in the EU/EEA and the UK. Other markets (India V-CIP and others) only through `segments`.
+2. Weights approved as in the revised table.
+3. Eligibility rule 3 approved: at least one route beyond a document photo and selfie (eID or bank ID, NFC, or live agent video).
+4. Vendor transparency (public subprocessor list, own or named biometric engine, public SLA or status page) counts as scored evidence under Assurance and oversight.
 
 ## Sources
 
-Opened 30 Nov 2026:
+Opened 30 Nov 2026 (sources 5, 6 and the AMLR articles re-opened on 30 Nov 2026 after approval; CIR 2025/1566 applies from 19 Aug 2027 per its Article 2):
 1. AMLA final draft RTS on CDD under Article 28(1) AMLR, text parsed from the AMLA final report of 30 Sep 2026 (Recitals 8, 11, 27; Articles 6, 7, 27). https://www.springlex.eu/en/packages/aml/rts-cdd-regulation-draft2/
 2. Bird & Bird, "Germany: Video identification only as a fallback: EBA is shifting to eIDAS", 2026. https://cm.twobirds.com/en/insights/2026/germany/videoident-nur-noch-als-fallback-die-eba-setzt-auf-eidas
 3. EBA, Final Report, Guidelines on the use of remote customer onboarding solutions, EBA/GL/2022/15, 22 Nov 2022 (paras 13-22, 26, 33-43, 46-53). https://prod.finanssivalvonta.fi/contentassets/8c34ef1c85d44d0b9c9cb6d18aaad682/2022_15_en_final-report.pdf
