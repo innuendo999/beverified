@@ -3,13 +3,15 @@
 {%- if M and M.rows.length -%}
 <figure class="agent-fig fai" aria-labelledby="fai-title">
 <div class="agent-fig__head">
-<p class="agent-fig__title" id="fai-title">What {{ M.total }} fraud vendors publish about their AI</p>
-<p class="agent-fig__note">The providers in our <a href="/providers/fraud-prevention/">Fraud Prevention ranking</a>, in rank order. "Yes" means the vendor's own pages describe it; "Not described" means we did not find it, not that the product lacks it.</p>
+<p class="agent-fig__title" id="fai-title">What {{ M.total }} fraud platforms publish about their signals and models</p>
+<p class="agent-fig__note">The reviewed providers in our <a href="/providers/fraud-prevention/">Fraud Prevention ranking</a>, in rank order.</p>
+<p class="fai__legend"><span class="fai__key"><span class="fai__state fai__state--yes">Yes</span> described on the vendor's pages</span><span class="fai__key"><span class="fai__state fai__state--partial">Partly</span> mentioned without detail</span><span class="fai__key"><span class="fai__state fai__state--none">Not described</span> not found, which does not prove the product lacks it</span></p>
 </div>
 <div class="fai__scroll">
 <table class="fai__table">
-<caption class="visually-hidden">AI and machine learning capabilities that each vendor describes publicly</caption>
-<thead><tr><th scope="col">Provider</th>{% for c in M.cols %}<th scope="col">{{ c.label }}</th>{% endfor %}</tr></thead>
+<caption class="visually-hidden">Signals and model controls that each vendor describes publicly</caption>
+<colgroup><col class="fai__c0"><col span="{{ M.cols.length }}"></colgroup>
+<thead><tr class="fai__groups"><td></td><th scope="colgroup" colspan="{{ M.groups[0].span }}">{{ M.groups[0].label }}</th><th scope="colgroup" colspan="{{ M.groups[1].span }}">{{ M.groups[1].label }}</th></tr><tr><th scope="col">Provider</th>{% for c in M.cols %}<th scope="col"><abbr title="{{ c.label }}">{{ c.head }}</abbr></th>{% endfor %}</tr></thead>
 <tbody>
 {%- for r in M.rows %}
 <tr>

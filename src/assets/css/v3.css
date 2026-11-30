@@ -1994,12 +1994,17 @@ a.mm-pv__row:hover .mm-pv__sc { color: var(--accent); }
 /* AI fraud detection guide: vendor AI matrix (src/_includes/figures/fraud-ai-matrix.njk, data src/_lib/fraud-ai-matrix.js). Text states, no green */
 .fai__scroll { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
 .legacy-prose table.fai__table { display: table; width: 100%; min-width: 620px; table-layout: fixed; background: transparent; border-radius: 0; overflow: visible; margin: 0; font-size: 12px; line-height: 1.35; }
-.fai__table thead th:first-child { width: 19%; }
+.fai__c0 { width: 19%; }
+.fai__table abbr { text-decoration: none; }
 .legacy-prose .fai__table th, .legacy-prose .fai__table td { padding: 10px 8px 10px 0; border-top: 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; text-align: left; }
 .legacy-prose .fai__table thead th { font-size: 11.5px; font-weight: 600; color: var(--ink); padding-bottom: 10px; border-bottom-color: var(--line-strong); }
-.fai__table tbody th { font-weight: 600; font-size: 13px; overflow-wrap: anywhere; }
+.fai__table tbody th { font-weight: 600; font-size: 12.5px; }
 .fai__table tbody th a { color: var(--ink); }
 .legacy-prose .fai__table tfoot th, .legacy-prose .fai__table tfoot td { border-bottom: 0; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.legacy-prose .fai__legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; line-height: 1.45; color: var(--body); margin: 10px 0 0; padding: 10px 12px; background: var(--surface-2, var(--bg)); border-radius: var(--radius-tile); }
+.fai__legend .fai__state { font-weight: 600; margin-right: 4px; }
+.legacy-prose .fai__table .fai__groups th { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+.legacy-prose .fai__table .fai__groups td { border-bottom: 0; }
 .fai__state { display: inline-flex; align-items: baseline; gap: 5px; }
 .fai__state::before { content: ""; flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid var(--faint); }
 .fai__state--yes { color: var(--ink); }

@@ -29,6 +29,8 @@ mention_orgs:
     url: "https://www.federalreserve.gov/"
   - name: "Office of the Comptroller of the Currency (OCC)"
     url: "https://www.occ.gov/"
+  - name: "Prudential Regulation Authority (PRA)"
+    url: "https://www.bankofengland.co.uk/prudential-regulation"
   - name: "European Commission AI Act Service Desk"
     url: "https://ai-act-service-desk.ec.europa.eu/"
 faq:
@@ -75,9 +77,17 @@ sources:
     publisher: "Office of the Comptroller of the Currency"
     url: "https://www.occ.treas.gov/news-issuances/news-releases/2026/nr-occ-2026-29.html"
     accessed: 2026-11
+  - title: "Regulation (EU) 2016/679 (GDPR), Article 22: Automated individual decision-making, including profiling (as adopted)"
+    publisher: "legislation.gov.uk"
+    url: "https://www.legislation.gov.uk/eur/2016/679/article/22/adopted/data.htm"
+    accessed: 2026-11
+  - title: "SS1/23 Model risk management principles for banks, 1. Introduction"
+    publisher: "Prudential Regulation Authority, PRA Rulebook"
+    url: "https://prarulebook.co.uk/guidance/supervisory-statements/ss01-23--model-risk-management-principles-for-banks/1--introduction/17-05-2024?p=1"
+    accessed: 2026-11
 ---
 
-A fraud model is only one part of a bank's defences. It sits between the signals a bank collects (devices, behaviour, payments, payees) and the decisions a fraud team makes (approve, hold, warn, block, open a case). This guide explains what the model does in that chain, which rules apply to it in the EU, US and UK, what the vendors in our [Fraud Prevention ranking](/providers/fraud-prevention/) say about their AI, and how to test a model on your own data before you sign.
+A fraud model is only one part of a bank's defences. It sits between the signals a bank collects (devices, behaviour, payments, payees) and the decisions a fraud team makes (approve, hold, warn, block, open a case). This guide explains what the model does in that chain, which rules apply to it in the EU, US and UK, what the platforms in our [Fraud Prevention ranking](/providers/fraud-prevention/) publish about their signals and models, and how to test a model on your own data before you sign.
 
 ## What AI fraud detection is, and what it is not
 
@@ -111,9 +121,11 @@ Fraudsters use AI too. FinCEN's [deepfake alert of 13 November 2024](https://www
 
 Public results exist, though rarely from banks. The US Treasury said its Office of Payment Integrity prevented and recovered over $4 billion in fraud and improper payments in fiscal year 2024, up from $652.7 million the year before, and that using machine learning to identify Treasury check fraud faster produced [$1 billion in recovery](https://home.treasury.gov/news/press-releases/jy2650). In the UK, the [Bank of England and FCA survey of 118 firms](https://www.bankofengland.co.uk/report/2024/artificial-intelligence-in-uk-financial-services-2024) found 33% already using AI for fraud detection, and a further 31% expecting to within three years.
 
-## What fraud vendors publish about their AI
+## What fraud platforms publish about their signals and models
 
-We checked what each provider in our Fraud Prevention ranking describes on its own pages: the signals its models use, whether you can bring your own models, whether rules can be tested before they go live, whether each decision comes with a reason, and whether AI helps with case work. This is what a buyer can check ahead of a sales call. It says nothing about detection rates, which no vendor publishes in a form anyone can check.
+We checked what each provider in our Fraud Prevention ranking describes on its own pages, in two groups. Signals are the data a model learns from: behaviour, device, links between accounts, data shared across clients. Model controls are what a bank needs to run a model safely: its own models, testing before go-live, a reason per decision, help with case work. This is what a buyer can check ahead of a sales call. It does not measure how well a model works, and no vendor publishes detection rates in a form anyone can check.
+
+Read the table as a record of disclosure. "Not described" means we did not find it on the vendor's pages, not that the product lacks it. The table covers the providers we have reviewed. Featurespace (Visa), BioCatch, Alloy, DataVisor, Oscilar and Nasdaq Verafin, which banks often shortlist for AI fraud detection, are not in it yet: they join the ranking and this table as we finish their reviews.
 
 {% include "figures/fraud-ai-matrix.njk" %}
 
@@ -125,11 +137,13 @@ Each name links to our review, and the full scores are in the [Fraud Prevention 
 
 This section explains the rules; it is not legal advice.
 
-**EU.** The AI Act lists high-risk uses in Annex III. Point 5(b) covers AI that evaluates creditworthiness or sets credit scores, [with the exception of AI systems used for the purpose of detecting financial fraud](https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3). A fraud model is therefore not high-risk under the credit scoring entry. It can still be caught by another point if the same system is used for something else, such as credit decisions, so the intended use of the system matters.
+**EU, AI Act.** The AI Act lists high-risk uses in Annex III. Point 5(b) covers AI that evaluates creditworthiness or sets credit scores, [with the exception of AI systems used for the purpose of detecting financial fraud](https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3). A fraud model is therefore not high-risk under the credit scoring entry. It can still be caught by another point if the same system is used for something else, such as credit decisions, so the intended use of the system matters.
+
+**EU, GDPR.** Article 22 of the GDPR gives people the right [not to be subject to a decision based solely on automated processing](https://www.legislation.gov.uk/eur/2016/679/article/22/adopted/data.htm) that has legal or similarly significant effects on them. A model that blocks a payment or closes an account with no person involved may meet that test. The decision is then allowed only under one of the exceptions (a contract, a law with safeguards, or explicit consent), and for the contract and consent routes the customer keeps the right to human intervention, to state their view and to contest the decision. A reason per decision and a review queue are what make those rights workable.
 
 **US.** On 17 April 2026 the Federal Reserve, OCC and FDIC replaced the 2011 model risk guidance. The Federal Reserve's [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm) supersedes SR 11-7 and SR 21-8 (the 2021 statement on BSA/AML models) and is expected to be most relevant to banking organisations with over $30 billion in total assets. Only two kinds of model are carved out: the [OCC's announcement](https://www.occ.treas.gov/news-issuances/news-releases/2026/nr-occ-2026-29.html) states that generative AI and agentic AI models are not within its scope. A machine learning fraud score is not among them; case-summary and agent tools are left to each bank's own governance.
 
-**UK.** There is no AI-specific rule for fraud models. The pressure comes from liability: payment firms reimburse APP scam victims in scope of the PSR rules, which makes catching a scam before the payment leaves worth money to the bank, not only to the customer.
+**UK.** The PRA's model risk principles, [SS1/23](https://prarulebook.co.uk/guidance/supervisory-statements/ss01-23--model-risk-management-principles-for-banks/1--introduction/17-05-2024?p=1), apply from 17 May 2024 to UK banks, building societies and PRA-designated investment firms with internal model approval for regulatory capital. Within those firms they cover all models, vendor models included, so a bought fraud model sits in the same inventory and validation process as the bank's own. Banks without such approval are not in scope, though the PRA says they may find the principles useful. The commercial pressure comes from liability: payment firms reimburse APP scam victims in scope of the PSR rules, which makes catching a scam before the payment leaves worth money to the bank, not only to the customer.
 
 ## How to test an AI fraud model before you sign
 

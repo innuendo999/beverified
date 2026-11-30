@@ -1,0 +1,935 @@
+{
+  "_backlog": "NOT APPLIED. Owner, 30 Nov 2026: collect fraud data for the unreviewed Fraud Prevention candidates now, use it later when each review is done (then re-check, fix statuses, run set-capabilities.py and rescore-fraud.mjs). Vendor pages only, read through a fetch tool, so treat partial and not_disclosed as provisional until a manual re-check. Pages not reached: featurespace.com product pages, datavisor.com/platform/* (fetch needed approval).",
+  "featurespace": {
+    "sources": [
+      {
+        "title": "Visa Boosts AI Capabilities to Further Reduce Fraud (ARIC Risk Hub)",
+        "publisher": "Visa",
+        "url": "https://corporate.visa.com/en/sites/visa-perspectives/company-news/visa-boosts-ai-capabilities-to-further-reduce-fraud.html",
+        "accessed": "2026-11"
+      },
+      {
+        "title": "A smarter future for fraud prevention: why detection models need to learn people",
+        "publisher": "Visa",
+        "url": "https://corporate.visa.com/en/sites/visa-perspectives/security-trust/a-smarter-future-for-fraud-prevention-why-detection-models-need-to-learn-people-not-just-fraudsters.html",
+        "accessed": "2026-11"
+      }
+    ],
+    "capabilities": {
+      "fraud_transaction": {
+        "status": "yes",
+        "note": "scores each payment a customer initiates in online or mobile banking, in real time",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_ato": {
+        "status": "not_disclosed",
+        "note": "not described on the pages checked",
+        "checked": "2026-11-30"
+      },
+      "fraud_scam": {
+        "status": "partial",
+        "note": "\"fraud and scams\" in general; Eika case is about phishing losses",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_check": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "fraud_onboarding": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "fraud_mule": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "behavioral_biometrics": {
+        "status": "partial",
+        "note": "adaptive behavioural analytics: profiles of genuine customer activity (behaviour patterns, not biometrics named)",
+        "checked": "2026-11-30",
+        "source": "@2"
+      },
+      "device_intelligence": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "graph_analytics": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "fraud_consortium": {
+        "status": "not_disclosed",
+        "note": "Visa reach cited, no network-level signals described",
+        "checked": "2026-11-30"
+      },
+      "realtime_decisioning": {
+        "status": "yes",
+        "note": "evaluates each payment in real time",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_rules": {
+        "status": "partial",
+        "note": "customer quote about adding and adjusting rules",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "rule_testing": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "payment_interventions": {
+        "status": "partial",
+        "note": "suspicious payments stopped and flagged for investigation",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "explainability": {
+        "status": "not_disclosed",
+        "note": "not on these pages (LinkedIn profile says \"explainable anomaly detection\"; check the product page)",
+        "checked": "2026-11-30"
+      },
+      "ai_investigation": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "regulatory_filing": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "alert_prioritisation": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "payee_verification": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "instant_payments": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "custom_models": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "data_orchestration": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "named_fi_customers": {
+        "status": "yes",
+        "note": "Eika Gruppen, alliance of 46 Norwegian local banks",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_pricing": {
+        "status": "quote",
+        "note": "no price on the pages checked",
+        "checked": "2026-11-30"
+      }
+    }
+  },
+  "biocatch": {
+    "sources": [
+      {
+        "title": "Fraud strategy and operations",
+        "publisher": "BioCatch",
+        "url": "https://www.biocatch.com/who-we-serve/fraud-strategy-operations",
+        "accessed": "2026-11"
+      },
+      {
+        "title": "Scams360: social engineering scam detection",
+        "publisher": "BioCatch",
+        "url": "https://www.biocatch.com/social-engineering-scam-detection",
+        "accessed": "2026-11"
+      },
+      {
+        "title": "Mule accounts",
+        "publisher": "BioCatch",
+        "url": "https://www.biocatch.com/use-case/financial-crimes/mule-accounts",
+        "accessed": "2026-11"
+      }
+    ],
+    "capabilities": {
+      "fraud_transaction": {
+        "status": "partial",
+        "note": "only \"before fraudsters can authorize a transaction\"; no card or payment fraud section",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_ato": {
+        "status": "yes",
+        "note": "Account Takeover Protection",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_scam": {
+        "status": "yes",
+        "note": "Scams360 detects scams in real time; signals include segmented typing, session dead time, phone movement, hesitation (APP not named)",
+        "checked": "2026-11-30",
+        "source": "@2"
+      },
+      "fraud_check": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "fraud_onboarding": {
+        "status": "yes",
+        "note": "Account Opening Protection",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_mule": {
+        "status": "yes",
+        "note": "Mule Account Detection; behavioural shifts when an account is used for laundering",
+        "checked": "2026-11-30",
+        "source": "@3"
+      },
+      "behavioral_biometrics": {
+        "status": "yes",
+        "note": "behavioural intelligence: typing, session dead time, phone movement",
+        "checked": "2026-11-30",
+        "source": "@2"
+      },
+      "device_intelligence": {
+        "status": "yes",
+        "note": "DeviceIQ and DeviceIQai",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "graph_analytics": {
+        "status": "not_disclosed",
+        "note": "\"Link\" listed as a product label only",
+        "checked": "2026-11-30"
+      },
+      "fraud_consortium": {
+        "status": "partial",
+        "note": "\"BioCatch Trust\" listed without description; cross-customer scale cited",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "realtime_decisioning": {
+        "status": "yes",
+        "note": "Real-time Decisioning listed; real-time alerts",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_rules": {
+        "status": "partial",
+        "note": "\"Rule Manager\" listed; who authors rules not stated",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "rule_testing": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "payment_interventions": {
+        "status": "yes",
+        "note": "intervene before any money leaves the account (mechanism not described)",
+        "checked": "2026-11-30",
+        "source": "@2"
+      },
+      "explainability": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "ai_investigation": {
+        "status": "partial",
+        "note": "Investigative Analysis and Visualization Tooling, Insights Query Engine; no AI assistance described",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "regulatory_filing": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "alert_prioritisation": {
+        "status": "partial",
+        "note": "real-time alerts separate genuine from malicious; no prioritisation feature",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "payee_verification": {
+        "status": "not_disclosed",
+        "note": "\"High-risk recipient accounts\" only as a menu label",
+        "checked": "2026-11-30"
+      },
+      "instant_payments": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "custom_models": {
+        "status": "not_disclosed",
+        "note": "own data scale only (sessions, signals); no customer models",
+        "checked": "2026-11-30"
+      },
+      "data_orchestration": {
+        "status": "partial",
+        "note": "unites telemetry, behavioural analysis and predictive intelligence; Push API",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "named_fi_customers": {
+        "status": "yes",
+        "note": "Suncorp named in a testimonial",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_pricing": {
+        "status": "quote",
+        "note": "no price on the pages checked",
+        "checked": "2026-11-30"
+      }
+    }
+  },
+  "alloy": {
+    "sources": [
+      {
+        "title": "Full lifecycle fraud prevention",
+        "publisher": "Alloy",
+        "url": "https://www.alloy.com/fraud",
+        "accessed": "2026-11"
+      },
+      {
+        "title": "See the customer behind every transaction",
+        "publisher": "Alloy",
+        "url": "https://www.alloy.com/transaction-monitoring",
+        "accessed": "2026-11"
+      }
+    ],
+    "capabilities": {
+      "fraud_transaction": {
+        "status": "yes",
+        "note": "transaction fraud section: money moved out before funds leave the institution",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_ato": {
+        "status": "yes",
+        "note": "account takeover section; Fraud Signal flags suspicious activity",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_scam": {
+        "status": "yes",
+        "note": "scams section: behavioural anomalies, step-up in vulnerable moments (APP not named)",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_check": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "fraud_onboarding": {
+        "status": "yes",
+        "note": "new account fraud at the point of application",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_mule": {
+        "status": "yes",
+        "note": "money muling section: likely mule accounts at onboarding",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "behavioral_biometrics": {
+        "status": "not_disclosed",
+        "note": "behavioural signals only, no biometrics",
+        "checked": "2026-11-30"
+      },
+      "device_intelligence": {
+        "status": "yes",
+        "note": "device intelligence among layered identity solutions",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "graph_analytics": {
+        "status": "not_disclosed",
+        "note": "general claim about connecting events only",
+        "checked": "2026-11-30"
+      },
+      "fraud_consortium": {
+        "status": "yes",
+        "note": "models trained across a network of 900+ institutions",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "realtime_decisioning": {
+        "status": "yes",
+        "note": "flags applications and account activity in real time",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_rules": {
+        "status": "yes",
+        "note": "policy builder, custom rules without code",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "rule_testing": {
+        "status": "partial",
+        "note": "Alloy Testing Suite validates policies before production; no backtest or champion-challenger",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "payment_interventions": {
+        "status": "yes",
+        "note": "holds or rejects payments, freezes accounts, triggers step-up",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "explainability": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "ai_investigation": {
+        "status": "yes",
+        "note": "AI Assistant summarises risk signals and recommends next steps",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "regulatory_filing": {
+        "status": "partial",
+        "note": "SAR/CTR filing only in the navigation",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "alert_prioritisation": {
+        "status": "partial",
+        "note": "focuses teams on highest-risk cases; no explicit prioritisation feature",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "payee_verification": {
+        "status": "not_disclosed",
+        "note": "bank account validation only",
+        "checked": "2026-11-30"
+      },
+      "instant_payments": {
+        "status": "partial",
+        "note": "RTP and FedNow in a transaction monitoring list",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "custom_models": {
+        "status": "partial",
+        "note": "Events API ingests the customer's own data; no custom models",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "data_orchestration": {
+        "status": "yes",
+        "note": "orchestrates 300+ data solutions through one decisioning layer",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "named_fi_customers": {
+        "status": "yes",
+        "note": "Suncoast Credit Union",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_pricing": {
+        "status": "quote",
+        "note": "no price on the pages checked",
+        "checked": "2026-11-30"
+      }
+    }
+  },
+  "datavisor": {
+    "sources": [
+      {
+        "title": "DataVisor platform (dCube)",
+        "publisher": "DataVisor",
+        "url": "https://datavisor.com/products/dcube/",
+        "accessed": "2026-11"
+      },
+      {
+        "title": "The AI Fraud Platform",
+        "publisher": "DataVisor",
+        "url": "https://www.datavisor.com/fraud-platform-ppc",
+        "accessed": "2026-11"
+      }
+    ],
+    "capabilities": {
+      "fraud_transaction": {
+        "status": "yes",
+        "note": "ACH, wire, card, loan, check and crypto transactions",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_ato": {
+        "status": "yes",
+        "note": "correlates suspicious logins, device changes and behavioural anomalies",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_scam": {
+        "status": "partial",
+        "note": "APP fraud named in an FAQ; Scams and Social Engineering page linked",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_check": {
+        "status": "yes",
+        "note": "forged, altered and stolen checks before they clear",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_onboarding": {
+        "status": "yes",
+        "note": "fake or manipulated applications for credit, loans or accounts",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_mule": {
+        "status": "partial",
+        "note": "\"Fraud Rings and Money Mules\" link only",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "behavioral_biometrics": {
+        "status": "yes",
+        "note": "device fingerprinting, behavioural biometrics, emulator and rooting detection",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "device_intelligence": {
+        "status": "yes",
+        "note": "Advanced Device Intelligence",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "graph_analytics": {
+        "status": "yes",
+        "note": "connects devices, behaviours and entities to reveal fraud rings",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_consortium": {
+        "status": "yes",
+        "note": "consortium intelligence connects device, behaviour and entity signals across banks, fintechs and marketplaces",
+        "checked": "2026-11-30",
+        "source": "@2"
+      },
+      "realtime_decisioning": {
+        "status": "yes",
+        "note": "15,000+ queries per second, features under 100 ms",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_rules": {
+        "status": "partial",
+        "note": "rules engine and AI-assisted rule optimisation; authoring not described",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "rule_testing": {
+        "status": "not_disclosed",
+        "note": "not described on the pages reached (check /platform/rules-features-workflows)",
+        "checked": "2026-11-30"
+      },
+      "payment_interventions": {
+        "status": "partial",
+        "note": "intercepts fraud before funds leave; action types not specified",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "explainability": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "ai_investigation": {
+        "status": "yes",
+        "note": "agents for alert triage, rule tuning, SAR/CTR narrative generation with human oversight",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "regulatory_filing": {
+        "status": "partial",
+        "note": "SAR narrative generation; Compliance Filings page",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "alert_prioritisation": {
+        "status": "partial",
+        "note": "AI triage of alerts; prioritisation not explicit",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "payee_verification": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "instant_payments": {
+        "status": "yes",
+        "note": "milliseconds across card, ACH and alternative payment rails",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "custom_models": {
+        "status": "partial",
+        "note": "customer testimonial on data studio, feature store and ML engine; customer model-building not described",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "data_orchestration": {
+        "status": "yes",
+        "note": "ingests internal and third-party data",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "named_fi_customers": {
+        "status": "partial",
+        "note": "SoFi and NASA Federal Credit Union among named customers",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_pricing": {
+        "status": "quote",
+        "note": "no price on the pages checked",
+        "checked": "2026-11-30"
+      }
+    }
+  },
+  "oscilar": {
+    "sources": [
+      {
+        "title": "Fraud management",
+        "publisher": "Oscilar",
+        "url": "https://oscilar.com/lp/fraud-management",
+        "accessed": "2026-11"
+      },
+      {
+        "title": "Oscilar for banks",
+        "publisher": "Oscilar",
+        "url": "https://oscilar.com/industries/banks",
+        "accessed": "2026-11"
+      }
+    ],
+    "capabilities": {
+      "fraud_transaction": {
+        "status": "yes",
+        "note": "transaction fraud among covered types",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_ato": {
+        "status": "yes",
+        "note": "account takeover among covered types",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_scam": {
+        "status": "partial",
+        "note": "\"scams\" listed; APP not named",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_check": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "fraud_onboarding": {
+        "status": "yes",
+        "note": "new account fraud",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_mule": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "behavioral_biometrics": {
+        "status": "partial",
+        "note": "\"behavioral analytics\" with ML and device fingerprinting; biometrics not named",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "device_intelligence": {
+        "status": "yes",
+        "note": "device fingerprinting",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "graph_analytics": {
+        "status": "partial",
+        "note": "AI case management links related cases; no graph analysis described",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_consortium": {
+        "status": "not_disclosed",
+        "note": "160+ third-party data sources only",
+        "checked": "2026-11-30"
+      },
+      "realtime_decisioning": {
+        "status": "yes",
+        "note": "decisions in under 100 ms",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_rules": {
+        "status": "yes",
+        "note": "no-code workflow editor for analysts",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "rule_testing": {
+        "status": "yes",
+        "note": "verify new rule performance against historical data (backtest)",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "payment_interventions": {
+        "status": "partial",
+        "note": "block suspicious transactions before they settle",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "explainability": {
+        "status": "not_disclosed",
+        "note": "not described on this page (a 2025 press item mentions explainable decisions; check)",
+        "checked": "2026-11-30"
+      },
+      "ai_investigation": {
+        "status": "yes",
+        "note": "auto-generated case summary, risk context and linked cases",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "regulatory_filing": {
+        "status": "yes",
+        "note": "compliance section covers SAR filing",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "alert_prioritisation": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "payee_verification": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "instant_payments": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "custom_models": {
+        "status": "not_disclosed",
+        "note": "only Oscilar models referenced",
+        "checked": "2026-11-30"
+      },
+      "data_orchestration": {
+        "status": "yes",
+        "note": "160+ third-party data sources via the Oscilar Marketplace",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "named_fi_customers": {
+        "status": "partial",
+        "note": "\"leading banks and fintechs\"; only Cashco named",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_pricing": {
+        "status": "quote",
+        "note": "no price on the pages checked",
+        "checked": "2026-11-30"
+      }
+    }
+  },
+  "verafin": {
+    "sources": [
+      {
+        "title": "Fraud Detection and Management",
+        "publisher": "Nasdaq Verafin",
+        "url": "https://verafin.com/product/fraud-detection-management/",
+        "accessed": "2026-11"
+      },
+      {
+        "title": "Check Fraud Prevention",
+        "publisher": "Nasdaq Verafin",
+        "url": "https://verafin.com/solution/check-fraud",
+        "accessed": "2026-11"
+      },
+      {
+        "title": "Financial Crime Management Technology",
+        "publisher": "Nasdaq",
+        "url": "https://www.nasdaq.com/products/fintech/financial-crime-management-technology",
+        "accessed": "2026-11"
+      }
+    ],
+    "capabilities": {
+      "fraud_transaction": {
+        "status": "yes",
+        "note": "card, wire and ACH fraud detection",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_ato": {
+        "status": "yes",
+        "note": "online account takeover: suspicious online account activity",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_scam": {
+        "status": "partial",
+        "note": "business email compromise and elder exploitation in wire fraud; APP not named on this page",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_check": {
+        "status": "yes",
+        "note": "check fraud with behavioural evidence and consortium insights; ML on consortium data",
+        "checked": "2026-11-30",
+        "source": "@2"
+      },
+      "fraud_onboarding": {
+        "status": "not_disclosed",
+        "note": "only a resource title \"Onboarding Fraud Intelligence\"",
+        "checked": "2026-11-30"
+      },
+      "fraud_mule": {
+        "status": "partial",
+        "note": "activity split across institutions; \"money mule\" not used",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "behavioral_biometrics": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "device_intelligence": {
+        "status": "partial",
+        "note": "alerts include ISP, device and IP information",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "graph_analytics": {
+        "status": "yes",
+        "note": "profiles originator and beneficiary; hundreds of millions of counterparties",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_consortium": {
+        "status": "yes",
+        "note": "consortium data set from thousands of financial institutions",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "realtime_decisioning": {
+        "status": "yes",
+        "note": "real-time wire analysis before losses occur",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "fraud_rules": {
+        "status": "not_disclosed",
+        "note": "managed analytics replace institution-built rules",
+        "checked": "2026-11-30"
+      },
+      "rule_testing": {
+        "status": "not_disclosed",
+        "note": "not described",
+        "checked": "2026-11-30"
+      },
+      "payment_interventions": {
+        "status": "yes",
+        "note": "alerts when a payment should be interdicted or elevated",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "explainability": {
+        "status": "partial",
+        "note": "false positives easily explained, visual storytelling; no reason codes",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "ai_investigation": {
+        "status": "partial",
+        "note": "ML analytical agents in check fraud investigations; Agentic AI Workforce listed",
+        "checked": "2026-11-30",
+        "source": "@3"
+      },
+      "regulatory_filing": {
+        "status": "yes",
+        "note": "automates initiating, completing and filing SARs",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "alert_prioritisation": {
+        "status": "partial",
+        "note": "fewer false positives, adaptive alerts",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "payee_verification": {
+        "status": "partial",
+        "note": "information on payees who bank elsewhere; not payee verification",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "instant_payments": {
+        "status": "partial",
+        "note": "Faster Payments solution and Instant Payments link",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "custom_models": {
+        "status": "not_disclosed",
+        "note": "risk scores consumable via API only",
+        "checked": "2026-11-30"
+      },
+      "data_orchestration": {
+        "status": "partial",
+        "note": "data from many institutions in one cloud network",
+        "checked": "2026-11-30",
+        "source": "@1"
+      },
+      "named_fi_customers": {
+        "status": "not_disclosed",
+        "note": "no named customers on the page",
+        "checked": "2026-11-30"
+      },
+      "fraud_pricing": {
+        "status": "quote",
+        "note": "no price on the pages checked",
+        "checked": "2026-11-30"
+      }
+    }
+  }
+}
