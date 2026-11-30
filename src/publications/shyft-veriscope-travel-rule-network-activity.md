@@ -61,21 +61,19 @@ sources:
     accessed: 2026-11
 ---
 
-Shyft Veriscope runs [Travel Rule](/glossary/travel-rule/) messaging on top of Shyft, a public blockchain. It launched with big names in 2021, and it still shows up in vendors' lists of supported networks next to TRUST, TRP and others. A new audit of 90 days of public Veriscope records shows how little of that list is visible on-chain today.
+Shyft Veriscope runs [Travel Rule](/glossary/travel-rule/) messaging on top of Shyft, a public blockchain. It launched in 2021 with Binance, Bitfinex and four other firms named in the announcement, and it still shows up in vendors' lists of supported networks next to TRUST and TRP. In 90 days of public records this autumn, none of the six firms named at launch posted a single attestation.
 
-In those 90 days one Indian exchange made nine of every ten posts, and none of the six firms Shyft named at launch posted anything.
-
-The audit comes from 21 Analytics, a Swiss maker of Travel Rule software, which published its [full method and findings](https://www.21analytics.co/blog/shyft-veriscope-how-active-is-the-travel-rule-network/) on 30 November 2026. BeVerified did not run the audit. We re-counted the public Shyft and XRP Ledger records ourselves on 30 November 2026 and got the same numbers; the last section says what we checked and what we took from the audit.
+The audit comes from 21 Analytics, a Swiss maker of Travel Rule software, which published its [full method and findings](https://www.21analytics.co/blog/shyft-veriscope-how-active-is-the-travel-rule-network/) on 30 November 2026. BeVerified did not run the audit, but we checked its main figures against the public Shyft and XRP Ledger records. The last section lists what we checked and what we took from the audit as it is.
 
 ## How Veriscope is supposed to work
 
 In [Shyft's documentation](https://docs.veriscope.network/docs/latest/index.html), an attestation stands for a customer withdrawal request. The sending firm posts it to the Shyft Network with the destination wallet. Other firms on the network listen, and the one that controls that wallet answers directly. The two firms then swap encrypted customer data, address proofs and accept or reject messages over a private channel, and the documentation says this happens before the transaction goes on-chain.
 
-So the public chain shows only the first step: a firm saying it wants to send to a wallet. The reply, the customer data and any receipt stay between the two firms and leave no public trace.
+Only the first and the last step are public: the attestation and the payment itself. The reply, the customer data and any receipt stay between the two firms and leave no public trace.
 
 {% include "figures/veriscope-steps.njk" %}
 
-Shyft [announced a phased rollout on 17 August 2021](https://www.shyft.network/newsroom/global-crypto-exchanges-begin-phased-deployment-of-veriscope-the-decentralized-solution-to-the-fatf-travel-rule) and named six firms taking part: Binance, Deribit, Bitfinex, BitMEX, Tether and Huobi. That announcement is likely where many old "Veriscope connects major exchanges" claims come from.
+Shyft [announced a phased rollout on 17 August 2021](https://www.shyft.network/newsroom/global-crypto-exchanges-begin-phased-deployment-of-veriscope-the-decentralized-solution-to-the-fatf-travel-rule) and named six firms taking part: Binance, Deribit, Bitfinex, BitMEX, Tether and Huobi.
 
 ## Who posted attestations in 90 days
 
@@ -89,9 +87,9 @@ Shyft [announced a phased rollout on 17 August 2021](https://www.shyft.network/n
 | Endl | Canada, Poland | 2 | under 0.1% |
 | **Total** | | **10,385** | |
 
-Our own count of the same contract and block range gave the same totals, and each posting address had registered an API endpoint on the organisation's own domain (giottus.com, unocoin.com, carret.in and endl.io). Shares are our arithmetic. The audit could not verify which legal entity operates the Endl entry. None of the six firms from the 2021 announcement posted a single attestation in the window.
+Our own count of the same contract and block range gave the same totals, and each posting address had registered an API endpoint on the organisation's own domain (giottus.com, unocoin.com, carret.in and endl.io). Shares are our arithmetic. The audit could not verify which legal entity operates the Endl entry.
 
-Two limits matter here. A firm can listen and answer without ever posting, so these counts say nothing about how many firms receive. And Shyft lets a firm post for every withdrawal or only for new wallet addresses, so a high count is not the same as high volume.
+The counts have limits. A firm can listen and answer without ever posting, so these counts say nothing about how many firms receive. And Shyft lets a firm post for every withdrawal or only for new wallet addresses, so a high count is not the same as high volume.
 
 ## Where the attestations pointed
 
@@ -123,7 +121,7 @@ In Veriscope's own workflow, the data exchange starts after an attestation is po
 
 India's rules are strict on this point. FIU-IND's updated guidelines for virtual digital asset providers of 8 January 2026 require immediate and secure transmission of originator and beneficiary data and [expressly prohibit post-facto submissions](https://www.jsalaw.com/wp-content/uploads/2026/04/JSA-Newsletter-FinTech-30th-Edition-January-March-2026.Final_.pdf), according to a summary by the law firm JSA. The audit also cites FATF's virtual asset guidance, which expects the data to go before or at the time of the transfer.
 
-Three questions stay open. Did Giottus send the data in time some other way? Did it reach Unocoin? Did Unocoin answer through Veriscope at some later point? The chain records settle which event came first, but the private side of the exchange is not on them.
+The chain records fix the order of events and nothing more. They cannot tell us whether Giottus sent the data on time by some other channel, whether Unocoin got it, or whether Unocoin replied through Veriscope later.
 
 ## What this means if you are choosing a Travel Rule provider
 
@@ -135,7 +133,7 @@ The same test works for any network, not only Veriscope:
 - Ask for a recent production record for a counterparty you need: when the request went out, when the reply came, and proof the data was received. For Veriscope, the audit points to the "data requested" and "encrypted data received" records, which can be checked against the attestation without showing the customer data.
 - Ask each counterparty directly which network it accepts, and for which of its legal entities.
 
-The same goes for AI answers. If an assistant suggests Veriscope, look at how old its source is: a page from the 2021 rollout says nothing about who is reachable today.
+AI answers need the same check. If an assistant suggests Veriscope, look at how old its source is: a page from the 2021 rollout says nothing about who is reachable today.
 
 How networks connect to each other is covered in our explainer on [Travel Rule interoperability](/glossary/travel-rule-interoperability/), and the [TRUST network guide](/guide/trust-network-explained/) shows what a members-only network with published due diligence looks like. If your firm has to keep Travel Rule data on its own servers, our [21 Analytics review](/providers/21analytics/) covers self-hosted software that connects to TRUST and TRP.
 
@@ -143,9 +141,9 @@ How networks connect to each other is covered in our explainer on [Travel Rule i
 
 On 30 November 2026 we checked the audit against public records:
 
-- **Attestations.** Through the public Shyft explorer we counted the events on the production Veriscope contract for the audit's block range: 10,385 from four posting addresses, split exactly as in the audit. Each address had registered an API endpoint on its organisation's domain.
-- **Payments.** Through XRPSCAN we pulled the four Giottus payments to the Unocoin-labelled wallet from the XRP Ledger and found the four matching attestations, with the same timestamps and destination tags.
-- **Background.** We opened Shyft's 2021 rollout announcement, the Veriscope documentation and a law firm's summary of the FIU-IND guidelines.
+- Through the public Shyft explorer we counted the events on the production Veriscope contract for the audit's block range: 10,385 from four posting addresses, split exactly as in the audit. Each address had registered an API endpoint on its organisation's domain.
+- Through XRPSCAN we pulled the four Giottus payments to the Unocoin-labelled wallet from the XRP Ledger and found the four matching attestations, with the same timestamps and destination tags.
+- We opened Shyft's 2021 rollout announcement, the Veriscope documentation and a law firm's summary of the FIU-IND guidelines.
 
 The Global Ledger wallet labels, the finding that no registry entry belongs to Binance, and Giottus's reply come from the audit; we did not check them. 21 Analytics says its evidence bundle (raw Shyft receipts, XRP Ledger responses, attribution records and reproduction scripts) is available on request from info@21analytics.co.
 
