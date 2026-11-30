@@ -1,6 +1,6 @@
 # Liveness scoring methodology, Liveness 1.0 (draft, 2026-11-25)
 
-Status: **approved by the owner on 2026-11-25**: one ranking for platforms and specialists together (a separate specialist list later, once more specialists are reviewed), criteria and weights as below, +0.5 recency for a version tested in the last 24 months. Calibration follows the owner's decision on the Travel Rule calibration rule. Nothing on the site changes until the dry run is reviewed. Same process as AML for Banks 1.0 and Travel Rule 1.0: buyer profile and jobs, criteria and weights, critique, dry run on all candidates, then the methodology section, then scores.
+Status: **1.0 approved by the owner on 2026-11-25; revision 1.1 (section 4) proposed on 2026-12-01 after the owner asked for a critique against the buyer's jobs, awaiting approval**: one ranking for platforms and specialists together (a separate specialist list later, once more specialists are reviewed), criteria and weights as below, +0.5 recency for a version tested in the last 24 months. Calibration follows the owner's decision on the Travel Rule calibration rule. Nothing on the site changes until the dry run is reviewed. Same process as AML for Banks 1.0 and Travel Rule 1.0: buyer profile and jobs, criteria and weights, critique, dry run on all candidates, then the methodology section, then scores.
 
 Applies to the ranking `/providers/liveness-detection/` (rankings.yml key `liveness-detection`). The H1 and title stay as they are. Replaces the shared rubric v3.1 for this ranking only. The ranking stays **top 10 only** (owner, 2026-11-03).
 
@@ -43,100 +43,76 @@ Situations that change the right choice but are not better or worse go into the 
 
 Not scored: vendor accuracy or "99.9%" claims, bounty programmes, number of attacks blocked, analyst badges, awards, customer logos.
 
-## 4. Eligibility, criteria, weights and score
+## 4. Eligibility, criteria, weights and score (revision 1.1, 2026-12-01, proposed)
 
-Revised on 2026-11-25 after the first batch showed that an additive "1 + points" scale left most providers at 1 on criteria where almost nobody has evidence yet. All criteria now use steps (as Fraud defense in IDV 1.0), fixed before the full evidence pass.
+Revision 1.1 follows the owner's critique of 1 Dec 2026: the 1.0 weights put 30% on data, integration and price, which are not liveness quality, so a Level 2 vendor with a low price ranked above Level 3 vendors; the strongest independent tests (DHS RIVR Track 3, FIDO Face Verification) sat in "compliance" for one or two points; recency had cliffs. 1.0 rules stay in git history (commit before this revision).
 
-**Eligibility.** A published BeVerified review, and liveness sold by the provider today as its own product or inside its platform (`capabilities.liveness` yes). A provider that fails is left out, not scored low.
+**Eligibility.** Unchanged: a published BeVerified review, and liveness sold by the provider today as its own product or inside its platform (`capabilities.liveness` yes). A provider that fails is left out, not scored low.
 
-**Whose letter counts.** A lab letter counts at full value only if it names the provider (or its own product) and the version. If a provider names its liveness supplier and documents that it uses the supplier's SDK unchanged, the supplier's letter counts one step lower. An unnamed supplier's letter does not count.
+**Whose letter counts.** Unchanged: a lab letter counts at full value only if it names the provider (or its own product) and the version; a named supplier whose SDK is used unchanged counts one step lower; an unnamed supplier's letter does not count.
 
-| # | Criterion | Weight |
-|---|---|---|
-| 1 | Presentation attack defence (PAD) | 20% |
-| 2 | Injection and deepfake defence (IAD) | 20% |
-| 3 | Genuine users | 15% |
-| 4 | Compliance evidence | 15% |
-| 5 | Biometric data handling | 10% |
-| 6 | Integration and reuse | 10% |
-| 7 | Pricing transparency | 10% |
+**One test, several metrics.** A test counts once per metric it reports: a lab letter's attack result goes to PAD and its BPCER to genuine users; RIVR's APCER to PAD and its BPCER to genuine users; a FIDO Face Verification certificate's IAPAR to PAD and its false reject testing to genuine users.
 
-Only public evidence counts; each piece of evidence counts in one criterion only; no weight moves. Liveness score = weighted average, rounded to 0.1, minus 0.3 per disclosed breach, security incident or regulatory action in the last 24 months (`incidents.yml`, `counted: false` excluded), floor 1. Grades as v3.1. Stored in `category_scores.liveness-detection`. Calibration follows the owner's decision on the Travel Rule calibration rule.
+| # | Criterion | 1.0 | 1.1 |
+|---|---|---|---|
+| 1 | Presentation attack defence (PAD) | 20% | 25% |
+| 2 | Injection and deepfake defence (IAD) | 20% | 25% |
+| 3 | Genuine users | 15% | 20% |
+| 4 | Independent assurance (trust frameworks) | 15% | 10% |
+| 5 | Biometric data and security | 10% | 10% |
+| 6 | Integration and reuse | 10% | 5% |
+| 7 | Pricing transparency | 10% | 5% |
 
-### 4.1 Presentation attack defence (20%)
+Liveness score = weighted average, rounded to 0.1. Incidents now work as in IDV 1.0 and eKYC 1.0: −1 each on criterion 5 for a disclosed breach, security incident or regulatory action in the last 24 months (`incidents.yml`, `counted: false` excluded). Grades as v3.1. Stored in `category_scores.liveness-detection`. No calibration (owner to confirm).
 
-Steps by the highest level confirmed in a letter from an accredited lab (NVLAP or ISO/IEC 17025: iBeta, BixeLab, Ingenium, CLR Labs and others):
+### 4.1 Presentation attack defence (25%)
 
-| Highest confirmed level | Sub-score |
-|---|---|
-| Level 3 | 4.5 |
-| Level 2 | 4 |
-| Level 1 | 3 |
-| Liveness sold, no letter that counts | 1.5 |
-
-Adjustments, then cap 5 and floor 1.5:
-- **+0.5** if the tested version is dated in the last 24 months.
-- **One step lower** if the newest letter at that level is older than 36 months (Level 2 counts as Level 1).
-- **−0.5** if the error rate for genuine users (BPCER) for that test is not published anywhere public (letter, report, or the vendor's release quoting the lab's report).
-
-### 4.2 Injection and deepfake defence (20%)
+Best of the provider's confirmed evidence:
 
 | Evidence | Sub-score |
 |---|---|
-| Lab IAD letter opened, level High (or the lab's stated equivalent), covering both web and mobile capture | 5 |
-| Lab IAD letter opened, level High, one capture type only | 4.5 |
-| Lab IAD letter opened, level Substantial or not stated | 4 |
-| Lab IAD result or independent penetration test announced, letter or report not found | 3 |
-| Technical controls documented in the vendor's docs: virtual camera, emulator, rooted or jailbroken device, or app tampering detection | 2.5 |
-| Nothing found | 1.5 |
+| Lab letter Level 3 (iBeta, BixeLab, Ingenium or another NVLAP or ISO/IEC 17025 lab) | 5 |
+| Lab letter Level 2, or an unexpired FIDO Face Verification certificate at Level 2 | 4.5 |
+| Lab letter Level 1, or an unexpired FIDO Face Verification certificate at Level 1 | 3.5 |
+| Liveness sold, no letter that counts | 1.5 |
 
-### 4.3 Genuine users (15%)
+Then: **age of the tested version** 24 to 36 months −0.5, over 36 months −1 (no bonus for new letters; this replaces the 1.0 cliffs); **DHS RIVR Track 3 APCER threshold met** in its group (active or passive), alias disclosed by the vendor and matched on mdtf.org: +0.5. Cap 5, floor 1.5. Levels belong to each lab's own protocol, not to ISO/IEC 30107-3; the page names the lab next to the level.
+
+### 4.2 Injection and deepfake defence (25%)
+
+Unchanged steps: lab IAD letter opened, High, web and mobile 5; High, one capture type 4.5; Substantial or not stated 4; IAD result announced (lab or independent penetration test), letter not opened 3; technical controls documented (virtual camera, emulator, rooted device, app tampering) 2.5; nothing found 1.5. FIDO Face Verification does not count here until a certificate states injection testing (the IdV Face injection requirement is in the 2026 draft of FIDO's Biometrics Requirements).
+
+### 4.3 Genuine users (20%)
 
 Sub-score = 2 + points, cap 5:
 
 | Evidence | Points |
 |---|---|
-| Passive capture available (no user action) | 1 |
-| Third-party demographic test published (ISO/IEC 19795-10 evaluation, NIST FRTE demographic results) | 1 |
+| BPCER from an independent test is public (lab letter or report, RIVR) | 1 |
+| RIVR Track 3 BPCER threshold met in its group | 0.5 |
+| FIDO Face Verification certificate (false reject testing) | 1 |
+| Third-party demographic results published (FIDO differential performance on the certificate, NIST FRTE demographics, RIVR) | 0.5 |
 | Capture on web as well as mobile | 0.5 |
-| Documented fallback for users the machine cannot decide (retry rules, human review) | 0.5 |
+| Documented fallback for undecided users (retry rules, human review) | 0.5 |
 | Accessibility conformance stated for the capture flow (WCAG 2.1 or 2.2 AA) | 0.5 |
 
-Completion rates, time to complete and behaviour on low-end devices are not public and go to "What to test in a pilot".
+Passive capture earns no points any more: it is a design choice for the fit check, and RIVR tests active and passive systems separately. The 1.0 −0.5 on PAD for a hidden BPCER is replaced by the first row here (one metric, one criterion).
 
-### 4.4 Compliance evidence (15%)
+### 4.4 Independent assurance (10%)
 
-Sub-score = 1.5 + points, cap 5. Confirmed on the issuer's register, certificate or report:
+Sub-score = 1.5 + points, cap 5: one trust framework certification of a service that includes the face check, confirmed on the register (UK DIATF, ETSI TS 119 461, Kantara IAL2) 2; a second one 1. FIDO moved to criteria 1 and 3; NIST FRTE (face matching accuracy, not liveness) no longer counts; ISO/IEC 27001 and SOC 2 moved to criterion 5.
 
-| Evidence | Points |
-|---|---|
-| FIDO Face Verification certificate | 2 |
-| NIST FATE PAD or FRTE listing for the face algorithm, or DHS RIVR results matched on mdtf.org | 1 |
-| Trust framework certification of a service that includes the face check: UK DIATF, ETSI TS 119 461, Kantara IAL2 | 1 |
-| ISO/IEC 27001 or SOC 2 Type II confirmed (vendor-stated: 0.5) | 1 |
+### 4.5 Biometric data and security (10%)
 
-NIST FATE age estimation is not counted here: it tests age, not liveness.
+Sub-score = 1.5 + points − incidents, cap 5, floor 1: documented retention or customer-set retention plus deletion 1.5; region choice or on-premises 1; consent capture or biometric privacy guidance 0.5; ISO/IEC 27001 or SOC 2 Type II confirmed 1 (vendor-stated 0.5; ISO/IEC 27001:2013 alone 0, invalid since 31 Oct 2025 under IAF MD 26). "Face data never leaves the customer's infrastructure" no longer adds points (it is on-premises, already counted).
 
-"Confirmed" for ISO/IEC 27001 means a certificate that names the certification body, the certificate number and a validity date that has not passed, or an entry in that body's public register. A trust-centre badge or a statement that the report is available under NDA is vendor-stated. A claim of ISO/IEC 27001:2013 alone earns nothing: under IAF MD 26 every 2013-edition certificate expired or was withdrawn on 31 October 2025. SOC 2 reports are private by design, so SOC 2 is confirmed only by a public SOC 3 report from the same examination whose period ended within the last 18 months.
+### 4.6 Integration and reuse (5%)
 
-### 4.5 Biometric data handling (10%)
+Unchanged points: public API docs 1; SDKs for web, iOS and Android 1 (two of three 0.5); self-serve sandbox 1 (on request 0.5); re-verification against an enrolled face 0.5; duplicate face search (1:N) or face blocklist 0.5. Sub-score = 1 + points, cap 5.
 
-Sub-score = 1.5 + points, cap 5:
+### 4.7 Pricing transparency (5%)
 
-| Evidence | Points |
-|---|---|
-| Documented retention period or customer-set retention, plus deletion (API or setting) | 1.5 |
-| Region choice or on-premises deployment | 1 |
-| Face data never leaves the customer's infrastructure | 0.5 |
-| Consent capture or biometric privacy guidance for customers (GDPR Art. 9, BIPA) | 0.5 |
-
-### 4.6 Integration and reuse (10%)
-
-Sub-score = 1 + points, cap 5: public API docs 1; SDKs for web, iOS and Android 1 (two of three 0.5); self-serve sandbox 1 (on request 0.5); re-verification or authentication against an enrolled face 0.5; duplicate face search (1:N) or face blocklist 0.5.
-
-### 4.7 Pricing transparency (10%)
-
-Liveness priced as its own item, published: 5. Published only inside a bundle: 4. Some modules priced, liveness not: 3. Price on request, or only a dated third-party price: 2.
+Unchanged steps: liveness priced as its own item 5; only inside a bundle 4; some modules priced, liveness not 3; on request or only a dated third-party price 2. Price matters to the buyer, but at 10% it moved Level 2 vendors above Level 3 ones; Budget KYC is the ranking for price.
 
 ## 5. What the score cannot measure
 
@@ -157,7 +133,7 @@ How many real attacks a product stops in production, its conversion rate with yo
 | Conversion and friction matter most to many buyers but are not public | Kept at 15% on what is public; the rest goes to the pilot checklist |
 | Scores measure evidence of testing, not production performance | Said on the page; pilot checklist |
 
-## 7. Owner decisions (2026-11-25)
+## 7. Owner decisions (2026-11-25; revision 1.1 proposed 2026-12-01, not yet approved)
 
 1. **Buyer profile:** one ranking for platforms and specialists together. Approved. A separate specialist list once Daon, Innovatrics, Paravision and other specialists are reviewed.
 2. **Weights:** revised the same day to PAD 20, IAD 20, genuine users 15, compliance evidence 15, data 10, integration 10, pricing 10, with steps instead of additive points (owner approved the mix and the eight changes in section 6).
