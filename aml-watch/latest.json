@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "pages": 61,
   "read": 50,
   "gone": [
@@ -118,13 +118,6 @@
     {
       "name": "KYC Hub",
       "slug": "kychub",
-      "field": "capabilities.case_management.four_eyes",
-      "url": "https://www.kychub.com/compliance-case-management",
-      "what": "term for four_eyes not found"
-    },
-    {
-      "name": "KYC Hub",
-      "slug": "kychub",
       "field": "capabilities.alert_reporting",
       "url": "https://www.kychub.com/compliance-case-management",
       "what": "term for alert_reporting not found"
@@ -132,16 +125,16 @@
     {
       "name": "KYC Hub",
       "slug": "kychub",
-      "field": "capabilities.list_updates",
+      "field": "capabilities.transfer_screening",
       "url": "https://www.kychub.com/aml-screening",
-      "what": "no stated update time found on the page"
+      "what": "term for transfer_screening not found"
     },
     {
       "name": "KYC Hub",
       "slug": "kychub",
-      "field": "capabilities.transfer_screening",
-      "url": "https://www.kychub.com/aml-screening",
-      "what": "term for transfer_screening not found"
+      "field": "integration.webhooks",
+      "url": "https://www.kychub.com/ops-flow",
+      "what": "term for webhooks not found"
     }
   ],
   "candidates": [
@@ -209,22 +202,89 @@
       "name": "KYC Hub",
       "slug": "kychub",
       "field": "capabilities.list_coverage",
-      "what": "lists named on a watched page but not in the record: eu"
+      "what": "lists named on a watched page but not in the record: eu, ofac, uk, un"
+    },
+    {
+      "name": "KYC Hub",
+      "slug": "kychub",
+      "field": "capabilities.transliteration",
+      "what": "\"xt action. FP Resolver Proposes clears for name mismatches, transliterations and weak matches against your SOP, for an analyst t\""
     },
     {
       "name": "KYC Hub",
       "slug": "kychub",
       "field": "capabilities.calibration_docs",
       "what": "\"nd adverse media in 100+ languages. You can configure match thresholds, fuzzy logic and rescreen cadences per segment. Alerts rou\""
+    }
+  ],
+  "changed": [
+    {
+      "name": "Napier",
+      "id": "napier-65aad1",
+      "url": "https://www.napier.ai",
+      "la": [],
+      "lr": [],
+      "ta": [],
+      "tr": [
+        "fuzzy_matching"
+      ],
+      "ua": [],
+      "ur": []
     },
     {
       "name": "KYC Hub",
-      "slug": "kychub",
-      "field": "integration.webhooks",
-      "what": "\"tion-Ready Integrations Drop into your stack via REST APIs, webhooks and pre-built core-banking connectors. Audit-Ready By Defau\""
+      "id": "kychub-48b096",
+      "url": "https://www.kychub.com/compliance-case-management",
+      "la": [],
+      "lr": [
+        "eu"
+      ],
+      "ta": [
+        "transliteration",
+        "four_eyes"
+      ],
+      "tr": [],
+      "ua": [],
+      "ur": []
+    },
+    {
+      "name": "KYC Hub",
+      "id": "kychub-21af1e",
+      "url": "https://www.kychub.com/aml-screening",
+      "la": [
+        "ofac",
+        "uk",
+        "un"
+      ],
+      "lr": [],
+      "ta": [
+        "transliteration"
+      ],
+      "tr": [],
+      "ua": [
+        "within 15 minutes"
+      ],
+      "ur": []
+    },
+    {
+      "name": "KYC Hub",
+      "id": "kychub-07259b",
+      "url": "https://www.kychub.com/ops-flow",
+      "la": [],
+      "lr": [
+        "eu"
+      ],
+      "ta": [
+        "four_eyes",
+        "ongoing_trigger"
+      ],
+      "tr": [
+        "webhooks"
+      ],
+      "ua": [],
+      "ur": []
     }
   ],
-  "changed": [],
   "unreadable": [
     {
       "id": "complyadvantage-766450",

@@ -1,4 +1,4 @@
-# AML watch 2026-11-29
+# AML watch 2026-11-30
 
 50 of 61 pages read for 10 providers in the AML ranking.
 
@@ -22,10 +22,9 @@ The record cites this page for the field, but the list or term is no longer on i
 - **KYC360** (kyc360) `capabilities.fuzzy_matching`: term for fuzzy_matching not found. https://kyc360.com/solutions/aml-kyc-screening
 - **KYC360** (kyc360) `capabilities.whitelisting`: term for whitelisting not found. https://kyc360.com/solutions/aml-kyc-screening
 - **KYC360** (kyc360) `capabilities.alert_reporting`: term for alert_reporting not found. https://kyc360.com/solutions/aml-kyc-screening
-- **KYC Hub** (kychub) `capabilities.case_management.four_eyes`: term for four_eyes not found. https://www.kychub.com/compliance-case-management
 - **KYC Hub** (kychub) `capabilities.alert_reporting`: term for alert_reporting not found. https://www.kychub.com/compliance-case-management
-- **KYC Hub** (kychub) `capabilities.list_updates`: no stated update time found on the page. https://www.kychub.com/aml-screening
 - **KYC Hub** (kychub) `capabilities.transfer_screening`: term for transfer_screening not found. https://www.kychub.com/aml-screening
+- **KYC Hub** (kychub) `integration.webhooks`: term for webhooks not found. https://www.kychub.com/ops-flow
 
 ## Candidates: terms found where the record says not disclosed
 
@@ -41,14 +40,18 @@ A term is not a point. Read the passage on the page; change the record only if i
 - **Strise** (strise) `capabilities.case_management.four_eyes`: "for review Each time an assessment is sent to reviewers for four-eyes sign-off, including a resubmission after changes were reque"
 - **KYCAID** (kycaid) `capabilities.transliteration`: "ag inside <head> : < script src = "https://forms.kycaid.com/scripts/iframe-resizer.min.js" ></ script > Initialise the resizer."
 - **KYC360** (kyc360) `capabilities.list_coverage`: lists named on a watched page but not in the record: uk
-- **KYC Hub** (kychub) `capabilities.list_coverage`: lists named on a watched page but not in the record: eu
+- **KYC Hub** (kychub) `capabilities.list_coverage`: lists named on a watched page but not in the record: eu, ofac, uk, un
+- **KYC Hub** (kychub) `capabilities.transliteration`: "xt action. FP Resolver Proposes clears for name mismatches, transliterations and weak matches against your SOP, for an analyst t"
 - **KYC Hub** (kychub) `capabilities.calibration_docs`: "nd adverse media in 100+ languages. You can configure match thresholds, fuzzy logic and rescreen cadences per segment. Alerts rou"
-- **KYC Hub** (kychub) `integration.webhooks`: "tion-Ready Integrations Drop into your stack via REST APIs, webhooks and pre-built core-banking connectors. Audit-Ready By Defau"
 
 ## Changes since the last run
 
-None (or first run).
+Lists, terms or stated update times added (+) or removed (-) on a page since the previous read.
 
+- Napier (napier-65aad1): terms -fuzzy_matching. https://www.napier.ai
+- KYC Hub (kychub-48b096): lists -eu; terms +transliteration +four_eyes. https://www.kychub.com/compliance-case-management
+- KYC Hub (kychub-21af1e): lists +ofac +uk +un; terms +transliteration; update times +within 15 minutes. https://www.kychub.com/aml-screening
+- KYC Hub (kychub-07259b): lists -eu; terms +four_eyes +ongoing_trigger -webhooks. https://www.kychub.com/ops-flow
 
 ## Pages we could not read
 
