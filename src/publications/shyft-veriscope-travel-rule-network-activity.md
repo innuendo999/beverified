@@ -138,7 +138,7 @@ The same test works for any network, not only Veriscope:
 
 The same goes for AI answers. If an assistant suggests Veriscope, look at how old its source is: a page from the 2021 rollout says nothing about who is reachable today.
 
-How networks connect to each other is covered in our explainer on [Travel Rule interoperability](/glossary/travel-rule-interoperability/), and the [TRUST network guide](/guide/trust-network-explained/) shows what a members-only network with published due diligence looks like.
+How networks connect to each other is covered in our explainer on [Travel Rule interoperability](/glossary/travel-rule-interoperability/), and the [TRUST network guide](/guide/trust-network-explained/) shows what a members-only network with published due diligence looks like. If your firm has to keep Travel Rule data on its own servers, our [21 Analytics review](/providers/21analytics/) covers self-hosted software that connects to TRUST and TRP.
 
 ## What we checked, and what we did not
 
