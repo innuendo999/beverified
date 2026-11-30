@@ -766,70 +766,100 @@ crypto:
 e-kyc:
   title: Top eKYC Solution Providers in 2026
   providers:
+  - slug: idnow
+    name: IDnow
+    award: Editor's Choice
+    tagline: eIDs, NFC, agent-led VideoIdent and qualified e-signatures in one platform, with ETSI, PVID and trust-list entries we confirmed on public registers.
+    coverage: Europe, strongest in DACH
+    size: Mid-market to Enterprise
+    pros:
+    - Identity proofing certified by QSCert under eIDAS, and IDnow Trust Services AB on the Swedish trusted list
+    - IDCheck.io certified by ANSSI as a PVID service at substantial level, valid to Jul 2027
+    - National eIDs and EUDI Wallet pilots, plus qualified e-signatures from its own trust service
+    cons:
+    - No published pricing
+    - No self-serve sandbox or free trial found
+    - NFC chip reading is an optional AutoIdent module
+    legacy_price_shown: Custom pricing
+    legacy_rating_shown: 4.5
+    segments: []
   - slug: sumsub
     name: Sumsub
-    award: Editor's Choice
-    tagline: Remote onboarding with document, liveness and AML checks in one flow, plus NFC chip reading and live video identification.
+    award: Best All-in-One Platform
+    tagline: Document, liveness, eID and AML checks in one onboarding flow, with NFC chip reading and live video identification.
     coverage: Global, 220+ countries and territories
     size: SMB to Enterprise
     pros:
+    - 'Nordic eID bundle since Sep 2026: Swedish BankID, MitID, Norwegian BankID and FTN'
     - Mobile SDK reads ePassport chips by NFC, enabled on request
-    - Live operator video identification as an add-on, depending on subscription
     - Certified to ISO/IEC TS 29003 (LoIP3) and ISO/IEC 29115 (LoA3) on the ACCS register, valid to Sep 2028
     cons:
     - eIDAS (ETSI EN 319 / TS 119) conformity is vendor-stated, with no certificate linked
     - AML screening starts on the Compliance plan ($1.85 per verification, $299 monthly minimum)
-    - Non-document database checks are only in the custom, quote-based plan
+    - An attacker in a support system went unnoticed for 18 months, reported in Feb 2026
     legacy_price_shown: From $1.35/verification
     legacy_rating_shown: 4.8
     segments: []
-  - slug: veriff
-    name: Veriff
-    award: Best for UK Right to Work Checks
-    tagline: Certified under the UK DIATF for Right to Work and Right to Rent checks, with NFC chip reading enabled on request.
-    coverage: Global, 230+ countries and territories
-    size: SMB to Enterprise
+  - slug: didit
+    name: Didit
+    award: Best for Self-Serve Pricing
+    tagline: Five national eIDs live in seven EU countries next to document checks, on a public price list with no minimum or contract.
+    coverage: Global, 220+ countries and territories
     pros:
-    - UK DIATF certified (gamma 0.4) as an identity service, valid to Jan 2029
-    - SDK reads document chips by NFC, enabled on request
-    - Published self-serve plans from a $49 monthly minimum plus $0.80 per verification
+    - MitID, Swedish BankID, Finnish Trust Network, Smart-ID and Mobile-ID are live in seven EU countries, per Didit
+    - $0.33 per full KYC check on a public price list, and a price for each eID sign-in
+    - Liveness confirmed by iBeta at ISO/IEC 30107-3 Level 2
     cons:
+    - The German eID, itsme, FranceConnect and the EUDI Wallet are still marked coming soon
     - No live-agent video identification found
-    - PEP and sanctions screening costs $0.64 extra per verification
-    - End users on Trustpilot report selfie capture failures and unexplained rejections
-    legacy_price_shown: From $0.80/verification ($49/mo min)
+    - Young company, founded in 2023
+    segments: []
+  - slug: persona
+    name: Persona
+    award: Best for Flexible Orchestration
+    tagline: Document, selfie, NFC and national eID checks in one configurable flow, with German and French EUDI Wallet sandbox credentials in early access.
+    coverage: Global, 200+ countries and territories
+    size: Mid-market to Enterprise
+    pros:
+    - Verifies national eIDs such as BankID and MitID, and EUDI Wallet sandbox credentials from Germany and France
+    - Selfie Liveness 2.0 tested by iBeta to ISO/IEC 30107-3 Level 2
+    - Mobile SDKs read passport and ID chips by NFC
+    cons:
+    - Only the Essential plan is priced (from $250 a month), with a 12-month minimum term
+    - SOC 2 Type II and ISO/IEC 27001 are vendor-stated only
+    - Customer risk scoring is still in beta, by request
+    segments: []
+  - slug: signicat
+    name: Signicat
+    award: Best for European eIDs
+    tagline: 35 European eID schemes through one integration, live-agent VideoID and e-signing from Signicat's own qualified trust service.
+    coverage: Europe
+    size: Mid-market to Enterprise
+    pros:
+    - Signicat S.L.U. is on the Spanish trusted list for qualified e-signature certificates
+    - ReadID NFC chip reading, listed on the UK DIATF register (Kantara, valid to Jun 2029)
+    - ISO/IEC 27001:2022 certified by DNV (valid to Oct 2029), plus ENS High in Spain
+    cons:
+    - No published pricing; setup, subscription and transaction fees are quoted
+    - No liveness lab letter found under its name
+    - NFC chip reading is a separate product (ReadID)
+    legacy_price_shown: Custom pricing
     legacy_rating_shown: 4.6
     segments: []
-  - slug: kycaid
-    name: KYCAID
-    award: Best for Pay-As-You-Go eKYC
-    tagline: Pay-as-you-go eKYC modules priced in euros, including non-document government database checks from €0.05 per check.
+  - slug: complycube
+    name: ComplyCube
+    award: null
+    tagline: KYC and AML platform with eID checks in Europe and beyond, on the UK DVS register, with self-serve plans from $99 a month.
     coverage: Global
     size: SMB to Mid-market
     pros:
-    - Basic KYC bundle (document and face) at €0.75 per verification, with €50 credit on registration
-    - Government database checks such as CPF, CURP and DNI at €0.10 each
-    - Agent-led live video calls offered as a standalone add-on
+    - eID Check covers itsme, MitID, BankID in four countries, iDIN, ID Austria and more
+    - On the UK DVS register for Right to Work, Right to Rent and DBS (Kantara, Mar 2026 to Mar 2029)
+    - Self-serve plans from $99 a month, credited against checks
     cons:
-    - No NFC chip reading disclosed
-    - No eIDAS, UK DIATF or other trust-framework certification listed
-    - Native mobile SDKs are provided on request, not in the public docs
-    legacy_price_shown: From €0.50/check
-    legacy_rating_shown: 4.6
-    segments: []
-  - slug: ondato
-    name: Ondato
-    award: null
-    tagline: 'NFC chip reading, agent video identification and document checks across 192 countries, with published per-check prices.'
-    pros:
-    - 'NFC-based identity verification and video identification with an agent'
-    - '10,000+ document types from 192 countries'
-    - 'Prices published per verification and per video minute'
-    cons:
-    - 'No liveness lab letter in Ondatos own name; its liveness comes from an unnamed supplier'
-    - 'Volume tiers behind its price ranges are not published'
-    - 'eIDAS certification announced without a certifier or certificate number'
-    legacy_price_shown: 'From €0.50/verification'
+    - No iBeta liveness letter found under its name
+    - NFC and video liveness are quote-only
+    - ISO/IEC 27001 is vendor-stated only
     segments: []
   - slug: jumio
     name: Jumio
@@ -865,73 +895,39 @@ e-kyc:
     legacy_price_shown: Custom pricing
     legacy_rating_shown: 4.5
     segments: []
-  - slug: signicat
-    name: Signicat
-    award: Best for European eIDs
-    tagline: 35+ mostly European eID methods and wallets, live-agent VideoID and e-signing from an EU qualified trust service provider.
-    coverage: Europe
-    size: Mid-market to Enterprise
-    pros:
-    - ReadID NFC chip reading, listed on the UK DIATF register (Kantara, valid to Jun 2029)
-    - ISO/IEC 27001:2022 certified by DNV (valid to Oct 2029), plus ENS High in Spain
-    - PEP, sanctions and adverse-media data sources inside the onboarding platform
-    cons:
-    - No published pricing; setup, subscription and transaction fees are quoted
-    - NFC chip reading is a separate product (ReadID)
-    - Coverage strength is concentrated in Europe rather than global
-    legacy_price_shown: Custom pricing
-    legacy_rating_shown: 4.6
-    segments: []
-  - slug: idnow
-    name: IDnow
-    award: Best for BaFin Video Ident
-    tagline: Agent-led VideoIdent built for BaFin Circular 3/2017, plus a French PVID service and qualified e-signatures from its own trust service.
-    coverage: Europe, strongest in DACH
-    size: Mid-market to Enterprise
-    pros:
-    - VideoIdent certified by LSTI against ISO/IEC 30107 PAD at substantial level
-    - IDCheck PVID certified by ANSSI at substantial level, valid to Jul 2027, per IDnow
-    - eID schemes and EUDI Wallet support, plus SES, AES and QES signatures
-    cons:
-    - No published pricing
-    - NFC chip reading is an optional AutoIdent module
-    - Brand and case studies still skew heavily toward the DACH region
-    legacy_price_shown: Custom pricing
-    legacy_rating_shown: 4.5
-    segments: []
   - slug: fourthline
     name: Fourthline
     award: Best for European Neobanks
-    tagline: Automated onboarding with NFC chip reading, AML screening and re-KYC, used by Revolut, N26, Trade Republic and Qonto.
+    tagline: Automated onboarding with NFC chip reading, eID, AML screening and re-KYC, used by Revolut, N26, Trade Republic and Qonto.
     coverage: Europe, 30+ jurisdictions
     size: Mid-market to Enterprise
     pros:
     - Mobile SDKs read passport and eID chips by NFC
+    - Fourthline Trust Services AB on the Swedish trusted list for qualified e-signature certificates since Aug 2026
     - Locally compliant in 30+ jurisdictions, with 3,500+ document types, per Fourthline
-    - Qualified e-signature certificates through Fourthline Trust Services AB since August 2026
     cons:
     - No live-agent video identification found
-    - iBeta liveness levels, ISO/IEC 27001 and QTSP status are vendor-stated only
-    - Pending merger with Veridas, signed in July 2026, may change the product and brand
+    - iBeta liveness levels and ISO/IEC 27001 are vendor-stated only
+    - Merged with Veridas in Nov 2026, so the product and brand may change
     legacy_price_shown: Custom pricing
     legacy_rating_shown: 4.5
     segments: []
-  - slug: signzy
-    name: Signzy
-    award: Best for India V-CIP
-    tagline: RBI-compliant V-CIP video KYC with face match against PAN and Aadhaar, built in a no-code journey builder.
-    coverage: India, US and Middle East
-    size: Mid-market to Enterprise
+  - slug: veriff
+    name: Veriff
+    award: Best for UK Right to Work Checks
+    tagline: Certified under the UK DIATF for Right to Work and Right to Rent checks, with NFC chip reading enabled on request.
+    coverage: Global, 230+ countries and territories
+    size: SMB to Enterprise
     pros:
-    - Live-agent V-CIP video verification inside its no-code platform
-    - CKYC search and upload, plus Aadhaar eSign
-    - Mastercard partnered with Signzy in 2020 for a global rollout of its video KYC
+    - UK DIATF certified (gamma 0.4) as an identity service, valid to Jan 2029
+    - SDK reads document chips by NFC, enabled on request
+    - Published self-serve plans from a $49 monthly minimum plus $0.80 per verification
     cons:
-    - Depth is concentrated in India; other markets need more configuration
-    - No NFC chip reading disclosed
-    - No published pricing; pay-as-you-go rates are quoted
-    legacy_price_shown: Custom pricing
-    legacy_rating_shown: 4.4
+    - No live-agent video identification found
+    - PEP and sanctions screening costs $0.64 extra per verification
+    - End users on Trustpilot report selfie capture failures and unexplained rejections
+    legacy_price_shown: From $0.80/verification ($49/mo min)
+    legacy_rating_shown: 4.6
     segments: []
 identity-verification:
   title: Top Identity Verification Companies in 2026

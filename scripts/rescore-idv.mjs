@@ -175,3 +175,4 @@ if (isMain) {
     console.log(`report: reports/rescore-idv-1.0.csv`);
   }
 }
+export { fraud as fraudIdv };

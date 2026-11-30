@@ -40,7 +40,7 @@
   {%- if sp.provider.logo.wordmark %}<img class="wordmark wordmark--sm h-18 maxw-80" src="{{ sp.provider.logo.wordmark }}" alt="">{% endif %}
   <div class="r2-sponsor__body">
     <strong>{{ sp.provider.name }}</strong>
-    <span>#{{ sp.rank }} in this ranking{% if sp.score != null %} · {{ c.score_label or "Score" }} {{ sp.score | score1 }}{% endif %}{% if sp.entry.tagline %} · {{ sp.entry.tagline }}{% endif %}</span>
+    <span>{% if sp.outside %}#{{ sp.rank }} in this ranking, below the top {{ entries.length }} we list{% else %}#{{ sp.rank }} in this ranking{% endif %}{% if sp.score != null %} · {{ c.score_label or "Score" }} {{ sp.score | score1 }}{% endif %}{% if sp.entry.tagline %} · {{ sp.entry.tagline }}{% endif %}</span>
   </div>
   <div class="r2-sponsor__cta">
     <a class="btn btn--secondary btn--sm" href="/providers/{{ sp.slug }}/">Read review</a>
