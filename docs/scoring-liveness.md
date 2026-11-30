@@ -1,6 +1,6 @@
 # Liveness scoring methodology, Liveness 1.0 (draft, 2026-11-25)
 
-Status: **1.0 approved by the owner on 2026-11-25; revision 1.1 (section 4) proposed on 2026-12-01 after the owner asked for a critique against the buyer's jobs, awaiting approval**: one ranking for platforms and specialists together (a separate specialist list later, once more specialists are reviewed), criteria and weights as below, +0.5 recency for a version tested in the last 24 months. Calibration follows the owner's decision on the Travel Rule calibration rule. Nothing on the site changes until the dry run is reviewed. Same process as AML for Banks 1.0 and Travel Rule 1.0: buyer profile and jobs, criteria and weights, critique, dry run on all candidates, then the methodology section, then scores.
+Status: **1.0 approved by the owner on 2026-11-25; revision 1.1 (section 4) proposed on 2026-12-01 after the owner asked for a critique against the buyer's jobs and approved the same day**: one ranking for platforms and specialists together (a separate specialist list later, once more specialists are reviewed), criteria and weights as below, +0.5 recency for a version tested in the last 24 months. Calibration follows the owner's decision on the Travel Rule calibration rule. Nothing on the site changes until the dry run is reviewed. Same process as AML for Banks 1.0 and Travel Rule 1.0: buyer profile and jobs, criteria and weights, critique, dry run on all candidates, then the methodology section, then scores.
 
 Applies to the ranking `/providers/liveness-detection/` (rankings.yml key `liveness-detection`). The H1 and title stay as they are. Replaces the shared rubric v3.1 for this ranking only. The ranking stays **top 10 only** (owner, 2026-11-03).
 
@@ -43,7 +43,7 @@ Situations that change the right choice but are not better or worse go into the 
 
 Not scored: vendor accuracy or "99.9%" claims, bounty programmes, number of attacks blocked, analyst badges, awards, customer logos.
 
-## 4. Eligibility, criteria, weights and score (revision 1.1, 2026-12-01, proposed)
+## 4. Eligibility, criteria, weights and score (revision 1.1, approved 2026-12-01)
 
 Revision 1.1 follows the owner's critique of 1 Dec 2026: the 1.0 weights put 30% on data, integration and price, which are not liveness quality, so a Level 2 vendor with a low price ranked above Level 3 vendors; the strongest independent tests (DHS RIVR Track 3, FIDO Face Verification) sat in "compliance" for one or two points; recency had cliffs. 1.0 rules stay in git history (commit before this revision).
 
@@ -133,12 +133,16 @@ How many real attacks a product stops in production, its conversion rate with yo
 | Conversion and friction matter most to many buyers but are not public | Kept at 15% on what is public; the rest goes to the pilot checklist |
 | Scores measure evidence of testing, not production performance | Said on the page; pilot checklist |
 
-## 7. Owner decisions (2026-11-25; revision 1.1 proposed 2026-12-01, not yet approved)
+## 7. Owner decisions (2026-11-25; revision 1.1 approved 2026-12-01)
 
 1. **Buyer profile:** one ranking for platforms and specialists together. Approved. A separate specialist list once Daon, Innovatrics, Paravision and other specialists are reviewed.
 2. **Weights:** revised the same day to PAD 20, IAD 20, genuine users 15, compliance evidence 15, data 10, integration 10, pricing 10, with steps instead of additive points (owner approved the mix and the eight changes in section 6).
 3. **Recency:** +0.5 for a version tested in the last 24 months. Approved.
 4. **Calibration:** same decision as for Travel Rule 1.0 (pending there).
+5. **Revision 1.1 (2026-12-01):** approved, with the weights and steps in section 4.
+6. **Tie for #10 (2026-12-01):** Persona and Veridas both round to 3.2 and both hold an iBeta Level 2 letter, so the 3 Nov 2026 tie rule also ties. The unrounded score decides: Veridas is #10, Persona #11.
+7. **Sponsored slot (2026-12-01):** none on this ranking for now. KYCAID (#23 in the dry run) gets no outside-the-list sponsor slot here, unlike eKYC.
+8. **Page additions (2026-12-01):** an evidence coverage bar (share of the score confirmed by a lab or register) and a weight-robustness range (rank when any weight moves 5 points) on each card, and a buyer fit filter (web, native app, on-premises; passive and SDK-only once the new record fields exist). Mockup for approval: https://claude.ai/artifact/2yhEA9z6Pk3EenrMi11GeT. Approved to add the two record fields for the passive and SDK-only filters.
 
 ## 8. Rollout
 
