@@ -342,6 +342,41 @@ capabilities:
     note: 'biometric authentication of returning users'
     source: 21
     checked: '2026-11'
+  eid:
+    status: 'yes'
+    note: 'eID Check: itsme, MitID, BankID (SE, NO, FI, CZ), iDIN, ID Austria and more'
+    source: 24
+    checked: '2026-11-30'
+    schemes: [itsme, MitID, BankID Sweden, BankID Norway, FTN, iDIN, ID Austria]
+    wallet: none
+  qes:
+    status: 'yes'
+    note: QES in eSignatures inside KYC workflows; QTSP not named
+    source: 25
+    checked: '2026-11-30'
+  subprocessors:
+    status: 'not_disclosed'
+    note: no public sub-processor list found
+    checked: '2026-11-30'
+  biometric_engine:
+    status: 'not_disclosed'
+    note: Level 2 claim names no lab; engine not named
+    checked: '2026-11-30'
+  status_page:
+    status: 'yes'
+    note: public status page with uptime and incident history
+    source: 28
+    checked: '2026-11-30'
+  risk_scoring:
+    status: 'yes'
+    note: AML risk rating that triggers CDD or EDD workflows
+    source: 26
+    checked: '2026-11-30'
+  audit_trail:
+    status: 'yes'
+    note: audit logs per client through the API
+    source: 27
+    checked: '2026-11-30'
 certifications:
 - name: UK DIATF certified identity service
   program: uk_dvs
@@ -511,6 +546,26 @@ sources:
   publisher: ComplyCube
   url: https://portal.complycube.com/
   accessed: '2026-11-27'
+- title: eID Check
+  publisher: ComplyCube
+  url: https://docs.complycube.com/documentation/product-guides/identity-verification/eid-check
+  accessed: '2026-11'
+- title: eSignatures
+  publisher: ComplyCube
+  url: https://docs.complycube.com/documentation/product-guides/compliance-studio/e-signatures
+  accessed: '2026-11'
+- title: AML risk scoring (risk profile)
+  publisher: ComplyCube
+  url: https://docs.complycube.com/documentation/product-guides/due-diligence-tools/risk-profile
+  accessed: '2026-11'
+- title: Audit logs (API reference)
+  publisher: ComplyCube
+  url: https://docs.complycube.com/documentation/api-reference/other-resources/audit-logs
+  accessed: '2026-11'
+- title: ComplyCube status
+  publisher: ComplyCube
+  url: https://status.complycube.com
+  accessed: '2026-11'
 entity:
   wikidata: null
   kg_mid: null

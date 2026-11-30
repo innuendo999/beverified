@@ -220,6 +220,39 @@ capabilities:
     status: 'not_disclosed'
     note: 'no re-verification of returning users found'
     checked: '2026-11'
+  eid:
+    status: 'yes'
+    note: Aadhaar offline e-KYC and DigiLocker (India)
+    source: 26
+    checked: '2026-11-30'
+    schemes: [Aadhaar, DigiLocker]
+    wallet: none
+  qes:
+    status: 'no'
+    note: Aadhaar eSign under Indian law; no eIDAS QES
+    checked: '2026-11-30'
+  subprocessors:
+    status: 'not_disclosed'
+    note: no public sub-processor list found
+    checked: '2026-11-30'
+  biometric_engine:
+    status: 'not_disclosed'
+    note: engine not named
+    checked: '2026-11-30'
+  status_page:
+    status: 'not_disclosed'
+    note: no public status page found
+    checked: '2026-11-30'
+  risk_scoring:
+    status: 'yes'
+    note: risk and decision engine scores each application
+    source: 26
+    checked: '2026-11-30'
+  audit_trail:
+    status: 'yes'
+    note: time stamps and audit trails for every application and video interaction
+    source: 26
+    checked: '2026-11-30'
 integration:
   checked: '2026-11'
   docs_public:
@@ -424,6 +457,10 @@ sources:
 - title: 'Nigeria NIN Verification API (checks against the NIMC database)'
   publisher: Signzy
   url: https://docs.signzy.com/us-apis/nigeria-nin-verification
+  accessed: '2026-11'
+- title: Fintech APIs (Video KYC)
+  publisher: Signzy
+  url: https://signzy.com/fintech-apis/kyb
   accessed: '2026-11'
 entity:
   wikidata: null

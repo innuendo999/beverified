@@ -1,6 +1,6 @@
 # eKYC scoring methodology, eKYC 1.0 (2026-11-30)
 
-Status: **approved by the owner on 2026-11-30** (buyer profile, eligibility, criteria, weights and vendor transparency as scored evidence). Not yet on /methodology/. No provider has an eKYC score yet.
+Status: **approved by the owner on 2026-11-30** (buyer profile, eligibility, criteria, weights and vendor transparency as scored evidence). Published on /methodology/#ekyc on 2026-11-30 (PR #294). Data for the new keys collected 2026-11-30 (`scripts/ekyc-data/batch-1.json`). No provider has an eKYC score yet.
 
 Applies to the ranking `/providers/e-kyc/`. The H1 and title stay as they are.
 
@@ -96,12 +96,12 @@ Points, sub-score = points + 1, cap 5. Vendor-stated claims earn nothing here; t
 | ETSI TS 119 461 conformity for the identity proofing service, certificate or report from a named body we opened | +1.5 |
 | QTSP on the EU Trust List (own or group), or a national scheme on a public register (UK DVS, ANSSI PVID, ACCS ISO/IEC TS 29003) | +1 (a second one +0.5) |
 | ISO/IEC 27001 or SOC 2 Type 2, confirmed | +1 |
-| Public subprocessor list, and the liveness or face engine is the vendor's own or its supplier is named (new keys `vendor_transparency.subprocessors`, `.biometric_engine`) | +0.5 |
-| Public SLA or status page with uptime history (new key `vendor_transparency.sla`) | +0.5 |
+| Public subprocessor list, and the liveness or face engine is the vendor's own or its supplier is named (keys `capabilities.subprocessors`, `capabilities.biometric_engine`) | +0.5 |
+| Public SLA or status page with uptime history (key `capabilities.status_page`) | +0.5 |
 
 Deductions: public regulatory action, disclosed breach or incident in the last 24 months, -1 each, from `incidents.yml` (`counted: false` is not deducted).
 
-Open risk: the EU Trust List browser and the ANSSI list may not be readable by our tools. Where they are not, the owner checks in a browser and the record stores the date.
+Register checks: the EU Trust List (eidas.ec.europa.eu) and the ANSSI catalogue were read through a browser on 2026-11-30; the record stores the date in `what`. The QSCert register lists eIDAS identity proofing component certificates without naming the standard.
 
 ### CDD file and lifecycle (20%)
 
@@ -135,14 +135,14 @@ Pass rate, completion, drop-off, manual review rate, and how a given supervisor 
 
 ## New data fields
 
-- `capabilities.eid{ status, schemes[], wallet: live | pilot | none, note, source, checked }`.
+- `capabilities.eid{ status, schemes[], wallet: live | pilot | none, note, source, checked }`. `wallet: none` = no live integration or published pilot found; omitted = not checked.
 - `capabilities.qes{ status, qtsp, note, source, checked }`.
-- `vendor_transparency{ subprocessors{status, source}, biometric_engine{own | named_supplier | unnamed, source}, sla{status, source}, checked }`.
+- `capabilities.subprocessors`, `capabilities.biometric_engine`, `capabilities.status_page`, same shape as other capabilities. Changed on 2026-11-30 from a separate `vendor_transparency{}` block: one shape, one writer (`scripts/set-capabilities.py`). `biometric_engine`: `yes` = own engine (an iBeta or other lab letter in the vendor's own name) or a named supplier, `no` = supplier not named, `not_disclosed` = nothing found.
 - `certifications[]`: `program` values `etsi_119461`, `qtsp_eu`, `uk_dvs`, `pvid`, `accs_29003`, `status: confirmed` only after we open the register entry or certificate.
 - `category_scores.e-kyc{ score, breakdown[], methodology: ekyc-1.0, scored }`, written by `scripts/rescore-ekyc.mjs --write`, never by hand.
 - Category file `e-kyc.yml`: `score_source: category`, `score_label: eKYC score`, `rubric: rubricEkyc`, `methodology_label: eKYC 1.0`, `methodology_anchor: '#ekyc'`.
 
-Data gaps on 30 Nov 2026 in the 10 ranked records: no record holds eID schemes, QES or vendor transparency as structured fields; `audit_trail` and `risk_scoring` are confirmed for Sumsub only; trust framework and QTSP entries in `certifications[]` are partly vendor-stated (IDnow ETSI TS 119 461 and PVID, Fourthline QTSP). Ondato's ranking card already says its liveness comes from an unnamed supplier.
+Data gaps on 30 Nov 2026 in the 10 ranked records, before the data batch: no record holds eID schemes, QES or vendor transparency as structured fields; `audit_trail` and `risk_scoring` are confirmed for Sumsub only; trust framework and QTSP entries in `certifications[]` are partly vendor-stated (IDnow ETSI TS 119 461 and PVID, Fourthline QTSP). Ondato's ranking card already says its liveness comes from an unnamed supplier.
 
 ## Rollout
 

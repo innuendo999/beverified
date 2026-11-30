@@ -97,6 +97,18 @@ Same shape as the other capabilities: `{status, note, source, checked}`; `status
 | custom_models, data_orchestration | integration and openness |
 | fraud_pricing | `status`: `published_list`, `entry_plan`, `model` or `quote`, for the fraud product |
 
+### eKYC keys in `capabilities{}` (eKYC 1.0, added 2026-11-30)
+
+Same shape: `{status, note, source, checked}`. Written with `python3 scripts/set-capabilities.py scripts/ekyc-data/<batch>.json`; scored by `scripts/rescore-ekyc.mjs` (`docs/scoring-ekyc.md`). `risk_scoring` and `audit_trail` (already in the AML table) feed the CDD criterion; `partial` and `beta` earn nothing.
+
+| Key | Meaning |
+|---|---|
+| eid | national or bank eID accepted in the onboarding flow. Extra fields: `schemes[]` (names as the vendor gives them), `wallet`: `live`, `pilot` or `none` (none = no live integration or published pilot found; omitted = not checked) |
+| qes | qualified electronic signature in the flow. Extra field `qtsp`: the QTSP's name when the vendor names it (own or partner). Authenticating a user who already holds a QES is `not_disclosed`, not `yes` |
+| subprocessors | `yes` = public sub-processor list |
+| biometric_engine | `yes` = own liveness or face engine (lab letter in the vendor's own name) or a named supplier; `no` = supplier not named; `not_disclosed` = nothing found |
+| status_page | `yes` = public status page; uptime history noted when shown |
+
 ## Category `segments` (added 2026-10-23)
 
 `segments: [{segment, slug, reason}]` in `src/_data/categories/<slug>.yml` renders the "Best pick by use case" table (heading override: `segments_heading`). `reason` = one plain sentence built only from facts in that provider's record; the review link carries the sources.

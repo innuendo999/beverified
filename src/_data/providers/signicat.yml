@@ -247,6 +247,41 @@ capabilities:
     status: not_disclosed
     note: "not found in public docs"
     checked: '2026-11'
+  eid:
+    status: 'yes'
+    note: 35 European eID schemes through one integration; EUDI Wallet acceptance announced, not yet live
+    source: 28
+    checked: '2026-11-30'
+    schemes: [BankID Sweden, BankID Norway, MitID, FTN, Freja eID, Mobiilivarmenne]
+  qes:
+    status: 'yes'
+    note: 'own QTSP: Signicat S.L.U. on the Spanish Trusted List for qualified e-signature certificates'
+    source: 32
+    checked: '2026-11-30'
+    qtsp: Signicat S.L.U.
+  subprocessors:
+    status: 'yes'
+    note: public sub-processor list, effective 1 Jul 2026
+    source: 29
+    checked: '2026-11-30'
+  biometric_engine:
+    status: 'not_disclosed'
+    note: engine behind the biometric flow not named
+    checked: '2026-11-30'
+  status_page:
+    status: 'yes'
+    note: public status page with components per product and incident history
+    source: 33
+    checked: '2026-11-30'
+  risk_scoring:
+    status: 'yes'
+    note: InstantKYC risk scoring stops onboarding on high-risk indicators
+    source: 30
+    checked: '2026-11-30'
+  audit_trail:
+    status: 'not_disclosed'
+    note: no exportable per-customer audit trail described
+    checked: '2026-11-30'
 integration:
   checked: '2026-11'
   docs_public:
@@ -307,9 +342,9 @@ certifications:
   source: 26
 - name: eIDAS Qualified Trust Service Provider
   program: other
-  what: Qualified trust services
-  status: vendor_stated
-  source: 5
+  what: 'Signicat S.L.U. on the Spanish Trusted List (qualified e-signature certificates); Signicat AS on the Norwegian list (qualified time stamps) (checked 30 Nov 2026)'
+  status: confirmed
+  source: 32
 - name: SOC 2
   program: soc2
   what: Security controls report (Type 2 stated for 2019)
@@ -477,6 +512,30 @@ sources:
 - title: "Signicat partners with TrueBiz (21 May 2026)"
   publisher: TrueBiz
   url: https://truebiz.io/blog/signicat-truebiz-partnership
+  accessed: '2026-11'
+- title: Signicat eID Hub
+  publisher: Signicat
+  url: https://www.signicat.com/products/identity-proofing/eid-hub
+  accessed: '2026-11'
+- title: Sub-processors v3.0
+  publisher: Signicat
+  url: https://developer.signicat.com/terms/agreements/appendix-9-sub-processors/version-3.0.html
+  accessed: '2026-11'
+- title: Signicat introduces InstantKYC and InstantKYB
+  publisher: Finextra (Signicat press release)
+  url: https://www.finextra.com/pressarticle/100438/signicat-introduces-instantkyc-and-instantkyb-for-smooth-onboarding
+  accessed: '2026-11'
+- title: Identomat becomes eIDAS certified
+  publisher: Biometric Update
+  url: https://www.biometricupdate.com/202411/identomat-becomes-eidas-certified
+  accessed: '2026-11'
+- title: 'EU Trusted List browser: ES'
+  publisher: European Commission (eIDAS Dashboard)
+  url: https://eidas.ec.europa.eu/efda/trust-services/browse/eidas/tls/tl/ES
+  accessed: '2026-11'
+- title: 'Signicat Status'
+  publisher: Signicat
+  url: https://status.signicat.com/
   accessed: '2026-11'
 entity:
   wikidata: null

@@ -561,6 +561,33 @@ capabilities:
     status: model
     note: fraud modules priced in plans; figures for fraud not published
     checked: '2026-11-27'
+  eid:
+    status: 'yes'
+    note: Nordic eID bundle (Swedish BankID, MitID, Norwegian BankID, FTN, Sep 2026); German eID through AUTHADA per the sub-processor list
+    source: 37
+    checked: '2026-11-30'
+    schemes: [BankID Sweden, MitID, BankID Norway, FTN, German eID]
+    wallet: none
+  qes:
+    status: 'yes'
+    note: QES Verification with document signing by a QTSP; QTSP not named
+    source: 50
+    checked: '2026-11-30'
+  subprocessors:
+    status: 'yes'
+    note: public sub-processor list (docs, noindex); no third-party face or liveness vendor listed
+    source: 46
+    checked: '2026-11-30'
+  biometric_engine:
+    status: 'yes'
+    note: 'own engine: iBeta liveness letter in Sumsub''s name'
+    source: 6
+    checked: '2026-11-30'
+  status_page:
+    status: 'yes'
+    note: public status page
+    source: 51
+    checked: '2026-11-30'
 integration:
   checked: '2026-11'
   docs_public:
@@ -947,6 +974,14 @@ sources:
 - title: AML transaction monitoring
   publisher: Sumsub
   url: https://sumsub.com/aml-transaction-monitoring/
+  accessed: '2026-11'
+- title: Qualified Electronic Signature (QES) Verification
+  publisher: Sumsub
+  url: https://docs.sumsub.com/docs/qualified-electronic-signature-qes-verification
+  accessed: '2026-11'
+- title: Sumsub status page
+  publisher: Sumsub
+  url: https://status.sumsub.com/
   accessed: '2026-11'
 entity:
   wikidata: null
