@@ -1,0 +1,1090 @@
+# AML Fines Tracker data: one record per regulator document (docs/aml-fines.md).
+# Hand-written fields only. Machine fields (sha256, pages, archive copy, link status,
+# excerpt check, FX rates) live in src/_data/enforcementDocs.json, written by
+# scripts/enforcement/fetch.mjs in GitHub Actions. Never type a USD conversion here.
+#
+# date_basis: signed (the date on the signature page) | published (the regulator's list
+#   or release date, used when the document leaves the signature date blank)
+# firm_type: bank | broker | msb | emi | payment | neobank | vasp | card | casino | individual | other
+# action: penalty | settlement | restriction | licence_revoked | cease_and_desist | order_no_penalty | formal_agreement
+# position: admitted | neither_admit_nor_deny | contested | not_stated
+# failures: keys of the taxonomy in docs/aml-fines.md, section 5.1
+# findings[].level: order | press_notice | media
+# findings[].excerpt: verbatim text from the document. Full sentences only from US federal
+#   documents (FinCEN, OFAC, OCC, Fed, FDIC); under 15 words for every other source.
+#   fetch.mjs checks that each excerpt appears in the document text.
+# earlier: earlier actions the document itself refers to (id of an entry here, or an
+#   object for actions before 2025 or by regulators we do not track).
+# verified: date the entry was last checked against the document itself.
+# ranking_keys: computed from failures (src/_lib/enforcement.js); set ranking_override with a note only when needed.
+# repeat: true only when the document says the conduct continued after an earlier action
+#   on the same failure (e.g. FinCEN calling a firm a recidivist).
+# credits: amounts the regulator credits against its penalty for other regulators' penalties.
+# parallel: other regulators' actions on the same conduct named in the document.
+# status_note: what happened to the action later (e.g. terminated by the regulator), with the source.
+# parallel_note: a parallel action known from the regulator's release rather than the document.
+# requirements: what the order makes the firm do (lookbacks, programme fixes), with pins.
+#   Used mainly for non-monetary orders; an entry needs findings or requirements.
+checked: '2026-11-26'
+items:
+
+- id: fincen-2026-03
+  case_id: bank-of-america-2026-10
+  firm: Bank of America, N.A.
+  firm_group: Bank of America
+  firm_type: bank
+  country: US
+  regulator: fincen
+  date: '2026-10-13'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 1200000000, currency: USD, pin: 'p. 67'}
+  credits:
+  - {regulator: OCC, value: 750000000, currency: USD, pin: 'p. 68'}
+  amount_payable: {value: 450000000, currency: USD, pin: 'p. 68'}
+  failures: [aml_programme, monitoring, sar, correspondent_cdd, cdd]
+  position: admitted
+  position_pin: '§ VII, p. 87'
+  conduct_period: {from: '2018-01', to: '2025-07', pin: '§ II, p. 4'}
+  document:
+    title: Consent Order Imposing Civil Money Penalty
+    type: consent_order
+    number: '2026-03'
+    url: https://www.fincen.gov/system/files/2026-10/BoA-Consent-Order-Execution-Final.pdf
+  findings:
+  - text: Bank of America missed or delayed the detection and reporting of over $5 billion of suspicious activity.
+    pin: '§ II.D, pp. 6-7'
+    excerpt: missed and delayed detection and reporting by Bank of America of over $5 billion of suspicious activity
+    level: order
+  - text: A 2024 lookback found nearly 8,900 suspicious activity reports that should have been filed, on activity of nearly $4 billion.
+    pin: '§ II.D.1.c, p. 14'
+    excerpt: failed to identify and file nearly 8,900 SARs, with transaction activity totaling nearly $4 billion
+    level: order
+  - text: The bank did not report suspicious money order deposits of over $600 million.
+    pin: '§ II.D.3, p. 28'
+    excerpt: failing to report suspicious money order deposits totaling over $600 million
+    level: order
+  - text: Its customer due diligence processes did not meet the bank's AML program obligations.
+    pin: '§ II.D.3, p. 31'
+    level: order
+  - text: FinCEN found violations of the AML program, correspondent account due diligence and suspicious activity reporting rules.
+    pin: '§ III, p. 61'
+    level: order
+  earlier:
+  - {regulator: OCC, date: '2024-12', title: Cease and Desist Order on BSA deficiencies, pin: '§ II.D.1.c, p. 14'}
+  repeat: false
+  repeat_note: The OCC order of December 2024 falls inside the conduct period, so FinCEN does not describe the bank as a repeat offender. FinCEN states the bank has no prior enforcement history with FinCEN (p. 64).
+  parallel:
+  - {regulator: OCC, value: 750000000, currency: USD, pin: 'p. 67'}
+  - {regulator: OFAC, pin: 'p. 67'}
+  news: /news/aml-fines-q3-2026-bank-of-america-ubs-fca/
+  verified: '2026-11-26'
+  corrections: []
+
+- id: ofac-2026-10-13-bank-of-america
+  case_id: bank-of-america-2026-10
+  firm: Bank of America, N.A.
+  firm_group: Bank of America
+  firm_type: bank
+  country: US
+  regulator: ofac
+  date: '2026-10-13'
+  date_basis: published
+  action: settlement
+  monetary: true
+  amount: {value: 11662930, currency: USD, pin: 'p. 1'}
+  failures: [sanctions]
+  position: not_stated
+  conduct_period: {from: '2021-09', to: '2025-04'}
+  sanctions: {apparent_violations: 475, egregious: false, self_disclosed: 62, programs: [Russia, Belarus, Iran, Burma, Somalia, Narcotics, Global terrorism]}
+  document:
+    title: Enforcement Release
+    type: enforcement_release
+    url: https://ofac.treasury.gov/media/937231/download?inline
+  findings:
+  - text: Bank of America settled 475 apparent violations of OFAC sanctions programs for $11,662,930.
+    pin: 'p. 1'
+    excerpt: has agreed to pay $11,662,930 to settle its potential civil liability for 475 apparent violations of OFAC sanctions programs
+    level: order
+  - text: The bank processed 403 transactions worth $14,340,100 involving blocked banks between February 2022 and March 2025.
+    pin: 'p. 3'
+    excerpt: Ultimately, Bank of America processed 403 transactions totaling $14,340,100 between February 2022 and March 2025
+    level: order
+  - text: A design flaw in the bank's alert prioritization logic affected how sanctions alerts were ranked.
+    pin: 'p. 3'
+    excerpt: Due to a design flaw in its alert prioritization logic
+    level: order
+  - text: Human error at a third-party vendor delayed sanctions watchlist updates between May and June 2023.
+    pin: 'p. 4'
+    level: order
+  - text: OFAC found the case non-egregious; 62 of the apparent violations were voluntarily self-disclosed.
+    pin: 'p. 5'
+    excerpt: the Apparent Violations constitute a non-egregious case.
+    level: order
+  earlier: []
+  repeat: false
+  news: /news/aml-fines-q3-2026-bank-of-america-ubs-fca/
+  verified: '2026-11-26'
+  corrections: []
+
+- id: nydfs-2026-10-15-seb
+  case_id: seb-2026-10
+  firm: Skandinaviska Enskilda Banken AB and its New York Branch
+  firm_group: SEB
+  firm_type: bank
+  country: SE
+  regulator: nydfs
+  date: '2026-10-15'
+  date_basis: signed
+  action: penalty
+  monetary: true
+  amount: {value: 33000000, currency: USD, pin: '¶ 65'}
+  failures: [cdd, edd, correspondent_cdd, monitoring, sanctions]
+  position: not_stated
+  position_note: The order has no admission clause. It records that SEB acknowledged fault in its 2008 to 2015 SAR filing practices in a 2018 internal audit report (¶ 61).
+  conduct_period: {from: '2015', to: '2019', pin: '¶ 10'}
+  document:
+    title: Consent Order
+    type: consent_order
+    url: https://www.dfs.ny.gov/industry-guidance/enforcement-discipline/ea20261015-order-skandinaviska-enskilda-banken-ab
+  findings:
+  - text: SEB did not carry out adequate due diligence on non-resident accounts, correspondent banks and RMA relationships, in breach of 3 NYCRR 116.2.
+    pin: '¶ 63'
+    level: order
+  - text: Its transaction monitoring system was inadequate, in breach of 3 NYCRR 504.3.
+    pin: '¶ 64'
+    level: order
+  - text: SEB Estonia did not follow its own onboarding process for private clients who needed enhanced due diligence.
+    pin: '¶ 13'
+    excerpt: failed to follow its own onboarding processes for private enhanced due diligence clients
+    level: order
+  - text: The monitoring system used in the Baltic subsidiaries did not identify suspicious transactions effectively.
+    pin: '¶ 51'
+    excerpt: FCRM failed to effectively identify suspicious transactions.
+    level: order
+  - text: When the sanctions screening system was down, payments went through without screening against sanctions lists.
+    pin: '¶ 58'
+    excerpt: payments are processed without screening against sanction lists
+    level: order
+  earlier:
+  - {regulator: Swedish FSA, date: '2019-2020', title: AML findings and fines on SEB and its Baltic subsidiaries, pin: preamble}
+  - {regulator: Estonian FSA, date: '2019-2020', title: AML findings and fines, pin: preamble}
+  - {regulator: Latvian FCMC, date: '2019-2020', title: AML findings and fines, pin: preamble}
+  repeat: false
+  repeat_note: The earlier Swedish, Estonian and Latvian actions concern the same period of conduct (2015 to 2019), not conduct after them.
+  verified: '2026-11-26'
+  corrections: []
+
+- id: fincen-2026-02
+  case_id: ubs-financial-services-2026-08
+  firm: UBS Financial Services Inc.
+  firm_group: UBS
+  firm_type: broker
+  country: US
+  regulator: fincen
+  date: '2026-08-03'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 125000000, currency: USD, pin: 'p. 36'}
+  credits:
+  - {regulator: 'CFTC, SEC and FINRA', value: 48000000, currency: USD, pin: 'pp. 36-37'}
+  amount_payable: {value: 62000000, currency: USD, pin: 'p. 37'}
+  payment_note: A further $15 million is due to FinCEN by 31 May 2028 unless FinCEN waives it (p. 37).
+  failures: [aml_programme, monitoring, sar, remediation]
+  position: admitted
+  position_pin: '§ VII, p. 46'
+  conduct_period: {from: '2019-01', to: '2023-06', pin: '§ II, p. 3'}
+  document:
+    title: Consent Order Imposing Civil Money Penalty
+    type: consent_order
+    number: '2026-02'
+    url: https://www.fincen.gov/system/files/2026-07/UBS-Consent-Order.pdf
+  findings:
+  - text: For more than four years UBS Financial Services did not properly monitor over 61,500 foreign currency wires worth over $10.5 billion.
+    pin: 'p. 8'
+    excerpt: For more than four years, UBSFS failed to appropriately monitor more than 61,500 foreign currency wires
+    level: order
+  - text: More than 5% of foreign currency wires were left out of the automated monitoring system altogether.
+    pin: 'p. 17'
+    excerpt: more than five percent of foreign currency wires were completely excluded from the automated monitoring system
+    level: order
+  - text: FinCEN identified hundreds of suspicious transactions with no timely and accurate suspicious activity report.
+    pin: 'p. 28'
+    excerpt: FinCEN has identified hundreds of suspicious transactions for which UBSFS failed to timely and accurately file a SAR
+    level: order
+  - text: The firm did not maintain an AML program meeting the minimum requirements of the Bank Secrecy Act.
+    pin: '§ III, p. 31'
+    excerpt: UBSFS willfully failed to implement and maintain an AML program that met the minimum requirements of the BSA
+    level: order
+  - text: FinCEN calls the firm a recidivist because the same violations continued after its 2018 consent order.
+    pin: 'p. 34'
+    excerpt: These failures were that of a recidivist, which allowed UBSFS to continue the same BSA violations
+    level: order
+  earlier:
+  - {regulator: FinCEN, date: '2018-12-11', title: Consent Order with a $14.5 million civil money penalty, amount: {value: 14500000, currency: USD}, pin: 'p. 5'}
+  repeat: true
+  parallel:
+  - {regulator: FINRA, value: 20000000, currency: USD, pin: 'p. 36'}
+  - {regulator: SEC, value: 20000000, currency: USD, pin: 'p. 36'}
+  - {regulator: CFTC, value: 8000000, currency: USD, pin: 'p. 36'}
+  news: /news/aml-fines-q3-2026-bank-of-america-ubs-fca/
+  verified: '2026-11-26'
+  corrections: []
+
+- id: ofac-2026-03-17-tradestation
+  case_id: tradestation-2026-03
+  firm: TradeStation Securities, Inc.
+  firm_group: TradeStation
+  firm_type: broker
+  country: US
+  regulator: ofac
+  date: '2026-03-17'
+  date_basis: published
+  action: settlement
+  monetary: true
+  amount: {value: 1110661, currency: USD, pin: 'p. 4'}
+  failures: [sanctions]
+  position: not_stated
+  conduct_period: {from: '2021-06', to: '2022-06'}
+  sanctions: {apparent_violations: 481, egregious: false, self_disclosed: all, programs: [Iran (ITSR), Syria (SySR), Ukraine and Russia (URSR)]}
+  document:
+    title: Enforcement Release
+    type: enforcement_release
+    url: https://ofac.treasury.gov/media/935351/download?inline
+  findings:
+  - text: A flaw left the second tier of TradeStation's IP geo-blocking ineffective for users of its mobile platform.
+    pin: 'p. 3'
+    excerpt: ineffective for users of its mobile platform
+    level: order
+  - text: After a software update the first tier of geo-blocking was left effectively disabled.
+    pin: 'p. 3'
+    excerpt: This left TradeStation's first-tier geo-blocking controls effectively disabled
+    level: order
+  - text: The firm had no effective way to test that its geo-blocking controls worked.
+    pin: 'p. 3'
+    excerpt: TradeStation had no effective testing mechanism
+    level: order
+  - text: Daily OFAC alerts lapsed for over eight months because an employee did not renew a subscription.
+    pin: 'p. 4'
+    excerpt: This employee failed to renew the subscription
+    level: order
+  - text: OFAC found the case non-egregious and the apparent violations voluntarily self-disclosed.
+    pin: 'p. 4'
+    excerpt: OFAC determined that TradeStation self-disclosed the Apparent Violations
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-11-26'
+  corrections: []
+
+- id: fincen-2026-01
+  case_id: canaccord-genuity-2026-03
+  firm: Canaccord Genuity LLC
+  firm_group: Canaccord Genuity
+  firm_type: broker
+  country: US
+  regulator: fincen
+  date: '2026-03-06'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 80000000, currency: USD, pin: '§ V, p. 44'}
+  credits:
+  - {regulator: SEC, value: 20000000, currency: USD, pin: '§ V, p. 44'}
+  - {regulator: FINRA, value: 20000000, currency: USD, pin: '§ V, p. 44'}
+  amount_payable: {value: 35000000, currency: USD, pin: '§ V, p. 44'}
+  payment_note: A further $5 million is suspended while the firm meets the order's undertaking (§ V, p. 44).
+  failures: [aml_programme, sar, correspondent_cdd]
+  position: admitted
+  position_pin: '§ VII, p. 46'
+  conduct_period: {from: '2018-03', to: '2024-06', pin: '§ II, p. 6'}
+  document:
+    title: Consent Order Imposing Civil Money Penalty
+    type: consent_order
+    number: '2026-01'
+    url: https://www.fincen.gov/system/files/2026-03/Canaccord-Consent-Order-No-2026-01.pdf
+  findings:
+  - text: Canaccord Genuity did not maintain an AML program meeting the minimum requirements of the Bank Secrecy Act.
+    pin: '§ III, p. 39'
+    excerpt: willfully failed to implement and maintain an AML program that met the minimum requirements of the BSA
+    level: order
+  - text: The firm did not report suspicious transactions to FinCEN accurately and on time.
+    pin: '§ III, p. 39'
+    excerpt: willfully failed to accurately and timely report suspicious transactions to FinCEN
+    level: order
+  - text: The firm did not carry out due diligence on correspondent accounts.
+    pin: '§ III, p. 39'
+    excerpt: willfully failed to conduct due diligence on correspondent accounts
+    level: order
+  - text: FinCEN notes the firm had no AML-related enforcement history before this order.
+    pin: '§ IV, pp. 41-42'
+    excerpt: no AML-related enforcement history
+    level: order
+  earlier: []
+  repeat: false
+  parallel:
+  - {regulator: FINRA, value: 20000000, currency: USD, pin: '§ IV, p. 43'}
+  - {regulator: SEC, value: 20000000, currency: USD, pin: '§ IV, p. 43'}
+  verified: '2026-11-26'
+  corrections: []
+
+- id: occ-aa-enf-2026-41
+  case_id: bank-of-america-2026-10
+  firm: Bank of America, N.A.
+  firm_group: Bank of America
+  firm_type: bank
+  country: US
+  regulator: occ
+  date: '2026-10-13'
+  date_basis: signed
+  action: penalty
+  monetary: true
+  amount: {value: 750000000, currency: USD, pin: 'Art. III(1), p. 6'}
+  failures: [aml_programme, sar, correspondent_cdd, travel_rule]
+  ranking_override: [aml, aml/banks]
+  ranking_override_note: The Travel Rule finding here is the wire transfer rule for banks (31 CFR 1010.410(f)), not the crypto Travel Rule, so the entry does not link to the Travel Rule ranking.
+  position: neither_admit_nor_deny
+  position_pin: 'Art. II, p. 2'
+  document:
+    title: Consent Order for the Assessment of a Civil Money Penalty
+    type: consent_order
+    number: AA-ENF-2026-41
+    url: https://www.occ.gov/static/enforcement-actions/eaAA-ENF-2026-41.pdf
+  findings:
+  - text: The OCC found that Bank of America did not run a BSA/AML compliance program suited to its size.
+    pin: 'Art. II(2), p. 3'
+    excerpt: the OCC found that the Bank failed to implement a BSA/AML compliance program appropriate for its size
+    level: order
+  - text: The bank received written reports showing it was failing to file suspicious activity reports.
+    pin: 'Art. II(3), p. 3'
+    excerpt: received written reports showing that the Bank was failing to file suspicious activity reports
+    level: order
+  - text: It had no effective due diligence program for its foreign branches.
+    pin: 'Art. II(12), p. 5'
+    excerpt: failed to establish an effective due diligence program for its foreign branches
+    level: order
+  - text: Outgoing wires carried inaccurate names for the sender, in breach of the wire transfer Travel Rule (31 CFR 1010.410(f)).
+    pin: 'Art. II(13), p. 5'
+    excerpt: sent wires with inaccurate transmittor name information in outgoing wire transfers
+    level: order
+  earlier:
+  - {regulator: OCC, date: '2024-12-23', title: Cease and desist order AA-ENF-2024-56 for violations of 12 CFR 21.11 and 21.21, pin: 'p. 1'}
+  repeat: false
+  repeat_note: The order refers to the December 2024 cease and desist order but does not say the conduct continued after it.
+  verified: '2026-11-26'
+  corrections: []
+
+- id: occ-aa-enf-2026-47
+  case_id: american-express-2026-10
+  firm: American Express National Bank
+  firm_group: American Express
+  firm_type: bank
+  country: US
+  regulator: occ
+  date: '2026-10-08'
+  date_basis: signed
+  action: penalty
+  monetary: true
+  amount: {value: 350000000, currency: USD, pin: 'Art. III(1), p. 5'}
+  failures: [aml_programme, sar, cdd]
+  position: neither_admit_nor_deny
+  position_pin: 'Art. II, p. 2'
+  conduct_period: {from: '2014-06', to: '2025-05', pin: 'Art. II(3), p. 4'}
+  document:
+    title: Consent Order for the Assessment of a Civil Money Penalty
+    type: consent_order
+    number: AA-ENF-2026-47
+    url: https://www.occ.gov/static/enforcement-actions/eaAA-ENF-2026-47.pdf
+  findings:
+  - text: American Express National Bank did not establish and maintain a reasonably designed BSA/AML compliance program.
+    pin: 'Art. II(1)-(2), p. 2'
+    excerpt: However, the Bank has not established and maintained a reasonably designed BSA/AML compliance program.
+    level: order
+  - text: Weak controls around suspicious activity reports led to late, missed or incomplete reports.
+    pin: 'Art. II(2)(d), p. 3'
+    excerpt: Weaknesses in the Bank's controls surrounding SARs were significant and resulted in untimely, missed, or incomplete SARs
+    level: order
+  - text: The bank had no effective framework for ongoing customer due diligence.
+    pin: 'Art. II(2)(b), p. 3'
+    excerpt: The Bank failed to establish and maintain an effective framework to conduct ongoing CDD
+    level: order
+  - text: Its customer identification procedures had substantial gaps.
+    pin: 'Art. II(2)(c), p. 3'
+    excerpt: The Bank's CIP procedures had substantial gaps
+    level: order
+  - text: Between about June 2014 and May 2025 the bank processed roughly $13 billion of suspected trade-based money laundering activity.
+    pin: 'Art. II(3), p. 4'
+    level: order
+  earlier: []
+  repeat: false
+  parallel_note: The OCC's release (NR 2026-87, 8 Oct 2026) says the Federal Reserve Board issued a cease and desist order against American Express Company and American Express Travel Related Services Company at the same time.
+  verified: '2026-11-26'
+  corrections: []
+
+- id: occ-aa-enf-2026-46
+  case_id: american-express-2026-10
+  firm: American Express National Bank
+  firm_group: American Express
+  firm_type: bank
+  country: US
+  regulator: occ
+  date: '2026-10-08'
+  date_basis: signed
+  action: cease_and_desist
+  monetary: false
+  failures: [aml_programme, risk_assessment, cdd, edd, monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: 'Art. II, p. 2'
+  document:
+    title: Consent Order
+    type: consent_order
+    number: AA-ENF-2026-46
+    url: https://www.occ.gov/static/enforcement-actions/eaAA-ENF-2026-46.pdf
+  findings: []
+  requirements:
+  - text: Build a BSA/AML risk assessment, refresh it at least every 12 months and have it tested independently each year.
+    pin: 'Art. V, pp. 7-10'
+  - text: Adopt a customer due diligence program covering risk ratings, enhanced due diligence and customer identification.
+    pin: 'Art. VI, pp. 10-12'
+  - text: Run a suspicious activity review program with monitoring thresholds and timely, complete reports.
+    pin: 'Art. VIII, pp. 13-16'
+  - text: Hire an independent consultant for a look-back of suspicious activity reporting.
+    pin: 'Art. IX, pp. 16-18'
+  earlier: []
+  repeat: false
+  verified: '2026-11-26'
+  corrections: []
+
+- id: occ-aa-enf-2026-29
+  case_id: united-texas-bank-2026-06
+  firm: United Texas Bank, N.A.
+  firm_group: United Texas Bank
+  firm_type: bank
+  country: US
+  regulator: occ
+  date: '2026-06-16'
+  date_basis: signed
+  action: cease_and_desist
+  monetary: false
+  failures: [aml_programme, cdd, monitoring, sar, sanctions]
+  position: not_stated
+  position_note: The order has no admission or denial clause; the bank consents and waives its hearing and review rights (Art. IX, p. 10).
+  document:
+    title: Consent Order
+    type: consent_order
+    number: AA-ENF-2026-29
+    url: https://www.occ.gov/static/enforcement-actions/eaAA-ENF-2026-29.pdf
+  findings:
+  - text: The OCC found significant deficiencies in the bank's BSA/AML risk management and compliance with applicable laws.
+    pin: 'p. 1'
+    level: order
+  requirements:
+  - text: Revise the BSA/AML program, including the risk assessment, independent testing, a qualified compliance officer and training.
+    pin: 'Art. IV, pp. 4-5'
+  - text: Strengthen customer due diligence, fix deficient customer files and risk-rate customers.
+    pin: 'Art. V, pp. 6-7'
+  - text: Improve suspicious activity monitoring, alert handling and reporting.
+    pin: 'Art. VI, pp. 7-9'
+  - text: Improve OFAC sanctions screening, risk assessment, training and policies.
+    pin: 'Art. VII, p. 9'
+  earlier:
+  - {regulator: Federal Reserve Bank of Dallas and Texas Department of Banking, date: '2024-08-29', title: Cease and desist order (Docket 24-021-B-SM), pin: 'p. 1'}
+  repeat: false
+  repeat_note: The OCC order replaces the 2024 order after the bank converted to a national bank (OCC Corporate Decision 1375); it does not find conduct continuing after that order.
+  verified: '2026-11-26'
+  corrections: []
+
+- id: occ-aa-enf-2025-21
+  case_id: community-federal-savings-bank-2026-04
+  firm: Community Federal Savings Bank
+  firm_group: Community Federal Savings Bank
+  firm_type: bank
+  country: US
+  regulator: occ
+  date: '2026-04-24'
+  date_basis: signed
+  action: order_no_penalty
+  monetary: false
+  failures: [aml_programme, monitoring, cdd, sar, records]
+  position: neither_admit_nor_deny
+  position_pin: 'Art. II, p. 2'
+  document:
+    title: Consent Order
+    type: consent_order
+    number: AA-ENF-2025-21
+    url: https://www.occ.gov/static/enforcement-actions/eaAA-ENF-2025-21.pdf
+  findings:
+  - text: The bank's BSA/AML program did not keep pace with the growth of its payment processing business, including cross-border activity.
+    pin: 'Art. II, pp. 2-4'
+    level: order
+  - text: Monitoring alerts were closed automatically, customer due diligence was ineffective and independent testing was weak.
+    pin: 'Art. II, pp. 2-4'
+    level: order
+  - text: The OCC found violations of the BSA/AML program rule, the suspicious activity reporting rule and the 314(a) information sharing rule.
+    pin: 'Art. II, p. 4'
+    excerpt: resulted in a BSA/AML Program violation under 12 C.F.R. § 21.21
+    level: order
+  - text: The OCC says the findings are largely unrelated to customers involved in digital asset activity.
+    pin: 'p. 1'
+    excerpt: largely unrelated to customers involved in digital assets activities
+    level: order
+  requirements:
+  - text: Commission an end-to-end third-party assessment of the BSA/AML program.
+    pin: 'Art. V, pp. 6-7'
+  - text: Hire an independent consultant for a look-back of suspicious activity reporting.
+    pin: 'Art. VIII, pp. 10-12'
+  earlier: []
+  repeat: false
+  verified: '2026-11-26'
+  corrections: []
+
+- id: fincen-2025-02
+  case_id: paxful-2025-12
+  firm: Paxful, Inc. and Paxful USA, Inc.
+  firm_group: Paxful
+  firm_type: vasp
+  firm_desc: Peer-to-peer virtual currency marketplace with a hosted wallet, treated by FinCEN as a money services business
+  country: US
+  regulator: fincen
+  date: '2025-12-09'
+  date_basis: signed
+  action: penalty
+  monetary: true
+  amount: {value: 3500000, currency: USD, pin: '§ V.B, p. 25'}
+  credits:
+  - {regulator: DOJ, value: 1750000, currency: USD, pin: '§ V.B, p. 25'}
+  amount_payable: {value: 1750000, currency: USD, pin: '§ V.B, p. 25'}
+  failures: [registration, aml_programme, sar, crypto_controls]
+  position: admitted
+  position_pin: '§ VI, p. 25'
+  conduct_period: {from: '2015-02', to: '2023-04', pin: '§ II, p. 5'}
+  document:
+    title: Consent Order Imposing Civil Money Penalty
+    type: consent_order
+    number: '2025-02'
+    url: https://www.fincen.gov/system/files/2025-12/PaxfulConsentOrder.pdf
+  findings:
+  - text: FinCEN imposed a civil money penalty of $3.5 million, half of it credited against Paxful's payment to the Department of Justice.
+    pin: '§ V.B, p. 25'
+    excerpt: FinCEN has determined to impose a Civil Money Penalty of $3.5 million in this matter.
+    level: order
+  - text: Paxful operated without registering with FinCEN as a money services business.
+    pin: '§ III, p. 20'
+    excerpt: Paxful willfully failed to register as an MSB with FinCEN
+    level: order
+  - text: It did not develop and maintain an effective AML program or report suspicious transactions accurately and on time.
+    pin: '§ III, p. 20'
+    excerpt: failed to develop, implement, and maintain an effective AML program
+    level: order
+  - text: Paxful processed over 4 million transactions worth over $24 million involving Backpage without filing a suspicious activity report.
+    pin: '§ II.D.1.i, p. 9'
+    excerpt: Paxful processed over 4 million transactions involving Backpage valued at over $24 million.
+    level: order
+  - text: The Black Axe fraud network moved over $620 million through Paxful in bitcoin, gift cards and wires.
+    pin: '§ II.D.6, p. 19'
+    excerpt: Black Axe conducted over $620 million in transfers via bitcoin, gift cards, and wire transmissions through Paxful.
+    level: order
+  - text: Paxful addresses dealt with 16 virtual asset service providers operating from Iran and Venezuela.
+    pin: '§ II.E.5, pp. 18-19'
+    excerpt: Paxful addresses interacted with 16 virtual asset service providers
+    level: order
+  earlier: []
+  repeat: false
+  parallel_note: Paxful agreed to pay $4 million to the Department of Justice in a separate, parallel investigation (§ IV.10, p. 23). DOJ resolutions are not recorded in the tracker.
+  verified: '2026-11-26'
+  corrections: []
+
+- id: ofac-2025-12-16-exodus
+  case_id: exodus-2025-12
+  firm: Exodus Movement, Inc.
+  firm_group: Exodus
+  firm_type: other
+  firm_desc: Fintech company offering free digital asset wallet software, earning fees when users trade through third-party exchanges
+  country: US
+  regulator: ofac
+  date: '2025-12-16'
+  date_basis: published
+  action: settlement
+  monetary: true
+  amount: {value: 3103360, currency: USD, pin: 'p. 1'}
+  failures: [sanctions, crypto_controls]
+  position: not_stated
+  conduct_period: {from: '2017-10', to: '2019-01', pin: 'p. 2'}
+  sanctions: {apparent_violations: 254, egregious: partial, egregious_count: 12, self_disclosed: none, programs: [Iran (ITSR)]}
+  document:
+    title: Enforcement Release
+    type: enforcement_release
+    url: https://ofac.treasury.gov/media/934831/download?inline
+  findings:
+  - text: Exodus settled 254 apparent violations of Iran sanctions for $3,103,360; OFAC found 12 of them egregious.
+    pin: 'p. 1'
+    excerpt: has agreed to pay $3,103,360 to settle its potential civil liability for 254 apparent violations
+    level: order
+  - text: Apart from its terms of use, Exodus had no meaningful way to stop its wallet being used in sanctioned jurisdictions.
+    pin: 'p. 3'
+    excerpt: did not provide any other meaningful mechanism to prevent the use of Exodus Wallet in sanctioned jurisdictions
+    level: order
+  - text: It had no effective compliance program to screen users for sanctioned jurisdictions.
+    pin: 'p. 3'
+    excerpt: Exodus failed to employ an effective compliance program to screen such users for sanctioned jurisdictions
+    level: order
+  - text: Employees were not told about or trained on the sanctions prohibitions in its own terms of use.
+    pin: 'p. 2'
+    excerpt: Exodus did not adequately notify or train its employees regarding these sanctions-related prohibitions in the Terms of Use
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-11-26'
+  corrections: []
+
+- id: ofac-2025-09-22-shapeshift
+  case_id: shapeshift-2025-09
+  firm: ShapeShift AG
+  firm_group: ShapeShift
+  firm_type: vasp
+  firm_desc: Digital asset exchange incorporated in Switzerland and operated from Denver, Colorado, between 2014 and 2021
+  country: CH
+  regulator: ofac
+  date: '2025-09-22'
+  date_basis: published
+  action: settlement
+  monetary: true
+  amount: {value: 750000, currency: USD, pin: 'p. 1'}
+  failures: [sanctions, crypto_controls]
+  position: not_stated
+  conduct_period: {from: '2016-12', to: '2018-10', pin: 'pp. 1-2'}
+  sanctions: {apparent_violations: 17183, egregious: false, self_disclosed: none, programs: [Cuba (CACR), Iran (ITSR), Sudan (SSR), Syria (SySR)]}
+  document:
+    title: Enforcement Release
+    type: enforcement_release
+    url: https://ofac.treasury.gov/media/934641/download?inline
+  findings:
+  - text: ShapeShift settled 17,183 apparent sanctions violations for $750,000.
+    pin: 'pp. 1-2'
+    excerpt: has agreed to pay $750,000 to settle its potential civil liability for apparent violations
+    level: order
+  - text: During the period it had no sanctions compliance program to screen users or transactions.
+    pin: 'p. 2'
+    excerpt: had no sanctions compliance program in place to screen users or transactions
+    level: order
+  - text: It had no internal controls to stop users in sanctioned jurisdictions from trading.
+    pin: 'p. 3'
+    excerpt: failed to implement internal controls to prevent users located in sanctioned jurisdictions from conducting transactions
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-11-26'
+  corrections: []
+
+- id: nydfs-2025-08-07-paxos
+  case_id: paxos-2025-08
+  firm: Paxos Trust Company, LLC
+  firm_group: Paxos
+  firm_type: vasp
+  firm_desc: Virtual currency company operating as a New York limited purpose trust company
+  country: US
+  regulator: nydfs
+  date: '2025-08-07'
+  date_basis: signed
+  action: penalty
+  monetary: true
+  amount: {value: 26500000, currency: USD, pin: '¶ 49'}
+  failures: [aml_programme, monitoring, cdd, crypto_controls, remediation]
+  position: not_stated
+  position_note: The order states the Department's findings and has no admission clause.
+  document:
+    title: Consent Order
+    type: consent_order
+    url: https://www.dfs.ny.gov/industry-guidance/enforcement-discipline/ea20250807-co-paxos-trust-company
+  findings:
+  - text: Paxos did not maintain an effective AML program (3 NYCRR 116.2) or transaction monitoring program (Part 504).
+    pin: '¶¶ 45, 48'
+    level: order
+  - text: The geofencing of its partner Binance was deficient and U.S. persons could get around it.
+    pin: '¶ 16'
+    excerpt: Binance's geofencing was deficient and circumventable by U.S. persons
+    level: order
+  - text: A blockchain analytics review found $1.6 billion of transactions involving illicit actors flowing to or from the Binance platform.
+    pin: '¶ 21'
+    excerpt: $1.6 billion in transactions flowing to or from the Binance platform involving illicit actors
+    level: order
+  - text: Paxos onboarded 11 businesses located in the same single-story strip mall in South Florida.
+    pin: '¶ 29'
+    excerpt: Paxos onboarded 11 businesses located in the same single-story strip mall in South Florida
+    level: order
+  - text: It did not investigate 79 of 188 law enforcement information requests.
+    pin: '¶ 40'
+    excerpt: failed to investigate 79 of 188 information requests
+    level: order
+  - text: The Department also found that Paxos breached its 2020 letter agreement with the Department.
+    pin: '¶ 47'
+    level: order
+  requirements:
+  - text: Commit at least $22 million to further improve its compliance program, set aside across 2025, 2026 and 2027.
+    pin: '¶¶ 52-53'
+  earlier:
+  - {regulator: NYDFS, date: '2020', title: Letter agreement with the Department, pin: '¶ 12'}
+  - {regulator: NYDFS, date: '2023-02-13', title: Order to stop minting Paxos-issued BUSD, pin: '¶ 23'}
+  repeat: false
+  repeat_note: The breached 2020 letter agreement is a supervisory agreement, not an enforcement action, so the entry is not marked as a repeat; the breach is recorded as a failure to fix earlier findings.
+  verified: '2026-11-26'
+  corrections: []
+
+- id: ofac-2025-07-15-interactive-brokers
+  case_id: interactive-brokers-2025-07
+  firm: Interactive Brokers LLC
+  firm_group: Interactive Brokers
+  firm_type: broker
+  firm_desc: Global electronic broker-dealer based in Greenwich, Connecticut
+  country: US
+  regulator: ofac
+  date: '2025-07-15'
+  date_basis: published
+  action: settlement
+  monetary: true
+  amount: {value: 11832136, currency: USD, pin: 'p. 1'}
+  failures: [sanctions]
+  position: not_stated
+  conduct_period: {from: '2016-07', to: '2024-01', pin: 'p. 1'}
+  sanctions: {apparent_violations: 12367, egregious: false, self_disclosed: all, programs: [Iran (ITSR), Cuba (CACR), Syria (SySR), Crimea (E.O. 13685), Russia (E.O. 14024, E.O. 14071, RuHSR), Chinese Military-Industrial Complex (CMICSR), Global Magnitsky (GMSR), Venezuela (VSR)]}
+  document:
+    title: Enforcement Release
+    type: enforcement_release
+    url: https://ofac.treasury.gov/media/934501/download?inline
+  findings:
+  - text: Interactive Brokers settled 12,367 apparent violations across eight sanctions programs for $11,832,136; it disclosed them voluntarily and OFAC found the case non-egregious.
+    pin: 'pp. 1, 7'
+    level: order
+  - text: The firm did not audit or test its IP geo-blocking systems adequately.
+    pin: 'p. 3'
+    excerpt: IB did not adequately audit or test these systems during this time period.
+    level: order
+  - text: Margin-related automatic liquidation orders were processed without sanctions screening of the securities.
+    pin: 'p. 4'
+    excerpt: did not incorporate sanctions-related securities screening prior to processing margin-related automatic liquidation orders.
+    level: order
+  - text: Staff closed a genuine sanctions alert as a false positive.
+    pin: 'p. 6'
+    excerpt: IB staff, however, incorrectly dispositioned the sanctions alert as a false positive.
+    level: order
+  - text: An account of a blocked person stayed open for more than a month after screening flagged a potential match.
+    pin: 'p. 6'
+    excerpt: IB failed to block Blocked Person-2's account for more than a month after IB's screening function identified Blocked Person-2 as a potential match.
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-11-26'
+  corrections: []
+
+- id: nydfs-2025-07-09-wise-us
+  case_id: wise-us-2025-07
+  firm: Wise US Inc.
+  firm_group: Wise
+  firm_type: msb
+  firm_desc: Licensed money transmitter
+  country: US
+  regulator: nydfs
+  joint_with: [California DFPI, Massachusetts Division of Banks, Minnesota Department of Commerce, Nebraska Department of Banking and Finance, Texas Department of Banking]
+  date: '2025-07-09'
+  date_basis: signed
+  action: penalty
+  monetary: true
+  amount: {value: 4200000, currency: USD, pin: '¶ 10'}
+  payment_note: The $4.2 million is divided among the six participating regulators; the order does not give New York's share (¶ 10).
+  failures: [aml_programme, sar, monitoring, remediation]
+  position: neither_admit_nor_deny
+  position_note: Wise does not admit any wrongdoing, allegations or implications of fact (recitals, p. 3).
+  conduct_period: {from: '2022-07', to: '2023-09', pin: 'recitals, p. 1'}
+  document:
+    title: Settlement Agreement and Consent Order
+    type: consent_order
+    url: https://www.dfs.ny.gov/industry-guidance/enforcement-discipline/ea20250709-co-mse-wise-us-inc
+  findings:
+  - text: A multistate examination found no independent review of the AML program, weak suspicious activity investigation and late reports, transaction monitoring data integrity problems and past deficiencies not corrected in time.
+    pin: 'recitals, pp. 1-2'
+    level: order
+  requirements:
+  - text: Run a look-back review of accounts closed between 1 March 2023 and 1 March 2025.
+    pin: '¶ 4(c)'
+  - text: Put in place a stronger program to keep customer information accurate and complete.
+    pin: '¶ 5'
+  - text: Have the AML program independently reviewed at least once a year.
+    pin: '¶ 6'
+  earlier: []
+  repeat: false
+  verified: '2026-11-26'
+  corrections: []
+
+- id: nydfs-2025-04-10-block
+  case_id: block-2025-04
+  firm: Block, Inc.
+  firm_group: Block
+  firm_type: payment
+  firm_desc: Money transmitter and virtual currency licensee (Cash App)
+  country: US
+  regulator: nydfs
+  date: '2025-04-10'
+  date_basis: signed
+  action: penalty
+  monetary: true
+  amount: {value: 40000000, currency: USD, pin: '¶ 41'}
+  failures: [aml_programme, monitoring, sar, sanctions, crypto_controls, cdd]
+  position: not_stated
+  position_note: The order states the Department's findings and has no admission clause.
+  conduct_period: {from: '2021-02', to: '2022-09', pin: 'recitals'}
+  document:
+    title: Consent Order
+    type: consent_order
+    url: https://www.dfs.ny.gov/industry-guidance/enforcement-discipline/ea20250410-block
+  findings:
+  - text: Block's AML program breached 3 NYCRR 417.2 and 23 NYCRR 200.15.
+    pin: '¶ 36'
+    level: order
+  - text: Between 2018 and 2021 Block had a significant backlog of transaction monitoring alerts.
+    pin: '¶ 13'
+    excerpt: Block experienced a significant transaction monitoring alerts backlog.
+    level: order
+  - text: On average 129 days passed between a monitoring alert and the suspicious activity report it led to.
+    pin: '¶ 15'
+    excerpt: the transaction monitoring alert and the SAR filing was 129 days
+    level: order
+  - text: Block reported fifteen rejected bitcoin transactions to OFAC late.
+    pin: '¶ 20'
+    excerpt: Block also reported fifteen rejected Bitcoin transactions late with OFAC
+    level: order
+  - text: Transactions exposed to crypto mixers were rated medium risk instead of high.
+    pin: '¶ 24'
+    level: order
+  - text: Users linked to a criminal network opened 8,359 Cash App accounts with falsified information.
+    pin: '¶ 28'
+    excerpt: were able to open 8,359 Cash App accounts using falsified information
+    level: order
+  requirements:
+  - text: Work with an independent monitor chosen by the Department for 12 months, which the Department can extend.
+    pin: '¶¶ 46-50'
+  earlier: []
+  repeat: false
+  verified: '2026-11-26'
+  corrections: []
+
+- id: fincen-2025-01
+  case_id: brinks-2025-01
+  firm: Brink's Global Services USA, Inc.
+  firm_group: Brink's
+  firm_type: msb
+  firm_desc: Cross-border shipper of bulk currency and valuables, required by FinCEN to register as a money services business
+  country: US
+  regulator: fincen
+  date: '2025-01-31'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 37000000, currency: USD, pin: '§ V.B, p. 27'}
+  credits:
+  - {regulator: DOJ, value: 20000000, currency: USD, pin: '§ V.B, p. 27'}
+  amount_payable: {value: 17000000, currency: USD, pin: '§ V.B, p. 27'}
+  failures: [registration, aml_programme, cdd, sar]
+  position: admitted
+  position_pin: '§ VII, p. 32'
+  conduct_period: {from: '2018-10', to: '2020-10', pin: '§ II, p. 7'}
+  document:
+    title: Consent Order Imposing Civil Money Penalty
+    type: consent_order
+    number: '2025-01'
+    url: https://www.fincen.gov/system/files/enforcement_action/2025-02-06/FinCEN-Brinks-FINALv508.pdf
+  findings:
+  - text: FinCEN imposed a civil money penalty of $37 million, crediting $20 million paid to the Department of Justice.
+    pin: '§ V.B, p. 27'
+    excerpt: FinCEN has determined to impose a Civil Money Penalty of $37 million in this matter
+    level: order
+  - text: Brink's was required to register as a money services business and did not.
+    pin: '§ III, p. 22'
+    excerpt: Brink's was required to register as an MSB with FinCEN and willfully failed to do so throughout the Relevant Time Period.
+    level: order
+  - text: While unregistered it shipped about $800 million of bulk currency.
+    pin: '§ II.C, p. 9'
+    excerpt: facilitated the shipment of approximately $800 million of bulk currency transactions
+    level: order
+  - text: It repeatedly did no due diligence on non-customers who gave shipment instructions.
+    pin: '§ II.D.1, p. 15'
+    excerpt: repeatedly failed to follow this policy by not performing any due diligence on non-customers
+    level: order
+  - text: Brink's did not file a single suspicious activity report despite identifying hundreds of potentially suspicious transactions.
+    pin: '§ IV, p. 24'
+    excerpt: yet Brink's failed to file a single SAR with FinCEN
+    level: order
+  earlier: []
+  repeat: false
+  parallel_note: Brink's entered a non-prosecution agreement with the Department of Justice on 31 January 2025 and agreed to pay $50 million, part of it suspended (§ IV, p. 27). DOJ resolutions are not recorded in the tracker.
+  verified: '2026-11-26'
+  corrections: []
+
+- id: ofac-2025-12-02-ipi-partners
+  case_id: ipi-partners-2025-12
+  firm: IPI Partners, LLC
+  firm_group: IPI Partners
+  firm_type: other
+  firm_desc: Chicago-based private equity firm that buys, develops and operates data centers
+  country: US
+  regulator: ofac
+  date: '2025-12-02'
+  date_basis: published
+  action: settlement
+  monetary: true
+  amount: {value: 11485352, currency: USD, pin: 'p. 1'}
+  failures: [sanctions, kyb_ubo]
+  position: not_stated
+  conduct_period: {from: '2018-07', to: '2022-06', pin: 'p. 3'}
+  sanctions: {apparent_violations: 51, egregious: false, self_disclosed: none, programs: [Ukraine and Russia (31 CFR part 589)]}
+  document:
+    title: Enforcement Release
+    type: enforcement_release
+    url: https://ofac.treasury.gov/media/934786/download?inline
+  findings:
+  - text: IPI Partners settled apparent violations of Russia-related sanctions for $11,485,352; OFAC found the case non-egregious and not voluntarily disclosed.
+    pin: 'pp. 1, 4'
+    level: order
+  - text: IPI had reason to know that an investor's ownership attestation was inaccurate and did not ask further.
+    pin: 'p. 3'
+    excerpt: IPI had reason to know that the attestation was inaccurate
+    level: order
+  - text: After the investor's owner was designated, IPI kept dealing directly with him and his staff on the fund investment.
+    pin: 'p. 3'
+    excerpt: continued to deal directly with Gadzhiev and his employees in managing Definition's investment in the IPI Fund
+    level: order
+  - text: OFAC notes that legal advice only protects a firm when it rests on all the material facts.
+    pin: 'p. 5'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-11-26'
+  corrections: []
+
+- id: ofac-2025-06-12-gva-capital
+  case_id: gva-capital-2025-06
+  firm: GVA Capital Ltd.
+  firm_group: GVA Capital
+  firm_type: other
+  firm_desc: Venture capital firm based in San Francisco, California
+  country: US
+  regulator: ofac
+  date: '2025-06-12'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 215988868, currency: USD, pin: 'p. 1'}
+  failures: [sanctions, kyb_ubo, records]
+  position: not_stated
+  position_note: OFAC imposed the penalty by a Penalty Notice; it is not a settlement.
+  conduct_period: {from: '2018-04', to: '2021-05', pin: 'p. 1'}
+  sanctions: {apparent_violations: null, egregious: true, self_disclosed: none, programs: ['Ukraine and Russia (31 CFR part 589)', 'Reporting, Procedures and Penalties (31 CFR part 501)']}
+  document:
+    title: Enforcement Release
+    type: enforcement_release
+    url: https://ofac.treasury.gov/media/934366/download?inline
+  findings:
+  - text: OFAC imposed the statutory maximum penalty, $215,988,868, by Penalty Notice.
+    pin: 'p. 1'
+    excerpt: By issuing this Penalty Notice, OFAC is imposing on GVA Capital the statutory maximum civil monetary penalty.
+    level: order
+  - text: Between April 2018 and May 2021 GVA Capital knowingly managed an investment for a sanctioned person.
+    pin: 'p. 1'
+    excerpt: Between April 2018 and May 2021, GVA Capital knowingly managed an investment for sanctioned
+    level: order
+  - text: The firm wrongly concluded that the investing company was not itself blocked property.
+    pin: 'p. 4'
+    excerpt: concluded incorrectly that Prosperity was not itself blocked property
+    level: order
+  - text: In answering OFAC's subpoena, it did not mention further responsive material for about two years; OFAC cites 28 violations of its reporting rules (31 CFR 501.602).
+    pin: 'p. 6'
+    excerpt: GVA Capital made no mention of additional responsive materials for roughly two years.
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-11-26'
+  corrections: []
+
+- id: occ-aa-so-2025-46
+  case_id: first-national-bank-of-pasco-2025-09
+  firm: First National Bank of Pasco
+  firm_group: First National Bank of Pasco
+  firm_type: bank
+  firm_desc: National bank in Dade City, Florida
+  country: US
+  regulator: occ
+  date: '2025-09-18'
+  date_basis: signed
+  action: formal_agreement
+  monetary: false
+  failures: [aml_programme, sar, correspondent_cdd, cdd, monitoring]
+  position: not_stated
+  document:
+    title: Agreement by and between First National Bank of Pasco and the Office of the Comptroller of the Currency
+    type: formal_agreement
+    number: AA-SO-2025-46
+    url: https://www.occ.gov/static/enforcement-actions/eaAA-SO-2025-46.pdf
+  findings:
+  - text: The OCC found unsafe or unsound practices in BSA/AML risk management and suspicious activity reporting.
+    pin: 'p. 1'
+    level: order
+  - text: It found a violation of the suspicious activity reporting rule.
+    pin: 'p. 1'
+    excerpt: including 12 C.F.R. § 21.11 (Suspicious Activity Reports)
+    level: order
+  - text: It found a violation of the due diligence rule for correspondent accounts of foreign financial institutions.
+    pin: 'p. 1'
+    excerpt: 31 C.F.R. § 1010.610 (Due diligence programs for correspondent accounts for foreign financial institutions)
+    level: order
+  requirements:
+  - text: Keep a qualified BSA officer with enough independence, authority and resources, and review staffing every year.
+    pin: 'Art. VI, pp. 14-16'
+  - text: Adopt a customer due diligence program with risk ratings, complete customer information and periodic reviews.
+    pin: 'Art. VIII, pp. 18-21'
+  - text: Adopt a suspicious activity monitoring and reporting program, validate monitoring systems and act on a 2023 model validation report.
+    pin: 'Art. IX, pp. 21-25'
+  - text: Set up independent BSA/AML testing that checks whether earlier audit findings were fixed.
+    pin: 'Art. X, pp. 25-26'
+  earlier: []
+  repeat: false
+  verified: '2026-11-26'
+  corrections: []
+
+- id: occ-aa-ne-2025-05
+  case_id: patriot-bank-2025-01
+  firm: Patriot Bank, N.A.
+  firm_group: Patriot Bank
+  firm_type: bank
+  firm_desc: National bank in Stamford, Connecticut, with a prepaid card business run through third-party program managers
+  country: US
+  regulator: occ
+  date: '2025-01-14'
+  date_basis: signed
+  action: formal_agreement
+  monetary: false
+  failures: [aml_programme, cdd, sar, risk_assessment]
+  position: not_stated
+  document:
+    title: Agreement by and between Patriot Bank, National Association and the Office of the Comptroller of the Currency
+    type: formal_agreement
+    number: AA-NE-2025-05
+    url: https://www.occ.gov/static/enforcement-actions/eaAA-NE-2025-05.pdf
+  findings:
+  - text: The OCC found unsafe or unsound practices and violations of law, including in BSA/AML risk management and the oversight of payment activities.
+    pin: 'p. 1'
+    level: order
+  requirements:
+  - text: Run a customer identification program for reloadable prepaid card accounts that meets 31 CFR 1020.220.
+    pin: 'Art. VII, pp. 16-17'
+  - text: Carry out due diligence and ongoing monitoring of third-party prepaid program managers, including their FinCEN registration and AML programs.
+    pin: 'Art. VIII, pp. 18-20'
+  - text: Review prepaid program manager fraud alerts from 31 December 2022 to 31 December 2023 for suspicious activity reports that were not filed or were wrong.
+    pin: 'Art. X, pp. 22-23'
+  - text: Oversee ACH and wire payment activity, including its BSA/AML risks, with board reporting on return rates and high-risk originators.
+    pin: 'Art. XIII, pp. 28-29'
+  earlier: []
+  repeat: false
+  status_note: The OCC terminated this agreement in July 2026 (NR 2026-59, docket AA-ENF-2026-34).
+  verified: '2026-11-26'
+  corrections: []

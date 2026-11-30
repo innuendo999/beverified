@@ -1,0 +1,59 @@
+term: Authorised push payment fraud
+abbr: APP fraud
+also_known_as: [APP scam, Authorized push payment fraud, Impersonation scam]
+cluster: fraud
+definition: Authorised push payment fraud is a scam in which a customer is tricked into sending money from their own account to a fraudster, so the customer authorises the payment themselves, unlike account takeover, where the criminal moves the money without the customer's consent.
+seo_title: "What Is APP Fraud (Authorised Push Payment Fraud)? | BeVerified"
+seo_description: "APP fraud explained: how authorised push payment scams work, the UK reimbursement rules up to £85,000, the EU impersonation rule, and what to ask vendors."
+capability: fraud_scam
+rankings: [fraud-prevention]
+related: [account-takeover, confirmation-of-payee, money-mule, transaction-monitoring]
+body: |
+  ## How APP scams work
+
+  In an authorised push payment scam the victim makes the payment. A fraudster pretends to be the bank, the police, a supplier, a romantic partner or an investment firm, and persuades the customer to send money by bank transfer to an account the fraudster controls, often a [money mule](/glossary/money-mule/) account. Because the customer logs in, passes every security check and approves the payment, controls built for [account takeover](/glossary/account-takeover/) see nothing wrong: the device, the login and the password are all genuine.
+
+  That is why detection looks at the context of the payment rather than the login: a first payment to a new payee, an amount far above the customer's usual pattern, a customer on a phone call while using the banking app, hesitation or coached typing in the session, and the history of the receiving account.
+
+  ## What the rules say
+
+  In the UK, the Payment Systems Regulator's reimbursement requirement applies to Faster Payments made on or after 7 October 2024. According to the [PSR's information sheet for payment firms](https://www.psr.org.uk/media/x4tji2en/psr-app-scams-psp-information-sheet-v3.pdf), it covers individuals, microenterprises and charities, up to £85,000 per claim, and a claim must be raised within 13 months of the last payment in the scam. Firms may charge an excess of up to £100, except for vulnerable customers. Gross negligence and first-party fraud are excluded, as are international payments and payments by cheque or cash. CHAPS payments have separate rules from the Bank of England. The PSR's [reimbursement dashboard](https://www.psr.org.uk/information-for-consumers/app-scams-reimbursement-dashboard/) reported that 88% of the money lost to in-scope APP scams had been returned to victims.
+
+  In the EU, the political agreement on the Payment Services Regulation reached in November 2025 would require payment firms to refund the full amount when a consumer is manipulated by someone impersonating their own bank, provided the fraud is reported to the police. As [summarised by Addleshaw Goddard](https://www.addleshawgoddard.com/link/96c4af1c2ad94960914ed0b693edbc0d.aspx), this is Article 59 of the agreed text, and it also extends payee name checks to all credit transfers. The text still has to be formally adopted.
+
+  ## What to check when you compare providers
+
+  Because the customer authorises the payment, the useful controls sit inside the payment flow: a check that the payee name matches the account ([Confirmation of Payee](/glossary/confirmation-of-payee/) in the UK, Verification of Payee in the EU), scoring of the receiving account, and responses short of a block, such as holding the payment, showing a scam warning in the app or asking the customer to confirm by a call. Ask how the tool scores inbound payments to spot mule accounts as well as outbound ones. The [fraud prevention ranking](/providers/fraud-prevention/) shows which reviewed providers describe scam detection.
+buyer_questions:
+  - Which signals do you use to detect a customer who is being coached, for example an active phone call or remote access during the session?
+  - Can you hold or delay a payment, or show a scam warning in the app, instead of only blocking it?
+  - Do you score the receiving account as well as the sender, to find mule accounts on inbound payments?
+  - "How does your tool use the Confirmation of Payee or Verification of Payee result in its decision?"
+  - Can we run your scam models in shadow mode on our past reimbursement claims before going live?
+faq:
+  - q: Who pays when a customer is scammed into sending money in the UK?
+    a: For in-scope Faster Payments made since 7 October 2024, the customer's payment firm must reimburse up to £85,000 per claim, unless an exception such as gross negligence or first-party fraud applies. CHAPS payments have their own rules.
+  - q: Is an APP scam the same as account takeover?
+    a: No. In an APP scam the customer makes the payment after being deceived. In account takeover the criminal gets into the account and makes the payment without the customer's consent.
+  - q: Does Confirmation of Payee stop APP fraud?
+    a: It helps when a scammer uses an account in a different name, but not when the mule account's name matches what the scammer told the victim, or when the victim ignores the warning.
+sources:
+  - title: APP scams reimbursement requirement, information sheet for payment service providers (v3)
+    publisher: Payment Systems Regulator
+    url: https://www.psr.org.uk/media/x4tji2en/psr-app-scams-psp-information-sheet-v3.pdf
+    accessed: 2026-11
+  - title: "PS24/7: Faster Payments APP scams reimbursement requirement, confirming the maximum level of reimbursement"
+    publisher: Payment Systems Regulator
+    url: https://psr.org.uk/media/e30pwlly/ps24-7-app-scams-maximum-level-of-reimbursement-policy-statement-oct-2024.pdf
+    accessed: 2026-11
+  - title: APP scams reimbursement dashboard
+    publisher: Payment Systems Regulator
+    url: https://www.psr.org.uk/information-for-consumers/app-scams-reimbursement-dashboard/
+    accessed: 2026-11
+  - title: PSD3 and the Payment Services Regulation, briefing
+    publisher: Addleshaw Goddard
+    url: https://www.addleshawgoddard.com/link/96c4af1c2ad94960914ed0b693edbc0d.aspx
+    accessed: 2026-11
+author: andrii-klymenko
+published: 2026-11-29
+updated: 2026-11-29

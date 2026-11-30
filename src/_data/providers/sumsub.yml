@@ -12,7 +12,6 @@ logo:
   wordmark: /assets/img/wordmarks/sumsub.png
 tagline: All-in-one KYC/AML platform with published pricing, which is rare among KYC providers
 score: 4.8
-grade: Excellent
 methodology: v3.1
 primary_category: identity-verification
 legacy_rank_claim: 'ranked #1 in Identity Verification'
@@ -25,8 +24,8 @@ link:
   type: null
   legacy_rel: nofollow sponsored
 last_verified: '2026-11-05'
-updated: '2026-11-05'   # last content edit; last_verified = last fact re-check
-verdict: 'Sumsub stands out among KYC providers for one simple reason: it publishes its prices. It also offers KYC, KYB, transaction monitoring and fraud prevention in one platform that is popular with crypto exchanges and fintechs, which makes it the easiest all-in-one platform we review to evaluate without a sales call. Minimum monthly commitments can be steep for very small teams, and KYB, non-document checks and transaction monitoring sit in the custom plan. In February 2026 it also disclosed a security incident in a support system that went unnoticed for 18 months, which is worth raising in due diligence.'
+updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+verdict: 'Sumsub is an identity verification platform for crypto and fintech teams that want ID checks, AML screening and the Travel Rule from one vendor at published prices. Plans start at $1.35 a verification with a $149 monthly minimum; KYB and transaction monitoring are quoted separately. One caution: Sumsub disclosed a support-system breach in February 2026.'
 what_is:
 - Sumsub (legal name Sum and Substance Ltd) is a KYC/AML verification platform founded in 2015, with its registered office in London and offices in Singapore, Riga, Limassol, Berlin, Miami, Dubai and Tel Aviv. It says it is trusted by more than 4,000 companies, including Bybit and Wirex, and is particularly strong with crypto and fintech businesses that need document verification, biometric checks and AML screening in one platform.
 features:
@@ -37,7 +36,7 @@ features:
 - Transaction monitoring for AML compliance, in the custom plan.
 - Fraud-prevention tooling layered on top of the core verification flow, in the custom plan.
 pricing:
-  summary: 'Sumsub publishes its pricing. Basic is $1.35 per verification with a $149 monthly minimum, aimed at non-regulated businesses, and covers ID verification, liveness and face match, reusable KYC, email and phone checks and Travel Rule. Compliance is $1.85 per verification with a $299 monthly minimum and adds AML screening, ongoing AML monitoring and address verification. A custom plan, quoted on request, adds non-document verification, business verification, transaction monitoring and fraud prevention. A 14-day free trial includes 50 free checks.'
+  summary: 'Sumsub publishes its pricing. Basic is $1.35 per verification with a $149 monthly minimum, aimed at non-regulated businesses, and covers ID verification, liveness and face match, reusable KYC, email and phone checks and Travel Rule. Compliance is $1.85 per verification with a $299 monthly minimum and adds AML screening and ongoing AML monitoring; address verification costs $1.35 more per check. Enterprise starts from $12,000 a year and adds non-document verification, business verification, transaction monitoring and fraud prevention. A 14-day free trial includes 50 free checks once Sumsub has verified your company.'
   plans:
   - tier: Basic
     price: $1.35 / verification
@@ -45,12 +44,12 @@ pricing:
     extra: 14-day free trial with 50 checks
   - tier: Compliance
     price: $1.85 / verification
-    note: '$299/mo minimum: adds AML screening, ongoing monitoring and address verification'
+    note: '$299/mo minimum: adds AML screening and ongoing monitoring; address verification +$1.35 per check'
     extra: 14-day free trial with 50 checks
-  - tier: Custom plan
-    price: Custom
+  - tier: Enterprise
+    price: From $12,000 / year
     note: Adds non-doc checks, business verification, transaction monitoring, fraud prevention
-    extra: Contact sales for a quote
+    extra: Per-check prices quoted
   legacy_verified_note: null
   verified: '2026-11'
   model:
@@ -66,7 +65,7 @@ pricing:
     minimum:
     - 'Basic, monthly minimum'
     - 'Compliance, monthly minimum'
-    included: 'Basic covers ID verification, liveness and face match; Compliance adds AML screening, ongoing monitoring and address checks'
+    included: 'Basic covers ID verification, liveness and face match; Compliance adds AML screening and ongoing monitoring; address checks cost extra'
   items:
   - label: Basic, per verification
     value: $1.35 / verification
@@ -98,6 +97,21 @@ pricing:
     kind: official
     source: 1
     verified: '2026-11'
+  - label: Compliance, address verification
+    value: +$1.35 / verification
+    kind: official
+    source: 47
+    verified: '2026-11'
+  - label: Enterprise
+    value: From $12,000 / year
+    kind: official
+    source: 47
+    verified: '2026-11'
+  - label: Trial condition
+    value: Starts after Sumsub verifies your company
+    kind: official
+    source: 47
+    verified: '2026-11'
 facts:
 - label: From
   value: $1.35/verification
@@ -123,6 +137,14 @@ facts:
   value: 4,000+ companies, incl. Bybit and Wirex
   source: 2
   evidence: vendor
+- label: AML screening sub-processors
+  value: ComplyAdvantage and AML Watcher
+  source: 46
+  evidence: vendor
+- label: AI processing
+  value: OpenAI, Azure OpenAI and Amazon Bedrock extract document data; Azure inference may run in any region
+  source: 46
+  evidence: vendor
 pros:
 - Transparent, published pricing, which is rare among KYC providers
 - 'Unified platform: KYC, KYB, monitoring, and fraud prevention in one suite'
@@ -130,7 +152,7 @@ pros:
 cons:
 - Minimum monthly commitments ($149 and $299) can be steep for very small teams
 - KYB, non-document checks and transaction monitoring are only in the custom, quote-based plan
-- In February 2026 Sumsub disclosed that an attacker had access to a support system from July 2024 until January 2026, which may have exposed names, emails or phone numbers from some customer accounts
+- Support hours are not published
 alternatives:
 - slug: jumio
   name: Jumio
@@ -181,7 +203,7 @@ user_reviews:
   - Very small teams sometimes find monthly minimums high relative to their verification volume.
 faq:
 - q: How much does Sumsub cost?
-  a: Sumsub's Basic plan is $1.35 per verification with a $149 monthly minimum. Compliance is $1.85 per verification with a $299 monthly minimum and adds AML screening, ongoing monitoring and address checks. A custom plan with KYB, non-document checks and transaction monitoring is quoted on request. A 14-day free trial includes 50 checks.
+  a: Sumsub's Basic plan is $1.35 per verification with a $149 monthly minimum. Compliance is $1.85 per verification with a $299 monthly minimum and adds AML screening and ongoing monitoring; address checks cost $1.35 more. Enterprise, with KYB, non-document checks and transaction monitoring, starts from $12,000 a year. A 14-day free trial with 50 checks starts once Sumsub has verified your company.
 - q: Does Sumsub support KYB?
   a: Yes. Sumsub offers business verification, including UBO checks, in its custom plan alongside its individual identity-verification tools.
 - q: Is Sumsub good for crypto businesses?
@@ -221,8 +243,8 @@ capabilities:
     source: 1
   deployment:
     status: cloud
-    note: AWS with regional data processing
-    source: 12
+    note: AWS, data hosted in Germany by default; Google Cloud where an AWS region is unavailable; local storage in Turkey on request
+    source: 46
   nfc:
     status: 'yes'
     note: Mobile SDK reads ePassport chips, on request
@@ -426,6 +448,146 @@ capabilities:
     status: not_disclosed
     note: "not found in public docs"
     checked: '2026-11'
+  fraud_transaction:
+    status: 'yes'
+    note: payment fraud product
+    source: 48
+    checked: '2026-11-27'
+  fraud_ato:
+    status: 'yes'
+    note: account takeover prevention
+    source: 48
+    checked: '2026-11-27'
+  fraud_scam:
+    status: 'not_disclosed'
+    note: APP scams not described
+    checked: '2026-11-27'
+  fraud_check:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  fraud_onboarding:
+    status: 'yes'
+    note: fake and synthetic identities before KYC
+    source: 48
+    checked: '2026-11-27'
+  fraud_mule:
+    status: 'yes'
+    note: money muling prevention
+    source: 48
+    checked: '2026-11-27'
+  behavioral_biometrics:
+    status: 'partial'
+    note: behaviour monitoring; biometrics not described
+    source: 48
+    checked: '2026-11-27'
+  device_intelligence:
+    status: 'yes'
+    note: device intelligence product
+    source: 48
+    checked: '2026-11-27'
+  graph_analytics:
+    status: 'yes'
+    note: fraud network detection
+    source: 48
+    checked: '2026-11-27'
+  fraud_consortium:
+    status: 'not_disclosed'
+    note: own database only
+    checked: '2026-11-27'
+  realtime_decisioning:
+    status: 'yes'
+    note: real-time detection, block or hold
+    source: 48
+    checked: '2026-11-27'
+  fraud_rules:
+    status: 'yes'
+    note: custom rules with no coding
+    source: 49
+    checked: '2026-11-27'
+  rule_testing:
+    status: 'yes'
+    note: dry-run mode before live
+    source: 49
+    checked: '2026-11-27'
+  payment_interventions:
+    status: 'yes'
+    note: step-ups, block, hold or escalate
+    source: 48
+    checked: '2026-11-27'
+  explainability:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  ai_investigation:
+    status: 'partial'
+    note: AI automation in investigations; Summy copilot not described
+    source: 48
+    checked: '2026-11-27'
+  regulatory_filing:
+    status: 'yes'
+    note: FIU reports in goAML format
+    source: 49
+    checked: '2026-11-27'
+  alert_prioritisation:
+    status: 'partial'
+    note: not described as prioritisation
+    source: 48
+    checked: '2026-11-27'
+  payee_verification:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  instant_payments:
+    status: 'not_disclosed'
+    note: no rail named
+    checked: '2026-11-27'
+  custom_models:
+    status: 'yes'
+    note: custom rules on the customer's own data sources
+    source: 49
+    checked: '2026-11-27'
+  data_orchestration:
+    status: 'partial'
+    note: external data implied; not described
+    source: 48
+    checked: '2026-11-27'
+  named_fi_customers:
+    status: 'yes'
+    note: iFAST Global Bank, Wirex
+    source: 48
+    checked: '2026-11-27'
+  fraud_pricing:
+    status: model
+    note: fraud modules priced in plans; figures for fraud not published
+    checked: '2026-11-27'
+  eid:
+    status: 'yes'
+    note: Nordic eID bundle (Swedish BankID, MitID, Norwegian BankID, FTN, Sep 2026); German eID through AUTHADA per the sub-processor list
+    source: 37
+    checked: '2026-11-30'
+    schemes: [BankID Sweden, MitID, BankID Norway, FTN, German eID]
+    wallet: none
+  qes:
+    status: 'yes'
+    note: QES Verification with document signing by a QTSP; QTSP not named
+    source: 50
+    checked: '2026-11-30'
+  subprocessors:
+    status: 'yes'
+    note: public sub-processor list (docs, noindex); no third-party face or liveness vendor listed
+    source: 46
+    checked: '2026-11-30'
+  biometric_engine:
+    status: 'yes'
+    note: 'own engine: iBeta liveness letter in Sumsub''s name'
+    source: 6
+    checked: '2026-11-30'
+  status_page:
+    status: 'yes'
+    note: public status page
+    source: 51
+    checked: '2026-11-30'
 integration:
   checked: '2026-11'
   docs_public:
@@ -572,6 +734,50 @@ score_breakdown:
   note: "ISO 27001 or SOC 2 vendor-stated, trust framework confirmed, data residency or on-premises, operating since 2015, incident 2026-02-04"
   evidence: vendor
 hands_on: null
+screenshots:   # captured by BeVerified in its own Sumsub sandbox, 27 Nov 2026; sample applicants, document images blurred
+- file: /assets/img/screens/sumsub/applicant-forgery.webp
+  width: 1440
+  height: 675
+  caption: 'Rejected for forgery'
+  alt: 'Sumsub dashboard applicant page with a final rejection: identity document marked Forgery, reason text and API rejection codes; document images blurred by BeVerified.'
+  long: 'A sample applicant rejected with the reason shown to the reviewer ("Signs of edited data were found on the document") and the API codes fake_editedId and fraudulentPatterns_fake.'
+- file: /assets/img/screens/sumsub/applicant-rejected.webp
+  width: 1440
+  height: 620
+  caption: 'Asked to resubmit'
+  alt: 'Sumsub dashboard applicant page with a resubmission request for an unsupported ID card type and an approved selfie step; document images blurred by BeVerified.'
+  long: 'A sample applicant asked to retake the ID step because the document type is not supported (API code badDocument_wrongType); the selfie step passed.'
+- file: /assets/img/screens/sumsub/level-builder.webp
+  width: 1440
+  height: 620
+  caption: 'Verification level builder'
+  alt: 'Sumsub level builder showing the id-and-liveness level with an identity document step (ID card, passport, residence permit, driver’s license) and a selfie step with advanced liveness.'
+  long: 'The id-and-liveness level: accepted documents, the selfie step and SDK branding, edited without code. Run level opens the flow for a test.'
+- file: /assets/img/screens/sumsub/applicants-list.webp
+  width: 1440
+  height: 675
+  caption: 'Applicants queue'
+  alt: 'Sumsub applicants list with approved, rejected (Forgery) and pending sample applicants and filter buttons.'
+  long: 'Status, rejection label, level and timing for each applicant, with filters by document, country and status.'
+- file: /assets/img/screens/sumsub/dashboard-trial-gate.webp
+  width: 1440
+  height: 675
+  caption: 'Trial needs company verification'
+  alt: 'Sumsub dashboard banner: verify your company to start the 14-day free trial with 50 verifications.'
+  long: 'The 14-day trial with 50 checks starts only after Sumsub verifies your company.'
+- file: /assets/img/screens/sumsub/transaction-monitoring-enterprise.webp
+  width: 1440
+  height: 620
+  caption: 'Transaction monitoring is Enterprise-only'
+  alt: 'Sumsub Transactions page offering transaction monitoring for fiat and crypto, labelled Enterprise-only, with an Upgrade to enterprise button.'
+  long: 'The Transactions section in a self-serve account is an upgrade page marked Enterprise-only.'
+screenshots_meta:
+  origin: beverified
+  provided: '2026-11-27'
+  environment: Sumsub's sandbox
+  sample_data: true
+  note: 'The applicants are the samples Sumsub preloads in every sandbox, so these screens show how the product works, not how accurate it is. We ran no live checks.'
+  permission: own sandbox account; Sumsub not asked yet (owner to decide)
 sources:
 - title: Pricing
   publisher: Sumsub
@@ -752,6 +958,30 @@ sources:
 - title: AML compliance
   publisher: Sumsub
   url: https://sumsub.com/customers/aml-compliance/
+  accessed: '2026-11'
+- title: Third-party processors and affiliates (updated 2 Nov 2026)
+  publisher: Sumsub
+  url: https://docs.sumsub.com/docs/third-party-processors-and-affiliates
+  accessed: '2026-11-27'
+- title: Sumsub dashboard, Billing and Solutions pages (BeVerified sandbox account, signed in)
+  publisher: Sumsub
+  url: https://cockpit.sumsub.com/checkus/pricing
+  accessed: '2026-11-27'
+- title: Fraud prevention
+  publisher: Sumsub
+  url: https://sumsub.com/fraud-prevention/
+  accessed: '2026-11'
+- title: AML transaction monitoring
+  publisher: Sumsub
+  url: https://sumsub.com/aml-transaction-monitoring/
+  accessed: '2026-11'
+- title: Qualified Electronic Signature (QES) Verification
+  publisher: Sumsub
+  url: https://docs.sumsub.com/docs/qualified-electronic-signature-qes-verification
+  accessed: '2026-11'
+- title: Sumsub status page
+  publisher: Sumsub
+  url: https://status.sumsub.com/
   accessed: '2026-11'
 entity:
   wikidata: null
@@ -1025,3 +1255,54 @@ category_scores:
       note: "public API docs, sandbox or trial, webhooks, no-code dashboard"
       evidence: vendor
 # end AML score
+  fraud-prevention:
+    score: 3.4
+    methodology: fraud-1.0
+    scored: '2026-11-27'
+    breakdown:
+    - {key: coverage, score: 3.5}
+    - {key: signals, score: 3}
+    - {key: decisioning, score: 4}
+    - {key: investigations, score: 3.5}
+    - {key: fit, score: 3}
+    - {key: integration, score: 4.5}
+    - {key: trust, score: 2.5}
+    - {key: pricing, score: 3}
+# eKYC score: generated by scripts/rescore-ekyc.mjs, do not edit
+  e-kyc:
+    score: 4.2
+    grade: Great
+    methodology: ekyc-1.0
+    scored: '2026-11-30'
+    breakdown:
+    - criterion: "Accepted routes"
+      weight: 25
+      score: 5
+      note: "eID (5 schemes), three or more eID schemes, NFC, agent video, QES"
+      evidence: vendor
+    - criterion: "Assurance and oversight"
+      weight: 25
+      score: 2
+      note: "on a register: ISO/IEC TS 29003, public subprocessor list and own or named face engine, public status page, incident 2026-02-04"
+      evidence: independent
+    - criterion: "CDD file and lifecycle"
+      weight: 20
+      score: 5
+      note: "sanctions and PEP screening, customer risk scoring, proof of address, ongoing monitoring or re-KYC, exportable audit trail"
+      evidence: vendor
+    - criterion: "Fraud defense"
+      weight: 15
+      score: 5
+      note: "PAD Level 3 lab result, document fraud checks"
+      evidence: independent
+    - criterion: "Integration and operations"
+      weight: 10
+      score: 5
+      note: "self-serve sandbox or trial, public API docs, web, iOS and Android SDKs, data residency or on-premises"
+      evidence: vendor
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 4.5
+      note: "published, monthly minimum, trial or free tier"
+      evidence: vendor
+# end eKYC score

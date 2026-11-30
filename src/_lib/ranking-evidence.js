@@ -119,8 +119,66 @@ export function amlChips(q) {
   return out.slice(0, 3);
 }
 
+// Fraud Prevention ranking (Fraud 1.0, docs/scoring-fraud.md): fraud types and signals from capabilities{}; only yes and add_on count.
+const on = (v) => ["yes", "add_on"].includes(v?.status);
+const FRAUD_TYPES = [["fraud_scam", "Scams"], ["fraud_ato", "Account takeover"], ["fraud_transaction", "Card and payment"], ["fraud_check", "Check"], ["fraud_onboarding", "Onboarding"], ["fraud_mule", "Mules"]];
+const FRAUD_SIGNALS = [["behavioral_biometrics", "Behavioural"], ["device_intelligence", "Device"], ["graph_analytics", "Graph"], ["fraud_consortium", "Consortium"]];
+const list = (q, keys) => keys.filter(([k]) => on(q?.capabilities?.[k])).map(([, l]) => l);
+export function fraudTop3(q) {
+  const t = list(q, FRAUD_TYPES), s = list(q, FRAUD_SIGNALS);
+  return { cols: [
+    { label: "Fraud types", icon: "fraud", ok: "", text: t.length ? `${t.length} of 6: ${t.join(", ")}` : "None described" },
+    { label: "Signals", icon: "fingerprint", ok: "", text: s.length ? s.join(", ") : "None described" },
+    { label: "Rule testing", icon: "lab", ok: "", text: on(q?.capabilities?.rule_testing) ? "Backtest or shadow mode" : "Not described" },
+  ] };
+}
+export function fraudChips(q) {
+  if (!q) return [];
+  const c = q.capabilities || {}, out = [];
+  if (certs(q).some((x) => /27001|SOC 2.*Type (2|II)\b/i.test(x.name) && x.status === "confirmed")) out.push({ label: "Security certificate confirmed", ok: true, icon: "certificate" });
+  if (on(c.fraud_scam)) out.push({ label: "Scam detection", ok: false, icon: "fraud" });
+  if (on(c.behavioral_biometrics)) out.push({ label: "Behavioural biometrics", ok: false, icon: "fingerprint" });
+  if (on(c.rule_testing)) out.push({ label: "Rule testing before go-live", ok: false, icon: "lab" });
+  if (on(c.instant_payments)) out.push({ label: "Instant payment rails", ok: false, icon: "transfer" });
+  if (on(c.payment_interventions)) out.push({ label: "Hold, warn or step up", ok: false, icon: "shield-check" });
+  if (on(c.transaction_monitoring)) out.push({ label: "Fraud and AML in one platform", ok: false, icon: "monitoring" });
+  return out.slice(0, 3);
+}
+
+// eKYC ranking (eKYC 1.0, docs/scoring-ekyc.md). Green only for a register entry or certificate we opened
+// (status confirmed); routes are the vendor's own pages and stay plain. Only yes and add_on count.
+const EKYC_REGISTERS = [["ETSI TS 119 461", /119 ?461/], ["EU trusted list", /qualified trust service provider|QTSP/i], ["ANSSI PVID", /PVID/],
+  ["UK DVS register", /DIATF|DVSTF|Digital Verification Serv|UK DVS/i], ["ISO/IEC TS 29003", /29003/]];
+const ekycRegisters = (q) => EKYC_REGISTERS.filter(([, re]) => certs(q).some((c) => c.status === "confirmed" && re.test(c.name))).map(([l]) => l);
+function ekycRoutes(q) {
+  const c = q?.capabilities || {}, out = [];
+  if (on(c.eid)) out.push("eID");
+  if (on(c.nfc)) out.push(c.nfc.status === "add_on" ? "NFC (add-on)" : "NFC");
+  if (on(c.video_ident)) out.push(c.video_ident.status === "add_on" ? "Agent video (add-on)" : "Agent video");
+  if (on(c.qes)) out.push("QES");
+  return out;
+}
+export function ekycTop3(q) {
+  const r = ekycRoutes(q), reg = ekycRegisters(q);
+  return { cols: [
+    { label: "Accepted routes", icon: "id-card", ok: "", text: r.length ? r.join(", ") : "Document and selfie only" },
+    { label: "Confirmed on a register", icon: "certificate", ok: reg.join(", "), text: reg.length ? "" : "None confirmed" },
+  ] };
+}
+export function ekycChips(q) {
+  if (!q) return [];
+  const c = q.capabilities || {}, out = ekycRegisters(q).map((l) => ({ label: l, ok: true, icon: "certificate" }));
+  if (on(c.eid)) out.push({ label: ["live", "pilot"].includes(c.eid.wallet) ? `National eID, EUDI Wallet ${c.eid.wallet}` : "National eID", ok: false, icon: "id-card" });
+  if (on(c.nfc)) out.push({ label: c.nfc.status === "add_on" ? "NFC as an add-on" : "NFC chip reading", ok: false, icon: "nfc" });
+  if (on(c.video_ident)) out.push({ label: c.video_ident.status === "add_on" ? "Agent video as an add-on" : "Agent video ident", ok: false, icon: "video-ident" });
+  if (on(c.qes)) out.push({ label: "Qualified e-signature", ok: false, icon: "document-check" });
+  return out.slice(0, 5);
+}
+
 export function v2Evidence(c, q, fit) {
   if (c.evidence === "aml") return { ...amlTop3(q), chips: amlChips(q) };
+  if (c.evidence === "fraud") return { ...fraudTop3(q), chips: fraudChips(q) };
+  if (c.evidence === "ekyc") return { ...ekycTop3(q), chips: ekycChips(q) };
   if (c.evidence === "travel-rule") return { ...travelRuleTop3(q, fit), chips: travelRuleChips(q, fit) };
   const f = top3Facts(q);
   return {

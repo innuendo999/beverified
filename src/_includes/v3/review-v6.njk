@@ -1,0 +1,458 @@
+{#- Review page V6 (owner, 2026-11-27). Design: canvas "BeVerified: review page V6 for all reviews, proposal".
+    Data: src/_data/providers/<slug>.yml via src/reviews.11tydata.js → v6 (builders in src/_lib/review-v6.js).
+    No Sources list, no [n] refs and no sources line (owner, 2026-11-27): a shown fact links to its source as a nofollow anchor, at most five URLs (sourceLinks).
+    Every block without data is skipped. -#}
+{%- set v = v6 %}{% set sp = v.sponsor %}{% set ev = site.v3.evidence %}
+<main id="main" class="rv6">
+
+<div class="rv6-hero">
+  <svg class="rv6-hero__guilloche" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">{% for g in v.g %}<path d="{{ g.d }}"{% if g.strong %} class="is-strong"{% endif %}/>{% endfor %}</svg>
+  <div class="container rv6-hero__in">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li class="sep" aria-hidden="true">›</li><li><a href="/providers/">Reviews</a></li><li class="sep" aria-hidden="true">›</li><li aria-current="page">{{ p.name }}</li></ol>
+    </nav>
+    <div class="rv6-hero__grid">
+      <div class="rv6-hero__main">
+        <div class="rv6-brand">
+          {%- if p.logo.wordmark %}<img class="wordmark" src="{{ p.logo.wordmark }}" alt="{{ p.name }} logo">{% else %}<span class="wordmark-text">{{ p.name }}</span>{% endif %}
+          {%- if p.rebranded_to %}<span class="rv6-brand__note">now {{ p.rebranded_to }}</span>{% endif %}
+        </div>
+        <h1 id="h1" class="rv6-h1">{{ p.seo.h1 or (p.name + " Review") }}</h1>
+        {%- if p.verdict %}<p class="rv6-verdict">{{ p.verdict }}</p>{% endif %}
+        <div class="rv6-byline">
+          {%- if author %}<img class="avatar" src="{{ author.photo }}" alt=""><span>By {% if author.url %}<a href="{{ author.url }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}</span><span class="dot" aria-hidden="true">·</span>{% endif %}
+          {%- if p.last_verified %}<span>Facts re-checked <time datetime="{{ p.last_verified }}">{{ p.last_verified | displayDate }}</time></span><span class="dot" aria-hidden="true">·</span>{% endif %}
+          <a href="#method">How we review</a>
+        </div>
+        {%- if p.link.url and (p.link.type == "affiliate" or p.link.type == "paid") %}<p class="rv6-disclosure">{{ site.v3.disclosure }} <a href="{{ site.v3.disclosureHref }}">How we make money</a></p>{% endif %}
+        <div class="rv6-cta">
+          {%- if p.link.url %}<a class="btn btn--primary" href="{{ p.link.url }}" rel="{{ p.link | outRel }}" target="_blank">Visit {{ p.name }} <span aria-hidden="true">↗</span></a>{% if (p.link.type == "paid" or p.link.type == "affiliate") and p.link.label != false %}<span class="paid-note">Sponsored link</span>{% endif %}{% endif %}
+          {%- if v.alts.length %}<a class="btn btn--secondary" href="#alternatives">Compare {{ v.alts.length }} alternative{% if v.alts.length > 1 %}s{% endif %}</a>{% endif %}
+        </div>
+      </div>
+
+      <div class="rv6-side">
+        {%- if sp %}
+        <div class="rv6-ad">
+          <span class="rv6-ad__label">Sponsored</span>
+          <a class="rv6-ad__name" href="/providers/{{ sp.provider.slug }}/">{{ sp.provider.name }}</a>
+          <span class="rv6-ad__meta num">{{ sp.provider.score | score1 }} · #{{ sp.rank }} in {{ sp.category }}</span>
+          <a class="rv6-ad__go" href="{{ sp.provider.link.url }}" data-ad target="_blank">Visit <span aria-hidden="true">↗</span></a>
+        </div>
+        {%- endif %}
+        {%- if p.score != null %}
+        <div class="rv6-score">
+          <div class="rv6-score__in">
+            <div class="rv6-score__label">BeVerified score</div>
+            <div class="rv6-score__row"><span class="rv6-score__num">{{ p.score | score1 }}</span><span class="rv6-score__of">/ 5</span>{% set gw = p.score | grade(p.methodology) %}{% if gw %}<span class="rv6-score__grade">{{ gw }}</span>{% endif %}</div>{% if p.score and not gw %}<p class="rv6-score__legacy">Method {{ p.methodology }} · re-score pending <a href="{{ site.v3.methodologyHref }}">Why</a></p>{% endif %}
+            <div class="rv6-score__bar" role="img" aria-label="{{ p.score | score1 }} out of 5"><i style="width:{{ p.score * 20 }}%"></i></div>
+            {%- if v.awards.headline %}<a class="rv6-score__award" href="#awards">{% icon "award", "", 16 %}<span>{{ v.awards.headline }}</span></a>{% endif %}
+            {%- if v.evidence %}<p class="rv6-score__ev"><span aria-hidden="true">◆</span> {{ v.evidence }}</p>{% endif %}
+            {%- if p.score_breakdown and p.score_breakdown.length %}
+            <details class="rv6-score__how">
+              <summary>How the {{ p.score | score1 }} is made</summary>
+              <ul>
+                {%- for b in p.score_breakdown %}
+                <li><span>{{ b.criterion }}{% if b.evidence == "independent" %} <span aria-label="independent evidence">◆</span>{% endif %}</span><span class="rv6-score__mini" aria-hidden="true"><i style="width:{{ (b.score or 0) * 20 }}%"></i></span><b class="num">{% if b.score != null %}{{ b.score | score1 }}{% else %}n/a{% endif %}</b></li>
+                {%- endfor %}
+              </ul>
+            </details>
+            {%- endif %}
+          </div>
+          <div class="rv6-mrz" aria-hidden="true">{{ (p.name + "<<SCORE<" + (p.score | score1) + "<<CHECKED<" + (p.last_verified or "")) | mrzLine }}</div>
+        </div>
+        {%- endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  {%- if v.facts.length %}
+  <dl class="rv6-facts">
+    {%- for f in v.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd>{% if f.sub %}<dd class="rv6-facts__sub">{{ f.sub }}</dd>{% endif %}</div>{% endfor %}
+  </dl>
+  {%- endif %}
+  <nav class="rv6-nav" aria-label="On this page">{% for n in v.nav %}<a href="#{{ n[0] }}">{{ n[1] }}</a>{% endfor %}</nav>
+</div>
+
+<div class="container rv6-body">
+
+  {#- Who it's for -#}
+  <section id="fit" aria-labelledby="fit-h">
+    <h2 id="fit-h" class="rv6-h2">Who {{ p.name }} is for</h2>
+    {%- if v.tr and v.tr.fit.yes.length %}
+    <div class="rv6-fit">
+      <div>
+        <h3 class="rv6-h3">A good fit if you</h3>
+        <ul class="rv6-list">{% for s in v.tr.fit.yes %}<li><span class="rv6-mark rv6-mark--yes" aria-hidden="true">✓</span><span>{{ s }}</span></li>{% endfor %}</ul>
+      </div>
+      {%- if v.tr.fit.no.length %}
+      <div>
+        <h3 class="rv6-h3">Look elsewhere if you</h3>
+        <ul class="rv6-list">{% for a in v.tr.fit.no %}<li><span class="rv6-mark rv6-mark--no" aria-hidden="true">✕</span><span>{{ a.text }}{% if a.alt %}: <a href="{{ a.alt.url }}">{{ a.alt.name }}</a>{% endif %}</span></li>{% endfor %}</ul>
+      </div>
+      {%- endif %}
+    </div>
+    {%- else %}
+    <div class="rv6-fit">
+      <div>
+        <h3 class="rv6-h3">Strongest in</h3>
+        {%- if v.fit.strong.length %}
+        <ul class="rv6-list">{% for s in v.fit.strong %}<li><span class="rv6-mark rv6-mark--yes" aria-hidden="true">✓</span><span><a href="{{ s.url }}">#{{ s.pos }} in {{ s.title }}</a>{% if s.why %}: {{ s.why }}{% endif %}</span></li>{% endfor %}</ul>
+        {%- else %}
+        <ul class="rv6-list">{% for t in p.pros %}<li><span class="rv6-mark rv6-mark--yes" aria-hidden="true">✓</span><span>{{ t }}</span></li>{% endfor %}</ul>
+        {%- endif %}
+      </div>
+      {%- if v.fit.away.length %}
+      <div>
+        <h3 class="rv6-h3">Look elsewhere if you need</h3>
+        <ul class="rv6-list">{% for a in v.fit.away %}<li><span class="rv6-mark rv6-mark--no" aria-hidden="true">✕</span><span>{% if a.need %}{{ a.need | lower }}: {% endif %}<a href="{{ a.url }}">{{ a.name }}</a></span></li>{% endfor %}</ul>
+      </div>
+      {%- endif %}
+    </div>
+    {%- endif %}
+    {%- if v.tr and v.tr.fitCheck %}{% include "v3/fit-check-v6.njk" %}{% endif %}
+  </section>
+
+  {#- Who you can reach (Travel Rule): networks[] from the record, who confirms each -#}
+  {%- if v.tr and v.tr.networks.length %}
+  <section id="reach" aria-labelledby="re-h">
+    <div class="rv6-head"><h2 id="re-h" class="rv6-h2">Who you can reach</h2>{% if p.last_verified %}<span class="rv6-head__note">Checked {{ p.last_verified | displayDate }}</span>{% endif %}</div>
+    <p class="rv6-p">Each network once, with who confirms it. Participant counts stated by vendors are not shown.</p>
+    <div class="rv6-reach" data-fold="2">
+      <div class="rv6-reach__head" aria-hidden="true"><span>Network</span><span>How it connects</span><span>Confirmed by</span></div>
+      {%- for n in v.tr.networks %}
+      <div class="rv6-reach__row{% if n.off %} is-off{% endif %}" data-fold-item>
+        <b>{{ n.name }}</b>
+        <span>{{ n.line }}</span>
+        <span class="rv6-reach__by">{% if n.off %}<span class="visually-hidden">Not connected</span>{% elif n.evidence == "independent" %}<span class="rv6-ok">◆ {% if v.src[n.source] %}<a href="{{ v.src[n.source] }}" rel="nofollow noopener" target="_blank">Independent source</a>{% else %}Independent source{% endif %}</span>{% else %}◇ {{ p.name }}{% endif %}</span>
+      </div>
+      {%- endfor %}
+      <button type="button" class="rv6-fold__more" data-fold-more hidden>Show all {{ v.tr.networks.length }} networks</button>
+    </div>
+  </section>
+  {%- endif %}
+
+  {#- Pricing -#}
+  <section id="pricing" aria-labelledby="pr-h">
+    <div class="rv6-head"><h2 id="pr-h" class="rv6-h2">{{ p.name }} pricing</h2>{% if p.pricing.verified %}<span class="rv6-head__note">Pricing verified: <b>{{ p.pricing.verified | displayDate }}</b>{% if v.src[v.priceSrc] %} on <a href="{{ v.src[v.priceSrc] }}" rel="nofollow noopener" target="_blank">{{ p.name }}’s pricing page</a>{% endif %}</span>{% endif %}</div>
+    {%- if v.plans.length %}
+    <div class="rv6-plans">
+      {%- for pl in v.plans %}
+      <div class="rv6-plan{% if loop.index == 2 and v.plans.length == 3 %} rv6-plan--mid{% endif %}">
+        {%- if pl.tier %}<div class="rv6-plan__tier">{{ pl.tier }}</div>{% endif %}
+        <div class="rv6-plan__price num">{{ pl.price }}</div>
+        {%- if pl.note %}<p>{{ pl.note }}</p>{% endif %}
+        {%- if pl.extra %}<p class="c-muted">{{ pl.extra }}</p>{% endif %}
+      </div>
+      {%- endfor %}
+    </div>
+    {%- if v.tr and v.tr.pricingRows.length %}
+    <div class="rv6-card"><dl class="rv6-kv">{% for i in v.tr.pricingRows %}<div><dt>{{ i.label }}</dt><dd>{{ i.value }}</dd></div>{% endfor %}</dl></div>
+    {%- endif %}
+    {%- elif v.official.length %}
+    <div class="rv6-card"><dl class="rv6-kv">{% for i in v.official %}<div><dt>{{ i.label }}</dt><dd class="num">{{ i.value }}</dd></div>{% endfor %}</dl></div>
+    {%- elif p.pricing.summary %}
+    <p class="rv6-p">{{ p.pricing.summary }}</p>
+    {%- endif %}
+    {%- if v.cost %}
+    <div class="rv6-cost">{% for r in v.cost.rows %}<div><span>At {{ r.n }} checks a month ({{ v.cost.plan }})</span><b class="num">${{ r.total }}, about ${{ r.each }} a check</b></div>{% endfor %}</div>
+    <p class="rv6-small">Worked out from the published plan, before tax. <a href="/publications/kyc-pricing-index/">Compare it in the KYC cost calculator</a></p>
+    {%- endif %}
+    {%- if v.estimates.length %}
+    <div class="rv6-card rv6-card--sunk"><div class="rv6-card__title">Third-party estimates <span class="c-muted">· not official</span></div><dl class="rv6-kv">{% for e in v.estimates %}<div><dt>{{ e.label }}{% if e.verified %} · checked {{ e.verified | displayDate }}{% endif %}</dt><dd class="num">{{ e.value }}</dd></div>{% endfor %}</dl></div>
+    {%- endif %}
+  </section>
+
+  {#- Alternatives -#}
+  {%- if v.alts.length %}
+  <section id="alternatives" aria-labelledby="alt-h">
+    <h2 id="alt-h" class="rv6-h2">Alternatives to {{ p.name }}</h2>
+    <div class="rv6-table" role="table" aria-label="Alternatives to {{ p.name }}">
+      <div class="rv6-table__head" role="row"><span role="columnheader">Provider</span><span role="columnheader">Choose it if you</span><span role="columnheader">Score</span><span role="columnheader"><span class="visually-hidden">Link</span></span></div>
+      {%- for x in v.alts %}
+      <div class="rv6-table__row" role="row">
+        <span role="cell" class="rv6-table__brand">{% if x.q.logo.wordmark %}<img class="wordmark wordmark--sm" loading="lazy" src="{{ x.q.logo.wordmark }}" alt="{{ x.q.name }}">{% else %}<b>{{ x.q.name }}</b>{% endif %}</span>
+        <span role="cell">{% if x.need %}<b class="rv6-table__need">{{ x.need }}</b>{% endif %}{{ x.text }}</span>
+        <span role="cell" class="num">{% if x.q.score != null %}{{ x.q.score | score1 }}{% endif %}</span>
+        <span role="cell"><a href="/providers/{{ x.q.slug }}/">Read review<span class="visually-hidden"> of {{ x.q.name }}</span> →</a></span>
+      </div>
+      {%- endfor %}
+      {%- if sp %}
+      <div class="rv6-table__row rv6-table__row--ad" role="row">
+        <span role="cell" class="rv6-table__brand"><span class="rv6-ad__label">Sponsored</span><b>{{ sp.provider.name }}</b></span>
+        <span role="cell">{{ sp.provider.tagline }} <span class="c-muted">#{{ sp.rank }} in {{ sp.category }}</span></span>
+        <span role="cell" class="num">{{ sp.provider.score | score1 }}</span>
+        <span role="cell"><a href="{{ sp.provider.link.url }}" data-ad target="_blank">Visit ↗</a></span>
+      </div>
+      {%- endif %}
+    </div>
+    {%- if altMatrix %}
+    <details class="rv6-more"><summary>Compare them on price, tests and coverage</summary>
+      {%- set matrix = altMatrix %}{% set matrixCaption = p.name + " and its alternatives: starting price, capabilities and certificates from each provider's record." %}
+      {%- include "v3/cap-matrix.njk" %}
+    </details>
+    {%- endif %}
+  </section>
+  {%- endif %}
+
+  {#- In use: our screenshots and video -#}
+  {%- if v.shots.length or p.video or (p.clips and p.clips.length) %}
+  <section id="in-use" aria-labelledby="iu-h">
+    <div class="rv6-head"><h2 id="iu-h" class="rv6-h2">{{ p.name }} in use</h2>{% if p.screenshots_meta %}<span class="rv6-head__note">{% if p.screenshots_meta.origin == "vendor" %}Screenshots provided by {{ p.name }}{% else %}Captured by BeVerified{% if p.screenshots_meta.environment %} in {{ p.screenshots_meta.environment }}{% endif %}{% endif %}{% if p.screenshots_meta.sample_data %} · sample data{% endif %}{% if p.screenshots_meta.provided %} · {{ p.screenshots_meta.provided | displayDate }}{% endif %}</span>{% endif %}</div>
+    {%- if p.screenshots_meta.note %}<p class="rv6-p">{{ p.screenshots_meta.note }}</p>{% endif %}
+    {%- if p.video and p.video.youtube %}
+    <div class="rv6-video"><a href="https://www.youtube.com/watch?v={{ p.video.youtube }}" target="_blank" rel="noopener"><span class="rv6-video__play" aria-hidden="true">▶</span><span>{{ p.video.title or ("Watch the " + p.name + " walkthrough") }}</span></a></div>
+    {%- endif %}
+    {%- if v.clips.length %}
+    <div class="rv6-clips">
+      {%- for c in v.clips %}
+      <figure><a class="rv6-tile rv6-tile--video" href="{{ c.file }}" data-media="{{ c.m }}" aria-label="Play video: {{ c.caption }}">{% if c.poster %}<img src="{{ c.poster }}" width="{{ c.width }}" height="{{ c.height }}" loading="lazy" alt="">{% else %}<span class="rv6-tile__blank" style="aspect-ratio: {{ c.width }} / {{ c.height }}"></span>{% endif %}<span class="rv6-tile__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>{% if c.seconds %}{% set ss = c.seconds % 60 %}<span class="rv6-tile__time num">{{ (c.seconds / 60) | int }}:{{ "0" if ss < 10 }}{{ ss }}</span>{% endif %}</a><figcaption><b>{{ c.caption }}</b>{% if c.seconds %} <span class="c-muted">· {{ c.seconds }} s, no sound.</span>{% endif %}{% if c.long %} {{ c.long }}{% endif %}</figcaption></figure>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    <div class="rv6-shots">
+      {%- for s in v.shots %}
+      <figure id="shot-{{ s.i }}"><a class="rv6-tile" href="{{ s.file }}" data-media="{{ s.m }}" aria-label="Open screenshot: {{ s.caption }}"><img src="{{ s.file }}" width="{{ s.width }}" height="{{ s.height }}" loading="lazy" alt="{{ s.alt }}"></a><figcaption><b>{{ s.caption }}</b>{% if s.long %} {{ s.long }}{% endif %}</figcaption></figure>
+      {%- endfor %}
+    </div>
+    {%- if v.media.length %}
+    {#- Viewer for screenshots and clips (owner, 2026-11-27): opens on this page, arrows, swipe and thumbnails move between items.
+        Without JS or <dialog> the tiles stay plain links to the files. -#}
+    <dialog class="mv" id="rv6-viewer" aria-label="{{ p.name }} screenshots and videos">
+      <div class="mv__top">
+        <span class="mv__count num" data-mv-count></span>
+        <button type="button" class="mv__close" data-mv-close aria-label="Close viewer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="mv__stage" data-mv-stage>
+        <button type="button" class="mv__nav mv__nav--prev" data-mv-step="-1" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mv__media" data-mv-media></div>
+        <button type="button" class="mv__nav mv__nav--next" data-mv-step="1" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="mv__cap" data-mv-cap aria-live="polite"></p>
+      {%- if v.media.length > 1 %}
+      <div class="mv__thumbs" role="group" aria-label="All items">
+        {%- for x in v.media %}
+        <button type="button" class="mv__thumb{% if x.type == 'video' %} mv__thumb--video{% endif %}" data-mv-go="{{ loop.index0 }}" aria-label="{{ 'Video' if x.type == 'video' else 'Screenshot' }} {{ loop.index }}: {{ x.caption }}">{% if x.type == "video" and not x.poster %}<span class="mv__thumb-blank"></span>{% else %}<img src="{{ x.poster if x.type == 'video' else x.src }}" alt="" loading="lazy">{% endif %}</button>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+    </dialog>
+    <script type="application/json" id="rv6-media">{{ v.media | dump | replace("<", "\\u003c") | safe }}</script>
+    {%- endif %}
+  </section>
+  {%- endif %}
+
+  {#- What it does -#}
+  <section id="product" aria-labelledby="pd-h">
+    <h2 id="pd-h" class="rv6-h2">What {{ p.name }} does</h2>
+    {%- if v.groups.length %}
+    <p class="rv6-legend"><span class="rv6-mark rv6-mark--yes" aria-hidden="true">✓</span> available <span class="rv6-mark rv6-mark--plus" aria-hidden="true">＋</span> higher plan, add-on or partial <span class="rv6-mark rv6-mark--no" aria-hidden="true">✕</span> not offered </p>
+    <div class="rv6-jobs">
+      {%- set word = {"yes": "Available", "plus": "Higher plan, add-on or partial", "no": "Not offered"} %}
+      {%- for g in v.groups %}
+      <details class="rv6-job" data-fold-open open>
+        <summary><h3 class="rv6-job__t">{{ g.title }}</h3><span class="rv6-job__count" aria-hidden="true">{{ g.rows.length }}</span></summary>
+        <ul class="rv6-chips2">
+          {%- for r in g.rows %}
+          <li class="rv6-chip2{% if r.mark != 'text' %} rv6-chip2--{{ r.mark }}{% endif %}"><span aria-hidden="true">{% if r.mark == "yes" %}✓{% elif r.mark == "plus" %}＋{% elif r.mark == "no" %}✕{% else %}·{% endif %}</span>{{ r.label }}{% if r.value %}: {{ r.value }}{% endif %}{% if r.mark != "text" %}<span class="visually-hidden">: {{ word[r.mark] }}</span>{% endif %}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</li>
+          {%- endfor %}
+        </ul>
+      </details>
+      {%- endfor %}
+    </div>
+    {%- if v.notDisclosed.length %}<p class="rv6-small">Not disclosed: {{ v.notDisclosed | join(", ") | lower }}.</p>{% endif %}
+    {%- elif v.tr and v.tr.jobs.length %}
+    <div class="rv6-jobs">
+      {%- for j in v.tr.jobs %}
+      <details class="rv6-job" data-fold-open open>
+        <summary><h3 class="rv6-job__t">{{ j.title }}</h3></summary>
+        <p class="rv6-job__text">{{ j.text }}{% for s in j.shots %} <a href="#shot-{{ s.i }}" data-media="{{ v.clips.length + s.i }}">{{ s.label }}</a>{% if not loop.last %} ·{% endif %}{% endfor %}</p>
+      </details>
+      {%- endfor %}
+    </div>
+    {%- elif p.features and p.features.length %}
+    <ul class="rv6-list">{% for f in p.features %}<li><span class="rv6-mark rv6-mark--yes" aria-hidden="true">✓</span><span>{{ f }}</span></li>{% endfor %}</ul>
+    {%- endif %}
+  </section>
+
+  {#- Trust record -#}
+  <section id="trust" aria-labelledby="tr-h">
+    <h2 id="tr-h" class="rv6-h2">Trust record</h2>
+    <div class="rv6-doc">
+      <div class="rv6-doc__head">
+        <span class="rv6-seal" aria-hidden="true">BV</span>
+        <div><p class="rv6-doc__kicker">{{ v.legal or p.name }}{% for f in p.facts %}{% if f.label == "HQ" or f.label == "Founded" %} · {% if v.src[f.source] %}<a href="{{ v.src[f.source] }}" rel="nofollow noopener" target="_blank">{% endif %}{% if f.label == "Founded" %}founded {% endif %}{{ f.value }}{% if v.src[f.source] %}</a>{% endif %}{% endif %}{% endfor %}</p>
+        <p class="rv6-doc__title">{{ v.confirmed.length }} confirmed with the issuer · {{ v.claimed.length }} vendor claim{% if v.claimed.length != 1 %}s{% endif %} · {{ v.incidents.length }} incident{% if v.incidents.length != 1 %}s{% endif %}</p></div>
+      </div>
+      <div class="rv6-doc__body">
+        {%- if v.confirmed.length %}
+        <div><h3 class="rv6-doc__h">Confirmed with the issuer</h3>
+        <div class="rv6-certs">{% for c in v.confirmed %}<div><span class="rv6-ok">✓ {% if v.src[c.source] %}<a href="{{ v.src[c.source] }}" rel="nofollow noopener" target="_blank">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</span>{% if c.what %}<span>{{ c.what }}</span>{% endif %}</div>{% endfor %}</div></div>
+        {%- endif %}
+        {%- if v.claimed.length %}
+        <div><h3 class="rv6-doc__h">{{ p.name }} says it holds <span class="c-muted">(no register entry or letter found)</span></h3>
+        <div class="rv6-chips">{% for c in v.claimed %}<span>◇ {{ c.name }}</span>{% endfor %}</div></div>
+        {%- endif %}
+        {%- if not v.confirmed.length and not v.claimed.length %}<p class="rv6-p">No security certificate or independent test is published or claimed.</p>{% endif %}
+        {%- for x in v.incidents %}
+        <div class="rv6-inc"><span class="num"><time datetime="{{ x.date | iso }}">{{ x.date | displayDate }}</time></span><div><b>{{ x.title }}</b><p>{{ x.summary }} <a href="/incidents/#{{ x.id }}">Full entry and vendor reply</a></p></div></div>
+        {%- endfor %}
+        {%- if v.ownership %}<p class="rv6-p"><b>Ownership:</b> {{ v.ownership }}.</p>{% endif %}
+        {%- if v.company.length %}<dl class="rv6-kv">{% for f in v.company %}<div><dt>{{ f.label }}{% if f.evidence == "independent" %} <span aria-label="independent">◆</span>{% endif %}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl>{% endif %}
+        {%- set ur = p.user_ratings[0] if p.user_ratings else null %}
+        {%- if ur %}
+        <p class="rv6-users"><span class="c-muted">User ratings, not in our score:</span> <b>{% if ur.url %}<a href="{{ ur.url }}" rel="nofollow noopener" target="_blank">{{ ur.platform }}</a>{% else %}{{ ur.platform }}{% endif %} {{ ur.rating }} / 5</b>{% if ur.count %} from {{ ur.count }} reviews{% endif %}{% if ur.checked %}, checked {{ ur.checked | displayDate }}{% endif %}{% if p.user_reviews.praise and p.user_reviews.praise.length %}<br>Praise: {{ p.user_reviews.praise[0] }}{% if p.user_reviews.criticize and p.user_reviews.criticize.length %} Complaints: {{ p.user_reviews.criticize[0] }}{% endif %}{% endif %}</p>
+        {%- endif %}
+        {%- if p.product_history and p.product_history.length %}
+        <div><h3 class="rv6-doc__h">Company timeline</h3>
+        <ol class="rv6-timeline">{% for e in p.product_history %}<li><span class="num"><time datetime="{{ e.date }}">{{ e.date | displayDate }}</time></span><span>{{ e.text }}</span></li>{% endfor %}</ol></div>
+        {%- endif %}
+        {%- if certTrackerRow %}<p class="rv6-small"><a href="{{ certTrackerRow }}">Compare certificates in the KYC Certification Tracker</a></p>{% endif %}
+      </div>
+      <div class="rv6-mrz rv6-mrz--light" aria-hidden="true">{{ ((v.legal or p.name) + "<<CONFIRMED<" + v.confirmed.length + "<<CLAIMED<" + v.claimed.length + "<<INC<" + v.incidents.length) | mrzLine }}</div>
+    </div>
+  </section>
+
+  {#- Pros and cons -#}
+  <section id="pros-cons" aria-labelledby="pc-h">
+    <h2 id="pc-h" class="rv6-h2">Pros and cons</h2>
+    <div class="rv6-pc">
+      <div class="rv6-card"><h3 class="rv6-h3">Pros</h3><ul class="rv6-list">{% for t in p.pros %}<li><span class="rv6-mark rv6-mark--yes" aria-hidden="true">+</span><span>{{ t }}</span></li>{% endfor %}</ul></div>
+      <div class="rv6-card"><h3 class="rv6-h3">Cons</h3><ul class="rv6-list">{% for t in p.cons %}<li><span class="rv6-mark rv6-mark--no" aria-hidden="true">−</span><span>{{ t }}</span></li>{% endfor %}</ul></div>
+    </div>
+  </section>
+
+  {#- Awards -#}
+  {%- if v.awards.total %}
+  <section id="awards" aria-labelledby="aw-h">
+    <h2 id="aw-h" class="rv6-h2">{{ p.name }}’s awards</h2>
+    <div class="rv6-awards">
+      {%- for a in v.awards.featured %}
+      <a class="rv6-award" href="{{ a.rankingUrl }}"><span class="rv6-award__icon">{% icon "award", "", 18 %}</span><span><b>{{ a.award }} · {{ a.short }}</b>{% if a.reason %}<span>{{ a.reason }}</span>{% endif %}</span></a>
+      {%- endfor %}
+    </div>
+    {%- if v.awards.more.length %}
+    <details class="rv6-more"><summary>{{ v.awards.more.length }} more award{% if v.awards.more.length > 1 %}s{% endif %} at #2 and #3</summary>
+      <ul class="rv6-awardlist">{% for a in v.awards.more %}<li><b class="num">#{{ a.rank }}</b><span>{{ a.award }}</span><a href="{{ a.rankingUrl }}">{{ a.short }}</a></li>{% endfor %}</ul>
+    </details>
+    {%- endif %}
+  </section>
+  {%- endif %}
+
+  {#- FAQ -#}
+  {%- if p.faq and p.faq.length %}
+  <section id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h" class="rv6-h2">FAQ</h2>
+    <div class="faq">{% for f in p.faq %}<details{% if loop.first %} open{% endif %}><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>{% endfor %}</div>
+  </section>
+  {%- endif %}
+
+  {#- How this review works: author, policies, up to five sources, change log -#}
+  <section id="method" aria-labelledby="mt-h">
+    <h2 id="mt-h" class="rv6-h2">How this review works</h2>
+    <div class="rv6-card rv6-method">
+      {%- if author %}
+      <div class="rv6-author"><img class="avatar avatar--lg" src="{{ author.photo }}" alt="{{ author.name }}"><p><b>{{ author.name }}</b>, {{ author.role }}{% if p.last_verified %}, re-checked the facts on {{ p.last_verified | displayDate }}{% endif %}.{% if author.url %}<br><a href="{{ author.url }}">Author profile</a>{% endif %}</p></div>
+      {%- endif %}
+      <div class="rv6-policies">
+        <a href="{{ site.v3.methodologyHref }}"><b>How we score</b><span>{{ p.score_breakdown.length or 6 }} criteria, weights and evidence levels · method {{ p.methodology }}</span></a>
+        <a href="/about/#awards"><b>How awards work</b><span>Top 3 of each ranking, from the score order, never sold</span></a>
+        <a href="{{ site.v3.disclosureHref }}"><b>How we make money</b><span>Commissions and labelled sponsor slots; neither moves a score</span></a>
+      </div>
+      {%- if p.changes and p.changes.length %}
+      <div class="rv6-changes"><b>What changed</b><ul>{% for c in p.changes %}<li><span class="num">{{ c.date | displayDate }}</span> {{ c.text }}</li>{% endfor %}</ul></div>
+      {%- endif %}
+    </div>
+  </section>
+
+</div>
+<script>
+/* Phone folds (canvas page "Travel Rule"): below 641 px the "What it does" groups start closed and long reach tables show
+   their first rows with a button. Without JS everything stays open. */
+(function () {
+  if (!window.matchMedia || !window.matchMedia("(max-width: 640px)").matches) return;
+  document.querySelectorAll("[data-fold-open]").forEach(function (d) { d.open = false; });
+  document.querySelectorAll("[data-fold]").forEach(function (box) {
+    var n = +box.getAttribute("data-fold"), items = box.querySelectorAll("[data-fold-item]"), btn = box.querySelector("[data-fold-more]");
+    if (items.length <= n + 1 || !btn) return;
+    items.forEach(function (x, i) { if (i >= n) x.hidden = true; });
+    btn.hidden = false;
+    btn.addEventListener("click", function () { items.forEach(function (x) { x.hidden = false; }); btn.hidden = true; });
+  });
+})();
+</script>
+{%- if v.media.length %}
+<script>
+/* In use viewer (owner, 2026-11-27): screenshots and clips open on this page in one <dialog>.
+   Arrows, keys, swipe and thumbnails move between items; Esc or the backdrop closes it; a playing clip stops when you move on. */
+(function () {
+  var box = document.getElementById("rv6-viewer"), data = document.getElementById("rv6-media");
+  if (!box || !data || typeof box.showModal !== "function") return;
+  var items = JSON.parse(data.textContent), n = items.length, cur = 0, opener = null;
+  var stage = box.querySelector("[data-mv-media]"), cap = box.querySelector("[data-mv-cap]"), count = box.querySelector("[data-mv-count]");
+  var thumbs = box.querySelectorAll("[data-mv-go]"), navs = box.querySelectorAll("[data-mv-step]");
+  navs.forEach(function (b) { b.hidden = n < 2; });
+  function el(tag, attrs) { var e = document.createElement(tag); for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]); return e; }
+  function show(i) {
+    cur = (i + n) % n;
+    var x = items[cur], m;
+    stage.querySelectorAll("video").forEach(function (v) { v.pause(); });
+    stage.textContent = "";
+    if (x.type === "video") {
+      m = el("video", { src: x.src, poster: x.poster, width: x.w, height: x.h, controls: "", muted: "", playsinline: "", autoplay: "", preload: "auto", "aria-label": x.alt });
+      m.muted = true;
+    } else {
+      m = el("img", { src: x.src, width: x.w, height: x.h, alt: x.alt });
+    }
+    stage.appendChild(m);
+    cap.textContent = "";
+    var b = document.createElement("b"); b.textContent = x.caption; cap.appendChild(b);
+    if (x.long) cap.appendChild(document.createTextNode(" " + x.long));
+    count.textContent = (cur + 1) + " / " + n;
+    thumbs.forEach(function (t) {
+      var on = Number(t.getAttribute("data-mv-go")) === cur;
+      t.setAttribute("aria-current", on ? "true" : "false");
+      if (on && t.scrollIntoView) t.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+    [cur + 1, cur - 1].forEach(function (j) { var y = items[(j + n) % n]; if (y.type === "image") { var pre = new Image(); pre.src = y.src; } });
+  }
+  function open(i, from) { opener = from || null; show(i); if (!box.open) box.showModal(); }
+  document.querySelectorAll("[data-media]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      open(Number(a.getAttribute("data-media")), a);
+    });
+  });
+  box.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("button") : null;
+    if (e.target === box) { box.close(); return; }
+    if (!t) return;
+    if (t.hasAttribute("data-mv-close")) box.close();
+    else if (t.hasAttribute("data-mv-step")) show(cur + Number(t.getAttribute("data-mv-step")));
+    else if (t.hasAttribute("data-mv-go")) show(Number(t.getAttribute("data-mv-go")));
+  });
+  box.addEventListener("keydown", function (e) {
+    if (e.target.tagName === "VIDEO" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+  });
+  var x0 = null, y0 = null;
+  stage.parentNode.addEventListener("touchstart", function (e) { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+  stage.parentNode.addEventListener("touchend", function (e) {
+    if (x0 == null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  box.addEventListener("close", function () {
+    stage.querySelectorAll("video").forEach(function (v) { v.pause(); });
+    stage.textContent = "";
+    if (opener && opener.focus) opener.focus();
+  });
+})();
+</script>
+{%- endif %}
+</main>

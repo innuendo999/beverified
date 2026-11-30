@@ -72,3 +72,7 @@ Slug, term, cluster, capability key (generated provider table), ranking keys, ex
 | soc-2 | SOC 2 | standards | soc2 | identity-verification, aml | |
 | iso-27001 | ISO/IEC 27001 | standards | iso_27001 | identity-verification, aml | |
 | iso-iec-30107-3 | ISO/IEC 30107-3 | standards | liveness_pad | liveness-detection | |
+| account-takeover | Account takeover | fraud | fraud_ato | fraud-prevention | |
+| authorised-push-payment-fraud | Authorised push payment fraud | fraud | fraud_scam | fraud-prevention | |
+| money-mule | Money mule | fraud | fraud_mule | fraud-prevention, aml/banks | |
+| confirmation-of-payee | Confirmation of Payee | fraud | payee_verification | fraud-prevention | |

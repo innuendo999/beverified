@@ -2,12 +2,22 @@ slug: e-kyc
 url: /providers/e-kyc/
 seo:
   title: Top eKYC Solution Providers in 2026 | BeVerified
-  description: 'Sumsub, KYCAID and Veriff lead our 2026 eKYC ranking, with Signicat and IDnow for regulated European onboarding. Compare NFC, video ident, eIDs and pricing.'
+  description: 'IDnow, Sumsub and Didit lead our 2026 eKYC ranking for regulated firms in the EU and UK. Compare eIDs, NFC, video ident, QES and confirmed certificates.'
   h1: Top eKYC Solution Providers in 2026
 breadcrumb_label: Top eKYC Solution Providers
-quick_answer: 'Sumsub is our top-rated eKYC platform: one flow covers document checks, iBeta Level 3 liveness and screening, at published prices. Veriff is next, with UK DIATF certification and self-serve plans, and KYCAID suits teams that want per-module prices in euros. We compared 10 providers on NFC, video ident, liveness tests and pricing.'
-last_verified: '2026-10-18'
-updated: '2026-11-05'
+quick_answer: 'IDnow is our top eKYC provider: it covers eIDs, NFC, agent video and qualified e-signatures, and we confirmed its ETSI certificate, PVID listing and EU trust-list entry ourselves. Sumsub is second for eIDs, NFC and AML screening in one flow, and Didit third for the lowest per-check list price. We compared 10 providers on routes, assurance, CDD and fraud.'
+last_verified: '2026-11-30'
+updated: '2026-11-30'
+score_source: category
+score_label: eKYC score
+rubric: rubricEkyc
+methodology_label: eKYC 1.0
+methodology_anchor: '#ekyc'
+layout: v2
+evidence: ekyc
+price_source: record
+list_noun: eKYC providers
+score_note: 'The eKYC score can''t show how many of your customers finish onboarding, or how your supervisor will judge your setup. Run a pilot on your own users before you sign, and keep the results for your auditors.'
 legacy_stats:
 - value: '4'
   label: providers compared
@@ -46,6 +56,22 @@ explainer_html:
 
   </ul>
 
+  <h2>What to ask before you sign</h2>
+
+  <ul>
+
+  <li>Who runs the liveness and face match: the vendor''s own engine or a supplier, and is that supplier named?</li>
+
+  <li>The sub-processor list, and how the vendor tells you about changes to it.</li>
+
+  <li>Audit rights, incident reporting and exit terms. Article 30 of the EU Digital Operational Resilience Act (DORA) lists the contract terms financial firms need with ICT providers.</li>
+
+  <li>What the evidence file for each customer holds, and whether you can export it with timestamps.</li>
+
+  <li>A test plan for the pilot. The EBA Guidelines on remote customer onboarding (EBA/GL/2022/15) expect end-to-end testing before go-live.</li>
+
+  </ul>
+
   <h2>eKYC and identity verification</h2>
 
   <p>eKYC is the onboarding check a regulated firm runs to meet customer due diligence rules. <a href="/providers/identity-verification/">Identity verification</a> is the wider use of the same document and face checks at login, account recovery and other moments after onboarding, including in businesses with no AML duty. For eKYC, compare what your regulators accept: eIDs, video ident and NFC. For checks after onboarding, compare liveness testing and reuse.</p>
@@ -57,9 +83,11 @@ faq:
 - q: 'What is the difference between eKYC and KYC?'
   a: 'eKYC is KYC done remotely with digital checks instead of a document seen in person. The legal duty is the same: identify the customer, verify their identity from a reliable source and keep records. Only the method of collecting and checking the evidence changes.'
 - q: 'Is video identification required for eKYC?'
-  a: 'No EU-wide rule requires video identification. EU AML law accepts electronic identification means, eIDAS trust services and other secure remote processes that national authorities accept, and video ident is one such process in some countries. Germany sets its conditions in BaFin Circular 3/2017 (GW), and India''s RBI treats V-CIP as an alternative method. On this page, IDnow, Signicat and Signzy include live-agent video; Sumsub, KYCAID and Jumio sell it as an add-on.'
+  a: 'No EU-wide rule requires video identification. EU AML law accepts electronic identification means, eIDAS trust services and other secure remote processes that national authorities accept, and video ident is one such process in some countries. Germany sets its conditions in BaFin Circular 3/2017 (GW), and India''s RBI treats V-CIP as an alternative method. On this page, IDnow and Signicat include live-agent video, and Sumsub and Jumio sell it as an add-on.'
 - q: 'Which eKYC providers support NFC chip reading?'
-  a: 'Sumsub, Veriff, Onfido, Jumio and Fourthline read ePassport or eID chips in their core product; Sumsub and Veriff enable it on request. Signicat (ReadID), IDnow and Verified offer it as a separate module or product. We found no NFC chip reading for KYCAID or Signzy.'
+  a: 'Sumsub, Didit, Persona, Jumio, Onfido, Fourthline and Veriff read ePassport or eID chips in their core product; Sumsub and Veriff enable it on request. IDnow and Signicat (ReadID) sell it as a separate module, and ComplyCube quotes it on request.'
+- q: 'Which eKYC providers accept national eIDs?'
+  a: 'Of the 10 providers on this page, eight accept national or bank eIDs: IDnow, Sumsub, Didit, Persona, Signicat, ComplyCube, Jumio and Fourthline. Signicat lists the most, 35 European schemes. IDnow and Persona also run EUDI Wallet pilots. Onfido has announced eID verification, starting with Italy, and we found none for Veriff.'
 - q: 'What documents does eKYC accept?'
   a: 'Passports, national ID cards and driving licences are the usual documents, read from the printed page and machine-readable zone or from the chip where there is one. National rules decide which documents count for AML purposes, and some regulators also accept national or bank eIDs instead of a document.'
 - q: 'Does eKYC replace AML screening?'
@@ -86,8 +114,8 @@ segments:
   slug: fourthline
   reason: 'Fourthline''s clients include Revolut, N26, Trade Republic and Qonto, and one platform covers NFC onboarding, AML screening and re-KYC.'
 - segment: 'SMEs that want published per-check prices'
-  slug: kycaid
-  reason: 'KYCAID publishes per-check prices in euros, from €0.75 for a document and face bundle, with government database checks priced by country.'
+  slug: didit
+  reason: 'Didit lists a full KYC check at $0.33 and a price for each eID sign-in, with no monthly minimum or contract.'
 adjacent:
 - identity-verification
 - kyb
@@ -96,12 +124,12 @@ adjacent:
 - cheap-kyc
 - liveness-detection
 capability_columns:
+- eid
 - nfc
 - video_ident
+- qes
 - trust_framework
 - liveness_pad
-- iso_27001
-- published_pricing
 faq_templates: []
 legacy_issues: []
 author: andrii-klymenko
