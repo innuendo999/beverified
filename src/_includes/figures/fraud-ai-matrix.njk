@@ -1,0 +1,28 @@
+{#- AI fraud detection guide: what the vendors in the Fraud Prevention ranking publish about their ML. Data: fraudAi (src/_lib/fraud-ai-matrix.js), built from provider capabilities{} -#}
+{%- set M = fraudAi -%}
+{%- if M and M.rows.length -%}
+<figure class="agent-fig fai" aria-labelledby="fai-title">
+<div class="agent-fig__head">
+<p class="agent-fig__title" id="fai-title">What {{ M.total }} fraud vendors publish about their AI</p>
+<p class="agent-fig__note">The providers in our <a href="/providers/fraud-prevention/">Fraud Prevention ranking</a>, in rank order. "Yes" means the vendor's own pages describe it; "Not described" means we did not find it, not that the product lacks it.</p>
+</div>
+<div class="fai__scroll">
+<table class="fai__table">
+<caption class="visually-hidden">AI and machine learning capabilities that each vendor describes publicly</caption>
+<thead><tr><th scope="col">Provider</th>{% for c in M.cols %}<th scope="col">{{ c.label }}</th>{% endfor %}</tr></thead>
+<tbody>
+{%- for r in M.rows %}
+<tr>
+<th scope="row"><a href="/providers/{{ r.slug }}/">{{ r.name }}</a></th>
+{%- for c in r.cells %}
+<td data-label="{{ c.label }}"><span class="fai__state fai__state--{{ c.state }}"{% if c.note %} title="{{ c.note }}"{% endif %}>{% if c.src and c.state != "none" %}<a href="{{ c.src }}" rel="nofollow">{{ c.text }}</a>{% else %}{{ c.text }}{% endif %}</span></td>
+{%- endfor %}
+</tr>
+{%- endfor %}
+</tbody>
+<tfoot><tr><th scope="row">Described</th>{% for k in M.counts %}<td data-label="{{ k.label }}">{{ k.n }} of {{ M.total }}</td>{% endfor %}</tr></tfoot>
+</table>
+</div>
+<figcaption class="agent-fig__caption">Source: each vendor's product pages, checked up to {{ M.checked | displayDate }}. The same records feed the <a href="/methodology/">Fraud 1.0 scores</a>. Add-ons count as Yes, as in the ranking.</figcaption>
+</figure>
+{%- endif -%}

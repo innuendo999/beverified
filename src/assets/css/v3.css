@@ -1991,6 +1991,34 @@ a.mm-pv__row:hover .mm-pv__sc { color: var(--accent); }
   .agent-claims__table td[data-label]::before { content: attr(data-label) ":"; font-size: 13px; color: var(--muted); }
 }
 
+/* AI fraud detection guide: vendor AI matrix (src/_includes/figures/fraud-ai-matrix.njk, data src/_lib/fraud-ai-matrix.js). Text states, no green */
+.fai__scroll { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
+.legacy-prose table.fai__table { display: table; width: 100%; min-width: 620px; table-layout: fixed; background: transparent; border-radius: 0; overflow: visible; margin: 0; font-size: 12px; line-height: 1.35; }
+.fai__table thead th:first-child { width: 19%; }
+.legacy-prose .fai__table th, .legacy-prose .fai__table td { padding: 10px 8px 10px 0; border-top: 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; text-align: left; }
+.legacy-prose .fai__table thead th { font-size: 11.5px; font-weight: 600; color: var(--ink); padding-bottom: 10px; border-bottom-color: var(--line-strong); }
+.fai__table tbody th { font-weight: 600; font-size: 13px; overflow-wrap: anywhere; }
+.fai__table tbody th a { color: var(--ink); }
+.legacy-prose .fai__table tfoot th, .legacy-prose .fai__table tfoot td { border-bottom: 0; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.fai__state { display: inline-flex; align-items: baseline; gap: 5px; }
+.fai__state::before { content: ""; flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid var(--faint); }
+.fai__state--yes { color: var(--ink); }
+.fai__state--yes::before { background: var(--accent); border-color: var(--accent); }
+.fai__state--partial { color: var(--body); }
+.fai__state--partial::before { border-color: var(--accent); background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
+.fai__state--none { color: var(--muted); }
+.fai__state a { color: inherit; text-decoration-color: var(--line-strong); }
+@media (max-width: 640px) {
+  .fai__scroll { overflow: visible; }
+  .legacy-prose table.fai__table { min-width: 0; }
+  .fai__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .legacy-prose table.fai__table, .fai__table tbody, .fai__table tfoot, .fai__table tr, .fai__table th, .fai__table td { display: block; width: 100%; }
+  .fai__table tr { padding: 12px 0; border-top: 1px solid var(--line-soft); }
+  .legacy-prose .fai__table th, .legacy-prose .fai__table td { padding: 2px 0; border: 0; }
+  .legacy-prose .fai__table td[data-label] { display: flex; justify-content: space-between; gap: 12px; }
+  .fai__table td[data-label]::before { content: attr(data-label); color: var(--muted); }
+}
+
 /* Brand assets page /brand/ (2026-11-20) */
 .brand-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 8px 0 24px; }
 .brand-tiles--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
