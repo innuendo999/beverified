@@ -63,6 +63,15 @@ export function activePlacements(placements, ctx, today = new Date().toISOString
 export const shortLabel = (menu, key) => (menu?.rankings?.groups || []).flatMap((g) => g.items || []).find(([k]) => k === key)?.[1] || null;
 const inRanking = (rankings, key, slug) => (rankings?.[key]?.providers || []).findIndex((r) => r.slug === slug);
 
+// Sponsor exception (owner, 2026-11-30, KYCAID on eKYC): a ranking-slot entry with `outside_list: true` may book a
+// provider that has a score in that ranking's own rubric (category_scores.<key>) but sits below the shown list.
+// Its position is derived from the scores (1 + providers scored higher), never typed, and the card shows it.
+export function scoredPosition(providers, key, slug) {
+  const own = providers?.[slug]?.category_scores?.[key]?.score;
+  if (own == null) return -1;
+  return Object.values(providers || {}).filter((p) => (p?.category_scores?.[key]?.score ?? -1) > own).length;
+}
+
 export function reviewPlacementIssues(placements, { rankings, providers }) {
   const issues = [];
   const live = [];
@@ -170,7 +179,11 @@ export function rankingPlacementIssues(placements, { rankings, providers }) {
     if (!e?.category || !rankings?.[e.category]) issues.push(`${id}: category is not a rankings.yml key`);
     else {
       const rank = inRanking(rankings, e.category, e.slug);
-      if (rank < 0) issues.push(`${id}: sponsor is not ranked in ${e.category}`);
+      if (e.outside_list === true) {
+        const pos = scoredPosition(providers, e.category, e.slug);
+        if (rank >= 0) issues.push(`${id}: outside_list is set but the sponsor is in the list of ${e.category}`);
+        else if (pos < 0) issues.push(`${id}: outside_list needs a category_scores.${e.category} score`);
+      } else if (rank < 0) issues.push(`${id}: sponsor is not ranked in ${e.category}`);
       else if (rank < 3) issues.push(`${id}: sponsor is already in the top 3 of ${e.category}`);
     }
     if (!ISO.test(start) || !ISO.test(end)) issues.push(`${id}: start and end must be YYYY-MM-DD`);
@@ -188,6 +201,10 @@ export function rankingSponsor(placements, ctx, category, today = new Date().toI
     if (rankingPlacementIssues([e], ctx).length) continue;
     if (iso(e.start) > today || iso(e.end) < today) continue;
     const rank = inRanking(ctx.rankings, category, e.slug);
+    if (e.outside_list === true) {
+      return { slug: e.slug, rank: scoredPosition(ctx.providers, category, e.slug) + 1, outside: true, entry: e.tagline ? { tagline: e.tagline } : null,
+        provider: ctx.providers[e.slug], menu: e.menu === true };
+    }
     return { slug: e.slug, rank: rank + 1, entry: ctx.rankings[category].providers[rank], provider: ctx.providers[e.slug], menu: e.menu === true };
   }
   return null;

@@ -1,6 +1,6 @@
 # eKYC scoring methodology, eKYC 1.0 (2026-11-30)
 
-Status: **approved by the owner on 2026-11-30** (buyer profile, eligibility, criteria, weights and vendor transparency as scored evidence). Published on /methodology/#ekyc on 2026-11-30 (PR #294). Data for the new keys collected 2026-11-30 (`scripts/ekyc-data/batch-1.json`). Scores written to `category_scores.e-kyc` by `scripts/rescore-ekyc.mjs` on 2026-11-30 (report `reports/rescore-ekyc-1.0.csv`); the ranking page still sorts by the v3.1 score until the ranking PR.
+Status: **approved by the owner on 2026-11-30** (buyer profile, eligibility, criteria, weights and vendor transparency as scored evidence). Published on /methodology/#ekyc on 2026-11-30 (PR #294). Data for the new keys collected 2026-11-30 (`scripts/ekyc-data/batch-1.json`). Scores written to `category_scores.e-kyc` by `scripts/rescore-ekyc.mjs` on 2026-11-30 (report `reports/rescore-ekyc-1.0.csv`); the ranking page sorts by it from the same PR (layout v2, top 10).
 
 Applies to the ranking `/providers/e-kyc/`. The H1 and title stay as they are.
 
