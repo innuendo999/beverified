@@ -22,7 +22,7 @@ link:
   type: null
   legacy_rel: nofollow sponsored
 last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+updated: '2026-11-30'   # last content edit; last_verified = last fact re-check
 verdict: 'iDenfy is an identity verification provider for cost-conscious fintech, crypto and gaming teams that want in-house reviewers to double-check automated results and an option to pay only for approved checks. It publishes $1.35 per verification on Basic with a $135 monthly minimum, and approved-only billing costs $0.50 more per check. iDenfy gives no level or date for its iBeta liveness test, and we did not find it on iBeta''s list.'
 what_is:
 - 'iDenfy checks a person from a government ID and a selfie: AI reads and checks the document and the face, and in-house reviewers double-check the result; round-the-clock review is a paid add-on. In our trial dashboard in November 2026 each verification showed the document next to the data read from it, with MRZ validation, the list of checks that ran and a final result such as "approved, suspected" when the AML check flagged the person. The same dashboard sells AML screening, KYB, proof of address and age estimation as separate products with their own free trials, and keeps blocklists by selfie, by the face on the document and by document data.'
@@ -403,6 +403,11 @@ certifications:
   what: Liveness / presentation attack detection
   status: vendor_stated
   source: 11
+- name: PCI DSS v4.0.1
+  program: other
+  what: Card capture and card image processing for Bank Card Verification, run in a separate environment
+  status: vendor_stated
+  source: 11
 user_ratings:
 - platform: G2
   rating: 4.9
@@ -618,6 +623,7 @@ verification_notes:
 - 'SOC 2 Type II auditor named by iDenfy as House of CPA; report not public (on request).'
 - 'Trustpilot reviews include end users being verified, not only business customers. Trustpilot count fell from 31 to 29 since 2026-10-18.'
 - 'Certification re-check 2026-11-20: the ISO/IEC 27001 certificate PDF on idenfy.com names CERT International, ISMS-1851/A, valid 3 Jun 2026 to 2 Jun 2029; the compliance docs page names a different certificate (TUV Thuringen, No. 1512120135). The record keeps the certificate that was opened; ask iDenfy which is current.'
+- 'Certification re-check 2026-11-30: the compliance docs (source 11) say card capture and card image processing for Bank Card Verification run in a dedicated environment certified to PCI DSS v4.0.1; added as vendor_stated. The Paypers (18 Nov 2026) reports a PCI DSS v4.0.1 Attestation of Compliance based on testing by a Qualified Security Assessor; neither source names the assessor, the date or the validity, and the AoC is not published.'
 clips:
 - file: /assets/video/idenfy/aml-screening.mp4
   poster: /assets/img/screens/idenfy/aml-screening-poster.webp
@@ -686,6 +692,8 @@ screenshots_meta:
   note: "The verifications and the company are iDenfy's own samples, so these screens show how the product works, not how accurate it is. The AML check is a real check on our editor's name; the matched profiles belong to other people and are blurred."
   permission: own trial account; iDenfy not asked yet (owner to decide)
 changes:
+- date: '2026-11-30'
+  text: PCI DSS v4.0.1 for the Bank Card Verification service added to certifications, as stated by iDenfy.
 - date: '2026-11-27'
   text: Screenshots and two short screen recordings from our own trial account added, with the AML lists and KYB AI reviewer seen there.
 application_category: Identity Verification Software
