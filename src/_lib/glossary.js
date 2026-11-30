@@ -9,6 +9,7 @@ export const CLUSTERS = [
   { key: "kyb", label: "Business verification (KYB)" },
   { key: "crypto", label: "Crypto and the Travel Rule" },
   { key: "age", label: "Age assurance" },
+  { key: "fraud", label: "Fraud prevention" },
   { key: "standards", label: "Laws, standards and certifications" },
 ];
 

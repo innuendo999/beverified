@@ -1,0 +1,53 @@
+term: Account takeover
+abbr: ATO
+also_known_as: [Account takeover fraud, ATO fraud, Account hijacking]
+cluster: fraud
+definition: Account takeover is fraud in which a criminal gets into a real customer's existing account, usually with stolen login details, locks the owner out and moves money or data out of it while the activity still looks like the customer's.
+seo_title: "What Is Account Takeover (ATO) Fraud? | BeVerified"
+seo_description: "Account takeover fraud: how criminals get into real bank accounts, the three phases from harvest to cash-out, the signals that catch it and what to ask vendors."
+capability: fraud_ato
+rankings: [fraud-prevention]
+related: [authorised-push-payment-fraud, money-mule, synthetic-identity-fraud, transaction-monitoring, suspicious-activity-report]
+body: |
+  ## How account takeover works
+
+  The Federal Reserve's FedPayments Improvement team describes [account takeover fraud](https://fedpaymentsimprovement.org/wp-content/uploads/understanding-account-takeover-fraud.pdf) as criminals getting unauthorized entry to genuine user accounts and using them for financial gain. It hits consumer, retail, corporate and business accounts at institutions of every size, and an account can be emptied within hours of the login details being stolen.
+
+  The Fed splits the attack into three phases. In the harvest phase, criminals collect credentials and personal data through impostor calls, phishing texts and emails, lookalike websites and apps, malware, data from third-party breaches and credential stuffing, where stolen username and password pairs are tried in bulk. When a password alone is not enough, they try password resets or defeat multi-factor authentication, for example with a SIM swap that redirects one-time codes.
+
+  In the access phase they log in and look around: balances, usual spending, transaction limits. Then they lock the real owner out by changing the email, phone number, password or authentication settings, or by registering their own device. In the monetize phase they move the money through transfers, purchases or links to other accounts and crypto wallets, often into [money mule](/glossary/money-mule/) accounts, and they keep amounts and timing close to the customer's normal pattern to avoid alerts.
+
+  ## How it differs from other fraud
+
+  Account takeover is unauthorized: the customer did not make the payment. That is the line between it and [authorised push payment fraud](/glossary/authorised-push-payment-fraud/), where a scammer talks the customer into sending the money themselves. The two often blend, because an impostor call can be used both to steal a one-time code and to coach a payment. It also differs from new account fraud and [synthetic identity fraud](/glossary/synthetic-identity-fraud/), which open fresh accounts instead of taking over existing ones.
+
+  In the US, FinCEN asked financial institutions in [advisory FIN-2011-A016](https://www.fincen.gov/resources/advisories/fincen-advisory-fin-2011-a016) to use the term "account takeover fraud" when they report this activity on a [suspicious activity report](/glossary/suspicious-activity-report/), and to mark wire or ACH transfers where they are involved.
+
+  ## What to check when you compare providers
+
+  The Fed lists unusual password reset requests, changes to contact details and transactions outside the customer's normal pattern as warning signs, and stresses the window between lockout and the first payment. A detection tool should score the login and the session, not only the payment: device changes, new devices on old accounts, SIM swaps, remote access tools, typing and navigation that do not match the customer, and changes to contact details shortly before a large transfer. Ask whether those signals reach the payment decision in real time, and whether the tool can hold a payment or ask for extra authentication instead of only blocking it. The [fraud prevention ranking](/providers/fraud-prevention/) compares the providers we review on these points.
+buyer_questions:
+  - Which login and session signals do you score, and do they feed the payment decision in real time?
+  - How do you detect a SIM swap or a newly registered device before a high-value transfer?
+  - Can you flag changes to email, phone or password that happen shortly before money moves?
+  - Do you detect remote access tools and sessions that do not match the customer's usual behavior?
+  - "Can you test a new account takeover rule on our past data before it goes live?"
+faq:
+  - q: What is the difference between account takeover and identity theft?
+    a: In account takeover the criminal takes over an existing account and uses it. Identity theft is wider and includes opening new accounts or loans in the victim's name. Account takeover can also give criminals the personal data they need for identity theft.
+  - q: Does multi-factor authentication stop account takeover?
+    a: It makes it harder, but not impossible. The Federal Reserve notes that criminals try password resets and defeat multi-factor authentication, for example by SIM swapping to intercept one-time codes.
+  - q: Is account takeover the same as an APP scam?
+    a: No. In account takeover the customer did not authorize the payment. In an authorised push payment scam the customer is tricked into making the payment themselves, which changes who carries the loss under rules such as the UK reimbursement requirement.
+sources:
+  - title: Understanding Account Takeover Fraud
+    publisher: Federal Reserve, FedPayments Improvement
+    url: https://fedpaymentsimprovement.org/wp-content/uploads/understanding-account-takeover-fraud.pdf
+    accessed: 2026-11
+  - title: "FinCEN Advisory FIN-2011-A016: Account Takeover Activity"
+    publisher: Financial Crimes Enforcement Network
+    url: https://www.fincen.gov/resources/advisories/fincen-advisory-fin-2011-a016
+    accessed: 2026-11
+author: andrii-klymenko
+published: 2026-11-29
+updated: 2026-11-29

@@ -1,0 +1,61 @@
+term: Confirmation of Payee
+abbr: CoP
+also_known_as: [Verification of Payee, VoP, Payee name check, Account name checking]
+cluster: fraud
+definition: Confirmation of Payee is the UK name-checking service that compares the name a payer types with the name on the receiving account before a Faster Payments or CHAPS transfer is sent. The EU equivalent, Verification of Payee, became mandatory for euro credit transfers in October 2025.
+seo_description: "Confirmation of Payee (UK) and Verification of Payee (EU) explained: how payee name checks work, who must offer them and when, and how fraud tools use them."
+capability: payee_verification
+rankings: [fraud-prevention]
+related: [authorised-push-payment-fraud, money-mule, account-takeover, transaction-monitoring]
+body: |
+  ## How a payee name check works
+
+  Before a payment is sent, the payer's bank or payment firm asks the receiving firm whether the name the payer entered matches the name on the account. The payer sees the answer and decides whether to go ahead. The check catches payments sent to the wrong account by mistake, and some [authorised push payment fraud](/glossary/authorised-push-payment-fraud/), where a fraudster gives the victim account details that belong to someone else.
+
+  In the EU the possible results are "match", "close match", "no match" and "other", according to the [European Central Bank's page on the Instant Payments Regulation](https://www.ecb.europa.eu/paym/retail/instant_payments/html/instant_payments_regulation.er.html).
+
+  ## What the rules say
+
+  In the UK, the Payment Systems Regulator's Specific Direction 17 required the largest group of payment firms to offer Confirmation of Payee by 31 October 2023 and the rest of the firms in scope by 31 October 2024. The PSR's [November 2025 compliance report](https://www.psr.org.uk/media/zbgb1ztz/cop-compliance-report-on-sd17-nov-2025.pdf) says over 99% of organisations sending Faster Payments now offer the check, more than 320 organisations take part and over 2 million checks are made each day, and that the PSR opened enforcement investigations into firms that missed the deadline. In July 2026 the PSR [consulted](https://www.psr.org.uk/publications/consultations/CP262-extending-specific-direction-17/) on keeping the direction in force beyond its 1 November 2026 expiry date and on bringing firms that offer the check voluntarily into scope.
+
+  In the EU, Article 5c of the Instant Payments Regulation requires payment firms to offer payers a free Verification of Payee service for both standard and instant euro credit transfers, from 9 October 2025 in euro-area countries and from 9 July 2027 in other member states. The European Payments Council runs the scheme rulebook that makes checks work between banks. The agreed Payment Services Regulation would extend the check to all credit transfers, as [summarised by Addleshaw Goddard](https://www.addleshawgoddard.com/link/96c4af1c2ad94960914ed0b693edbc0d.aspx).
+
+  ## What to check when you compare providers
+
+  A name check is run by the payment firm or its payment provider, not usually by a fraud vendor, but the result is a strong signal. A "no match" or "close match" followed by the customer going ahead anyway is one of the clearest signs of a scam in progress. Ask whether the fraud tool takes the name check result into its decision in real time, whether it can then hold the payment or show a stronger warning, and whether it tracks payees that often return close matches, which can point to [money mule](/glossary/money-mule/) accounts. The [fraud prevention ranking](/providers/fraud-prevention/) compares the providers we review.
+buyer_questions:
+  - Can your decision engine take the Confirmation of Payee or Verification of Payee result as an input in real time?
+  - What do you do when a customer goes ahead after a no match or close match result?
+  - Do you track receiving accounts that often return close matches or no matches?
+  - "Can you show a scam warning or hold the payment based on the name check result?"
+faq:
+  - q: Is Verification of Payee the same as Confirmation of Payee?
+    a: They do the same job. Confirmation of Payee is the UK service for Faster Payments and CHAPS. Verification of Payee is the EU service required by the Instant Payments Regulation for euro credit transfers.
+  - q: Can I still send money if the name does not match?
+    a: Yes. The check tells the payer whether the name matches, and the payer decides whether to send. Under the UK reimbursement rules, customers are expected to take account of warnings from their payment firm.
+  - q: When did Verification of Payee become mandatory in the EU?
+    a: From 9 October 2025 for payment firms in euro-area countries, and from 9 July 2027 for those in other EU member states.
+sources:
+  - title: Instant Payments Regulation, implementation deadlines and verification of payee
+    publisher: European Central Bank
+    url: https://www.ecb.europa.eu/paym/retail/instant_payments/html/instant_payments_regulation.er.html
+    accessed: 2026-11
+  - title: "Confirmation of Payee: compliance report on Specific Direction 17 (November 2025)"
+    publisher: Payment Systems Regulator
+    url: https://www.psr.org.uk/media/zbgb1ztz/cop-compliance-report-on-sd17-nov-2025.pdf
+    accessed: 2026-11
+  - title: "CP26/2: Specific Direction 17 (Confirmation of Payee), removing the expiry date and expanding the scope of directed firms"
+    publisher: Payment Systems Regulator
+    url: https://www.psr.org.uk/publications/consultations/CP262-extending-specific-direction-17/
+    accessed: 2026-11
+  - title: PSD3 and the Payment Services Regulation, briefing
+    publisher: Addleshaw Goddard
+    url: https://www.addleshawgoddard.com/link/96c4af1c2ad94960914ed0b693edbc0d.aspx
+    accessed: 2026-11
+  - title: APP scams reimbursement requirement, information sheet for payment service providers (v3)
+    publisher: Payment Systems Regulator
+    url: https://www.psr.org.uk/media/x4tji2en/psr-app-scams-psp-information-sheet-v3.pdf
+    accessed: 2026-11
+author: andrii-klymenko
+published: 2026-11-29
+updated: 2026-11-29
