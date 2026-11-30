@@ -252,6 +252,42 @@ capabilities:
     status: 'not_disclosed'
     note: 'Known Faces checks duplicates; no re-verification of returning users found'
     checked: '2026-11'
+  eid:
+    status: planned
+    note: eID verification announced, Italy first; not yet released
+    source: 31
+    checked: '2026-11-30'
+  qes:
+    status: 'add_on'
+    note: Qualified Electronic Signature Package; certificates issued by Namirial (QTSP)
+    source: 30
+    checked: '2026-11-30'
+    qtsp: Namirial
+  subprocessors:
+    status: 'yes'
+    note: public sub-processor list per product; no third party for automated liveness or face match
+    source: 30
+    checked: '2026-11-30'
+  biometric_engine:
+    status: 'yes'
+    note: 'own engine: iBeta liveness letter in Onfido''s name'
+    source: 8
+    checked: '2026-11-30'
+  status_page:
+    status: 'yes'
+    note: public status page with 90-day uptime per component
+    source: 33
+    checked: '2026-11-30'
+  risk_scoring:
+    status: 'partial'
+    note: risk threshold on Mastercard Identity scores in a workflow; no customer AML risk rating
+    source: 34
+    checked: '2026-11-30'
+  audit_trail:
+    status: 'yes'
+    note: evidence folder with a time-stamped audit trail per workflow run, downloadable by API
+    source: 32
+    checked: '2026-11-30'
 integration:
   checked: '2026-11'
   docs_public:
@@ -509,6 +545,26 @@ sources:
 - title: 'Entrust PAD Level 2 confirmation letter, Facial Similarity Report: Motion v2 (4 Nov 2026)'
   publisher: iBeta Quality Assurance
   url: https://www.ibeta.com/wp-content/uploads/2026/11/261104-Entrust-PAD-Level-2-Confirmation-Letter.pdf
+  accessed: '2026-11'
+- title: 'Data Privacy: Sub-processors'
+  publisher: Entrust
+  url: https://www.entrust.com/legal-compliance/data-privacy/sub-processors
+  accessed: '2026-11'
+- title: eID Verification (developer guide)
+  publisher: Entrust
+  url: https://documentation.identity.entrust.com/guide/eid-verification/
+  accessed: '2026-11'
+- title: ETSI certified IDV (developer guide)
+  publisher: Entrust
+  url: https://documentation.identity.entrust.com/guide/etsi-certified-idv/
+  accessed: '2026-11'
+- title: Onfido status
+  publisher: Entrust
+  url: https://status.onfido.com/
+  accessed: '2026-11'
+- title: Mastercard Identity Account Opening task
+  publisher: Entrust
+  url: https://documentation.identity.entrust.com/guide/mastercard-identity/
   accessed: '2026-11'
 entity:
   wikidata: null
