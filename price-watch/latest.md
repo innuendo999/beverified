@@ -1,4 +1,4 @@
-# Price watch 2026-11-29
+# Price watch 2026-11-30
 
 31 of 37 pricing pages read.
 
@@ -26,8 +26,10 @@ Each line is a price in our record that the vendor page no longer shows. Open th
 
 ## Money figures that changed since the last run
 
-None (or first run).
+Figures added to or removed from a page since the previous read. Often a new plan or a price change; sometimes a banner or currency switch.
 
+- Didit: added $15, $18, $21, $50, $52, $54, $56, $67, $69, $78, $82, $83, $8; removed $17, $53, $55, $61, $63, $85, $86, $90. https://didit.me/pricing
+- iDenfy: added $0.3; removed none. https://www.idenfy.com/identity-verification-price
 
 ## Pages we could not read
 
