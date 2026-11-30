@@ -1,7 +1,7 @@
 ---
 title: 'Is Shyft Veriscope Still Active? 90 Days of Public Records'
 seoTitle: 'Is Shyft Veriscope Still Active? Travel Rule Audit | BeVerified'
-seoDescription: 'A 90-day audit of public Shyft Veriscope records found four posting firms, three of them in India, and no record that proves Travel Rule data reached a recipient.'
+seoDescription: 'A 90-day audit of public Shyft Veriscope records found four posting firms, three in India, and no record proving Travel Rule data reached a recipient.'
 lede: 'Over 90 days in 2026, only four organisations posted Travel Rule attestations on the public Shyft Veriscope contract, and one Indian exchange made 90.2% of the posts. The public records show requests going out. They do not show any recipient getting the data.'
 section: publications
 cover_label: 'Veriscope public records'
@@ -31,7 +31,7 @@ faq:
   - q: 'Who posts attestations on Shyft Veriscope?'
     a: 'In the audited window, four organisations posted: Giottus (9,371 attestations), Unocoin (895) and Carret (117), all in India, and Endl (2), registered for Canada and Poland. 21 Analytics could not verify the operating entity behind the Endl entry.'
   - q: 'Can Shyft Veriscope reach Binance?'
-    a: 'The public records do not show it. Binance was named in Shyft''s 2021 rollout, but the audit found no Veriscope registry entry linked to Binance by name, domain or endpoint. Attestations did point at 305 Binance-labelled addresses in the window, with no posting Binance entry to answer them on-chain.'
+    a: 'The public records do not show it. Binance was named in Shyft''s 2021 rollout, but the audit found no Veriscope registry entry linked to Binance by name, domain or endpoint. In the window, 305 attestations pointed to Binance-labelled wallets, and no Trust Anchor linked to Binance posted on the network.'
   - q: 'Which Travel Rule providers reviewed on BeVerified mention Veriscope?'
     a: 'WIDTH, Block Infrastructure and Notabene name Veriscope among the networks they support or aim to reach. None of them says on the pages we checked that a Veriscope route is live with named counterparties, so treat those mentions as vendor-stated.'
 sources:
@@ -111,7 +111,7 @@ The only case where both sides were visible is Unocoin. 21 Analytics matched fou
 
 {% include "figures/veriscope-timing.njk" %}
 
-We checked all four pairs. On [XRPSCAN](https://xrpscan.com/tx/E2001655004E697AC3058F4469F6D4077D576C1FCEE92E6BDCADB227FBE9BA6B) the first is a successful payment of 249.5 XRP at 04:57:00 UTC on 8 October 2026, from an account XRPSCAN labels as Giottus to an account it labels as Unodax and links to Unocoin's X account, destination tag 235907. The [matching attestation](https://bx.shyft.network/tx/0x5fb4dfffee53c4c940ce6b9a53146ac5d5a62461fae1fc3549f8119f0429b1e9) was posted by the Giottus Trust Anchor at 04:58:10 UTC and carries the same destination tag in its public data. The other three pairs line up the same way, and these four were the only payments from that Giottus account to that wallet between 8 and 14 October.
+We checked all four pairs. On [XRPSCAN](https://xrpscan.com/tx/E2001655004E697AC3058F4469F6D4077D576C1FCEE92E6BDCADB227FBE9BA6B) the first is a successful payment of 249.5 XRP at 04:57:00 UTC on 8 October 2026, from an account XRPSCAN labels as Giottus to an account it labels as Unodax and links to Unocoin's X account, destination tag 235907. The [matching attestation](https://bx.shyft.network/tx/0x5fb4dfffee53c4c940ce6b9a53146ac5d5a62461fae1fc3549f8119f0429b1e9) was posted by the Giottus Trust Anchor at 04:58:10 UTC and carries the same destination tag in its public data. The other three pairs line up the same way, and these four were the only payments from that Giottus account to that wallet from the first one on 8 October to the last on 14 October.
 
 Giottus told 21 Analytics that all four payments went through its platform. It did not say whether, when or by which channel it sent the Travel Rule data. The audit reports no reply from Unocoin.
 
