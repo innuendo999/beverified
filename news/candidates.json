@@ -23,9 +23,10 @@
       "matched": "acquires",
       "route": "news",
       "priority": 1,
-      "reason": "Ownership or brand change at a ranked provider: news item plus a check of the provider record.",
+      "reason": "false match: \"Alloy\" here is a metal manufacturer, not the provider Alloy",
       "also": "record-check",
-      "first_seen": "2026-11-29"
+      "first_seen": "2026-11-29",
+      "status": "dropped"
     },
     {
       "id": "72e3eca4cd29b3a6",
@@ -43,8 +44,9 @@
       "matched": "european digital identity",
       "route": "news",
       "priority": 1,
-      "reason": "Rule, standard or deadline that changes what KYC and AML buyers must do.",
-      "first_seen": "2026-11-28"
+      "reason": "not a KYC rule: per ADAC (26 Nov 2026) and t3n the digital driving licence in the i-Kfz app is valid only for traffic checks in Germany, with no identity-proof use for banks or private firms; primary BMV pages not readable by our tools (robots)",
+      "first_seen": "2026-11-28",
+      "status": "dropped"
     },
     {
       "id": "7df4aa1979c5afbd",
@@ -62,8 +64,9 @@
       "matched": "eidas",
       "route": "news",
       "priority": 1,
-      "reason": "Rule, standard or deadline that changes what KYC and AML buyers must do.",
-      "first_seen": "2026-11-28"
+      "reason": "no primary source confirms an early 2027 Greek wallet launch: Biometric Update not readable; Ministry of Digital Governance release of 26 Nov 2026 (mindigital.gr/archives/9401) gives no wallet date, only the IMPACTS X-Gov project running Jan 2027 to Dec 2029",
+      "first_seen": "2026-11-28",
+      "status": "dropped"
     },
     {
       "id": "60f80f3a460ff666",
@@ -81,8 +84,9 @@
       "matched": "digital id",
       "route": "news",
       "priority": 1,
-      "reason": "Rule, standard or deadline that changes what KYC and AML buyers must do.",
-      "first_seen": "2026-11-28"
+      "reason": "outside US, UK and EU focus (Vietnam)",
+      "first_seen": "2026-11-28",
+      "status": "digest"
     },
     {
       "id": "c5b795be1802cacc",
@@ -106,9 +110,10 @@
       "matched": "acquire",
       "route": "news",
       "priority": 1,
-      "reason": "Ownership or brand change at a ranked provider: news item plus a check of the provider record.",
+      "reason": "false match: magnesium alloy machinery, not the provider Alloy",
       "also": "record-check",
-      "first_seen": "2026-11-28"
+      "first_seen": "2026-11-28",
+      "status": "dropped"
     },
     {
       "id": "b3a18f6225e53d64",
@@ -132,8 +137,9 @@
       "matched": "hack",
       "route": "incident",
       "priority": 1,
-      "reason": "Incident, lawsuit or regulatory action at a provider in our records: goes to /incidents/ with the vendor's response.",
-      "first_seen": "2026-11-28"
+      "reason": "not an incident at Chainalysis: its analysis of the Binance theft",
+      "first_seen": "2026-11-28",
+      "status": "dropped"
     },
     {
       "id": "dd32748cc95fc3b1",
@@ -182,8 +188,10 @@
       "matched": "hack",
       "route": "incident",
       "priority": 1,
-      "reason": "Incident, lawsuit or regulatory action at a provider in our records: goes to /incidents/ with the vendor's response.",
-      "first_seen": "2026-11-27"
+      "reason": "same story as b3a18f6225e53d64",
+      "first_seen": "2026-11-27",
+      "status": "merged-with",
+      "merged-with": "b3a18f6225e53d64"
     },
     {
       "id": "46b20723c689eac6",
@@ -207,8 +215,9 @@
       "matched": "soc 2",
       "route": "record-check",
       "priority": 2,
-      "reason": "Possible change to certifications or prices in a provider record.",
-      "first_seen": "2026-11-27"
+      "reason": "already in the Regula record: SOC 2 Type II added as vendor_stated in the certification re-check of 20 Nov 2026",
+      "first_seen": "2026-11-27",
+      "status": "dropped"
     },
     {
       "id": "672fe8d9bbb71824",
@@ -251,8 +260,9 @@
       "matched": "fine",
       "route": "incident",
       "priority": 1,
-      "reason": "Incident, lawsuit or regulatory action at a provider in our records: goes to /incidents/ with the vendor's response.",
-      "first_seen": "2026-11-26"
+      "reason": "false match: Mumbai municipal fine, not a provider incident",
+      "first_seen": "2026-11-26",
+      "status": "dropped"
     },
     {
       "id": "d7441551265e5bab",
@@ -301,8 +311,9 @@
       "matched": "eudi wallet",
       "route": "news",
       "priority": 1,
-      "reason": "Rule, standard or deadline that changes what KYC and AML buyers must do.",
-      "first_seen": "2026-11-25"
+      "reason": "vendor marketing: iDenfy \"prepares for\" EUDI Wallet integration, no product launch, rule or deadline",
+      "first_seen": "2026-11-25",
+      "status": "dropped"
     },
     {
       "id": "3ad212a4802b83a9",
@@ -320,8 +331,9 @@
       "matched": "age assurance",
       "route": "news",
       "priority": 1,
-      "reason": "Rule, standard or deadline that changes what KYC and AML buyers must do.",
-      "first_seen": "2026-11-25"
+      "reason": "primary source EDPS Opinion 36/2026 on the EU KIDS Act (12 Nov 2026, edps.europa.eu) found but not readable by our tools (WebFetch client_error, shell 403); can be re-opened if the owner supplies the text",
+      "first_seen": "2026-11-25",
+      "status": "dropped"
     },
     {
       "id": "4fc24753b31fbdd4",
@@ -339,8 +351,9 @@
       "matched": "digital id",
       "route": "news",
       "priority": 1,
-      "reason": "Rule, standard or deadline that changes what KYC and AML buyers must do.",
-      "first_seen": "2026-11-25"
+      "reason": "no new government action found for 17 to 24 Nov 2026; IT-Wallet has been open to all IO users since Dec 2024 and the decree was published in Aug 2026; Biometric Update not readable",
+      "first_seen": "2026-11-25",
+      "status": "dropped"
     },
     {
       "id": "39fb95aded75ee33",
@@ -364,8 +377,9 @@
       "matched": "breach",
       "route": "incident",
       "priority": 1,
-      "reason": "Incident, lawsuit or regulatory action at a provider in our records: goes to /incidents/ with the vendor's response.",
-      "first_seen": "2026-11-25"
+      "reason": "covered by /incidents/ entry chainalysis-2026-10; Chainalysis's own notice (blog/security-incident-october-30) has no update after 10 Nov 2026 (checked 30 Nov 2026)",
+      "first_seen": "2026-11-25",
+      "status": "dropped"
     },
     {
       "id": "fea2ab989157d0eb",
@@ -389,8 +403,10 @@
       "matched": "hack",
       "route": "incident",
       "priority": 1,
-      "reason": "Incident, lawsuit or regulatory action at a provider in our records: goes to /incidents/ with the vendor's response.",
-      "first_seen": "2026-11-24"
+      "reason": "same story as b3a18f6225e53d64",
+      "first_seen": "2026-11-24",
+      "status": "merged-with",
+      "merged-with": "b3a18f6225e53d64"
     },
     {
       "id": "6188c192ba7ffeac",
@@ -458,8 +474,10 @@
       "matched": "breach",
       "route": "incident",
       "priority": 1,
-      "reason": "Incident, lawsuit or regulatory action at a provider in our records: goes to /incidents/ with the vendor's response.",
-      "first_seen": "2026-11-23"
+      "reason": "same story as 39fb95aded75ee33",
+      "first_seen": "2026-11-23",
+      "status": "merged-with",
+      "merged-with": "39fb95aded75ee33"
     },
     {
       "id": "8a735014f145917e",
@@ -527,8 +545,9 @@
       "matched": "breach",
       "route": "incident",
       "priority": 1,
-      "reason": "Incident, lawsuit or regulatory action at a provider in our records: goes to /incidents/ with the vendor's response.",
-      "first_seen": "2026-11-21"
+      "reason": "false match: cricket report",
+      "first_seen": "2026-11-21",
+      "status": "dropped"
     },
     {
       "id": "38256fc3e2449423",
@@ -553,7 +572,9 @@
       "route": "record-check",
       "priority": 2,
       "reason": "Possible change to certifications or prices in a provider record.",
-      "first_seen": "2026-11-21"
+      "first_seen": "2026-11-21",
+      "status": "drafted",
+      "pr": "https://github.com/innuendo999/beverified/pull/288"
     },
     {
       "id": "83da8b1e677c8714",
@@ -609,8 +630,9 @@
       "matched": "eudi wallet",
       "route": "news",
       "priority": 1,
-      "reason": "Rule, standard or deadline that changes what KYC and AML buyers must do.",
-      "first_seen": "2026-11-20"
+      "reason": "vendor event (youniqx test environment), no new rule or deadline; youniqx not reviewed",
+      "first_seen": "2026-11-20",
+      "status": "dropped"
     },
     {
       "id": "6bb3bd95d6058363",
@@ -628,8 +650,9 @@
       "matched": "online safety act",
       "route": "news",
       "priority": 1,
-      "reason": "Rule, standard or deadline that changes what KYC and AML buyers must do.",
-      "first_seen": "2026-11-20"
+      "reason": "commentary on age check circumvention data, no new rule, deadline or enforcement action",
+      "first_seen": "2026-11-20",
+      "status": "dropped"
     },
     {
       "id": "8d2aeb1b05b5ed81",
@@ -647,8 +670,9 @@
       "matched": "designations",
       "route": "news",
       "priority": 3,
-      "reason": "Routine designations go to the monthly digest; programme changes and crypto actions can be news. Promoted to news: \"general license\".",
-      "first_seen": "2026-11-20"
+      "reason": "routine OFAC designations",
+      "first_seen": "2026-11-20",
+      "status": "digest"
     },
     {
       "id": "f9ec90a55c3b40fb",
@@ -672,8 +696,10 @@
       "matched": "breach",
       "route": "incident",
       "priority": 1,
-      "reason": "Incident, lawsuit or regulatory action at a provider in our records: goes to /incidents/ with the vendor's response.",
-      "first_seen": "2026-11-20"
+      "reason": "same story as 39fb95aded75ee33",
+      "first_seen": "2026-11-20",
+      "status": "merged-with",
+      "merged-with": "39fb95aded75ee33"
     },
     {
       "id": "3e1cf95021399945",
@@ -722,8 +748,9 @@
       "matched": "eudi wallet",
       "route": "news",
       "priority": 1,
-      "reason": "Rule, standard or deadline that changes what KYC and AML buyers must do.",
-      "first_seen": "2026-11-19"
+      "reason": "commentary on EUDI Wallet readiness, no new rule or deadline; status tracked in /news/eu-digital-identity-wallet-deadline-december-2026/",
+      "first_seen": "2026-11-19",
+      "status": "dropped"
     },
     {
       "id": "cc11b83b14bb2593",
