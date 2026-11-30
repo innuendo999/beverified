@@ -61,7 +61,7 @@ sources:
     accessed: 2026-11
 ---
 
-Shyft Veriscope is a [Travel Rule](/glossary/travel-rule/) network built on the public Shyft blockchain. It launched with big names in 2021, and it still shows up in vendors' lists of supported networks next to TRUST, TRP and others. A new audit of 90 days of public Veriscope records shows how little of that list is visible on-chain today.
+Shyft Veriscope runs [Travel Rule](/glossary/travel-rule/) messaging on top of Shyft, a public blockchain. It launched with big names in 2021, and it still shows up in vendors' lists of supported networks next to TRUST, TRP and others. A new audit of 90 days of public Veriscope records shows how little of that list is visible on-chain today.
 
 The audit comes from 21 Analytics, a Swiss maker of Travel Rule software, which published its [full method and findings](https://www.21analytics.co/blog/shyft-veriscope-how-active-is-the-travel-rule-network/) on 30 November 2026. BeVerified did not run the audit. We re-counted the public Shyft and XRP Ledger records ourselves on 30 November 2026 and got the same numbers; the last section says what we checked and what we took from the audit.
 
@@ -124,7 +124,7 @@ In Veriscope's own workflow, the data exchange starts after an attestation is po
 
 India's rules are strict on this point. FIU-IND's updated guidelines for virtual digital asset providers of 8 January 2026 require immediate and secure transmission of originator and beneficiary data and [expressly prohibit post-facto submissions](https://www.jsalaw.com/wp-content/uploads/2026/04/JSA-Newsletter-FinTech-30th-Edition-January-March-2026.Final_.pdf), according to a summary by the law firm JSA. The audit also cites FATF's virtual asset guidance, which expects the data to go before or at the time of the transfer.
 
-What the public records cannot tell us: whether Giottus sent the data on time through some other channel, whether Unocoin received it, and whether Unocoin answered through Veriscope later. The four matches fix the order of the public events. They say nothing about the private exchange.
+Three questions stay open. Did Giottus send the data in time some other way? Did it reach Unocoin? Did Unocoin answer through Veriscope at some later point? The chain records settle which event came first, but the private side of the exchange is not on them.
 
 ## What this means if you are choosing a Travel Rule provider
 
@@ -132,9 +132,11 @@ Some providers in our [Travel Rule ranking](/providers/travel-rule/) list Verisc
 
 The same test works for any network, not only Veriscope:
 
-- Start from the exchanges and custodians your customers actually send to, then ask which route the provider uses for each one.
+- List the exchanges and custodians your customers send to most, then ask the provider which route it uses for each of them.
 - Ask for a recent production record for a counterparty you need: when the request went out, when the reply came, and proof the data was received. For Veriscope, the audit points to the "data requested" and "encrypted data received" records, which can be checked against the attestation without showing the customer data.
-- Confirm with the counterparty itself which route it accepts for the legal entity you deal with.
+- Ask each counterparty directly which network it accepts, and for which of its legal entities.
+
+The same goes for AI answers. If an assistant suggests Veriscope, look at how old its source is: a page from the 2021 rollout says nothing about who is reachable today.
 
 How networks connect to each other is covered in our explainer on [Travel Rule interoperability](/glossary/travel-rule-interoperability/), and the [TRUST network guide](/guide/trust-network-explained/) shows what a members-only network with published due diligence looks like.
 
