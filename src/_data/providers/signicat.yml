@@ -255,10 +255,10 @@ capabilities:
     schemes: [BankID Sweden, BankID Norway, MitID, FTN, Freja eID, Mobiilivarmenne]
   qes:
     status: 'yes'
-    note: Signicat named among eIDAS-certified QTSPs (third-party report); EU Trusted List entry to confirm
-    source: 31
+    note: 'own QTSP: Signicat S.L.U. on the Spanish Trusted List for qualified e-signature certificates'
+    source: 32
     checked: '2026-11-30'
-    qtsp: Signicat
+    qtsp: Signicat S.L.U.
   subprocessors:
     status: 'yes'
     note: public sub-processor list, effective 1 Jul 2026
@@ -269,8 +269,9 @@ capabilities:
     note: engine behind the biometric flow not named
     checked: '2026-11-30'
   status_page:
-    status: 'not_disclosed'
-    note: third-party monitors track an official status page; address not confirmed
+    status: 'yes'
+    note: public status page with components per product and incident history
+    source: 33
     checked: '2026-11-30'
   risk_scoring:
     status: 'yes'
@@ -341,9 +342,9 @@ certifications:
   source: 26
 - name: eIDAS Qualified Trust Service Provider
   program: other
-  what: Qualified trust services
-  status: vendor_stated
-  source: 5
+  what: 'Signicat S.L.U. on the Spanish Trusted List (qualified e-signature certificates); Signicat AS on the Norwegian list (qualified time stamps) (checked 30 Nov 2026)'
+  status: confirmed
+  source: 32
 - name: SOC 2
   program: soc2
   what: Security controls report (Type 2 stated for 2019)
@@ -527,6 +528,14 @@ sources:
 - title: Identomat becomes eIDAS certified
   publisher: Biometric Update
   url: https://www.biometricupdate.com/202411/identomat-becomes-eidas-certified
+  accessed: '2026-11'
+- title: 'EU Trusted List browser: ES'
+  publisher: European Commission (eIDAS Dashboard)
+  url: https://eidas.ec.europa.eu/efda/trust-services/browse/eidas/tls/tl/ES
+  accessed: '2026-11'
+- title: 'Signicat Status'
+  publisher: Signicat
+  url: https://status.signicat.com/
   accessed: '2026-11'
 entity:
   wikidata: null

@@ -101,7 +101,7 @@ Points, sub-score = points + 1, cap 5. Vendor-stated claims earn nothing here; t
 
 Deductions: public regulatory action, disclosed breach or incident in the last 24 months, -1 each, from `incidents.yml` (`counted: false` is not deducted).
 
-Open risk: the EU Trust List browser and the ANSSI list may not be readable by our tools. Where they are not, the owner checks in a browser and the record stores the date.
+Register checks: the EU Trust List (eidas.ec.europa.eu) and the ANSSI catalogue were read through a browser on 2026-11-30; the record stores the date in `what`. The QSCert register lists eIDAS identity proofing component certificates without naming the standard.
 
 ### CDD file and lifecycle (20%)
 

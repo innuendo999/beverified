@@ -292,8 +292,9 @@ capabilities:
     note: iBeta results vendor-stated; engine not named
     checked: '2026-11-30'
   status_page:
-    status: 'not_disclosed'
-    note: third-party monitors track an official status page; address not confirmed
+    status: 'yes'
+    note: public status page with 90-day uptime per component, incl. QES and the Namirial QTSP
+    source: 27
     checked: '2026-11-30'
   risk_scoring:
     status: 'yes'
@@ -313,9 +314,9 @@ certifications:
   source: 1
 - name: eIDAS qualified trust service provider
   program: other
-  what: Qualified e-signature certificates (Fourthline Trust Services AB, Aug 2026)
-  status: vendor_stated
-  source: 10
+  what: 'Fourthline Trust Services AB on the Swedish Trusted List (PTS): qualified e-signature certificates and remote signing (checked 30 Nov 2026)'
+  status: confirmed
+  source: 26
 - name: ISO/IEC 30107-3 (iBeta Level 1 and 2)
   program: ibeta_pad
   level: [1, 2]
@@ -471,6 +472,14 @@ sources:
 - title: EU Digital Identity Wallet
   publisher: Fourthline
   url: https://www.fourthline.com/eu-digital-identity-wallet
+  accessed: '2026-11'
+- title: 'EU Trusted List browser: SE'
+  publisher: European Commission (eIDAS Dashboard)
+  url: https://eidas.ec.europa.eu/efda/trust-services/browse/eidas/tls/tl/SE
+  accessed: '2026-11'
+- title: 'Fourthline Service Statuspage'
+  publisher: Fourthline
+  url: https://status.fourthline.com/
   accessed: '2026-11'
 entity:
   wikidata: null
