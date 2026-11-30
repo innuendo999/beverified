@@ -233,7 +233,30 @@ await runSource('rivr', async () => {
   const h = hash(text);
   if (prev && prev.hash !== h) report.toCheck.push({ source: 'rivr', note: 'The RIVR results page changed since the last run. Check new aliases and values; an alias counts only when the vendor disclosed it.' });
   const aliases = [...new Set(text.match(/\b(MTDS|DVS|PAD-[AP])\s?\d+\b/g) || [])];
+  // Aliases a vendor disclosed (certWatch.yml names.<slug>.rivr) must still be on the page.
+  const onPage = new Set(aliases.map(norm));
+  for (const [alias, slug] of Object.entries(nameMap.rivr || {}))
+    if (!onPage.has(alias)) report.toCheck.push({ source: 'rivr', slug, note: `Disclosed RIVR alias no longer found on the results page (normalised "${alias}"): ${cfg.sources.rivr.url}` });
   return { hash: h, aliases, summary: { aliases: aliases.length } };
+});
+// Lab news (BixeLab, Ingenium, IAD certification): discovery only. A new line that names a reviewed provider
+// goes to "To check"; the letter itself is what we open and cite, never the news item.
+const NAME_RE = Object.values(providers).filter((p) => p.name && p.name.length >= 4)
+  .map((p) => [p.slug, new RegExp(`\\b${p.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i')]);
+await runSource('lab_news', async () => {
+  const prev = readJson(path.join(stateDir, 'snapshots', 'lab_news.json'), null);
+  const pages = {};
+  for (const n of cfg.sources.lab_news || []) {
+    const lines = toText(await get(`lab_news-${n.id}`, n.url)).split('\n').filter((l) => l.length > 30 && l.length < 400);
+    const hits = {};
+    for (const l of lines) for (const [slug, re] of NAME_RE) if (re.test(l)) hits[hash(l)] = { slug, line: l };
+    pages[n.id] = { url: n.url, hits };
+    if (!lines.length) throw new Error(`${n.id}: page returned no text`);
+    const before = prev?.pages?.[n.id]?.hits;
+    if (before) for (const [k, v] of Object.entries(hits)) if (!before[k])
+      report.toCheck.push({ source: 'lab_news', slug: v.slug, note: `${n.id}: "${v.line.slice(0, 160)}" (${n.url}). Open the lab letter before changing the record.` });
+  }
+  return { pages, summary: { pages: Object.keys(pages).length, mentions: Object.values(pages).reduce((a, p) => a + Object.keys(p.hits).length, 0) } };
 });
 // ACCS: one page per provider entry that cites an ACCS registry page.
 const accsPages = [];
