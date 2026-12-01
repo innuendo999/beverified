@@ -288,6 +288,16 @@ capabilities:
     status: 'not_disclosed'
     note: 'no re-verification of returning users found'
     checked: '2026-11'
+  liveness_mode:
+    status: both
+    note: passive by default; optional smile check prompts the user
+    source: 21
+    checked: '2026-12'
+  liveness_offer:
+    status: platform
+    note: liveness only inside KYC face checks
+    source: 21
+    checked: '2026-12'
 certifications:
 - name: SOC 2 Type II
   program: soc2
@@ -419,6 +429,10 @@ sources:
   publisher: AiPrise
   url: https://docs.aiprise.com/docs/one-click-kyc-coverage
   accessed: '2026-11'
+- title: Global KYC and identity verification
+  publisher: AiPrise
+  url: https://www.aiprise.com/kyc
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -436,6 +450,7 @@ verification_notes:
 - 'SOC 2 Type II is vendor-stated (homepage badge; support article says it is audited annually by an unnamed independent firm); no report opened. ISO 27001 not claimed. The homepage shows a GDPR badge but the support article says AiPrise is still working toward full GDPR compliance; GDPR is not listed.'
 - 'Alternative Vespia: vespia.io shows a "Veriff is acquiring Vespia" banner and its sign-up buttons go to veriff.com (Oct 2026). The alternatives list is a locked field; editor to review.'
 - 'No Gartner Peer Insights page for AiPrise was found.'
+- '2026-12-01: added capabilities liveness_mode (both, source 21) and liveness_offer (platform, source 21) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:

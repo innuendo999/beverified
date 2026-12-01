@@ -253,6 +253,16 @@ capabilities:
     status: not_disclosed
     note: "not found in public docs"
     checked: '2026-11'
+  liveness_mode:
+    status: passive
+    note: vendor says passive liveness, no blinking or smiling
+    source: 31
+    checked: '2026-12'
+  liveness_offer:
+    status: both
+    note: own Biometric verification product; GBG Go also offers a liveness-only setup
+    source: 32
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -492,6 +502,14 @@ sources:
   publisher: GBG
   url: https://www.gbgplc.com/legal-and-regulatory/additional-terms/identity-verification/greenid-mandatory-additional-terms-section-1-document-verification-service-terms
   accessed: '2026-11'
+- title: Biometric verification & Facial recognition software
+  publisher: GBG
+  url: https://www.gbg.com/en-us/verify-identity/biometric-verification/
+  accessed: '2026-12'
+- title: How to combine document and biometric modules
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/guides/best-practices/docs-and-bio
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -507,6 +525,7 @@ verification_notes:
 - FedRAMP Moderate is held by Acuant, Inc. for COFRS (source 14); it does not cover GBG Go as a whole.
 - User ratings are thin. G2 lists GBG Go with one review (4.0). Gartner Peer Insights shows no GBG reviews. Capterra lists "GBG Digital Risk Management Intelligence Platform" (1 review, 3.0), which does not clearly match GBG Go, so it is not used.
 - Loqate publishes EUR and other pay-as-you-go prices besides those recorded; only the GBP Address Verify range is recorded.
+- '2026-12-01: added capabilities liveness_mode (passive, source 31) and liveness_offer (both, source 32) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
