@@ -422,6 +422,16 @@ capabilities:
     status: 'not_disclosed'
     note: no exportable per-customer audit trail described
     checked: '2026-11-30'
+  liveness_mode:
+    status: passive
+    note: 'Presence Verification: passive selfie, no head turns or blinking'
+    source: 46
+    checked: '2026-12'
+  liveness_offer:
+    status: both
+    note: separate Biometric Authentication and Presence Verification products; also in IDV
+    source: 47
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -754,6 +764,14 @@ sources:
   publisher: Veriff
   url: https://www.veriff.com/data-retention/ver-vdr-2301
   accessed: '2026-12-01'
+- title: Passive Liveness Detection & Presence Verification
+  publisher: Veriff
+  url: https://www.veriff.com/product/presence-verification
+  accessed: '2026-12'
+- title: 'Biometric Authentication: Safe & Seamless Access'
+  publisher: Veriff
+  url: https://www.veriff.com/product/biometric-authentication
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -771,6 +789,7 @@ verification_notes:
 - 'FIDO register entries list an expiry (DocAuth 1 Oct 2029, Face Verification 13 Nov 2029) but no issue date. DocAuth covers the Full Auto IDV product only, not hybrid review. The direct DocAuth products page did not load; both entries were read on the Face Verification products page.'
 - 'Homepage also lists CCPA/CPRA and GDPR compliance; these are compliance statements, not certificates, and are not listed.'
 - 'Certification re-check 2026-11-20: FIDO certified products page lists Veriff Face Verification Level 2 (expires 13 Nov 2029) and DocAuth (expires 1 Oct 2029), both tested by Ingenium; UK DVS entry matches the register (14 Jan 2026 to 14 Jan 2029).'
+- '2026-12-01: added capabilities liveness_mode (passive, source 46) and liveness_offer (both, source 47) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
