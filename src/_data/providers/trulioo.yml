@@ -271,6 +271,16 @@ capabilities:
     status: not_disclosed
     note: "not found in public docs"
     checked: '2026-11'
+  liveness_mode:
+    status: passive
+    note: KYC Documents page names a passive liveness check
+    source: 28
+    checked: '2026-12'
+  liveness_offer:
+    status: platform
+    note: face biometrics as an option inside KYC Documents
+    source: 28
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -482,6 +492,10 @@ sources:
   publisher: Trulioo
   url: https://developer.trulioo.com/docs/step-4b-verify
   accessed: '2026-11'
+- title: Document Verification - ID and Biometrics
+  publisher: Trulioo
+  url: https://www.trulioo.com/solutions/identity-verification/kyc-documents
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -496,6 +510,7 @@ verification_notes:
 - 'ISO 27001 (since 2015, 2022 version in footer) and SOC 2 Type 2 (Feb 2024) remain vendor-stated: the security page (re-checked 2026-10-22) names only "a qualified registrar" and "an accredited external firm" and offers documents on request. trust.trulioo.com blocks automated access.'
 - 'G2 pros/cons themes are behind a login; user_reviews themes kept as general statements without counts.'
 - 'G2 pricing tab (per transaction, free trial) carries vendor data last updated 27 Jan 2021; treat the free trial as unconfirmed by Trulioo, whose pricing page lists none.'
+- '2026-12-01: added capabilities liveness_mode (passive, source 28) and liveness_offer (platform, source 28) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:

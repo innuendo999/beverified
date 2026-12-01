@@ -454,6 +454,16 @@ capabilities:
     status: 'not_disclosed'
     note: no public status page found
     checked: '2026-11-30'
+  liveness_mode:
+    status: both
+    note: buyer chooses passive or active liveness in the SDK
+    source: 24
+    checked: '2026-12'
+  liveness_offer:
+    status: both
+    note: separate liveness price line and Face SDK; liveness also in the KYC flow
+    source: 1
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -656,6 +666,10 @@ sources:
   publisher: KYCAID
   url: https://docs.kycaid.com/callbacks/verification-status-changed
   accessed: '2026-11'
+- title: Passive & Active Liveness Check API
+  publisher: KYCAID
+  url: https://kycaid.com/liveness-check/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -677,6 +691,7 @@ verification_notes:
 - 'User ratings: G2 (Kycaid ID Verification) and Capterra (Kycaid) show 0 reviews; no Gartner Peer Insights page found. Trustpilot 2.2 from 38 reviews is mostly end users being verified, not buyers.'
 - 'Verification speed: about page gives both "20-sec" and "under 11 seconds"; not used.'
 - 'Certification re-check 2026-11-20: privacy policy section 14 says compliance with ISO/IEC 27001, SOC 2 Type 2 and PCI DSS is continuously verified; it does not claim certification. ISO entry wording narrowed, SOC 2 added as vendor_stated.'
+- '2026-12-01: added capabilities liveness_mode (both, source 24) and liveness_offer (both, source 1) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:

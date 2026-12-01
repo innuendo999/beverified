@@ -384,6 +384,16 @@ capabilities:
     note: session audit log and PDF export per session
     source: 27
     checked: '2026-11-30'
+  liveness_mode:
+    status: both
+    note: passive, 3D Flash and 3D Action (blink or nod), chosen per workflow
+    source: 29
+    checked: '2026-12'
+  liveness_offer:
+    status: both
+    note: standalone Passive Liveness API billed per call; liveness also in KYC workflows
+    source: 30
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -637,6 +647,14 @@ sources:
   publisher: Didit
   url: https://didit.me/products/workflow-orchestrator/
   accessed: '2026-11'
+- title: 'Liveness Detection API: Deepfake Prevention'
+  publisher: Didit
+  url: https://docs.didit.me/core-technology/liveness/overview
+  accessed: '2026-12'
+- title: Passive Liveness
+  publisher: Didit
+  url: https://docs.didit.me/standalone-apis/passive-liveness
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -658,6 +676,7 @@ verification_notes:
 - 'No breach, enforcement action or lawsuit involving Didit found in searches on 17 Nov 2026.'
 - 'Certification re-check 2026-11-20: the Level 2 letter (9 Nov 2026) is now listed on iBeta''s own page under Didit Identity; the entry cites the ibeta.com copy instead of the copy on Didit''s storage.'
 - 'Sandbox pass 27 Nov 2026 (own account, signed in by the owner): the workflow editor lists AML screening at $0.27 per screening, while the public pricing page read on 17 Nov 2026 lists $0.20. Recorded as a separate console item; budget, verdict and scores still use the pricing page until it is re-read. Liveness shows $0.15 in the editor without saying passive or active. Billing shows Enterprise from $15,000 a year with 15% to 40% off list prices. Our test session paired Brazil passport data with Didit''s Argentine sample passport image; treated as simulated data. No standalone AML search by name in the console (API only, as far as we saw), so no name search was recorded.'
+- '2026-12-01: added capabilities liveness_mode (both, source 29) and liveness_offer (both, source 30) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 clips:
 - file: /assets/video/didit/sandbox-test.mp4
   poster: /assets/img/screens/didit/sandbox-test-poster.webp

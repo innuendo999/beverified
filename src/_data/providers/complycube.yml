@@ -377,6 +377,16 @@ capabilities:
     note: audit logs per client through the API
     source: 27
     checked: '2026-11-30'
+  liveness_mode:
+    status: both
+    note: passive in Identity Check; active video with motion and voice challenges in Enhanced Identity Check
+    source: 29
+    checked: '2026-12'
+  liveness_offer:
+    status: platform
+    note: liveness presented as part of onboarding on the platform
+    source: 18
+    checked: '2026-12'
 certifications:
 - name: UK DIATF certified identity service
   program: uk_dvs
@@ -566,6 +576,10 @@ sources:
   publisher: ComplyCube
   url: https://status.complycube.com
   accessed: '2026-11'
+- title: Identity Check
+  publisher: ComplyCube
+  url: https://docs.complycube.com/documentation/product-guides/biometric-and-liveness-verification/identity-check
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -581,6 +595,7 @@ verification_notes:
 - ISO/IEC 27001:2022, ISO 9001:2015, ISO/IEC 30107-3 Level 2 (lab not named), Cyber Essentials and ACCS 4:2020 are vendor-stated only. trust.complycube.com showed no certificate content, and no certification-body, lab, IASME or ACCS register entry was found.
 - The developer docs compliance page also lists SOC 2 Type II as "compliant" (no auditor or report date) and the Security & Compliance Center lists ACCS 2:2021; neither added as a certification.
 - G2 and Capterra review text is behind a login, so user review themes are general statements, not counted themes.
+- '2026-12-01: added capabilities liveness_mode (both, source 29) and liveness_offer (platform, source 18) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 clips:
 - file: /assets/video/complycube/aml-screening.mp4
   poster: /assets/img/screens/complycube/aml-screening-poster.webp
