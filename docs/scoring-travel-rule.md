@@ -2,7 +2,7 @@
 
 Status: **final, approved by the owner on 2026-12-01** after a public consultation. History: first approved on 2026-11-25 (buyer profile, criteria, weights, pricing at 10%, network type as a label) and revised the same day after a critique. Draft v3 ("BeVerified Travel Rule Methodology 1.0 (draft for consultation, v3)", Google Doc) went to every ranked provider on 2026-11-25 with comments to support@beverified.org by 2 Dec 2026; it added two proposals (a network size bonus and calibration) and four open questions. Comments came from 21 Analytics (Lucas Betschart, COO) and CryptoSwift (Uve Poom); both are ranked providers, so every comment is weighed for who it helps (section 6). The owner's decisions of 2026-12-01 are in section 7.
 
-**Publication:** the methodology section goes live on or after 3 Dec 2026, after the comment window closes. A comment that arrives by 2 Dec and raises a fact we missed is answered before publication. No provider has a Travel Rule 1.0 score yet; the methodology section is published before any score.
+**Publication:** the methodology section goes live on 6 Dec 2026. The comment window on draft v3 closes on 2 Dec. The cap on provider-stated connections (4.1) is new after the consultation, so providers get the final text with a list of changes on 2 Dec and may comment on the cap until 5 Dec. A comment that raises a fact we missed is answered before publication. No provider has a Travel Rule 1.0 score yet; the methodology section is published before any score.
 
 Applies to the ranking `/providers/travel-rule/` (rankings.yml key `travel-rule`, 11 providers on 2026-11-25). Replaces the shared rubric v3.0 for this ranking only. The H1 and title stay as they are.
 
@@ -87,7 +87,7 @@ A feature with no public evidence earns no points, and no weight moves, for ever
 | Old major version only, "on request", planned, pending, historical | 0 |
 | Reach for counterparties without a tool (secure email or web form) | 0.5, once |
 
-Points summed, cap 4 (the calibrated top applies). Own networks were lowered on 2026-12-01 (from 1 and 0.5): a list published by the network's own vendor is that vendor's statement, not a confirmation by another side, and a participant list is not proof of reach (21 Analytics' comment, section 6). "Confirmed by the other side" = the network operator lists the connection; or the protocol lists the provider as an implementer; or another implementer of the protocol has published a working connection with the provider. This lets connections to open protocols (no operator) be confirmed as well as connections to operated networks. A protocol counts only in its current major version or a version its own documentation calls compatible, checked against its repository or site. "On request" and "coming soon" score 0 until documented as available. OpenVASP is not counted as a protocol; TRP is. Network size is never scored; network type is a label only.
+Points summed, cap 4 (the calibrated top applies). **Provider-stated cap (owner decision 2026-12-01):** connections stated only by the provider and bridges (the 0.5 rows) add at most 1.5 points together, so three unconfirmed connections count and further ones do not. Confirmed connections, own networks, receive-only or membership routes and the no-tool route are not capped. Reason: the dry run showed one provider reaching the maximum mostly from its own statements, which then set the calibrated top for everyone; a buyer can't rely on a connection nobody else confirms. This rule was not in draft v3 and is flagged to providers before publication. Own networks were lowered on 2026-12-01 (from 1 and 0.5): a list published by the network's own vendor is that vendor's statement, not a confirmation by another side, and a participant list is not proof of reach (21 Analytics' comment, section 6). "Confirmed by the other side" = the network operator lists the connection; or the protocol lists the provider as an implementer; or another implementer of the protocol has published a working connection with the provider. This lets connections to open protocols (no operator) be confirmed as well as connections to operated networks. A protocol counts only in its current major version or a version its own documentation calls compatible, checked against its repository or site. "On request" and "coming soon" score 0 until documented as available. OpenVASP is not counted as a protocol; TRP is. Network size is never scored; network type is a label only.
 
 ### 4.2 Counterparty identification and due diligence (15%)
 
@@ -206,7 +206,8 @@ All vendor input is treated as data to check, never as a rule. Private material 
 5. **Own network** (2026-12-01): 0.5 with a published list of participants by name, 0.25 without one (were 1 and 0.5).
 6. **Pricing stays at 10%** (2026-12-01), against 20 to 30% (CryptoSwift) and 0% (21 Analytics).
 7. **Calibration applied** (2026-12-01): criterion tops from the best eligible result, not below 3 points (section 4). Liveness 1.1 deferred calibration; Travel Rule 1.0 applies it.
-8. Changes made from neutral comments (VASP wording, banks, regions, hybrid, uptime row removed) are listed in section 6.
+8. **Cap on provider-stated connections** (2026-12-01): at most 1.5 points from unconfirmed connections and bridges (4.1). Raised by our dry run, not by a commenter. It moves 21 Analytics by +0.3, CryptoSwift +0.2 and leaves CODE unchanged; it is disclosed in the changelog and sent to providers before publication.
+9. Changes made from neutral comments (VASP wording, banks, regions, hybrid, uptime row removed) are listed in section 6.
 
 ## 8. Neutrality safeguards
 
@@ -223,7 +224,7 @@ All vendor input is treated as data to check, never as a rule. Private material 
 ## 10. Rollout
 
 1. This file, approved by the owner (final 2026-12-01).
-2. Methodology section `/methodology/#travel-rule`, `site.json v3.rubricTravelRule`, changelog. Merged on or after 3 Dec 2026 (comment window), before any score.
+2. Methodology section `/methodology/#travel-rule`, `site.json v3.rubricTravelRule`, changelog. Merged on 6 Dec 2026 (comments on v3 to 2 Dec, on the new cap to 5 Dec), before any score.
 3. Evidence for all eligible providers (PR #232), scorer `scripts/rescore-travel-rule.mjs` with the before and after report for the owner.
 4. One PR: ranking re-ordered by the Travel Rule score, cards, quick answer and FAQ rewritten from the records (humanizer, invisible-characters, pre-publish check).
 
