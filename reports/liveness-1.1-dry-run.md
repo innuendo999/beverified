@@ -66,3 +66,7 @@ In: FaceTec, Didit, Onfido, iProov. Out: KYCAID (#23, no lab letter in its name)
 - Persona and Veridas tie at 3.2 for #10 and #11. The liveness tie rule of 3 Nov 2026 (highest confirmed iBeta level) also ties, since both are Level 2, so the unrounded score decides. Owner confirmed on 1 Dec 2026: Veridas #10, Persona #11.
 - ADVANCE.AI, iProov and Veridas: ask for public copies of their IAD letters. Each would move to 4 to 5 on IAD.
 - Calibration: deferred by the owner on 1 Dec 2026; none applied until then.
+
+## Build, 1 Dec 2026
+
+`scripts/rescore-liveness.mjs` reads the same inputs from the provider records (`liveness{}`, sources added) and reproduces this table, with one correction: Paravision's injection step is 1.5, not 2.5. Its own record describes injection defence only as a separate complementary product, with no controls documented, so the 2.5 in the dry run had no source. Paravision moves from 3.1 to 2.8 (#12 to #15); the top 10 does not change.

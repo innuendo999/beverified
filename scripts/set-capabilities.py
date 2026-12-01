@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Upsert capabilities{} / integration{} keys and append sources in provider records,
+"""Upsert capabilities{} / integration{} / liveness{} keys and append sources in provider records,
 without reformatting the rest of the YAML file.
 
 Usage: python3 scripts/set-capabilities.py <batch.json> [--dry]
@@ -9,9 +9,13 @@ batch.json:
   "<slug>": {
     "sources": [{"title": ..., "publisher": ..., "url": ..., "accessed": "2026-11"}],
     "capabilities": {"<key>": {"status": "yes", "note": "...", "source": "@1"}, ...},
-    "integration": {"<key>": {...}}
+    "integration": {"<key>": {...}},
+    "liveness": {"<key>": {...}}
   }
 }
+
+liveness{} (Liveness 1.1 inputs, docs/data-schema.md) is created when missing, just above
+category_scores (and its generated-block comments) or at the end of the file.
 
 A key given in full replaces the existing key. A key given with "merge": true keeps the
 existing fields and adds or overwrites only the fields given. "@n" in any *source field
@@ -45,6 +49,20 @@ def emit_key(key, val, indent="  "):
         else:
             lines.append(f"{indent}  {k}: {scalar(v)}")
     return lines
+
+
+def ensure_block(lines, top):
+    if any(l.rstrip() == f"{top}:" for l in lines):
+        return
+    ins = next((i for i, l in enumerate(lines) if l.rstrip() == "category_scores:"), None)
+    if ins is None:
+        ins = len(lines)
+        while ins and not lines[ins - 1].strip():
+            ins -= 1
+    else:
+        while ins and lines[ins - 1].startswith("#"):
+            ins -= 1
+    lines[ins:ins] = [f"{top}:"]
 
 
 def block_range(lines, top):
@@ -87,9 +105,10 @@ def main():
         def resolve(v):
             return {k: (ref[int(x[1:])] if isinstance(x, str) and x.startswith("@") else x) for k, x in v.items()}
 
-        for top in ("capabilities", "integration"):
+        for top in ("capabilities", "integration", "liveness"):
             for key, val in spec.get(top, {}).items():
                 val = resolve(val)
+                ensure_block(lines, top)
                 s, e = block_range(lines, top)
                 kr = key_range(lines, s, e, key)
                 if val.pop("merge", False):

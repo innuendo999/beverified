@@ -72,6 +72,18 @@ export default {
       const score = d.c.score_source === "category" ? q.category_scores?.[d.c.slug]?.score ?? null : q.score;
       return { ...s, score };
     },
+    // Ranking tools (category file ranking_tools: liveness; owner approved the canvas "BeVerified Liveness: evidence coverage
+    // and buyer fit filter (mockup)", 2026-12-01): fit filter counts over the listed providers, and the shortlist data.
+    rankingTools: (d) => {
+      if (d.c.ranking_tools !== "liveness") return null;
+      const listed = (d.entries || []).filter((e) => e.v2?.tools);
+      return {
+        filters: [["web", "Web onboarding"], ["mob", "Native iOS and Android"], ["op", "On-premises or private cloud"]]
+          .map(([key, label]) => ({ key, label, listed: listed.filter((e) => e.v2.tools.fit[key]).length })),
+        compare: listed.map((e) => ({ rank: e.rank, name: e.r.name || e.q.name, slug: e.q.slug, score: e.score, price: e.price || "Not published",
+          ...e.v2.tools, iad: e.v2.tools.iad.short })),
+      };
+    },
     // Cost calculator input (category file budget_calc: true), built from each record's budget{} and pricing.items.
     budgetCalc: (d) => (d.c.budget_calc ? (d.rankings[d.c.slug]?.providers || [])
       .map((r, i) => (r.slug && d.providers[r.slug] ? calcProvider({ slug: r.slug, ...d.providers[r.slug] }, i + 1, r) : null))
