@@ -12,7 +12,7 @@
       <tbody>
       {%- for e in entries %}{% if e.rank <= 3 %}
         <tr{% if e.rank == 1 %} class="is-first"{% endif %}>
-          <th scope="row"><span class="r2-prov"><span class="r2-num">{{ e.rank | pad2 }}</span>{% if e.q and e.q.logo.wordmark %}<img class="wordmark wordmark--sm h-18 maxw-80" src="{{ e.q.logo.wordmark }}" alt="">{% endif %}<span>{{ e.r.name }}</span></span></th>
+          <th scope="row"><span class="r2-prov"><span class="r2-num">{{ e.rank | pad2 }}</span>{% if e.q and e.q.logo.wordmark %}<img class="wordmark wordmark--sm h-18 maxw-80" src="{{ e.q.logo.wordmark }}" alt="">{% endif %}<span{% if rankingTools and e.q and e.q.logo.wordmark %} class="visually-hidden"{% endif %}>{{ e.r.name }}</span></span></th>
           <td data-label="{{ c.score_label or 'Score' }}" class="num"><strong>{{ e.score | score1 }}</strong> <span class="c-muted">/ 5</span></td>
           {%- for col in e.v2.cols %}
           <td data-label="{{ col.label }}">{% if col.ok %}<span class="r2-ok"><span aria-hidden="true">✓</span> {{ col.ok }}</span>{% endif %}{% if col.ok and col.text %} <span class="c-muted" aria-hidden="true">·</span> {% endif %}{{ col.text }}</td>
@@ -83,7 +83,7 @@
       </div>
       <ul class="r2-chips list-none" aria-label="Evidence">
         {%- for ch in e.v2.chips %}<li class="{% if ch.ok %}is-ok{% endif %}">{% if ch.icon %}{% icon ch.icon %}{% if ch.ok %}<span class="visually-hidden">Confirmed: </span>{% endif %}{% elif ch.ok %}<span aria-hidden="true">✓ </span>{% endif %}{{ ch.label }}</li>{% endfor %}
-        {%- if e.v2.price %}<li class="is-price">{% if c.evidence == "aml" %}{% icon "price-tag" %}{% endif %}{{ e.v2.price }}</li>{% endif %}
+        {%- if e.v2.price %}<li class="is-price">{% if c.evidence == "aml" %}{% icon "price-tag" %}{% endif %}{% if e.v2.price == "Not publicly disclosed" %}Price not published{% else %}{{ e.v2.price }}{% endif %}</li>{% endif %}
       </ul>
       {%- if e.v2.tools %}
       {%- set sh = e.v2.tools.share %}

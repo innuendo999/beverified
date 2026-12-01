@@ -2966,6 +2966,8 @@ details.rv6-job > summary::-webkit-details-marker { display: none; }
 .r2-short.is-on { background: var(--ink) !important; border-color: var(--ink); border-style: solid; color: #fff; }
 .r2-short:disabled { opacity: 0.55; cursor: not-allowed; }
 .r2-shortbar { position: sticky; bottom: 16px; z-index: 20; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; margin: 16px auto 0; max-width: 720px; padding: 10px 12px 10px 18px; border-radius: var(--radius-tile); background: var(--ink); color: #fff; font-size: 14px; box-shadow: 0 8px 24px rgba(11, 23, 48, 0.18); }
+/* The ranking tools start hidden; .card and these rules set display, so [hidden] needs its own rule. */
+.r2-fit[hidden], .r2-cmp[hidden], .r2-shortbar[hidden], .r2-short[hidden], .r2-fit__clear[hidden], [data-r2-cmp-more][hidden] { display: none; }
 .r2-shortbar__go { background: #fff; color: var(--ink); min-height: 40px; }
 .r2-shortbar__go:hover { color: var(--ink); background: var(--surface-soft); }
 .r2-rows > li[hidden] { display: none; }
