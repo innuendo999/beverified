@@ -12,7 +12,6 @@ logo:
   wordmark: /assets/img/wordmarks/veridas.png
 tagline: Proprietary face and voice biometrics, backed by BBVA
 score: 3.7
-grade: Very Good
 methodology: v3.1
 primary_category: identity-verification
 legacy_rank_claim: 'ranked #7 in Identity Verification'
@@ -24,10 +23,10 @@ link:
   type: null
   legacy_rel: nofollow sponsored
 last_verified: '2026-10-22'
-updated: '2026-10-22'   # last content edit; last_verified = last fact re-check
-verdict: Veridas built its name on its own biometrics, facial and voice recognition that it says ranked near the top of NIST testing, instead of reselling third-party models. Founded in 2017 as a joint venture with BBVA, it is strongest in Spain, Latin America and Europe, and its liveness detection has passed iBeta ISO 30107-3 testing. On 3 November 2026 it completed its merger with Amsterdam-based Fourthline; Fourthline's CEO runs the combined company and Veridas's CEO Eduardo Azanza becomes president.
+updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+verdict: 'Veridas is an identity verification provider for teams in Spain, Latin America and Europe that want in-house facial and voice biometrics, with liveness that passed iBeta ISO 30107-3 testing. Pricing is quoted. It merged into Fourthline on 3 November 2026, so product and brand changes are likely.'
 what_is:
-- Veridas is an identity-verification and biometrics company founded in 2017 and headquartered in Tajonar, near Pamplona, in Navarra, Spain, created as a joint venture between BBVA and das-Nano. Led by CEO Eduardo Azanza, it develops its own facial and voice biometric technology alongside document verification, and says it serves more than 350 clients in 25 countries across banking, insurance, telecoms and public administration. Veridas merged with Fourthline on 3 November 2026. The combined company is led by Fourthline CEO Paul Stoddart, with Eduardo Azanza as president, and the companies say existing contracts, integrations and local support continue.
+- Veridas is an identity-verification and biometrics company founded in 2017 and headquartered in Tajonar, near Pamplona, in Navarra, Spain, created as a joint venture between BBVA and das-Nano. It develops its own facial and voice biometric technology alongside document verification, and says it serves more than 350 clients in 25 countries across banking, insurance, telecoms and public administration. Veridas merged with Fourthline on 3 November 2026. The combined company is led by Fourthline CEO Paul Stoddart, with Eduardo Azanza as president, and the companies say existing contracts, integrations and local support continue.
 features:
 - AI-powered document verification and facial biometrics for identity checks.
 - Voice authentication for IVR, contact-center and chatbot identity checks.
@@ -128,7 +127,7 @@ faq:
 - q: What makes Veridas different from other IDV providers?
   a: Veridas builds its own facial and voice biometric technology in-house rather than reselling third-party recognition models. It says its face engine ranked fourth in NIST's FRVT 1:N test in 2023, and its liveness detection has passed iBeta ISO 30107-3 Level 1 and Level 2 testing.
 - q: Who owns Veridas?
-  a: Veridas was founded in 2017 as a joint venture between BBVA and das-Nano. In April 2023 it announced a EUR 15 million capital increase from its existing partners. In July 2026 it agreed to merge with Fourthline; The merger closed on 3 November 2026 and included partial liquidity for Veridas shareholders; the closing release does not say what stake BBVA now holds.
+  a: Veridas was founded in 2017 as a joint venture between BBVA and das-Nano. In April 2023 it announced a EUR 15 million capital increase from its existing partners. In July 2026 it agreed to merge with Fourthline. The merger closed on 3 November 2026 and included partial liquidity for Veridas shareholders; the closing release does not say what stake BBVA now holds.
 - q: Does Veridas support voice authentication?
   a: Yes. Voice biometrics is one of Veridas' core technologies, used in IVR, contact centers and chatbots, and its Voice Shield product passed iBeta Level 1 presentation attack testing in December 2024.
 - q: What is the best alternative to Veridas?
@@ -204,6 +203,16 @@ capabilities:
     note: 'face biometric authentication of returning users'
     source: 31
     checked: '2026-11'
+  liveness_mode:
+    status: both
+    note: das-Face implements passive and active liveness
+    source: 33
+    checked: '2026-12'
+  liveness_offer:
+    status: both
+    note: das-Face API usable alone or inside the onboarding flow
+    source: 33
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -338,6 +347,22 @@ score_breakdown:
   note: "ISO 27001 or SOC 2 vendor-stated, trust framework confirmed, operating since 2017"
   evidence: vendor
 hands_on: null
+product_history:   # dated company and product events, newest first; each from sources[]
+- date: '2026-11-03'
+  text: 'Completed its merger with Fourthline. Fourthline CEO Paul Stoddart leads the combined company, with Eduardo Azanza as president.'
+  source: 28
+- date: '2026-07'
+  text: 'Agreed to merge with Fourthline.'
+  source: 6
+- date: '2024-12'
+  text: 'Voice Shield passed iBeta Level 1 presentation attack testing.'
+  source: 8
+- date: '2024-04'
+  text: 'Passive Liveness Detection passed iBeta ISO/IEC 30107-3 Level 2 testing.'
+  source: 8
+- date: '2023-04'
+  text: 'Announced a EUR 15 million capital increase from its existing partners.'
+  source: 11
 sources:
 - title: About us
   publisher: Veridas
@@ -463,6 +488,14 @@ sources:
   publisher: Veridas
   url: https://veridas.com/en/face-biometric-authentication/
   accessed: '2026-11'
+- title: das-FaceBond
+  publisher: Veridas docs
+  url: https://docs.veridas.com/das-facebond/on-prem/v1.13/
+  accessed: '2026-12-01'
+- title: Use cases - das-Face
+  publisher: Veridas
+  url: https://docs.veridas.com/das-face/cloud/v3.35/use-cases/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -482,6 +515,7 @@ verification_notes:
 - 'eIDAS certificate date printed as 07/08/2026 (Spanish date format, so likely 7 Aug 2026); valid two years from issue.'
 - 'Pricing page veridas.com/en/pricing/ could not be fetched on 22 Oct 2026; the AWS Marketplace price is a public list price and may differ from direct quotes.'
 - 'No G2 page found; Capterra lists Veridas with 0 reviews. Review themes kept as general statements without counts.'
+- '2026-12-01: added capabilities liveness_mode (both, source 33) and liveness_offer (both, source 33) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
@@ -490,8 +524,26 @@ legacy_reviewer:
 directory_categories:
 - Identity Verification
 - Liveness Detection
-# IDV score: generated by scripts/rescore-idv.mjs, do not edit
+liveness:
+  pad:
+    source: 8
+    checked: '2026-12'
+    lab: iBeta
+    level: 2
+    tested: '2024-04-11'
+    bpcer_public: false
+  iad:
+    note: CEN/TS 18099 High announced (CLR Labs); letter not published
+    source: 29
+    checked: '2026-12'
+    step: 3
+  face_search:
+    status: 'yes'
+    note: das-FaceBond identification (1:N)
+    source: 32
+    checked: '2026-12'
 category_scores:
+# IDV score: generated by scripts/rescore-idv.mjs, do not edit
   identity-verification:
     score: 3.4
     grade: Good
@@ -529,3 +581,49 @@ category_scores:
       note: "sanctions and PEP screening, re-verification"
       evidence: vendor
 # end IDV score
+# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
+  liveness-detection:
+    score: 3.2
+    grade: Good
+    methodology: liveness-1.1
+    scored: '2026-12-01'
+    unrounded: 3.200
+    evidence_share: {independent: 38, vendor: 36, base: 26}
+    rank_range: [9, 11]
+    breakdown:
+    - criterion: "Presentation attack defence"
+      weight: 25
+      score: 4
+      note: "iBeta Level 2 (Apr 2024), tested version 31 months old"
+      parts: {independent: 4, vendor: 0, base: 0}
+    - criterion: "Injection and deepfake defence"
+      weight: 25
+      score: 3
+      note: "CEN/TS 18099 High announced (CLR Labs); letter not published"
+      parts: {independent: 0, vendor: 3, base: 0}
+    - criterion: "Genuine users"
+      weight: 20
+      score: 2.5
+      note: "Web capture"
+      parts: {independent: 0, vendor: 0.5, base: 2}
+    - criterion: "Independent assurance"
+      weight: 10
+      score: 3.5
+      note: "Confirmed on a register: ETSI TS 119 461"
+      parts: {independent: 2, vendor: 0, base: 1.5}
+    - criterion: "Biometric data and security"
+      weight: 10
+      score: 3
+      note: "Region choice or on-premises, ISO/IEC 27001 or SOC 2 vendor-stated"
+      parts: {independent: 0, vendor: 1.5, base: 1.5}
+    - criterion: "Integration and reuse"
+      weight: 5
+      score: 4
+      note: "Public API docs, web, iOS and Android SDKs, re-verification, 1:N face search"
+      parts: {independent: 0, vendor: 3, base: 1}
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 2
+      note: "Price on request"
+      parts: {independent: 0, vendor: 0, base: 2}
+# end Liveness score

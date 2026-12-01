@@ -12,7 +12,7 @@ logo:
   wordmark: null
 tagline: Decision intelligence built on entity resolution and graph analytics
 score: 4.6
-grade: Great
+methodology: v3.0
 primary_category: aml
 legacy_rank_claim: 'ranked #15'
 categories:
@@ -23,8 +23,8 @@ link:
   type: null
   legacy_rel: nofollow sponsored
 last_verified: '2026-10-22'
-updated: '2026-10-22'   # last content edit; last_verified = last fact re-check
-verdict: 'Quantexa''s foundation is entity resolution: stitching fragmented, siloed data into a single graph network to surface hidden relationships. Its AML, fraud and KYC applications build on that rather than on transaction-monitoring rules alone. Valued at about $2.6B after its March 2025 Series F and naming HSBC, Standard Chartered and ING among its users, it is built mainly for enterprise scale, though a separate Cloud AML product now targets US mid-size and community banks.'
+updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+verdict: 'Quantexa is an AML platform for large banks that want entity resolution: it joins scattered data into one graph to surface hidden relationships, with HSBC, Standard Chartered and ING among its users. Pricing is quoted. The core platform needs significant data and implementation work; a separate Cloud AML product targets US mid-size and community banks.'
 what_is:
 - Quantexa is a decision-intelligence software company founded in 2016 and headquartered in London, UK, led by co-founder and CEO Vishal Marria. It reports more than 900 employees, 17 offices and activity in 100 countries, and was valued at about $2.6 billion when it raised a $175 million Series F in March 2025. Its Decision Intelligence Platform resolves fragmented data into unified entities and network graphs to power AML, fraud detection, and KYC applications for banks, insurers, telecoms and government agencies. In August 2026 Marria told Reuters the company could list in the UK, the US or both, with no timing set.
 features:
@@ -178,6 +178,115 @@ capabilities:
   data_residency:
     status: not_disclosed
     note: hybrid, cloud or on-prem; no region choice stated
+  fraud_transaction:
+    status: 'partial'
+    note: payment fraud optimisation; scoring not described
+    source: 14
+    checked: '2026-11-27'
+  fraud_ato:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  fraud_scam:
+    status: 'yes'
+    note: scam victim detection
+    source: 14
+    checked: '2026-11-27'
+  fraud_check:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  fraud_onboarding:
+    status: 'yes'
+    note: lending application fraud before and after application
+    source: 15
+    checked: '2026-11-27'
+  fraud_mule:
+    status: 'yes'
+    note: scams and mule network detection
+    source: 14
+    checked: '2026-11-27'
+  behavioral_biometrics:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  device_intelligence:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  graph_analytics:
+    status: 'yes'
+    note: entity resolution and graph analytics
+    source: 14
+    checked: '2026-11-27'
+  fraud_consortium:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  realtime_decisioning:
+    status: 'partial'
+    note: near-real-time detection
+    source: 14
+    checked: '2026-11-27'
+  fraud_rules:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  rule_testing:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  payment_interventions:
+    status: 'partial'
+    note: blocking payments mentioned
+    source: 14
+    checked: '2026-11-27'
+  explainability:
+    status: 'yes'
+    note: explainable data linking and decision models
+    source: 14
+    checked: '2026-11-27'
+  ai_investigation:
+    status: 'yes'
+    note: Q Assist investigations copilot
+    source: 14
+    checked: '2026-11-27'
+  regulatory_filing:
+    status: 'partial'
+    note: report generation and filing; SAR not named
+    source: 14
+    checked: '2026-11-27'
+  alert_prioritisation:
+    status: 'yes'
+    note: risk prioritisation and alert triage
+    source: 14
+    checked: '2026-11-27'
+  payee_verification:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  instant_payments:
+    status: 'not_disclosed'
+    note: no rail named
+    checked: '2026-11-27'
+  custom_models:
+    status: 'yes'
+    note: build with own data
+    source: 14
+    checked: '2026-11-27'
+  data_orchestration:
+    status: 'yes'
+    note: ingestion of internal and external sources
+    source: 14
+    checked: '2026-11-27'
+  named_fi_customers:
+    status: 'not_disclosed'
+    note: not on the page checked
+    checked: '2026-11-27'
+  fraud_pricing:
+    status: quote
+    note: quote only
+    checked: '2026-11-27'
 integration:
   checked: '2026-11'
   docs_public:
@@ -303,6 +412,14 @@ sources:
   publisher: Quantexa
   url: https://www.quantexa.com/discover/sanctions
   accessed: '2026-10'
+- title: Fraud solutions
+  publisher: Quantexa
+  url: https://www.quantexa.com/solutions/fraud/
+  accessed: '2026-11'
+- title: Lending fraud
+  publisher: Quantexa
+  url: https://www.quantexa.com/solutions/lending-fraud/
+  accessed: '2026-11'
 entity:
   wikidata: null
   kg_mid: null
@@ -369,3 +486,16 @@ category_scores:
       note: "no evidence found"
       evidence: Vendor-stated
 # end AML Banks score
+  fraud-prevention:
+    score: 2.5
+    methodology: fraud-1.0
+    scored: '2026-11-27'
+    breakdown:
+    - {key: coverage, score: 3}
+    - {key: signals, score: 2}
+    - {key: decisioning, score: 1}
+    - {key: investigations, score: 4}
+    - {key: fit, score: 2.5}
+    - {key: integration, score: 2.5}
+    - {key: trust, score: 3}
+    - {key: pricing, score: 2}

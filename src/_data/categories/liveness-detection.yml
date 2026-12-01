@@ -2,12 +2,12 @@ slug: liveness-detection
 url: /providers/liveness-detection/
 seo:
   title: Best Liveness Detection Providers in 2026 | BeVerified
-  description: 'Sumsub, Incode, Shufti Pro, Veriff and KYCAID compared: the 10 best liveness detection providers, ranked with each one''s iBeta ISO/IEC 30107-3 test level and published pricing.'
+  description: 'FaceTec, Incode and Shufti Pro lead our 2026 ranking of 10 liveness providers, compared on spoof tests, injection defence, genuine users and data handling.'
   h1: Best Liveness Detection Providers in 2026
 breadcrumb_label: Best Liveness Detection Providers
-quick_answer: Shufti Pro ranks first, with liveness tested by iBeta to ISO/IEC 30107-3 Level 3 and a free plan for testing. Sumsub is the runner-up, also at Level 3, with published per-verification prices. KYCAID is the pick for pay-per-check buying, with liveness and face match priced on their own. We compared 10 reviewed providers on liveness tests, certifications, coverage and pricing.
+quick_answer: FaceTec ranks first, the only provider here whose injection defence we confirmed in lab letters, on top of a Level 3 spoof test. Incode is runner-up, with an iBeta Level 3 letter and published DHS results. Shufti Pro follows at Level 3 with a free plan. We compared 10 providers on spoof tests, injection defence, genuine users and data handling.
 last_verified: '2026-11-18'
-updated: '2026-11-24'
+updated: '2026-12-01'
 legacy_stats:
 - value: '4'
   label: providers compared
@@ -65,7 +65,7 @@ faq:
 - q: What is liveness detection?
   a: Liveness detection checks that a selfie or face video comes from a live person in front of the camera, not a photo, screen replay, mask or deepfake. It runs during remote onboarding, before the face is matched to the photo on an ID document.
 - q: Which liveness detection providers are tested by iBeta to Level 2 or Level 3?
-  a: 'Among the 10 providers ranked here, Sumsub, Yoti, Incode and Shufti Pro hold iBeta ISO/IEC 30107-3 Level 3 letters. Veriff, Veridas, Persona, Regula and Jumio hold Level 2 letters. We found no lab letter for KYCAID. The matrix on this page shows the level for each provider, as of November 2026.'
+  a: 'Among the 10 providers ranked here, Incode, Shufti Pro, Sumsub and Yoti hold iBeta ISO/IEC 30107-3 Level 3 letters, and FaceTec holds a Level 3 letter from BixeLab as well as an iBeta Level 2 letter. Veriff, Didit, Onfido, iProov and Veridas hold iBeta Level 2 letters. Each card shows the lab and the month of the tested version, as of December 2026.'
 - q: Is an iBeta Level 2 result an ISO certification?
   a: No. ISO/IEC 30107-3 sets out how to test and report presentation attack detection, but it has no levels. Levels 1 to 3 are iBeta's own test levels, and iBeta states that a pass is not a certification of the product.
 - q: Does liveness detection stop deepfakes?
@@ -73,7 +73,7 @@ faq:
 - q: What is the difference between passive and active liveness?
   a: Passive liveness analyses a selfie or short clip without asking the user to do anything. Active liveness asks the user to turn their head, blink or follow a dot. Some products start passive and switch to an active challenge only when the result is doubtful.
 - q: Which liveness provider publishes a separate price for the check?
-  a: KYCAID is the only provider in this ranking that lists liveness with face match as its own per-check price. Sumsub, Shufti Pro, Veriff and Persona publish plan or per-verification prices, Veridas lists a price on AWS Marketplace, and the others quote on request.
+  a: Didit is the only provider in this ranking that lists liveness on its own, at $0.10 per passive check and $0.15 per active check. Sumsub, Shufti Pro and Veriff publish per-verification prices that include liveness, Veridas lists a price on AWS Marketplace, Yoti publishes age-check prices only, and FaceTec, Incode, Onfido and iProov quote on request.
 segments_heading: 'Best pick by use case'
 segments:
 - segment: 'Crypto exchanges'
@@ -85,9 +85,9 @@ segments:
 - segment: 'Banks'
   slug: veridas
   reason: 'Veridas was founded in 2017 as a joint venture with BBVA, serves banking and insurance clients, and builds its own face and voice liveness, both tested by iBeta.'
-- segment: 'On-premise or offline deployment'
-  slug: regula
-  reason: 'Regula ships self-hosted Linux, Windows and Docker packages and supports offline mobile operation, so verification data can stay inside your own infrastructure. Its Face SDK liveness is tested by iBeta to Level 2.'
+- segment: 'On-premise deployment'
+  slug: facetec
+  reason: 'FaceTec''s Server SDK runs on your own servers, so face data stays inside your infrastructure, and its liveness holds a BixeLab Level 3 letter.'
 - segment: 'Developers who want self-serve plans'
   slug: veriff
   reason: 'Veriff publishes self-serve plans with a monthly minimum and a per-verification fee, and offers a hosted verification page, SDKs and webhooks.'
@@ -95,14 +95,24 @@ segments:
   slug: shufti-pro
   reason: 'Shufti Pro has a Free Forever plan for 10 verifications a month, and its liveness is tested by iBeta to Level 3.'
 - segment: 'Pay per check, no monthly minimum'
-  slug: kycaid
-  reason: 'KYCAID lists liveness with face match as its own per-check price on a usage-based plan with no subscription or monthly minimum.'
+  slug: didit
+  reason: 'Didit lists passive liveness at $0.10 and active liveness at $0.15 per check, with no monthly minimum or contract.'
 adjacent:
 - identity-verification
 - e-kyc
 - cheap-kyc
 - aml/banks
 price_source: record
+score_source: category
+score_label: Liveness score
+rubric: rubricLiveness
+methodology_label: Liveness 1.1
+methodology_anchor: '#liveness'
+layout: v2
+evidence: liveness
+ranking_tools: liveness
+list_noun: liveness detection providers
+score_note: The score counts public, independent test results first. It can't tell you how many real attacks a product stops or how many of your genuine users it rejects. Ask for the lab letter of the SDK version you will ship, test it with a virtual camera and an emulator, and measure false rejects on your own traffic.
 capability_columns:
 - liveness_pad
 - injection_detection

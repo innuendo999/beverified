@@ -1,0 +1,53 @@
+term: Money mule
+also_known_as: [Money muling, Mule account, Mule network]
+cluster: fraud
+definition: A money mule is a person whose bank account is used to receive and pass on criminal money, by transferring it onward or withdrawing it as cash, usually for a commission. Europol treats money muling as a form of money laundering.
+seo_description: "What a money mule is, how mule accounts move fraud and scam proceeds, what Europol's EMMA actions found, and how banks and fintechs detect mule accounts."
+capability: fraud_mule
+rankings: [fraud-prevention, aml/banks]
+related: [authorised-push-payment-fraud, account-takeover, transaction-monitoring, anti-money-laundering, structuring]
+body: |
+  ## How money mules work
+
+  Europol describes [money muling](https://europol.europa.eu/operations-services-and-innovation/public-awareness-and-prevention-guides/money-muling) as a form of money laundering: a mule receives money from a third party into their own bank account, then transfers it onward or withdraws it in cash and hands it over, keeping a commission.
+
+  Mule accounts sit at the end of most fraud and scam chains. Europol says more than 90% of mule transactions found in its European Money Mule Actions were linked to cybercrime, with the money coming from phishing, malware, online shopping fraud, business email compromise, romance scams and holiday booking fraud. The Federal Reserve's guide to [account takeover](/glossary/account-takeover/) also names mule accounts as a common way criminals move stolen funds, and they are the usual destination in [authorised push payment fraud](/glossary/authorised-push-payment-fraud/).
+
+  ## Why banks treat it as both fraud and AML
+
+  For the bank holding the mule account, the money arriving is the proceeds of someone else's fraud, so the case belongs to [anti-money laundering](/glossary/anti-money-laundering/) as well as fraud teams. The fraud team at the sending bank sees a scam or a takeover; the receiving bank sees laundering. Catching the mule account stops the money before it moves on.
+
+  The European Money Mule Action (EMMA) is a recurring operation coordinated by Europol with Eurojust and the [European Banking Federation](https://www.ebf.eu/ebf-media-centre/422-arrested-and-4-031-money-mules-identified-in-global-crackdown-on-money-laundering/). Its sixth round, between September and November 2020, identified 4,031 money mules and 227 recruiters and led to 422 arrests in 26 countries, with more than 500 banks and financial institutions supporting the action.
+
+  ## What to check when you compare providers
+
+  Mule detection works on the receiving side: inbound payments from many unrelated senders, money leaving soon after it arrives, accounts that share devices, addresses or phone numbers, and accounts whose activity changes sharply after a quiet period. Ask whether the vendor scores inbound payments as well as outbound ones, whether it links accounts through shared devices and identifiers, and whether fraud and [transaction monitoring](/glossary/transaction-monitoring/) alerts on the same account land in one case. The [fraud prevention ranking](/providers/fraud-prevention/) shows which reviewed providers describe mule detection.
+buyer_questions:
+  - Do you score inbound payments to find mule accounts, or only outbound payments?
+  - How do you link accounts that share devices, phone numbers, addresses or IP addresses?
+  - Can fraud alerts and AML alerts on the same mule account be worked in one case?
+  - Do you use shared data from other institutions to flag accounts already reported as mules?
+  - What happens to a mule account you flag, and can we hold incoming funds while we review it?
+faq:
+  - q: Is being a money mule illegal?
+    a: Europol treats money muling as a form of money laundering. Whether and how a mule is prosecuted depends on each country's law.
+  - q: How do banks spot money mule accounts?
+    a: Signs fraud tools look for include payments from many unrelated senders, money leaving soon after it arrives, and accounts linked by the same device or contact details. Banks also work with police on mules, for example in Europol's European Money Mule Actions.
+  - q: What is a mule network?
+    a: A group of linked mule accounts that pass criminal money between them so the trail is harder to follow. Europol's EMMA actions identify both mules and the recruiters who organise them.
+sources:
+  - title: Money Muling (public awareness and prevention guide)
+    publisher: Europol
+    url: https://europol.europa.eu/operations-services-and-innovation/public-awareness-and-prevention-guides/money-muling
+    accessed: 2026-11
+  - title: "422 arrested and 4,031 money mules identified in global crackdown on money laundering (EMMA 6), 2 December 2020"
+    publisher: European Banking Federation
+    url: https://www.ebf.eu/ebf-media-centre/422-arrested-and-4-031-money-mules-identified-in-global-crackdown-on-money-laundering/
+    accessed: 2026-11
+  - title: Understanding Account Takeover Fraud
+    publisher: Federal Reserve, FedPayments Improvement
+    url: https://fedpaymentsimprovement.org/wp-content/uploads/understanding-account-takeover-fraud.pdf
+    accessed: 2026-11
+author: andrii-klymenko
+published: 2026-11-29
+updated: 2026-11-29

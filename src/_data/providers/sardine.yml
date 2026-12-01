@@ -12,7 +12,6 @@ logo:
   wordmark: /assets/img/wordmarks/sardine.png
 tagline: Device and behavior intelligence that stops fraud before the transaction happens
 score: 3.8
-grade: Very Good
 methodology: v3.1
 primary_category: aml
 legacy_rank_claim: 'ranked #7 in AML'
@@ -24,8 +23,8 @@ link:
   type: null
   legacy_rel: nofollow sponsored
 last_verified: '2026-10-22'
-updated: '2026-10-22'   # last content edit; last_verified = last fact re-check
-verdict: Sardine scores fraud risk from device intelligence and behavior biometrics before a transaction completes, then extends into onboarding, transaction monitoring, sanctions screening and case management. Having fraud and AML compliance in one platform is still unusual. Backed by a16z, Visa and Experian, with customers such as FIS, GoDaddy and Intuit, it's built for financial institutions and larger platforms rather than small self-serve teams.
+updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+verdict: 'Sardine is an AML and fraud platform for financial institutions and larger platforms that want fraud scoring from device and behavior signals next to monitoring, screening and case management. Pricing is quoted. It is not a document-first identity verification platform and is not built for small teams.'
 what_is:
 - Sardine is a fraud-prevention and AML compliance platform founded in 2020 and based in San Francisco, led by co-founder and CEO Soups Ranjan. It combines device intelligence and behavior-biometric fraud scoring with KYC/KYB onboarding, transaction monitoring, sanctions screening and case management. In February 2025 it said more than 300 enterprises rely on it; named customers include FIS, GoDaddy and Intuit. A May 2026 Series C extension led by National Bank of Canada took total funding to $170 million.
 features:
@@ -192,6 +191,123 @@ capabilities:
   data_residency:
     status: not_disclosed
     note: 'not stated on security page'
+  fraud_transaction:
+    status: 'yes'
+    note: payment fraud and card issuing fraud products
+    source: 16
+    checked: '2026-11-27'
+  fraud_ato:
+    status: 'yes'
+    note: account takeover protection at login and in session
+    source: 18
+    checked: '2026-11-27'
+  fraud_scam:
+    status: 'yes'
+    note: detects remote access tools and guided sessions, social engineering scams
+    source: 18
+    checked: '2026-11-27'
+  fraud_check:
+    status: 'partial'
+    note: checks listed among monitored bank rails; check fraud not described
+    source: 19
+    checked: '2026-11-27'
+  fraud_onboarding:
+    status: 'yes'
+    note: synthetic, stolen and deepfake identities at onboarding
+    source: 16
+    checked: '2026-11-27'
+  fraud_mule:
+    status: 'yes'
+    note: mule activity detection in transaction monitoring
+    source: 16
+    checked: '2026-11-27'
+  behavioral_biometrics:
+    status: 'yes'
+    note: typing cadence, mouse movement, tap pressure
+    source: 18
+    checked: '2026-11-27'
+  device_intelligence:
+    status: 'yes'
+    note: fingerprinting, emulator, root and bot detection
+    source: 18
+    checked: '2026-11-27'
+  graph_analytics:
+    status: 'yes'
+    note: connections graph across users, devices and transactions
+    source: 16
+    checked: '2026-11-27'
+  fraud_consortium:
+    status: 'yes'
+    note: cross-industry consortium (Sonar)
+    source: 16
+    checked: '2026-11-27'
+  realtime_decisioning:
+    status: 'yes'
+    note: real-time detection and actions; no latency figure
+    source: 17
+    checked: '2026-11-27'
+  fraud_rules:
+    status: 'yes'
+    note: no-code rule builder
+    source: 17
+    checked: '2026-11-27'
+  rule_testing:
+    status: 'yes'
+    note: backtest on historical data, shadow mode on live traffic
+    source: 17
+    checked: '2026-11-27'
+  payment_interventions:
+    status: 'yes'
+    note: step-up via 3DS challenge and deeper identity checks
+    source: 17
+    checked: '2026-11-27'
+  explainability:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  ai_investigation:
+    status: 'yes'
+    note: Agentic Fraud Ops agents for alert review and investigations
+    source: 16
+    checked: '2026-11-27'
+  regulatory_filing:
+    status: 'partial'
+    note: SAR generation agent listed; filing not described
+    source: 16
+    checked: '2026-11-27'
+  alert_prioritisation:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  payee_verification:
+    status: 'partial'
+    note: bank account ownership validation; not framed as payee verification
+    source: 16
+    checked: '2026-11-27'
+  instant_payments:
+    status: 'yes'
+    note: RTP, FedNow, SEPA, Zelle named
+    source: 19
+    checked: '2026-11-27'
+  custom_models:
+    status: 'partial'
+    note: custom risk agents and credit models; custom fraud models not described
+    source: 16
+    checked: '2026-11-27'
+  data_orchestration:
+    status: 'yes'
+    note: Sardine Flow connects third-party APIs and data sources
+    source: 16
+    checked: '2026-11-27'
+  named_fi_customers:
+    status: 'yes'
+    note: National Bank of Canada, Nubank, Live Oak Bank, bunq
+    source: 16
+    checked: '2026-11-27'
+  fraud_pricing:
+    status: quote
+    note: quote only
+    checked: '2026-11-27'
 integration:
   checked: '2026-11'
   docs_public:
@@ -329,6 +445,22 @@ sources:
   publisher: 'Sardine'
   url: https://docs.sardine.ai/guides/public/risk/account-risk/kyb
   accessed: '2026-11'
+- title: Sardine home page
+  publisher: Sardine
+  url: https://www.sardine.ai/
+  accessed: '2026-11'
+- title: Rules engine
+  publisher: Sardine
+  url: https://www.sardine.ai/rules-engine
+  accessed: '2026-11'
+- title: Device and behavior
+  publisher: Sardine
+  url: https://www.sardine.ai/device-and-behavior
+  accessed: '2026-11'
+- title: Bank transactions
+  publisher: Sardine
+  url: https://www.sardine.ai/bank-transactions
+  accessed: '2026-11'
 entity:
   wikidata: null
   kg_mid: null
@@ -350,3 +482,17 @@ legacy_reviewer:
 directory_categories:
 - AML
 - Crypto KYC
+category_scores:
+  fraud-prevention:
+    score: 3.6
+    methodology: fraud-1.0
+    scored: '2026-11-27'
+    breakdown:
+    - {key: coverage, score: 4.5}
+    - {key: signals, score: 5}
+    - {key: decisioning, score: 4}
+    - {key: investigations, score: 3.5}
+    - {key: fit, score: 3.5}
+    - {key: integration, score: 1.5}
+    - {key: trust, score: 2}
+    - {key: pricing, score: 2}

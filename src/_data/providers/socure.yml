@@ -12,7 +12,6 @@ logo:
   wordmark: /assets/img/wordmarks/socure.png
 tagline: 'Identity verification and fraud platform built on US identity data, with self-serve prices for startups'
 score: 3.8
-grade: Very Good
 methodology: v3.1
 primary_category: identity-verification
 categories:
@@ -23,8 +22,8 @@ link:
   type: null
   legacy_rel: nofollow sponsored
 last_verified: '2026-11-09'
-updated: '2026-11-09'   # last content edit; last_verified = last fact re-check
-verdict: 'Socure is strongest where it started: US consumer onboarding, where it checks a person''s details, phone and email against identity data before asking anyone for a document. RiskOS puts that next to document checks, watchlist screening, case management and KYB through partners. Startups can sign up without a sales call and pay $0.80 to $1.30 per evaluation, with $1,000 of free credits a month. The weak spot for a liveness-led buyer is evidence: Socure calls its liveness NIST PAD Level 2, but we found no published iBeta letter, so treat that as the vendor''s claim.'
+updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+verdict: 'Socure is an identity verification provider for US consumer onboarding, checking a person''s details, phone and email against identity data before asking for a document. Self-serve plans cost $0.80 to $1.30 per evaluation, with $1,000 of free credits a month. Its liveness claim has no published iBeta letter, and KYB relies on partner data.'
 what_is:
 - 'Socure is a US identity verification and fraud prevention company founded in 2012 and based in Incline Village, Nevada. Co-founder Johnny Ayers is chief executive. Its platform, RiskOS, grew out of the 2024 purchase of Effectiv and combines Socure''s own models (KYC, fraud and synthetic identity scores, document verification) with partner data in one workflow engine. Socure also bought Berbix in 2023 and the agentic investigations startup Fravity in August 2026, when a round led by Summit Partners valued it at $5.2 billion. In October 2026 Socure said it had more than 6,000 customers and serves customers in 190+ countries.'
 features:
@@ -293,6 +292,129 @@ capabilities:
     note: 'Selfie Reverification against the earlier DocV headshot'
     source: 22
     checked: '2026-11'
+  fraud_transaction:
+    status: 'partial'
+    note: transaction-level risk signals in payment screening
+    source: 24
+    checked: '2026-11-27'
+  fraud_ato:
+    status: 'partial'
+    note: adaptive login checks; ATO not named
+    source: 23
+    checked: '2026-11-27'
+  fraud_scam:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  fraud_check:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  fraud_onboarding:
+    status: 'yes'
+    note: Sigma identity, synthetic and first-party fraud
+    source: 23
+    checked: '2026-11-27'
+  fraud_mule:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  behavioral_biometrics:
+    status: 'yes'
+    note: device behavioural biometrics
+    source: 23
+    checked: '2026-11-27'
+  device_intelligence:
+    status: 'yes'
+    note: passive device verification
+    source: 23
+    checked: '2026-11-27'
+  graph_analytics:
+    status: 'yes'
+    note: graph intelligence on the identity graph
+    source: 23
+    checked: '2026-11-27'
+  fraud_consortium:
+    status: 'partial'
+    note: known outcomes on the identity graph; consortium not stated
+    source: 23
+    checked: '2026-11-27'
+  realtime_decisioning:
+    status: 'partial'
+    note: real-time decisioning claimed; no figure
+    source: 23
+    checked: '2026-11-27'
+  fraud_rules:
+    status: 'yes'
+    note: no-code RiskOS workflows
+    source: 24
+    checked: '2026-11-27'
+  rule_testing:
+    status: 'partial'
+    note: testing before deployment mentioned
+    source: 23
+    checked: '2026-11-27'
+  payment_interventions:
+    status: 'partial'
+    note: adaptive authentication; step-up not described
+    source: 23
+    checked: '2026-11-27'
+  explainability:
+    status: 'partial'
+    note: transparency mentioned; reason codes not
+    source: 23
+    checked: '2026-11-27'
+  ai_investigation:
+    status: 'yes'
+    note: RiskOS agents for investigations
+    source: 23
+    checked: '2026-11-27'
+  regulatory_filing:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  alert_prioritisation:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-11-27'
+  payee_verification:
+    status: 'partial'
+    note: bank account ownership and status checks
+    source: 23
+    checked: '2026-11-27'
+  instant_payments:
+    status: 'not_disclosed'
+    note: no rail named
+    checked: '2026-11-27'
+  custom_models:
+    status: 'partial'
+    note: customised RiskOS deployments
+    source: 23
+    checked: '2026-11-27'
+  data_orchestration:
+    status: 'yes'
+    note: RiskOS described as an orchestration platform
+    source: 23
+    checked: '2026-11-27'
+  named_fi_customers:
+    status: 'yes'
+    note: Citi, Capital One, Chime, SoFi
+    source: 23
+    checked: '2026-11-27'
+  fraud_pricing:
+    status: entry_plan
+    note: self-serve Launch plan published
+    checked: '2026-11-27'
+  liveness_mode:
+    status: passive
+    note: single selfie, no head turns required
+    source: 8
+    checked: '2026-12'
+  liveness_offer:
+    status: platform
+    note: selfie liveness inside Predictive DocV and RiskOS workflows
+    source: 25
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -496,6 +618,18 @@ sources:
   publisher: Socure
   url: https://help.socure.com/riskos/docs/selfie-reverification
   accessed: '2026-11'
+- title: Socure home page
+  publisher: Socure
+  url: https://www.socure.com/
+  accessed: '2026-11'
+- title: Payment screening
+  publisher: Socure
+  url: https://www.socure.com/use-cases/payment-screening
+  accessed: '2026-11'
+- title: Selfie Intelligence
+  publisher: Socure
+  url: https://help.socure.com/riskos/docs/selfie-intelligence
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -514,6 +648,7 @@ verification_notes:
 - 'G2 rating 4.5 from 103 reviews taken from owner screenshots of the G2 profile on 2026-11-09 (G2 refuses fetch). The newest review shown (20 Aug 2026) is labelled "G2 invite on behalf of seller" and "Incentivized Review"; no praise or criticism themes added from a single review. Gartner Peer Insights "Socure KYC" showed 1 rating (search snippet only), not added.'
 - 'Not on the page: no incidents or regulatory actions found for Socure in the last 24 months (web search 2026-11-09).'
 - 'Not in rankings.yml and not in pricing.index (KYC Pricing Index); both are owner decisions.'
+- '2026-12-01: added capabilities liveness_mode (passive, source 8) and liveness_offer (platform, source 25) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 directory_categories:
@@ -584,8 +719,14 @@ budget:
     tiers_published: false
     addons_listed: false
   notes: 'Launch is self-serve. The $1,000 monthly credits are not counted in cost: the page does not say who gets them or for how long. Face match is not named; DocV is an ID scan and selfie with liveness.'
-# KYA score: generated by scripts/rescore-kya.mjs, do not edit
+liveness:
+  iad:
+    note: API-layer injection named
+    source: 8
+    checked: '2026-12'
+    step: 2.5
 category_scores:
+# KYA score: generated by scripts/rescore-kya.mjs, do not edit
   know-your-agent:
     score: 2.1
     grade: Fair
@@ -714,3 +855,62 @@ category_scores:
       note: "sanctions and PEP screening, facial age estimation, re-verification"
       evidence: vendor
 # end IDV score
+  fraud-prevention:
+    score: 2.7
+    methodology: fraud-1.0
+    scored: '2026-11-27'
+    breakdown:
+    - {key: coverage, score: 1.5}
+    - {key: signals, score: 4.5}
+    - {key: decisioning, score: 1}
+    - {key: investigations, score: 3.5}
+    - {key: fit, score: 2.5}
+    - {key: integration, score: 4}
+    - {key: trust, score: 3}
+    - {key: pricing, score: 4}
+# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
+  liveness-detection:
+    score: 2.3
+    grade: Fair
+    methodology: liveness-1.1
+    scored: '2026-12-01'
+    unrounded: 2.275
+    evidence_share: {independent: 0, vendor: 51, base: 49}
+    rank_range: [20, 22]
+    breakdown:
+    - criterion: "Presentation attack defence"
+      weight: 25
+      score: 1.5
+      note: "No lab letter that counts"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Injection and deepfake defence"
+      weight: 25
+      score: 2.5
+      note: "API-layer injection named"
+      parts: {independent: 0, vendor: 2.5, base: 0}
+    - criterion: "Genuine users"
+      weight: 20
+      score: 2.5
+      note: "Web capture"
+      parts: {independent: 0, vendor: 0.5, base: 2}
+    - criterion: "Independent assurance"
+      weight: 10
+      score: 1.5
+      note: "No trust framework certification"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Biometric data and security"
+      weight: 10
+      score: 2
+      note: "ISO/IEC 27001 or SOC 2 vendor-stated"
+      parts: {independent: 0, vendor: 0.5, base: 1.5}
+    - criterion: "Integration and reuse"
+      weight: 5
+      score: 4.5
+      note: "Public API docs, web, iOS and Android SDKs, self-serve sandbox, re-verification"
+      parts: {independent: 0, vendor: 3.5, base: 1}
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 4
+      note: "Liveness priced inside a published bundle"
+      parts: {independent: 0, vendor: 4, base: 0}
+# end Liveness score

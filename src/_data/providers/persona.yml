@@ -12,7 +12,6 @@ logo:
   wordmark: /assets/img/wordmarks/persona.png
 tagline: Modular identity infrastructure built for product teams to assemble their own flows
 score: 4.0
-grade: Great
 methodology: v3.1
 primary_category: identity-verification
 legacy_rank_claim: 'ranked #11 in Identity Verification'
@@ -25,8 +24,8 @@ link:
   type: null
   legacy_rel: nofollow sponsored
 last_verified: '2026-10-22'
-updated: '2026-11-13'   # last content edit; last_verified = last fact re-check
-verdict: 'Persona''s pitch is flexibility: reusable, customizable verification templates that product teams assemble into their own onboarding flows rather than a single fixed workflow. That configurability is a real strength for teams with unusual requirements, though it means a steeper setup curve and less out-of-the-box AML depth than specialized screening vendors. Entry pricing is published (Essential from $250 a month on a 12-month term); larger plans are quoted.'
+updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+verdict: 'Persona is an identity verification platform for product teams that want to assemble their own onboarding flows from reusable document, selfie and database checks. The Essential plan starts at $250 a month on a 12-month term; larger plans are quoted. Setup takes more effort than fixed workflows, and in February 2026 its frontend code was found on a publicly reachable server.'
 what_is:
 - Persona is an identity-verification infrastructure company founded in 2018 and headquartered in San Francisco, California, by CEO Rick Song and Charles Yeh. It raised a $200 million Series D at a $2 billion valuation in April 2025. It provides a no-code workflow builder and reusable verification templates combining document, biometric, and database checks, with KYC, KYB, AML, age assurance, case management and link analysis (Graph), aimed at product teams building custom onboarding flows. In April 2026 its Persona for Government product received FedRAMP Moderate authorization.
 features:
@@ -311,6 +310,53 @@ capabilities:
     status: not_disclosed
     note: "not found in public docs"
     checked: '2026-11'
+  eid:
+    status: 'yes'
+    note: national digital IDs such as BankID and MitID; EUDI Wallet sandboxes in Germany and France (early access)
+    source: 39
+    checked: '2026-11-30'
+    schemes: [BankID Sweden, MitID]
+    wallet: pilot
+  qes:
+    status: 'yes'
+    note: QES offered as a verification method; QTSP not named
+    source: 43
+    checked: '2026-11-30'
+  subprocessors:
+    status: 'yes'
+    note: public subprocessor list; no biometric vendor listed
+    source: 44
+    checked: '2026-11-30'
+  biometric_engine:
+    status: 'yes'
+    note: 'own engine: iBeta liveness letter in Persona''s name'
+    source: 6
+    checked: '2026-11-30'
+  status_page:
+    status: 'yes'
+    note: public status page with incident history
+    source: 45
+    checked: '2026-11-30'
+  risk_scoring:
+    status: beta
+    note: customer risk scoring in beta, by request
+    source: 46
+    checked: '2026-11-30'
+  audit_trail:
+    status: 'yes'
+    note: case audit logging and data export
+    source: 47
+    checked: '2026-11-30'
+  liveness_mode:
+    status: both
+    note: buyer configures a center-only selfie or three prompted poses
+    source: 50
+    checked: '2026-12'
+  liveness_offer:
+    status: platform
+    note: selfie verification runs inside Persona inquiries and workflows
+    source: 50
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -614,6 +660,38 @@ sources:
   publisher: Persona
   url: https://help.withpersona.com/articles/60dDv0ttzy8rDFNPLaiszs/
   accessed: '2026-11'
+- title: eIDAS 2.0
+  publisher: Persona
+  url: https://withpersona.com/product/verifications/digital-id/eidas
+  accessed: '2026-11'
+- title: Subprocessors
+  publisher: Persona
+  url: https://withpersona.com/legal/subprocessors
+  accessed: '2026-11'
+- title: Persona status
+  publisher: Persona
+  url: https://status.withpersona.com
+  accessed: '2026-11'
+- title: Risk Scoring Overview
+  publisher: Persona
+  url: https://help.withpersona.com/articles/Pf3414g87aCZCtIXWxsgR/
+  accessed: '2026-11'
+- title: Cases Overview
+  publisher: Persona
+  url: https://help.withpersona.com/articles/1EJCOF8bL5KRx4pQESw7VB/
+  accessed: '2026-11'
+- title: Security and privacy overview
+  publisher: Persona Help Center
+  url: https://help.withpersona.com/articles/4SxXLtuLwYAWSkxWbHQtoo/
+  accessed: '2026-12-01'
+- title: Selfie Verification configurations
+  publisher: Persona
+  url: https://help.withpersona.com/articles/6klAhoMzfALFRcztwe0DbH.md
+  accessed: '2026-12'
+- title: Selfie Verification · Persona Help Center
+  publisher: Persona
+  url: https://help.withpersona.com/articles/1l0WTbR5UsfiggNDPWbnUp/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -629,6 +707,8 @@ verification_notes:
 - Pricing page meta description mentions a "free Starter plan" that is not among the listed plans (source 1); not added to the page.
 - Gartner Peer Insights counts differ by view (product page 73 ratings and 74 reviews; vendor page 71 reviews; Persona homepage cites 70 as of 7 Jul 2026). Product page figure used.
 - Editorial awareness only, not on the page: per Wikipedia (source 9), Feb 2026 coverage (Malwarebytes, PC Gamer, Techdirt, Fortune) of exposed code on a Persona FedRAMP instance, and Discord ending its age-verification trial with Persona. Primary articles not opened.
+- '2026-12-01: added capabilities liveness_mode (active, source 49) and liveness_offer (platform, source 50) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
+- '2026-12-01: re-check of liveness fields against a second pass: liveness_mode both (was active), source 50. Not scored.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
@@ -670,8 +750,26 @@ kya:
     status: partial
     note: verified identity used to set an agent's scope and permissions at onboarding; enforcement not stated
     source: 34
-# KYA score: generated by scripts/rescore-kya.mjs, do not edit
+liveness:
+  pad:
+    source: 6
+    checked: '2026-12'
+    lab: iBeta
+    level: 2
+    tested: '2023-11-16'
+    bpcer_public: false
+  iad:
+    note: emulators and rooted devices named
+    source: 27
+    checked: '2026-12'
+    step: 2.5
+  retention:
+    status: 'yes'
+    note: customer-set retention, redaction by API and dashboard
+    source: 48
+    checked: '2026-12'
 category_scores:
+# KYA score: generated by scripts/rescore-kya.mjs, do not edit
   know-your-agent:
     score: 2.3
     grade: Fair
@@ -751,3 +849,87 @@ category_scores:
       note: "sanctions and PEP screening, proof of address, facial age estimation, re-verification"
       evidence: vendor
 # end IDV score
+# eKYC score: generated by scripts/rescore-ekyc.mjs, do not edit
+  e-kyc:
+    score: 4.1
+    grade: Great
+    methodology: ekyc-1.0
+    scored: '2026-11-30'
+    breakdown:
+    - criterion: "Accepted routes"
+      weight: 25
+      score: 4.5
+      note: "eID (2 schemes), EUDI Wallet pilot, NFC, QES"
+      evidence: vendor
+    - criterion: "Assurance and oversight"
+      weight: 25
+      score: 3
+      note: "on a register: UK DVS, public subprocessor list and own or named face engine, public status page"
+      evidence: independent
+    - criterion: "CDD file and lifecycle"
+      weight: 20
+      score: 5
+      note: "sanctions and PEP screening, proof of address, ongoing monitoring or re-KYC, exportable audit trail"
+      evidence: vendor
+    - criterion: "Fraud defense"
+      weight: 15
+      score: 4.5
+      note: "PAD Level 2 lab result, document fraud checks"
+      evidence: independent
+    - criterion: "Integration and operations"
+      weight: 10
+      score: 4
+      note: "public API docs, web, iOS and Android SDKs, data residency or on-premises"
+      evidence: vendor
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 3
+      note: "some modules priced"
+      evidence: vendor
+# end eKYC score
+# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
+  liveness-detection:
+    score: 3.2
+    grade: Good
+    methodology: liveness-1.1
+    scored: '2026-12-01'
+    unrounded: 3.150
+    evidence_share: {independent: 34, vendor: 42, base: 24}
+    rank_range: [9, 11]
+    breakdown:
+    - criterion: "Presentation attack defence"
+      weight: 25
+      score: 3.5
+      note: "iBeta Level 2 (Nov 2023), tested version 36 months old"
+      parts: {independent: 3.5, vendor: 0, base: 0}
+    - criterion: "Injection and deepfake defence"
+      weight: 25
+      score: 2.5
+      note: "Emulators and rooted devices named"
+      parts: {independent: 0, vendor: 2.5, base: 0}
+    - criterion: "Genuine users"
+      weight: 20
+      score: 2.5
+      note: "Web capture"
+      parts: {independent: 0, vendor: 0.5, base: 2}
+    - criterion: "Independent assurance"
+      weight: 10
+      score: 3.5
+      note: "Confirmed on a register: UK DIATF"
+      parts: {independent: 2, vendor: 0, base: 1.5}
+    - criterion: "Biometric data and security"
+      weight: 10
+      score: 4.5
+      note: "Retention and deletion documented, region choice or on-premises, ISO/IEC 27001 or SOC 2 vendor-stated"
+      parts: {independent: 0, vendor: 3, base: 1.5}
+    - criterion: "Integration and reuse"
+      weight: 5
+      score: 4
+      note: "Public API docs, web, iOS and Android SDKs, sandbox on request, re-verification"
+      parts: {independent: 0, vendor: 3, base: 1}
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 3
+      note: "Some modules priced, liveness not"
+      parts: {independent: 0, vendor: 3, base: 0}
+# end Liveness score

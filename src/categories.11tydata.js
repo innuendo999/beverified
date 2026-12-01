@@ -25,7 +25,8 @@ export default {
     entries: (d) => (d.rankings[d.c.slug]?.providers || []).map((r, i) => {
       const q = r.slug ? d.providers[r.slug] || null : null;
       let price = r.legacy_price_shown || null, priceVerified = null;
-      if (d.c.price_source === "record" && q) {
+      // price_from: false on a ranking entry = no price shown (the record's "From" is for another product, e.g. on the Fraud ranking).
+      if (d.c.price_source === "record" && q && r.price_from !== false) {
         const item = r.price_item ? (q.pricing?.items || []).find((x) => x.label === r.price_item) : null;
         if (r.price_item && !item) throw new Error(`${d.c.slug}: price_item "${r.price_item}" not found in ${q.slug}`);
         const from = item ? item.value : (q.facts || []).find((x) => x.label === "From")?.value;
@@ -70,6 +71,21 @@ export default {
       const q = s.provider;
       const score = d.c.score_source === "category" ? q.category_scores?.[d.c.slug]?.score ?? null : q.score;
       return { ...s, score };
+    },
+    // Ranking tools (category file ranking_tools: liveness; owner approved the canvas "BeVerified Liveness: evidence coverage
+    // and buyer fit filter (mockup)", 2026-12-01): fit filter counts over the listed providers, and the shortlist data.
+    rankingTools: (d) => {
+      if (d.c.ranking_tools !== "liveness") return null;
+      const listed = (d.entries || []).filter((e) => e.v2?.tools);
+      return {
+        // A filter shows only when it hides at least two listed providers (owner, 2026-12-01); otherwise the card chips say it.
+        filters: [["passive", "Passive check only"], ["sdk", "Liveness SDK, not a KYC platform"], ["web", "Web onboarding"],
+          ["mob", "Native iOS and Android"], ["op", "On-premises or private cloud"]]
+          .map(([key, label]) => ({ key, label, listed: listed.filter((e) => e.v2.tools.fit[key]).length }))
+          .filter((f) => f.listed > 0 && f.listed <= listed.length - 2),
+        compare: listed.map((e) => ({ rank: e.rank, name: e.r.name || e.q.name, slug: e.q.slug, score: e.score, price: e.price || "Not published",
+          ...e.v2.tools, iad: e.v2.tools.iad.short })),
+      };
     },
     // Cost calculator input (category file budget_calc: true), built from each record's budget{} and pricing.items.
     budgetCalc: (d) => (d.c.budget_calc ? (d.rankings[d.c.slug]?.providers || [])

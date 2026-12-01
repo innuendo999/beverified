@@ -15,7 +15,7 @@ logo:
   wordmark: /assets/img/wordmarks/paravision.png
 tagline: Face recognition, passive liveness, deepfake detection and age estimation, sold as SDKs and containers to identity platforms and integrators
 score: 3.9
-grade: Good
+methodology: v3.0
 primary_category: liveness-detection
 categories:
 - liveness-detection
@@ -24,8 +24,8 @@ link:
   url: https://www.paravision.ai
   type: none
 last_verified: '2026-10-22'
-updated: '2026-10-22'   # last content edit; last_verified = last fact re-check
-verdict: 'Paravision is a biometrics supplier, not a KYC platform. It licenses face recognition, passive liveness, deepfake detection and age estimation to companies that build identity products. The independent evidence is strong: iBeta, ACCS and DHS results all back its claims. You still need another vendor for documents, screening and case handling. Prices are not published, we found no ISO/IEC 27001 or SOC 2 claim, and a 2021 FTC order binds the company until 2041.'
+updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+verdict: 'Paravision is a liveness and face recognition supplier for companies building their own identity products, with iBeta, ACCS and DHS results behind its claims. Prices are not published. It sells no document checks or screening, and a 2021 FTC order binds the company until 2041.'
 what_is:
 - Paravision, Inc. is a San Francisco company that develops face biometrics and sells them to other businesses. Its products are Face Recognition (1:1 verification and 1:N search), Liveness (passive presentation attack detection from a single frame, now at version 2.0), Deepfake Detection (face swaps, expression swaps and fully synthetic faces, version 2.0 launched in June 2025), Age Estimation, an ISO/ICAO image quality suite for travel documents and a Contactless Corridor for walk-through border and airport checks. It ships them as C++ and Python server SDKs, Kotlin and Swift mobile SDKs, edge SDKs for NVIDIA, Ambarella, Hailo and Rockchip chips, and Docker containers that run on-premises or in AWS, Azure or Google Cloud. Buyers are identity platforms, device makers and system integrators. Its partners page names Persona, ID.me, Entrust, HID, secunet, SITA and Toppan Next Tech, and in December 2025 Persona and Paravision said Persona's entry to Australia's Age Assurance Technology Trial was built on Paravision's age estimation.
 - The company began as Everalbum, maker of the Ever photo storage app, which had raised $8 million by 2016. Its face recognition started as a feature of that app. The business rebranded from Ever AI to Paravision in August 2019 and closed the Ever app in 2020. In January 2021 the FTC alleged that Everalbum had turned on face recognition by default for most Ever users despite saying it would not, and had kept photos and videos of users who deactivated their accounts. The final order of May 2021 names "Everalbum, Inc., also doing business as Ever and Paravision", required it to delete models and algorithms built with Ever users' biometric data, and runs for 20 years. The company neither admitted nor denied the allegations, and in its 2022 compliance report it said it had made the required deletions and that the technology it sells was not trained on Ever data. Doug Aley is chief executive. Paravision raised a $23 million round in May 2021 led by J2 Ventures, with HID Global taking part, and in September 2026 the US State Department awarded it a contract worth up to $6.5 million for digital identity assurance.
@@ -219,6 +219,16 @@ capabilities:
     status: cloud_and_on_prem
     note: SDKs and Docker containers, on-premises or cloud
     source: 5
+  liveness_mode:
+    status: passive
+    note: datasheet calls Paravision Liveness fully passive
+    source: 45
+    checked: '2026-12'
+  liveness_offer:
+    status: sdk
+    note: frontend SDK and backend software for integrators; no KYC platform
+    source: 45
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -506,6 +516,14 @@ sources:
   publisher: iBeta Quality Assurance
   url: https://www.ibeta.com/wp-content/uploads/2024/01/231016-Paravision-PAD-Level-1-Confirmation-Letter.pdf
   accessed: '2026-11'
+- title: Face recognition
+  publisher: Paravision
+  url: https://paravision.ai/product/face-recognition
+  accessed: '2026-12-01'
+- title: 'Datasheet: Paravision Liveness'
+  publisher: Paravision
+  url: https://www.paravision.ai/resource/paravision-liveness-datasheet/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -532,8 +550,77 @@ verification_notes:
 - 'User ratings: G2 (source 41), Capterra UK (source 42) and GetApp (source 39) list Paravision with 0 reviews; no Gartner Peer Insights page found. user_ratings left empty.'
 - 'Wikidata id not found (Wikidata blocked on 2026-10-22); kg_mid unknown. LinkedIn not opened.'
 - 'Certification re-check 2026-11-20: iBeta Level 1 letter for Paravision Liveness 1.0 (16 Oct 2023) opened on ibeta.com; entry moved from vendor_stated to confirmed. Level 2 was already confirmed, so no score input changes.'
+- '2026-12-01: added capabilities liveness_mode (passive, source 45) and liveness_offer (sdk, source 45) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 directory_categories:
 - Liveness Detection
 - Age Verification
+liveness:
+  pad:
+    source: 13
+    checked: '2026-12'
+    lab: iBeta
+    level: 2
+    tested: '2023-12-28'
+    bpcer_public: false
+  rivr_pad_passive:
+    note: only passive system to meet all PAD thresholds
+    source: 18
+    checked: '2026-12'
+    alias: PAD-P9
+    apcer_met: true
+    bpcer_met: true
+    alias_source: 16
+  face_search:
+    status: 'yes'
+    note: 1:N identification in the Face Recognition SDKs
+    source: 44
+    checked: '2026-12'
+# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
+category_scores:
+  liveness-detection:
+    score: 2.8
+    grade: Fair
+    methodology: liveness-1.1
+    scored: '2026-12-01'
+    unrounded: 2.800
+    evidence_share: {independent: 51, vendor: 5, base: 44}
+    rank_range: [14, 15]
+    breakdown:
+    - criterion: "Presentation attack defence"
+      weight: 25
+      score: 4.5
+      note: "iBeta Level 2 (Dec 2023), tested version 35 months old, DHS RIVR APCER threshold met (PAD-P9)"
+      parts: {independent: 4.5, vendor: 0, base: 0}
+    - criterion: "Injection and deepfake defence"
+      weight: 25
+      score: 1.5
+      note: "No injection defence documented"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Genuine users"
+      weight: 20
+      score: 3.5
+      note: "Independent BPCER public, DHS RIVR BPCER threshold met"
+      parts: {independent: 1.5, vendor: 0, base: 2}
+    - criterion: "Independent assurance"
+      weight: 10
+      score: 1.5
+      note: "No trust framework certification"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Biometric data and security"
+      weight: 10
+      score: 2.5
+      note: "Region choice or on-premises"
+      parts: {independent: 0, vendor: 1, base: 1.5}
+    - criterion: "Integration and reuse"
+      weight: 5
+      score: 2
+      note: "Two of three SDKs, 1:N face search"
+      parts: {independent: 0, vendor: 1, base: 1}
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 2
+      note: "Price on request"
+      parts: {independent: 0, vendor: 0, base: 2}
+# end Liveness score

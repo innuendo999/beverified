@@ -1,0 +1,30 @@
+{#- AI fraud detection guide: what the vendors in the Fraud Prevention ranking publish about their ML. Data: fraudAi (src/_lib/fraud-ai-matrix.js), built from provider capabilities{} -#}
+{%- set M = fraudAi -%}
+{%- if M and M.rows.length -%}
+<figure class="agent-fig fai" aria-labelledby="fai-title">
+<div class="agent-fig__head">
+<p class="agent-fig__title" id="fai-title">What {{ M.total }} fraud platforms publish about their signals and models</p>
+<p class="agent-fig__note">The reviewed providers in our <a href="/providers/fraud-prevention/">Fraud Prevention ranking</a>, in rank order.</p>
+<p class="fai__legend"><span class="fai__key"><span class="fai__state fai__state--yes">Yes</span> described on the vendor's pages</span><span class="fai__key"><span class="fai__state fai__state--partial">Partly</span> mentioned without detail</span><span class="fai__key"><span class="fai__state fai__state--none">Not described</span> not found, which does not prove the product lacks it</span></p>
+</div>
+<div class="fai__scroll">
+<table class="fai__table">
+<caption class="visually-hidden">Signals and model controls that each vendor describes publicly</caption>
+<colgroup><col class="fai__c0"><col span="{{ M.cols.length }}"></colgroup>
+<thead><tr class="fai__groups"><td></td><th scope="colgroup" colspan="{{ M.groups[0].span }}">{{ M.groups[0].label }}</th><th scope="colgroup" colspan="{{ M.groups[1].span }}">{{ M.groups[1].label }}</th></tr><tr><th scope="col">Provider</th>{% for c in M.cols %}<th scope="col"><abbr title="{{ c.label }}">{{ c.head }}</abbr></th>{% endfor %}</tr></thead>
+<tbody>
+{%- for r in M.rows %}
+<tr>
+<th scope="row"><a href="/providers/{{ r.slug }}/">{{ r.name }}</a></th>
+{%- for c in r.cells %}
+<td data-label="{{ c.label }}"><span class="fai__state fai__state--{{ c.state }}"{% if c.note %} title="{{ c.note }}"{% endif %}>{% if c.src and c.state != "none" %}<a href="{{ c.src }}" rel="nofollow">{{ c.text }}</a>{% else %}{{ c.text }}{% endif %}</span></td>
+{%- endfor %}
+</tr>
+{%- endfor %}
+</tbody>
+<tfoot><tr><th scope="row">Described</th>{% for k in M.counts %}<td data-label="{{ k.label }}">{{ k.n }} of {{ M.total }}</td>{% endfor %}</tr></tfoot>
+</table>
+</div>
+<figcaption class="agent-fig__caption">Source: each vendor's product pages, checked up to {{ M.checked | displayDate }}. The same records feed the <a href="/methodology/">Fraud 1.0 scores</a>. Add-ons count as Yes, as in the ranking.</figcaption>
+</figure>
+{%- endif -%}

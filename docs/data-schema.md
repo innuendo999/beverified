@@ -12,10 +12,13 @@ Fields prefixed `legacy_` hold what the old pages showed. They are kept for refe
 | rebranded_to | the new brand after a real rebrand or acquisition (e.g. "Entrust Identity Verification" for Onfido); shown as "now ..." under the logo. Legal names and product names stay in alternate_names (JSON-LD only) | empty |
 | fit.yes[], fit.no[{text, alt}] | review V4 "Who {name} is for": lines start with a verb ("are", "send", "need"), describe the buyer's situation, use only facts already in the record; a "Look elsewhere" line only when 100% certain, `alt` = slug of an alternative with a review (owner, 2026-11-10) | empty (block hidden) |
 | networks[{name, status, note, evidence, source}] | review V4 networks card (Travel Rule). status: built_in, own, live, bridge, via_membership, pending, planned, inbound, claimed (the vendor says it connects, no confirmation from the network), fallback, outdated (offered only in a version current implementations do not accept), not_found | empty |
-| screenshots[{file, width, height, caption, alt, long}], screenshots_meta{origin, provided, product_version, sample_data, permission} | product screenshots under `/assets/img/screens/<slug>/` (webp). origin vendor = "Screenshots provided by {name}", beverified = "Captured by BeVerified"; vendor screenshots never turn on "Manually tested". `permission` is internal | empty (block hidden) |
+| screenshots[{file, width, height, caption, alt, long}], screenshots_meta{origin, provided, product_version, sample_data, environment, note, permission} | product screenshots under `/assets/img/screens/<slug>/` (webp). origin vendor = "Screenshots provided by {name}", beverified = "Captured by BeVerified"; vendor screenshots never turn on "Manually tested". `permission` is internal | empty (block hidden) |
+| clips[{file, poster, width, height, seconds, caption, alt, long}] | review V6 "In use": our own short screen recordings (mp4 under `/assets/video/<slug>/`, H.264, no sound), shown above the screenshots with native controls, muted, preload none; personal data of third parties blurred before encoding | empty (hidden) |
+| video{youtube, title} | review V6 "In use": our own walkthrough on YouTube (id), opened on click; never a vendor video | empty (hidden) |
 | product_jobs[{title, text, shots[], minor}] | review V5 "What {name} does", grouped by the buyer's job; facts from features[] only; `shots` = screenshots[] indexes for the "See ..." buttons; `minor` = small last block (engineers) | empty (features[] list) |
 | pricing_calc{volume_label, plans[{tier, price_item, cap_item, includes[], source}]} | review V5 pricing calculator. `price_item`/`cap_item` = pricing.items labels the figures are read from ("CHF 900 / month", "up to 5,000"); a tier with no price_item shows as quoted; `includes` = item labels, or {item, label} to print "label: value". Nothing is typed here | empty (tier cards from pricing.plans) |
 | link.sticky | `true` = sticky "Visit site" bar at the bottom of a V4/V5 review; only for providers the owner names (owner, 2026-11-11; 21 Analytics) | off |
+| product_history[{date, text, source}] | "Company timeline" on the classic review layout (after Company facts, nav item "Timeline"): dated company and product events, newest first; `date` YYYY-MM or YYYY-MM-DD, `source` = number in `sources[]` (required). Not the same as `changes`, which logs BeVerified's own edits and re-checks. Set in bulk with `python3 scripts/set-product-history.py scripts/history-data/<batch>.json`; checked by `scripts/checks/provider.mjs` | empty (hidden) |
 | changes[{date, text}] | review V5 "What changed" under Sources, newest first; only real edits or re-checks | empty (hidden) |
 | link.button | `primary` (dark Visit site) or `quiet` ("Official website ↗"), decided per provider by the owner; default primary for paid/affiliate, quiet for none | empty |
 | sources[].type | optional override for the Sources grouping: register, counterparty, certificate, competitor, law, press, listing, vendor; otherwise inferred in `src/_lib/review-v4.js` | empty |
@@ -23,7 +26,7 @@ Fields prefixed `legacy_` hold what the old pages showed. They are kept for refe
 | seo.title, seo.description, seo.h1 | current meta | filled |
 | logo.src, logo.background | logo file and tile colour | filled |
 | tagline | one-line positioning | filled |
-| score, grade | editorial score from the provider's own page (single source of truth) | filled |
+| score | editorial score from the provider's own page (single source of truth). The grade word is not stored: `src/_lib/grade.js` derives it (4.5+ Excellent, 4.0 Great, 3.5 Very Good, 3.0 Good, below Fair; `grade` filter in templates) | filled |
 | primary_category, categories | category slugs | filled |
 | link.url, link.type | outbound link; type = affiliate / paid / none (owner decides). affiliate or paid → rel="sponsored noopener" plus a visible "Sponsored link" label; optional link.rel overrides the rel value (used for KYCAID by agreement); optional link.label: false hides the "Sponsored link" label (KYCAID, editor decision); none or empty → rel="nofollow noopener" (filter `outRel`) | url filled, type empty |
 | reviewer.name, reviewer.credential, last_verified | byline | filled |
@@ -67,6 +70,8 @@ Each key is `{status, note, source}`; `source` = number in this record's `source
 | nfc | yes \| add_on \| no \| not_disclosed (IDV, added 2026-10-23: SDK reads ePassport/eID chips) |
 | video_ident | yes \| add_on \| no \| not_disclosed (IDV, added 2026-10-23: live agent video call, not an automated selfie video) |
 | injection_detection | yes \| add_on \| no \| not_disclosed (IDV and liveness, added 2026-11-17: detects media that bypasses the camera, such as virtual cameras, emulators and injected or deepfake video streams). `note` starts with the evidence level: `independently tested` only when we opened a lab letter or test report that names injection attacks (for example under CEN/TS 18099 or a lab's own injection test), otherwise `vendor-stated`; then a few words. The note is always shown in matrices. Optional `checked: 'YYYY-MM'` = month this key was re-checked. Columns: liveness-detection and identity-verification matrices; glossary term `injection-attack-detection` |
+| liveness_mode | passive \| active \| both \| not_disclosed (liveness ranking fit filter, added 2026-12-01; not scored). `passive` = no user action beyond taking a selfie or short video; `active` = the user must follow a challenge (turn the head, follow a dot, read numbers, or a flashing-light sequence the user must keep the face in); `both` = the buyer can choose either. iProov Dynamic Liveness (flashing colours, no user action) counts as passive; a mode the vendor itself calls "active" is active. Judged on the vendor's own product page, docs or SDK reference, or a lab letter that names the mode; marketing adjectives ("frictionless") are not evidence, so a page that names no mode or user action = `not_disclosed`. Every key carries `checked: 'YYYY-MM'`. Not shown in any matrix |
+| liveness_offer | sdk \| platform \| both \| not_disclosed (liveness ranking fit filter, added 2026-12-01; not scored). `sdk` = sold as a liveness or face biometrics product the buyer integrates into its own flow, with no KYC case management; `platform` = liveness only inside a KYC or IDV platform; `both` = sold both ways, as a standalone liveness product and inside the platform. Same evidence rule and `checked` as `liveness_mode`. Not shown in any matrix. Liveness ranking fit filter: "Passive check only" = mode passive or both; "Liveness SDK, not a KYC platform" = offer sdk only; the shortlist table shows both keys |
 | doc_forensics | yes \| add_on \| no \| not_disclosed (IDV 1.0, added 2026-11-17: document fraud checks described in the vendor's docs, such as tampering, template or security-feature checks, screen or print recapture) |
 | manual_review | yes \| add_on \| no \| not_disclosed (IDV 1.0, added 2026-11-17: the vendor's own staff review cases the automated check cannot decide; review tools for the customer's own team do not count). Extra field `hours`: the vendor's published hours or turnaround for that review, or null. The IDV 1.0 point needs `hours` |
 | proof_of_address | yes \| add_on \| no \| not_disclosed (IDV 1.0, added 2026-11-17: proof-of-address document or data check) |
@@ -79,6 +84,32 @@ Each key is `{status, note, source}`; `source` = number in this record's `source
 Plus `checked: '2026-10'`. `yes` = in the core product per the vendor's current pages; `add_on` = separate module, plan tier or partner; `no` = the vendor says it does not, or the product clearly does not; `not_disclosed` = nothing found. `partial` pricing = some plans or per-check prices published, others quoted.
 
 Certificate columns for category matrices (`liveness_pad`, `soc2`, `iso_27001`, `trust_framework`, `age_certification` = ACCS / ISO/IEC 27566-1, KJM, IEEE 2089.1) are not stored here: `src/categories.11tydata.js` reads them from the record's `certifications[]` (name match, best status wins; `confirmed` beats `vendor_stated`; a name containing "in progress" shows as In progress). Keep certification names standard (e.g. "ISO/IEC 30107-3 Level 2 (iBeta)", "SOC 2 Type II", "UK DIATF ...") so the match works.
+
+### Fraud keys in `capabilities{}` (Fraud 1.0, added 2026-11-27)
+
+Same shape as the other capabilities: `{status, note, source, checked}`; `status` is `yes`, `add_on`, `partial`, `no` or `not_disclosed`, and only `yes` and `add_on` earn points (`docs/scoring-fraud.md`). Written with `python3 scripts/set-capabilities.py scripts/fraud-data/<batch>.json`; scored by `scripts/rescore-fraud.mjs`.
+
+| Key | Meaning |
+|---|---|
+| fraud_transaction, fraud_ato, fraud_scam, fraud_check, fraud_onboarding, fraud_mule | fraud types the vendor's own site describes a product or model for |
+| behavioral_biometrics, device_intelligence, graph_analytics, fraud_consortium | signals |
+| realtime_decisioning, fraud_rules, rule_testing, payment_interventions, explainability | decisioning and control |
+| ai_investigation, regulatory_filing, alert_prioritisation | investigations (with the existing `case_management`) |
+| payee_verification, instant_payments, named_fi_customers | bank and fintech fit (with `transaction_monitoring`, `deployment`, `data_residency`) |
+| custom_models, data_orchestration | integration and openness |
+| fraud_pricing | `status`: `published_list`, `entry_plan`, `model` or `quote`, for the fraud product |
+
+### eKYC keys in `capabilities{}` (eKYC 1.0, added 2026-11-30)
+
+Same shape: `{status, note, source, checked}`. Written with `python3 scripts/set-capabilities.py scripts/ekyc-data/<batch>.json`; scored by `scripts/rescore-ekyc.mjs` (`docs/scoring-ekyc.md`). `risk_scoring` and `audit_trail` (already in the AML table) feed the CDD criterion; `partial` and `beta` earn nothing.
+
+| Key | Meaning |
+|---|---|
+| eid | national or bank eID accepted in the onboarding flow. Extra fields: `schemes[]` (names as the vendor gives them), `wallet`: `live`, `pilot` or `none` (none = no live integration or published pilot found; omitted = not checked) |
+| qes | qualified electronic signature in the flow. Extra field `qtsp`: the QTSP's name when the vendor names it (own or partner). Authenticating a user who already holds a QES is `not_disclosed`, not `yes` |
+| subprocessors | `yes` = public sub-processor list |
+| biometric_engine | `yes` = own liveness or face engine (lab letter in the vendor's own name) or a named supplier; `no` = supplier not named; `not_disclosed` = nothing found |
+| status_page | `yes` = public status page; uptime history noted when shown |
 
 ## Category `segments` (added 2026-10-23)
 
@@ -95,6 +126,20 @@ Outbound link on a listing: by default ranking cards link only to the review. An
 ## `src/_data/categories/<slug>.yml`
 
 `slug, url, seo, breadcrumb_label, quick_answer, reviewer, last_verified, explainer_html[] (legacy markup), faq[], adjacent[], capability_columns[], faq_templates[]`.
+
+
+### liveness{} (Liveness 1.1, added 2026-12-01)
+
+Inputs for the liveness ranking score (`scripts/rescore-liveness.mjs`, rules in `docs/scoring-liveness.md` section 4). Written with `python3 scripts/set-capabilities.py scripts/liveness-data/<batch>.json` (the block is created above `category_scores`). Every key carries `source` (number in `sources[]`) and `checked: 'YYYY-MM'`. A missing key scores as nothing found.
+
+| Key | Fields | Meaning |
+|---|---|---|
+| pad | `lab`, `level` (1 to 3), `tested` (date of the tested version), `bpcer_public`, `bpcer_source`, `note` | best presentation attack letter we opened that names the provider or its own product (a supplier's letter does not go here) |
+| iad | `step` (5, 4.5, 4 lab letter opened; 3 announced, letter not opened; 2.5 controls documented by the vendor), `note` | injection and deepfake defence |
+| rivr_pad_passive, rivr_pad_active | `alias`, `apcer_met`, `bpcer_met`, `alias_source`, `note` | DHS RIVR Track 3 result; only an alias the vendor disclosed, matched on mdtf.org |
+| retention, consent, wcag, face_search, priced_alone | `status: 'yes'`, `note` | documented retention and deletion; consent capture; WCAG conformance of the capture flow; 1:N face search or duplicate check; liveness priced as its own item |
+
+The scorer's block `category_scores.liveness-detection` also stores `unrounded`, `evidence_share` (percent of the score from lab or register results, vendor pages and base points) and `rank_range` (rank when any one weight moves 5 points); the ranking page reads them. Category file `ranking_tools: liveness` turns on the fit filter, the evidence bar, the rank range and the shortlist (`src/_includes/v3/ranking-v2.njk`, `ranking-tools-script.njk`); `evidence: liveness` picks the top 3 columns and chips (`livenessTop3` / `livenessChips` in `src/_lib/ranking-evidence.js`).
 
 Ranking layout v2 (added 2026-11-17, on Identity Verification only): `layout: v2` replaces the jump nav, the full ranked table, the rank cards and the "How we ranked" block with a top 3 table, a note (`score_note`, what the score does not measure), one sponsor slot (`placements.yml` `surface: ranking`), a list of every ranked provider with evidence chips, and a one-line methodology link. `list_noun` names the list heading ("All 10 <list_noun>, ranked"). Top 3 columns and chips come from the provider record via `src/_lib/ranking-evidence.js`: green only for a confirmed iBeta ISO/IEC 30107-3 letter, a DHS RIVR result with all goals met and a named alias, and a confirmed trust framework; NFC, vendor-stated tests and human review hours are plain.
 
@@ -171,7 +216,7 @@ One record per incident (`id, slug, vendor, date, occurred, type, sensitivity, s
 
 List of `{use_case, slug, start, end}`. One slot per use case in the homepage "Pick by use case" panel, shown from `start` to `end` (ISO dates, build date). `use_case` is a `rankings.yml` key listed in `home.yml` → `use_cases`; `slug` has a published review with a score, is in that ranking and not in its top 3; slots for one use case never overlap. The slot always shows the "Sponsored" label, the provider's real rank in that ranking, its record score and the ranking entry's `tagline` (else the record's), and links to the review. Rules in `src/_lib/placements.js`, checked by `scripts/checks/placements.mjs`; an entry that breaks a rule is never rendered. Empty until the advertising policy is published.
 
-Ranking page slot (added 2026-11-17): `{surface: ranking, category, slug, start, end}`. One slot under the top 3 of a layout v2 ranking. The sponsor has a published review with a score and a `link.url`, is ranked in `category` and not in its top 3; slots for one ranking never overlap. Shows the "Sponsored" label, the real rank, the score the page ranks on (category score when `score_source: category`) and the ranking entry's tagline; the outbound link is `rel="sponsored"`. Rules `rankingPlacementIssues` / `rankingSponsor`.
+Ranking page slot (added 2026-11-17): `{surface: ranking, category, slug, start, end}`. One slot under the top 3 of a layout v2 ranking. The sponsor has a published review with a score and a `link.url`, is ranked in `category` and not in its top 3; slots for one ranking never overlap. Shows the "Sponsored" label, the real rank, the score the page ranks on (category score when `score_source: category`) and the ranking entry's tagline; the outbound link is `rel="sponsored"`. Rules `rankingPlacementIssues` / `rankingSponsor`. Exception (owner, 2026-11-30, KYCAID on eKYC): `outside_list: true` books a provider that has `category_scores.<category>` but is not in the shown list; the card shows its position derived from the scores (1 + providers scored higher), e.g. "#12 in this ranking, below the top 10 we list", the category score and the entry's own `tagline`. Evidence for eKYC (`evidence: ekyc`): routes plain, green only for register entries we opened (ETSI TS 119 461, EU trusted list, ANSSI PVID, UK DVS, ISO/IEC TS 29003).
 
 ## `kya{}` (Know Your Agent data, KYA 1.0, added 2026-11-10)
 

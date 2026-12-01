@@ -18,6 +18,9 @@ export const CAP_LABELS = {
   kya_bind_person: "Agent bound to a verified person", kya_bind_business: "Agent bound to a verified business",
   kya_step_up: "Re-verifies the person at risky actions", kya_limits_expiry: "Spend or scope limits and expiry",
   kya_revocation: "Revocation", kya_audit_log: "Agent action log", kya_protocols: "Agent protocols named",
+  // Fraud 1.0 keys (docs/scoring-fraud.md); labels for glossary "Providers that offer it" tables.
+  fraud_ato: "Account takeover detection", fraud_scam: "Scam (APP) detection", fraud_mule: "Money mule detection",
+  payee_verification: "Payee name check (CoP or VoP)",
 };
 // Keys whose note is always shown (coverage counts, price points, evidence level), not only for add-on or partial cells.
 // injection_detection notes start with the evidence level: "independently tested" or "vendor-stated".

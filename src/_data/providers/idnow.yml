@@ -12,7 +12,6 @@ logo:
   wordmark: /assets/img/wordmarks/idnow.png
 tagline: German eKYC provider built on video identification that meets BaFin requirements
 score: 3.2
-grade: Good
 methodology: v3.1
 primary_category: e-kyc
 legacy_rank_claim: 'ranked #2 in eKYC'
@@ -24,8 +23,8 @@ link:
   type: null
   legacy_rel: nofollow sponsored
 last_verified: '2026-10-22'
-updated: '2026-10-22'   # last content edit; last_verified = last fact re-check
-verdict: IDnow made its name on VideoIdent, an agent-led video identity check built to meet BaFin Circular 3/2017 and the German Money Laundering Act. Few global competitors are built around that compliance bar. Its acquisition of France's ARIADNEXT, announced in 2021, extended that strength across Europe, though its brand and case studies still skew most heavily toward the DACH region.
+updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+verdict: 'IDnow is an eKYC provider for firms in Germany and the DACH region that need agent-led VideoIdent built for BaFin Circular 3/2017, plus a French PVID service and qualified e-signatures. Pricing is quoted. Its case studies skew to DACH, and video checks can be slower than fully automated flows.'
 what_is:
 - IDnow is an identity-verification company founded in 2014 and headquartered in Munich, Germany. Corsair Capital took a majority stake in March 2025, and Philippe Morel was confirmed as CEO in July 2026, succeeding Andreas Bodczek. IDnow built its reputation on VideoIdent, an agent-led video identification method used for regulated onboarding in Germany and Austria. It has since expanded into automated document and biometric verification, eID and EUDI Wallet support, AML screening and qualified e-signing, and extended its European footprint by acquiring French identity-verification company ARIADNEXT. IDnow reports 145M+ completed transactions a year and 600+ customers.
 features:
@@ -209,6 +208,52 @@ capabilities:
     status: 'not_disclosed'
     note: 'no re-verification of returning users found'
     checked: '2026-11'
+  eid:
+    status: 'yes'
+    note: national eID schemes and EUDI Wallet pilots
+    source: 24
+    checked: '2026-11-30'
+    wallet: pilot
+  qes:
+    status: 'yes'
+    note: QES through IDnow Trust Services AB, a Stockholm QTSP joint venture with Esysco
+    source: 24
+    checked: '2026-11-30'
+    qtsp: IDnow Trust Services AB
+  subprocessors:
+    status: 'not_disclosed'
+    note: no public sub-processor list found
+    checked: '2026-11-30'
+  biometric_engine:
+    status: 'yes'
+    note: 'own engine: iBeta liveness letter in IDnow (LSTI, VideoIdent)''s name'
+    source: 5
+    checked: '2026-11-30'
+  status_page:
+    status: 'yes'
+    note: public status page
+    source: 27
+    checked: '2026-11-30'
+  risk_scoring:
+    status: 'yes'
+    note: risk-based workflow configuration routes users by risk level
+    source: 25
+    checked: '2026-11-30'
+  audit_trail:
+    status: 'yes'
+    note: time-stamped, tamper-proof audit trail for every verification
+    source: 26
+    checked: '2026-11-30'
+  liveness_mode:
+    status: both
+    note: vendor glossary says active and passive methods; AutoIdent page names passive
+    source: 31
+    checked: '2026-12'
+  liveness_offer:
+    status: platform
+    note: biometrics added to IDnow workflows via SDK, API or Trust Platform
+    source: 17
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -263,24 +308,24 @@ certifications:
   source: 5
 - name: PVID (ANSSI), substantial, IDCheck PVID
   program: other
-  what: French remote identity verification, valid to Jul 2027
-  status: vendor_stated
-  source: 10
+  what: 'IDCheck.io Identity Proofing Service in ANSSI''s PVID list, substantial, 5 Dec 2025 to 24 Jul 2027 (checked 30 Nov 2026)'
+  status: confirmed
+  source: 29
 - name: ETSI TS 119 461
   program: other
-  what: Remote identity proofing (AutoIdent, VideoIdent, IdentityTM, IDCheck PVID)
-  status: vendor_stated
-  source: 10
+  what: 'QSCert register: valid eIDAS certificates for the identity proofing component (VideoIdent, AutoIdent, eID); ETSI TS 119 461 v2.1.1 named as the standard in IDnow''s Aug 2025 announcement (checked 30 Nov 2026)'
+  status: confirmed
+  source: 30
 - name: eIDAS qualified trust service provider (IDnow Trust Services AB)
   program: other
-  what: Qualified e-signatures, seals and time stamps, supervised by Sweden's PTS
-  status: vendor_stated
-  source: 11
+  what: 'On the Swedish Trusted List (PTS) with qualified e-signature and e-seal certificates, time stamps, remote signing and QEAA (checked 30 Nov 2026)'
+  status: confirmed
+  source: 28
 - name: ISO/IEC 27001:2022
   program: iso27001
-  what: Information security (all four IDnow group entities)
-  status: vendor_stated
-  source: 10
+  what: 'Information security, IDnow GmbH with Munich, Cesson-Sevigne, Iasi and London sites; valid on the QSCert register (checked 30 Nov 2026)'
+  status: confirmed
+  source: 30
 - name: ISAE 3402 Type 2
   program: other
   what: Controls over the VideoIdent procedure (FY 2025 report)
@@ -428,6 +473,38 @@ sources:
   publisher: IDnow
   url: https://doc.idnow.de/core-features
   accessed: '2026-11'
+- title: EUDI identity wallets
+  publisher: IDnow
+  url: https://idnow.io/solutions/identity-verification/eudi-identity-wallets/
+  accessed: '2026-11'
+- title: IDnow Trust Platform
+  publisher: IDnow
+  url: https://idnow.io/trust-platform/
+  accessed: '2026-11'
+- title: Data security
+  publisher: IDnow
+  url: https://www.idnow.io/regulation/data-security/
+  accessed: '2026-11'
+- title: IDnow status
+  publisher: IDnow
+  url: https://status.idnow.de
+  accessed: '2026-11'
+- title: 'EU Trusted List browser: SE'
+  publisher: European Commission (eIDAS Dashboard)
+  url: https://eidas.ec.europa.eu/efda/trust-services/browse/eidas/tls/tl/SE
+  accessed: '2026-11'
+- title: 'Catalogue of qualified, approved and certified products and services (updated 24 Nov 2026), section PVID'
+  publisher: ANSSI
+  url: https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf
+  accessed: '2026-11'
+- title: 'Issued certificates: IDnow'
+  publisher: QSCert
+  url: https://www.qscert.com/sk/vydane-certifikaty/?company=IDnow
+  accessed: '2026-11'
+- title: Liveness Detection - Definition and How It Works
+  publisher: IDnow
+  url: https://www.idnow.io/glossary/liveness-detection/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -444,6 +521,7 @@ verification_notes:
 - Founded 2014 and the Corsair majority stake come from IDnow's press release (source 8) and Munich Startup (source 3). The deal closing date and the commercial register entry were not opened.
 - G2 has no IDnow listing. Capterra UK has a single review, too few for themes.
 - 'Certification re-check 2026-11-20 (owner screenshot of trust.idnow.io): ISO 27001:2022 certificate I-12353/25 for all four group entities; eIDAS 2.0 QES component certificates for AutoIdent, VideoIdent and IdentityTM (TSP-12353/25-1-1-2 and related, LSTI 11109-201-2401-ETSI V1); ETSI TS 119 461 v2.1.1 for IDCheck PVID; ANSSI PVID 1953/ANSSI/SDE/NP for IDcheck.io, valid until 24 Jul 2027; TISAX AL3 label for IDnow GmbH (Jun 2025); ISAE 3402 Type 2 report for VideoIdent (FY 2025, restricted). The ISO, eIDAS, ETSI, PVID and TISAX certificates are marked public ("Open"); opening them would move these entries to confirmed. Nothing changed in the record.'
+- '2026-12-01: added capabilities liveness_mode (both, source 31) and liveness_offer (platform, source 17) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
@@ -452,8 +530,16 @@ legacy_reviewer:
 directory_categories:
 - eKYC
 - Identity Verification
-# IDV score: generated by scripts/rescore-idv.mjs, do not edit
+liveness:
+  pad:
+    note: ISO/IEC 30107 PAD substantial under PVID; date of tested version not stated
+    source: 5
+    checked: '2026-12'
+    lab: LSTI
+    level: 1
+    bpcer_public: false
 category_scores:
+# IDV score: generated by scripts/rescore-idv.mjs, do not edit
   identity-verification:
     score: 3.2
     grade: Good
@@ -491,3 +577,87 @@ category_scores:
       note: "sanctions and PEP screening, proof of address"
       evidence: vendor
 # end IDV score
+# eKYC score: generated by scripts/rescore-ekyc.mjs, do not edit
+  e-kyc:
+    score: 4.4
+    grade: Great
+    methodology: ekyc-1.0
+    scored: '2026-11-30'
+    breakdown:
+    - criterion: "Accepted routes"
+      weight: 25
+      score: 5
+      note: "eID (schemes not listed), EUDI Wallet pilot, NFC, agent video, QES"
+      evidence: vendor
+    - criterion: "Assurance and oversight"
+      weight: 25
+      score: 5
+      note: "ETSI TS 119 461 confirmed, on a register: QTSP on the EU Trusted List, ANSSI PVID, ISO 27001 or SOC 2 Type 2 confirmed, public status page"
+      evidence: independent
+    - criterion: "CDD file and lifecycle"
+      weight: 20
+      score: 5
+      note: "sanctions and PEP screening, customer risk scoring, proof of address, ongoing monitoring or re-KYC, exportable audit trail"
+      evidence: vendor
+    - criterion: "Fraud defense"
+      weight: 15
+      score: 3.5
+      note: "PAD Level 1 lab result, document fraud checks"
+      evidence: independent
+    - criterion: "Integration and operations"
+      weight: 10
+      score: 2.5
+      note: "public API docs, 2 of 3 SDKs"
+      evidence: vendor
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 2
+      note: "no published price, quoted by sales"
+      evidence: vendor
+# end eKYC score
+# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
+  liveness-detection:
+    score: 2.7
+    grade: Fair
+    methodology: liveness-1.1
+    scored: '2026-12-01'
+    unrounded: 2.675
+    evidence_share: {independent: 44, vendor: 10, base: 46}
+    rank_range: [16, 17]
+    breakdown:
+    - criterion: "Presentation attack defence"
+      weight: 25
+      score: 3.5
+      note: "LSTI Level 1"
+      parts: {independent: 3.5, vendor: 0, base: 0}
+    - criterion: "Injection and deepfake defence"
+      weight: 25
+      score: 1.5
+      note: "No injection defence documented"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Genuine users"
+      weight: 20
+      score: 2.5
+      note: "Human review fallback"
+      parts: {independent: 0, vendor: 0.5, base: 2}
+    - criterion: "Independent assurance"
+      weight: 10
+      score: 3.5
+      note: "Confirmed on a register: ETSI TS 119 461"
+      parts: {independent: 2, vendor: 0, base: 1.5}
+    - criterion: "Biometric data and security"
+      weight: 10
+      score: 3.5
+      note: "Region choice or on-premises, ISO/IEC 27001 or SOC 2 confirmed"
+      parts: {independent: 1, vendor: 1, base: 1.5}
+    - criterion: "Integration and reuse"
+      weight: 5
+      score: 2.5
+      note: "Public API docs, two of three SDKs"
+      parts: {independent: 0, vendor: 1.5, base: 1}
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 2
+      note: "Price on request"
+      parts: {independent: 0, vendor: 0, base: 2}
+# end Liveness score

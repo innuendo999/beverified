@@ -14,7 +14,7 @@ logo:
   wordmark: /assets/img/wordmarks/width.png
 tagline: Singapore compliance platform, formerly Cynopsis Solutions, that adds Travel Rule messaging to its KYC, wallet screening and case management
 score: 3.4
-grade: Good
+methodology: v3.0
 primary_category: travel-rule
 categories:
 - travel-rule
@@ -22,8 +22,8 @@ link:
   url: https://www.width.com/travel-rule
   type: none
 last_verified: '2026-11-16'
-updated: '2026-11-19'   # last content edit; last_verified = last fact re-check
-verdict: "WIDTH fits a firm in Singapore or elsewhere in Asia-Pacific that wants Travel Rule messaging in the same platform as its KYC, wallet screening and case management. WIDTH says it sends over TRP, Sygna Bridge, Notabene and Veriscope and checks self-hosted wallets by Satoshi test or signature. The gaps are in the evidence: none of those networks lists WIDTH, there are no public Travel Rule docs or prices, the ISO/IEC 27001 certificate is shared only under NDA, and the company behind it was registered in January 2026."
+updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+verdict: 'WIDTH is a compliance platform for firms in Singapore and Asia-Pacific that want Travel Rule messaging next to KYC, wallet screening and case management. Platform plans start at $1,499 a year, but Travel Rule is quoted after a demo. None of the networks it names lists WIDTH, and the company was registered in January 2026.'
 what_is:
 - 'WIDTH is a compliance platform for banks, payment firms and digital asset businesses. Its Travel Rule module exchanges originator and beneficiary data in the IVMS101 format and picks a route for each counterparty: WIDTH names TRP, Sygna Bridge, Notabene, Veriscope and direct VASP to VASP exchange, with fallback to the next route. It also lists OpenVASP as a separate route, but the OpenVASP protocol was discontinued and replaced by TRP, which the OpenVASP Association now develops. It finds counterparties through a directory built on GLEIF and regulator licence registers, checks each one by LEI and a pinned encryption key before any personal data is sent, and keeps a record of each transfer next to the customer file. Around it sit WIDTH''s other modules: KYC with face match and passive liveness, KYB, DART wallet and transaction screening, transaction monitoring and case management.'
 - 'WIDTH grew out of Cynopsis Solutions, a Singapore regtech company founded in 2014. WIDTH says Vernal Capital bought Cynopsis in October 2025, without disclosing terms. The company now trading as WIDTH, WIDTH Pte. Ltd., was registered in Singapore on 21 January 2026, and Cynopsis Solutions Pte. Ltd. is still a live company that says it keeps serving its clients. WIDTH announced its new platform in April 2026 and launched it officially in October 2026. Chionh Chye Kit is co-founder and CEO and Du Jun is founder and chairman. WIDTH claims 500+ customers in 180 jurisdictions and shows logos of First Abu Dhabi Bank, NETS, MSIG, Moomoo, Syfe and Green Link Digital Bank; we could not check the count, and none of these is named as a Travel Rule user.'
@@ -238,6 +238,16 @@ capabilities:
     note: write-once audit ledger, seven-year retention baseline
     source: 3
   checked: '2026-11'
+  liveness_mode:
+    status: passive
+    note: passive liveness from the capture, no blink or head turn
+    source: 25
+    checked: '2026-12'
+  liveness_offer:
+    status: platform
+    note: one of four checks in the single KYC capture
+    source: 25
+    checked: '2026-12'
 certifications:
 - name: ISO/IEC 27001:2022
   program: iso27001
@@ -389,6 +399,10 @@ sources:
   url: https://notabene.id/travel-rule-messaging-protocols/openvasp
   accessed: '2026-11'
   type: null
+- title: 'KYC verification: full identity check in under 30s'
+  publisher: WIDTH
+  url: https://www.width.com/kyc-onboarding
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -412,6 +426,7 @@ verification_notes:
 - 'User ratings: Capterra India listing "Artemis" by Cynopsis Solutions shows 0 reviews. G2 has a cynopsis-solutions-artemis page (found by search); owner decided on 16 Nov 2026 that the Cynopsis listing does not count for WIDTH, so no G2 rating is used. No WIDTH listing found on G2 or Capterra.'
 - 'Vendor claims not used as facts: 500+ customers/institutions, 180 jurisdictions, 100+ data integrations, "10x faster onboarding", "95% reduction in false positives", "100% audit completeness", KYC "in under 30 seconds", sub-100ms screening latency. Awards (Chartis FCC50, RegTech100, ALB, FinCrimeTech50) not used. Customer logos (FAB, NETS, MSIG, Moomoo, Syfe, GLDB) mentioned only as logos, with no Travel Rule link. Regula partnership (25 Aug 2026): Regula Document Reader SDK integrated into WIDTH.'
 - 'No enforcement action, breach disclosure or litigation involving WIDTH or Cynopsis Solutions found in searches to 16 Nov 2026. WIDTH claims no regulatory licence.'
+- '2026-12-01: added capabilities liveness_mode (passive, source 25) and liveness_offer (platform, source 25) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 application_category: Travel Rule Compliance Software
 author: andrii-klymenko
 directory_categories:
@@ -448,3 +463,50 @@ networks:
 - name: Other networks
   status: not_found
   note: No TRUST, TRISA, GTR, CODE or email route named (Nov 2026)
+# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
+category_scores:
+  liveness-detection:
+    score: 1.8
+    grade: Fair
+    methodology: liveness-1.1
+    scored: '2026-12-01'
+    unrounded: 1.750
+    evidence_share: {independent: 0, vendor: 9, base: 91}
+    rank_range: [31, 31]
+    breakdown:
+    - criterion: "Presentation attack defence"
+      weight: 25
+      score: 1.5
+      note: "No lab letter that counts"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Injection and deepfake defence"
+      weight: 25
+      score: 1.5
+      note: "No injection defence documented"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Genuine users"
+      weight: 20
+      score: 2
+      note: "No evidence on genuine users"
+      parts: {independent: 0, vendor: 0, base: 2}
+    - criterion: "Independent assurance"
+      weight: 10
+      score: 1.5
+      note: "No trust framework certification"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Biometric data and security"
+      weight: 10
+      score: 3
+      note: "Region choice or on-premises, ISO/IEC 27001 or SOC 2 vendor-stated"
+      parts: {independent: 0, vendor: 1.5, base: 1.5}
+    - criterion: "Integration and reuse"
+      weight: 5
+      score: 1
+      note: "Nothing documented"
+      parts: {independent: 0, vendor: 0, base: 1}
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 2
+      note: "Price on request"
+      parts: {independent: 0, vendor: 0, base: 2}
+# end Liveness score
