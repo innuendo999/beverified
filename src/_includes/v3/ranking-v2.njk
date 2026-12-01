@@ -70,7 +70,7 @@
   {%- endif %}
   <ol class="r2-rows list-none p-0">
   {%- for e in entries %}
-    <li id="rank-{{ e.rank }}" class="card r2-row{% if e.rank == 1 %} r2-row--top{% endif %}"{% if e.v2.tools %} data-r2-rank="{{ e.rank }}" data-r2-web="{{ 1 if e.v2.tools.fit.web else 0 }}" data-r2-mob="{{ 1 if e.v2.tools.fit.mob else 0 }}" data-r2-op="{{ 1 if e.v2.tools.fit.op else 0 }}"{% endif %}>
+    <li id="rank-{{ e.rank }}" class="card r2-row{% if e.rank == 1 %} r2-row--top{% endif %}"{% if e.v2.tools %} data-r2-rank="{{ e.rank }}" data-r2-web="{{ 1 if e.v2.tools.fit.web else 0 }}" data-r2-mob="{{ 1 if e.v2.tools.fit.mob else 0 }}" data-r2-op="{{ 1 if e.v2.tools.fit.op else 0 }}" data-r2-passive="{{ 1 if e.v2.tools.fit.passive else 0 }}" data-r2-sdk="{{ 1 if e.v2.tools.fit.sdk else 0 }}"{% endif %}>
       <span class="r2-row__num">{{ e.rank | pad2 }}</span>
       <span class="r2-row__brand">{% if e.q and e.q.logo.wordmark %}<img class="wordmark r2-row__logo" src="{{ e.q.logo.wordmark }}" alt="">{% else %}<span class="r2-row__wm" aria-hidden="true">{{ e.r.name }}</span>{% endif %}</span>
       <div class="r2-row__main">

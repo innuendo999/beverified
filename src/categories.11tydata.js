@@ -78,8 +78,11 @@ export default {
       if (d.c.ranking_tools !== "liveness") return null;
       const listed = (d.entries || []).filter((e) => e.v2?.tools);
       return {
-        filters: [["web", "Web onboarding"], ["mob", "Native iOS and Android"], ["op", "On-premises or private cloud"]]
-          .map(([key, label]) => ({ key, label, listed: listed.filter((e) => e.v2.tools.fit[key]).length })),
+        // A filter shows only when it hides at least two listed providers (owner, 2026-12-01); otherwise the card chips say it.
+        filters: [["passive", "Passive check only"], ["sdk", "Liveness SDK, not a KYC platform"], ["web", "Web onboarding"],
+          ["mob", "Native iOS and Android"], ["op", "On-premises or private cloud"]]
+          .map(([key, label]) => ({ key, label, listed: listed.filter((e) => e.v2.tools.fit[key]).length }))
+          .filter((f) => f.listed > 0 && f.listed <= listed.length - 2),
         compare: listed.map((e) => ({ rank: e.rank, name: e.r.name || e.q.name, slug: e.q.slug, score: e.score, price: e.price || "Not published",
           ...e.v2.tools, iad: e.v2.tools.iad.short })),
       };

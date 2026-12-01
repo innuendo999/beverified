@@ -209,6 +209,8 @@ export function livenessChips(q) {
   for (const r of lvRivr(q)) out.push({ label: `DHS RIVR ${r.alias}`, ok: true, icon: "shield-check" });
   const iad = livenessIad(q);
   out.push({ label: iad.label, ok: iad.ok, icon: "deepfake" });
+  // capabilities.liveness_mode: the "Passive check only" filter hides too few to show, so the card names an active-only check.
+  if (q.capabilities?.liveness_mode?.status === "active") out.push({ label: "Active check only", ok: false });
   const dep = q.capabilities?.deployment?.status;
   if (["on_prem", "cloud_and_on_prem"].includes(dep)) out.push({ label: "On-premises option", ok: false, icon: "server" });
   return out.slice(0, 5);
@@ -225,7 +227,11 @@ export function livenessTools(c, q) {
     share: { i: sh.independent ?? 0, v: sh.vendor ?? 0, b: sh.base ?? 0 },
     range: lo != null ? { lo, hi } : null,
     breakdown: (cs.breakdown || []).map((r) => ({ criterion: r.criterion, weight: r.weight, score: r.score, note: r.note })),
-    fit: { web: it.sdk_web?.status === "yes", mob: it.sdk_ios?.status === "yes" && it.sdk_android?.status === "yes", op: ["on_prem", "cloud_and_on_prem"].includes(dep) },
+    fit: { web: it.sdk_web?.status === "yes", mob: it.sdk_ios?.status === "yes" && it.sdk_android?.status === "yes", op: ["on_prem", "cloud_and_on_prem"].includes(dep),
+      // capabilities.liveness_mode / liveness_offer (added 2026-12-01). Passive: the buyer can run a check with no user
+      // action, so mode "both" fits. SDK: the label says "not a KYC platform", so only offer "sdk" fits, not "both".
+      passive: ["passive", "both"].includes(q.capabilities?.liveness_mode?.status), sdk: q.capabilities?.liveness_offer?.status === "sdk" },
+    mode: q.capabilities?.liveness_mode?.status || "not_disclosed", offer: q.capabilities?.liveness_offer?.status || "not_disclosed",
     pad: livenessPad(q), iad: livenessIad(q), fido: lvFido(q) ? `FIDO Face Level ${lvFido(q).level || 1}` : "",
     rivr: lvRivr(q).map((r) => `DHS RIVR ${r.alias}`).join(", "),
   };

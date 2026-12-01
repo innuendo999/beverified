@@ -41,6 +41,8 @@
     ["Other public tests", function (d) { return [d.fido, d.rivr].filter(Boolean).join(", ") || "None found"; }, function (d) { return !!(d.fido || d.rivr); }],
     ["Score from lab or register results", function (d) { return d.share.i + "%"; }],
     ["Starting price", function (d) { return d.price; }],
+    ["Liveness mode", function (d) { return { passive: "Passive", active: "Active (user follows a challenge)", both: "Passive or active, your choice" }[d.mode] || "Not stated"; }],
+    ["Sold as", function (d) { return { sdk: "Liveness product for your own flow", platform: "Part of a KYC platform", both: "Standalone product and in a KYC platform" }[d.offer] || "Not stated"; }],
     ["Web SDK", function (d) { return d.fit.web ? "Yes" : "Not stated"; }],
     ["iOS and Android SDKs", function (d) { return d.fit.mob ? "Yes" : "Not stated"; }],
     ["On-premises option", function (d) { return d.fit.op ? "Yes" : "Not stated"; }]
