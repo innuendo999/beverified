@@ -253,6 +253,16 @@ capabilities:
     note: time stamps and audit trails for every application and video interaction
     source: 26
     checked: '2026-11-30'
+  liveness_mode:
+    status: both
+    note: product section names active and passive liveness
+    source: 27
+    checked: '2026-12'
+  liveness_offer:
+    status: both
+    note: separate Biometric Verification API plus KYC stack
+    source: 27
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -462,6 +472,10 @@ sources:
   publisher: Signzy
   url: https://signzy.com/fintech-apis/kyb
   accessed: '2026-11'
+- title: Biometric Verification API
+  publisher: Signzy
+  url: https://www.signzy.com/identity-verification/biometric-check
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -479,6 +493,7 @@ verification_notes:
 - 'RBI sandbox: the July 2024 release covers only the test phase; no outcome found for Signzy''s unassisted video KYC.'
 - 'G2 product review page and capterra.com did not load; ratings taken from the G2 seller page and Capterra NZ. The homepage badge says "G2 4.7/5", which does not match the 4.4 shown on G2.'
 - 'signzy.com/pricing returned an error; pricing confirmed as quote-only from the January 2026 Signzy vs Veriff page and a homepage with no pricing link.'
+- '2026-12-01: added capabilities.liveness_mode (both) and liveness_offer (both) from the vendor''s own pages for the liveness ranking fit filter; score, last_verified and rankings unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:

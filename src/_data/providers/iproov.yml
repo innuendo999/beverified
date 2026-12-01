@@ -230,6 +230,16 @@ capabilities:
     status: cloud
     note: SaaS, multi-tenant or dedicated
     source: 11
+  liveness_mode:
+    status: passive
+    note: Dynamic Liveness passive light challenge, no head turn
+    source: 15
+    checked: '2026-12'
+  liveness_offer:
+    status: sdk
+    note: liveness products integrated through iProov SDK
+    source: 16
+    checked: '2026-12'
 certifications:
 - name: ISO/IEC 30107-3 Level 2 (iBeta)
   program: ibeta_pad
@@ -359,6 +369,14 @@ sources:
   publisher: GOV.UK Digital Marketplace
   url: https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/services/449394530236909
   accessed: '2026-11'
+- title: Product overview | iProov Developers
+  publisher: iProov
+  url: https://docs.iproov.com/getting-started/product-overview
+  accessed: '2026-12'
+- title: Liveness Detection Solutions | Deepfake-Resilient Biometrics
+  publisher: iProov
+  url: https://www.iproov.com/liveness
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -378,6 +396,7 @@ verification_notes:
 - 'Coverage: no country or document count published, so the Coverage criterion is not scored and its weight is shared out.'
 - 'Logo tile and wordmark from the owner''s images (2026-11-24).'
 - 'Incidents: none found in searches on 2026-11-24.'
+- '2026-12-01: added capabilities.liveness_mode (passive) and liveness_offer (sdk) from the vendor''s own pages for the liveness ranking fit filter; score, last_verified and rankings unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 directory_categories:

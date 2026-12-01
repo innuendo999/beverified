@@ -336,6 +336,16 @@ capabilities:
     status: 'not_disclosed'
     note: 'reusable credentials only; no re-verification of returning users described'
     checked: '2026-11'
+  liveness_mode:
+    status: active
+    note: vendor says its flow is active liveness
+    source: 34
+    checked: '2026-12'
+  liveness_offer:
+    status: platform
+    note: liveness is one stage of the KYC flow
+    source: 34
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -571,6 +581,10 @@ sources:
   publisher: Zyphe
   url: https://zyphe.com/resources/blog/eidas-2-eu-digital-identity-wallet-kyc-compliance-guide
   accessed: '2026-11'
+- title: 'Liveness Detection: Active Liveness and Injection-Attack Detection | Zyphe'
+  publisher: Zyphe
+  url: https://www.zyphe.com/product/liveness-detection
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -599,6 +613,7 @@ verification_notes:
 - 'Customers: Azimut (also an investor), Protocol Labs and Supra have case studies; Vesseo and Twotixx have named quotes. Logo wall items (EBSI, ETHDenver, Pitchdrive VC, Altitude, Filecoin, Bondex, Yescoin and others) are labelled clients and partners and not used. Vendor figures not used: Azimut results, Supra launch figures, agent deployment totals (120,000+ reviews, $3.3M saved), 99.8% document matching, 90 percent screening auto-closure, 31 homepage integration logos.'
 - 'Regulatory: no enforcement action, breach disclosure or litigation involving Zyphe found in searches to 22 Oct 2026. Security page states no reported breach of identity data to date.'
 - 'Wikidata id not found (Wikidata not reachable from the fetcher this pass); kg_mid unknown. LinkedIn page blocked to the fetcher.'
+- '2026-12-01: added capabilities.liveness_mode (active) and liveness_offer (platform) from the vendor''s own pages for the liveness ranking fit filter; score, last_verified and rankings unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 directory_categories:

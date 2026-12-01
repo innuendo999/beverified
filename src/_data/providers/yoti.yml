@@ -308,6 +308,16 @@ capabilities:
     status: 'yes'
     note: Yoti Keys on the user's device
     source: 3
+  liveness_mode:
+    status: both
+    note: docs describe active and passive liveness
+    source: 23
+    checked: '2026-12'
+  liveness_offer:
+    status: both
+    note: anti-spoofing liveness API sold as standalone product
+    source: 24
+    checked: '2026-12'
 certifications:
 - name: ISO/IEC 30107-3 Level 3 (iBeta)
   program: ibeta_pad
@@ -458,6 +468,14 @@ sources:
   publisher: PPC Land
   url: https://ppc.land/spain-fines-yoti-eu950-000-over-biometric-data-and-consent-failures/
   accessed: '2026-11'
+- title: Liveness
+  publisher: Yoti
+  url: https://developers.yoti.com/identity-verification/liveness
+  accessed: '2026-12'
+- title: Integration guide
+  publisher: Yoti
+  url: https://developers.yoti.com/age-estimation/liveness-integration-guide
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -478,6 +496,7 @@ verification_notes:
 - 'Customers: age page names Spotify, Lebara, NCR Voyix, Yubo and Kids Web Services. FT figures (23M app downloads, revenue £32M+ in 2025) seen only in a secondary summary; not used.'
 - 'User ratings: not checked (G2 not readable).'
 - 'Logo tile and wordmark from the owner''s images (2026-11-24).'
+- '2026-12-01: added capabilities.liveness_mode (both) and liveness_offer (both) from the vendor''s own pages for the liveness ranking fit filter; score, last_verified and rankings unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 directory_categories:

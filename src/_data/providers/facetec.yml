@@ -238,6 +238,16 @@ capabilities:
     status: on_prem
     note: Server SDK hosted by the customer
     source: 3
+  liveness_mode:
+    status: passive
+    note: vendor calls capture passive; no blink, smile or head turn
+    source: 1
+    checked: '2026-12'
+  liveness_offer:
+    status: sdk
+    note: liveness SDKs for buyers' apps, no case management
+    source: 1
+    checked: '2026-12'
 certifications:
 - name: ISO/IEC 30107-3 Level 2 (iBeta)
   program: ibeta_pad
@@ -382,6 +392,7 @@ verification_notes:
 - 'Logo tile and wordmark from the owner''s image (2026-11-25).'
 - 'Incidents: none found (searched 25 Nov 2026). A 2023 BIPA suit naming FaceTec was dismissed; private BIPA suits without a breach are not tracked.'
 - 'Ondato''s security page describes a third-party facial technology with "NIST Level 1 & 2 PAD testing" and a "$100,000 Spoof Bounty Program", close to FaceTec''s wording, but Ondato does not name its supplier. Not stated on either review.'
+- '2026-12-01: added capabilities.liveness_mode (passive) and liveness_offer (sdk) from the vendor''s own pages for the liveness ranking fit filter; score, last_verified and rankings unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 directory_categories:

@@ -422,6 +422,16 @@ capabilities:
     status: 'not_disclosed'
     note: no exportable per-customer audit trail described
     checked: '2026-11-30'
+  liveness_mode:
+    status: passive
+    note: passive selfie liveness, no head turns or blinking
+    source: 10
+    checked: '2026-12'
+  liveness_offer:
+    status: both
+    note: selfie-only biometric authentication via SDK or API
+    source: 45
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -750,6 +760,10 @@ sources:
   publisher: Veriff
   url: https://help.veriff.com/en/articles/8958172-riskscore
   accessed: '2026-11'
+- title: 'Biometric Authentication: Safe & Seamless Access - Veriff'
+  publisher: Veriff
+  url: https://veriff.com/product/biometric-authentication
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -767,6 +781,7 @@ verification_notes:
 - 'FIDO register entries list an expiry (DocAuth 1 Oct 2029, Face Verification 13 Nov 2029) but no issue date. DocAuth covers the Full Auto IDV product only, not hybrid review. The direct DocAuth products page did not load; both entries were read on the Face Verification products page.'
 - 'Homepage also lists CCPA/CPRA and GDPR compliance; these are compliance statements, not certificates, and are not listed.'
 - 'Certification re-check 2026-11-20: FIDO certified products page lists Veriff Face Verification Level 2 (expires 13 Nov 2029) and DocAuth (expires 1 Oct 2029), both tested by Ingenium; UK DVS entry matches the register (14 Jan 2026 to 14 Jan 2029).'
+- '2026-12-01: added capabilities.liveness_mode (passive) and liveness_offer (both) from the vendor''s own pages for the liveness ranking fit filter; score, last_verified and rankings unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
