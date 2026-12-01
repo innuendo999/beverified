@@ -46,6 +46,13 @@ First real run (manual, 20 Nov 2026): FIDO parsed 8 rows with empty vendor names
 
 The drafting step is a scheduled Claude task (weekdays): it reads `cert-watch/latest.md`, opens each new letter or register entry, checks that it names the provider, and opens one PR with record changes and, where needed, `certTracker.yml` (`checked`, `changes`). The owner merges. The deploy workflow also runs daily (03:41 UTC) so dated content goes live without a merge.
 
+### Liveness additions (2026-12-01)
+
+For the Liveness methodology (`docs/scoring-liveness.md`) the watcher also:
+- checks that RIVR aliases a vendor disclosed (`names.<slug>.rivr`: Shufti Pro MTDS 15, Paravision PAD-P9 and MTDS 12, Incode PAD-P1 and PAD-A4) are still on the results page;
+- matches FIDO Face Verification rows for iProov as well as Veriff;
+- reads three news pages (`sources.lab_news`: Biometric Update's BixeLab company page and its Ingenium and IAD certification tags), because BixeLab and Ingenium keep no public register. A new line that names a reviewed provider goes to "To check". It is discovery only: the record changes only after we open the lab letter itself.
+
 ## Findings while building PR 1
 
 - iBeta lists an Entrust Level 2 letter dated 4 Nov 2026 for "Facial Similarity Report: Motion". The Onfido record has the Motion letter at Level 1 (Jul 2026) only. Needs a record re-check (separate PR).

@@ -25,6 +25,16 @@ sources:
   accs:
     url: https://accscheme.com/registry/
     format: html
+  # BixeLab and Ingenium publish no public register of letters; the letters sit on vendors' own sites.
+  # These news pages are discovery only (owner rule: Tier 2 sources never count as evidence): a new
+  # headline that names a reviewed provider goes to "To check", and we then open the letter itself.
+  lab_news:
+    - id: bixelab
+      url: https://www.biometricupdate.com/companies/bixelab
+    - id: ingenium
+      url: https://www.biometricupdate.com/tag/ingenium-biometrics
+    - id: iad
+      url: https://www.biometricupdate.com/tag/iad-certification
 
 names:
   advance-ai:
@@ -33,6 +43,7 @@ names:
     ibeta_pad: [Didit Identity]
   incode:
     ibeta_pad: [Incode Technologies, "Incode Technologies, Inc.", Incode]
+    rivr: [PAD-P1, PAD-A4]  # disclosed by Incode (blog, RIVR Track 3)
   jumio:
     ibeta_pad: [Jumio Corp.]
   onfido:
@@ -40,6 +51,7 @@ names:
     ibeta_pad: [Onfido, Entrust]
   paravision:
     ibeta_pad: [Paravision]
+    rivr: [PAD-P9, MTDS 12]  # disclosed by Paravision (news, 12 Mar 2026)
   persona:
     uk_dvs: ["Persona Identities Inc"]
     ibeta_pad: ["Persona Identities, Inc."]
@@ -52,6 +64,8 @@ names:
     ibeta_pad: [Raritex Trade]  # product "Sumsub Liveness"
   veridas:
     ibeta_pad: [Veridas]
+  iproov:
+    fido_face: [iProov Ltd.]
   veriff:
     ibeta_pad: [Veriff]
     uk_dvs: [Veriff OÜ]
