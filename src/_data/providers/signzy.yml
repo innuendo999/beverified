@@ -254,9 +254,9 @@ capabilities:
     source: 26
     checked: '2026-11-30'
   liveness_mode:
-    status: passive
-    note: 'Liveness Secure API: passive score, no user action required'
-    source: 27
+    status: both
+    note: product page offers active and passive liveness checks
+    source: 28
     checked: '2026-12'
   liveness_offer:
     status: both
@@ -476,6 +476,10 @@ sources:
   publisher: Signzy
   url: https://docs.signzy.com/api-marketplace/liveness-secure
   accessed: '2026-12'
+- title: Biometric Check
+  publisher: Signzy
+  url: https://www.signzy.com/identity-verification/biometric-check
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -494,6 +498,7 @@ verification_notes:
 - 'G2 product review page and capterra.com did not load; ratings taken from the G2 seller page and Capterra NZ. The homepage badge says "G2 4.7/5", which does not match the 4.4 shown on G2.'
 - 'signzy.com/pricing returned an error; pricing confirmed as quote-only from the January 2026 Signzy vs Veriff page and a homepage with no pricing link.'
 - '2026-12-01: added capabilities liveness_mode (passive, source 27) and liveness_offer (both, source 27) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
+- '2026-12-01: re-check of liveness fields against a second pass: liveness_mode both (was passive), source 28. Not scored.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:

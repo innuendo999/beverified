@@ -294,9 +294,9 @@ capabilities:
     source: 38
     checked: '2026-12'
   liveness_offer:
-    status: platform
-    note: biometric verification paired with document verification in one workflow
-    source: 39
+    status: both
+    note: Liveness Verification without a document (early adopter phase); also in IDV workflows
+    source: 40
     checked: '2026-12'
 integration:
   checked: '2026-11'
@@ -596,6 +596,10 @@ sources:
   publisher: Onfido
   url: https://www.entrust.com/products/identity-verification/biometric-verification
   accessed: '2026-12'
+- title: Liveness Verification
+  publisher: Entrust
+  url: https://documentation.identity.entrust.com/guide/liveness-verification/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -614,6 +618,7 @@ verification_notes:
 - Gartner Peer Insights shows 4.3 from 47 ratings in the identity verification market and 4.4 from 60 on the all-markets product page; the market page is used.
 - 'Certification re-check 2026-11-20: iBeta lists an Entrust Level 2 letter dated 4 Nov 2026 for Facial Similarity Report: Motion v2 (Samsung Galaxy S26, iPhone 17, web on Safari); letter opened, signed by iBeta. Added as a confirmed entry. Highest iBeta level unchanged (Level 2), so no score input changes.'
 - '2026-12-01: added capabilities liveness_mode (active, source 38) and liveness_offer (platform, source 39) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
+- '2026-12-01: re-check of liveness fields against a second pass: liveness_offer both (was platform), source 40. Not scored.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
