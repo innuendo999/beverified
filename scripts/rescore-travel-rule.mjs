@@ -41,6 +41,7 @@ function reach(d, e) {
     const confirmed = n.evidence === "independent" || (fix[String(nm).toLowerCase()] === "confirmed");
     let p = 0, label = "";
     if ((fix.named_only || []).includes(nm)) { why.push(`${nm} 0 (named only, no statement that it is live)`); continue; }
+    if ((fix.not_available || []).includes(nm)) { why.push(`${nm} 0 (not available yet, per the provider's own docs or the other side)`); continue; }
     if (["built_in", "live"].includes(st)) { p = confirmed ? 1 : 0.5; label = confirmed ? "confirmed" : "provider-stated"; }
     else if (st === "claimed") { p = 0.5; label = "provider-stated"; }
     else if (st === "bridge") { p = 0.5; label = "bridge"; }

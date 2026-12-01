@@ -19,7 +19,7 @@ _lists:   # public lists of participants by name, counted for option B (reachabl
 
 21analytics:
   pricing_level: {value: 2, note: 'no prices on the pricing page; Starter CHF 900 a month only on G2 and Capterra (dated third-party price)'}
-  checked: '2026-11-25'
+  checked: '2026-12-01'
   reach_fix: {trp: confirmed, note: 'OpenVASP TRP page lists 21 Analytics as a TRP compatible solution', url: 'https://www.openvasp.org/trp'}
   discovery: {value: partial, pts: 1, note: 'transfers to TRUST members detected automatically; TRP counterparties managed in the dashboard', url: 'https://www.21analytics.co/trust/'}
   vasp_dd: {value: no, note: 'TRP untrusted VASP needs counterparty due diligence by the user; "Custom Vendor Due Diligence" on Enterprise, not described', url: 'https://www.21analytics.co/products-overview/'}
@@ -46,7 +46,7 @@ _lists:   # public lists of participants by name, counted for option B (reachabl
 
 notabene:
   pricing_level: {value: 3, note: 'free SafeTransact-Rise plan published; Complete Compliance Solution quoted after a demo (some modules priced)'}
-  checked: '2026-11-25'
+  checked: '2026-12-01'
   reach_fix: {no_tool: yes, note: 'counterparties without a solution can send and receive (free plan, dashboard)', url: 'https://notabene.id/travel-rule-compliance'}
   discovery: {value: yes, pts: 1, note: 'VASP incorporation, regulatory and Travel Rule information; wallet identification', url: 'https://notabene.id/travel-rule-compliance'}
   vasp_dd: {value: yes, pts: 1, note: 'regulatory information plus sanctions screening', url: 'https://notabene.id/travel-rule-compliance'}
@@ -74,8 +74,8 @@ notabene:
 
 cryptoswift:
   pricing_level: {value: 4, note: 'Essentials and Professional priced per month with an annual minimum'}
-  checked: '2026-11-25'
-  reach_fix: {own_list: yes, note: 'STRIP list of connected VASPs by name', url: 'https://cryptoswift.network/'}
+  checked: '2026-12-01'
+  reach_fix: {own_list: yes, note: 'STRIP list of connected VASPs by name (301 connected, 116 verified on 2026-12-01)', url: 'https://cryptoswift.network/', not_available: [Ospree], not_available_note: 'Ospree''s own docs say CryptoSwift is "not yet available in Sandbox or Production" (2026-12-01)', not_available_url: 'https://www.ospree.io/docs/developers/travel-rule/interoperability/cryptoswift'}
   discovery: {value: yes, pts: 1, note: 'VASP directory and heuristic wallet attribution', url: 'https://cryptoswift.eu/product/'}
   vasp_dd: {value: yes, pts: 1, note: 'risk and regulatory context per VASP; sanctions and watchlist screening', url: 'https://cryptoswift.eu/product/'}
   network_dd: {value: [CODE], pts: 1, url: 'https://www.codevasp.com/en'}
@@ -101,7 +101,7 @@ cryptoswift:
 
 verifyvasp:
   pricing_level: {value: 2, note: 'fee model described, no figures'}
-  checked: '2026-11-25'
+  checked: '2026-12-01'
   discovery: {value: yes, pts: 1, note: 'member directory with contact details (record)', url: 'https://www.verifyvasp.com/en/products/travel-rule'}
   vasp_dd: {value: yes, pts: 1, note: 'assists with counterparty due diligence of members; sanctions screening', url: 'https://www.verifyvasp.com/en/products/travel-rule'}
   network_dd: {value: [own], pts: 1, note: 'due diligence phase before joining; Wolfsberg questionnaire for unlicensed applicants', url: 'https://www.verifyvasp.com/en/company/faq'}
@@ -127,13 +127,13 @@ verifyvasp:
 
 trp:
   pricing_level: {value: 4, note: 'EUR 2,000 deposit and first-year plan, per-message prices for wallet messages and screening; a minimum monthly commitment applies'}
-  checked: '2026-11-25'
+  checked: '2026-12-01'
   note: 'travel-rule.com homepage could not be fetched on 2026-11-25; values from the docs and the record (homepage viewed by the editor 19 Oct 2026)'
   discovery: {value: yes, pts: 1, note: 'Registry API to discover and identify participants', url: 'https://docs.travel-rule.com/'}
   vasp_dd: {value: no}
   network_dd: {value: no, note: 'vetting criteria not described'}
   sunrise: {value: no, note: 'email fallback counted under reach'}
-  shw_methods: {value: [Satoshi test, signature challenge, email self-attestation], pts: 2, note: 're-check 2026-12-01: the docs describe only the Satoshi test; the signature challenge rests on the homepage (viewed 19 Oct 2026, not reachable by our tools since). If it cannot be confirmed, 1 point', url: 'https://docs.travel-rule.com/pages/satoshi-test-guide'}
+  shw_methods: {value: [Satoshi test, signature challenge, email self-attestation], pts: 2, note: 're-check 2026-12-01: Satoshi test guide plus "Optional signature challenge" for wallet owners on the custodial vs non-custodial page; email self-attestation earns nothing', url: 'https://docs.travel-rule.com/pages/custodial-vs-non-custodial'}
   country_rules: {value: no}
   missing_data_detect: {value: no}
   missing_data_actions: {value: no}
@@ -147,7 +147,7 @@ trp:
 
 blockpass:
   pricing_level: {value: 3, note: 'KYC and AML modules priced; Envoy Travel Rule add-on not priced'}
-  checked: '2026-11-25'
+  checked: '2026-12-01'
   discovery: {value: yes, pts: 1, note: 'TRISA GDS and Daybreak directories, manual entry', url: 'https://help.blockpass.org/hc/en-us/articles/45897192220049-Blockpass-Envoy-Travel-Rule-Solution-Guide'}
   vasp_dd: {value: no}
   network_dd: {value: [TRISA], pts: 1, url: 'https://trisacrypto.github.io/joining-trisa/index.html'}
@@ -164,14 +164,17 @@ blockpass:
 
 ospree:
   pricing_level: {value: 2, note: 'three tiers, contact sales'}
-  checked: '2026-11-25'
-  reach_fix: {own_list: yes, note: 'network directory by name, 122 current rows', url: 'https://docs.ospree.io/learn/network-directory.md'}
+  checked: '2026-12-01'
+  docs_moved: 'docs.ospree.io now redirects to www.ospree.io/docs; old URLs (network-directory.md, protocols, rule-engine.md) return Page not found (2026-12-01)'
+  reach_fix: {own_list: no, note: 're-check 2026-12-01: the public network directory page (docs.ospree.io/learn/network-directory.md) is gone; the new docs have only the in-dashboard VASP directory', not_available: [TRISA, CryptoSwift], not_available_note: 'Ospree Interoperability page: TRISA and CryptoSwift "Not yet available in Sandbox or Production"; TRP available once Ospree sets it up; Sumsub, Fireblocks, TRUSTHubs, GTR on the roadmap', url: 'https://www.ospree.io/docs/developers/travel-rule/interoperability'}
   discovery: {value: yes, pts: 1, url: 'https://docs.ospree.io/dashboard/accounts-directory/vasps/request-a-vasp'}
   vasp_dd: {value: no, note: 'address screening only; directory has names and country, no licence data', url: 'https://docs.ospree.io/learn/network-directory.md'}
   network_dd: {value: [TRISA], pts: 1, url: 'https://trisacrypto.github.io/joining-trisa/index.html'}
-  directory_freshness: {value: continuous, pts: 0.5, note: '"continuously reviewed and updated"', url: 'https://docs.ospree.io/learn/network-directory.md'}
-  shw_methods: {value: [signed attestation], pts: 1}
-  missing_data_actions: {value: yes, pts: 1, note: 'rule engine flags, blocks or escalates', url: 'https://docs.ospree.io/developers/rule-engine.md'}
+  directory_freshness: {value: no, note: 're-check 2026-12-01: the page that said "continuously reviewed and updated" is gone'}
+  shw_methods: {value: [signed message (wallet-control challenge)], pts: 1, url: 'https://www.ospree.io/docs/learn/self-hosted-wallet'}
+  shw_detection: {value: declared, pts: 0.5, note: 're-check 2026-12-01: Ospree records self-hosting as the customer''s declaration about the wallet', url: 'https://www.ospree.io/docs/learn/self-hosted-wallet'}
+  country_rules: {value: yes, pts: 1, note: 're-check 2026-12-01: rule TransferThresholdByCountry with a default threshold per country and dashboard overrides', url: 'https://www.ospree.io/docs/developers/rule-engine'}
+  missing_data_actions: {value: no, note: 're-check 2026-12-01: the rule engine documents only the country threshold rule (breach and a webhook); accept or reject is manual; no rule for missing data', url: 'https://www.ospree.io/docs/developers/rule-engine'}
   audit_export: {value: no, note: 'user activity auditable; report export not described', url: 'https://www.ospree.io/blog/ospree-security-features'}
   e2e_or_no_transit: {value: no, url: 'https://www.ospree.io/blog/ospree-security-features'}
   data_location_choice: {value: no, url: 'https://www.ospree.io/blog/ospree-security-features'}
@@ -183,7 +186,7 @@ ospree:
 
 width:
   pricing_level: {value: 3, note: 'Growth and Pro plans and KYC checks priced; Travel Rule quoted after a demo (dry run had 2)'}
-  checked: '2026-11-25'
+  checked: '2026-12-01'
   discovery: {value: yes, pts: 1, url: 'https://www.width.com/travel-rule'}
   vasp_dd: {value: yes, pts: 1, note: 'checked against licensed-entity registries, LEI and pinned key before PII is sent', url: 'https://www.width.com/travel-rule'}
   network_dd: {value: [Sygna Bridge], pts: 1, note: 'vendor-stated link to a network with documented member due diligence'}
@@ -201,8 +204,8 @@ width:
 
 codevasp:
   pricing_level: {value: 2, note: 'Travel Rule price not published'}
-  checked: '2026-11-25'
-  reach_fix: {own_list: yes, note: 'alliance list by name', url: 'https://www.codevasp.com/en/alliances', named_only: [Notabene, CryptoSwift], named_only_note: 'named on the CODE homepage only; neither the homepage nor the interoperability docs say the connection is live, and neither network confirms it (2026-12-01 reading: a name in a partner strip is not a statement that a connection works)'}
+  checked: '2026-12-01'
+  reach_fix: {own_list: yes, note: 'alliance list by name', url: 'https://www.codevasp.com/en/alliances', interop_note: 're-check 2026-12-01: the CODE homepage lists VerifyVASP, GTR, Sumsub, Sygna, Notabene and CryptoSwift under Interoperability ("Connect across protocols with a single integration"), so Notabene and CryptoSwift count as provider-stated (0.5)'}
   discovery: {value: yes, pts: 1, note: 'lookup by wallet address and transaction ID (record)'}
   vasp_dd: {value: yes, pts: 1, note: '"VASP Risk Assessment" by expert due diligence', url: 'https://www.codevasp.com/en'}
   network_dd: {value: [own], pts: 1, note: 'GDF questionnaire before connection (record)'}
@@ -218,7 +221,7 @@ codevasp:
 
 ledgerbrain:
   pricing_level: {value: 3, note: 'Basic to Compliance plans priced; Travel Rule on the Enterprise plan only, custom price'}
-  checked: '2026-11-25'
+  checked: '2026-12-01'
   eligibility_note: 'no Travel Rule protocol or network named; the Travel Rule page needs a sign-in. Owner to decide whether it passes eligibility'
   eligible: {value: false, note: 'no public page shows that it sends and receives Travel Rule messages in IVMS101 (Travel Rule 1.0 eligibility; the Travel Rule page needs a sign-in)', checked: '2026-11-25'}
   discovery: {value: yes, pts: 1, note: 'counterparty directory (record)'}
