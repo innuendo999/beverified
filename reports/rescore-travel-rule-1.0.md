@@ -6,19 +6,21 @@ Evidence: `src/_data/travelRuleEvidence.yml` (checked 2026-11-25) plus `networks
 
 | New | Provider | v3.0 (was) | Travel Rule 1.0 | Unrounded | Change |
 |---|---|---|---|---|---|
-| 1 | CryptoSwift | 3.9 (#3) | 3.8 | 3.82 | -0.1 |
-| 2 | 21 Analytics | 4.1 (#1) | 3.6 | 3.64 | -0.5 |
+| 1 | CryptoSwift | 3.9 (#3) | 4.0 | 4.05 | +0.1 |
+| 2 | 21 Analytics | 4.1 (#1) | 3.9 | 3.94 | -0.2 |
 | 3 | CODE | 3.4 (#9) | 3.6 | 3.61 | +0.2 |
 | 4 | WIDTH | 3.4 (#8) | 3.4 | 3.42 | 0 |
-| 5 | Notabene | 4.0 (#2) | 3.3 | 3.32 | -0.7 |
-| 6 | VerifyVASP | 3.8 (#4) | 3.1 | 3.13 | -0.7 |
-| 7 | Ospree | 3.5 (#7) | 2.6 | 2.60 | -0.9 |
-| 8 | Blockpass | 3.7 (#6) | 2.3 | 2.27 | -1.4 |
-| 9 | TRP | 3.7 (#5) | 2.0 | 2.04 | -1.7 |
+| 5 | Notabene | 4.0 (#2) | 3.4 | 3.42 | -0.6 |
+| 6 | VerifyVASP | 3.8 (#4) | 3.3 | 3.31 | -0.5 |
+| 7 | Ospree | 3.5 (#7) | 2.8 | 2.78 | -0.7 |
+| 8 | Blockpass | 3.7 (#6) | 2.4 | 2.42 | -1.3 |
+| 9 | TRP | 3.7 (#5) | 2.1 | 2.11 | -1.6 |
+
+With the 1.5-point cap on provider-stated connections (owner, 1 Dec 2026; publication 6 Dec). Without the cap the order was CryptoSwift 3.8, 21 Analytics 3.6, CODE 3.6, WIDTH 3.4, Notabene 3.3, VerifyVASP 3.1, Ospree 2.6, Blockpass 2.3, TRP 2.0.
 
 Not eligible (left out, not scored low): LedgerBrain (no public page shows Travel Rule messaging in IVMS101; its Travel Rule page needs a sign-in) and Block Infrastructure (design partner stage, not generally available).
 
-Calibrated tops (points that give a 5): reach 4, identification 3.5, wallets 3.5, country rules 3 (floor), data 3.5, integration 3.5, security 3 (floor).
+Calibrated tops (points that give a 5): reach 3 (floor; with the cap no provider passes 3), identification 3.5, wallets 3.5, country rules 3 (floor), data 3.5, integration 3.5, security 3 (floor).
 
 ## Re-check of 1 Dec 2026 (all eleven providers; public pages, plus the 21 Analytics sandbox for understanding only)
 Every evidence entry now carries `checked: '2026-12-01'`. Changes:
@@ -34,7 +36,8 @@ Every evidence entry now carries `checked: '2026-12-01'`. Changes:
 **Records to fix (they feed the live review pages):** `ospree.yml` shows TRISA and CryptoSwift as live and its directory as a public list; `cryptoswift.yml` shows the Ospree route as live and confirmed. Both contradict Ospree's current docs. Proposed in a separate record-check PR.
 
 ## Ties and close calls
-- 21 Analytics and CODE both round to 3.6; the order follows the unrounded score (3.64 against 3.61), as on the liveness ranking. A 0.03 gap: one evidence change can swap them.
+- **WIDTH and Notabene tie exactly (3.42381).** Tie rule (added to the spec): the unrounded score, then the reach score, then the name. WIDTH's reach is 3.00 against Notabene's 2.33, so WIDTH is #4.
+- 21 Analytics (3.94) and CryptoSwift (4.05) are 0.11 apart; CODE is third at 3.61.
 
 ## Differences from the dry run of 25 Nov, and why
 1. **Owner decisions of 1 Dec:** own network 0.5 with a public list and 0.25 without (was 1 and 0.5); uptime row removed from integration; calibration applied; no size bonus.

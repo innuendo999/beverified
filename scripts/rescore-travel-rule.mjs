@@ -33,9 +33,10 @@ const evKey = (slug) => (EV[slug] ? slug : null);
 // 4.1 Counterparty reach. Each network entry counts once; status and evidence come from the record,
 // confirmations found later from reach_fix in the evidence file.
 const OWN_LIST = 0.5, OWN_NO_LIST = 0.25; // owner, 2026-12-01 (were 1 and 0.5)
+const STATED_CAP = 1.5; // owner, 2026-12-01: provider-stated connections and bridges add at most 1.5 points together
 function reach(d, e) {
   const fix = e.reach_fix || {};
-  let pts = 0, noTool = false; const why = [];
+  let pts = 0, stated = 0, noTool = false; const why = [];
   for (const n of d.networks || []) {
     const st = n.status, nm = n.name;
     const confirmed = n.evidence === "independent" || (fix[String(nm).toLowerCase()] === "confirmed");
@@ -48,7 +49,8 @@ function reach(d, e) {
     else if (["via_membership", "inbound"].includes(st)) { p = 0.25; label = st === "inbound" ? "inbound only" : "customer's own membership"; }
     else if (st === "own") { p = fix.own_list === "yes" ? OWN_LIST : OWN_NO_LIST; label = fix.own_list === "yes" ? "own network, public list" : "own network, no public list"; }
     else if (st === "fallback") { if (!noTool) { p = 0.5; noTool = true; label = "no-tool fallback"; } }
-    if (p) { pts += p; why.push(`${nm} ${p} (${label})`); }
+    if (p && /provider-stated|bridge/.test(label)) { const q = Math.min(p, Math.max(0, STATED_CAP - stated)); stated += p; if (q < p) label += ", over the 1.5 cap"; p = q; }
+    if (p || /over the 1.5 cap/.test(label)) { pts += p; why.push(`${nm} ${p} (${label})`); }
   }
   if (fix.no_tool === "yes" && !noTool) { pts += 0.5; noTool = true; why.push("no-tool reach 0.5"); }
   return [Math.min(4, pts), why.join("; ") || "no live connection found"];
@@ -132,7 +134,9 @@ if (isMain) {
   const el = recs.filter((x) => x.el.ok);
   const top = tops(el.map((x) => x.pt));
   for (const x of el) x.r = scoreTR(x.d, x.pt, top);
-  el.sort((a, b) => b.r.raw - a.r.raw || a.oldRank - b.oldRank);
+  // Ties: unrounded score, then the reach score (the heaviest criterion), then name (spec 4, owner 2026-12-01).
+  const reachOf = (x) => x.r.rows[0].score;
+  el.sort((a, b) => (Math.abs(b.r.raw - a.r.raw) > 1e-9 ? b.r.raw - a.r.raw : 0) || reachOf(b) - reachOf(a) || a.d.name.localeCompare(b.d.name));
   el.forEach((x, i) => (x.newRank = i + 1));
   if (only.length) {
     for (const x of recs.filter((y) => only.includes(y.d.slug))) {
