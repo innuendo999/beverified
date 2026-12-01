@@ -308,6 +308,16 @@ capabilities:
     status: 'yes'
     note: Yoti Keys on the user's device
     source: 3
+  liveness_mode:
+    status: both
+    note: passive by default; active liveness available if required
+    source: 4
+    checked: '2026-12'
+  liveness_offer:
+    status: both
+    note: MyFace sold for existing flows; liveness also in Yoti IDV
+    source: 24
+    checked: '2026-12'
 certifications:
 - name: ISO/IEC 30107-3 Level 3 (iBeta)
   program: ibeta_pad
@@ -462,6 +472,10 @@ sources:
   publisher: Yoti developer docs
   url: https://developers.yoti.com/v8.0/age-estimation/secure-image-capture
   accessed: '2026-12-01'
+- title: Protect your business from fraudsters - MyFace AI Services
+  publisher: Yoti
+  url: https://www.yoti.com/business/myface-ai-services/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -482,6 +496,7 @@ verification_notes:
 - 'Customers: age page names Spotify, Lebara, NCR Voyix, Yubo and Kids Web Services. FT figures (23M app downloads, revenue £32M+ in 2025) seen only in a secondary summary; not used.'
 - 'User ratings: not checked (G2 not readable).'
 - 'Logo tile and wordmark from the owner''s images (2026-11-24).'
+- '2026-12-01: added capabilities liveness_mode (both, source 4) and liveness_offer (both, source 24) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 directory_categories:

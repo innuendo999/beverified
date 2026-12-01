@@ -219,6 +219,16 @@ capabilities:
     status: cloud_and_on_prem
     note: SDKs and Docker containers, on-premises or cloud
     source: 5
+  liveness_mode:
+    status: passive
+    note: datasheet calls Paravision Liveness fully passive
+    source: 45
+    checked: '2026-12'
+  liveness_offer:
+    status: sdk
+    note: frontend SDK and backend software for integrators; no KYC platform
+    source: 45
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -510,6 +520,10 @@ sources:
   publisher: Paravision
   url: https://paravision.ai/product/face-recognition
   accessed: '2026-12-01'
+- title: 'Datasheet: Paravision Liveness'
+  publisher: Paravision
+  url: https://www.paravision.ai/resource/paravision-liveness-datasheet/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -536,6 +550,7 @@ verification_notes:
 - 'User ratings: G2 (source 41), Capterra UK (source 42) and GetApp (source 39) list Paravision with 0 reviews; no Gartner Peer Insights page found. user_ratings left empty.'
 - 'Wikidata id not found (Wikidata blocked on 2026-10-22); kg_mid unknown. LinkedIn not opened.'
 - 'Certification re-check 2026-11-20: iBeta Level 1 letter for Paravision Liveness 1.0 (16 Oct 2023) opened on ibeta.com; entry moved from vendor_stated to confirmed. Level 2 was already confirmed, so no score input changes.'
+- '2026-12-01: added capabilities liveness_mode (passive, source 45) and liveness_offer (sdk, source 45) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 directory_categories:
