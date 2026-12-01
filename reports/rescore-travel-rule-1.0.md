@@ -12,7 +12,7 @@ Evidence: `src/_data/travelRuleEvidence.yml` (checked 2026-11-25) plus `networks
 | 4 | WIDTH | 3.4 (#8) | 3.4 | 3.42 | 0 |
 | 5 | Notabene | 4.0 (#2) | 3.4 | 3.42 | -0.6 |
 | 6 | VerifyVASP | 3.8 (#4) | 3.3 | 3.31 | -0.5 |
-| 7 | Ospree | 3.5 (#7) | 2.8 | 2.78 | -0.7 |
+| 7 | Ospree | 3.5 (#7) | 2.6 | 2.60 | -0.9 |
 | 8 | Blockpass | 3.7 (#6) | 2.4 | 2.42 | -1.3 |
 | 9 | TRP | 3.7 (#5) | 2.1 | 2.11 | -1.6 |
 
@@ -32,6 +32,8 @@ Every evidence entry now carries `checked: '2026-12-01'`. Changes:
 - **WIDTH, VerifyVASP, Blockpass, LedgerBrain, Block Infrastructure:** no change. LedgerBrain's Travel Rule page is still a sign-in page; BlockTravel is still in the design partner stage.
 - **Notabene, data protection unchanged (0 for the end-to-end row), owner to confirm:** the security page says data is "encrypted end to end", but PII sits in escrow in Notabene's managed service unless the customer brings its own keys, and the page does not say Notabene cannot read it. With the row, Notabene would gain about 0.15.
 - **21 Analytics sandbox:** confirms the public picture (TRUST, TRP and email counterparties; manual Trusted or Blocked status; role-restricted audit log; no country or missing-data rules in the settings). Nothing seen only in the sandbox earns points.
+
+- **Scorer fix (1 Dec):** the 4.2 row "live connection to a network that checks its members" now requires that connection to score 0.5 or more in reach (or the provider's own network), as the spec says. Only Ospree changes: its TRISA link is not available yet, so identification drops from 2 to 1 point (2.8 to 2.6).
 
 **Records to fix (they feed the live review pages):** `ospree.yml` shows TRISA and CryptoSwift as live and its directory as a public list; `cryptoswift.yml` shows the Ospree route as live and confirmed. Both contradict Ospree's current docs. Proposed in a separate record-check PR.
 

@@ -36,7 +36,7 @@ const OWN_LIST = 0.5, OWN_NO_LIST = 0.25; // owner, 2026-12-01 (were 1 and 0.5)
 const STATED_CAP = 1.5; // owner, 2026-12-01: provider-stated connections and bridges add at most 1.5 points together
 function reach(d, e) {
   const fix = e.reach_fix || {};
-  let pts = 0, stated = 0, noTool = false; const why = [];
+  let pts = 0, stated = 0, noTool = false; const why = []; const live = {};
   for (const n of d.networks || []) {
     const st = n.status, nm = n.name;
     const confirmed = n.evidence === "independent" || (fix[String(nm).toLowerCase()] === "confirmed");
@@ -49,11 +49,12 @@ function reach(d, e) {
     else if (["via_membership", "inbound"].includes(st)) { p = 0.25; label = st === "inbound" ? "inbound only" : "customer's own membership"; }
     else if (st === "own") { p = fix.own_list === "yes" ? OWN_LIST : OWN_NO_LIST; label = fix.own_list === "yes" ? "own network, public list" : "own network, no public list"; }
     else if (st === "fallback") { if (!noTool) { p = 0.5; noTool = true; label = "no-tool fallback"; } }
+    live[String(nm).toLowerCase()] = p;
     if (p && /provider-stated|bridge/.test(label)) { const q = Math.min(p, Math.max(0, STATED_CAP - stated)); stated += p; if (q < p) label += ", over the 1.5 cap"; p = q; }
     if (p || /over the 1.5 cap/.test(label)) { pts += p; why.push(`${nm} ${p} (${label})`); }
   }
   if (fix.no_tool === "yes" && !noTool) { pts += 0.5; noTool = true; why.push("no-tool reach 0.5"); }
-  return [Math.min(4, pts), why.join("; ") || "no live connection found"];
+  return [Math.min(4, pts), why.join("; ") || "no live connection found", live];
 }
 
 // 4.2 to 4.6 read the dry-run points of each evidence field (`pts`), by criterion. Uptime is no longer scored.
@@ -64,10 +65,16 @@ const FIELDS = {
   data: ["e2e_or_no_transit", "data_location_choice", "retention_controls", "dpa_public"],
   integration: ["api_docs_public", "sandbox", "chains_listed", "critical_response_hours"],
 };
-function fieldPts(e, key) {
+// 4.2 network row: only for a live connection (0.5 points or more in 4.1, before the cap) or the provider's own network.
+function fieldPts(e, key, live = {}) {
   let pts = 0; const why = [];
   for (const f of FIELDS[key]) {
     let p = Number(e[f]?.pts || 0);
+    if (f === "network_dd" && p) {
+      const nets = [].concat(e[f].value || []);
+      const ok = nets.some((n) => /^own$/i.test(n) || (live[String(n).toLowerCase()] || 0) >= 0.5);
+      if (!ok) { why.push(`network_dd 0 (${nets.join(", ")} not live)`); continue; }
+    }
     if (f === "shw_methods") p = Math.min(3, p);
     if (p) { pts += p; why.push(`${f} ${p}`); }
   }
@@ -100,7 +107,7 @@ export function eligibility(d) {
 function points(d) {
   const e = EV[evKey(d.slug)];
   const p = { reach: reach(d, e), security: security(d, e) };
-  for (const k of Object.keys(FIELDS)) p[k] = fieldPts(e, k);
+  for (const k of Object.keys(FIELDS)) p[k] = fieldPts(e, k, p.reach[2]);
   return { p, pricing: e.pricing_level };
 }
 
