@@ -209,6 +209,8 @@ export function livenessChips(q) {
   for (const r of lvRivr(q)) out.push({ label: `DHS RIVR ${r.alias}`, ok: true, icon: "shield-check" });
   const iad = livenessIad(q);
   out.push({ label: iad.label, ok: iad.ok, icon: "deepfake" });
+  // capabilities.liveness_mode: the "Passive check only" filter hides too few to show, so the card names an active-only check.
+  if (q.capabilities?.liveness_mode?.status === "active") out.push({ label: "Active check only", ok: false });
   const dep = q.capabilities?.deployment?.status;
   if (["on_prem", "cloud_and_on_prem"].includes(dep)) out.push({ label: "On-premises option", ok: false, icon: "server" });
   return out.slice(0, 5);
