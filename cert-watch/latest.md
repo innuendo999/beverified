@@ -1,11 +1,12 @@
-# Certification watch, 2026-11-30
+# Certification watch, 2026-12-01
 
 ## Sources
 
-- ibeta_pad: ok, 290 rows
+- ibeta_pad: ok, 291 rows
 - uk_dvs: ok, 66 rows
 - fido: ok, 8 rows
 - rivr: ok
+- lab_news: ok
 - accs: ok
 
 ## New rows for providers we review (0)
@@ -20,9 +21,12 @@ None.
 
 None.
 
-## To check against the record (0)
+## To check against the record (4)
 
-None.
+- incode: Disclosed RIVR alias no longer found on the results page (normalised "pada4"): https://mdtf.org/rivr/Results
+- paravision: Disclosed RIVR alias no longer found on the results page (normalised "padp9"): https://mdtf.org/rivr/Results
+- paravision: Disclosed RIVR alias no longer found on the results page (normalised "mtds12"): https://mdtf.org/rivr/Results
+- shufti-pro: Disclosed RIVR alias no longer found on the results page (normalised "mtds15"): https://mdtf.org/rivr/Results
 
 ## Ending within 60 days or already ended (0)
 
