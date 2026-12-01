@@ -63,7 +63,7 @@ Revision 1.1 follows the owner's critique of 1 Dec 2026: the 1.0 weights put 30%
 | 6 | Integration and reuse | 10% | 5% |
 | 7 | Pricing transparency | 10% | 5% |
 
-Liveness score = weighted average, rounded to 0.1. Incidents now work as in IDV 1.0 and eKYC 1.0: −1 each on criterion 5 for a disclosed breach, security incident or regulatory action in the last 24 months (`incidents.yml`, `counted: false` excluded). Grades as v3.1. Stored in `category_scores.liveness-detection`. No calibration (owner to confirm).
+Liveness score = weighted average, rounded to 0.1. Incidents now work as in IDV 1.0 and eKYC 1.0: −1 each on criterion 5 for a disclosed breach, security incident or regulatory action in the last 24 months (`incidents.yml`, `counted: false` excluded). Grades as v3.1. Stored in `category_scores.liveness-detection`. No calibration until the owner decides (deferred 2026-12-01).
 
 ### 4.1 Presentation attack defence (25%)
 
@@ -143,6 +143,9 @@ How many real attacks a product stops in production, its conversion rate with yo
 6. **Tie for #10 (2026-12-01):** Persona and Veridas both round to 3.2 and both hold an iBeta Level 2 letter, so the 3 Nov 2026 tie rule also ties. The unrounded score decides: Veridas is #10, Persona #11.
 7. **Sponsored slot (2026-12-01):** none on this ranking for now. KYCAID (#23 in the dry run) gets no outside-the-list sponsor slot here, unlike eKYC.
 8. **Page additions (2026-12-01):** an evidence coverage bar (share of the score confirmed by a lab or register) and a weight-robustness range (rank when any weight moves 5 points) on each card, and a buyer fit filter (web, native app, on-premises; passive and SDK-only once the new record fields exist). Mockup for approval: https://claude.ai/artifact/2yhEA9z6Pk3EenrMi11GeT. Approved to add the two record fields for the passive and SDK-only filters.
+9. **Shortlist and comparison (2026-12-01):** approved on the same mockup: "+ Add to shortlist" on each card (up to 3), a bar with the count, and a side-by-side table (score, rank range, best PAD result, injection, other public tests, share from lab or register results, starting price, web SDK, native SDKs, on-premises). Built from the same records; small script, nothing stored.
+10. **Prices on this ranking (2026-12-01):** show the liveness price, not the provider's general "From" figure. Use `price_item` on the ranking entry where the record has a liveness line (Didit: "Passive liveness"); where the general figure is for another product (Yoti: age check), show the record's liveness line or "Quote only".
+11. **Calibration:** deferred by the owner on 2026-12-01 (content plan row). Until then no calibration is applied.
 
 ## 8. Rollout
 

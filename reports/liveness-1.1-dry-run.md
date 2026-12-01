@@ -65,4 +65,4 @@ In: FaceTec, Didit, Onfido, iProov. Out: KYCAID (#23, no lab letter in its name)
 
 - Persona and Veridas tie at 3.2 for #10 and #11. The liveness tie rule of 3 Nov 2026 (highest confirmed iBeta level) also ties, since both are Level 2, so the unrounded score decides. Owner confirmed on 1 Dec 2026: Veridas #10, Persona #11.
 - ADVANCE.AI, iProov and Veridas: ask for public copies of their IAD letters. Each would move to 4 to 5 on IAD.
-- Calibration: none, as in IDV, Fraud and eKYC (owner to confirm).
+- Calibration: deferred by the owner on 1 Dec 2026; none applied until then.
