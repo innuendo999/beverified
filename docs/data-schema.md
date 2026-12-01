@@ -125,6 +125,20 @@ Outbound link on a listing: by default ranking cards link only to the review. An
 
 `slug, url, seo, breadcrumb_label, quick_answer, reviewer, last_verified, explainer_html[] (legacy markup), faq[], adjacent[], capability_columns[], faq_templates[]`.
 
+
+### liveness{} (Liveness 1.1, added 2026-12-01)
+
+Inputs for the liveness ranking score (`scripts/rescore-liveness.mjs`, rules in `docs/scoring-liveness.md` section 4). Written with `python3 scripts/set-capabilities.py scripts/liveness-data/<batch>.json` (the block is created above `category_scores`). Every key carries `source` (number in `sources[]`) and `checked: 'YYYY-MM'`. A missing key scores as nothing found.
+
+| Key | Fields | Meaning |
+|---|---|---|
+| pad | `lab`, `level` (1 to 3), `tested` (date of the tested version), `bpcer_public`, `bpcer_source`, `note` | best presentation attack letter we opened that names the provider or its own product (a supplier's letter does not go here) |
+| iad | `step` (5, 4.5, 4 lab letter opened; 3 announced, letter not opened; 2.5 controls documented by the vendor), `note` | injection and deepfake defence |
+| rivr_pad_passive, rivr_pad_active | `alias`, `apcer_met`, `bpcer_met`, `alias_source`, `note` | DHS RIVR Track 3 result; only an alias the vendor disclosed, matched on mdtf.org |
+| retention, consent, wcag, face_search, priced_alone | `status: 'yes'`, `note` | documented retention and deletion; consent capture; WCAG conformance of the capture flow; 1:N face search or duplicate check; liveness priced as its own item |
+
+The scorer's block `category_scores.liveness-detection` also stores `unrounded`, `evidence_share` (percent of the score from lab or register results, vendor pages and base points) and `rank_range` (rank when any one weight moves 5 points); the ranking page reads them. Category file `ranking_tools: liveness` turns on the fit filter, the evidence bar, the rank range and the shortlist (`src/_includes/v3/ranking-v2.njk`, `ranking-tools-script.njk`); `evidence: liveness` picks the top 3 columns and chips (`livenessTop3` / `livenessChips` in `src/_lib/ranking-evidence.js`).
+
 Ranking layout v2 (added 2026-11-17, on Identity Verification only): `layout: v2` replaces the jump nav, the full ranked table, the rank cards and the "How we ranked" block with a top 3 table, a note (`score_note`, what the score does not measure), one sponsor slot (`placements.yml` `surface: ranking`), a list of every ranked provider with evidence chips, and a one-line methodology link. `list_noun` names the list heading ("All 10 <list_noun>, ranked"). Top 3 columns and chips come from the provider record via `src/_lib/ranking-evidence.js`: green only for a confirmed iBeta ISO/IEC 30107-3 letter, a DHS RIVR result with all goals met and a named alias, and a confirmed trust framework; NFC, vendor-stated tests and human review hours are plain.
 
 ## Reports (regenerated, not hand-edited)

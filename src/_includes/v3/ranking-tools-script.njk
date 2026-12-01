@@ -1,0 +1,85 @@
+{#- Ranking tools (category file ranking_tools: liveness; owner approved the canvas "BeVerified Liveness: evidence coverage
+    and buyer fit filter (mockup)", 2026-12-01). Fit filter hides listed providers that don't fit, shortlist of up to three
+    with a side-by-side table. Data from #r2-tools-data (the same records as the cards). Nothing is stored. Without JS the
+    filter and the shortlist stay hidden and the list shows in full. -#}
+<script>
+(function () {
+  var data;
+  try { data = JSON.parse(document.getElementById("r2-tools-data").textContent); } catch (e) { return; }
+  var rows = [].slice.call(document.querySelectorAll(".r2-rows > li[data-r2-rank]"));
+  var fit = document.querySelector("[data-r2-fit]"), cmp = document.querySelector("[data-r2-cmp]"), bar = document.querySelector("[data-r2-bar]");
+  if (!fit || !rows.length) return;
+  fit.hidden = false;
+  var on = {}, short = [];
+  var count = fit.querySelector("[data-r2-count]"), clear = fit.querySelector("[data-r2-clear]");
+  var opts = [].slice.call(fit.querySelectorAll("[data-r2-key]"));
+  function applyFit() {
+    var keys = Object.keys(on).filter(function (k) { return on[k]; }), shown = 0;
+    rows.forEach(function (li) {
+      var ok = keys.every(function (k) { return li.getAttribute("data-r2-" + k) === "1"; });
+      li.hidden = !ok; if (ok) shown++;
+    });
+    count.textContent = keys.length ? shown + " of " + rows.length + " providers fit" : rows.length + " providers listed";
+    clear.hidden = !keys.length;
+  }
+  opts.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-r2-key");
+      on[k] = !on[k]; b.setAttribute("aria-pressed", on[k] ? "true" : "false"); applyFit();
+    });
+  });
+  clear.addEventListener("click", function () { on = {}; opts.forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); applyFit(); });
+
+  var byRank = {};
+  data.forEach(function (d) { byRank[d.rank] = d; });
+  var buttons = [].slice.call(document.querySelectorAll("[data-r2-short]"));
+  var FIELDS = [
+    ["Liveness score", function (d) { return d.score.toFixed(1) + " / 5"; }],
+    ["Rank if weights move", function (d) { return !d.range ? "" : d.range.lo === d.range.hi ? "Holds at #" + d.rank : "#" + d.range.lo + " to #" + d.range.hi; }],
+    ["Best PAD lab result", function (d) { return d.pad || "None found"; }, function (d) { return !!d.pad; }],
+    ["Injection defence", function (d) { return d.iad; }],
+    ["Other public tests", function (d) { return [d.fido, d.rivr].filter(Boolean).join(", ") || "None found"; }, function (d) { return !!(d.fido || d.rivr); }],
+    ["Score from lab or register results", function (d) { return d.share.i + "%"; }],
+    ["Starting price", function (d) { return d.price; }],
+    ["Web SDK", function (d) { return d.fit.web ? "Yes" : "Not stated"; }],
+    ["iOS and Android SDKs", function (d) { return d.fit.mob ? "Yes" : "Not stated"; }],
+    ["On-premises option", function (d) { return d.fit.op ? "Yes" : "Not stated"; }]
+  ];
+  function el(tag, text, cls) { var n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; }
+  function render() {
+    var full = short.length >= 3;
+    buttons.forEach(function (b) {
+      var r = +b.getAttribute("data-r2-short"), inS = short.indexOf(r) > -1;
+      b.setAttribute("aria-pressed", inS ? "true" : "false");
+      b.textContent = inS ? "✓ In your shortlist" : full ? "Shortlist full (3)" : "+ Add to shortlist";
+      b.disabled = full && !inS;
+      b.classList.toggle("is-on", inS);
+    });
+    var cols = short.slice().sort(function (a, b) { return a - b; }).map(function (r) { return byRank[r]; });
+    cmp.hidden = !cols.length; bar.hidden = !cols.length;
+    cmp.querySelector("[data-r2-cmp-more]").hidden = cols.length !== 1;
+    var table = cmp.querySelector("[data-r2-cmp-table]"), cap = table.querySelector("caption");
+    table.textContent = ""; table.appendChild(cap);
+    var thead = el("thead"), hr = el("tr"); hr.appendChild(el("td"));
+    cols.forEach(function (d) { var th = el("th"); th.scope = "col"; th.appendChild(el("span", "#" + d.rank, "r2-cmp__rank")); th.appendChild(el("strong", d.name)); hr.appendChild(th); });
+    thead.appendChild(hr); table.appendChild(thead);
+    var tb = el("tbody");
+    FIELDS.forEach(function (f) {
+      var tr = el("tr"), th = el("th", f[0]); th.scope = "row"; tr.appendChild(th);
+      cols.forEach(function (d) { tr.appendChild(el("td", f[1](d), f[2] && f[2](d) ? "is-ok" : "")); });
+      tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+    bar.querySelector("[data-r2-bar-text]").textContent = cols.length + " of 3 in your shortlist: " + cols.map(function (d) { return d.name; }).join(", ");
+  }
+  buttons.forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener("click", function () {
+      var r = +b.getAttribute("data-r2-short"), i = short.indexOf(r);
+      if (i > -1) short.splice(i, 1); else if (short.length < 3) short.push(r);
+      render();
+    });
+  });
+  cmp.querySelector("[data-r2-cmp-clear]").addEventListener("click", function () { short = []; render(); });
+})();
+</script>

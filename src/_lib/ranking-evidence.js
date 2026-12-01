@@ -175,7 +175,64 @@ export function ekycChips(q) {
   return out.slice(0, 5);
 }
 
+// Liveness ranking (Liveness 1.1, docs/scoring-liveness.md). Read from the record's liveness{} block and certifications[].
+// Green only for a lab letter, FIDO Face certificate, DHS RIVR result or injection letter we opened; vendor statements plain.
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const monthYear = (iso) => (iso ? `${MON[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}` : "");
+export function livenessPad(q) {
+  const p = q?.liveness?.pad;
+  return p?.level ? `${p.lab} PAD Level ${p.level}${p.tested ? `, ${monthYear(p.tested)}` : ""}` : "";
+}
+const lvFido = (q) => certs(q).find((c) => c.program === "fido_face" && c.status === "confirmed");
+const lvRivr = (q) => [q?.liveness?.rivr_pad_passive, q?.liveness?.rivr_pad_active].filter((r) => r && (r.apcer_met || r.bpcer_met));
+export function livenessIad(q) {
+  const s = q?.liveness?.iad?.step ?? 1.5;
+  if (s >= 4) return { label: "Injection: lab letter", short: "Lab letter", ok: true };
+  if (s >= 3) return { label: "Injection: result announced, letter not public", short: "Announced, letter not public", ok: false };
+  if (s >= 2.5) return { label: "Injection: vendor-stated controls", short: "Vendor-stated controls", ok: false };
+  return { label: "No injection defence documented", short: "None documented", ok: false };
+}
+export function livenessTop3(q) {
+  const pad = livenessPad(q), iad = livenessIad(q);
+  return { cols: [
+    { label: "Best PAD lab result", icon: "lab", ok: pad, text: pad ? "" : "No letter found" },
+    { label: "Injection defence", icon: "deepfake", ok: iad.ok ? iad.short : "", text: iad.ok ? "" : iad.short },
+  ] };
+}
+export function livenessChips(q) {
+  if (!q) return [];
+  const out = [];
+  const pad = livenessPad(q);
+  if (pad) out.push({ label: pad, ok: true, icon: "lab" });
+  const f = lvFido(q);
+  if (f) out.push({ label: `FIDO Face Level ${f.level || 1}`, ok: true, icon: "certificate" });
+  for (const r of lvRivr(q)) out.push({ label: `DHS RIVR ${r.alias}`, ok: true, icon: "shield-check" });
+  const iad = livenessIad(q);
+  out.push({ label: iad.label, ok: iad.ok, icon: "deepfake" });
+  const dep = q.capabilities?.deployment?.status;
+  if (["on_prem", "cloud_and_on_prem"].includes(dep)) out.push({ label: "On-premises option", ok: false, icon: "server" });
+  return out.slice(0, 5);
+}
+// Ranking tools on the liveness page (owner approved the canvas "BeVerified Liveness: evidence coverage and buyer fit
+// filter (mockup)", 2026-12-01): evidence share and rank range from the scorer's block, fit flags and comparison facts.
+export function livenessTools(c, q) {
+  const cs = q?.category_scores?.[c.slug];
+  if (!cs) return null;
+  const it = q.integration || {}, dep = q.capabilities?.deployment?.status;
+  const sh = cs.evidence_share || {};
+  const [lo, hi] = cs.rank_range || [];
+  return {
+    share: { i: sh.independent ?? 0, v: sh.vendor ?? 0, b: sh.base ?? 0 },
+    range: lo != null ? { lo, hi } : null,
+    breakdown: (cs.breakdown || []).map((r) => ({ criterion: r.criterion, weight: r.weight, score: r.score, note: r.note })),
+    fit: { web: it.sdk_web?.status === "yes", mob: it.sdk_ios?.status === "yes" && it.sdk_android?.status === "yes", op: ["on_prem", "cloud_and_on_prem"].includes(dep) },
+    pad: livenessPad(q), iad: livenessIad(q), fido: lvFido(q) ? `FIDO Face Level ${lvFido(q).level || 1}` : "",
+    rivr: lvRivr(q).map((r) => `DHS RIVR ${r.alias}`).join(", "),
+  };
+}
+
 export function v2Evidence(c, q, fit) {
+  if (c.evidence === "liveness") return { ...livenessTop3(q), chips: livenessChips(q), tools: livenessTools(c, q) };
   if (c.evidence === "aml") return { ...amlTop3(q), chips: amlChips(q) };
   if (c.evidence === "fraud") return { ...fraudTop3(q), chips: fraudChips(q) };
   if (c.evidence === "ekyc") return { ...ekycTop3(q), chips: ekycChips(q) };
