@@ -72,7 +72,7 @@ FATF context: in its July 2026 update, 83% of surveyed jurisdictions had Travel 
 
 A feature with no public evidence earns no points, and no weight moves, for every criterion including pricing. Each evidence item counts in one criterion only.
 
-**Travel Rule score** = weighted average of the eight sub-scores, rounded to 0.1, minus 0.3 for each regulatory action, disclosed breach or security incident in the last 24 months (`incidents.yml`, `counted: false` excluded), floor 1. Grades: Excellent 4.5+, Great 4.0 to 4.4, Very Good 3.5 to 3.9, Good 3.0 to 3.4, Fair below 3.0. Stored in `category_scores.travel-rule`.
+**Travel Rule score** = weighted average of the eight sub-scores, rounded to 0.1, minus 0.3 for each regulatory action, disclosed breach or security incident in the last 24 months (`incidents.yml`, `counted: false` excluded), floor 1. Grades: Excellent 4.5+, Great 4.0 to 4.4, Very Good 3.5 to 3.9, Good 3.0 to 3.4, Fair below 3.0. Stored in `category_scores.travel-rule`. **Ties** (owner, 2026-12-01): the unrounded score decides; if it is equal, the higher reach score, then the name.
 
 ### 4.1 Counterparty reach (30%)
 
