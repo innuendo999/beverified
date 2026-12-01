@@ -26,9 +26,9 @@ _lists:   # public lists of participants by name, counted for option B (reachabl
   network_dd: {value: [TRUST], pts: 1, url: 'https://www.coinbase.com/travelrule'}
   sunrise: {value: no, note: '21 Sunrise (email) counted under reach', url: 'https://www.21analytics.co/products-overview/'}
   directory_freshness: {value: no}
-  shw_methods: {value: [AOPP, signed message, Satoshi test, screenshot or video], pts: 3, url: 'https://docs.21analytics.ch/8.4.0/'}
+  shw_methods: {value: [AOPP digital signature, Satoshi test, visual proof], pts: 2.5, note: 're-check 2026-12-01: the docs list three methods; AOPP is the signature method, no separate signed-message method (dry run counted four, 3 points)', url: 'https://docs.21analytics.ch/8.4.0/gui/self-hosted_wallets/index.html'}
   shw_detection: {value: no, url: 'https://docs.21analytics.ch/8.4.0/gui/transactions/index.html'}
-  shw_proof_stored: {value: no, note: 'not stated', url: 'https://docs.21analytics.ch/8.4.0/gui/transactions/index.html'}
+  shw_proof_stored: {value: no, note: 'proofs are kept and exported in a Proofs Overview by customer, not stored with the transfer record (docs and sandbox, 2026-12-01)', url: 'https://docs.21analytics.ch/8.4.0/gui/self-hosted_wallets/index.html'}
   country_rules: {value: no, url: 'https://www.21analytics.co/products-overview/'}
   missing_data_detect: {value: no, url: 'https://docs.21analytics.ch/8.4.0/gui/transactions/index.html'}
   missing_data_actions: {value: no, note: 'approve, decline, cancel by hand; no rule for missing data stated', url: 'https://docs.21analytics.ch/8.4.0/gui/transactions/index.html'}
@@ -60,7 +60,7 @@ notabene:
   missing_data_detect: {value: no}
   missing_data_actions: {value: no, note: 'approve or decline, configurable risk rules; not tied to missing data'}
   audit_export: {value: yes, pts: 1, note: '"Every action is logged and exportable"', url: 'https://notabene.id/security'}
-  e2e_or_no_transit: {value: unclear, note: 'encrypted at rest and in transit, customer-managed keys optional; not stated whether Notabene can decrypt', url: 'https://notabene.id/security'}
+  e2e_or_no_transit: {value: unclear, note: 're-check 2026-12-01: "encrypted end to end, at rest and in transit", but PII is held in escrow by Notabene''s managed PII service unless the customer encrypts it with its own keys; not stated that Notabene cannot read it. Owner to confirm 0', url: 'https://notabene.id/security'}
   data_location_choice: {value: yes, pts: 1, note: 'US or EU region', url: 'https://notabene.id/security'}
   retention_controls: {value: documented, pts: 0.5, note: 'encrypted PII stored up to five years', url: 'https://notabene.id/travel-rule-compliance'}
   dpa_public: {value: gdpr_statement, pts: 0.5, note: 'aligned with EU GDPR and Singapore PDPA', url: 'https://notabene.id/security'}
@@ -82,8 +82,8 @@ cryptoswift:
   sunrise: {value: no}
   directory_freshness: {value: no}
   shw_methods: {value: [signature, micro-transfer, photo or video, self-declaration], pts: 2.5, url: 'https://cryptoswift.eu/self-hosted-wallet-verification/'}
-  shw_detection: {value: no, url: 'https://cryptoswift.eu/product/'}
-  shw_proof_stored: {value: no, url: 'https://cryptoswift.eu/product/'}
+  shw_detection: {value: yes, pts: 0.5, note: 're-check 2026-12-01: Wallet Intelligence classifies wallets as custodial, self-hosted or unknown', url: 'https://cryptoswift.eu/product/'}
+  shw_proof_stored: {value: yes, pts: 0.5, note: 're-check 2026-12-01: verification outcomes stored alongside transaction data', url: 'https://cryptoswift.eu/self-hosted-wallet-verification/'}
   country_rules: {value: no, note: 'thresholds only as FAQ information', url: 'https://cryptoswift.eu/product/'}
   missing_data_detect: {value: yes, pts: 1, note: 'claims for transfers that arrive without data; "Wait for additional information" outcome', url: 'https://docs.cryptoswift.eu/en/docs/resources/faq'}
   missing_data_actions: {value: yes, pts: 1, note: 'rule engine outcomes Proceed, Wait, Review, Block', url: 'https://cryptoswift.eu/product/'}
@@ -133,7 +133,7 @@ trp:
   vasp_dd: {value: no}
   network_dd: {value: no, note: 'vetting criteria not described'}
   sunrise: {value: no, note: 'email fallback counted under reach'}
-  shw_methods: {value: [Satoshi test, signature challenge, email self-attestation], pts: 2, url: 'https://docs.travel-rule.com/pages/satoshi-test-guide'}
+  shw_methods: {value: [Satoshi test, signature challenge, email self-attestation], pts: 2, note: 're-check 2026-12-01: the docs describe only the Satoshi test; the signature challenge rests on the homepage (viewed 19 Oct 2026, not reachable by our tools since). If it cannot be confirmed, 1 point', url: 'https://docs.travel-rule.com/pages/satoshi-test-guide'}
   country_rules: {value: no}
   missing_data_detect: {value: no}
   missing_data_actions: {value: no}
