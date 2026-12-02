@@ -13,7 +13,7 @@
   var root = slot.querySelector('.rcs'), list = root.querySelectorAll('.rcs__card');
   var bars = root.querySelectorAll('.rcs__bars i'), foot = root.querySelector('[data-rc-foot-text]'), pos = root.querySelector('[data-rc-pos]');
   var playBtn = root.querySelector('[data-act="play"]'), pill = document.querySelector('[data-rc-pill]');
-  var firstChapter = document.querySelector('.rc-intro');
+  var firstChapter = document.querySelector('.rc-hero'); /* Skip lands on the H1: the story now sits above it */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var KEY = 'bv-recap-seen:' + location.pathname, DUR = 7000;
   var i = 0, t = 0, playing = true, visible = true, quiz = false, last = 0, raf = 0;
