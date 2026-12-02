@@ -197,7 +197,7 @@ We checked what each provider in our Fraud Prevention ranking describes on its o
 
 **How we built this table.** On 27 November 2026 we read each vendor's product, solution and documentation pages for eight capabilities and recorded "Yes" only where a page describes the capability itself, with the page linked from the cell. A passing mention without detail is "Partly". Add-ons count as Yes, as in the ranking. We did not test the products and did not use analyst reports or vendor case studies with performance figures. The same records feed the Fraud 1.0 scores, so the table changes when a vendor's pages change and we re-check them.
 
-Read the table as a record of disclosure. "Not described" means we did not find it on the vendor's pages, not that the product lacks it. The table covers the providers we have reviewed. Featurespace (Visa), BioCatch, Alloy, DataVisor, Oscilar and Nasdaq Verafin, which banks often shortlist for AI fraud detection, are not in it yet: they join the ranking and this table as we finish their reviews.
+Read the table as a record of disclosure. "Not described" means we did not find it on the vendor's pages, not that the product lacks it. The table covers the providers we have reviewed. Featurespace and BioCatch (both owned by Visa), Alloy, DataVisor, Oscilar and Nasdaq Verafin, which banks often shortlist for AI fraud detection, are not in it yet: they join the ranking and this table as we finish their reviews.
 
 {% include "figures/fraud-ai-matrix.njk" %}
 
