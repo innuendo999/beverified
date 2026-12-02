@@ -1,4 +1,4 @@
-# Price watch 2026-11-30
+# Price watch 2026-12-02
 
 31 of 37 pricing pages read.
 
@@ -28,8 +28,8 @@ Each line is a price in our record that the vendor page no longer shows. Open th
 
 Figures added to or removed from a page since the previous read. Often a new plan or a price change; sometimes a banner or currency switch.
 
-- Didit: added $15, $18, $21, $50, $52, $54, $56, $67, $69, $78, $82, $83, $8; removed $17, $53, $55, $61, $63, $85, $86, $90. https://didit.me/pricing
-- iDenfy: added $0.3; removed none. https://www.idenfy.com/identity-verification-price
+- Didit: added $66, $74, $71, $72, $76, $79, $87, $91, $92, $89; removed $67, $69, $82, $83, $8. https://didit.me/pricing
+- GBG: added £500000; removed none. https://www.loqate.com/en-gb/pricing/
 
 ## Pages we could not read
 
