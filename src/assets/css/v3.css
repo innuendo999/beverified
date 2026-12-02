@@ -994,6 +994,9 @@ a.chip:hover { border-color: var(--line-hover); color: var(--ink); text-decorati
 .art-fig__grid svg { max-width: none; }
 @media (max-width: 640px) { .art-fig__grid { grid-template-columns: minmax(0, 1fr); } }
 .art-fig--seq svg { max-width: 520px; }
+/* Article screenshots and document excerpts (figure.art-fig--img, owner 2026-12-02) */
+.art-fig--img img { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); }
+.art-fig--img img + img { margin-top: 12px; }
 /* TRUST routes figure (src/_includes/figures/trust-routes.njk): three equal cards, stacked under 760px */
 .trust-routes__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .trust-route { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-tile); padding: 16px 16px 14px; }
