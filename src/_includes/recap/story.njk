@@ -1,0 +1,90 @@
+{#- Story mode for the Travel Rule recap (design canvas artboards Story / StoryPhone). Lives in a <template>: nothing here is
+    rendered or indexed until the script builds it, and every figure is also in the page body. Cards 1 to 10. -#}
+{%- set s = recap.story -%}
+<template id="rc-story-tpl">
+<section class="rcs" aria-roledescription="story" aria-label="Travel Rule, recapped: 10 cards">
+  <div class="rcs__blob" aria-hidden="true"></div><div class="rcs__ring" aria-hidden="true"></div>
+  <div class="rcs__bars" aria-hidden="true">{% for i in range(0, 10) %}<span><i></i></span>{% endfor %}</div>
+  <div class="rcs__top">
+    <span class="rcs__brand"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="12" width="4.5" height="9" rx="1" fill="currentColor"></rect><rect x="9.75" y="8" width="4.5" height="13" rx="1" fill="currentColor"></rect><rect x="16.5" y="3" width="4.5" height="18" rx="1" class="rcs__accent"></rect></svg><b>BeVerified</b><span>Travel Rule, recapped</span></span>
+    <span class="rcs__ctl"><button type="button" class="rcs__round" data-act="play" aria-label="Pause">❚❚</button><button type="button" class="rcs__ghost" data-act="skip">Skip to the article</button></span>
+  </div>
+  <button type="button" class="rcs__tap rcs__tap--prev" data-act="prev" aria-label="Previous card"></button>
+  <button type="button" class="rcs__tap rcs__tap--next" data-act="next" aria-label="Next card"></button>
+
+  <div class="rcs__card" data-rc-theme="navy" data-rc-hold="1" data-rc-foot="Tap the right side to go on">
+    <p class="rcs__eyebrow r1">Legal text read {{ recap.checkedLabel }}</p>
+    <p class="rcs__xl r2">Travel Rule,<br>recapped.</p>
+    <p class="rcs__m r3" data-rc-cover-line>Thresholds, data fields and the 2026 changes in {{ recap.stats.jurisdictions }} jurisdictions, read from the legal text.</p>
+    <button type="button" class="rcs__cta r4" data-act="next" data-rc-cover-cta>Play the recap</button>
+  </div>
+
+  <div class="rcs__card" data-rc-theme="blue" data-rc-foot="Source: the legal text of each jurisdiction">
+    <p class="rcs__m r1">We read the law in</p>
+    <p class="rcs__huge pop" data-rc-count="{{ recap.stats.jurisdictions }}">{{ recap.stats.jurisdictions }}</p>
+    <p class="rcs__m r2">jurisdictions, from the legal text or the regulator's own guidance.</p>
+    <p class="rcs__chips r3">{% for r in recap.rows %}<span><img class="rc-flag" src="/assets/img/flags/{{ r.flag }}.svg" alt="" width="20" height="15">{{ r.name }}</span>{% endfor %}</p>
+  </div>
+
+  <div class="rcs__card" data-rc-theme="saffron" data-rc-hold="quiz" data-rc-foot="SI 2026/621, reg. 32 · read {{ recap.checkedLabel }}">
+    <p class="rcs__eyebrow r1">Quick quiz</p>
+    <p class="rcs__l r2">What is the UK's crypto Travel Rule threshold?</p>
+    <p class="rcs__quiz r3"><button type="button" data-rc-quiz="no">EUR 1,000</button><button type="button" data-rc-quiz="no">£1,000</button><button type="button" data-rc-quiz="yes">£800</button></p>
+    <div class="rcs__answer" hidden><b data-rc-verdict></b> <b>£800, since 30 June 2026.</b><span>None of the six vendor guides we checked shows £800, including two updated after the change.</span></div>
+  </div>
+
+  <div class="rcs__card" data-rc-theme="violet" data-rc-foot="{{ s.every | join(', ') }}">
+    <p class="rcs__xl r1">{{ recap.stats.every }} of {{ recap.stats.jurisdictions }}</p>
+    <p class="rcs__m r2">send Travel Rule data with every transfer, whatever the amount.</p>
+    <p class="rcs__dots r3">{% for r in recap.rows %}<span class="{% if r.group != 'below' %}is-on{% endif %}"><b>{{ r.code }}</b>{{ s.notes[r.code] }}</span>{% endfor %}</p>
+  </div>
+
+  <div class="rcs__card" data-rc-theme="terracotta" data-rc-foot="FATF Updated Guidance 2021, para. 191">
+    <p class="rcs__l r1">{{ recap.stats.below }} owe nothing below their threshold.</p>
+    <p class="rcs__b r2">FATF expects names and wallet addresses on both sides even below USD 1,000. These {{ recap.stats.below }} do not ask for them.</p>
+    <div class="rcs__bars-below r3" style="--fatf-r: {{ recap.fatfRatio }}"><span class="rcs__fatf" aria-hidden="true">FATF USD 1,000</span>{% for b in s.below %}<p><b>{{ b.name }}</b><span class="rcs__track"><i class="rcs__none" style="width: {{ b.gap }}%"></i><i class="rcs__full"></i></span><span class="rc-mono">USD {{ b.usdLabel }}</span></p>{% endfor %}<small>Hatched: nothing owed. Solid: full data. USD at ECB rates, {{ recap.ratesLabel }}.</small></div>
+  </div>
+
+  <div class="rcs__card" data-rc-theme="sea" data-rc-foot="FSC, H2 2025, by count">
+    <p class="rcs__m r1">In South Korea, about</p>
+    <p class="rcs__huge pop" data-rc-count="60" data-rc-suffix="%">60%</p>
+    <p class="rcs__m r2">of transfers between Korean VASPs in H2 2025 fell below KRW 1,000,000, so the Travel Rule did not apply to them.</p>
+    <p class="rcs__tag r3">From 19 February 2027: every transfer.</p>
+  </div>
+
+  <div class="rcs__card" data-rc-theme="pistachio" data-rc-foot="AMLO-FINMA, Art. 10 and 51a">
+    <p class="rcs__eyebrow r1">Myth check</p>
+    <p class="rcs__l r2"><s>Switzerland: CHF 1,000</s></p>
+    <p class="rcs__xl r3">No threshold.</p>
+    <p class="rcs__b r4">CHF 1,000 sits in Art. 51a AMLO-FINMA, a client identification rule that excludes transfers. For transfers, Art. 10 sets no amount.</p>
+  </div>
+
+  <div class="rcs__card rcs__split" data-rc-theme="navy" data-rc-foot="UAE Virtual Assets Travel Rule, Art. 1(2)">
+    <div><p class="rcs__m r1">The UAE asks for the most:</p><p class="rcs__huge pop" data-rc-count="{{ s.uaeFields.length }}">{{ s.uaeFields.length }}</p><p class="rcs__m r2">fields on every transfer, free zones included.</p><p class="rcs__b r3">Add the beneficiary's address for Canada and {{ recap.stats.fields }} fields clear all {{ recap.stats.jurisdictions }} jurisdictions.</p></div>
+    <ol class="rcs__fields">{% for f in s.uaeFields %}<li style="--i: {{ loop.index0 }}">{{ f }}</li>{% endfor %}</ol>
+  </div>
+
+  <div class="rcs__card" data-rc-theme="blue" data-rc-foot="FSA list of 63 jurisdictions, 3 Aug 2026">
+    <p class="rcs__l r1">Australia and Japan treat the same route differently.</p>
+    <p class="rcs__lane r2"><b>Australia</b><span aria-hidden="true">⟶</span><b>Japan</b><em>Data on any amount</em></p>
+    <p class="rcs__lane rcs__lane--none r3"><b>Japan</b><span aria-hidden="true">⇢</span><b>Australia</b><em>No duty at all</em></p>
+    <p class="rcs__b r4">Japan's rule covers VASPs in Japan and the 63 jurisdictions on the FSA list. Australia is not on it.</p>
+  </div>
+
+  <div class="rcs__card rcs__split" data-rc-theme="navy" data-rc-hold="1" data-rc-foot="Every number on these cards links to its source in the table">
+    <div><p class="rcs__l r1">Pick a jurisdiction.</p><p class="rcs__b r2">Its card shows the threshold, what travels below it, the required fields and the date in force.</p>
+      <label class="rcs__pick r3">Jurisdiction<select data-rc-pick>{% for r in recap.rows %}<option value="{{ r.code }}"{% if r.code == "UK" %} selected{% endif %}>{{ r.name }}</option>{% endfor %}</select></label></div>
+    <div class="rcs__id pop">
+      <p class="rcs__id-top"><span>TRAVEL RULE {{ recap.year }}</span><span data-rc-f="code"></span></p>
+      <p class="rcs__id-name"><img class="rc-flag rc-flag--lg" data-rc-f="flag" src="/assets/img/flags/gb.svg" alt="" width="40" height="30"><span data-rc-f="name"></span></p>
+      <dl><div><dt>Threshold</dt><dd data-rc-f="threshold"></dd></div><div><dt>Below it</dt><dd data-rc-f="below"></dd></div><div><dt>Required fields</dt><dd data-rc-f="fields"></dd></div><div><dt>In force</dt><dd data-rc-f="since"></dd></div></dl>
+      <p class="rcs__id-law" data-rc-f="law"></p>
+      <p class="rcs__id-act"><button type="button" class="rcs__btn" data-act="copycard">Copy this card</button><a class="rcs__btn rcs__btn--line" data-rc-f="entry" href="#uk">Open the full entry</a><button type="button" class="rcs__link" data-act="skip">Read the full article ↓</button></p>
+      <p class="rcs__id-mrz"><b>BeVerified</b><span data-rc-f="mrz" aria-hidden="true"></span></p>
+    </div>
+  </div>
+
+  <div class="rcs__foot"><span data-rc-foot-text></span><span class="rc-mono" data-rc-pos></span></div>
+</section>
+</template>
+<script type="application/json" id="rc-story-data">{{ s.cards | dump | safe }}</script>

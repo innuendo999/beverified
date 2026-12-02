@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
 
-export const ARTICLE_SECTIONS = ["guide", "news", "publications", "compare"];
+export const ARTICLE_SECTIONS = ["guide", "news", "publications", "compare", "recap"];
 
 export function articleIndex(srcDir) {
   const out = {};
