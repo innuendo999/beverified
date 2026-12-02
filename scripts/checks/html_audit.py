@@ -30,7 +30,7 @@ for f in pages:
             if k.startswith("data-") and k not in ("data-filter", "data-cats", "data-consent", "data-ad", "data-shot", "data-step", "data-close",
                                                     # review V5: fit check, pricing calculator, screenshot switcher
                                                     "data-slug", "data-group", "data-single", "data-id", "data-act", "data-part", "data-out", "data-i", "data-state",
-                                                    "data-main", "data-main-cap", "data-shot-open", "data-shot-show", "data-label", "data-media") and not k.startswith(("data-mm", "data-r2", "data-rmap", "data-ucc", "data-reg", "data-ct", "data-fd", "data-aw", "data-af", "data-inc", "data-fold", "data-mv")): flag("unexpected data- attribute", rel, k)
+                                                    "data-main", "data-main-cap", "data-shot-open", "data-shot-show", "data-label", "data-media") and not k.startswith(("data-mm", "data-r2", "data-rmap", "data-ucc", "data-reg", "data-ct", "data-fd", "data-aw", "data-af", "data-inc", "data-fold", "data-mv", "data-rc")): flag("unexpected data- attribute", rel, k)
             if FOOTPRINT.search(v) and k not in ("href", "src") : flag("footprint in attribute", rel, f"{k}={v[:60]}")
     if soup.find("meta", attrs={"name": "generator"}): flag("meta generator", rel)
     if legacy: continue
@@ -75,14 +75,15 @@ for f in pages:
         h = a["href"]
         if h.startswith("#") and len(h) > 1 and h[1:] not in ids: flag("in-page anchor target missing", rel, h)
         name = a.get_text(strip=True) or a.get("aria-label") or (a.find("img") and a.find("img").get("alt"))
-        if not name: flag("link without accessible name", rel, h)
+        # Text inside <template> (recap story cards) reads as empty to BeautifulSoup: check names only outside it.
+        if not name and not a.find_parent("template"): flag("link without accessible name", rel, h)
         if a.get("target") == "_blank" and "noopener" not in (a.get("rel") or []): flag("_blank without noopener", rel, h)
     # --- images, buttons, tables, forms
     for img in soup.find_all("img"):
         if not img.has_attr("alt"): flag("img without alt", rel, img.get("src", ""))
     for b in soup.find_all("button"):
         if not b.get("type"): flag("button without type", rel)
-        if not (b.get_text(strip=True) or b.get("aria-label")): flag("button without name", rel)
+        if not (b.get_text(strip=True) or b.get("aria-label")) and not b.find_parent("template"): flag("button without name", rel)
     for t in soup.find_all("table"):
         if not (t.find("caption") or t.get("aria-label") or t.get("aria-labelledby")): flag("table without caption", rel)
         if not t.find("th"): flag("table without th", rel)

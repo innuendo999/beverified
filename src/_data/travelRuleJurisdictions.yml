@@ -1,0 +1,281 @@
+# Crypto Travel Rule by country (recap, owner 2026-12-02). One record per jurisdiction feeds the recap page
+# /recap/crypto-travel-rule-by-country/: table, entries, ladder, field matrix, story cards, CSV and JSON (CC BY 4.0).
+# Every row was read against the legal text or the regulator's own guidance on `checked`. Re-read once a quarter (owner);
+# change `checked` only after a real re-check. USD figures: ECB reference rates of `rates.date`, AED at the CBUAE peg.
+# flag = file in src/assets/img/flags/ (flag-icons 7.6.0, MIT, 4x3 set; licence file next to them).
+# Field codes (fields[], same order as `field_names`): R = required, A = one of several accepted options, N = not required.
+checked: 2026-12-02
+next_check: 2027-03
+rates:
+  date: 2026-12-01
+  source: https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html
+  per_eur: {USD: 1.0907, GBP: 0.83543, CAD: 1.5550, SGD: 1.4085, HKD: 8.5486, KRW: 1447.85}
+  aed_per_usd: 3.6725
+fatf:
+  de_minimis: "USD/EUR 1,000"
+  guidance: {title: "Updated Guidance for a Risk-Based Approach to Virtual Assets and VASPs", year: 2021, para: "191", url: "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-rba-virtual-assets-2021.html"}
+  # Annex A counts are derived from fatfAnnexA2026.yml in the recap's data file, never typed here.
+field_names:
+  - {name: Name, side: originator}
+  - {name: Wallet or account, side: originator}
+  - {name: Address, side: originator}
+  - {name: Date and place of birth, side: originator}
+  - {name: ID document number, side: originator}
+  - {name: Customer number, side: originator}
+  - {name: Name, side: beneficiary}
+  - {name: Wallet or account, side: beneficiary}
+  - {name: Address, side: beneficiary}
+groups:
+  none: "No threshold"
+  tiered: "Every transfer, more above a threshold"
+  below: "Nothing below the threshold"
+
+jurisdictions:
+  - anchor: eu
+    flag: eu
+    code: EU
+    name: European Union
+    regulator: National CASP supervisors
+    group: none
+    threshold: None
+    usd: 0
+    threshold_long: "No threshold. Every transfer between crypto-asset service providers carries the data."
+    below_short: Not applicable
+    below: "Not applicable: there is no threshold."
+    since: 2024-12-30
+    since_note: ""
+    law: "Regulation (EU) 2023/1113, Art. 14 to 17"
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1113
+    summary: "In the EU, every transfer between crypto-asset service providers carries Travel Rule data, with no threshold, under Regulation (EU) 2023/1113 since 30 December 2024."
+    data: "Originator name and wallet or account; address with ID document number and customer number, or date and place of birth instead. Beneficiary name and wallet or account."
+    wallet: "For transfers over EUR 1,000 to or from a self-hosted wallet, the provider assesses whether the customer owns or controls it (Art. 14(5), 16(2))."
+    other: "Risk-based procedures: reject, return, or ask for the missing data before making the assets available (Art. 17)."
+    fatf: "Member states answer separately."
+    fields: [R, R, A, A, A, A, R, R, N]
+  - anchor: us
+    flag: us
+    code: US
+    name: United States
+    regulator: FinCEN
+    group: below
+    threshold: "USD 3,000"
+    usd: 3000
+    threshold_long: "USD 3,000 or more, under the Funds Travel Rule."
+    below_short: Nothing
+    below: "No Travel Rule duty below USD 3,000. A 2020 proposal to cut it to USD 250 was withdrawn on 6 November 2026."
+    since: 2019-05-09
+    since_note: "FinCEN guidance FIN-2019-G001"
+    law: "31 CFR 1010.410(f); FinCEN guidance FIN-2019-G001"
+    url: https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-D/section-1010.410
+    summary: "In the US, the Travel Rule applies to crypto transmittals of USD 3,000 or more under 31 CFR 1010.410(f); below that, nothing is required."
+    data: "Transmittor name, account number and address; amount; execution date; recipient details received."
+    wallet: "No separate rule in force. The rule covers transmittals between financial institutions."
+    other: "No separate provision in the rule."
+    fatf: "Travel Rule law: Yes. VASP enforcement or supervisory action: Yes."
+    fields: [R, R, R, N, N, N, R, R, N]
+  - anchor: uk
+    flag: gb
+    code: UK
+    name: United Kingdom
+    regulator: FCA
+    group: tiered
+    threshold: "£800"
+    usd: 1044
+    threshold_long: "Every transfer carries basic data; the fuller set is required from £800 (EUR 1,000 until 29 June 2026)."
+    below_short: Names and wallets
+    below: "Names and account or wallet numbers of both sides travel with every transfer."
+    since: 2023-09-01
+    since_note: "£800 from 30 June 2026"
+    law: "MLRs 2017, Part 7A, reg. 64C; threshold set by SI 2026/621, reg. 32"
+    url: https://www.legislation.gov.uk/uksi/2026/621/regulation/32/made
+    summary: "In the UK, basic data travels with every crypto transfer and the full set is required from £800, a threshold in force since 30 June 2026."
+    data: "From £800, one more originator detail: customer number, address, ID document number, or date and place of birth."
+    wallet: "From £800, a firm may ask its customer for the originator data on an incoming transfer and must not make the asset available if it does not get it (reg. 64G)."
+    other: "Collect, verify and keep the data before the transfer (FCA statement, updated 6 February 2026)."
+    fatf: "Travel Rule law: Yes. VASP enforcement or supervisory action: Yes."
+    fields: [R, R, A, A, A, A, R, R, N]
+  - anchor: ca
+    flag: ca
+    code: CA
+    name: Canada
+    regulator: FINTRAC
+    group: below
+    threshold: "CAD 1,000"
+    usd: 701
+    threshold_long: "CAD 1,000 or more, through the record keeping duty for virtual currency transfers."
+    below_short: Nothing
+    below: "No Travel Rule duty below CAD 1,000."
+    since: 2021-06-01
+    since_note: ""
+    law: "PCMLTF Regulations, s. 124.1"
+    url: https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-184/page-14.html
+    summary: "In Canada, virtual currency transfers of CAD 1,000 or more must carry the name, address and account number of both sides (PCMLTF Regulations, s. 124.1)."
+    data: "Name, address and account or reference number of both sides."
+    wallet: "No specific provision in s. 124.1."
+    other: "The receiving firm follows its written risk-based policy to suspend or reject (s. 124.1(2))."
+    fatf: "Travel Rule law: Yes. VASP enforcement or supervisory action: Yes."
+    fields: [R, R, R, N, N, N, R, R, R]
+  - anchor: au
+    flag: au
+    code: AU
+    name: Australia
+    regulator: AUSTRAC
+    group: none
+    threshold: None
+    usd: 0
+    threshold_long: "No threshold. AUSTRAC: there is no minimum amount for a value transfer."
+    below_short: Not applicable
+    below: "Not applicable: there is no threshold."
+    since: 2026-03-31
+    since_note: "1 July 2026 for newly regulated virtual asset services"
+    law: "AML/CTF Act 2006, ss. 64 to 66A; AML/CTF Rules 2025, ch. 8"
+    url: https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/additional-guidance/travel-rule/when-travel-rule-doesnt-apply
+    summary: "In Australia, the Travel Rule has covered virtual asset transfers of any amount since 31 March 2026."
+    data: "Payer full name plus one of: date and place of birth, full address, ID number, or a unique identifier. Payee full name. Wallet address or account number."
+    wallet: "Collect and verify payer data before the transfer. Reports on transfers with unverified self-hosted wallets start on 31 March 2029."
+    other: "No transfers to a beneficiary institution that must be licensed or registered but is not."
+    fatf: "Travel Rule law: Yes. VASP enforcement or supervisory action: Yes."
+    fields: [R, R, A, A, N, A, R, R, N]
+  - anchor: ch
+    flag: ch
+    code: CH
+    name: Switzerland
+    regulator: FINMA
+    group: none
+    threshold: None
+    usd: 0
+    threshold_long: "No threshold for transfers. The CHF 1,000 in Art. 51a AMLO-FINMA is a client identification rule and excludes transfers."
+    below_short: Not applicable
+    below: "Not applicable: there is no threshold."
+    since: 2019-08-26
+    since_note: "FINMA Guidance 02/2019"
+    law: "AMLO-FINMA, Art. 10; FINMA Guidance 02/2019"
+    url: https://www.fedlex.admin.ch/eli/cc/2015/390/de
+    summary: "In Switzerland, Travel Rule data must accompany every crypto transfer; FINMA sets no threshold."
+    data: "Originator name, account and address (address may be replaced by date and place of birth, customer number or national ID number). Beneficiary name and account."
+    wallet: "Until a firm can exchange the data, transfers only to or from its own customers' wallets, with ownership shown by technical means."
+    other: "The receiving institution sets its own procedure for incomplete data (Art. 10(5))."
+    fatf: "Travel Rule law: Yes. VASP enforcement or supervisory action: Yes."
+    fields: [R, R, A, A, A, A, R, R, N]
+  - anchor: sg
+    flag: sg
+    code: SG
+    name: Singapore
+    regulator: MAS
+    group: tiered
+    threshold: "Above SGD 1,500"
+    usd: 1162
+    threshold_long: "Every transfer carries basic data; the fuller set applies above SGD 1,500."
+    below_short: Names and wallets
+    below: "Names and account numbers, or a transaction reference, of both sides."
+    since: 2020-01-28
+    since_note: ""
+    law: "MAS Notice PSN02, para. 13"
+    url: https://www.mas.gov.sg/regulation/notices/psn02-aml-cft-notice---digital-payment-token-service
+    summary: "In Singapore, every digital payment token transfer carries basic data, and the fuller set applies above SGD 1,500 (MAS Notice PSN02, para. 13)."
+    data: "Above SGD 1,500, verify the originator and add one of: address, unique ID number, or date and place of birth."
+    wallet: "Para. 13 is silent; para. 6.27 asks for enhanced risk mitigation on transfers to or from entities that are not specified financial institutions."
+    other: "The receiving firm's risk-based policy decides whether to execute, reject or suspend. A sender that cannot comply must not execute."
+    fatf: "Travel Rule law: Yes. VASP enforcement or supervisory action: Yes."
+    fields: [R, R, A, A, A, N, R, R, N]
+  - anchor: hk
+    flag: hk
+    code: HK
+    name: Hong Kong
+    regulator: SFC
+    group: tiered
+    threshold: "HKD 8,000"
+    usd: 1021
+    threshold_long: "Every transfer carries basic data; the fuller set applies from HKD 8,000."
+    below_short: Names and wallets
+    below: "Names and account or reference numbers of both sides."
+    since: 2023-06-01
+    since_note: ""
+    law: "SFC AML/CFT Guideline, para. 12.11"
+    url: https://www.sfc.hk/-/media/EN/assets/components/codes/files-current/web/guidelines/guideline-on-anti-money-laundering-and-counter-financing-of-terrorism-for-licensed-corporations/AML-Guideline-for-LCs-and-SFC-licensed-VASPs_Eng_1-Jun-2023.pdf
+    summary: "In Hong Kong, every virtual asset transfer carries basic data, and the fuller set applies from HKD 8,000 (SFC Guideline, para. 12.11)."
+    data: "From HKD 8,000, add the originator's address, customer ID number, ID document number or date and place of birth."
+    wallet: "Obtain and record originator and recipient data before sending or receiving (para. 12.14.2)."
+    other: "Get the missing data as soon as reasonably practicable, or consider restricting or ending the relationship (para. 12.11.23)."
+    fatf: "Travel Rule law: Yes. VASP enforcement or supervisory action: Yes."
+    fields: [R, R, A, A, A, A, R, R, N]
+  - anchor: kr
+    flag: kr
+    code: KR
+    name: South Korea
+    regulator: FSC, KoFIU
+    group: below
+    threshold: "KRW 1,000,000"
+    usd: 753
+    threshold_long: "KRW 1,000,000 or more between VASPs, until 19 February 2027. From that date, every transfer between VASPs."
+    below_short: "Nothing (until 19 Feb 2027)"
+    below: "Nothing until 19 February 2027. About 60% of transfers between Korean VASPs in the second half of 2025 were below the threshold."
+    since: 2022-03-25
+    since_note: "no threshold from 19 February 2027"
+    law: "Enforcement Decree of the Specified Financial Transaction Information Act, Art. 10-10 (amended 18 August 2026)"
+    url: https://www.fsc.go.kr/eng/pr010101/87500
+    summary: "In South Korea, the Travel Rule covers transfers of KRW 1,000,000 or more between VASPs until 19 February 2027, when the threshold is removed."
+    data: "Names and wallet addresses of both sides. The sender's resident registration number on request."
+    wallet: "The rule covers transfers between VASPs only."
+    other: "Not covered in the sources we read."
+    fatf: "Travel Rule law: Yes. VASP enforcement or supervisory action: Yes."
+    fields: [R, R, N, N, N, N, R, R, N]
+  - anchor: jp
+    flag: jp
+    code: JP
+    name: Japan
+    regulator: FSA
+    group: none
+    threshold: None
+    usd: 0
+    threshold_long: "No threshold, for transfers to VASPs in Japan and the 63 jurisdictions on the FSA list."
+    below_short: Not applicable
+    below: "Not applicable: there is no threshold."
+    since: 2023-06-01
+    since_note: ""
+    law: "Act on Prevention of Transfer of Criminal Proceeds, Art. 10-3 and 10-5"
+    url: https://www.fsa.go.jp/en/newsletter/weekly2023/540.pdf
+    summary: "In Japan, the Travel Rule applies to every transfer to a VASP in Japan or in one of the 63 jurisdictions on the FSA list, with no threshold."
+    data: "Originator name, address or customer ID number, and blockchain address. Beneficiary name and blockchain address."
+    wallet: "Obtain and record the owner's name and address; assess risk from the wallet's attributes."
+    other: "Applies only to VASPs in Japan and listed jurisdictions. Australia is not on the list."
+    fatf: "Travel Rule law: Yes. VASP enforcement or supervisory action: Yes."
+    fields: [R, R, A, N, N, A, R, R, N]
+  - anchor: ae
+    flag: ae
+    code: AE
+    name: United Arab Emirates
+    regulator: "Federal rule; VARA, FSRA and others"
+    group: tiered
+    threshold: "AED 3,500 a day"
+    usd: 953
+    full_data_from_zero: true
+    threshold_long: "No threshold for the data. From AED 3,500 a day, the receiving VASP verifies the beneficiary's identity."
+    below_short: "Full data, no checks"
+    below: "The full data set still travels; identity checks start at AED 3,500 a day."
+    since: 2025-12-14
+    since_note: ""
+    law: "Cabinet Resolution No. 134 of 2025; UAE Virtual Assets Travel Rule (FSRA notice, 3 February 2026)"
+    url: https://assets.adgm.com/download/assets/Virtual+Asset+Service+Providers+Travel+Rule+Document.pdf/2c35b59a00dd11f1a78e72dd9e6e3a0c
+    summary: "In the UAE, a federal rule requires Travel Rule data on every virtual asset transfer, with identity checks from AED 3,500 a day."
+    data: "Names and wallets of both sides, plus the originator's address, ID or passport number, customer number, and date and place of birth."
+    wallet: "Enhanced due diligence; decline an outgoing transfer if the data is missing (Art. 3)."
+    other: "Try another channel and consider stopping transfers to that VASP. No transfers to VASPs that are not appropriately regulated (Art. 1(4))."
+    fatf: "Travel Rule law: Yes. VASP enforcement or supervisory action: Yes."
+    fields: [R, R, R, R, R, R, R, R, N]
+
+# "Four things most guides get wrong": rows where secondary sources differ from the law (checked 2026-12-02).
+fixes:
+  - {code: UK, wrong: "EUR 1,000", right: "£800, since 30 June 2026", note: "£800 is about USD 1,044. The old EUR 1,000 was about USD 1,091, so the threshold went down.", source: "SI 2026/621, reg. 32", url: "https://www.legislation.gov.uk/uksi/2026/621/regulation/32/made"}
+  - {code: CH, wrong: "CHF 1,000", right: "No threshold for transfers", note: "CHF 1,000 belongs to a client identification rule for other virtual currency transactions, which excludes transfers.", source: "AMLO-FINMA, Art. 10 and 51a", url: "https://www.fedlex.admin.ch/eli/cc/2015/390/de"}
+  - {code: KR, wrong: "KRW 1,000,000, no end date", right: "No threshold from 19 February 2027", note: "About 60% of transfers between Korean VASPs in the second half of 2025 were below the old threshold.", source: "FSC, August 2026", url: "https://www.fsc.go.kr/eng/pr010101/87500"}
+  - {code: AE, wrong: "VARA only, above AED 3,500", right: "A federal rule on every transfer", note: "It covers every VASP in the country, free zones included. AED 3,500 a day now starts identity checks.", source: "UAE Virtual Assets Travel Rule", url: "https://assets.adgm.com/download/assets/Virtual+Asset+Service+Providers+Travel+Rule+Document.pdf/2c35b59a00dd11f1a78e72dd9e6e3a0c"}
+
+events:
+  - {date: 2025-12-14, who: UAE, what: "Federal Travel Rule takes effect, free zones included."}
+  - {date: 2026-03-31, who: Australia, what: "Travel Rule covers transfers of any amount."}
+  - {date: 2026-06-30, who: UK, what: "EUR 1,000 threshold replaced with £800."}
+  - {date: 2026-08-03, who: Japan, what: "Five jurisdictions added; the list now has 63."}
+  - {date: 2026-08-18, who: South Korea, what: "Decree amended to drop the threshold."}
+  - {date: 2026-11-06, who: US, what: "FinCEN withdraws its 2020 USD 250 proposal."}
+  - {date: 2027-02-19, who: South Korea, what: "Every transfer between VASPs carries the data.", next: true}

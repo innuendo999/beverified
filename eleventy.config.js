@@ -1,3 +1,4 @@
+import { rowsToCsv, annexCsv } from "./src/_lib/recap-travel-rule.js";
 import { grade } from "./src/_lib/grade.js";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -10,7 +11,7 @@ const isoDate = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : Strin
 const slugify = (t) => String(t).toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 // Article front matter lists (providers, categories) shadow global objects of the same name.
 const arr = (v) => (Array.isArray(v) ? v : []);
-const SECTION_LABEL = { guide: "Guide", news: "News", publications: "Research", compare: "Comparison" };
+const SECTION_LABEL = { guide: "Guide", news: "News", publications: "Research", compare: "Comparison", recap: "Recap" };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export default function (eleventyConfig) {
@@ -84,7 +85,7 @@ export default function (eleventyConfig) {
   });
   const articleTime = (a) => isoDate(a.data.published || a.data.updated);
   eleventyConfig.addCollection("articles", (api) =>
-    api.getFilteredByGlob(["src/guide/*.md", "src/news/*.md", "src/publications/*.md", "src/compare/*.md"])
+    api.getFilteredByGlob(["src/guide/*.md", "src/news/*.md", "src/publications/*.md", "src/compare/*.md", "src/recap/*.md"])
       .sort((a, b) => articleTime(b).localeCompare(articleTime(a))));
   // Cache-busting: ?v=<content hash> so browsers never pair new HTML with an old cached stylesheet.
   eleventyConfig.addFilter("assetVersion", (url) => {
@@ -93,6 +94,19 @@ export default function (eleventyConfig) {
     return hash ? `${url}?v=${hash}` : url;
   });
   eleventyConfig.addFilter("iso", isoDate);
+  // Recap downloads (CSV, CC BY 4.0): src/_lib/recap-travel-rule.js
+  eleventyConfig.addFilter("rowsToCsv", rowsToCsv);
+  // Recaps: split the rendered body at each <h2 id> into chapters (each gets its own colour band in recap.njk).
+  eleventyConfig.addFilter("recapChapters", (html) => {
+    const parts = String(html || "").split(/(?=<h2 id=")/);
+    const intro = parts[0].startsWith("<h2 id=") ? "" : parts.shift();
+    return { intro, list: parts.map((h) => {
+      const m = h.match(/^<h2 id="([^"]+)">([\s\S]*?)<\/h2>/);
+      return { id: m ? m[1] : "", title: m ? m[2].replace(/<[^>]+>/g, "") : "", html: h };
+    }) };
+  });
+  eleventyConfig.addFilter("annexCsv", annexCsv);
+  eleventyConfig.addFilter("required", (v, name) => { if (v == null) throw new Error(`required data missing: ${name}`); return v; });
   eleventyConfig.addFilter("sectionLabel", (s) => SECTION_LABEL[s] || s);
   eleventyConfig.addFilter("readingTime", (html) =>
     Math.max(1, Math.round(String(html || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 220)));

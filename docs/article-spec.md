@@ -13,7 +13,7 @@ title: "What Is a Whitelist? Meaning, Examples and Uses in Compliance"   # H1, u
 seoTitle: "What Is a Whitelist? Meaning and Examples | BeVerified"          # under ~60 chars incl. brand
 seoDescription: "One or two sentences, 140-160 chars, answers the query."
 lede: "Two sentences under the H1 that answer the main question directly."
-section: guide              # guide | news | publications
+section: guide              # guide | news | publications | compare | recap
 published: 2025-06-12       # original publish date from the old site; omit if unknown (never guess)
 updated: 2026-10-18         # date of this refresh
 author: andrii-klymenko
@@ -69,3 +69,16 @@ Then run `npm run covers` (renders `src/assets/img/covers/<slug>.png`, 1600x900;
 - Natural voice (see `.claude/skills/humanizer`): concrete, plain, varied sentence length. Avoid "In today's...", "landscape", "delve", "crucial", "robust", "seamless", "navigate the complexities", "it's important to note", rule-of-three padding and closing summaries that restate the article.
 - Not legal advice: guides explain rules; they don't tell a specific reader what they must do.
 - Mention providers neutrally. Never claim a provider holds a certification or feature without a source.
+
+## Recaps (`src/recap/`, owner 2026-12-02)
+
+Special projects in the "Travel Rule, recapped" format: one subject compared across many jurisdictions or providers.
+URL `/recap/<slug>/`, archive `/category/recap/` (tab "Recaps").
+
+- One data file feeds the table, the story cards, the FAQ and the CSV/JSON downloads. No figure is typed twice.
+- All text and tables are plain HTML. The story mode on top is an extra: it never holds a fact the page lacks, and the page reads complete without JavaScript.
+- At most 10 story cards. Every number on a card names its source in the card footer.
+- Never sponsored: no `sponsored_by` in this section.
+- Data is re-read once a quarter (owner). Change `updated` only after a real re-check, and log what changed.
+- Do not publish the section empty: the archive and the menu link go live with the first recap.
+- Country flags: self-hosted SVGs in `src/assets/img/flags/<iso2>.svg` (flag-icons 7.6.0, MIT, licence file in the same folder; EU = `eu`). Decorative (`alt=""`), always next to the country name; add a file when a recap needs a new country. No emoji flags (Windows shows letters).

@@ -51,7 +51,7 @@ export const articleData = (section) => ({
         { "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${d.site.url}/` },
           { "@type": "ListItem", position: 2, name: "Blog", item: `${d.site.url}/blog/` },
-          { "@type": "ListItem", position: 3, name: { guide: "Guides", news: "News", publications: "Research" }[section], item: `${d.site.url}/category/${section}/` },
+          { "@type": "ListItem", position: 3, name: { guide: "Guides", news: "News", publications: "Research", compare: "Comparisons", recap: "Recaps" }[section], item: `${d.site.url}/category/${section}/` },
           { "@type": "ListItem", position: 4, name: d.title, item: url } ] },
       ];
       if (d.faq?.length) graph.push({ "@type": "FAQPage", mainEntity: d.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
