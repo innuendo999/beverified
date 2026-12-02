@@ -1,4 +1,4 @@
-# AML watch 2026-11-30
+# AML watch 2026-12-02
 
 50 of 61 pages read for 10 providers in the AML ranking.
 
@@ -46,12 +46,8 @@ A term is not a point. Read the passage on the page; change the record only if i
 
 ## Changes since the last run
 
-Lists, terms or stated update times added (+) or removed (-) on a page since the previous read.
+None (or first run).
 
-- Napier (napier-65aad1): terms -fuzzy_matching. https://www.napier.ai
-- KYC Hub (kychub-48b096): lists -eu; terms +transliteration +four_eyes. https://www.kychub.com/compliance-case-management
-- KYC Hub (kychub-21af1e): lists +ofac +uk +un; terms +transliteration; update times +within 15 minutes. https://www.kychub.com/aml-screening
-- KYC Hub (kychub-07259b): lists -eu; terms +four_eyes +ongoing_trigger -webhooks. https://www.kychub.com/ops-flow
 
 ## Pages we could not read
 
