@@ -1,0 +1,342 @@
+# Crypto exchange compliance checklist, US and EU.
+# Feeds /guide/crypto-exchange-compliance-checklist/ (table, timeline, inline values).
+# Owner, 2026-12-03: evergreen guide, facts kept here and re-checked monthly by a scheduled task.
+# Rules: every cell has a primary source and a `checked` month (YYYY-MM). Change `checked` only after
+# opening the source again. Dates in `timeline` decide "in force" vs "from <date>" at build time.
+# Checked by scripts/checks/crypto-compliance.mjs (in npm run check).
+review_days: 45
+checked: 2026-12-03
+
+# Short values reused in the guide text ({{ cryptoCompliance.v.<key> }}).
+v:
+  fincen_deadline: "180 days"
+  us_sar: "$2,000"
+  us_ctr: "$10,000"
+  us_travel_rule: "$3,000"
+  fatf_threshold: "USD/EUR 1,000"
+  eu_self_hosted: "EUR 1,000"
+  mica_capital_1: "EUR 50,000"
+  mica_capital_2: "EUR 125,000"
+  mica_capital_3: "EUR 150,000"
+  retention_years: "five years"
+
+# Interactive checklist (owner, 2026-12-03, variant A). One item = one action an exchange can tick.
+# region: US | EU. when: tags that must be on for the item to apply; unless: tags that must be off.
+# Tags: platform (runs a trading platform), cash (handles cash through agents or kiosks),
+#       stablecoins (lists stablecoins), ny (serves New York residents). Custodial exchange is the base case.
+# section: key of the guide section that explains the item (see cryptoComplianceView.js → SECTIONS).
+tags:
+  - { id: platform, label: "Runs a trading platform (order book)" }
+  - { id: stablecoins, label: "Lists stablecoins" }
+  - { id: cash, label: "Handles cash (agents, kiosks)" }
+  - { id: ny, label: "Serves New York residents" }
+
+checklist:
+  # United States
+  - id: us-fincen
+    region: US
+    group: Register
+    action: "Register with FinCEN as a money services business"
+    detail: "File Form 107 within 180 days of starting and renew every two years. There is no fee."
+    section: us
+    source: https://www.fincen.gov/money-services-business-msb-registration
+    checked: 2026-12
+  - id: us-ny
+    region: US
+    group: Register
+    when: [ny]
+    action: "Hold a BitLicense or a limited purpose trust charter from NYDFS"
+    detail: "Licensed firms appear on the NYDFS list of regulated virtual currency entities."
+    section: us
+    source: https://www.dfs.ny.gov/apps_and_licensing/virtual_currency_businesses
+    checked: 2026-12
+  - id: us-policies
+    region: US
+    group: AML program
+    action: "Adopt written, risk-based AML policies, procedures and internal controls"
+    detail: "They include verifying customer identity (31 CFR 1022.210)."
+    section: us
+    source: https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1022/subpart-B/section-1022.210
+    checked: 2026-12
+  - id: us-officer
+    region: US
+    group: AML program
+    action: "Name a compliance officer responsible for day-to-day compliance"
+    section: us
+    source: https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1022/subpart-B/section-1022.210
+    checked: 2026-12
+  - id: us-training
+    region: US
+    group: AML program
+    action: "Train staff on their AML duties"
+    section: us
+    source: https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1022/subpart-B/section-1022.210
+    checked: 2026-12
+  - id: us-review
+    region: US
+    group: AML program
+    action: "Have the program independently reviewed"
+    section: us
+    source: https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1022/subpart-B/section-1022.210
+    checked: 2026-12
+  - id: us-ofac
+    region: US
+    group: Sanctions
+    action: "Screen customers and transactions against the OFAC SDN list, including listed wallet addresses"
+    section: us-sanctions
+    source: https://ofac.treasury.gov/media/913571/download
+    checked: 2026-12
+  - id: us-geo
+    region: US
+    group: Sanctions
+    action: "Block users in comprehensively sanctioned jurisdictions with IP and geolocation checks"
+    detail: "OFAC's guidance also points to VPN use as a way around IP blocking."
+    section: us-sanctions
+    source: https://ofac.treasury.gov/media/913571/download
+    checked: 2026-12
+  - id: us-sar
+    region: US
+    group: Reporting
+    action: "File a SAR for suspicious transactions of $2,000 or more"
+    detail: "Within 30 days of first detecting the facts (31 CFR 1022.320)."
+    section: us
+    source: https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1022/subpart-C/section-1022.320
+    checked: 2026-12
+  - id: us-ctr
+    region: US
+    group: Reporting
+    when: [cash]
+    action: "File a CTR for cash transactions over $10,000"
+    section: us
+    source: https://www.law.cornell.edu/cfr/text/31/1010.311
+    checked: 2026-12
+  - id: us-travel
+    region: US
+    group: Travel Rule
+    action: "Pass sender and recipient information on transfers of $3,000 or more"
+    detail: "31 CFR 1010.410(f). The plan to lower the threshold to $250 was withdrawn in November 2026."
+    section: us
+    source: https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-D/section-1010.410
+    checked: 2026-12
+  - id: us-records
+    region: US
+    group: Records
+    action: "Keep required records for five years"
+    section: us
+    source: https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-D/section-1010.430
+    checked: 2026-12
+  - id: us-1099da
+    region: US
+    group: Tax
+    action: "Report customers' digital asset sales on Form 1099-DA"
+    detail: "Gross proceeds for sales from 1 January 2025; cost basis for certain sales from 1 January 2026."
+    section: tax
+    source: https://www.irs.gov/newsroom/final-regulations-and-related-IRS-guidance-for-reporting-by-brokers-on-sales-and-exchanges-of-digital-assets
+    checked: 2026-12
+  - id: us-genius
+    region: US
+    group: Stablecoins
+    when: [stablecoins]
+    action: "Check that each payment stablecoin you offer in the US comes from a permitted issuer"
+    detail: "Required from July 2028 (GENIUS Act, 12 U.S.C. 5902(b))."
+    section: stablecoins
+    source: https://www.law.cornell.edu/uscode/text/12/5902
+    checked: 2026-12
+  # European Union
+  - id: eu-casp
+    region: EU
+    group: Register
+    action: "Hold MiCA authorisation as a crypto-asset service provider (CASP)"
+    detail: "The transitional period ended on 1 July 2026. Authorised firms appear on the ESMA register."
+    section: eu-mica
+    source: https://www.esma.europa.eu/sites/default/files/2026-06/ESMA75-113276571-1710_Public_Statement_MiCA_transitional_period_ends.pdf
+    checked: 2026-12
+  - id: eu-capital-3
+    region: EU
+    group: Capital
+    when: [platform]
+    action: "Hold at least EUR 150,000 in capital (class 3)"
+    detail: "Or a quarter of last year's fixed overheads, if that is higher (MiCA Article 67, Annex IV)."
+    section: eu-mica
+    source: https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/minimum-capital-requirements-crypto-asset
+    checked: 2026-12
+  - id: eu-capital-2
+    region: EU
+    group: Capital
+    unless: [platform]
+    action: "Hold at least EUR 125,000 in capital (class 2: custody and exchange)"
+    detail: "Or a quarter of last year's fixed overheads, if that is higher (MiCA Article 67, Annex IV)."
+    section: eu-mica
+    source: https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/minimum-capital-requirements-crypto-asset
+    checked: 2026-12
+  - id: eu-safekeeping
+    region: EU
+    group: Conduct
+    action: "Keep clients' crypto-assets and funds segregated from your own"
+    detail: "MiCA Article 70."
+    section: eu-mica
+    source: https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-70-safekeeping-clients-crypto-assets
+    checked: 2026-12
+  - id: eu-custody
+    region: EU
+    group: Conduct
+    action: "Adopt a custody policy for clients' crypto-assets"
+    detail: "MiCA Article 75."
+    section: eu-mica
+    source: https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-75-providing-custody-and
+    checked: 2026-12
+  - id: eu-conflicts
+    region: EU
+    group: Conduct
+    action: "Disclose on your website how you identify and manage conflicts of interest"
+    detail: "MiCA Article 72."
+    section: eu-mica
+    source: https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-72-identification-prevention
+    checked: 2026-12
+  - id: eu-complaints
+    region: EU
+    group: Conduct
+    action: "Set up a complaints-handling procedure"
+    detail: "MiCA Article 71."
+    section: eu-mica
+    source: https://www.amf-france.org/en/news-publications/depth/mica
+    checked: 2026-12
+  - id: eu-platform-rules
+    region: EU
+    group: Trading platform
+    when: [platform]
+    action: "Publish operating rules and assess each crypto-asset before admitting it to trading"
+    detail: "The operator may not deal on own account on its own platform (MiCA Article 76)."
+    section: eu-mica
+    source: https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-76-operation-trading-platform-crypto
+    checked: 2026-12
+  - id: eu-market-abuse
+    region: EU
+    group: Trading platform
+    when: [platform]
+    action: "Run arrangements and systems to prevent and detect market abuse"
+    detail: "MiCA Article 92."
+    section: eu-mica
+    source: https://eur-lex.europa.eu/eli/reg/2023/1114/oj
+    checked: 2026-12
+  - id: eu-aml
+    region: EU
+    group: AML program
+    action: "Apply your member state's AML law and the EBA risk factor guidelines for CASPs"
+    section: eu-aml
+    source: https://www.eba.europa.eu/sites/default/files/2024-01/a3e89f4f-fbf3-4bd6-9e07-35f3243555b3/Final%20Amending%20%20Guidelines%20on%20MLTF%20Risk%20Factors.pdf
+    checked: 2026-12
+  - id: eu-sanctions
+    region: EU
+    group: Sanctions
+    action: "Screen customers and transfers against EU sanctions lists"
+    section: eu-aml
+    source: https://finance.ec.europa.eu/eu-and-world/sanctions-restrictive-measures/overview-sanctions-and-related-resources_en
+    checked: 2026-12
+  - id: eu-str
+    region: EU
+    group: Reporting
+    action: "Report suspicious transactions to the national financial intelligence unit"
+    section: eu-aml
+    source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L0849
+    checked: 2026-12
+  - id: eu-tfr
+    region: EU
+    group: Travel Rule
+    action: "Send originator and beneficiary information with every transfer to another CASP"
+    detail: "No minimum amount (Regulation (EU) 2023/1113)."
+    section: eu-aml
+    source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1113
+    checked: 2026-12
+  - id: eu-self-hosted
+    region: EU
+    group: Travel Rule
+    action: "Check that the customer owns or controls a self-hosted wallet on transfers over EUR 1,000"
+    section: eu-aml
+    source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1113
+    checked: 2026-12
+  - id: eu-records
+    region: EU
+    group: Records
+    action: "Keep due diligence and transaction records for five years after the relationship ends"
+    detail: "Fourth AML directive, Article 40."
+    section: eu-aml
+    source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L0849
+    checked: 2026-12
+  - id: eu-dac8
+    region: EU
+    group: Tax
+    action: "Collect DAC8 data on EU users' transactions"
+    detail: "Collection started on 1 January 2026; the first exchange between tax authorities is due by 30 September 2027."
+    section: tax
+    source: https://taxation-customs.ec.europa.eu/taxation/tax-transparency-cooperation/administrative-co-operation-and-mutual-assistance/directive-administrative-cooperation-dac/dac8_en
+    checked: 2026-12
+  - id: eu-stablecoins
+    region: EU
+    group: Stablecoins
+    when: [stablecoins]
+    action: "Stop services in e-money and asset-referenced tokens that do not comply with MiCA"
+    detail: "ESMA expects remaining positions to be cleared by 8 January 2027."
+    section: stablecoins
+    source: https://www.esma.europa.eu/sites/default/files/2026-10/ESMA75-113276571-1742%5FOpinion%5Fon%5Fthe%5Fprovision%5Fof%5Fcrypto%5Fasset%5Fservices%5Fin%5Frelation%5Fto%5Fnon-MiCA-compliant%5Fasset-referenced%5Ftokens%5Fand%5Fe-money%5Ftokens.pdf
+    checked: 2026-12
+  - id: eu-amlr
+    region: EU
+    group: AML program
+    action: "Close anonymous accounts, including accounts using anonymity-enhancing coins, before 10 July 2027"
+    detail: "AML Regulation, Article 79."
+    section: eu-aml
+    source: https://www.springlex.eu/en/packages/aml/amlr-regulation/article-79/
+    checked: 2026-12
+
+# Dated changes. `date` is YYYY-MM-DD, or YYYY when only the year is known.
+timeline:
+  - date: 2024-12-30
+    region: EU
+    event: "MiCA rules for crypto-asset service providers and the Transfer of Funds Regulation apply"
+    source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1113
+  - date: 2025-01-01
+    region: US
+    event: "Brokers report gross proceeds of digital asset sales on Form 1099-DA"
+    source: https://www.irs.gov/newsroom/final-regulations-and-related-IRS-guidance-for-reporting-by-brokers-on-sales-and-exchanges-of-digital-assets
+  - date: 2026-01-01
+    region: EU
+    event: "DAC8 data collection starts"
+    source: https://taxation-customs.ec.europa.eu/taxation/tax-transparency-cooperation/administrative-co-operation-and-mutual-assistance/directive-administrative-cooperation-dac/dac8_en
+  - date: 2026-07-01
+    region: EU
+    event: "MiCA transitional period ends; unauthorised CASPs must wind down"
+    source: https://www.esma.europa.eu/sites/default/files/2026-06/ESMA75-113276571-1710_Public_Statement_MiCA_transitional_period_ends.pdf
+  - date: 2027-01-08
+    region: EU
+    event: "ESMA deadline for CASPs to remediate remaining positions in non-MiCA-compliant stablecoins"
+    source: https://www.esma.europa.eu/sites/default/files/2026-10/ESMA75-113276571-1742%5FOpinion%5Fon%5Fthe%5Fprovision%5Fof%5Fcrypto%5Fasset%5Fservices%5Fin%5Frelation%5Fto%5Fnon-MiCA-compliant%5Fasset-referenced%5Ftokens%5Fand%5Fe-money%5Ftokens.pdf
+  - date: 2027-07-10
+    region: EU
+    event: "EU AML Regulation applies, including the ban on anonymous crypto-asset accounts"
+    source: https://www.dnb.nl/en/sector-information/open-book-supervision/laws-and-eu-regulations/european-amlcft-framework/
+  - date: 2027-09-30
+    region: EU
+    event: "First exchange of DAC8 data between tax authorities"
+    source: https://taxation-customs.ec.europa.eu/taxation/tax-transparency-cooperation/administrative-co-operation-and-mutual-assistance/directive-administrative-cooperation-dac/dac8_en
+  - date: 2028
+    region: EU
+    event: "AMLA starts direct supervision of selected firms"
+    source: https://www.amla.europa.eu/about-amla_en
+  - date: 2028-07-18
+    region: US
+    event: "GENIUS Act limit on offering stablecoins from non-permitted issuers"
+    source: https://www.law.cornell.edu/uscode/text/12/5902
+
+# Proposals and bills: status re-checked every month.
+pending:
+  - region: US
+    item: "FinCEN reform of AML/CFT program rules (proposed April 2026)"
+    status: "Proposed; no final rule"
+    source: https://www.fincen.gov/system/files/2026-04/Program-NPRM-FactSheet.pdf
+    checked: 2026-12
+  - region: US
+    item: "Digital Asset Market Clarity Act (H.R. 3633)"
+    status: "Passed the House in July 2025; Senate cloture rejected on 15 September 2026"
+    source: https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00234.htm
+    checked: 2026-12

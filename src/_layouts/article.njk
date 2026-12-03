@@ -14,7 +14,7 @@ layout: v3.njk
       {%- for t in toc %}<a href="#{{ t.id }}">{{ t.title | safe }}</a>{% endfor %}
     </nav>
     {%- else %}<div></div>{% endif %}
-    <main id="main" class="art"><article>
+    <main id="main" class="art{% if article_style %} art--{{ article_style }}{% endif %}"><article>
       <header class="art__head">
         <span class="pill">{{ section | sectionLabel }}</span>
         {%- if sponsored_by %}<p class="art__sponsored"><strong>Sponsored.</strong> Partner content by {{ sponsored_by }}. Paid placement. It doesn't change scores or ranking order. <a href="{{ site.v3.methodologyHref }}#advertising">Advertising policy</a></p>{% endif %}

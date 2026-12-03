@@ -1,0 +1,87 @@
+{#- Interactive crypto exchange compliance checklist (owner, 2026-12-03, variant A).
+Data: src/_data/cryptoCompliance.yml → checklist, tags (via cryptoComplianceView.js).
+Without JS every item shows, grouped by region, with its condition written out; checkboxes still work.
+With JS: region and service filters, progress, CSV download, print, ticks kept in this browser only.
+No blank lines inside the markup: markdown would end the HTML block there. -#}
+{%- set cc = cryptoComplianceView -%}
+<div class="ccl" data-ccl>
+<div class="ccl__bar" data-ccl-bar hidden>
+<fieldset class="ccl__f"><legend>Your customers are in</legend><div class="ccl__seg"><label><input type="radio" name="ccl-region" value="both" checked><span>US and EU</span></label><label><input type="radio" name="ccl-region" value="US"><span>US only</span></label><label><input type="radio" name="ccl-region" value="EU"><span>EU only</span></label></div></fieldset>
+<fieldset class="ccl__f"><legend>Your exchange also</legend><div class="ccl__tags">{% for t in cc.tags %}<label class="ccl__tag"><input type="checkbox" value="{{ t.id }}" data-ccl-tag><span>{{ t.label }}</span></label>{% endfor %}</div></fieldset>
+<div class="ccl__prog"><p class="ccl__count" aria-live="polite" data-ccl-count></p><div class="ccl__meter" aria-hidden="true"><i data-ccl-meter></i></div><div class="ccl__btns"><button type="button" class="btn btn--secondary btn--sm" data-ccl-csv>Download CSV</button><button type="button" class="btn btn--secondary btn--sm" data-ccl-print>Print</button><button type="button" class="ccl__reset" data-ccl-reset>Clear ticks</button></div></div>
+</div>
+<ul class="ccl__legend" aria-label="Colour key">{% for f in cc.families %}<li><span class="ccl__dot ccl__dot--{{ f.id }}"></span>{{ f.label }}</li>{% endfor %}</ul>
+<p class="ccl__note">Base case: a custodial exchange that holds customer funds and crypto-assets. {{ cc.checklist | length }} items, each linked to its source; last checked {{ cc.checkedLabel }}. Ticks stay in your browser only. Not legal advice.</p>
+{%- for r in cc.regions %}
+<section class="ccl__region" data-ccl-region="{{ r.id }}" aria-label="{{ r.name }}"><h3 class="ccl__rh"><img src="/assets/img/flags/{{ r.id | lower }}.svg" width="24" height="18" alt="">{{ r.name }}</h3><ul class="ccl__list">{% for c in cc.checklist %}{% if c.region == r.id %}<li class="ccl__item ccl__item--{{ c.family }}" data-ccl-item="{{ c.id }}" data-when="{{ c.when | join(' ') }}" data-unless="{{ c.unless | join(' ') }}"><label class="ccl__lab"><input type="checkbox" data-ccl-box><span class="ccl__act">{{ c.action }}</span></label>{% if c.detail %}<p class="ccl__det">{{ c.detail }}</p>{% endif %}<p class="ccl__meta"><span class="ccl__grp"><span class="ccl__dot ccl__dot--{{ c.family }}"></span>{{ c.group }}</span>{% for t in c.when %}<span class="ccl__if">If: {{ cc.tagLabel[t] | lower }}</span>{% endfor %}{% for t in c.unless %}<span class="ccl__if">If not: {{ cc.tagLabel[t] | lower }}</span>{% endfor %}<a href="#{{ c.anchor }}">Why</a><a href="{{ c.source }}" rel="nofollow noopener" target="_blank">{{ c.host }}</a></p></li>{% endif %}{% endfor %}</ul></section>
+{%- endfor %}
+</div>
+<script>
+(function () {
+  var root = document.querySelector("[data-ccl]");
+  if (!root) return;
+  var KEY = "bv-ccl-v1";
+  var state = { region: "both", tags: [], done: {} };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) state = Object.assign(state, saved); } catch (e) {}
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  var items = [].slice.call(root.querySelectorAll("[data-ccl-item]"));
+  var regions = [].slice.call(root.querySelectorAll("[data-ccl-region]"));
+  var bar = root.querySelector("[data-ccl-bar]");
+  bar.hidden = false;
+  root.classList.add("is-live");
+  var list = function (s) { return s ? s.split(" ") : []; };
+  var has = function (t) { return state.tags.indexOf(t) > -1; };
+  root.querySelectorAll("input[name=ccl-region]").forEach(function (el) { el.checked = el.value === state.region; });
+  root.querySelectorAll("[data-ccl-tag]").forEach(function (el) { el.checked = has(el.value); });
+  items.forEach(function (li) { li.querySelector("[data-ccl-box]").checked = !!state.done[li.dataset.cclItem]; });
+  function visible(li) {
+    var region = li.closest("[data-ccl-region]").dataset.cclRegion;
+    if (state.region !== "both" && state.region !== region) return false;
+    return list(li.dataset.when).every(has) && !list(li.dataset.unless).some(has);
+  }
+  function apply() {
+    var shown = 0, done = 0;
+    items.forEach(function (li) {
+      var on = visible(li);
+      li.hidden = !on;
+      var box = li.querySelector("[data-ccl-box]");
+      li.classList.toggle("is-done", box.checked);
+      if (on) { shown++; if (box.checked) done++; }
+    });
+    regions.forEach(function (sec) { sec.hidden = state.region !== "both" && state.region !== sec.dataset.cclRegion; });
+    root.querySelector("[data-ccl-count]").textContent = done + " of " + shown + " done";
+    root.querySelector("[data-ccl-meter]").style.width = (shown ? Math.round(100 * done / shown) : 0) + "%";
+  }
+  root.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.name === "ccl-region") state.region = t.value;
+    else if (t.hasAttribute("data-ccl-tag")) state.tags = [].slice.call(root.querySelectorAll("[data-ccl-tag]:checked")).map(function (x) { return x.value; });
+    else if (t.hasAttribute("data-ccl-box")) { var id = t.closest("[data-ccl-item]").dataset.cclItem; if (t.checked) state.done[id] = 1; else delete state.done[id]; }
+    save(); apply();
+  });
+  root.querySelector("[data-ccl-csv]").addEventListener("click", function () {
+    var q = function (s) { return '"' + String(s || "").replace(/"/g, '""') + '"'; };
+    var rows = [["Region", "Area", "Action", "Detail", "Done", "Source"].map(q).join(",")];
+    items.filter(function (li) { return !li.hidden; }).forEach(function (li) {
+      var det = li.querySelector(".ccl__det"), links = li.querySelectorAll(".ccl__meta a");
+      rows.push([li.closest("[data-ccl-region]").dataset.cclRegion, li.querySelector(".ccl__grp").textContent, li.querySelector(".ccl__act").textContent, det ? det.textContent : "", li.querySelector("[data-ccl-box]").checked ? "yes" : "no", links[links.length - 1].href].map(q).join(","));
+    });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([rows.join("\r\n")], { type: "text/csv" }));
+    a.download = "crypto-exchange-compliance-checklist.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  root.querySelector("[data-ccl-print]").addEventListener("click", function () {
+    document.documentElement.classList.add("ccl-print");
+    window.print();
+  });
+  window.addEventListener("afterprint", function () { document.documentElement.classList.remove("ccl-print"); });
+  var reset = root.querySelector("[data-ccl-reset]"), armed = false;
+  reset.addEventListener("click", function () {
+    if (!armed) { armed = true; reset.textContent = "Click again to clear"; setTimeout(function () { armed = false; reset.textContent = "Clear ticks"; }, 4000); return; }
+    state.done = {}; items.forEach(function (li) { li.querySelector("[data-ccl-box]").checked = false; });
+    armed = false; reset.textContent = "Clear ticks"; save(); apply();
+  });
+  apply();
+})();
+</script>

@@ -1,39 +1,46 @@
 ---
-title: "Crypto Exchange Compliance Checklist: US and EU Rules in 2026"
+title: "Crypto Exchange Compliance Checklist: US and EU Requirements in 2026"
 seoTitle: "Crypto Exchange Compliance Checklist US and EU | BeVerified"
-seoDescription: "Crypto exchange compliance in the US and EU: FinCEN registration, SARs, the Travel Rule, OFAC, MiCA authorisation, the TFR, AMLR 2027 and DAC8 in one checklist."
-lede: "A crypto exchange serving US customers registers with FinCEN as a money services business, runs a Bank Secrecy Act program, applies the Travel Rule from $3,000 and screens against OFAC sanctions, plus any state licence such as New York's BitLicense. In the EU it needs MiCA authorisation as a crypto-asset service provider, applies the Travel Rule to every transfer under the TFR and has to prepare for the AML Regulation from 10 July 2027."
+seoDescription: "Crypto exchange compliance in the US and EU: FinCEN registration, SARs, the Travel Rule, OFAC, MiCA authorisation and capital, the TFR, AMLR, stablecoins and tax reporting."
+lede: "A crypto exchange serving US customers registers with FinCEN as a money services business, runs a Bank Secrecy Act program, applies the Travel Rule and screens against OFAC sanctions, plus any state licence such as New York's BitLicense. In the EU it needs MiCA authorisation as a crypto-asset service provider, applies the Travel Rule to every transfer and has to prepare for the AML Regulation. Use the interactive checklist below to filter the obligations for your exchange; every item is re-checked monthly against its primary source."
 section: guide
 cover_label: "Exchange compliance"
 cover_motif: list
 cover_palette: light
+article_style: accent
 published: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-03
 author: andrii-klymenko
 takeaways:
-  - "In the US, a crypto exchange that transmits value is usually a money services business: it registers with FinCEN within 180 days and renews every two years."
-  - "US money services businesses file a SAR from $2,000 and apply the Travel Rule to transfers of $3,000 or more; the plan to lower that threshold to $250 was withdrawn in November 2026."
-  - "The MiCA transitional period ended on 1 July 2026, so a firm serving EU clients needs CASP authorisation, which you can check on the ESMA register."
-  - "The EU Travel Rule (TFR) has no minimum amount, and transfers of more than EUR 1,000 to or from a self-hosted wallet need an ownership check."
-  - "From 10 July 2027 the EU AML Regulation bars CASPs from keeping anonymous crypto-asset accounts, including accounts using anonymity-enhancing coins."
+  - "In the US, a crypto exchange registers with FinCEN as a money services business within 180 days, files SARs from $2,000 and applies the Travel Rule from $3,000; the $250 proposal was withdrawn in November 2026."
+  - "In the EU, the MiCA transitional period ended on 1 July 2026: an exchange needs CASP authorisation, at least EUR 125,000 or EUR 150,000 in capital, and Travel Rule data on every transfer, with no minimum."
+  - "From 10 July 2027 the EU AML Regulation bars CASPs from keeping anonymous accounts, including accounts using anonymity-enhancing coins."
 topics: [Crypto Compliance, MiCA, Travel Rule, Bank Secrecy Act]
 provider_slugs: []
 ranking_keys: [crypto, travel-rule, aml]
-about_terms: [crypto-asset-service-provider, mica, travel-rule, transfer-of-funds-regulation, suspicious-activity-report]
+about_terms: [crypto-asset-service-provider, mica, travel-rule, transfer-of-funds-regulation, suspicious-activity-report, self-hosted-wallet]
 mention_orgs:
   - name: "Financial Crimes Enforcement Network"
     url: "https://www.fincen.gov/"
   - name: "Office of Foreign Assets Control"
     url: "https://ofac.treasury.gov/"
+  - name: "New York State Department of Financial Services"
+    url: "https://www.dfs.ny.gov/"
+  - name: "Internal Revenue Service"
+    url: "https://www.irs.gov/"
   - name: "European Securities and Markets Authority"
     url: "https://www.esma.europa.eu/"
   - name: "European Banking Authority"
     url: "https://www.eba.europa.eu/"
+  - name: "Anti-Money Laundering Authority"
+    url: "https://www.amla.europa.eu/"
 faq:
   - q: "Does a crypto exchange need to register with FinCEN?"
-    a: "Usually yes. FinCEN's 2019 guidance treats businesses that accept and transmit convertible virtual currency as money transmitters, which are money services businesses. An MSB files FinCEN Form 107 within 180 days of being established and renews the registration every two years."
+    a: "Usually yes. FinCEN's 2019 guidance treats businesses that accept and transmit convertible virtual currency as money transmitters, which are money services businesses. An MSB files FinCEN Form 107 within 180 days of being established, renews every two years, and pays no registration fee."
   - q: "What is the Travel Rule threshold for crypto in the US and the EU?"
     a: "In the US the Travel Rule applies to transmittals of $3,000 or more under 31 CFR 1010.410(f), and FinCEN withdrew its plan to lower it to $250 in November 2026. In the EU the Transfer of Funds Regulation has no minimum amount for transfers between crypto-asset service providers."
+  - q: "How much capital does a crypto exchange need under MiCA?"
+    a: "MiCA Annex IV sets EUR 50,000, EUR 125,000 or EUR 150,000 depending on the services. An exchange that operates a trading platform is class 3, so EUR 150,000, or a quarter of the previous year's fixed overheads if that is higher (Article 67)."
   - q: "Can a crypto exchange still operate in the EU without MiCA authorisation?"
     a: "No. The MiCA transitional period ended on 1 July 2026. ESMA said unauthorised crypto-asset service providers must wind down in an orderly way and told clients to check the ESMA register."
   - q: "Are privacy coins banned in the EU?"
@@ -45,9 +52,17 @@ sources:
     publisher: "FinCEN"
     url: "https://www.fincen.gov/money-services-business-msb-registration"
     accessed: 2026-12
+  - title: "Enforcement actions for failure to register as a money services business"
+    publisher: "FinCEN"
+    url: "https://www.fincen.gov/enforcement-actions-failure-register-money-services-business"
+    accessed: 2026-12
   - title: "Application of FinCEN's Regulations to Certain Business Models Involving Convertible Virtual Currencies (FIN-2019-G001)"
     publisher: "FinCEN"
     url: "https://www.fincen.gov/system/files/2019-05/FinCEN%20Guidance%20CVC%20FINAL%20508.pdf"
+    accessed: 2026-12
+  - title: "Virtual Currency Business Licensing"
+    publisher: "New York State Department of Financial Services"
+    url: "https://www.dfs.ny.gov/apps_and_licensing/virtual_currency_businesses"
     accessed: 2026-12
   - title: "31 CFR 1022.210: Anti-money laundering programs for money services businesses"
     publisher: "eCFR"
@@ -69,6 +84,10 @@ sources:
     publisher: "eCFR"
     url: "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-D/section-1010.410"
     accessed: 2026-12
+  - title: "31 CFR 1010.430: Nature of records and retention period"
+    publisher: "eCFR"
+    url: "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-D/section-1010.430"
+    accessed: 2026-12
   - title: "FinCEN Announces Withdrawal of Proposed Rule Related to Recordkeeping and Travel Rule Obligations (6 November 2026)"
     publisher: "FinCEN"
     url: "https://www.fincen.gov/news/news-releases/fincen-announces-withdrawal-proposed-rule-related-recordkeeping-and-travel-rule"
@@ -81,10 +100,6 @@ sources:
     publisher: "U.S. Treasury, OFAC"
     url: "https://ofac.treasury.gov/faqs/562"
     accessed: 2026-12
-  - title: "Virtual Currency Business Licensing"
-    publisher: "New York State Department of Financial Services"
-    url: "https://www.dfs.ny.gov/apps_and_licensing/virtual_currency_businesses"
-    accessed: 2026-12
   - title: "12 U.S. Code 5902: Prohibition on issuance and offers or sales (GENIUS Act section 3)"
     publisher: "Legal Information Institute"
     url: "https://www.law.cornell.edu/uscode/text/12/5902"
@@ -93,13 +108,61 @@ sources:
     publisher: "U.S. Senate"
     url: "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00234.htm"
     accessed: 2026-12
+  - title: "Final regulations and related IRS guidance for reporting by brokers on sales and exchanges of digital assets"
+    publisher: "Internal Revenue Service"
+    url: "https://www.irs.gov/newsroom/final-regulations-and-related-IRS-guidance-for-reporting-by-brokers-on-sales-and-exchanges-of-digital-assets"
+    accessed: 2026-12
   - title: "ESMA calls on unauthorised crypto-asset service providers to wind down orderly as MiCA transitional period ends (ESMA75-113276571-1710, 23 June 2026)"
     publisher: "ESMA"
     url: "https://www.esma.europa.eu/sites/default/files/2026-06/ESMA75-113276571-1710_Public_Statement_MiCA_transitional_period_ends.pdf"
     accessed: 2026-12
+  - title: "MiCA Annex IV: Minimum capital requirements for crypto-asset service providers"
+    publisher: "ESMA Interactive Single Rulebook"
+    url: "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/minimum-capital-requirements-crypto-asset"
+    accessed: 2026-12
+  - title: "MiCA Article 70: Safekeeping of clients' crypto-assets and funds"
+    publisher: "ESMA Interactive Single Rulebook"
+    url: "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-70-safekeeping-clients-crypto-assets"
+    accessed: 2026-12
+  - title: "MiCA Article 72: Conflicts of interest"
+    publisher: "ESMA Interactive Single Rulebook"
+    url: "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-72-identification-prevention"
+    accessed: 2026-12
+  - title: "MiCA Article 75: Providing custody and administration of crypto-assets on behalf of clients"
+    publisher: "ESMA Interactive Single Rulebook"
+    url: "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-75-providing-custody-and"
+    accessed: 2026-12
+  - title: "MiCA Article 76: Operation of a trading platform for crypto-assets"
+    publisher: "ESMA Interactive Single Rulebook"
+    url: "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-76-operation-trading-platform-crypto"
+    accessed: 2026-12
+  - title: "Regulation (EU) 2023/1114 on markets in crypto-assets (MiCA)"
+    publisher: "EUR-Lex"
+    url: "https://eur-lex.europa.eu/eli/reg/2023/1114/oj"
+    accessed: 2026-12
+  - title: "The European regulation Markets in Crypto-Assets (MiCA)"
+    publisher: "AMF"
+    url: "https://www.amf-france.org/en/news-publications/depth/mica"
+    accessed: 2026-12
+  - title: "MiCA Article 67: Prudential requirements"
+    publisher: "ESMA Interactive Single Rulebook"
+    url: "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-67-prudential-requirements"
+    accessed: 2026-12
+  - title: "Opinion on the provision of crypto asset services in relation to non-MiCA-compliant asset-referenced tokens and e-money tokens (ESMA75-113276571-1742, 8 October 2026)"
+    publisher: "ESMA"
+    url: "https://www.esma.europa.eu/sites/default/files/2026-10/ESMA75-113276571-1742%5FOpinion%5Fon%5Fthe%5Fprovision%5Fof%5Fcrypto%5Fasset%5Fservices%5Fin%5Frelation%5Fto%5Fnon-MiCA-compliant%5Fasset-referenced%5Ftokens%5Fand%5Fe-money%5Ftokens.pdf"
+    accessed: 2026-12
   - title: "Guidelines amending the ML/TF Risk Factors Guidelines (EBA/GL/2024/01)"
     publisher: "European Banking Authority"
     url: "https://www.eba.europa.eu/sites/default/files/2024-01/a3e89f4f-fbf3-4bd6-9e07-35f3243555b3/Final%20Amending%20%20Guidelines%20on%20MLTF%20Risk%20Factors.pdf"
+    accessed: 2026-12
+  - title: "Directive (EU) 2015/849 (fourth AML directive)"
+    publisher: "EUR-Lex"
+    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L0849"
+    accessed: 2026-12
+  - title: "What are sanctions (restrictive measures)"
+    publisher: "European Commission"
+    url: "https://finance.ec.europa.eu/eu-and-world/sanctions-restrictive-measures/overview-sanctions-and-related-resources_en"
     accessed: 2026-12
   - title: "Regulation (EU) 2023/1113 on information accompanying transfers of funds and certain crypto-assets"
     publisher: "EUR-Lex"
@@ -126,58 +189,84 @@ sources:
     url: "https://taxation-customs.ec.europa.eu/taxation/tax-transparency-cooperation/administrative-co-operation-and-mutual-assistance/directive-administrative-cooperation-dac/dac8_en"
     accessed: 2026-12
 ---
+{%- set cc = cryptoComplianceView -%}
+{%- set v = cryptoCompliance.v -%}
 
-A crypto exchange that serves customers in the United States and the European Union works under two rulebooks that ask for similar things in different words. This checklist lists the main obligations on each side as of 2 December 2026, with the rule behind each one, and then the software a compliance team usually buys to meet them. It is not legal advice: whether a rule applies depends on your services, your structure and where your customers are, so check with counsel and your regulator.
+This checklist covers custodial exchanges and brokers that hold customer funds or crypto-assets. DeFi protocols, non-custodial software and token issuers have different rules and are left out. In the US it covers federal rules, with New York as the one state example. It is not legal advice: check with counsel and your regulator.
 
-## Who this covers
+## The checklist
 
-The checklist is written for businesses that exchange crypto for money or for other crypto, hold it for customers, or move it on their behalf. In the US, FinCEN's [2019 guidance FIN-2019-G001](https://www.fincen.gov/system/files/2019-05/FinCEN%20Guidance%20CVC%20FINAL%20508.pdf) treats a business that accepts and transmits convertible virtual currency as a money transmitter, which is a type of money services business (MSB) under the Bank Secrecy Act. In the EU, the same businesses are [crypto-asset service providers](/glossary/crypto-asset-service-provider/) (CASPs) under [MiCA](/glossary/mica/), which lists ten crypto-asset services, from custody to operating a trading platform.
+Pick where your customers are and what else your exchange does. The list drops items that do not apply, and "Why" jumps to the explanation further down.
 
-## United States
+{% include "figures/crypto-checklist-tool.njk" %}
 
-**1. Register with FinCEN.** An MSB files FinCEN Form 107 within 180 days after it is established and renews the registration every two years by 31 December, according to [FinCEN's registration page](https://www.fincen.gov/money-services-business-msb-registration).
+<p class="cc-kicker"><img src="/assets/img/flags/us.svg" width="20" height="15" alt="">United States</p>
 
-**2. Run a written AML program.** MSBs must have an anti-money laundering program under [31 CFR 1022.210](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1022/subpart-B/section-1022.210). In April 2026 FinCEN proposed to reform the program rules for all Bank Secrecy Act institutions, MSBs included; its [fact sheet](https://www.fincen.gov/system/files/2026-04/Program-NPRM-FactSheet.pdf) says the proposal replaces the one from July 2024. We found no final rule as of 2 December 2026, so the current rule still applies.
+## United States: register, run a program, report
 
-**3. Report suspicious activity and cash.** An MSB files a [suspicious activity report](/glossary/suspicious-activity-report/) for a suspicious transaction of at least $2,000 under [31 CFR 1022.320](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1022/subpart-C/section-1022.320). Cash transactions of more than $10,000 need a [currency transaction report](/glossary/currency-transaction-report/) under [31 CFR 1010.311](https://www.law.cornell.edu/cfr/text/31/1010.311), which matters for exchanges that take cash through kiosks or partners.
+**Registration.** [FinCEN's 2019 guidance](https://www.fincen.gov/system/files/2019-05/FinCEN%20Guidance%20CVC%20FINAL%20508.pdf) treats a business that accepts and transmits convertible virtual currency as a money transmitter, so most exchanges are money services businesses (MSBs). The MSB files Form 107 within {{ v.fincen_deadline }} and renews every two years ([FinCEN MSB registration](https://www.fincen.gov/money-services-business-msb-registration)); FinCEN charges no fee, as its page on [enforcement for failure to register](https://www.fincen.gov/enforcement-actions-failure-register-money-services-business) notes. States license money transmitters on top. New York has its own BitLicense and lists licensed firms on the [NYDFS virtual currency page](https://www.dfs.ny.gov/apps_and_licensing/virtual_currency_businesses):
 
-**4. Apply the Travel Rule from $3,000.** [31 CFR 1010.410(f)](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-D/section-1010.410) requires the sending institution to pass sender and recipient information on transmittals of $3,000 or more, and FinCEN's 2019 guidance applies it to crypto. In November 2026 FinCEN [withdrew the 2020 proposal](https://www.fincen.gov/news/news-releases/fincen-announces-withdrawal-proposed-rule-related-recordkeeping-and-travel-rule) to lower the threshold to $250 for cross-border transfers; our [news item](/news/fincen-withdraws-250-travel-rule-proposal/) has the details.
+<figure class="art-fig art-fig--img"><img src="/assets/img/guides/crypto-exchange-compliance/nydfs-regulated-entities-coinbase.webp" width="1232" height="408" loading="lazy" alt="NYDFS list of regulated virtual currency entities filtered for Coinbase: Coinbase Custody Trust Company with a limited purpose trust charter from October 2018, and Coinbase, Inc. with virtual currency and money transmitter licences from January 2017"><figcaption>One exchange group on the NYDFS list: two entities, two kinds of permission. Screenshot by BeVerified, December 2026.</figcaption></figure>
 
-**5. Screen against OFAC sanctions.** OFAC's [guidance for the virtual currency industry](https://ofac.treasury.gov/media/913571/download) explains that sanctions violations are judged on strict liability, so a firm can be liable even if it did not know a counterparty was sanctioned. OFAC adds crypto addresses to SDN entries, but [FAQ 562](https://ofac.treasury.gov/faqs/562) says those listings are not likely to be exhaustive. That is why exchanges screen customers by name and also screen addresses with blockchain analytics; our guide on [how to choose a blockchain analytics provider](/guide/how-to-choose-a-blockchain-analytics-provider/) covers the second part.
+**The AML program.** [31 CFR 1022.210](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1022/subpart-B/section-1022.210) has four parts: written controls, a compliance officer, training and an independent review. FinCEN proposed changes in April 2026 ([fact sheet](https://www.fincen.gov/system/files/2026-04/Program-NPRM-FactSheet.pdf)); until a final rule appears, the current text applies.
 
-**6. Check state licences.** Federal registration does not replace state licensing. New York, for example, requires a licence from its Department of Financial Services for virtual currency business activity under [23 NYCRR Part 200](https://www.dfs.ny.gov/apps_and_licensing/virtual_currency_businesses), the BitLicense. Check the rules of every state where you have customers.
+**Reports and records.** SARs start at {{ v.us_sar }} ([31 CFR 1022.320](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1022/subpart-C/section-1022.320)); CTRs apply to cash over {{ v.us_ctr }} ([31 CFR 1010.311](https://www.law.cornell.edu/cfr/text/31/1010.311)), which matters mainly for agents and kiosks. The Travel Rule applies from {{ v.us_travel_rule }} ([31 CFR 1010.410(f)](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-D/section-1010.410)); FinCEN [withdrew](https://www.fincen.gov/news/news-releases/fincen-announces-withdrawal-proposed-rule-related-recordkeeping-and-travel-rule) its plan to cut that to $250 on 6 November 2026. Records are kept for {{ v.retention_years }} ([31 CFR 1010.430(d)](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-D/section-1010.430)).
 
-**7. Review which stablecoins you offer.** Under the GENIUS Act, enacted on 18 July 2025, it becomes unlawful three years after enactment for a digital asset service provider to offer or sell a payment stablecoin to a person in the US unless a permitted payment stablecoin issuer issued it ([12 U.S.C. 5902(b)](https://www.law.cornell.edu/uscode/text/12/5902)). That date falls in July 2028.
+<p class="cc-kicker"><img src="/assets/img/flags/us.svg" width="20" height="15" alt="">United States</p>
 
-**8. Watch market structure law.** The Digital Asset Market Clarity Act passed the House in July 2025, but on 15 September 2026 the Senate [rejected cloture](https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00234.htm) on the motion to proceed to it. It is not law, so there is still no single federal registration for crypto exchanges.
+## United States: sanctions screening and geoblocking
 
-## European Union
+OFAC sanctions apply on strict liability: an exchange can be penalised even if it did not know. OFAC's [guidance for the virtual currency industry](https://ofac.treasury.gov/media/913571/download) expects screening of customers and transactions and names IP and geolocation blocking as controls, with a warning about VPNs. Some SDN entries list wallet addresses ([OFAC FAQ 562](https://ofac.treasury.gov/faqs/562)), but address lists cover only part of the risk. That gap is what blockchain analytics fills; see [how to choose a blockchain analytics provider](/guide/how-to-choose-a-blockchain-analytics-provider/).
 
-**1. Hold MiCA authorisation.** The MiCA transitional period ended on 1 July 2026. In its [statement of 23 June 2026](https://www.esma.europa.eu/sites/default/files/2026-06/ESMA75-113276571-1710_Public_Statement_MiCA_transitional_period_ends.pdf), ESMA said unauthorised CASPs must wind down in an orderly way, and that a CASP taking over clients must run full onboarding, including customer due diligence. Clients and counterparties are told to check the ESMA register. Our [MiCA guide](/guide/mica-regulation-guide/) covers authorisation, capital and passporting.
+<p class="cc-kicker"><img src="/assets/img/flags/eu.svg" width="20" height="15" alt="">European Union</p>
 
-**2. Meet today's AML rules.** Until the new EU regime applies, CASPs follow the national laws that transpose the AML directives. The EBA's [ML/TF Risk Factors Guidelines](https://www.eba.europa.eu/sites/default/files/2024-01/a3e89f4f-fbf3-4bd6-9e07-35f3243555b3/Final%20Amending%20%20Guidelines%20on%20MLTF%20Risk%20Factors.pdf), extended to CASPs and applicable from 30 December 2024, list risk factors and measures for crypto, including suitable monitoring tools and advanced analytics tools scaled to your volume and the assets you offer (guideline 21.11).
+## European Union: MiCA authorisation, capital and conduct
 
-**3. Apply the Travel Rule to every transfer.** The [Transfer of Funds Regulation](/glossary/transfer-of-funds-regulation/), [Regulation (EU) 2023/1113](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1113), has applied since 30 December 2024 and has no minimum amount for transfers between CASPs. For a transfer of more than EUR 1,000 to or from a [self-hosted wallet](/glossary/self-hosted-wallet/), the CASP must assess whether the address is owned or controlled by its customer. The EBA's [Travel Rule Guidelines](https://www.eba.europa.eu/sites/default/files/2024-07/6de6e9b9-0ed9-49cd-985d-c0834b5b4356/Travel%20Rule%20Guidelines.pdf) list the methods; our [guide to self-hosted wallet verification](/guide/self-hosted-wallet-verification-tfr/) compares them.
+**Authorisation.** A [crypto-asset service provider](/glossary/crypto-asset-service-provider/) (CASP) is authorised in one member state and can passport to the rest; our [MiCA guide](/guide/mica-regulation-guide/) walks through the process. The transitional period ended on 1 July 2026, and ESMA told unauthorised firms to [wind down in an orderly way](https://www.esma.europa.eu/sites/default/files/2026-06/ESMA75-113276571-1710_Public_Statement_MiCA_transitional_period_ends.pdf) and clients to check the ESMA register.
 
-**4. Prepare for the AML Regulation in July 2027.** The [new EU AML/CFT framework](https://www.dnb.nl/en/sector-information/open-book-supervision/laws-and-eu-regulations/european-amlcft-framework/) becomes applicable on 10 July 2027. [Article 79](https://www.springlex.eu/en/packages/aml/amlr-regulation/article-79/) of the [AML Regulation](/glossary/eu-aml-regulation/) bars credit institutions, financial institutions and CASPs from keeping anonymous accounts, including crypto-asset accounts that allow transactions to be anonymised or that use anonymity-enhancing coins. Review your listings and account features before that date. The new [AMLA](/glossary/amla/) selects the firms it will supervise directly during 2027 and starts direct supervision in 2028, according to [its own timeline](https://www.amla.europa.eu/about-amla_en).
+**Capital.** The amount depends on the services ([Article 67](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-67-prudential-requirements) and [Annex IV](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/minimum-capital-requirements-crypto-asset)):
 
-**5. Collect data for tax reporting.** Under DAC8, reporting crypto-asset service providers collect data on reportable transactions of EU-resident users from 1 January 2026, and tax authorities exchange the first year's data by 30 September 2027, according to the [European Commission](https://taxation-customs.ec.europa.eu/taxation/tax-transparency-cooperation/administrative-co-operation-and-mutual-assistance/directive-administrative-cooperation-dac/dac8_en). National laws set when you file. This is tax reporting, separate from AML, but it relies on the same customer data, so plan it with your KYC setup.
+{% include "figures/crypto-capital.njk" %}
 
-## The two sides at a glance
+**Conduct.** MiCA also asks every CASP to [segregate clients' assets](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-70-safekeeping-clients-crypto-assets) (Article 70), handle complaints (Article 71, summarised by the [AMF](https://www.amf-france.org/en/news-publications/depth/mica)), and [disclose conflicts of interest](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-72-identification-prevention) on its website (Article 72). Custodians need a [custody policy](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-75-providing-custody-and) (Article 75). A trading platform publishes [operating rules](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-76-operation-trading-platform-crypto), reviews each asset before listing and may not trade on own account on its own venue (Article 76), and it runs market abuse surveillance under Article 92 of [MiCA](https://eur-lex.europa.eu/eli/reg/2023/1114/oj).
 
-| Obligation | United States | European Union |
-|---|---|---|
-| Permission to operate | FinCEN MSB registration, plus state licences such as New York's BitLicense | MiCA CASP authorisation (transitional period ended 1 July 2026) |
-| AML program | 31 CFR 1022.210 (reform proposed April 2026) | National AML law today; AML Regulation from 10 July 2027 |
-| Suspicious activity | SAR from $2,000 for MSBs | Report to the national financial intelligence unit |
-| Travel Rule | From $3,000 (31 CFR 1010.410(f)) | Every transfer between CASPs (TFR) |
-| Self-hosted wallets | Not set out in 1010.410(f) | Ownership check above EUR 1,000 |
-| Sanctions | OFAC, strict liability | EU restrictive measures |
-| Anonymity-enhancing coins | Not covered in this checklist | Barred for CASP accounts from 10 July 2027 |
-| Tax reporting | Separate IRS regime, not covered here | DAC8, data collected from 1 January 2026 |
+<p class="cc-kicker"><img src="/assets/img/flags/eu.svg" width="20" height="15" alt="">European Union</p>
 
-The EU column on suspicious activity and sanctions is general: reporting goes through each member state's financial intelligence unit, and EU sanctions apply directly in every member state. We have not covered either in detail here.
+## European Union: AML, Travel Rule and self-hosted wallets
 
-## The tools behind the checklist
+Until the AML Regulation applies, CASPs follow national AML law, read with the EBA's [risk factor guidelines](https://www.eba.europa.eu/sites/default/files/2024-01/a3e89f4f-fbf3-4bd6-9e07-35f3243555b3/Final%20Amending%20%20Guidelines%20on%20MLTF%20Risk%20Factors.pdf), which have a section for CASPs. Records are kept for five years after the relationship ends (Article 40 of the [fourth AML directive](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L0849)), and sanctions screening uses the EU lists the Commission links on its [sanctions page](https://finance.ec.europa.eu/eu-and-world/sanctions-restrictive-measures/overview-sanctions-and-related-resources_en).
 
-Most of these duties end up as four kinds of software. Customer onboarding and screening by name sit in a KYC and AML platform; our [Crypto KYC ranking](/providers/crypto/) covers providers that verify crypto customers, and the [AML software ranking](/providers/aml/) covers sanctions and PEP screening. Travel Rule messaging sits in a dedicated tool, compared in our [Travel Rule ranking](/providers/travel-rule/). Address screening and transaction monitoring on chain come from a blockchain analytics vendor. Ask each vendor which item on this list its product covers, for which country, and what evidence it keeps for your auditor.
+The [Transfer of Funds Regulation](/glossary/transfer-of-funds-regulation/) ([2023/1113](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1113)) has no minimum amount: every transfer between CASPs carries originator and beneficiary data. Above {{ v.eu_self_hosted }}, a transfer to or from a [self-hosted wallet](/glossary/self-hosted-wallet/) needs a check that the customer controls it. The EBA's [Travel Rule guidelines](https://www.eba.europa.eu/sites/default/files/2024-07/6de6e9b9-0ed9-49cd-985d-c0834b5b4356/Travel%20Rule%20Guidelines.pdf) cover missing data, and our [Travel Rule ranking](/providers/travel-rule/) compares the tools.
+
+From 10 July 2027 the AML Regulation replaces most national rules ([DNB overview](https://www.dnb.nl/en/sector-information/open-book-supervision/laws-and-eu-regulations/european-amlcft-framework/)); its [Article 79](https://www.springlex.eu/en/packages/aml/amlr-regulation/article-79/) bans anonymous accounts, including ones using anonymity-enhancing coins. [AMLA](https://www.amla.europa.eu/about-amla_en) starts supervising selected firms directly in 2028.
+
+## Stablecoins: GENIUS Act and MiCA
+
+From July 2028, only payment stablecoins from permitted issuers can be offered to people in the US ([12 U.S.C. 5902](https://www.law.cornell.edu/uscode/text/12/5902)). In the EU, ESMA's [opinion of 8 October 2026](https://www.esma.europa.eu/sites/default/files/2026-10/ESMA75-113276571-1742%5FOpinion%5Fon%5Fthe%5Fprovision%5Fof%5Fcrypto%5Fasset%5Fservices%5Fin%5Frelation%5Fto%5Fnon-MiCA-compliant%5Fasset-referenced%5Ftokens%5Fand%5Fe-money%5Ftokens.pdf) says CASPs should not serve tokens whose issuer does not meet MiCA. In practice both rules land in the listing review: check the issuer before listing and on a schedule after.
+
+## Tax reporting: Form 1099-DA and DAC8
+
+US custodial brokers report sales on Form 1099-DA, gross proceeds from 2025 and cost basis for certain sales from 2026 ([IRS](https://www.irs.gov/newsroom/final-regulations-and-related-IRS-guidance-for-reporting-by-brokers-on-sales-and-exchanges-of-digital-assets)). EU CASPs collect [DAC8](https://taxation-customs.ec.europa.eu/taxation/tax-transparency-cooperation/administrative-co-operation-and-mutual-assistance/directive-administrative-cooperation-dac/dac8_en) data from 1 January 2026. Both rely on the identity and tax residence data collected at onboarding.
+
+## Key dates
+
+Status is worked out when the page is built, so a date that passes moves to "In force" on its own.
+
+{% include "figures/crypto-timeline.njk" %}
+
+## Proposals and bills to watch
+
+We check the status of these every month.
+
+{% include "figures/crypto-pending.njk" %}
+
+For exchanges the market structure bill matters most: the House passed it in July 2025, and on 15 September 2026 the Senate [rejected cloture](https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00234.htm) on the motion to proceed.
+
+## Tools for the checklist
+
+Most items become one of four software jobs: customer verification at onboarding ([crypto KYC ranking](/providers/crypto/)), sanctions and PEP screening ([AML ranking](/providers/aml/)), on-chain wallet screening and monitoring ([blockchain analytics guide](/guide/how-to-choose-a-blockchain-analytics-provider/)) and Travel Rule messaging ([Travel Rule ranking](/providers/travel-rule/)). Terms used here are defined in the glossary: [MiCA](/glossary/mica/) and [suspicious activity report](/glossary/suspicious-activity-report/).
+
+## What changed
+
+- 3 December 2026: rebuilt as an interactive checklist checked monthly. Added MiCA capital and conduct rules, record keeping, stablecoins, tax reporting and key dates.
+- 2 December 2026: first published.
