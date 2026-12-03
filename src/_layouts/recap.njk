@@ -1,0 +1,78 @@
+---
+layout: v3.njk
+---
+{#- Recap (special projects, owner 2026-12-02). Design canvas "BeVerified: Travel Rule by country" (Main, Story, Mobile).
+    The whole page is plain HTML from the body and one data file; the story on top is built from <template> by the script
+    below and only adds what the page already says. Chapters = the body's <h2> sections, each on its own colour band. -#}
+{%- set _rc = recap | required("recap (src/_lib/recap-travel-rule.js)") -%}
+{%- set chapters = content | recapChapters -%}
+{%- set palette = recap_palette or ["terracotta", "paper", "blue", "saffron", "navy", "sea", "violet", "paper"] -%}
+<div class="rc">
+  {#- Story first (owner, 2026-12-02): the first screen is the recap; the H1 and the article follow. The story is built from
+      a <template>, so the H1 is still the first text in the document. #}
+  <div class="rc-story-slot" data-rc-story-slot hidden>
+    {%- include "recap/story.njk" -%}
+  </div>
+  <header class="rc-hero">
+    <div class="rc-wrap">
+      <nav class="breadcrumb rc-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li class="sep" aria-hidden="true">›</li><li><a href="/blog/">Blog</a></li><li class="sep" aria-hidden="true">›</li><li><a href="/category/{{ section }}/">{{ section | sectionLabel }}s</a></li></ol></nav>
+      {%- if recap_kicker %}<p class="rc-kicker">{{ recap_kicker }}</p>{% endif %}
+      <h1 class="rc-h1">{{ title }}</h1>
+      <p class="rc-lede">{{ lede }}</p>
+      <div class="rc-byline">
+        {%- if au %}<span>By <a href="{{ au.url }}">{{ au.name }}</a></span>{% endif %}
+        {%- if recap.checkedLabel %}<span>Legal text read {{ recap.checkedLabel }}</span>{% endif %}
+        {%- if published %}<span>Published <time datetime="{{ published | iso }}">{{ published | displayDate }}</time></span>{% endif %}
+        <span>Not legal advice</span>
+      </div>
+    </div>
+  </header>
+
+
+  <nav class="rc-chapters" aria-label="Chapters"><div class="rc-wrap">
+    {%- for c in chapters.list %}<a href="#{{ c.id }}" class="rc-chip"><span class="rc-dot rc-band--{{ palette[loop.index0 % palette.length] }}" aria-hidden="true"></span>{{ c.title }}</a>{% endfor %}
+  </div></nav>
+
+  <main id="main">
+    <section class="rc-ch rc-band--paper rc-intro"><div class="rc-wrap rc-prose">
+      {{ chapters.intro | safe }}
+      {%- if takeaways.length %}
+      <section class="rc-takeaways" aria-labelledby="kt-h"><h2 id="kt-h" class="rc-h3">Key takeaways</h2><ul>{% for t in takeaways %}<li>{{ t }}</li>{% endfor %}</ul></section>
+      {%- endif %}
+    </div></section>
+    {%- for c in chapters.list %}
+    <section class="rc-ch rc-band--{{ palette[loop.index0 % palette.length] }}" aria-labelledby="{{ c.id }}"><div class="rc-wrap rc-prose">
+      <p class="rc-num" aria-hidden="true">{% if loop.index < 10 %}0{% endif %}{{ loop.index }} / {% if loop.length < 10 %}0{% endif %}{{ loop.length }}</p>
+      {{ c.html | safe }}
+    </div></section>
+    {%- endfor %}
+
+    <section class="rc-ch rc-band--paper"><div class="rc-wrap">
+      {%- if faq.length %}
+      <h2 id="faq" class="rc-h2">FAQ</h2>
+      <div class="rc-faq">{% for f in faq %}<details{% if loop.first %} open{% endif %}><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>{% endfor %}</div>
+      {%- endif %}
+      {%- if mentioned.length %}
+      <h2 id="providers" class="rc-h3 rc-gap">Travel Rule providers named on this page</h2>
+      <ul class="card nf__list art__provs">
+        {%- for p in mentioned %}
+        <li><span class="art__prov">{% if p.logo.wordmark %}<img src="{{ p.logo.wordmark }}" alt="{{ p.name }}" loading="lazy">{% else %}<strong>{{ p.name }}</strong>{% endif %}<small>{{ p.tagline }}</small></span><span>{% if p.score != null %}<b>{{ p.score | score1 }}</b> <small class="c-muted">/ 5</small>{% endif %}</span><a href="/providers/{{ p.slug }}/">Read review →</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- if au %}
+      <section class="card author-box rc-gap" aria-label="About the author">
+        <img class="avatar avatar--lg" src="{{ au.photo }}" alt="{{ au.name }}">
+        <div>
+          <div class="author-box__name">{{ au.name }}</div>
+          <div class="author-box__role">{{ au.role }}</div>
+          <p>{{ au.bio }}</p>
+          <div class="author-box__meta">{% if au.url %}<a href="{{ au.url }}">Author profile →</a>{% endif %}<a href="{{ site.v3.methodologyHref }}">Editorial standards →</a></div>
+        </div>
+      </section>
+      {%- endif %}
+    </div></section>
+  </main>
+  <button type="button" class="rc-pill" data-rc-pill hidden><span aria-hidden="true">▶</span>Recap</button>
+</div>
+{%- include "recap/story-script.njk" -%}

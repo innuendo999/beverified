@@ -1,0 +1,1 @@
+<ol class="rc-timeline">{% for e in recap.events %}<li{% if e.next %} class="is-next"{% endif %}><time datetime="{{ e.date | iso }}">{{ e.label }}</time><b>{{ e.who }}</b><span>{{ e.what }}</span></li>{% endfor %}</ol>

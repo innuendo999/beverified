@@ -120,7 +120,7 @@ export const MAP = {
     "travel-rule": "travel-rule", "cheap-kyc": "price-tag", "know-your-agent": "agent", "fraud-prevention": "fraud",
     uk: "location", eu: "location", australia: "location", brazil: "location", canada: "location", india: "location", mexico: "location", nigeria: "location", peru: "location", "south-africa": "location",
   },
-  section: { news: "news", guide: "guide", publications: "research", compare: "compare", incidents: "incident", glossary: "info" },
+  section: { news: "news", guide: "guide", publications: "research", compare: "compare", recap: "research", incidents: "incident", glossary: "info" },
   evidence: { independent: "lab", "vendor-stated": "vendor-stated", "user-reported": "star", "hands-on": "hands-on" },
 };
 

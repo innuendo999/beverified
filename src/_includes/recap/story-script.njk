@@ -1,0 +1,121 @@
+<script>
+/* Recap story mode (owner, 2026-12-02). Progressive enhancement: without JS the page is the full article and no story shows.
+   Starts only on "Play"; pauses while off screen and resumes on return; Skip scrolls to the first chapter; the last card
+   holds; a returning visitor sees "Watch again" (localStorage, this browser only); a "Recap" button returns to the story
+   once it has been scrolled past. Respects prefers-reduced-motion. */
+(function () {
+  var slot = document.querySelector('[data-rc-story-slot]'), tpl = document.getElementById('rc-story-tpl');
+  var dataEl = document.getElementById('rc-story-data');
+  if (!slot || !tpl || !dataEl || !('IntersectionObserver' in window)) return;
+  var cards = JSON.parse(dataEl.textContent);
+  slot.appendChild(tpl.content.cloneNode(true));
+  slot.hidden = false;
+  var root = slot.querySelector('.rcs'), list = root.querySelectorAll('.rcs__card');
+  var bars = root.querySelectorAll('.rcs__bars i'), foot = root.querySelector('[data-rc-foot-text]'), pos = root.querySelector('[data-rc-pos]');
+  var playBtn = root.querySelector('[data-act="play"]'), pill = document.querySelector('[data-rc-pill]');
+  var firstChapter = document.querySelector('.rc-hero'); /* Skip lands on the H1: the story now sits above it */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var KEY = 'bv-recap-seen:' + location.pathname, DUR = 7000;
+  var i = 0, t = 0, playing = true, visible = true, quiz = false, last = 0, raf = 0;
+  var seen = false; try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) {
+    var line = root.querySelector('[data-rc-cover-line]'), cta = root.querySelector('[data-rc-cover-cta]');
+    if (line) line.textContent = 'You have seen these ' + list.length + ' cards before. Play them again or skip to the article.';
+    if (cta) cta.textContent = 'Watch again';
+  }
+  function markSeen() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  function holds() { var h = list[i].getAttribute('data-rc-hold'); return h === '1' || (h === 'quiz' && !quiz); }
+  function count(card) {
+    card.querySelectorAll('[data-rc-count]').forEach(function (el) {
+      var to = +el.getAttribute('data-rc-count'), suf = el.getAttribute('data-rc-suffix') || '';
+      if (reduce) { el.textContent = to + suf; return; }
+      var t0 = performance.now();
+      (function step(now) { var p = Math.min(1, (now - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); })(t0);
+    });
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(list.length - 1, n)); t = 0;
+    list.forEach(function (c, k) { c.hidden = k !== i; });
+    var card = list[i];
+    root.setAttribute('data-rc-theme', card.getAttribute('data-rc-theme'));
+    foot.textContent = card.getAttribute('data-rc-foot') || '';
+    pos.textContent = (i + 1) + ' / ' + list.length;
+    count(card);
+    if (i === list.length - 1) { markSeen(); fillCard(); }
+    paint();
+  }
+  function paint() {
+    var h = holds();
+    bars.forEach(function (b, k) { b.style.width = k < i ? '100%' : (k > i || h) ? '0%' : Math.min(100, t / DUR * 100) + '%'; });
+    playBtn.textContent = playing ? '❚❚' : '▶'; playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  }
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    var dt = last ? now - last : 0; last = now;
+    if (!playing || !visible || i === 0 && t === 0 && holds()) { paint(); return; }
+    if (!holds()) { t += dt; if (t >= DUR) { show(i + 1); return; } }
+    paint();
+  }
+  function toArticle() { markSeen(); if (firstChapter) firstChapter.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+  function copy(text, btn) {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(text).then(function () { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1600); });
+  }
+  var pick = root.querySelector('[data-rc-pick]');
+  function fillCard() {
+    var c = cards[pick.value]; if (!c) return;
+    root.querySelectorAll('.rcs__id [data-rc-f]').forEach(function (el) {
+      var f = el.getAttribute('data-rc-f');
+      if (f === 'code') el.textContent = pick.value;
+      else if (f === 'entry') el.setAttribute('href', '#' + c.anchor);
+      else if (f === 'flag') el.setAttribute('src', '/assets/img/flags/' + c.flag + '.svg');
+      else el.textContent = c[f] || '';
+    });
+  }
+  pick.addEventListener('change', fillCard);
+  root.addEventListener('click', function (e) {
+    var q = e.target.closest('[data-rc-quiz]');
+    if (q) {
+      quiz = true; t = 0;
+      root.querySelectorAll('[data-rc-quiz]').forEach(function (b) { b.classList.toggle('is-right', b.getAttribute('data-rc-quiz') === 'yes'); b.classList.toggle('is-wrong', b === q && b.getAttribute('data-rc-quiz') !== 'yes'); b.disabled = true; });
+      var a = root.querySelector('.rcs__answer'); a.hidden = false;
+      a.querySelector('[data-rc-verdict]').textContent = q.getAttribute('data-rc-quiz') === 'yes' ? 'Right.' : 'Not quite.';
+      return;
+    }
+    var el = e.target.closest('[data-act]'); if (!el) return;
+    var act = el.getAttribute('data-act');
+    if (act === 'next') show(i + 1);
+    else if (act === 'prev') show(i - 1);
+    else if (act === 'play') { playing = !playing; paint(); }
+    else if (act === 'skip') toArticle();
+    else if (act === 'copycard') { var c = cards[pick.value]; copy(c.name + ': Travel Rule threshold ' + c.threshold + '; below it: ' + c.below + '; in force ' + c.since + '; ' + c.law + '. BeVerified, Crypto Travel Rule by Country, ' + location.origin + location.pathname + '#' + c.anchor, el); }
+  });
+  root.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-rc-f="entry"]'); if (!a) return;
+    var d = document.getElementById(a.getAttribute('href').slice(1)); if (d && d.tagName === 'DETAILS') d.open = true;
+  });
+  new IntersectionObserver(function (en) { visible = en[0].intersectionRatio >= 0.4; }, { threshold: [0, 0.4, 1] }).observe(root);
+  if (pill) new IntersectionObserver(function (en) { var e = en[0]; pill.hidden = e.isIntersecting || e.boundingClientRect.bottom > 0; }).observe(slot);
+  if (pill) pill.addEventListener('click', function () { slot.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+  show(0); raf = requestAnimationFrame(loop);
+})();
+/* Article helpers: copy buttons, threshold filter, open an entry from a table link or a #hash. */
+(function () {
+  document.querySelectorAll('.rc [data-rc-copy][hidden]').forEach(function (b) {
+    if (!navigator.clipboard) return; b.hidden = false;
+    b.addEventListener('click', function () { var o = b.textContent; navigator.clipboard.writeText(b.getAttribute('data-rc-copy')).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = o; }, 1600); }); });
+  });
+  var tools = document.querySelector('.rc-tools');
+  if (tools) {
+    tools.hidden = false;
+    tools.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-filter]'); if (!b) return;
+      var k = b.getAttribute('data-filter');
+      tools.querySelectorAll('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('.rc-table tr[data-group], .rc-entry[data-group]').forEach(function (r) { r.hidden = k !== 'all' && r.getAttribute('data-group') !== k; });
+    });
+  }
+  function openHash() { var id = location.hash.slice(1); var d = id && document.getElementById(id); if (d && d.tagName === 'DETAILS') d.open = true; }
+  window.addEventListener('hashchange', openHash); openHash();
+})();
+</script>
