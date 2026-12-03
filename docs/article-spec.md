@@ -70,6 +70,23 @@ Then run `npm run covers` (renders `src/assets/img/covers/<slug>.png`, 1600x900;
 - Not legal advice: guides explain rules; they don't tell a specific reader what they must do.
 - Mention providers neutrally. Never claim a provider holds a certification or feature without a source.
 
+## Accent style (`article_style: accent`, owner 2026-12-03)
+
+Default for new guides from 2026-12-03 (owner: "so it is not a flat grey canvas"). First used on `/guide/crypto-exchange-compliance-checklist/`.
+
+- Set `article_style: accent` in front matter; the layout adds `art--accent` to `<main>`. Pages without it keep the plain look.
+- Colour goes on blocks inside the article column only, never on full-width bands: those stay the mark of Recaps. Body text, lede, takeaways and FAQ stay plain.
+- Palette is the Recap one (`--cc-navy`, `--cc-blue`, `--cc-violet`, `--cc-terracotta`, `--cc-saffron`, `--cc-paper`, `--cc-line`, set on `.art--accent`). Three or four colour accents per screen at most.
+- Patterns: the main tool or checklist with a navy control bar and paper list; colour key for groups (dots plus a left bar); a kicker with flag above H2 when sections split by jurisdiction (`<p class="cc-kicker">`); one chart on a saffron card; dated timeline on a navy card with the next deadline marked; "not law yet" items on a light terracotta card.
+- Green (`--ok`) only for a confirmed check and red (`--bad`) only for a repeat finding, as everywhere on the site. Everything reads complete without JS.
+- Styles `.ccl*`, `.cc-*` and the `.art--accent` block in v3.css. Show the owner screenshots before the PR, as for any article.
+
+## Evergreen data guides (owner, 2026-12-03)
+
+- Facts that change live in one data file (example: `src/_data/cryptoCompliance.yml`) with a source and a `checked` month per item; tables, checklists, timelines and inline values read from it. Front matter text (lede, takeaways, FAQ) repeats only values the data file holds.
+- Dated items show "In force" / "Coming" / "Next deadline" from the build date, so passing dates need no edit.
+- A check script reports items older than `review_days` and dates that passed since the last check; a monthly scheduled task re-checks sources and opens a PR. H1 keeps the year and is updated each January.
+
 ## Recaps (`src/recap/`, owner 2026-12-02)
 
 Special projects in the "Travel Rule, recapped" format: one subject compared across many jurisdictions or providers.

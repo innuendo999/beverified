@@ -1,0 +1,3 @@
+{#- Proposals and bills to watch (owner, 2026-12-03). Data: cryptoCompliance.yml → pending. -#}
+{%- set cc = cryptoComplianceView -%}
+<div class="cc-pend"><p class="cc-pend__label">Not law yet</p><ul class="cc-pending">{% for p in cc.pending %}<li><span class="cc-tl__tag">{{ p.region }}</span> <a href="{{ p.source }}" rel="nofollow noopener" target="_blank">{{ p.item }}</a>: {{ p.status }} <span class="cc-src">(checked {{ p.month }})</span></li>{% endfor %}</ul></div>
