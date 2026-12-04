@@ -64,7 +64,7 @@ const M = {
     `<path d="M120 300 L230 230 L340 180 L450 70" fill="none" stroke="${p.i}" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 18"/>`,
   // Threshold: bars under a raised line
   threshold: (p) => [0.3, 0.45, 0.62, 0.5, 0.38].map((v, k) => slab(60 + k * 90, 470 - v * 340, 64, v * 340, 16, p.s, p, 0)).join("") +
-    slab(40, 470, 480, 26, 13, p.i, p, 6) + `<path d="M30 250 L530 250" stroke="${p.m}" stroke-width="6" stroke-dasharray="16 14"/>` +
+    slab(40, 470, 480, 26, 13, p.i, p, 6) + `<path d="M30 250 L530 250" stroke="${p.sub}" stroke-width="5" stroke-dasharray="16 14"/>` +
     `<path d="M30 160 L530 160" stroke="${p.a}" stroke-width="10" stroke-linecap="round"/><path d="M470 220 L470 180 M450 195 L470 172 L490 195" stroke="${p.a}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
   // Ownership tree (beneficial owners)
   org: (p) => line(280, 150, 280, 230, p.m) + line(120, 230, 440, 230, p.m) + [120, 280, 440].map((x) => line(x, 230, x, 300, p.m)).join("") + line(440, 380, 440, 440, p.m) +
@@ -77,7 +77,7 @@ const M = {
     `<rect x="310" y="290" width="40" height="230" rx="20" fill="${p.i}"/></g>` + disc(450, 440, 40, p.a2, p, 6),
   // Country list: globe with pins
   globe: (p) => disc(280, 300, 200, p.s, p, 14) +
-    `<g fill="none" stroke="${p.m}" stroke-width="6"><ellipse cx="280" cy="300" rx="90" ry="200"/><path d="M80 300 H480 M110 200 H450 M110 400 H450"/></g>` +
+    `<g fill="none" stroke="${p.sub}" stroke-width="5"><ellipse cx="280" cy="300" rx="90" ry="200"/><path d="M80 300 H480 M110 200 H450 M110 400 H450"/></g>` +
     [[210, 210], [350, 330]].map(([x, y], k) => `<path d="M${x} ${y + 60} C${x - 40} ${y + 10} ${x - 44} ${y - 30} ${x} ${y - 40} C${x + 44} ${y - 30} ${x + 40} ${y + 10} ${x} ${y + 60} Z" fill="${k ? p.a : p.i}"/><circle cx="${x}" cy="${y - 6}" r="14" fill="#fff"/>`).join(""),
   // Draft law: document with seal
   document: (p) => slab(130, 70, 300, 410, 24, p.s, p) + `<path d="M370 70 L430 130 L370 130 Z" fill="${p.m}"/>` +
@@ -118,6 +118,11 @@ const M = {
     `<rect x="190" y="410" width="80" height="40" rx="8" fill="${p.a}"/>` +
     `<g fill="none" stroke="${p.a}" stroke-width="14" stroke-linecap="round">${[50, 95, 140].map((r) => `<path d="M${400 + r * 0.3} ${270 - r} A${r} ${r} 0 0 1 ${400 + r * 0.3} ${270 + r}"/>`).join("")}</g>`,
   // Sanctions lifted: open padlock
+  // Three money laundering stages as a staircase of cards, in the stage colours of the guide (terracotta, saffron, document blue)
+  stages: (p) => [["Placement", "#E2694C", 20, 40], ["Layering", "#E8B84A", 120, 210], ["Integration", "#1F4FD8", 220, 380]].map(([t, c, x, y], k) =>
+    slab(x, y, 320, 130, 26, p.s, p) + `<rect x="${x}" y="${y}" width="320" height="18" rx="9" fill="${c}"/><rect x="${x}" y="${y + 9}" width="320" height="14" fill="${c}"/>` +
+    `<text x="${x + 32}" y="${y + 58}" font-size="22" font-weight="600" fill="${p.sub}">${k + 1}</text><text x="${x + 32}" y="${y + 106}" font-size="38" font-weight="650" letter-spacing="-1" fill="${p.i}">${t}</text>` +
+    (k < 2 ? `<path d="M${x + 290} ${y + 142} q 0 40 -40 52" fill="none" stroke="${p.sub}" stroke-width="5" stroke-linecap="round"/>` : "")).join(""),
   unlock: (p) => `<path d="M170 250 V170 A110 110 0 0 1 390 170 V180" fill="none" stroke="${p.d}" stroke-width="44" transform="translate(-60 -40)"/><path d="M170 250 V170 A110 110 0 0 1 390 170 V180" fill="none" stroke="${p.i}" stroke-width="40" stroke-linecap="round" transform="translate(-60 -40)"/>` +
     slab(110, 230, 340, 250, 34, p.a, p) + `<circle cx="280" cy="330" r="28" fill="#fff"/><rect x="268" y="340" width="24" height="70" rx="12" fill="#fff"/>`,
 };

@@ -1,0 +1,30 @@
+{#- Cases for one money laundering stage. Set `mlStage` (placement | layering | integration) before the include.
+    Tracker cases read firm, regulator, date, finding text and document from src/_data/enforcement.yml (item id + pin);
+    nothing is retyped. Data: src/_data/mlStages.yml. -#}
+{%- set _st = mlStages.stages[mlStage] -%}
+<div class="mlc mlc--{{ mlStage }}" role="list">
+{%- for c in _st.cases %}
+{%- if c.external %}
+  <article class="mlc__case mlc__case--ext" role="listitem">
+    <p class="mlc__who"><span class="mlc__method">{{ c.method }}</span> <span class="mlc__reg">DOJ</span> <span class="mlc__date">{{ c.date | displayDate }}</span></p>
+    <p class="mlc__firm">{{ c.firm }}</p>
+    <p class="mlc__text">{{ c.text }}</p>
+    <p class="mlc__doc">{{ c.note }} <a href="{{ c.url }}" rel="noopener">DOJ release, 2016&nbsp;↗</a> · <a href="{{ c.note_url }}" rel="noopener">DOJ release, 2021&nbsp;↗</a></p>
+    <p class="mlc__read"><span>BeVerified's reading</span> {{ c.reading }}</p>
+  </article>
+{%- else %}
+{%- set _it = null -%}{%- set _f = null -%}
+{%- for it in enforcement.items %}{% if it.id == c.item %}{% set _it = it %}{% endif %}{% endfor -%}
+{%- if _it %}{% for f in _it.findings %}{% if f.pin == c.pin %}{% set _f = f %}{% endif %}{% endfor %}{% endif -%}
+{%- if _it and _f %}
+  <article class="mlc__case" role="listitem">
+    <p class="mlc__who"><span class="mlc__method">{{ c.method }}</span> <span class="mlc__reg">{{ regulators.items[_it.regulator].short }}</span> <span class="mlc__date">{{ _it.date | displayDate }}</span></p>
+    <p class="mlc__firm">{{ _it.firm }}</p>
+    <p class="mlc__text">{{ _f.text }}</p>
+    <p class="mlc__doc"><a href="{{ _it.document.url }}" rel="noopener">{{ regulators.items[_it.regulator].short }} order, {{ _f.pin }}&nbsp;↗</a> · <a href="/aml-fines/#{{ _it.id }}">Tracker entry</a></p>
+    <p class="mlc__read"><span>BeVerified's reading</span> {{ c.reading }}</p>
+  </article>
+{%- endif %}
+{%- endif %}
+{%- endfor %}
+</div>
