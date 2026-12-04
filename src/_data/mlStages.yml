@@ -1,0 +1,48 @@
+# Cases shown on /guide/three-stages-of-money-laundering/.
+# Tracker cases point at src/_data/enforcement.yml by item id + finding pin: the finding text,
+# regulator, firm, date and document come from that record and are never retyped here.
+# `reading` is BeVerified's reading of which stage the finding illustrates. Regulators do not
+# use the words placement, layering or integration in these orders.
+# `external` cases are not in the tracker (DOJ civil forfeiture); every field is sourced.
+checked: '2026-12'
+stages:
+  placement:
+    cases:
+      - item: fincen-2026-03
+        pin: '§ II.D.3, p. 27'
+        method: Money orders
+        reading: "Money orders bought with cash and paid into accounts are a common way to get cash into a bank without it looking like cash."
+      - item: fincen-2025-01
+        pin: '§ II.D.1, p. 15'
+        method: Bulk cash
+        reading: "A carrier moving bulk cash for people it never checked is how cash enters the system with no one asking where it came from."
+      - item: nydfs-2025-04-10-block
+        pin: '¶ 28'
+        method: Accounts on false details
+        reading: "Accounts opened with false details are the entry points; once open, dirty funds can be paid in through them."
+  layering:
+    cases:
+      - item: occ-aa-enf-2026-47
+        pin: 'Art. II(3), p. 4'
+        method: Trade invoices
+        reading: "Trade-based laundering hides value movement inside invoices and payments for goods, which makes the trail look like ordinary commerce."
+      - item: fincen-2026-02
+        pin: 'p. 8'
+        method: Cross-border wires
+        reading: "Cross-border wires are a common layering tool, and wires that never reach the monitoring system are exactly the gap it needs."
+      - item: nydfs-2025-08-07-paxos
+        pin: '¶ 29'
+        method: Shell companies
+        reading: "Several businesses at one address is on the FFIEC's list of shell company red flags, and shells are how layered money changes hands."
+  integration:
+    cases:
+      - external: true
+        method: Property, art and investments
+        firm: "1MDB funds (Malaysia)"
+        date: '2016-07-20'
+        text: "DOJ alleged that funds taken from Malaysia's 1MDB fund were moved through shell companies and bank accounts in several countries, then used to buy real estate, a jet, art by Van Gogh and Monet, and to fund the film The Wolf of Wall Street."
+        doc_title: "United States Seeks to Recover More Than $1 Billion Obtained from Corruption Involving Malaysian Sovereign Wealth Fund"
+        url: "https://www.justice.gov/archives/opa/pr/united-states-seeks-recover-more-1-billion-obtained-corruption-involving-malaysian-sovereign"
+        note: "A civil forfeiture complaint is an allegation. DOJ says courts entered judgment in the cases behind the more than $1.2 billion returned to Malaysia by August 2021."
+        note_url: "https://www.justice.gov/archives/opa/pr/over-1-billion-misappropriated-1mdb-funds-now-repatriated-malaysia"
+        reading: "Hotels, homes, art and a film stake are the end point: money that now looks like an investor's wealth."
