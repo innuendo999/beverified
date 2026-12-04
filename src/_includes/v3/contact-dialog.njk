@@ -1,0 +1,35 @@
+{#- Claim profile / placement dialog (owner, 2026-12-04). Opened by any element with data-form="claim" or "placement"
+    (optional data-provider="<slug>"); those elements keep their mailto href, so without JS the email client opens.
+    Script: src/assets/js/contact-form.js. Endpoint and Turnstile site key: site.json → v3.contactForm. -#}
+{%- set cf = site.v3.contactForm -%}
+<dialog class="cf" id="bv-contact" aria-labelledby="cf-title" data-endpoint="{{ cf.endpoint }}" data-sitekey="{{ cf.turnstileSitekey }}">
+  <form class="cf__form" novalidate>
+    <div class="cf__head">
+      <h2 id="cf-title" class="cf__title">Claim your profile</h2>
+      <button type="button" class="cf__x" data-cf-close aria-label="Close">×</button>
+    </div>
+    <p class="cf__lede" data-cf-lede>Tell us what to correct and link the source. We reply from support@beverified.org.</p>
+    <fieldset class="cf__topic">
+      <legend class="visually-hidden">Topic</legend>
+      <label><input type="radio" name="topic" value="claim" checked> Claim or correct a profile</label>
+      <label><input type="radio" name="topic" value="placement"> Sponsored placement</label>
+    </fieldset>
+    <div class="cf__grid">
+      <label>First name<input name="first_name" autocomplete="given-name" required maxlength="80"></label>
+      <label>Last name<input name="last_name" autocomplete="family-name" required maxlength="80"></label>
+      <label>Company<input name="company" autocomplete="organization" required maxlength="120"></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+      <label class="cf__wide">Message<textarea name="message" rows="5" required maxlength="4000" placeholder="What should change, with a link to the source"></textarea></label>
+    </div>
+    <label class="cf__hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="cf__consent"><input type="checkbox" name="consent" required> BeVerified may store these details to answer me. <a href="/privacy/#forms">Privacy policy</a></label>
+    <div class="cf__ts" data-cf-turnstile></div>
+    <p class="cf__err" role="alert" data-cf-err></p>
+    <div class="cf__acts"><button type="submit" class="btn btn--primary" data-cf-send>Send</button><a class="cf__mail" href="mailto:support@beverified.org">or email support@beverified.org</a></div>
+  </form>
+  <div class="cf__done" hidden data-cf-done>
+    <h2 class="cf__title">Thanks, we got it</h2>
+    <p>We reply from support@beverified.org. If you don't hear from us, check your spam folder.</p>
+    <button type="button" class="btn btn--secondary" data-cf-close>Close</button>
+  </div>
+</dialog>

@@ -42,6 +42,8 @@
 {{ content | safe }}
 {% include "v3/footer.njk" %}
 {% include "v3/consent.njk" %}
+{% include "v3/contact-dialog.njk" %}
+<script src="{{ '/assets/js/contact-form.js' | assetVersion }}" defer></script>
 {%- if finder and not hideFinder and not (page.url in site.v3.finder.exclude) %}{% include "v3/finder.njk" %}{% endif %}
 <script>
 (function () {

@@ -638,6 +638,11 @@
       "needs": [["kyc", "Verify people (KYC)"], ["kyb", "Verify businesses (KYB)"], ["aml", "AML screening and monitoring"], ["travel-rule", "Crypto Travel Rule"], ["age-verification", "Age verification"], ["liveness-detection", "Liveness and deepfakes"], ["know-your-agent", "AI agents (KYA)"]],
       "biz": [["crypto", "Crypto exchange or wallet"], ["aml/banks", "Bank or credit union"], ["e-kyc", "Remote onboarding (eKYC)"], ["cheap-kyc", "Startup on a budget"]],
       "costLists": ["kyc", "e-kyc", "cheap-kyc", "age-verification", "liveness-detection", "crypto", "identity-verification"]
+    },
+    "contactForm": {
+      "endpoint": "https://crm.beverified.org/api/claim",
+      "turnstileSitekey": "0x4AAAAAAGgF8-OJAWc7cPOL",
+      "note": "Claim profile and placement dialog: src/_includes/v3/contact-dialog.njk + src/assets/js/contact-form.js. Buttons opt in with data-form=\"claim\" or \"placement\" and keep their mailto href as the no-JS fallback. Messages go to the desk Worker (stored in the desk, emailed to support@)."
     }
   }
 }
