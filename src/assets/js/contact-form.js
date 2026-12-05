@@ -20,7 +20,7 @@
   function turnstile() {
     if (widget !== null || !tsBox) return;
     var render = function () {
-      widget = window.turnstile.render(tsBox, { sitekey: d.dataset.sitekey, size: 'flexible', callback: function (t) { token = t; }, 'expired-callback': function () { token = ''; } });
+      widget = window.turnstile.render(tsBox, { sitekey: d.dataset.cfSitekey, size: 'flexible', callback: function (t) { token = t; }, 'expired-callback': function () { token = ''; } });
     };
     if (window.turnstile) return render();
     window.bvTsReady = render;
@@ -56,7 +56,7 @@
       email: f.email.value, message: f.message.value, website: f.website.value, consent: f.consent.checked,
       provider: provider, page: location.href.split('#')[0], turnstile: token
     };
-    fetch(d.dataset.endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+    fetch(d.dataset.cfEndpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
         if (!x.ok) throw new Error(x.j.error || 'Something went wrong.');
