@@ -76,7 +76,7 @@ sources:
     accessed: 2026-10
 ---
 
-Every bank, payment firm and crypto exchange that handles customer money has to watch what that money does. Onboarding checks tell you who the customer is on day one; transaction monitoring tells you whether their activity still makes sense on day 400. This guide covers what transaction monitoring is, how monitoring systems work, the main detection approaches, how to test them, and the rules in the US, EU and UK as of October 2026.
+Every bank, payment firm and crypto exchange that handles customer money has to watch what that money does. Onboarding checks tell you who the customer is on day one; transaction monitoring tells you whether their activity still makes sense on day 400. It is the main control against layering, the middle of the [three stages of money laundering](/guide/three-stages-of-money-laundering/). This guide covers what transaction monitoring is, how monitoring systems work, the main detection approaches, how to test them, and the rules in the US, EU and UK as of October 2026.
 
 ## What transaction monitoring is
 

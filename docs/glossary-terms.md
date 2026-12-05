@@ -26,6 +26,8 @@ Slug, term, cluster, capability key (generated provider table), ranking keys, ex
 | risk-based-approach | Risk-based approach (RBA) | aml | | aml | |
 | perpetual-kyc | Perpetual KYC (pKYC) | aml | | aml, aml/banks | /guide/perpetual-kyc/ |
 | source-of-funds | Source of funds (SOF) | aml | | aml | |
+| source-of-wealth | Source of wealth (SOW) | aml | | aml, aml/banks | |
+| opbas | Office for Professional Body Anti-Money Laundering Supervision (OPBAS) | aml | | uk, aml | |
 | sanctions-screening | Sanctions screening | aml | sanctions_pep | aml | /publications/how-to-conduct-ofac-screening-step-by-step-guide/, /publications/sdn-vs-ssi-vs-fse-lists/ |
 | politically-exposed-person | Politically exposed person (PEP) | aml | sanctions_pep | aml | |
 | adverse-media-screening | Adverse media screening | aml | adverse_media | aml | /news/why-negative-news-screening-is-a-must-have-for-aml-compliance/ |

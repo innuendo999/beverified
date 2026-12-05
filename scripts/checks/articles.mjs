@@ -20,7 +20,7 @@ const glossaryUrls = fs.existsSync(path.join(root, "src/_data/glossary"))
 const plannedArticles = fs.existsSync(path.join(root, "src/_data/articlePlan.yml"))
   ? yaml.load(fs.readFileSync(path.join(root, "src/_data/articlePlan.yml"), "utf8")) : [];
 const urls = new Set([
-  "/", "/providers/", "/use-cases/", "/regions/", "/methodology/", "/incidents/", "/methodology/#disclosure", "/about/",
+  "/", "/providers/", "/use-cases/", "/regions/", "/methodology/", "/incidents/", "/aml-fines/", "/kyc-certification-tracker/", "/methodology/#disclosure", "/about/",
   "/placement-options/", "/blog/", "/category/guide/", "/category/news/", "/category/publications/", "/category/recap/",
   "/authors/andrii-klymenko/",
   ...[...providers].map((p) => `/providers/${p}/`),
