@@ -2,7 +2,7 @@
     (optional data-provider="<slug>"); those elements keep their mailto href, so without JS the email client opens.
     Script: src/assets/js/contact-form.js. Endpoint and Turnstile site key: site.json → v3.contactForm. -#}
 {%- set cf = site.v3.contactForm -%}
-<dialog class="cf" id="bv-contact" aria-labelledby="cf-title" data-endpoint="{{ cf.endpoint }}" data-sitekey="{{ cf.turnstileSitekey }}">
+<dialog class="cf" id="bv-contact" aria-labelledby="cf-title" data-cf-endpoint="{{ cf.endpoint }}" data-cf-sitekey="{{ cf.turnstileSitekey }}">
   <form class="cf__form" novalidate>
     <div class="cf__head">
       <h2 id="cf-title" class="cf__title">Claim your profile</h2>
@@ -21,7 +21,7 @@
       <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
       <label class="cf__wide">Message<textarea name="message" rows="5" required maxlength="4000" placeholder="What should change, with a link to the source"></textarea></label>
     </div>
-    <label class="cf__hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="cf__hp" inert>Website<input name="website" tabindex="-1" autocomplete="off"></label>
     <label class="cf__consent"><input type="checkbox" name="consent" required> BeVerified may store these details to answer me. <a href="/privacy/#forms">Privacy policy</a></label>
     <div class="cf__ts" data-cf-turnstile></div>
     <p class="cf__err" role="alert" data-cf-err></p>
