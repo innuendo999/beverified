@@ -17,7 +17,7 @@
 <tr>
 <th scope="row"><a href="/providers/{{ r.slug }}/">{{ r.name }}</a></th>
 {%- for c in r.cells %}
-<td data-label="{{ c.label }}"><span class="fai__state fai__state--{{ c.state }}"{% if c.note %} title="{{ c.note }}"{% endif %}>{% if c.src and c.state != "none" %}<a href="{{ c.src }}" rel="nofollow">{{ c.text }}</a>{% else %}{{ c.text }}{% endif %}</span></td>
+<td data-label="{{ c.label }}"><span class="fai__state fai__state--{{ c.state }}"{% if c.note %} title="{{ c.note }}"{% endif %}>{% if c.src and c.state != "none" %}<a href="{{ c.src }}" rel="nofollow" data-keep-link>{{ c.text }}</a>{% else %}{{ c.text }}{% endif %}</span></td>
 {%- endfor %}
 </tr>
 {%- endfor %}
