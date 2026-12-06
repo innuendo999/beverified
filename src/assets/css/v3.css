@@ -65,6 +65,28 @@ h1, h2, h3, p, ul, ol, figure { margin: 0; }
 .site-header__aside:hover { color: var(--accent); }
 .nav-toggle { display: none; margin-left: auto; background: none; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); padding: 7px 14px; font-size: 14px; color: var(--ink); cursor: pointer; }
 
+/* ---------- Featured bar above the header (site.json v3.topbar) ---------- */
+.topbar { background: var(--ink); color: #fff; }
+.topbar__link { max-width: var(--container); margin: 0 auto; padding: 10px var(--gutter); min-height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 16px; color: #fff; font-size: 15px; line-height: 1.35; }
+.topbar__link:hover { color: #fff; text-decoration: none; }
+.topbar__kicker { flex-shrink: 0; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: var(--radius-pill); }
+.topbar__text { font-weight: 500; text-wrap: balance; }
+.topbar__short { display: none; }
+.topbar__cta { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: var(--radius-pill); }
+@media (hover: hover) {
+  .topbar__link:hover .topbar__cta { background: var(--accent-soft); }
+  .topbar__link:hover .topbar__text { text-decoration: underline; text-underline-offset: 3px; }
+}
+.topbar__link:focus-visible { outline-color: #fff; outline-offset: -4px; }
+@media (max-width: 720px) {
+  .topbar__link { justify-content: flex-start; gap: 10px; font-size: 14px; padding: 8px var(--gutter); }
+  .topbar__long { display: none; }
+  .topbar__short { display: inline; }
+  .topbar__cta { margin-left: auto; padding: 5px 10px; }
+  .topbar__cta-label { display: none; }
+}
+@media print { .topbar { display: none; } }
+
 /* ---------- Breadcrumb ---------- */
 .breadcrumb { padding: 20px 0 0; }
 .breadcrumb ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--body); }
