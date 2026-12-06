@@ -1,0 +1,192 @@
+---
+layout: v3.njk
+permalink: /placement-options/submit/
+noindex: true
+eleventyExcludeFromCollections: true
+seoTitle: "Claim your profile or add your company | BeVerified"
+seoDescription: "Claim your BeVerified profile or ask for a review of your KYC, KYB or AML product."
+---
+{#- Provider submission page (owner approved the canvas "BeVerified: provider submission page (Claim / Add), design",
+    2026-12-06). Not indexed, not in the sitemap or llms.txt. Questions in step 3: src/_data/submitForm.yml.
+    Script src/assets/js/submit-form.js posts JSON to site.json v3.submitForm.endpoint (desk Worker), which checks the
+    domain, sends a confirmation link and only then puts the request in the desk Inbox. Styles .sf-* in v3.css.
+    Owner rules: no word about rel attributes; prices on request; claims never get a paid fast track. -#}
+{%- set sf = submitForm -%}
+{%- set chev -%}<svg class="sf-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>{%- endset -%}
+{%- macro yn(name, label) -%}
+<div class="sf-chips" role="radiogroup" aria-label="{{ label }}">
+  <label class="sf-chip"><input type="radio" name="{{ name }}" value="yes">Yes</label>
+  <label class="sf-chip"><input type="radio" name="{{ name }}" value="add_on">Add-on</label>
+  <label class="sf-chip"><input type="radio" name="{{ name }}" value="no">No</label>
+</div>
+{%- endmacro -%}
+<main id="main" class="container sf">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li class="sep" aria-hidden="true">›</li><li><a href="/placement-options/">For providers</a></li><li class="sep" aria-hidden="true">›</li><li aria-current="page">Submit</li></ol></nav>
+  <h1 class="sf-h1">Claim your profile or add your company</h1>
+  <p class="sf-lede">About 10 minutes. We reply within {{ sf.response_hours }} hours.</p>
+
+  <noscript><p class="sf-note">This form needs JavaScript. You can also email <a href="mailto:support@beverified.org">support@beverified.org</a> from your company address.</p></noscript>
+
+  <form class="sf-form" id="sf" novalidate data-sf-endpoint="{{ site.v3.submitForm.endpoint }}" data-sf-sitekey="{{ site.v3.contactForm.turnstileSitekey }}">
+    <div class="sf-tabs" role="tablist" aria-label="Request type">
+      <button type="button" role="tab" class="sf-tab" id="sf-tab-claim" aria-selected="true" aria-controls="sf" data-sf-kind="claim">Claim a profile</button>
+      <button type="button" role="tab" class="sf-tab" id="sf-tab-add" aria-selected="false" aria-controls="sf" data-sf-kind="add">Add a new provider</button>
+    </div>
+
+    <section class="sf-sec" aria-labelledby="sf-s1">
+      <h2 class="sf-h2" id="sf-s1"><span data-sf-n>1</span>. Who you are</h2>
+      <div data-sf-only="claim" class="sf-stack">
+        <label class="sf-lb"><span>Which profile</span><input class="sf-in" name="provider" list="sf-providers" autocomplete="off" placeholder="Start typing your company name" required>
+          <span class="sf-hint" data-sf-profile-note></span>
+        </label>
+        <datalist id="sf-providers">{% for p in sfProviders %}<option value="{{ p.name }}"></option>{% endfor %}</datalist>
+        <label class="sf-lb"><span>What should we correct or add <span class="sf-op">(optional)</span></span><textarea class="sf-in" name="corrections" rows="3" placeholder="One fact per line, each with a link to where it is stated"></textarea>
+        </label>
+      </div>
+      <div data-sf-only="add" class="sf-stack" hidden>
+        <label class="sf-lb"><span>Company name</span><input class="sf-in" name="company" autocomplete="organization" required></label>
+        <label class="sf-lb"><span>Website</span><input class="sf-in" name="site" type="url" placeholder="https://" required></label>
+        <label class="sf-lb"><span>Logo <span class="sf-op">(optional)</span></span><input class="sf-in" name="logo" type="url" placeholder="Link to a logo file or your press kit"><span class="sf-hint">SVG, or PNG on a transparent background. A full logo with the name, not only the icon.</span></label>
+      </div>
+      <div class="sf-row">
+        <label class="sf-lb"><span>First name</span><input class="sf-in" name="first_name" autocomplete="given-name" required></label>
+        <label class="sf-lb"><span>Last name</span><input class="sf-in" name="last_name" autocomplete="family-name" required></label>
+      </div>
+      <label class="sf-lb"><span>Work email</span><input class="sf-in" name="email" type="email" autocomplete="email" required><span class="sf-hint" data-sf-email-hint>Must be on the provider's domain. We send a confirmation link.</span></label>
+      <label class="sf-lb"><span>Role</span><span class="sf-sw"><select class="sf-in" name="role" required><option value="">Choose one</option>{% for r in sf.roles %}<option>{{ r }}</option>{% endfor %}</select>{{ chev | safe }}</span></label>
+      <label class="sf-lb"><span>Job title</span><input class="sf-in" name="title" autocomplete="organization-title" placeholder="Head of Marketing" required></label>
+      <label class="sf-ck"><input type="checkbox" name="agency">I work for an agency on behalf of this provider</label>
+      <div class="sf-box sf-stack" data-sf-agency hidden>
+        <label class="sf-lb"><span>Agency name</span><input class="sf-in" name="agency_name"></label>
+        <label class="sf-lb"><span>Provider contact who confirms</span><input class="sf-in" name="agency_contact" type="email" placeholder="name@provider.com"><span class="sf-hint">We start after they confirm.</span></label>
+      </div>
+    </section>
+
+    <section class="sf-sec" aria-labelledby="sf-s2" data-sf-only="add" hidden>
+      <h2 class="sf-h2" id="sf-s2"><span data-sf-n>2</span>. The product</h2>
+      <label class="sf-lb"><span>Main category</span><span class="sf-sw"><select class="sf-in" name="main_category">{% for c in sf.categories %}<option value="{{ c.key }}">{{ c.name }}</option>{% endfor %}</select>{{ chev | safe }}</span></label>
+      <fieldset class="sf-fs">
+        <legend class="sf-legend">Other categories you sell in <span class="sf-op">(optional)</span></legend>
+        <div class="sf-chips">{% for c in sf.categories %}<label class="sf-chip" data-sf-other="{{ c.key }}"><input type="checkbox" name="other_categories" value="{{ c.key }}">{{ c.name }}</label>{% endfor %}</div>
+        <p class="sf-hint sf-mt8">Each one adds its own short set of questions in the next step.</p>
+      </fieldset>
+      <label class="sf-lb"><span>Deployment</span><span class="sf-sw"><select class="sf-in" name="deployment"><option value="cloud">Cloud</option><option value="on_prem">On-premises</option><option value="cloud_and_on_prem">Both</option></select>{{ chev | safe }}</span></label>
+      <p class="sf-sub">Optional details</p>
+      <label class="sf-lb"><span>Countries</span><input class="sf-in" name="countries" placeholder="All, or a list"></label>
+      <label class="sf-lb"><span>SDKs</span><input class="sf-in" name="sdks" placeholder="Web, iOS, Android"></label>
+      <div class="sf-row">
+        <label class="sf-lb"><span>Founded</span><input class="sf-in" name="founded" inputmode="numeric" placeholder="Year"></label>
+        <label class="sf-lb"><span>Headquarters</span><input class="sf-in" name="hq" placeholder="Country"></label>
+      </div>
+      <label class="sf-lb"><span>Legal entity and owner</span><input class="sf-in" name="legal" placeholder="Acme Ltd, owned by Acme Group"></label>
+      <label class="sf-lb"><span>Where customer data is hosted</span><input class="sf-in" name="hosting" placeholder="EU, UK, US"></label>
+      <div class="sf-row">
+        <label class="sf-lb"><span>Sub-processor list</span><input class="sf-in" name="subprocessors" type="url" placeholder="Link"></label>
+        <label class="sf-lb"><span>Status page</span><input class="sf-in" name="status_page" type="url" placeholder="Link"></label>
+      </div>
+    </section>
+
+    <section class="sf-sec" aria-labelledby="sf-s3">
+      <h2 class="sf-h2" id="sf-s3"><span data-sf-n>3</span>. <span data-sf-cat-title>Category</span> details</h2>
+      <p class="sf-hint sf-intro"><span data-sf-only="claim">Change only what is wrong in your current profile. </span>The questions our methodology scores for this category. Add the page where each answer is stated. We don't use vendor pass rates or accuracy figures.</p>
+      <p class="sf-hint" data-sf-pick>Pick your profile in step 1 to see the questions.</p>
+      {%- for c in sf.categories %}
+      <fieldset class="sf-cat" data-sf-cat="{{ c.key }}" hidden>
+        <legend class="sf-legend sf-catname">{{ c.name }}</legend>
+        {%- for q in c.questions %}
+        {%- set nm = c.key ~ "__" ~ q.key %}
+        <div class="sf-q">
+          <div class="sf-qlabel" id="{{ nm }}-l">{{ q.label }}{% if q.hint %}<span class="sf-hint">{{ q.hint }}</span>{% endif %}</div>
+          {%- if q.yn and q.text %}{{ yn(nm ~ "__status", q.label) }}{% endif %}
+          <div class="sf-row sf-row--q">
+            {%- if q.yn and not q.text %}{{ yn(nm ~ "__status", q.label) }}{% endif %}
+            {%- if q.text %}<input class="sf-in" name="{{ nm }}__value" aria-labelledby="{{ nm }}-l" placeholder="{{ q.text }}">{% endif %}
+            <input class="sf-in" name="{{ nm }}__source" type="url" aria-label="{{ q.label }}: where it is stated" placeholder="Where it is stated (link)">
+          </div>
+        </div>
+        {%- endfor %}
+      </fieldset>
+      {%- endfor %}
+    </section>
+
+    <section class="sf-sec" aria-labelledby="sf-s4">
+      <h2 class="sf-h2" id="sf-s4"><span data-sf-n>4</span>. Evidence <span class="sf-op">(optional)</span></h2>
+      <p class="sf-hint sf-intro">Shown as "Vendor says" until we check it.</p>
+      <div data-sf-certs class="sf-stack"></div>
+      <template id="sf-cert">
+        <div class="sf-box sf-stack sf-cert">
+          <div class="sf-row3">
+            <label class="sf-lb"><span>Certificate</span><span class="sf-sw"><select class="sf-in" data-sf-f="type">{% for t in sf.certificates %}<option>{{ t }}</option>{% endfor %}</select>{{ chev | safe }}</span></label>
+            <label class="sf-lb"><span>Issued by</span><input class="sf-in" data-sf-f="issuer"></label>
+            <label class="sf-lb"><span>Valid until</span><input class="sf-in" data-sf-f="until" placeholder="2027-08"></label>
+          </div>
+          <div class="sf-chips" role="radiogroup" aria-label="Where we can see it">
+            <label class="sf-chip"><input type="radio" data-sf-f="access" value="public" checked>Public link</label>
+            <label class="sf-chip"><input type="radio" data-sf-f="access" value="nda">Under NDA</label>
+            <label class="sf-chip"><input type="radio" data-sf-f="access" value="none">No document yet</label>
+          </div>
+          <input class="sf-in" data-sf-f="link" type="url" aria-label="Link to the certificate or the register entry" placeholder="Link to the certificate or the register entry">
+          <p class="sf-hint" data-sf-nda hidden>Give support@beverified.org access to your Trust Center. We don't publish the document. The profile says "Seen by BeVerified under NDA" with the date.</p>
+          <button type="button" class="sf-link sf-rm" data-sf-rm>Remove</button>
+        </div>
+      </template>
+      <button type="button" class="sf-link" data-sf-add-cert>+ Add a certificate</button>
+
+      <fieldset class="sf-fs sf-stack">
+        <legend class="sf-legend">Pricing</legend>
+        <label class="sf-lb"><span>Pricing page</span><input class="sf-in" name="pricing_page" type="url" placeholder="Link, if prices are public"></label>
+        <div class="sf-row">
+          <label class="sf-lb"><span>Price of one full check</span><input class="sf-in" name="price_full" placeholder="USD 1.20"><span class="sf-hint">Document, liveness and face match together.</span></label>
+          <label class="sf-lb"><span>Monthly minimum</span><input class="sf-in" name="price_minimum" placeholder="USD 0, or the amount"></label>
+        </div>
+        <div class="sf-row">
+          <label class="sf-lb"><span>Contract</span><span class="sf-sw"><select class="sf-in" name="contract"><option value="">Choose one</option><option value="none">No contract</option><option value="monthly">Monthly</option><option value="annual">Annual</option><option value="fixed_term">Fixed term</option></select>{{ chev | safe }}</span></label>
+          <label class="sf-lb"><span>AML screening price</span><input class="sf-in" name="price_aml" placeholder="Per search or per monitored person"></label>
+        </div>
+        <label class="sf-ck"><input type="checkbox" name="free_start">Free trial or free credits to start</label>
+        <label class="sf-ck"><input type="checkbox" name="prices_public">You may publish these prices</label>
+      </fieldset>
+      <label class="sf-lb"><span>API documentation</span><input class="sf-in" name="api_docs" type="url" placeholder="https://"></label>
+      <fieldset class="sf-fs sf-stack">
+        <legend class="sf-legend">Sandbox access</legend>
+        <p class="sf-hint">Please invite <b>support@beverified.org</b>. Our editors test the product there before we write about it.</p>
+        <div class="sf-chips" role="radiogroup" aria-label="Sandbox access">
+          <label class="sf-chip"><input type="radio" name="sandbox" value="invite" checked>We will send an invite</label>
+          <label class="sf-chip"><input type="radio" name="sandbox" value="self">Self-serve signup</label>
+          <label class="sf-chip"><input type="radio" name="sandbox" value="none">No sandbox</label>
+        </div>
+        <input class="sf-in" name="sandbox_link" type="url" aria-label="Signup link" placeholder="Signup link" hidden>
+        <label class="sf-ck"><input type="checkbox" name="screenshots">You may publish screenshots we take in the sandbox</label>
+      </fieldset>
+    </section>
+
+    <section class="sf-sec" aria-labelledby="sf-s5">
+      <h2 class="sf-h2" id="sf-s5"><span data-sf-n>5</span>. <span data-sf-last-title>Review timing</span></h2>
+      <fieldset class="sf-fs sf-opts" data-sf-only="add" hidden>
+        <legend class="sf-vh">Review timing</legend>
+        <label class="sf-opt"><input type="radio" name="timing" value="standard" checked><span><b>Standard queue</b><span class="sf-hint">Free. We give you a date.</span></span></label>
+        <label class="sf-opt"><input type="radio" name="timing" value="fast"><span><b>Fast-track, paid</b><span class="sf-hint">Live within {{ sf.fast_track_days }} working days after we have your materials. Same checks.</span></span></label>
+      </fieldset>
+      <fieldset class="sf-fs">
+        <legend class="sf-legend">Send me prices for</legend>
+        <label class="sf-ck"><input type="checkbox" name="want_placements"><span>Sponsored placements<span class="sf-hint">Labelled cards on rankings, the homepage, the provider finder and competitors' reviews.</span></span></label>
+        <label class="sf-ck"><input type="checkbox" name="want_link"><span>A link to our website<span class="sf-hint">From our review and the rankings we are in.</span></span></label>
+      </fieldset>
+      <label class="sf-lb"><span>Message <span class="sf-op">(optional)</span></span><textarea class="sf-in" name="message" rows="4"></textarea></label>
+      <label class="sf-hp" inert>Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="sf-ck"><input type="checkbox" name="consent" required><span>BeVerified may store these details to answer me. <a href="/privacy/#forms">Privacy policy</a></span></label>
+      <div class="sf-ts" data-sf-ts></div>
+      <p class="sf-err" role="alert" data-sf-err></p>
+      <div><button type="submit" class="btn btn--primary" data-sf-send>Send request</button></div>
+    </section>
+  </form>
+
+  <div class="sf-done" data-sf-done hidden tabindex="-1">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+    <h2 class="sf-h1 sf-h1--s">Check your inbox</h2>
+    <p>We sent a link to <b data-sf-done-email></b>. Open it to confirm the request. We reply within {{ sf.response_hours }} hours after that.</p>
+    <p class="sf-hint" data-sf-done-agency hidden>We also wrote to the provider contact you named. We start when both of you confirm.</p>
+  </div>
+  <script type="application/json" id="sf-data">{{ sfProviders | dump | safe }}</script>
+</main>
+<script src="{{ '/assets/js/submit-form.js' | assetVersion }}" defer></script>

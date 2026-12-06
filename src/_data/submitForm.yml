@@ -1,0 +1,139 @@
+# Provider submission page /placement-options/submit/ (owner approved the canvas
+# "BeVerified: provider submission page (Claim / Add), design", 2026-12-06).
+# Step 3 asks only what the category's methodology scores (docs/scoring-*.md, docs/data-schema.md).
+# Each question: key (the record field it fills, mostly capabilities{} keys), label, hint,
+# yn: true = Yes / Add-on / No, text: placeholder for a free-text answer. Every question also asks
+# "Where it is stated" (a link), because no fact ships without a source.
+# Never list OpenVASP as a protocol (CLAUDE.md rule); scripts/checks/terms.mjs checks this file too.
+
+response_hours: 48
+fast_track_days: 3
+
+roles: [Founder or C-level, Compliance, Product, Marketing, Sales or BD, Other]
+
+certificates: [ISO/IEC 27001, SOC 2 Type 2, SOC 2 Type 1, iBeta PAD Level 1, iBeta PAD Level 2, iBeta PAD Level 3, FIDO Face, UK DIATF, Kantara IAL2, ETSI TS 119 461, ACCS / ISO/IEC 27566-1, Other]
+
+# primary_category values in provider records -> category key below
+from_primary:
+  identity-verification: idv
+  cheap-kyc: idv
+  uk: idv
+  aml: aml
+  aml/banks: aml-banks
+  travel-rule: travel-rule
+  kyb: kyb
+  e-kyc: ekyc
+  liveness-detection: liveness
+  fraud-prevention: fraud
+  age-verification: age
+  know-your-agent: kya
+
+categories:
+  - key: idv
+    name: Identity Verification
+    questions:
+      - { key: "coverage", label: "Countries and document types", hint: "The count as you publish it.", text: "190 countries, 10,000 document types" }
+      - { key: "nfc", label: "NFC chip reading", hint: "Reads the chip in passports and ID cards.", yn: true }
+      - { key: "injection_detection", label: "Injection and deepfake detection", hint: "Stops virtual cameras, emulators and injected video.", yn: true }
+      - { key: "doc_forensics", label: "Document fraud checks", hint: "Tampering, templates, security features, screen or print recapture.", yn: true }
+      - { key: "manual_review", label: "Your own staff review unclear cases", hint: "Not review tools for the customer's team.", yn: true, text: "Hours and turnaround" }
+      - { key: "proof_of_address", label: "Proof of address", hint: "Document or data check.", yn: true }
+      - { key: "reverification", label: "Re-verification of returning users", hint: "At login, account recovery or a risky action.", yn: true }
+      - { key: "rivr", label: "DHS RIVR participation", hint: "Only if you can share your alias.", text: "Alias" }
+
+  - key: liveness
+    name: Liveness Detection
+    questions:
+      - { key: "pad", label: "Presentation attack test letter", hint: "Lab, level and the date of the tested version. A supplier's letter does not count for you.", text: "iBeta, Level 2, version 3.0, March 2026" }
+      - { key: "iad", label: "Injection attack test", hint: "A lab letter or the controls you document.", yn: true }
+      - { key: "liveness_mode", label: "Passive or active", hint: "Active means the user follows a challenge.", text: "Passive, active or both" }
+      - { key: "liveness_offer", label: "How you sell it", hint: "An SDK for the buyer's own flow or part of your platform.", text: "SDK, platform or both" }
+      - { key: "retention", label: "Biometric data retention and deletion", hint: "Documented periods and how deletion works.", yn: true }
+      - { key: "wcag", label: "Accessible capture flow", hint: "WCAG conformance of the selfie step.", yn: true }
+      - { key: "face_search", label: "Duplicate face search (1:N)", yn: true }
+      - { key: "priced_alone", label: "Liveness priced on its own", yn: true }
+
+  - key: aml
+    name: AML screening
+    questions:
+      - { key: "sanctions_pep", label: "Sanctions and PEP lists", hint: "Which lists, PEP levels, how often they update.", yn: true, text: "Lists and update frequency" }
+      - { key: "adverse_media", label: "Adverse media", hint: "Sources and languages.", yn: true }
+      - { key: "match_controls", label: "Match tuning", hint: "Fuzzy matching, thresholds, transliteration, whitelists.", yn: true }
+      - { key: "calibration", label: "Testing and audit documents", hint: "What you give customers for model validation and audits.", yn: true }
+      - { key: "ongoing_monitoring", label: "Ongoing monitoring of customers", yn: true }
+      - { key: "transfer_screening", label: "Payment or transfer screening", yn: true }
+      - { key: "case_management", label: "Case management and audit trail", yn: true }
+
+  - key: aml-banks
+    name: AML for banks
+    questions:
+      - { key: "transaction_monitoring", label: "Transaction monitoring typologies", hint: "Which scenarios ship out of the box.", yn: true, text: "Typologies" }
+      - { key: "tuning", label: "The bank tunes rules itself", hint: "Without a change request to you.", yn: true }
+      - { key: "validation", label: "Documents for examiners", hint: "Model validation and tuning records.", yn: true }
+      - { key: "implementation", label: "Core banking connectors and launch time", text: "Connectors, typical weeks to go live" }
+      - { key: "payment_screening", label: "Sanctions screening of payments", yn: true }
+      - { key: "named_fi_customers", label: "Banks or credit unions you can name", text: "Names or a link" }
+
+  - key: kyb
+    name: KYB
+    questions:
+      - { key: "kyb_registry", label: "Company registries you query", hint: "The count and how you count it.", yn: true, text: "Number of registries and jurisdictions" }
+      - { key: "kyb_ubo", label: "Beneficial owners (UBO)", yn: true }
+      - { key: "kyb_entity_screening", label: "Sanctions and adverse media on companies", yn: true }
+      - { key: "kyb_monitoring", label: "Ongoing company monitoring", yn: true }
+      - { key: "kyb_documents", label: "Official company documents", yn: true }
+      - { key: "kyb_website_check", label: "Merchant website check", hint: "For payment service providers.", yn: true }
+      - { key: "kyb_match_vmss", label: "MATCH or VMSS check", yn: true }
+
+  - key: ekyc
+    name: eKYC
+    questions:
+      - { key: "eid", label: "National or bank eID you accept", hint: "Scheme names. Say if an EU Digital Identity Wallet is live or a pilot.", yn: true, text: "Schemes and wallet status" }
+      - { key: "qes", label: "Qualified electronic signature in the flow", hint: "Name the QTSP.", yn: true, text: "QTSP name" }
+      - { key: "video_ident", label: "Live agent video identification", yn: true }
+      - { key: "nfc", label: "NFC chip reading", yn: true }
+      - { key: "biometric_engine", label: "Face and liveness engine", hint: "Your own or a named supplier.", text: "Own or supplier name" }
+      - { key: "risk_scoring", label: "Customer risk scoring", yn: true }
+      - { key: "audit_trail", label: "Audit trail of the CDD file", yn: true }
+
+  - key: fraud
+    name: Fraud Prevention
+    questions:
+      - { key: "fraud_types", label: "Fraud types you cover", hint: "Transactions, account takeover, scams, cheques, onboarding, mules.", text: "Types" }
+      - { key: "signals", label: "Signals", hint: "Behavioural biometrics, device, graph analytics, consortium data.", text: "Signals" }
+      - { key: "realtime_decisioning", label: "Real-time decisions", yn: true }
+      - { key: "rule_testing", label: "Testing rules before they go live", yn: true }
+      - { key: "explainability", label: "Reasons shown for each decision", yn: true }
+      - { key: "payee_verification", label: "Payee verification or instant payments", yn: true }
+      - { key: "named_fi_customers", label: "Banks or fintechs you can name", text: "Names or a link" }
+
+  - key: travel-rule
+    name: Travel Rule
+    questions:
+      - { key: "networks", label: "Protocols and networks you connect to", hint: "For example TRP, TRISA, Sygna Bridge, GTR, CODE, VerifyVASP.", text: "Names" }
+      - { key: "jurisdictions", label: "Jurisdictions you cover", hint: "Rules you map, such as the EU TFR or FinCEN.", text: "List or link" }
+      - { key: "discovery", label: "Counterparty VASP discovery", hint: "Finds who is on the other side of a transfer.", yn: true }
+      - { key: "unhosted", label: "Unhosted wallet checks", hint: "Ownership proof for self-hosted wallets.", yn: true }
+      - { key: "self_hosted", label: "Self-hosted option", hint: "Runs in the customer's own infrastructure.", yn: true }
+      - { key: "support", label: "Support terms", hint: "Hours, channels, response times.", text: "Hours and SLA" }
+
+  - key: age
+    name: Age Verification
+    questions:
+      - { key: "age_document", label: "ID document check", yn: true }
+      - { key: "age_facial_estimation", label: "Facial age estimation", yn: true }
+      - { key: "age_email_estimation", label: "Email-based estimation", yn: true }
+      - { key: "age_mobile_operator", label: "Mobile operator check", yn: true }
+      - { key: "age_credit_card", label: "Credit card check", yn: true }
+      - { key: "age_open_banking", label: "Open banking check", yn: true }
+      - { key: "age_digital_id", label: "Digital ID or reusable age token", yn: true }
+
+  - key: kya
+    name: Know Your Agent
+    questions:
+      - { key: "status", label: "Product status", hint: "We rank generally available products and open betas.", text: "GA, open beta or alpha" }
+      - { key: "detection", label: "Agent detection and recognition", yn: true }
+      - { key: "binding", label: "Binding an agent to a person or a business", yn: true }
+      - { key: "delegation", label: "Delegation and permission limits", yn: true }
+      - { key: "credentials", label: "Credential standards", hint: "Which standards agents present.", text: "Standards" }
+      - { key: "audit", label: "Audit log of agent actions", yn: true }
