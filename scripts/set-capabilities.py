@@ -17,6 +17,9 @@ batch.json:
 liveness{} (Liveness 1.1 inputs, docs/data-schema.md) is created when missing, just above
 category_scores (and its generated-block comments) or at the end of the file.
 
+Top-level keys starting with "_" are notes for the editor and are skipped (the desk export puts
+the submission, its status and the facts this script does not write under _from, _status, _review).
+
 A key given in full replaces the existing key. A key given with "merge": true keeps the
 existing fields and adds or overwrites only the fields given. "@n" in any *source field
 means the n-th new source of this batch (1-based); plain numbers are existing sources.
@@ -87,6 +90,8 @@ def main():
     batch = json.load(open(sys.argv[1]))
     dry = "--dry" in sys.argv
     for slug, spec in batch.items():
+        if slug.startswith("_"):  # notes such as _from, _status, _review (desk export) or _backlog are for the editor
+            continue
         path = f"src/_data/providers/{slug}.yml"
         text = open(path).read()
         rec = yaml.safe_load(text)
