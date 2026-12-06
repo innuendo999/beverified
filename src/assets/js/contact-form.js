@@ -8,7 +8,7 @@
   var done = d.querySelector('[data-cf-done]'), tsBox = d.querySelector('[data-cf-turnstile]');
   var provider = '', widget = null, token = '';
   var TEXT = {
-    claim: ['Claim your profile', 'Tell us what to correct and link the source. We reply from support@beverified.org.', 'What should change, with a link to the source'],
+    claim: ['Correct a fact', 'Tell us what to correct and link the source. We reply from support@beverified.org.', 'What should change, with a link to the source'],
     placement: ['Sponsored placement', 'Tell us the slot, the pages and the dates. Payment never changes scores or ranking order.', 'Which slot, which pages, which dates']
   };
   function topic(t) {
@@ -16,11 +16,12 @@
     d.querySelector('#cf-title').textContent = x[0];
     d.querySelector('[data-cf-lede]').textContent = x[1];
     f.message.placeholder = x[2];
+    var full = d.querySelector('[data-cf-full]'); if (full) full.hidden = t === 'placement';
   }
   function turnstile() {
     if (widget !== null || !tsBox) return;
     var render = function () {
-      widget = window.turnstile.render(tsBox, { sitekey: d.dataset.cfSitekey, size: 'flexible', callback: function (t) { token = t; }, 'expired-callback': function () { token = ''; } });
+      widget = window.turnstile.render(tsBox, { sitekey: d.dataset.cfSitekey, size: 'flexible', theme: 'light', language: 'en', callback: function (t) { token = t; }, 'expired-callback': function () { token = ''; } });
     };
     if (window.turnstile) return render();
     window.bvTsReady = render;
@@ -48,7 +49,7 @@
   f.addEventListener('change', function (e) { if (e.target.name === 'topic') topic(e.target.value); });
   f.addEventListener('submit', function (e) {
     e.preventDefault(); err.textContent = '';
-    if (!f.checkValidity()) { err.textContent = 'Please fill in every field and tick the box.'; f.reportValidity(); return; }
+    if (!f.checkValidity()) { err.textContent = 'Please fill in every field and tick the box.'; var bad = f.querySelector(':invalid'); if (bad) bad.focus(); return; }
     if (!token) { err.textContent = 'Please wait for the spam check to finish.'; return; }
     send.disabled = true; send.textContent = 'Sending…';
     var body = {

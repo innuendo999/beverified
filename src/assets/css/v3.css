@@ -3534,3 +3534,18 @@ textarea.sf-in { resize: vertical; }
   .sf-in { font-size: 16px; }
 }
 .sf-row--q { align-items: center; }
+
+/* Forms polish (owner review 2026-12-06): the short dialog matches the submission page (filled fields, hover, accent selection) */
+.cf__full { margin: -8px 0 16px; font-size: 14px; color: var(--muted); }
+.cf input[type=checkbox], .cf input[type=radio] { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; flex: none; cursor: pointer; }
+.cf__topic label { cursor: pointer; transition: border-color .12s, background .12s; }
+.cf__topic label:hover { border-color: var(--faint); background: var(--surface-soft); }
+.cf__topic label:has(input:checked) { border-color: var(--accent); background: #F2F6FE; box-shadow: inset 0 0 0 1px var(--accent); }
+.cf__grid label { font-weight: 500; color: var(--ink); font-size: 14px; }
+.cf__grid input, .cf__grid textarea { background: var(--surface-soft); border-color: var(--line); transition: background .12s, border-color .12s, box-shadow .12s; }
+.cf__grid input:hover, .cf__grid textarea:hover { background: var(--surface-sunk); border-color: var(--faint); }
+.cf__grid input:focus, .cf__grid textarea:focus { outline: none; background: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(31, 79, 216, .2); }
+.cf__grid input::placeholder, .cf__grid textarea::placeholder { color: #6E7A91; }
+.cf__consent { align-items: flex-start; cursor: pointer; }
+.cf__consent input { margin-top: 1px; }
+.rv6-claim { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
