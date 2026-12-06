@@ -67,6 +67,22 @@ export default function (eleventyConfig) {
     });
   });
 
+  // One link per external URL per page (owner, 2026-12-06): the first link stays, later links to the
+  // same URL render as plain text. Sponsored placements (data-ad), icon-only links and
+  // per-row evidence links in tools (data-keep-link: crypto checklist, fraud AI matrix) are never touched. Runs after vendor-nofollow.
+  eleventyConfig.addTransform("external-dedupe", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    const seen = new Set();
+    return content.replace(/<a\b([^>]*?)\bhref="(https?:\/\/[^"]+)"([^>]*)>([\s\S]*?)<\/a>/g, (tag, pre, href, post, inner) => {
+      if (/\sdata-keep-link\b/.test(pre + post)) return tag.replace(/\sdata-keep-link\b(="")?/, ""); // build-only marker
+      if (/^https?:\/\/(www\.)?beverified\.org/i.test(href) || /\sdata-ad(\s|=|$)/.test(pre + post)) return tag;
+      const key = href.replace(/#.*$/, "");
+      if (!seen.has(key)) { seen.add(key); return tag; }
+      if (!inner.replace(/<[^>]*>/g, "").trim()) return tag; // icon-only link (footer LinkedIn): no text to fall back to
+      return `<span class="xlink-dup">${inner}</span>`;
+    });
+  });
+
   // ---- Articles (src/guide, src/news, src/publications). Spec: docs/article-spec.md ----
   eleventyConfig.amendLibrary("md", (md) => {
     md.core.ruler.push("heading_ids", (state) => {
