@@ -361,6 +361,7 @@
         <a href="/about/#awards"><b>How awards work</b><span>Top 3 of each ranking, from the score order, never sold</span></a>
         <a href="{{ site.v3.disclosureHref }}"><b>How we make money</b><span>Commissions and labelled sponsor slots; neither moves a score</span></a>
       </div>
+      <p class="rv6-claim">Work at {{ p.name }}? <a href="/placement-options/submit/?provider={{ p.slug }}">Claim this profile</a> to correct a fact or add evidence.</p>
       {%- if p.changes and p.changes.length %}
       <div class="rv6-changes"><b>What changed</b><ul>{% for c in p.changes %}<li><span class="num">{{ c.date | displayDate }}</span> {{ c.text }}</li>{% endfor %}</ul></div>
       {%- endif %}

@@ -84,7 +84,7 @@
     if (widget !== null) return;
     widget = 0;
     var tsBox = $('[data-sf-ts]');
-    var render = function () { widget = window.turnstile.render(tsBox, { sitekey: f.dataset.sfSitekey, size: 'flexible', callback: function (t) { token = t; }, 'expired-callback': function () { token = ''; } }); };
+    var render = function () { widget = window.turnstile.render(tsBox, { sitekey: f.dataset.sfSitekey, size: 'flexible', theme: 'light', language: 'en', callback: function (t) { token = t; }, 'expired-callback': function () { token = ''; } }); };
     if (window.turnstile) return render();
     window.bvSfReady = render;
     var s = document.createElement('script');
@@ -164,6 +164,11 @@
         if (window.turnstile && widget) { window.turnstile.reset(widget); token = ''; }
       });
   });
+
+  // ?provider=<slug> from the "Claim this profile" link on a review
+  var pre = (location.search.match(/[?&]provider=([a-z0-9-]+)/) || [])[1];
+  var hit = pre && providers.filter(function (p) { return p.slug === pre; })[0];
+  if (hit) { f.provider.value = hit.name; f.provider.dispatchEvent(new Event('input')); }
 
   refresh();
 })();
