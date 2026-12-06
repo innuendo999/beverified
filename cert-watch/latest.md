@@ -1,4 +1,4 @@
-# Certification watch, 2026-12-05
+# Certification watch, 2026-12-06
 
 ## Sources
 
@@ -21,15 +21,12 @@ None.
 
 None.
 
-## To check against the record (7)
+## To check against the record (4)
 
 - incode: Disclosed RIVR alias no longer found on the results page (normalised "pada4"): https://mdtf.org/rivr/Results
 - paravision: Disclosed RIVR alias no longer found on the results page (normalised "padp9"): https://mdtf.org/rivr/Results
 - paravision: Disclosed RIVR alias no longer found on the results page (normalised "mtds12"): https://mdtf.org/rivr/Results
 - shufti-pro: Disclosed RIVR alias no longer found on the results page (normalised "mtds15"): https://mdtf.org/rivr/Results
-- codevasp: bixelab: "Key question remains as UK code for DVS data sharing takes effect" (https://www.biometricupdate.com/companies/bixelab). Open the lab letter before changing the record.
-- codevasp: ingenium: "Key question remains as UK code for DVS data sharing takes effect" (https://www.biometricupdate.com/tag/ingenium-biometrics). Open the lab letter before changing the record.
-- codevasp: iad: "Key question remains as UK code for DVS data sharing takes effect" (https://www.biometricupdate.com/tag/iad-certification). Open the lab letter before changing the record.
 
 ## Ending within 60 days or already ended (0)
 
