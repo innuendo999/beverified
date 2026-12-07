@@ -1,4 +1,4 @@
-# Price watch 2026-12-06
+# Price watch 2026-12-07
 
 31 of 37 pricing pages read.
 
@@ -28,7 +28,8 @@ Each line is a price in our record that the vendor page no longer shows. Open th
 
 Figures added to or removed from a page since the previous read. Often a new plan or a price change; sometimes a banner or currency switch.
 
-- Didit: added $20, $40, $41, $42, $58, $61, $63, $64, $70, $77, $80, $8, $97, $98; removed $15, $23, $24, $21, $4, $50, $57, $59, $60, $74, $71, $72, $76, $79, $87, $91, $92, $89. https://didit.me/pricing
+- Didit: added $19, $23, $24, $4, $50, $59, $60, $62, $68, $76, $73, $74, $89, $93; removed $18, $20, $40, $41, $42, $61, $63, $64, $66, $70, $77, $80, $97, $98. https://didit.me/pricing
+- GBG: added £500000; removed none. https://www.loqate.com/en-gb/pricing/
 
 ## Pages we could not read
 
