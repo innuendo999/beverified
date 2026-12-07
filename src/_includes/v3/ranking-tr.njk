@@ -64,7 +64,7 @@
           <td class="trk-nets">{{ nets(e) }}</td>
           <td>{{ e.tr.deploy }}</td>
           <td>{{ e.price or "Not published" }}</td>
-          <td class="trk-links"><a href="/providers/{{ e.q.slug }}/">Review</a>{% if e.r.site_link and e.q.link.url %}<span aria-hidden="true"> · </span><a href="{{ e.q.link.url }}" rel="{{ e.q.link | outRel }}" target="_blank">Visit website <span aria-hidden="true">↗</span></a>{% endif %}</td>
+          <td class="trk-links"><a href="/providers/{{ e.q.slug }}/">Review</a>{% if e.r.site_link and e.q.link.url %}<span aria-hidden="true"> · </span><a href="{{ e.q.link.url }}" rel="{{ e.q.link | outRel }}" target="_blank" data-keep-link>Visit website <span aria-hidden="true">↗</span></a>{% endif %}</td>
         </tr>
       {%- endif %}{% endfor %}
       {%- if rankSponsor %}{% set sp = rankSponsor %}
