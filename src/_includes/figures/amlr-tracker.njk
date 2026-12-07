@@ -1,0 +1,64 @@
+{#- AMLA standards tracker (owner, 2026-12-06). Data: src/_data/amlr.yml via amlrView.js.
+Without JS: every AMLA instrument shows with its status, and the date line shows the application date.
+With JS: days left, next deadline, closed consultations and the "today" line in the key dates are
+recounted in the reader's browser; buyer / all filter. Nothing is stored. Sources sit in amlr.yml per item; the page links
+AMLA's two list pages and its work plan once, under the tracker (owner, 2026-12-07: fewer outbound links, no CSV).
+No blank lines inside the markup: markdown would end the HTML block there. -#}
+{%- set am = amlrView -%}
+{%- macro mark(st) -%}<svg class="amt__mark amt__mark--{{ st.key }}" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" class="amt__ring"/>{% if st.step %}<circle cx="10" cy="10" r="4" class="amt__fill" pathLength="100" stroke-dasharray="{{ (100 * st.step / st.steps) | round }} 100" transform="rotate(-90 10 10)"/>{% endif %}</svg>{%- endmacro -%}
+<div class="amt" data-amt role="region" aria-label="AMLA standards tracker" data-applies="{{ am.appliesIso }}" data-applies-label="{{ am.appliesLabel }}" data-events="{{ am.eventsJson | escape }}">
+<div class="amt__bar">
+<p class="amt__when"><strong data-amt-when>AMLR applies {{ am.appliesLabel }}</strong><span class="visually-hidden" data-amt-sep>, </span><span class="amt__days" data-amt-days></span></p>
+{%- if am.next %}<p class="amt__next" data-amt-next><span class="amt__nl">Next deadline:</span> <span data-amt-next-text>{{ am.next.event }}, {{ am.next.label }}</span></p>{% endif %}
+<div class="amt__ctl" data-amt-ctl hidden><fieldset class="amt__f"><legend class="visually-hidden">Instruments to show</legend><div class="amt__tabs"><label><input type="radio" name="amt-scope" value="buyer" checked><span>For KYC and screening buyers ({{ am.buyerCount }})</span></label><label><input type="radio" name="amt-scope" value="all"><span>All AMLA instruments ({{ am.instruments | length }})</span></label></div></fieldset></div>
+<p class="visually-hidden" role="status" data-amt-live></p>
+</div>
+<ul class="amt__legend" aria-label="Status key"><li>{{ mark({ key: 'planned', step: 0, steps: 4 }) }}No draft yet</li><li>{{ mark({ key: 'open', step: 1, steps: 4 }) }}Consultation</li><li>{{ mark({ key: 'final', step: 2, steps: 4 }) }}Final at AMLA</li><li>{{ mark({ key: 'adopted', step: 3, steps: 4 }) }}Adopted by the Commission</li><li>{{ mark({ key: 'applies', step: 4, steps: 4 }) }}Applies</li></ul>
+<ol class="amt__list">{% for t in am.instruments %}<li id="{{ t.anchor }}" class="amt__item amt__item--{{ t.status.key }}" data-amt-item data-buyer="{{ 'yes' if t.buyer else 'no' }}"{% if t.status.closeIso %} data-close="{{ t.status.closeIso }}" data-closed-text="{{ t.status.closedText }}"{% endif %}><p class="amt__head"><span class="amt__type">{{ t.type }}</span><a class="amt__basis" href="#{{ t.anchor }}">{{ t.basis }}</a><span class="amt__area">{{ t.areaLabel }}</span></p><p class="amt__title">{{ t.title }}</p><p class="amt__status">{{ mark(t.status) }}<span data-amt-status>{{ t.status.text }}</span></p>{% if t.vendor %}<p class="amt__vendor"><span>For your KYC vendor:</span> {{ t.vendor }}</p>{% endif %}<p class="amt__meta">{% if t.consultationLabel %}<span>Consultation: {{ t.consultationLabel }}</span>{% endif %}{% if t.applies_rule %}<span>Applies: {{ t.applies_rule }}</span>{% endif %}</p></li>{% endfor %}</ol>
+<p class="amt__note">{{ am.instruments | length }} instruments from AMLA's <a href="https://www.amla.europa.eu/policy/regulatory-instruments_en" data-keep-link>list of regulatory instruments</a>, its <a href="https://www.amla.europa.eu/policy/public-consultations_en" data-keep-link>list of consultations</a> and its <a href="https://www.amla.europa.eu/document/download/5ac4c728-9b4e-4416-b469-030f3fe32ce2_en" data-keep-link>work plan</a>, checked on {{ am.checkedLabel }}. RTS and ITS are regulatory and implementing technical standards, GL are guidelines. AMLR is Regulation (EU) 2024/1624, AMLAR the AMLA Regulation (EU) 2024/1620, AMLD the AML Directive (EU) 2024/1640. Not legal advice.</p>
+</div>
+<script>
+(function () {
+  var root = document.querySelector("[data-amt]");
+  if (!root) return;
+  var DAY = 864e5, today = new Date(); today.setHours(0, 0, 0, 0);
+  var day = function (s) { return new Date(s + "T00:00:00"); };
+  var long = function (d) { return d.getDate() + " " + ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][d.getMonth()] + " " + d.getFullYear(); };
+  var applies = day(root.dataset.applies), left = Math.round((applies - today) / DAY);
+  var when = root.querySelector("[data-amt-when]"), days = root.querySelector("[data-amt-days]");
+  if (left > 0) days.textContent = left + (left === 1 ? " day left" : " days left");
+  else root.querySelector("[data-amt-sep]").remove();
+  if (left === 0) when.textContent = "AMLR applies from today, " + root.dataset.appliesLabel;
+  if (left < 0) when.textContent = "AMLR has applied since " + root.dataset.appliesLabel;
+  var ev = []; try { ev = JSON.parse(root.dataset.events || "[]"); } catch (e) {}
+  var nx = ev.filter(function (e) { return day(e.d) > today; })[0];
+  var nt = root.querySelector("[data-amt-next-text]");
+  if (nt && nx) { var n = Math.round((day(nx.d) - today) / DAY); nt.textContent = nx.t + ", " + nx.l + " (in " + n + (n === 1 ? " day)" : " days)"); }
+  else if (nt) root.querySelector("[data-amt-next]").hidden = true;
+  var items = [].slice.call(root.querySelectorAll("[data-amt-item]"));
+  items.forEach(function (li) {
+    if (!li.dataset.close || day(li.dataset.close) >= today) return;
+    li.querySelector("[data-amt-status]").textContent = li.dataset.closedText;
+    li.classList.remove("amt__item--open"); li.classList.add("amt__item--closed");
+  });
+  function moveToday() {
+    var tl = document.querySelector("[data-amlr-tl]");
+    if (!tl) return;
+    var now = tl.querySelector("[data-amlr-now]"), rows = [].slice.call(tl.querySelectorAll("li[data-date]"));
+    var after = rows.filter(function (li) { return day(li.dataset.date) > today; })[0];
+    rows.forEach(function (li) { li.classList.toggle("is-done", day(li.dataset.date) <= today); });
+    if (now) { now.querySelector("span").textContent = "Today, " + long(today); if (after) tl.querySelector("ol").insertBefore(now, after); else tl.querySelector("ol").appendChild(now); }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", moveToday); else moveToday();
+  var live = root.querySelector("[data-amt-live]");
+  root.querySelector("[data-amt-ctl]").hidden = false;
+  var scope = "buyer";
+  function apply(say) {
+    var shown = 0;
+    items.forEach(function (li) { li.hidden = scope === "buyer" && li.dataset.buyer !== "yes"; if (!li.hidden) shown++; });
+    if (say) live.textContent = "Showing " + shown + " of " + items.length + " instruments";
+  }
+  root.addEventListener("change", function (e) { if (e.target.name === "amt-scope") { scope = e.target.value; apply(true); } });
+  apply(false);
+})();
+</script>
