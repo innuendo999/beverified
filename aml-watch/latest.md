@@ -1,6 +1,6 @@
-# AML watch 2026-12-06
+# AML watch 2026-12-07
 
-49 of 61 pages read for 10 providers in the AML ranking.
+50 of 61 pages read for 10 providers in the AML ranking.
 
 ## Record claims the cited page no longer supports
 
@@ -39,7 +39,6 @@ A term is not a point. Read the passage on the page; change the record only if i
 - **Strise** (strise) `capabilities.case_management.four_eyes`: "for review Each time an assessment is sent to reviewers for four-eyes sign-off, including a resubmission after changes were reque"
 - **KYCAID** (kycaid) `capabilities.transliteration`: "ag inside <head> : < script src = "https://forms.kycaid.com/scripts/iframe-resizer.min.js" ></ script > Initialise the resizer."
 - **KYC360** (kyc360) `capabilities.list_coverage`: lists named on a watched page but not in the record: uk
-- **KYC Hub** (kychub) `capabilities.list_coverage`: lists named on a watched page but not in the record: eu, ofac, uk, un
 - **KYC Hub** (kychub) `capabilities.transliteration`: "xt action. FP Resolver Proposes clears for name mismatches, transliterations and weak matches against your SOP, for an analyst t"
 - **KYC Hub** (kychub) `capabilities.calibration_docs`: "nd adverse media in 100+ languages. You can configure match thresholds, fuzzy logic and rescreen cadences per segment. Alerts rou"
 
@@ -53,7 +52,6 @@ None (or first run).
 Check these by hand (browser) or ask the owner for a screenshot.
 
 - ComplyAdvantage (complyadvantage-766450): fetch: HTTP 404; curl: curl: (22) The requested URL returned error: 404. https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/441197968824603
-- Sumsub (sumsub-8c0c72): fetch: HTTP 404; curl: curl: (22) The requested URL returned error: 404. https://docs.sumsub.com/docs/aml-transaction-monitoring-watchlist-screening-features
 - Castellum.AI (castellum-ai-f71daf): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://support.castellum.ai/hc/en-us/articles/32906410850580-Will-we-get-a-notice-if-the-screened-party-generates-an-alert
 - Castellum.AI (castellum-ai-5175b9): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://support.castellum.ai/hc/en-us/articles/37891509248788-Delta-Screening-vs-Real-Time-Monitoring
 - Castellum.AI (castellum-ai-a9ce30): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://support.castellum.ai/hc/en-us/articles/4414202083476-Using-Batch-Screen
