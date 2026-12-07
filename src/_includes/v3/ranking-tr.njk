@@ -1,0 +1,198 @@
+{#- Travel Rule ranking layout (category file `layout: tr`; owner approved the design canvas "BeVerified: Travel Rule ranking
+    page, redesign for Travel Rule 1.0 (proposal)", 2026-12-07). First screen = the top 3 as cards with logos; then every
+    ranked provider in one table (Compare by switches the score column to one criterion, ranks never move); the reach
+    check (which providers reach the networks your counterparties use, counted, not all-or-nothing); pros and cons;
+    pilot checks; reviewed but not ranked. Data: entries[].tr from src/_lib/ranking-tr.js, trTools and rankSponsor from
+    src/categories.11tydata.js. Without JavaScript the table, the cards and the lists render in rank order; the tools
+    stay hidden. -#}
+{%- macro brand(e, size) -%}
+{%- set wm = e.tr.wmL if size == "L" else e.tr.wmS -%}
+<span class="trk-brand trk-brand--{{ size }}">{% if wm %}<img src="{{ wm.src }}" width="{{ wm.w }}" height="{{ wm.h }}" alt=""{% if wm.icon %} class="trk-brand__icon"{% endif %}>{% endif %}<span class="trk-brand__name{% if wm and not wm.icon %} visually-hidden{% endif %}">{{ e.r.name }}</span></span>
+{%- endmacro -%}
+{%- macro nets(e) -%}
+{%- if e.tr.ok.length %}<span class="trk-ok"><span aria-hidden="true">✓ </span><span class="visually-hidden">Confirmed: </span>{{ e.tr.ok | join(", ") }}</span>{% endif %}{% if e.tr.ok.length and e.tr.st.length %}, {% endif %}{{ e.tr.st | join(", ") }}{% if not e.tr.ok.length and not e.tr.st.length %}None found{% endif %}
+{%- endmacro -%}
+{%- set noun = c.list_noun or "providers" %}
+
+<section class="trk-top" aria-labelledby="top3-h">
+  <h2 id="top3-h" class="visually-hidden">Top 3 {{ noun }}</h2>
+  <ol class="trk-top__grid list-none p-0">
+  {%- for e in entries %}{% if e.rank <= 3 and e.q %}
+    <li class="trk-card{% if e.rank == 1 %} trk-card--first{% endif %}">
+      <div class="trk-card__head">{{ brand(e, "L") }}<span class="trk-card__rank">#{{ e.rank }}</span></div>
+      {%- if e.r.award %}{% if e.rank == 1 %}<a class="trk-card__award" href="/about/#awards">{{ e.r.award }}</a>{% else %}<span class="trk-card__award">{{ e.r.award }}</span>{% endif %}{% endif %}
+      <p class="trk-card__score" role="img" aria-label="{{ c.score_label }} {{ e.score | score1 }} out of 5"><strong>{{ e.score | score1 }}</strong><span>/ 5 {{ c.score_label }}</span></p>
+      {%- if e.r.tagline %}<p class="trk-card__why">{{ e.r.tagline }}</p>{% endif %}
+      <dl class="trk-card__facts">
+        <div><dt>Networks</dt><dd>{{ nets(e) }}</dd></div>
+        <div><dt>Deployment</dt><dd>{{ e.tr.deploy }}</dd></div>
+        <div><dt>Price</dt><dd>{{ e.price or "Not published" }}</dd></div>
+      </dl>
+      <div class="trk-card__cta">
+        <a class="btn {% if e.rank == 1 %}btn--primary{% else %}btn--secondary{% endif %}" href="/providers/{{ e.q.slug }}/">Read review</a>
+        {%- if e.r.site_link and e.q.link.url %}<a class="btn btn--primary" href="{{ e.q.link.url }}" rel="{{ e.q.link | outRel }}" target="_blank">Visit website <span aria-hidden="true">↗</span></a>{% endif %}
+      </div>
+      {%- if e.r.site_link and (e.q.link.type == "paid" or e.q.link.type == "affiliate") and e.q.link.label != false %}<span class="paid-note">Sponsored link</span>{% endif %}
+    </li>
+  {%- endif %}{% endfor %}
+  </ol>
+  <p class="trk-note">{% if c.top3_note %}{{ c.top3_note }} {% endif %}<a href="#list">See all {{ entries.length }} providers</a></p>
+</section>
+
+<section id="list" class="trk-list" aria-labelledby="list-h">
+  <div class="trk-list__head">
+    <h2 id="list-h" class="h-section m-0">All {{ entries.length }} {{ noun }}, ranked</h2>
+    <label class="trk-sort" data-trk-sortbox hidden>Compare by
+      <select data-trk-sort>
+        <option value="score">{{ c.score_label }}</option>
+        {%- for n in trTools.criteria %}<option value="{{ loop.index0 }}">{{ n }}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+  <p class="trk-sortline" data-trk-sortline aria-live="polite" hidden>Ranked by {{ c.score_label }}. Choose a criterion to see each provider's score on it; the ranks stay the same.</p>
+  {%- if hasPaidLink %}<p class="disclosure-line">{{ site.v3.disclosure }} <a href="{{ site.v3.disclosureHref }}">How we make money →</a></p>{% endif %}
+  <div class="trk-table">
+    <table>
+      <caption>{{ c.breadcrumb_label }} in rank order. ✓ = connection confirmed by the network or protocol itself.{% if top3Checked %} Prices checked {{ top3Checked }}.{% endif %}</caption>
+      <thead><tr><th scope="col">#</th><th scope="col">Provider</th><th scope="col" data-trk-head>{{ c.score_label }}</th><th scope="col">Networks</th><th scope="col">Deployment</th><th scope="col">Price</th><th scope="col"><span class="visually-hidden">Links</span></th></tr></thead>
+      <tbody>
+      {%- for e in entries %}{% if e.q %}
+        <tr id="rank-{{ e.rank }}" data-trk-row="{{ e.rank }}">
+          <td class="num trk-rank">{{ e.rank | pad2 }}</td>
+          <th scope="row">{{ brand(e, "S") }}{% if e.r.award %}<span class="trk-award">{{ e.r.award }}</span>{% endif %}</th>
+          <td class="num trk-score" data-trk-cell data-trk-score="{{ e.score | score1 }}"{% for v in e.tr.crit %} data-trk-c{{ loop.index0 }}="{{ v | score1 }}"{% endfor %}><strong>{{ e.score | score1 }}</strong></td>
+          <td class="trk-nets">{{ nets(e) }}</td>
+          <td>{{ e.tr.deploy }}</td>
+          <td>{{ e.price or "Not published" }}</td>
+          <td class="trk-links"><a href="/providers/{{ e.q.slug }}/">Review</a>{% if e.r.site_link and e.q.link.url %}<span aria-hidden="true"> · </span><a href="{{ e.q.link.url }}" rel="{{ e.q.link | outRel }}" target="_blank">Visit website <span aria-hidden="true">↗</span></a>{% endif %}</td>
+        </tr>
+      {%- endif %}{% endfor %}
+      {%- if rankSponsor %}{% set sp = rankSponsor %}
+        <tr class="trk-sponsor">
+          <td colspan="2"><strong>Sponsored</strong></td>
+          <td colspan="4">{{ sp.provider.name }}, {% if sp.outside %}#{{ sp.rank }} in this ranking, below the top {{ entries.length }} we list{% else %}#{{ sp.rank }} in this ranking{% endif %}{% if sp.score != null %}, {{ c.score_label }} {{ sp.score | score1 }}{% endif %}{% if sp.entry.tagline %}. {{ sp.entry.tagline }}{% endif %} <span class="c-muted">Paid placement; it doesn't change scores or ranks. <a href="{{ site.v3.methodologyHref }}#advertising">Advertising policy</a></span></td>
+          <td class="trk-links"><a href="{{ sp.provider.link.url }}" data-ad target="_blank">Visit website <span aria-hidden="true">↗</span></a></td>
+        </tr>
+      {%- endif %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{%- if trTools.picker.length %}
+<section class="trk-reach" aria-labelledby="reach-h" data-trk-reach hidden>
+  <h2 id="reach-h" class="h-section m-0">Which providers reach your counterparties?</h2>
+  <p>Pick every network your main counterparties use. We show which providers reach the most of them, and which ones each provider misses.</p>
+  <div class="trk-reach__opts">{% for n in trTools.picker %}<button type="button" class="trk-opt" aria-pressed="false" data-trk-net="{{ n.name }}">{{ n.name }}</button>{% endfor %}</div>
+  <p class="trk-reach__line" data-trk-line aria-live="polite">Nothing picked yet.</p>
+  <div class="trk-table" data-trk-result hidden>
+    <table>
+      <caption>Providers by how many of your networks they reach, then by rank. ✓ = confirmed by the network; plain = stated by the vendor.</caption>
+      <thead><tr><th scope="col">Provider</th><th scope="col">Reaches</th><th scope="col">Your networks</th><th scope="col">Rank</th></tr></thead>
+      <tbody data-trk-rows></tbody>
+    </table>
+  </div>
+  <p class="trk-note" data-trk-result hidden>Providers that reach none of your networks are left out of this list. Confirm every link in a pilot before you sign.</p>
+</section>
+<script type="application/json" id="trk-data">{{ entries | trReachData | dump | safe }}</script>
+{%- endif %}
+
+<section class="trk-pc" aria-labelledby="pc-h">
+  <h2 id="pc-h" class="h-section">Pros and cons of each provider</h2>
+  {%- for e in entries %}{% if e.q %}
+  <details class="trk-pc__item"{% if e.rank == 1 %} open{% endif %}>
+    <summary><span class="num trk-rank">{{ e.rank | pad2 }}</span>{{ brand(e, "S") }}<span class="trk-pc__tag">{{ e.r.tagline }}</span><span class="num trk-pc__score">{{ e.score | score1 }}</span></summary>
+    <div class="trk-pc__body">
+      <div><h3>Pros</h3><ul>{% for t in e.r.pros %}<li>{{ t }}</li>{% endfor %}</ul></div>
+      <div><h3>Cons</h3><ul>{% for t in e.r.cons %}<li>{{ t }}</li>{% endfor %}</ul></div>
+    </div>
+    <p class="trk-pc__more"><a href="/providers/{{ e.q.slug }}/">Read the {{ e.r.name }} review →</a></p>
+  </details>
+  {%- endif %}{% endfor %}
+</section>
+
+{%- if c.pilot_checks or trTools.notRanked.length %}
+<div class="trk-after">
+  {%- if c.pilot_checks %}
+  <section aria-labelledby="pilot-h">
+    <h2 id="pilot-h" class="trk-h3">Before you sign, test this in a pilot</h2>
+    <ol>{% for t in c.pilot_checks %}<li>{{ t }}</li>{% endfor %}</ol>
+  </section>
+  {%- endif %}
+  {%- if trTools.notRanked.length %}
+  <section aria-labelledby="nr-h">
+    <h2 id="nr-h" class="trk-h3">Reviewed but not ranked</h2>
+    {%- for x in trTools.notRanked %}<p><a href="/providers/{{ x.q.slug }}/">{{ x.q.name }}</a>: {{ x.reason }}</p>{% endfor %}
+    <p class="c-muted fs-14">A provider that doesn't meet the entry rule is left out, not scored low.</p>
+  </section>
+  {%- endif %}
+</div>
+{%- endif %}
+
+<script>
+(function () {
+  var table = document.querySelector(".trk-list");
+  if (!table) return;
+  // Compare by: switch the score column to one criterion; rows keep their rank order.
+  var box = document.querySelector("[data-trk-sortbox]"), sel = document.querySelector("[data-trk-sort]"),
+      line = document.querySelector("[data-trk-sortline]"), head = document.querySelector("[data-trk-head]"),
+      cells = document.querySelectorAll("[data-trk-cell]"), label = head ? head.textContent : "";
+  if (box && sel) {
+    box.hidden = false; line.hidden = false;
+    var base = line.textContent;
+    sel.addEventListener("change", function () {
+      var k = sel.value, best = null, bestV = -1;
+      cells.forEach(function (td) {
+        var v = k === "score" ? td.getAttribute("data-trk-score") : td.getAttribute("data-trk-c" + k);
+        td.querySelector("strong").textContent = v || "";
+        var n = parseFloat(v);
+        if (n > bestV) { bestV = n; best = td.parentNode.querySelector(".trk-brand__name").textContent; }
+      });
+      var name = sel.options[sel.selectedIndex].text;
+      head.textContent = k === "score" ? label : name;
+      line.textContent = k === "score" ? base : best + " scores highest on " + name.toLowerCase() + ". The table keeps the overall rank order.";
+    });
+  }
+  // Reach check: count how many picked networks each provider reaches; never all-or-nothing.
+  var reach = document.querySelector("[data-trk-reach]"), dataEl = document.getElementById("trk-data");
+  if (!reach || !dataEl) return;
+  var data = JSON.parse(dataEl.textContent), picked = [];
+  var out = reach.querySelector("[data-trk-line]"), rowsEl = reach.querySelector("[data-trk-rows]"),
+      results = reach.querySelectorAll("[data-trk-result]");
+  reach.hidden = false;
+  function how(p, n) { for (var i = 0; i < p.keys.length; i++) if (p.keys[i].key === n) return p.keys[i].how; return ""; }
+  function render() {
+    var list = data.map(function (p) { return { p: p, hits: picked.filter(function (n) { return how(p, n); }).length }; })
+      .filter(function (x) { return picked.length && x.hits > 0; })
+      .sort(function (a, b) { return b.hits - a.hits || a.p.rank - b.p.rank; });
+    var full = list.filter(function (x) { return x.hits === picked.length; });
+    out.textContent = !picked.length ? "Nothing picked yet." : picked.length === 1 ? list.length + " of " + data.length + " providers reach " + picked[0] + "."
+      : full.length ? full.length + " of " + data.length + " reach all " + picked.length + " of your networks: " + full.map(function (x) { return x.p.name; }).join(", ") + "."
+      : "No provider reaches all " + picked.length + ". Best cover: " + (list.length ? list[0].p.name + ", " + list[0].hits + " of " + picked.length + "." : "none.");
+    results.forEach(function (el) { el.hidden = !list.length; });
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    rowsEl.textContent = "";
+    list.forEach(function (x) {
+      var tr = el("tr"), th = el("th"), a = el("a", null, x.p.name), tdC = el("td");
+      th.scope = "row"; a.href = x.p.url; th.appendChild(a); tr.appendChild(th);
+      tr.appendChild(el("td", "num", x.hits + " of " + picked.length));
+      picked.forEach(function (n) { var h = how(x.p, n);
+        tdC.appendChild(el("span", "trk-chip" + (h === "ok" ? " is-ok" : h ? "" : " is-no"), (h === "ok" ? "✓ " : h ? "" : "No ") + n)); });
+      tr.appendChild(tdC); tr.appendChild(el("td", "num", "#" + x.p.rank));
+      rowsEl.appendChild(tr);
+    });
+    document.querySelectorAll("[data-trk-row]").forEach(function (tr) {
+      var p = data.filter(function (d) { return String(d.rank) === tr.dataset.trkRow; })[0];
+      tr.classList.toggle("is-faded", !!(picked.length && p && !picked.some(function (n) { return how(p, n); })));
+    });
+  }
+  reach.querySelectorAll("[data-trk-net]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = b.dataset.trkNet, i = picked.indexOf(n);
+      if (i < 0) picked.push(n); else picked.splice(i, 1);
+      b.setAttribute("aria-pressed", i < 0 ? "true" : "false");
+      render();
+    });
+  });
+})();
+</script>

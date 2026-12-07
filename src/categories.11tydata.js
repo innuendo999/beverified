@@ -8,6 +8,7 @@ import { v2Evidence } from "./_lib/ranking-evidence.js";
 import { rankingSponsor } from "./_lib/placements.js";
 import { amlGrid } from "./_lib/aml-grid.js";
 import { amlBanksFit } from "./_lib/aml-banks-fit.js";
+import { trEntry, trPicker } from "./_lib/ranking-tr.js";
 
 export default {
   pagination: { data: "categories", size: 1, alias: "c", resolve: "values", addAllPagesToCollections: true },
@@ -51,11 +52,13 @@ export default {
       const v2 = d.c.layout === "v2" && q ? { ...v2Evidence(d.c, q, d.travelRuleFit), price: price || null } : null;
       // AML for Banks: "For banks" facts the vendor states (category file fit_line: aml-banks).
       const fit = d.c.fit_line === "aml-banks" && q ? amlBanksFit(q, d.amlBanksEvidence?.[q.slug]) : null;
-      return { rank: i + 1, r, q, price, priceVerified, score, costS, costM, v2, fit };
+      // Travel Rule layout (layout: tr): networks, deployment and criterion scores from the record.
+      const tr = d.c.layout === "tr" && q ? trEntry(d.c, q, d.travelRuleFit) : null;
+      return { rank: i + 1, r, q, price, priceVerified, score, costS, costM, v2, fit, tr };
     }),
     // Layout v2: month of the oldest price check among the top 3 (pricing.verified), for the top 3 caption.
     top3Checked: (d) => {
-      if (d.c.layout !== "v2") return null;
+      if (d.c.layout !== "v2" && d.c.layout !== "tr") return null;
       const ym = (d.rankings[d.c.slug]?.providers || []).slice(0, 3)
         .map((r) => String(d.providers[r.slug]?.pricing?.verified || "").slice(0, 7)).filter((x) => /^\d{4}-\d{2}$/.test(x)).sort()[0];
       return ym ? new Date(`${ym}-01T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : null;
@@ -65,7 +68,7 @@ export default {
     // Layout v2: one sponsor slot under the top 3 (placements.yml surface: ranking), with its real rank and the
     // score this page ranks on. Never changes the order of the list.
     rankSponsor: (d) => {
-      if (d.c.layout !== "v2") return null;
+      if (d.c.layout !== "v2" && d.c.layout !== "tr") return null;
       const s = rankingSponsor(d.placements, { rankings: d.rankings, providers: d.providers }, d.c.slug);
       if (!s) return null;
       const q = s.provider;
@@ -87,6 +90,12 @@ export default {
           ...e.v2.tools, iad: e.v2.tools.iad.short })),
       };
     },
+    // Travel Rule layout: rubric names for the "Compare by" select, and the reach check picker.
+    trTools: (d) => (d.c.layout === "tr" ? {
+      criteria: (d.site.v3[d.c.rubric] || []).map((r) => r.name),
+      picker: trPicker(d.entries || [], d.travelRuleFit),
+      notRanked: (d.c.not_ranked || []).map((x) => ({ ...x, q: d.providers[x.slug] || null })).filter((x) => x.q),
+    } : null),
     // Cost calculator input (category file budget_calc: true), built from each record's budget{} and pricing.items.
     budgetCalc: (d) => (d.c.budget_calc ? (d.rankings[d.c.slug]?.providers || [])
       .map((r, i) => (r.slug && d.providers[r.slug] ? calcProvider({ slug: r.slug, ...d.providers[r.slug] }, i + 1, r) : null))
