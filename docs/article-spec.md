@@ -99,3 +99,42 @@ URL `/recap/<slug>/`, archive `/category/recap/` (tab "Recaps").
 - Data is re-read once a quarter (owner). Change `updated` only after a real re-check, and log what changed.
 - Do not publish the section empty: the archive and the menu link go live with the first recap.
 - Country flags: self-hosted SVGs in `src/assets/img/flags/<iso2>.svg` (flag-icons 7.6.0, MIT, licence file in the same folder; EU = `eu`). Decorative (`alt=""`), always next to the country name; add a file when a recap needs a new country. No emoji flags (Windows shows letters).
+
+## Blog look and density (owner, 2026-12-07, after the AMLR 2027 guide)
+
+Reference page: `/guide/amlr-2027/`. These rules come from five rounds of owner feedback on that guide and apply to every new guide, recap and publication.
+
+**Text**
+- No walls of text. If a section runs past three paragraphs, turn part of it into a block: rule cards, a step flow, a two-column split, claim and fact pairs, a diagram or a table. Target for a guide: about 2,000 words.
+- Say a point once. Do not repeat the same warning (for example "the firm stays liable") in several sections.
+- No build mechanics in visible copy ("statuses are set when the page is built").
+- Expand every abbreviation at first visible use; one term per thing.
+- Questions and checklists: six strong items, not eleven.
+
+**Visual language for diagrams, charts and blocks** (classes `.amx-*` in `v3.css`)
+- Drawn like a working schematic: white ground, optional dot grid, hairline borders (1px), 6 to 10px corners, thin connectors, small monospace labels (11px) for article numbers, step numbers and roles.
+- No filled colour blocks: no paper, saffron or navy cards around diagrams, charts, rule cards or question cards. This overrides the earlier accent rule "one chart on a saffron card". Navy stays for the main tool bar and the key-dates timeline only.
+- Colour only for meaning, one accent at a time (blue for "first choice", green only for a check we made ourselves in a register).
+- Charts: prefer a unit chart (one square per item, filled = yes) or thin bars in plain rows over thick bars on a coloured card. The sentence before a chart must say only what the numbers show.
+- Example figures in a diagram are labelled as made up for illustration.
+- Real images only: document excerpts and register screenshots, linked to the full-size file, with "captured by BeVerified, month year".
+
+**Tables**
+- Never repeat a phrase down a column. Use marks with a text equivalent for screen readers and a key under the table: dot = stated by the provider, green tick = register entry we opened, dash = not publicly disclosed.
+- The table has to fit the article column on desktop without sideways scroll; short column heads.
+
+**Tools**
+- One tool per guide, and only controls a reader will use. No CSV download and no Print button by default.
+- No pill rows for stages: one status mark (shape, not only colour) plus one status sentence.
+- Dates, days left, next deadline and "today" lines are recounted in the reader's browser, so a stale build never contradicts itself. Full content without JS, and no dead controls without JS.
+
+**Links**
+- About ten external links in the body of a guide. Link the primary source once where the claim is made; data items keep their source in the data file, and list pages are linked once under the tool.
+- Descriptive anchors ("AML Regulation (EU) 2024/1624", not "the Regulation itself" or a bare domain).
+
+**Order**
+- What changes for the reader first, the tracker or tool second. Dates in one place.
+
+**Before the owner sees it**
+- Run the six checks used on this guide: reader interest and ICP/JTBD, AI slop and style, UI/UX and interactivity (keyboard, no JS, 390px, faked future dates), SEO/GEO/AEO and schema, links and fact check against sources, design references.
+- Social cover: 1080x1350, navy with dot grid, one big date or number, two or three checked facts in hairline rows, mono footer with the URL and the check date.
