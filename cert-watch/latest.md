@@ -1,4 +1,4 @@
-# Certification watch, 2026-12-06
+# Certification watch, 2026-12-07
 
 ## Sources
 
