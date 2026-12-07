@@ -215,11 +215,11 @@ capabilities:
     note: continuous monitoring with risk status alerts
     source: 9
   list_updates:
-    status: 'partial'
-    hours: 24
-    note: daily updates stated, lists not named
+    status: 'yes'
+    hours: 1
+    note: sanctions lists and watchlists refreshed within 15 minutes
     source: 9
-    checked: '2026-11-23'
+    checked: '2026-12-07'
   pep_tiers:
     status: not_disclosed
     note: PEP screening, no tiers or RCA described
@@ -246,10 +246,11 @@ capabilities:
     note: region-specific data residency, Enterprise tier
     source: 2
   list_coverage:
-    status: 'not_disclosed'
-    lists: []
-    note: 1000s of sanctions lists in 200+ countries; no list named
-    checked: '2026-11-23'
+    status: 'yes'
+    lists: [ofac, eu, uk, un]
+    note: names OFAC, UN, EU and UK HMT
+    source: 9
+    checked: '2026-12-07'
   data_provenance:
     status: 'not_disclosed'
     note: data source not stated
