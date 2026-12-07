@@ -1,4 +1,4 @@
-// Scores the Travel Rule ranking on Travel Rule 1.0 (docs/scoring-travel-rule.md, final 2026-12-01).
+// Scores the Travel Rule ranking on Travel Rule 1.0 (docs/scoring-travel-rule.md, final 2026-12-07).
 // Inputs: networks[] and certifications[] in each provider record, src/_data/travelRuleEvidence.yml, incidents.yml.
 // node scripts/rescore-travel-rule.mjs              -> reports/rescore-travel-rule-1.0.csv + summary (records unchanged)
 // node scripts/rescore-travel-rule.mjs notabene ... -> prints the breakdown for these slugs

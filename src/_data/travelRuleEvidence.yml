@@ -1,6 +1,7 @@
 # Travel Rule 1.0 evidence (docs/scoring-travel-rule.md, PR #231), one entry per provider in the travel-rule ranking.
-# Collected 2026-11-25 for the dry run. Read by scripts/rescore-travel-rule.mjs (Travel Rule 1.0 final, 2026-12-01: no size
-# bonus, calibration applied); not read by the build. pricing_level = criterion 8 scale (5 to 2), added 2026-12-01 from pricing.items.
+# Collected 2026-11-25 for the dry run. Read by scripts/rescore-travel-rule.mjs (Travel Rule 1.0 final, 2026-12-07: no size
+# bonus, calibration applied; re-check of 7 Dec 2026 for the reworded rows: shw_detection = the per-transfer record of the
+# address type, pricing_level = Travel Rule prices only); not read by the build. pricing_level = criterion 8 scale (5 to 2), added 2026-12-01 from pricing.items.
 # Evidence protocol: vendor product pages, documentation, security and privacy pages, network operators' and protocol
 # pages for confirmations. Pages behind a login or a form do not count. A field with no public evidence is `no`.
 # Reach (criterion 1) is read from networks[] in each provider record; corrections found here are listed under reach_fix.
@@ -18,16 +19,16 @@ _lists:   # public lists of participants by name, counted for option B (reachabl
   openvasp_trp: {names: [21 Analytics, Blockchain Intelligence Group, Ospree], url: 'https://www.openvasp.org/trp', checked: '2026-11-25'}
 
 21analytics:
-  pricing_level: {value: 2, note: 'no prices on the pricing page; Starter CHF 900 a month only on G2 and Capterra (dated third-party price)'}
+  pricing_level: {value: 2, note: 'two tiers, no figures on the pricing page; Starter CHF 900 a month only on G2 and Capterra (dated third-party price)', url: 'https://www.21analytics.co/pricing/', checked: '2026-12-07'}
   checked: '2026-12-01'
   reach_fix: {trp: confirmed, note: 'OpenVASP TRP page lists 21 Analytics as a TRP compatible solution', url: 'https://www.openvasp.org/trp'}
   discovery: {value: partial, pts: 1, note: 'transfers to TRUST members detected automatically; TRP counterparties managed in the dashboard', url: 'https://www.21analytics.co/trust/'}
-  vasp_dd: {value: no, note: 'TRP untrusted VASP needs counterparty due diligence by the user; "Custom Vendor Due Diligence" on Enterprise, not described', url: 'https://www.21analytics.co/products-overview/'}
+  vasp_dd: {value: no, note: 're-check 2026-12-07: the due diligence status is the customer''s own approval; the LEI is shown without licence or GLEIF data; "Custom Vendor Due Diligence" is support for customers'' vendor risk assessments of 21 Analytics', url: 'https://docs.21analytics.ch/8.4.0/gui/counterparty_vasps/add_vasp.html', checked: '2026-12-07'}
   network_dd: {value: [TRUST], pts: 1, url: 'https://www.coinbase.com/travelrule'}
   sunrise: {value: no, note: '21 Sunrise (email) counted under reach', url: 'https://www.21analytics.co/products-overview/'}
   directory_freshness: {value: no}
-  shw_methods: {value: [AOPP digital signature, Satoshi test, visual proof], pts: 2.5, note: 're-check 2026-12-01: the docs list three methods; AOPP is the signature method, no separate signed-message method (dry run counted four, 3 points)', url: 'https://docs.21analytics.ch/8.4.0/gui/self-hosted_wallets/index.html'}
-  shw_detection: {value: no, url: 'https://docs.21analytics.ch/8.4.0/gui/transactions/index.html'}
+  shw_methods: {value: [AOPP digital signature, Satoshi test, visual proof], pts: 2.5, note: 're-check 2026-12-07: a signed message counts once by any route (AOPP one-click or a signature made in the wallet and entered in the AOPP portal)', url: 'https://docs.21analytics.ch/8.4.0/gui/self-hosted_wallets/index.html', checked: '2026-12-07'}
+  shw_detection: {value: no, note: 're-check 2026-12-07: no wallet-type field on a transaction in the GraphQL schema (TravelTxType SENT, RECEIVED); the docs leave the step to the integrator', url: 'https://docs.21analytics.ch/8.4.0/api/schema.graphql', checked: '2026-12-07'}
   shw_proof_stored: {value: no, note: 'proofs are kept and exported in a Proofs Overview by customer, not stored with the transfer record (docs and sandbox, 2026-12-01)', url: 'https://docs.21analytics.ch/8.4.0/gui/self-hosted_wallets/index.html'}
   country_rules: {value: no, url: 'https://www.21analytics.co/products-overview/'}
   missing_data_detect: {value: no, url: 'https://docs.21analytics.ch/8.4.0/gui/transactions/index.html'}
@@ -45,7 +46,7 @@ _lists:   # public lists of participants by name, counted for option B (reachabl
   security_page: {value: partial, note: 'access model and least privilege described; encryption not', url: 'https://docs.21analytics.ch/8.4.0/security.html'}
 
 notabene:
-  pricing_level: {value: 3, note: 'free SafeTransact-Rise plan published; Complete Compliance Solution quoted after a demo (some modules priced)'}
+  pricing_level: {value: 3, note: 'free SafeTransact-Rise Travel Rule plan published with its limits; Complete Compliance Solution quoted after a demo', url: 'https://notabene.id/pricing', checked: '2026-12-07'}
   checked: '2026-12-01'
   reach_fix: {no_tool: yes, note: 'counterparties without a solution can send and receive (free plan, dashboard)', url: 'https://notabene.id/travel-rule-compliance'}
   discovery: {value: yes, pts: 1, note: 'VASP incorporation, regulatory and Travel Rule information; wallet identification', url: 'https://notabene.id/travel-rule-compliance'}
@@ -54,7 +55,7 @@ notabene:
   sunrise: {value: no, note: 'no-tool reach counted under reach'}
   directory_freshness: {value: real_time, pts: 0.5, note: 'counterparty information "updated in real time"', url: 'https://notabene.id/travel-rule-compliance'}
   shw_methods: {value: [signature, micro-transaction, screenshot, self-declaration], pts: 2.5, url: 'https://devx.notabene.id/v2.0/docs/self-hosted-wallet-verification-1'}
-  shw_detection: {value: yes, pts: 0.5, note: 'self-hosted wallet identification', url: 'https://notabene.id/travel-rule-compliance'}
+  shw_detection: {value: yes, pts: 0.5, note: 're-check 2026-12-07: per-transfer "Non-custodial beneficiary wallet" checkbox', url: 'https://intercom.help/helpnotabene/en/articles/7956372-sending-to-self-hosted-wallets', checked: '2026-12-07'}
   shw_proof_stored: {value: yes, pts: 0.5, note: 'proof sent in the transfer (beneficiaryProof) and reviewed in the dashboard', url: 'https://devx.notabene.id/v2.0/docs/self-hosted-wallet-verification-1'}
   country_rules: {value: yes, pts: 1, note: '"automate compliance thresholds per jurisdiction"', url: 'https://notabene.id/travel-rule-compliance'}
   missing_data_detect: {value: no}
@@ -73,7 +74,7 @@ notabene:
   certs_note: 'ISO/IEC 27001:2022 and SOC 2 Type II, Johanson Group named; no certificate number or public report: vendor-stated'
 
 cryptoswift:
-  pricing_level: {value: 4, note: 'Essentials and Professional priced per month with an annual minimum'}
+  pricing_level: {value: 4, note: 'Essentials EUR 600 and Professional EUR 1,200 a month with a minimum annual fee; the page says no setup fee, none found in the terms or FAQ', url: 'https://cryptoswift.eu/pricing/', checked: '2026-12-07'}
   checked: '2026-12-01'
   reach_fix: {own_list: yes, note: 'STRIP list of connected VASPs by name (301 connected, 116 verified on 2026-12-01)', url: 'https://cryptoswift.network/', not_available: [Ospree], not_available_note: 'Ospree''s own docs say CryptoSwift is "not yet available in Sandbox or Production" (2026-12-01)', not_available_url: 'https://www.ospree.io/docs/developers/travel-rule/interoperability/cryptoswift'}
   discovery: {value: yes, pts: 1, note: 'VASP directory and heuristic wallet attribution', url: 'https://cryptoswift.eu/product/'}
@@ -82,10 +83,10 @@ cryptoswift:
   sunrise: {value: no}
   directory_freshness: {value: no}
   shw_methods: {value: [signature, micro-transfer, photo or video, self-declaration], pts: 2.5, url: 'https://cryptoswift.eu/self-hosted-wallet-verification/'}
-  shw_detection: {value: yes, pts: 0.5, note: 're-check 2026-12-01: Wallet Intelligence classifies wallets as custodial, self-hosted or unknown', url: 'https://cryptoswift.eu/product/'}
+  shw_detection: {value: yes, pts: 0.5, note: 're-check 2026-12-07: destinationType CUSTODIAL or NON_CUSTODIAL on the transaction', url: 'https://docs.cryptoswift.eu/docs/integration-guides/syntax', checked: '2026-12-07'}
   shw_proof_stored: {value: yes, pts: 0.5, note: 're-check 2026-12-01: verification outcomes stored alongside transaction data', url: 'https://cryptoswift.eu/self-hosted-wallet-verification/'}
   country_rules: {value: no, note: 'thresholds only as FAQ information', url: 'https://cryptoswift.eu/product/'}
-  missing_data_detect: {value: yes, pts: 1, note: 'claims for transfers that arrive without data; "Wait for additional information" outcome', url: 'https://docs.cryptoswift.eu/en/docs/resources/faq'}
+  missing_data_detect: {value: yes, pts: 1, note: 're-check 2026-12-07: guide for an on-chain deposit that arrives without Travel Rule data (hold until backfill, rule engine decision); claims to the originator VASP', url: 'https://docs.cryptoswift.eu/docs/integration-guides/incoming-transactions/missing-travel-rule-data', checked: '2026-12-07'}
   missing_data_actions: {value: yes, pts: 1, note: 'rule engine outcomes Proceed, Wait, Review, Block', url: 'https://cryptoswift.eu/product/'}
   audit_export: {value: yes, pts: 1, note: 'audit history; search, filter and export transaction data', url: 'https://cryptoswift.eu/product/'}
   e2e_or_no_transit: {value: no, note: 'encryption mentioned, end-to-end not stated', url: 'https://cryptoswift.eu/product/'}
@@ -100,7 +101,7 @@ cryptoswift:
   security_page: {value: no}
 
 verifyvasp:
-  pricing_level: {value: 2, note: 'fee model described, no figures'}
+  pricing_level: {value: 2, note: 'no pricing page and no figures', url: 'https://www.verifyvasp.com/en', checked: '2026-12-07'}
   checked: '2026-12-01'
   discovery: {value: yes, pts: 1, note: 'member directory with contact details (record)', url: 'https://www.verifyvasp.com/en/products/travel-rule'}
   vasp_dd: {value: yes, pts: 1, note: 'assists with counterparty due diligence of members; sanctions screening', url: 'https://www.verifyvasp.com/en/products/travel-rule'}
@@ -108,7 +109,7 @@ verifyvasp:
   sunrise: {value: yes, pts: 0.5, note: 'VerifyNAME for counterparties in jurisdictions without rules (record)', url: 'https://www.verifyvasp.com/en/company/faq'}
   directory_freshness: {value: no}
   shw_methods: {value: [signature challenge, test payment], pts: 2, url: 'https://www.verifyvasp.com/en/products/verify-wallet'}
-  shw_detection: {value: no}
+  shw_detection: {value: no, note: 're-check 2026-12-07: proof of ownership only, no wallet-type field found', url: 'https://www.verifyvasp.com/en/products/verify-wallet', checked: '2026-12-07'}
   shw_proof_stored: {value: no}
   country_rules: {value: yes, pts: 1, note: 'per-member trigger rules by jurisdiction (record)', url: 'https://www.verifyvasp.com/en/products/travel-rule'}
   missing_data_detect: {value: no}
@@ -126,7 +127,7 @@ verifyvasp:
   security_page: {value: no}
 
 trp:
-  pricing_level: {value: 4, note: 'EUR 2,000 deposit and first-year plan, per-message prices for wallet messages and screening; a minimum monthly commitment applies'}
+  pricing_level: {value: 4, note: 'EUR 2,000 initial deposit, EUR 100 monthly deduction, EUR 0.10 per Travel Rule message; a minimum monthly commitment applies; page read in the editor''s browser', url: 'https://www.travel-rule.com/pricing/', checked: '2026-12-07'}
   checked: '2026-12-01'
   note: 'travel-rule.com homepage could not be fetched on 2026-11-25; values from the docs and the record (homepage viewed by the editor 19 Oct 2026)'
   discovery: {value: yes, pts: 1, note: 'Registry API to discover and identify participants', url: 'https://docs.travel-rule.com/'}
@@ -134,6 +135,7 @@ trp:
   network_dd: {value: no, note: 'vetting criteria not described'}
   sunrise: {value: no, note: 'email fallback counted under reach'}
   shw_methods: {value: [Satoshi test, signature challenge, email self-attestation], pts: 2, note: 're-check 2026-12-01: Satoshi test guide plus "Optional signature challenge" for wallet owners on the custodial vs non-custodial page; email self-attestation earns nothing', url: 'https://docs.travel-rule.com/pages/custodial-vs-non-custodial'}
+  shw_detection: {value: declared, pts: 0.5, note: 're-check 2026-12-07: isSelfHosted declaration recorded for the wallet (not credited before; same reading as Ospree)', url: 'https://docs.travel-rule.com/pages/custodial-vs-non-custodial', checked: '2026-12-07'}
   country_rules: {value: no}
   missing_data_detect: {value: no}
   missing_data_actions: {value: no}
@@ -146,7 +148,7 @@ trp:
   security_page: {value: no}
 
 blockpass:
-  pricing_level: {value: 3, note: 'KYC and AML modules priced; Envoy Travel Rule add-on not priced'}
+  pricing_level: {value: 2, note: 'Travel Rule prices only (owner, 2026-12-07): KYC, AML and Unhosted Wallet KYC are priced, the Envoy Travel Rule service is not (was 3)', url: 'https://www.blockpass.org/pricing/', checked: '2026-12-07'}
   checked: '2026-12-01'
   discovery: {value: yes, pts: 1, note: 'TRISA GDS and Daybreak directories, manual entry', url: 'https://help.blockpass.org/hc/en-us/articles/45897192220049-Blockpass-Envoy-Travel-Rule-Solution-Guide'}
   vasp_dd: {value: no}
@@ -163,7 +165,7 @@ blockpass:
   security_page: {value: no}
 
 ospree:
-  pricing_level: {value: 2, note: 'three tiers, contact sales'}
+  pricing_level: {value: 2, note: 'three tiers, contact sales', url: 'https://www.ospree.io/pricing', checked: '2026-12-07'}
   checked: '2026-12-01'
   docs_moved: 'docs.ospree.io now redirects to www.ospree.io/docs; old URLs (network-directory.md, protocols, rule-engine.md) return Page not found (2026-12-01)'
   reach_fix: {own_list: no, note: 're-check 2026-12-01: the public network directory page (docs.ospree.io/learn/network-directory.md) is gone; the new docs have only the in-dashboard VASP directory', not_available: [TRISA, CryptoSwift], not_available_note: 'Ospree Interoperability page: TRISA and CryptoSwift "Not yet available in Sandbox or Production"; TRP available once Ospree sets it up; Sumsub, Fireblocks, TRUSTHubs, GTR on the roadmap', url: 'https://www.ospree.io/docs/developers/travel-rule/interoperability'}
@@ -172,7 +174,7 @@ ospree:
   network_dd: {value: [TRISA], pts: 1, url: 'https://trisacrypto.github.io/joining-trisa/index.html'}
   directory_freshness: {value: no, note: 're-check 2026-12-01: the page that said "continuously reviewed and updated" is gone'}
   shw_methods: {value: [signed message (wallet-control challenge)], pts: 1, url: 'https://www.ospree.io/docs/learn/self-hosted-wallet'}
-  shw_detection: {value: declared, pts: 0.5, note: 're-check 2026-12-01: Ospree records self-hosting as the customer''s declaration about the wallet', url: 'https://www.ospree.io/docs/learn/self-hosted-wallet'}
+  shw_detection: {value: declared, pts: 0.5, note: 'Ospree records self-hosting as the customer''s declaration about the wallet', url: 'https://www.ospree.io/docs/learn/self-hosted-wallet', checked: '2026-12-07'}
   country_rules: {value: yes, pts: 1, note: 're-check 2026-12-01: rule TransferThresholdByCountry with a default threshold per country and dashboard overrides', url: 'https://www.ospree.io/docs/developers/rule-engine'}
   missing_data_actions: {value: no, note: 're-check 2026-12-01: the rule engine documents only the country threshold rule (breach and a webhook); accept or reject is manual; no rule for missing data', url: 'https://www.ospree.io/docs/developers/rule-engine'}
   audit_export: {value: no, note: 'user activity auditable; report export not described', url: 'https://www.ospree.io/blog/ospree-security-features'}
@@ -185,7 +187,7 @@ ospree:
   security_page: {value: yes, pts: 1, url: 'https://www.ospree.io/blog/ospree-security-features'}
 
 width:
-  pricing_level: {value: 3, note: 'Growth and Pro plans and KYC checks priced; Travel Rule quoted after a demo (dry run had 2)'}
+  pricing_level: {value: 2, note: 'Travel Rule prices only (owner, 2026-12-07): Growth and Pro plans cover KYC, KYB and screening; the pricing page never mentions Travel Rule and the Travel Rule page has a demo button only (was 3)', url: 'https://www.width.com/pricing', checked: '2026-12-07'}
   checked: '2026-12-01'
   discovery: {value: yes, pts: 1, url: 'https://www.width.com/travel-rule'}
   vasp_dd: {value: yes, pts: 1, note: 'checked against licensed-entity registries, LEI and pinned key before PII is sent', url: 'https://www.width.com/travel-rule'}
@@ -203,14 +205,14 @@ width:
   security_page: {value: yes, pts: 1, url: 'https://www.width.com/security'}
 
 codevasp:
-  pricing_level: {value: 2, note: 'Travel Rule price not published'}
+  pricing_level: {value: 2, note: 'no pricing page, demo request only', url: 'https://www.codevasp.com/en', checked: '2026-12-07'}
   checked: '2026-12-01'
   reach_fix: {own_list: yes, note: 'alliance list by name', url: 'https://www.codevasp.com/en/alliances', interop_note: 're-check 2026-12-01: the CODE homepage lists VerifyVASP, GTR, Sumsub, Sygna, Notabene and CryptoSwift under Interoperability ("Connect across protocols with a single integration"), so Notabene and CryptoSwift count as provider-stated (0.5)'}
   discovery: {value: yes, pts: 1, note: 'lookup by wallet address and transaction ID (record)'}
   vasp_dd: {value: yes, pts: 1, note: '"VASP Risk Assessment" by expert due diligence', url: 'https://www.codevasp.com/en'}
   network_dd: {value: [own], pts: 1, note: 'GDF questionnaire before connection (record)'}
   shw_methods: {value: [signature], pts: 1, url: 'https://www.codevasp.com/en'}
-  shw_detection: {value: yes, pts: 0.5, note: 'unhosted wallet identification solution (news item)', url: 'https://www.codevasp.com/en'}
+  shw_detection: {value: no, note: 're-check 2026-12-07: the transfer API has no wallet-type field; the unhosted wallet endpoints return a proof without a transfer ID; the "identification solution" is a news headline only (was yes)', url: 'https://docs.codevasp.com/en/docs/travel-rule/api-reference/03-Request-API/07-Asset-Transfer-Authorization', checked: '2026-12-07'}
   missing_data_detect: {value: yes, pts: 1, note: 'post-transaction flow identifies origin VASP and requests missing data', url: 'https://www.codevasp.com/en'}
   e2e_or_no_transit: {value: yes, pts: 1.5, note: '"CODE cannot access the user''s personal information"', url: 'https://docs-en.codevasp.com/'}
   data_location_choice: {value: yes, pts: 1, note: 'VASP connects its own server and keeps its keys and customer data', url: 'https://www.codevasp.com/en'}

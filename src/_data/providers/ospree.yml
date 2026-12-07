@@ -4,13 +4,13 @@ alternate_names: []
 status: published
 seo:
   title: 'Ospree Review 2026: Pricing, Features & Alternatives | BeVerified'
-  description: 'Ospree review: hosted Travel Rule and wallet screening platform from Singapore with TRP, TRISA and CryptoSwift routes, signed wallet attestations and quoted plans. Pros, cons, alternatives.'
+  description: 'Ospree review: hosted Travel Rule and wallet screening platform from Singapore with a live TRP route, signed wallet attestations and quoted plans. Pros, cons, alternatives.'
   h1: 'Ospree Review 2026: Pricing, Features & Alternatives'
 logo:
   src: null
   background: null
   wordmark: /assets/img/wordmarks/ospree.svg
-tagline: Hosted Travel Rule platform from Singapore with TRP, TRISA and CryptoSwift routes, built-in wallet screening and a rule engine
+tagline: Hosted Travel Rule platform from Singapore with a live TRP route, built-in wallet screening and a rule engine
 score: 3.5
 methodology: v3.0
 primary_category: travel-rule
@@ -20,15 +20,15 @@ link:
   url: https://www.ospree.io
   type: none
 last_verified: '2026-11-04'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
-verdict: 'Ospree is a hosted Travel Rule platform for exchanges, payment firms and OTC desks that want Travel Rule messaging and wallet screening in one API, reaching counterparties over TRISA and TRP. Prices are not published, and its three plans show the same features. It makes no SOC 2 or ISO/IEC 27001 claim and has no route to TRUST, GTR, Sygna or CODE yet.'
+updated: '2026-12-07'   # last content edit; last_verified = last fact re-check
+verdict: 'Ospree is a hosted Travel Rule platform for exchanges, payment firms and OTC desks that want Travel Rule messaging and wallet screening in one API, reaching counterparties over its own network and TRP. Prices are not published, and its three plans show the same features. It makes no SOC 2 or ISO/IEC 27001 claim and has no route to TRUST, GTR, Sygna or CODE yet.'
 what_is:
 - Ospree is a hosted compliance platform for digital asset firms. Its Travel Rule module, which the website calls Travel Rule Atlas, collects originator and beneficiary data, sends it to the counterparty VASP and records the result. The same API screens wallet addresses and transactions with data from blockchain analytics partners, and a rule engine can flag, block or escalate a transfer based on that risk and on jurisdiction thresholds. An Accounts Directory stores customer and counterparty records, and a Reporting Hub exports Travel Rule and analytics reports as CSV or JSON. Firms can integrate through the full REST API or through embeddable ready-made screens. Ospree says its VASP directory lists 1,600+ VASPs and that 120+ projects are connected; we could not check either figure.
-- 'The developer docs list five live routes: Ospree''s own network, email, TRP, TRISA and CryptoSwift. Sumsub, Fireblocks, TRUSThub and GTR are listed as future options with no dates. The docs also warn that support for a protocol does not mean a counterparty is enabled, since each route can need its own registration, certificates or agreements. TRISA''s own site announced full interoperability with Ospree in June 2024, and OpenVASP''s TRP page names Ospree. A counterparty that is on none of these networks can be invited by email and joins after Ospree reviews its sign-up.'
+- 'The developer docs list three live routes: Ospree''s own network, email and TRP. The TRISA and CryptoSwift pages say those routes are not yet available in Sandbox or Production (7 Dec 2026). Sumsub, Fireblocks, TRUSThub and GTR are listed as future options with no dates. The docs also warn that support for a protocol does not mean a counterparty is enabled, since each route can need its own registration, certificates or agreements. TRISA''s own site announced interoperability with Ospree in June 2024, and OpenVASP''s TRP page names Ospree. A counterparty that is on none of these networks can be invited by email and joins after Ospree reviews its sign-up.'
 - The company is Ospree Pte. Ltd., a Singapore company, with an address at Peninsula Plaza in Singapore in its privacy policy. Javier Tamashiro is co-founder and CEO and Jukka Pellinen is co-founder and CTO. Ospree went through the Techstars Web3 accelerator in 2023 and lists the IBM Hyper Protect Accelerator and the XRP Ledger Program on its about page. It does not disclose its founding year or funding; its G2 listing gives 2022, and CB Insights shows a single seed round of $120,000. Named users include CoinMENA, which is licensed in Bahrain and the UAE, while Bit2Me STX and RAID Square appear in homepage testimonials. Monetari, part of the TeraBank Group, is its exclusive channel partner in Türkiye.
 features:
 - One REST API for Travel Rule transfers, with endpoints to create, list, update and act on a transfer, and webhooks for status changes, with documented delivery, retries and security.
-- Live routes to Ospree's own network, email, TRP, TRISA and the CryptoSwift network, all through the same API. Ospree says it handles each protocol, so you do not integrate with them one by one.
+- Live routes to Ospree's own network, email and TRP through the same API, with TRISA and CryptoSwift documented as coming. Ospree says it handles each protocol, so you do not integrate with them one by one.
 - Wallet and transaction screening with risk data from TRM Labs, Crystal and Global Ledger, plus a bring-your-own-key option for analytics providers you already pay for.
 - Rule engine that turns your policy into automated decisions, such as flagging, blocking or escalating a transfer, with alert notifications.
 - Self-hosted wallet ownership checks by a signed attestation that the customer completes through a link Ospree generates. Ospree says the signature uses CAIP-122 message signing off-chain, so no funds move and no gas is paid.
@@ -108,7 +108,7 @@ facts:
   evidence: vendor
   verified: '2026-11'
 - label: Networks and protocols
-  value: Own network, email, TRP, TRISA and CryptoSwift live; Sumsub, Fireblocks, TRUSThub and GTR listed as future; no TRUST, Sygna or CODE link found
+  value: Own network, email and TRP live; TRISA and CryptoSwift not yet available per Ospree's docs (7 Dec 2026); Sumsub, Fireblocks, TRUSThub and GTR listed as future; no TRUST, Sygna or CODE link found
   source: 10
   evidence: vendor
 - label: TRISA and TRP
@@ -129,7 +129,7 @@ facts:
   evidence: vendor
 pros:
 - One hosted API covers Travel Rule messaging, wallet and transaction screening and a rule engine, with TRM Labs, Crystal and Global Ledger data built in
-- Live routes to TRP, TRISA, the CryptoSwift network and email, and TRISA itself announced full interoperability with Ospree
+- Live routes to TRP and email next to its own network, and OpenVASP's TRP page names Ospree
 - Public developer docs with OpenAPI references, documented webhook retries and security, and a sandbox environment
 cons:
 - No prices at all, and the three plans show the same feature list, so you cannot compare tiers without a sales call
@@ -161,13 +161,13 @@ user_reviews:
   criticize: []
   by_profile:
   - Exchanges, payment firms and OTC desks that want Travel Rule messaging and wallet screening from one hosted vendor are Ospree's clearest fit.
-  - Firms whose counterparties use TRP, TRISA or the CryptoSwift network can reach them through Ospree's single API; firms that rely on TRUST, GTR or Sygna members should ask for dates for those routes in writing.
+  - Firms whose counterparties use TRP can reach them through Ospree's single API; firms that rely on TRISA, CryptoSwift, TRUST, GTR or Sygna members should ask for dates for those routes in writing.
   - Buyers that need an ISO/IEC 27001 or SOC 2 report for vendor due diligence should ask Ospree for its security evidence before a trial, since neither is published.
 faq:
 - q: How much does Ospree cost?
   a: Ospree does not publish prices. Its plans page lists Foundation, Scale and Enterprise, each with a "Contact sales" button and the same list of features, and it states no volume limits, minimums, setup fees or trial terms. G2 shows no pricing either. Ask for a written quote that sets out what each tier includes and how transfers and wallet screenings are counted.
 - q: Which Travel Rule protocols and networks does Ospree support?
-  a: Ospree's developer docs list five live routes, its own network, email, TRP, TRISA and the CryptoSwift network, all reached through one API. TRISA's own site announced full interoperability with Ospree in June 2024, and OpenVASP's TRP page names Ospree. Sumsub, Fireblocks, TRUSThub and GTR are listed as future options with no dates. We found no route to Sygna, VerifyVASP or CODE, so check your main counterparties before you commit.
+  a: Ospree's developer docs list three live routes, its own network, email and TRP, all reached through one API, and OpenVASP's TRP page names Ospree. The TRISA and CryptoSwift routes are documented but not yet available in Sandbox or Production (7 Dec 2026). Sumsub, Fireblocks, TRUSThub and GTR are listed as future options with no dates. We found no route to Sygna, VerifyVASP or CODE, so check your main counterparties before you commit.
 - q: Can Ospree send Travel Rule data to TRUST members?
   a: Not directly today. Ospree's docs list TRUSThub, the TRUST tool for VASPs outside the network, only as a future option, and we found no other TRUST route. If many of your transfers go to TRUST members such as Coinbase, ask Ospree for a date and a test transfer before you sign.
 - q: How does Ospree verify self-hosted wallets?
@@ -215,7 +215,7 @@ score_breakdown:
 - criterion: Coverage
   weight: 20
   score: 3.9
-  note: Five live routes are documented (own network, email, TRP, TRISA, CryptoSwift), and TRISA's own site confirms the TRISA link. Wallet screening is built in with three analytics partners. But self-hosted wallets can only be verified by signature, TRUST, GTR and Sumsub are listed as future, and the 1,600+ VASP directory figure is vendor-stated.
+  note: Three live routes are documented (own network, email, TRP); the TRISA and CryptoSwift routes are not yet available per Ospree's docs. Wallet screening is built in with three analytics partners. But self-hosted wallets can only be verified by signature, TRUST, GTR and Sumsub are listed as future, and the 1,600+ VASP directory figure is vendor-stated.
   evidence: independent
 - criterion: Pricing transparency
   weight: 20
@@ -412,8 +412,8 @@ networks:
   evidence: vendor
   source: 10
 - name: TRISA
-  status: live
-  note: TRISA announced full interoperability with Ospree (June 2024)
+  status: pending
+  note: TRISA announced interoperability with Ospree in June 2024; Ospree's docs list the TRISA route as not yet available (checked 7 Dec 2026)
   evidence: independent
   source: 18
 - name: TRP
@@ -422,8 +422,8 @@ networks:
   evidence: independent
   source: 19
 - name: CryptoSwift
-  status: live
-  note: Live connection to the CryptoSwift network
+  status: pending
+  note: Ospree's docs say the CryptoSwift route is not yet available in Sandbox or Production (checked 7 Dec 2026)
   evidence: vendor
   source: 12
 - name: Email
@@ -439,3 +439,45 @@ networks:
 - name: TRUST, Sygna, CODE
   status: not_found
   note: No direct connection found
+# Travel Rule score: generated by scripts/rescore-travel-rule.mjs, do not edit
+category_scores:
+  travel-rule:
+    score: 2.6
+    unrounded: 2.6
+    grade: Fair
+    methodology: travel-rule-1.0
+    scored: '2026-12-07'
+    breakdown:
+    - criterion: "Counterparty reach"
+      weight: 30
+      score: 3.33
+      note: "Own network 0.25 (own network, no public list); TRISA 0 (not available yet, per the provider's own docs or the other side); TRP 1 (confirmed); CryptoSwift 0 (not available yet, per the provider's own docs or the other side); Email 0.5 (no-tool fallback)"
+    - criterion: "Counterparty identification and due diligence"
+      weight: 15
+      score: 2.14
+      note: "discovery 1; network_dd 0 (TRISA not live)"
+    - criterion: "Self-hosted wallet verification"
+      weight: 10
+      score: 2.71
+      note: "shw_methods 1; shw_detection 0.5"
+    - criterion: "Country rules, missing data and audit trail"
+      weight: 10
+      score: 2.33
+      note: "country_rules 1"
+    - criterion: "Data protection in transit and at rest"
+      weight: 10
+      score: 1.57
+      note: "dpa_public 0.5"
+    - criterion: "Integration and support"
+      weight: 10
+      score: 2.71
+      note: "api_docs_public 1; sandbox 0.5"
+    - criterion: "Vendor security assurance"
+      weight: 5
+      score: 3
+      note: "public security page; vendor-stated: UK Cyber Essentials"
+    - criterion: "Pricing transparency"
+      weight: 10
+      score: 2
+      note: "three tiers, contact sales"
+# end Travel Rule score

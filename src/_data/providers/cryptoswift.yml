@@ -21,8 +21,8 @@ link:
   url: https://cryptoswift.eu
   type: none
 last_verified: '2026-10-30'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
-verdict: 'CryptoSwift is a hosted Travel Rule API for EU crypto firms that want prices on the website and its own STRIP network, with links through CODE and Ospree. Plans start at €600 a month on annual billing, with no setup fee. We found no TRUST or TRISA link, no counterparty is live on its TRP support yet, and the company was registered in 2023.'
+updated: '2026-12-07'   # last content edit; last_verified = last fact re-check
+verdict: 'CryptoSwift is our top Travel Rule pick, a hosted Travel Rule API for EU crypto firms that want prices on the website and its own STRIP network, with a confirmed link to CODE. Plans start at €600 a month on annual billing, with no setup fee. We found no TRUST or TRISA link, no counterparty is live on its TRP support yet, and the company was registered in 2023.'
 what_is:
 - CryptoSwift is a hosted Travel Rule platform. A VASP sends transaction and originator and beneficiary data to one REST API, and CryptoSwift delivers it to the counterparty VASP, returns the delivery status and a risk result, and applies the customer's own rules to proceed, wait for more information, send the transfer to manual review or block it. Messages travel over STRIP, CryptoSwift's own open-source JSON messaging standard. Around the messaging sit a client dashboard, a rule engine, a Travel Rule risk score, a VASP directory with counterparty profiles, and wallet screening through KYT providers the customer already uses. An on-premises add-on called Outpost keeps personal data in the customer's own database while the cloud platform handles routing. Its network page counts 254 connected VASPs, meaning VASPs that already receive messages through CryptoSwift, some of them receive-only, and 115 verified members that have claimed their account. The homepage also claims 2,500+ reachable VASPs and 85+ jurisdictions. We could not check any of these figures.
 - 'Before you buy, check how far CryptoSwift reaches outside its own network. CODE, the Korean Travel Rule network, lists CryptoSwift on its homepage among the networks it connects to. Ospree''s developer docs describe CryptoSwift as a route for Ospree customers, and on 17 November 2026 the two companies announced two-way message exchange. CryptoSwift says it has received transfers from the Notabene network since September 2025, and told us in November 2026 that the link works in one direction only: its customers cannot send to Notabene. Its network page says it handles TRP behind the scenes. CryptoSwift told us it has built TRP support but no counterparty is live on it yet, and OpenVASP''s TRP page does not list CryptoSwift. We found no TRUST or TRISA link. A counterparty outside the network can still get the data: CryptoSwift''s docs say you give the VASP''s name, email or other contact details and it delivers the message.'
@@ -119,7 +119,7 @@ facts:
   source: 4
   evidence: vendor
 - label: Networks and protocols
-  value: Own STRIP network; listed by CODE as a connected network; Ospree route in Ospree's docs and two-way exchange announced 17 Nov 2026; incoming-only Notabene transfers; TRP support built with no live counterparty yet, per CryptoSwift; no TRUST or TRISA link found
+  value: Own STRIP network; listed by CODE as a connected network; two-way exchange with Ospree announced 17 Nov 2026, which Ospree's docs list as not yet available (7 Dec 2026); incoming-only Notabene transfers; TRP support built with no live counterparty yet, per CryptoSwift; no TRUST or TRISA link found
   source: 7
   evidence: independent
 - label: Network size
@@ -151,7 +151,7 @@ pros:
 - Four self-hosted wallet checks, including signatures that CryptoSwift says work with 600+ wallet apps
 - A rule engine and risk score that can approve, hold, escalate or block each transfer automatically
 cons:
-- No TRUST or TRISA link found, and no counterparty is live on its TRP support yet; reach beyond STRIP rests on CODE, Ospree and incoming-only Notabene transfers
+- No TRUST or TRISA link found, and no counterparty is live on its TRP support yet; reach beyond STRIP rests on CODE and incoming-only Notabene transfers
 - No SOC 2 report, and no support response times are published for any plan
 - A young, small company (registered 2023, €510,000 pre-seed), and KYT checks are priced only on request
 alternatives:
@@ -187,7 +187,7 @@ faq:
 - q: How much does CryptoSwift cost?
   a: Essentials costs €600 a month and Professional €1,200 a month, billed annually and paid upfront, so the yearly minimum is €7,200 or €14,400. Quarterly billing costs €750 or €1,500 a month. Enterprise is quoted. Plans include 2,000, 6,000 or 20,000+ monthly credits. An outgoing transfer, a detected incoming transfer or a wallet verification uses one credit and an AML screening uses five. KYT checks are quoted. CryptoSwift told us that use above the allowance is billed, each extra credit at the monthly fee divided by the number of included transactions. Get that in your contract, since the pricing page does not state it.
 - q: Which Travel Rule networks can CryptoSwift reach?
-  a: CryptoSwift reaches its own STRIP network, which it says has 254 connected VASPs. CODE lists CryptoSwift on its homepage as a connected network, Ospree's docs describe CryptoSwift as a route for Ospree customers, and the two announced two-way exchange in November 2026. CryptoSwift can receive transfers from the Notabene network but cannot send to it. It told us it has built TRP support but no counterparty is live on it yet, and OpenVASP does not list it. We found no connection to TRUST, TRISA, GTR or VerifyVASP. For a VASP outside the network, you give its contact details and CryptoSwift sends the data there. Check your main counterparties before you commit.
+  a: CryptoSwift reaches its own STRIP network, which it says has 254 connected VASPs. CODE lists CryptoSwift on its homepage as a connected network, and CryptoSwift and Ospree announced two-way exchange in November 2026, though Ospree's docs listed that route as not yet available on 7 Dec 2026. CryptoSwift can receive transfers from the Notabene network but cannot send to it. It told us it has built TRP support but no counterparty is live on it yet, and OpenVASP does not list it. We found no connection to TRUST, TRISA, GTR or VerifyVASP. For a VASP outside the network, you give its contact details and CryptoSwift sends the data there. Check your main counterparties before you commit.
 - q: What is STRIP?
   a: STRIP is CryptoSwift's own open-source, JSON-based standard for exchanging Travel Rule data. Its repository is public on GitLab. Other networks, such as CODE, reach CryptoSwift customers through their own integrations with CryptoSwift.
 - q: How does CryptoSwift verify self-hosted wallets?
@@ -232,7 +232,7 @@ score_breakdown:
 - criterion: Coverage
   weight: 20
   score: 4.0
-  note: CODE's homepage lists CryptoSwift as a connected network, Ospree documents a route to it, and CryptoSwift says it receives Notabene transfers. It also documents four self-hosted wallet checks, delivery to counterparties outside its network and 254 connected VASPs. CryptoSwift says no counterparty is live on its TRP support yet, OpenVASP does not list it, and we found no TRUST, TRISA, GTR or VerifyVASP connection.
+  note: CODE's homepage lists CryptoSwift as a connected network, Ospree's docs list its CryptoSwift route as not yet available (7 Dec 2026), and CryptoSwift says it receives Notabene transfers. It also documents four self-hosted wallet checks, delivery to counterparties outside its network and 254 connected VASPs. CryptoSwift says no counterparty is live on its TRP support yet, OpenVASP does not list it, and we found no TRUST, TRISA, GTR or VerifyVASP connection.
   evidence: independent
 - criterion: Pricing transparency
   weight: 20
@@ -448,8 +448,8 @@ networks:
   evidence: independent
   source: 7
 - name: Ospree
-  status: live
-  note: Ospree documents a route to the CryptoSwift network; two-way exchange announced 17 Nov 2026
+  status: pending
+  note: Two-way exchange announced 17 Nov 2026; Ospree's docs say the CryptoSwift route is not yet available in Sandbox or Production (checked 7 Dec 2026)
   evidence: independent
   source: 8
 - name: Notabene
@@ -551,3 +551,45 @@ changes:
   text: 'ISO/IEC 27001:2022 certificate confirmed in the certification body''s register. TRP status, the one-way Notabene link and billing above the credit allowance updated from CryptoSwift''s answers.'
 - date: '2026-11-17'
   text: 'Networks, pricing and user ratings updated: Ospree route, TRP claim, delivery to VASPs outside the network, network figures, credit costs from the developer docs and G2 ratings.'
+# Travel Rule score: generated by scripts/rescore-travel-rule.mjs, do not edit
+category_scores:
+  travel-rule:
+    score: 4.0
+    unrounded: 4.05
+    grade: Great
+    methodology: travel-rule-1.0
+    scored: '2026-12-07'
+    breakdown:
+    - criterion: "Counterparty reach"
+      weight: 30
+      score: 4
+      note: "STRIP 0.5 (own network, public list); CODE 1 (confirmed); Ospree 0 (not available yet, per the provider's own docs or the other side); Notabene 0.25 (inbound only); Email 0.5 (no-tool fallback)"
+    - criterion: "Counterparty identification and due diligence"
+      weight: 15
+      score: 4.43
+      note: "discovery 1; vasp_dd 1; network_dd 1"
+    - criterion: "Self-hosted wallet verification"
+      weight: 10
+      score: 5
+      note: "shw_methods 2.5; shw_detection 0.5; shw_proof_stored 0.5"
+    - criterion: "Country rules, missing data and audit trail"
+      weight: 10
+      score: 5
+      note: "missing_data_detect 1; missing_data_actions 1; audit_export 1"
+    - criterion: "Data protection in transit and at rest"
+      weight: 10
+      score: 2.71
+      note: "data_location_choice 1; dpa_public 0.5"
+    - criterion: "Integration and support"
+      weight: 10
+      score: 3.29
+      note: "api_docs_public 1; sandbox 1"
+    - criterion: "Vendor security assurance"
+      weight: 5
+      score: 3.67
+      note: "ISO/IEC 27001:2022 confirmed"
+    - criterion: "Pricing transparency"
+      weight: 10
+      score: 4
+      note: "Essentials EUR 600 and Professional EUR 1,200 a month with a minimum annual fee; the page says no setup fee, none found in the terms or FAQ"
+# end Travel Rule score

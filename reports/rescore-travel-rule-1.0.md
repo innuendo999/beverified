@@ -1,20 +1,30 @@
-# Travel Rule 1.0: scores before and after (2026-12-01)
+# Travel Rule 1.0: scores before and after (2026-12-07)
 
-For the owner's review. Nothing on the site changes: the ranking still sorts on v3.0 until the switch PR.
-Rules: `docs/scoring-travel-rule.md` (final, owner decisions of 2026-12-01). Script: `node scripts/rescore-travel-rule.mjs`, full breakdown in `reports/rescore-travel-rule-1.0.csv`.
-Evidence: `src/_data/travelRuleEvidence.yml` (checked 2026-11-25) plus `networks[]` and `certifications[]` in each record.
+Final scores, written to `category_scores.travel-rule` in each record on 7 Dec 2026. The ranking sorts on them from this PR.
+Rules: `docs/scoring-travel-rule.md` (final, owner decisions of 2026-12-01 and 2026-12-07). Script: `node scripts/rescore-travel-rule.mjs`, full breakdown in `reports/rescore-travel-rule-1.0.csv`.
+Evidence: `src/_data/travelRuleEvidence.yml` (all fields checked 2026-12-01; reworded rows re-checked 2026-12-07) plus `networks[]` and `certifications[]` in each record.
 
-| New | Provider | v3.0 (was) | Travel Rule 1.0 | Unrounded | Change |
-|---|---|---|---|---|---|
-| 1 | CryptoSwift | 3.9 (#3) | 4.0 | 4.05 | +0.1 |
-| 2 | 21 Analytics | 4.1 (#1) | 3.9 | 3.94 | -0.2 |
-| 3 | CODE | 3.4 (#9) | 3.6 | 3.61 | +0.2 |
-| 4 | WIDTH | 3.4 (#8) | 3.4 | 3.42 | 0 |
-| 5 | Notabene | 4.0 (#2) | 3.4 | 3.42 | -0.6 |
-| 6 | VerifyVASP | 3.8 (#4) | 3.3 | 3.31 | -0.5 |
-| 7 | Ospree | 3.5 (#7) | 2.6 | 2.60 | -0.9 |
-| 8 | Blockpass | 3.7 (#6) | 2.4 | 2.42 | -1.3 |
-| 9 | TRP | 3.7 (#5) | 2.1 | 2.11 | -1.6 |
+| New | Provider | v3.0 (was) | Travel Rule 1.0 | Unrounded | Change | Provisional 1 Dec |
+|---|---|---|---|---|---|---|
+| 1 | CryptoSwift | 3.9 (#3) | 4.0 | 4.05 | +0.1 | 4.05 |
+| 2 | 21 Analytics | 4.1 (#1) | 3.9 | 3.94 | -0.2 | 3.94 |
+| 3 | CODE | 3.4 (#9) | 3.6 | 3.55 | +0.2 | 3.61 |
+| 4 | Notabene | 4.0 (#2) | 3.4 | 3.42 | -0.6 | 3.42 |
+| 5 | WIDTH | 3.4 (#8) | 3.3 | 3.32 | -0.1 | 3.42 |
+| 6 | VerifyVASP | 3.8 (#4) | 3.3 | 3.31 | -0.5 | 3.31 |
+| 7 | Ospree | 3.5 (#7) | 2.6 | 2.60 | -0.9 | 2.60 |
+| 8 | Blockpass | 3.7 (#6) | 2.3 | 2.32 | -1.4 | 2.42 |
+| 9 | TRP | 3.7 (#5) | 2.2 | 2.17 | -1.5 | 2.11 |
+
+## What moved between the provisional result of 1 Dec and the final of 7 Dec
+- **CODE 3.61 to 3.55:** the row on the address type now scores a record on each transfer. CODE's transfer API has no wallet-type field and the "identification solution" is a news headline only.
+- **TRP 2.11 to 2.17:** its docs record an `isSelfHosted` declaration, the same kind of evidence that was already credited to Ospree.
+- **WIDTH 3.42 to 3.32 and Blockpass 2.42 to 2.32:** only Travel Rule prices count; both price other products and quote Travel Rule on request. WIDTH moves from #4 to #5, behind Notabene.
+- **No change for CryptoSwift, 21 Analytics, Notabene, VerifyVASP, Ospree.** 21 Analytics' requests of 1 Dec were re-checked on public pages and earned no new point (spec, section 6). CryptoSwift's price page says "No setup fee" and none was found in its terms or FAQ. TRP's price page was read in the editor's browser (EUR 2,000 deposit, EUR 100 monthly deduction, EUR 0.10 per message).
+- Records corrected on the way: Ospree's docs list its TRISA and CryptoSwift routes as not yet available (read 7 Dec 2026), so `networks[]` and the review copy of Ospree and CryptoSwift no longer call them live. No score effect (the scorer already counted them as 0).
+- Not eligible, left out of the ranking: LedgerBrain, Block Infrastructure (reasons below).
+
+The sections below are the working notes of 1 Dec, kept for the record.
 
 With the 1.5-point cap on provider-stated connections (owner, 1 Dec 2026; publication 6 Dec). Without the cap the order was CryptoSwift 3.8, 21 Analytics 3.6, CODE 3.6, WIDTH 3.4, Notabene 3.3, VerifyVASP 3.1, Ospree 2.6, Blockpass 2.3, TRP 2.0.
 
