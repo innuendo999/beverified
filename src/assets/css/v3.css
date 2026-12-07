@@ -3571,3 +3571,21 @@ textarea.sf-in { resize: vertical; }
 .cf__consent { align-items: flex-start; cursor: pointer; }
 .cf__consent input { margin-top: 1px; }
 .rv6-claim { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+
+/* Review use-case fit table (src/_lib/use-cases.js, review-v6.njk #fit) */
+.rv6-uc { margin-top: 28px; }
+.rv6-uc__t { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-tile); overflow: hidden; font-size: 14px; line-height: 1.5; color: var(--body); }
+.rv6-uc__t th, .rv6-uc__t td { text-align: left; vertical-align: top; padding: 10px 14px; border-top: 1px solid var(--line-soft); }
+.rv6-uc__t thead th { border-top: 0; background: var(--surface-soft); color: var(--muted); font-size: 13px; font-weight: 500; }
+.rv6-uc__t tbody th { width: 32%; color: var(--ink); font-weight: 600; }
+.rv6-uc__s { width: 24%; color: var(--ink); font-weight: 500; }
+.rv6-uc__s a { font-weight: 600; }
+.rv6-uc__of { color: var(--muted); font-weight: 400; }
+.rv6-uc__s--no { color: var(--muted); font-weight: 400; }
+@media (max-width: 640px) {
+  .rv6-uc__t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rv6-uc__t tr { display: block; padding: 10px 14px; border-top: 1px solid var(--line-soft); }
+  .rv6-uc__t tbody tr:first-child { border-top: 0; }
+  .rv6-uc__t th, .rv6-uc__t td, .rv6-uc__t tbody th, .rv6-uc__s { display: block; width: auto; padding: 0; border: 0; }
+  .rv6-uc__t td { margin-top: 2px; }
+}

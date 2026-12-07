@@ -112,6 +112,26 @@
       {%- endif %}
     </div>
     {%- endif %}
+    {#- Use-case fit (use_case_verdicts[] shape): built from capabilities, confirmed certificates, networks and rank
+        (src/_lib/use-cases.js); a row without data is left out, the table needs two rows -#}
+    {%- if v.useCases.length > 1 %}
+    <div class="rv6-uc">
+      <h3 id="uc-h" class="rv6-h3">{{ p.name }} by use case</h3>
+      <table class="rv6-uc__t" aria-labelledby="uc-h">
+        <thead><tr><th scope="col">Use case</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          {%- for u in v.useCases %}
+          <tr>
+            <th scope="row">{{ p.name }} for {{ u.use_case }}</th>
+            <td class="rv6-uc__s rv6-uc__s--{{ u.verdict }}">{% if u.rank %}<a href="{{ u.rank.url }}">Ranked #{{ u.rank.pos }} in {{ u.rank.short }}</a><span class="rv6-uc__of"> of {{ u.rank.of }}</span>{% else %}{{ u.label }}{% endif %}</td>
+            <td>{{ u.reason }}{% if u.cert %} <span class="rv6-ok">◆ {{ u.cert }} confirmed</span>{% endif %}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+      <p class="rv6-small">Built from the capabilities, certificates and rankings in this review. Capabilities are as {{ p.name }} states them; ◆ marks a certificate we confirmed with the issuer.</p>
+    </div>
+    {%- endif %}
     {%- if v.tr and v.tr.fitCheck %}{% include "v3/fit-check-v6.njk" %}{% endif %}
   </section>
 
