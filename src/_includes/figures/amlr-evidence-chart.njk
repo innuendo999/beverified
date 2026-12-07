@@ -1,0 +1,6 @@
+{#- Own chart: how many of the providers in the table publish each kind of evidence. One square per provider,
+filled = publishes it. Counts come from amlrView.evidence, the same records as the table (owner, 2026-12-07:
+plain rows on white, no coloured card). -#}
+{%- set am = amlrView -%}
+{%- set total = am.providers | length -%}
+<figure class="art-fig amx-fig amx-dots"><p class="amx-k">Published by, of {{ total }} providers</p><ul>{% for e in am.evidence %}<li><span class="amx-dots__l">{{ e.label }}</span><span class="amx-dots__m" aria-hidden="true">{% for i in range(0, total) %}<i{% if i < e.n %} class="on"{% endif %}></i>{% endfor %}</span><span class="amx-dots__n">{{ e.n }}<span class="visually-hidden"> of {{ total }}</span></span></li>{% endfor %}</ul><figcaption>One square is one provider. Counted by BeVerified from providers' own pages and public registers, checked on {{ am.providerChecked }}; an add-on or a pilot counts as published.</figcaption></figure>
