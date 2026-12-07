@@ -24,7 +24,7 @@ layout: v3.njk
     </div>
   </section>
 
-  {%- if entries.length and c.layout != "v2" %}
+  {%- if entries.length and c.layout != "v2" and c.layout != "tr" %}
   <nav class="jump" aria-label="Jump to provider">
     {%- for e in entries %}<a href="#rank-{{ e.rank }}"><b>{{ e.rank | pad2 }}</b>{{ e.r.name }}</a>{% endfor %}
   </nav>
@@ -62,7 +62,9 @@ layout: v3.njk
   {%- endif %}
 
   <div class="cat-main">
-    {%- if entries.length and c.layout == "v2" %}
+    {%- if entries.length and c.layout == "tr" %}
+    {% include "v3/ranking-tr.njk" %}
+    {%- elif entries.length and c.layout == "v2" %}
     {% include "v3/ranking-v2.njk" %}
     {%- elif entries.length %}
     <section aria-label="Ranked providers">
@@ -141,7 +143,7 @@ layout: v3.njk
     </section>
     {%- endif %}
 
-    {%- if c.layout == "v2" %}
+    {%- if c.layout == "v2" or c.layout == "tr" %}
     <p class="r2-method">How we score this ranking: <a href="{{ site.v3.methodologyHref }}{{ c.methodology_anchor or "" }}">{{ c.methodology_label or site.v3.methodologyVersion }} methodology →</a></p>
     {%- if c.slug in ["identity-verification", "e-kyc", "liveness-detection", "cheap-kyc", "age-verification"] %}<p class="r2-method">Certificates and lab letters for every provider in this ranking: <a href="/kyc-certification-tracker/">KYC Certification Tracker</a>.</p>{% endif %}
     {%- else %}

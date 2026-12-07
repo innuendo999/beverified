@@ -170,6 +170,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("mrzLine", (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9<]+/g, "<").replace(/<{3,}/g, "<<").padEnd(88, "<").slice(0, 88));
   eleventyConfig.addFilter("slice3names", (entries) => (entries || []).slice(0, 3).map((e) => e.r?.name || "").join("<<"));
   eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
+  // Travel Rule ranking reach check (src/_includes/v3/ranking-tr.njk): what each listed provider reaches, from entries[].tr.
+  eleventyConfig.addFilter("trReachData", (entries) => (entries || []).filter((e) => e.q && e.tr)
+    .map((e) => ({ rank: e.rank, name: e.r?.name || e.q.name, url: `/providers/${e.q.slug}/`, keys: e.tr.keys })));
   eleventyConfig.addFilter("usd2", (n) => (n == null ? "" : "$" + Number(n).toFixed(2)));
   // KYC Pricing Index calculator download: one line per provider plan (src/_data/costCalc.js).
   eleventyConfig.addFilter("calcCsv", (c) => {
