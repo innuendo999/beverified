@@ -1,0 +1,314 @@
+# EU AML Regulation (AMLR) rulebook tracker.
+# Feeds /guide/amlr-2027/ (tracker, key dates, inline values) through amlrView.js.
+# Owner, 2026-12-06: evergreen data guide, facts kept here and re-checked monthly by a scheduled task.
+# Rules: every instrument and date has a primary source and a `checked` month (YYYY-MM). Change `checked`
+# only after opening the source again. Stage dates decide the status shown; "planned" items come from
+# AMLA's work plan and are never shown as published. Checked by scripts/checks/amlr.mjs (in npm run check).
+review_days: 45
+checked: 2026-12-06
+applies: 2027-07-10
+
+# Short values reused in the guide text ({{ amlr.v.<key> }}).
+v:
+  applies: "10 July 2027"
+  football: "10 July 2029"
+  refresh_high: "1 year"
+  refresh_other: "5 years"
+  ubo_threshold: "25%"
+  occasional: "EUR 10,000"
+  transfer: "EUR 1,000"
+  cash_limit: "EUR 10,000"
+  reliance_days: "5 working days"
+  notice_days: "28 working days"
+
+# Areas for the tracker filter. `buyer: true` areas show by default (KYC and screening buyers);
+# the rest appear under "All AMLA instruments".
+areas:
+  - { id: cdd, label: "Customer due diligence", buyer: true }
+  - { id: monitoring, label: "Monitoring and screening", buyer: true }
+  - { id: vendors, label: "Vendors and outsourcing", buyer: true }
+  - { id: risk, label: "Risk assessment and controls", buyer: true }
+  - { id: reporting, label: "Reporting", buyer: false }
+  - { id: supervision, label: "Supervision and sanctions", buyer: false }
+  - { id: fiu, label: "FIU cooperation", buyer: false }
+
+# One entry per AMLA mandate. type: RTS | ITS | GL. Stage dates are YYYY-MM-DD; `final` is the date
+# AMLA published the final report (RTS/ITS: final draft sent to the Commission).
+# `plan` holds the quarters from AMLA's work plan (SPD 2026-2028 Annex XI); `final_expected` a quarter AMLA announced.
+# `applies` is a date, or `applies_rule` explains how the date will be set. A source that is one of AMLA's two list
+# pages shows as text (the lists are linked once under the tracker); any other source shows as a link.
+instruments:
+  - id: rts-cdd
+    type: RTS
+    basis: "AMLR 28(1)"
+    title: "Customer due diligence: information to collect, verification methods and electronic identification"
+    area: cdd
+    consultation: [2026-02-09, 2026-05-08]
+    final: 2026-10-01
+    applies_rule: "Six months after entry into force, which is 20 days after publication in the Official Journal"
+    vendor: "Sets the data fields and the remote routes your onboarding flow must support: eID first, document and selfie checks only with safeguards and a recorded reason."
+    source: https://www.amla.europa.eu/document/download/e15ab2e5-4074-4de8-bb9d-613dd8b7fdd1_en?filename=Final+Report+-+draft+RTS+28%281%29+AMLR.pdf
+    checked: 2026-12
+  - id: rts-thresholds
+    type: RTS
+    basis: "AMLR 19(9)"
+    title: "Business relationships, occasional and linked transactions, lower thresholds"
+    area: cdd
+    consultation: [2026-02-09, 2026-05-08]
+    final: 2026-10-01
+    applies_rule: "Six months after entry into force"
+    vendor: "Decides when a one-off transaction triggers due diligence, so it sets where your verification flow has to start."
+    source: https://www.amla.europa.eu/document/download/32e5aea0-52dc-4b0c-b93a-b0dd373fcd0f_en?filename=Final%20Report%20-%20draft%20RTS%20under%20Article%2019%289%29%20AMLR.pdf
+    checked: 2026-12
+  - id: rts-group
+    type: RTS
+    basis: "AMLR 16(4), 17(3)"
+    title: "Group-wide requirements and measures for branches and subsidiaries in third countries"
+    area: cdd
+    consultation: [2026-04-16, 2026-06-15]
+    final: 2026-10-01
+    applies_rule: "Six months after entry into force"
+    vendor: "Matters if one KYC set-up serves several entities of a group: it governs how customer data is shared between them."
+    source: https://www.amla.europa.eu/document/download/ffcb26fd-0a0e-4f4f-9c3d-9f3ce0a283b5_en?filename=Final%20Report%20-%20draft%20RTS%2016%284%29%20and%2017%283%29%20AMLR.pdf
+    checked: 2026-12
+  - id: gl-risk-factors
+    type: GL
+    basis: "AMLR 20(3)"
+    title: "Risk variables and risk factors"
+    area: cdd
+    plan: { consultation: "Q3 2026", final: "Q4 2026" }
+    vendor: "The inputs a customer risk score has to weigh."
+    source: https://www.amla.europa.eu/document/download/5ac4c728-9b4e-4416-b469-030f3fe32ce2_en
+    checked: 2026-12
+  - id: gl-monitoring
+    type: GL
+    basis: "AMLR 26(5)"
+    title: "Ongoing monitoring of business relationships"
+    area: monitoring
+    consultation: [2026-06-03, 2026-09-03]
+    final: 2026-12-02
+    applies: 2028-01-01
+    vendor: "Default settings of a ready-made or external monitoring tool need a documented check that they fit your risks."
+    source: https://www.amla.europa.eu/document/download/566dc3b5-6b3c-433b-80c2-e55d1380fa80_en?filename=Final%20Report%20-%20Guidelines%20under%2026%285%29%20AMLR.pdf
+    checked: 2026-12
+  - id: gl-outsourcing
+    type: GL
+    basis: "AMLR 18(8), 50"
+    title: "Outsourcing, reliance on another firm's due diligence and other third-party arrangements"
+    area: vendors
+    consultation: [2026-11-26, 2027-02-26]
+    final_expected: "Q2 2027"
+    vendor: "The draft treats remote customer due diligence as a critical function in principle and separates outsourcing from buying software, data or screening services."
+    source: https://www.amla.europa.eu/document/download/38dbab1f-5ffe-41ac-a646-dded75ddbb57_en
+    checked: 2026-12
+  - id: gl-bwra
+    type: GL
+    basis: "AMLR 10(4)"
+    title: "Business-wide risk assessment"
+    area: risk
+    consultation: [2026-04-16, 2026-07-15]
+    final: 2026-12-02
+    applies: 2028-01-01
+    vendor: "A vendor or consultant may help draft the assessment, but your firm approves it and has to understand it."
+    source: https://www.amla.europa.eu/document/download/7d7a7071-aa17-4a5d-a726-108047df1a81_en?filename=Final%20Report%20-%20Guidelines%20under%2010%284%29%20AMLR.pdf
+    checked: 2026-12
+  - id: gl-controls
+    type: GL
+    basis: "AMLR 9(4)"
+    title: "Internal policies, procedures and controls"
+    area: risk
+    plan: { consultation: "Q1 2027", final: "Q2 2027" }
+    vendor: "Sets the internal controls your vendor oversight sits inside."
+    source: https://www.amla.europa.eu/document/download/5ac4c728-9b4e-4416-b469-030f3fe32ce2_en
+    checked: 2026-12
+  - id: its-str
+    type: ITS
+    basis: "AMLR 69(3)"
+    title: "Format for reporting suspicions and providing transaction records"
+    area: reporting
+    consultation: [2026-07-02, 2026-09-20]
+    final: 2026-11-30
+    applies_rule: "Set when the Commission adopts it"
+    vendor: "Sets the format your case management tool has to export to the financial intelligence unit."
+    source: https://www.amla.europa.eu/policy/public-consultations_en
+    checked: 2026-12
+  - id: rts-sanctions
+    type: RTS
+    basis: "AMLD 53(10)"
+    title: "Pecuniary sanctions, administrative measures and periodic penalty payments"
+    area: supervision
+    final: true
+    source: https://www.amla.europa.eu/policy/regulatory-instruments_en
+    checked: 2026-12
+  - id: gl-base-amounts
+    type: GL
+    basis: "AMLD 53(11)"
+    title: "Base amounts for pecuniary sanctions"
+    area: supervision
+    consultation: [2026-11-25, 2027-02-25]
+    source: https://www.amla.europa.eu/policy/public-consultations_en
+    checked: 2026-12
+  - id: rts-selection
+    type: RTS
+    basis: "AMLAR 12(7)"
+    title: "Risk assessment for selecting financial firms for direct supervision by AMLA"
+    area: supervision
+    final: true
+    source: https://www.amla.europa.eu/policy/regulatory-instruments_en
+    checked: 2026-12
+  - id: rts-risk-profile-fs
+    type: RTS
+    basis: "AMLD 40(2)"
+    title: "Inherent and residual risk profile of obliged entities"
+    area: supervision
+    final: true
+    source: https://www.amla.europa.eu/policy/regulatory-instruments_en
+    checked: 2026-12
+  - id: rts-risk-profile-nfs
+    type: RTS
+    basis: "AMLD 40(2)"
+    title: "Inherent and residual risk profile of obliged entities in the non-financial sector"
+    area: supervision
+    consultation: [2026-07-13, 2026-09-27]
+    source: https://www.amla.europa.eu/policy/public-consultations_en
+    checked: 2026-12
+  - id: its-direct-supervision
+    type: ITS
+    basis: "AMLAR 15(3)"
+    title: "Cooperation within the supervisory system for direct supervision"
+    area: supervision
+    final: true
+    source: https://www.amla.europa.eu/policy/regulatory-instruments_en
+    checked: 2026-12
+  - id: rts-home-host
+    type: RTS
+    basis: "AMLD 46(4)"
+    title: "Home-host supervisory cooperation"
+    area: supervision
+    final: true
+    source: https://www.amla.europa.eu/policy/regulatory-instruments_en
+    checked: 2026-12
+  - id: rts-colleges-fs
+    type: RTS
+    basis: "AMLD 49(14)"
+    title: "Supervisory colleges in the financial sector"
+    area: supervision
+    consultation: [2026-11-23, 2026-12-23]
+    source: https://www.amla.europa.eu/policy/public-consultations_en
+    checked: 2026-12
+  - id: rts-colleges-nfs
+    type: RTS
+    basis: "AMLD 50(13)"
+    title: "Supervisory colleges in the non-financial sector"
+    area: supervision
+    consultation: [2026-11-23, 2026-12-23]
+    source: https://www.amla.europa.eu/policy/public-consultations_en
+    checked: 2026-12
+  - id: rts-central-db
+    type: RTS
+    basis: "AMLAR 11(6)"
+    title: "Central AML/CFT database"
+    area: supervision
+    consultation: [2026-10-07, 2026-11-03]
+    source: https://www.amla.europa.eu/policy/public-consultations_en
+    checked: 2026-12
+  - id: rts-contact-point
+    type: RTS
+    basis: "AMLD 41(2)"
+    title: "Central contact points: appointment criteria and functions"
+    area: supervision
+    plan: { consultation: "Q3 2026", final: "Q4 2026" }
+    source: https://www.amla.europa.eu/document/download/5ac4c728-9b4e-4416-b469-030f3fe32ce2_en
+    checked: 2026-12
+  - id: rts-fiu-exchange
+    type: RTS
+    basis: "AMLD 31(3)"
+    title: "Cross-border information exchange between financial intelligence units"
+    area: fiu
+    consultation: [2026-07-06, 2026-10-06]
+    final: true
+    source: https://www.amla.europa.eu/policy/regulatory-instruments_en
+    checked: 2026-12
+  - id: its-fiu-fiu
+    type: ITS
+    basis: "AMLD 31(2)"
+    title: "Format for exchanges between financial intelligence units"
+    area: fiu
+    final: true
+    source: https://www.amla.europa.eu/policy/regulatory-instruments_en
+    checked: 2026-12
+  - id: its-fiu-eppo
+    type: ITS
+    basis: "AMLR 81(1)"
+    title: "Reporting by financial intelligence units to the EPPO"
+    area: fiu
+    final: true
+    source: https://www.amla.europa.eu/policy/regulatory-instruments_en
+    checked: 2026-12
+  - id: its-amla-eppo
+    type: ITS
+    basis: "AMLAR 41(2)"
+    title: "Reporting by AMLA to the EPPO"
+    area: fiu
+    final: true
+    source: https://www.amla.europa.eu/policy/regulatory-instruments_en
+    checked: 2026-12
+
+# EBA guidelines that keep applying until AMLA's guidelines on the same subject start to apply (AMLAR Art. 54(5)).
+bridge:
+  - title: "Remote customer onboarding solutions"
+    basis: "AMLD V 13(1)"
+    source: https://www.amla.europa.eu/policy/regulatory-instruments_en
+    checked: 2026-12
+  - title: "ML/TF risk factors (customer due diligence)"
+    basis: "AMLD V 17, 18(4)"
+    source: https://www.amla.europa.eu/policy/regulatory-instruments_en
+    checked: 2026-12
+  - title: "Internal controls for EU and national restrictive measures"
+    basis: "TFR 23"
+    source: https://www.amla.europa.eu/policy/regulatory-instruments_en
+    checked: 2026-12
+
+# Dated events for the key dates timeline and the "Next deadline" line. `buyer: false` keeps an
+# event in the timeline but out of the next-deadline pick.
+events:
+  - date: 2024-07-09
+    event: "AMLR enters into force (published 19 June 2024)"
+    source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1624
+    checked: 2026-12
+  - date: 2026-10-01
+    event: "AMLA sends its final customer due diligence, thresholds and group-wide standards to the Commission"
+    source: https://www.amla.europa.eu/press-release-amla-finalises-key-standards-private-sector_en
+    checked: 2026-12
+  - date: 2026-12-02
+    event: "AMLA publishes final guidelines on ongoing monitoring and business-wide risk assessment"
+    source: https://www.amla.europa.eu/press-release-amla-publishes-guidelines-assessing-and-monitoring-money-laundering-risks_en
+    checked: 2026-12
+  - date: 2027-02-10
+    event: "AMLA public hearing on the draft outsourcing and reliance guidelines"
+    source: https://www.amla.europa.eu/policy/public-consultations/consultation-draft-guidelines-reliance-outsourcing-and-third-party-arrangements_en
+    checked: 2026-12
+  - date: 2027-02-26
+    event: "Consultation on the outsourcing and reliance guidelines closes"
+    source: https://www.amla.europa.eu/policy/public-consultations/consultation-draft-guidelines-reliance-outsourcing-and-third-party-arrangements_en
+    checked: 2026-12
+  - date: 2027-07-01
+    event: "AMLA starts selecting the first firms for direct supervision (latest date)"
+    source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1620
+    checked: 2026-12
+  - date: 2027-07-10
+    event: "AMLR applies"
+    source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1624
+    checked: 2026-12
+  - date: 2028-01-01
+    event: "Guidelines on ongoing monitoring and business-wide risk assessment apply"
+    source: https://www.amla.europa.eu/press-release-amla-publishes-guidelines-assessing-and-monitoring-money-laundering-risks_en
+    checked: 2026-12
+  - date: 2028-12-31
+    event: "Deadline to carry out or update business-wide risk assessments under the new guidelines"
+    source: https://www.amla.europa.eu/press-release-amla-publishes-guidelines-assessing-and-monitoring-money-laundering-risks_en
+    checked: 2026-12
+  - date: 2029-07-10
+    event: "AMLR applies to professional football clubs and football agents"
+    source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1624
+    checked: 2026-12

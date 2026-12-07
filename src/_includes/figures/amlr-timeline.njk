@@ -1,0 +1,4 @@
+{#- AMLR key dates (owner, 2026-12-06). Data: amlr.yml, events. Past and coming dates and the "today"
+line are set at build time; the tracker script moves the line in the reader's browser. -#}
+{%- set am = amlrView -%}
+<figure class="art-fig cc-tl amlr-tl" data-amlr-tl><ol>{% set placed = false %}{% for e in am.events %}{% if not placed and not e.done %}{% set placed = true %}<li class="amlr-tl__now" data-amlr-now><span>As of {{ am.todayLabel }}</span></li>{% endif %}<li class="cc-tl__item cc-tl__item--eu{% if e.done %} is-done{% endif %}" data-date="{{ e.iso }}"><time datetime="{{ e.iso }}">{{ e.label }}</time><p>{{ e.event }}</p></li>{% endfor %}</ol><figcaption>AMLR and AMLA dates for firms, from the two regulations and AMLA's pages linked in this guide; checked on {{ am.checkedLabel }}.</figcaption></figure>
