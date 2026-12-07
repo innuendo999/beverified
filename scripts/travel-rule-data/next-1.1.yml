@@ -1,0 +1,32 @@
+# Travel Rule 1.1: data collected ahead of the next version (docs/scoring-travel-rule.md, section 11; owner, 2026-12-07).
+# Not read by the build and not read by scripts/rescore-travel-rule.mjs: nothing here changes a Travel Rule 1.0 score.
+# One entry per provider and field: {value, note, url, checked}. Public pages only. A field we have not checked is left out.
+# Fields:
+#   sunrise_procedure          documented procedure for counterparties where the rule is not in force (not just a fallback channel)
+#   proof_visible_on_transfer  the transfer record shows or links the ownership proof that covers it
+#   whitelisting               a verified self-hosted address is reused for later transfers (EBA/GL/2024/11 para 86)
+#   counterparty_licence_gate  the tool checks a counterparty against a licence register before the first message and stops it on failure
+#   byok_documented            the vendor documents that it cannot read data held under customer keys
+#   deposit_without_message    the product flags an on-chain deposit that arrives with no Travel Rule message, before crediting
+#   chains_count_public        number of supported chains or assets on a public list
+#   cross_vendor_tests[]       public test of a transfer between customers of two vendors, confirmed by both sides
+
+21analytics:
+  proof_visible_on_transfer: {value: no, note: 'proofs sit in the Proofs Overview per address and customer; the detailed transaction view has no ownership-proof field', url: 'https://docs.21analytics.ch/8.4.0/gui/self-hosted_wallets/index.html', checked: '2026-12-07'}
+  deposit_without_message: {value: no, note: 'docs tell the user to correlate the TRUST txId with custody records before crediting; no product feature described', url: 'https://docs.21analytics.ch/8.4.0/core-concepts/trust_flow.html', checked: '2026-12-07'}
+  counterparty_licence_gate: {value: no, note: 'due diligence status is set by the customer', url: 'https://docs.21analytics.ch/8.4.0/gui/counterparty_vasps/add_vasp.html', checked: '2026-12-07'}
+
+cryptoswift:
+  deposit_without_message: {value: yes, note: 'guide for a deposit that arrives without accessible Travel Rule data: hold until backfill or release, rule engine decision', url: 'https://docs.cryptoswift.eu/docs/integration-guides/incoming-transactions/missing-travel-rule-data', checked: '2026-12-07'}
+
+width:
+  counterparty_licence_gate: {value: stated, note: 'counterparty VASPs verified against licensed-entity registries before any data is shared (vendor page; whether the message is stopped on failure is not stated)', url: 'https://www.width.com/travel-rule', checked: '2026-12-07'}
+
+notabene:
+  byok_documented: {value: unclear, note: 'security page says data is encrypted end to end and PII sits in escrow unless the customer brings its own keys; it does not say Notabene cannot read it (open since 2026-12-01)', url: 'https://notabene.id/security', checked: '2026-12-01'}
+
+verifyvasp:
+  sunrise_procedure: {value: stated, note: 'VerifyNAME for counterparties in jurisdictions without rules; little detail in the current FAQ', url: 'https://www.verifyvasp.com/en/company/faq', checked: '2026-12-07'}
+
+codevasp:
+  deposit_without_message: {value: stated, note: 'homepage sentence: identify the origin VASP and request data when Travel Rule data is missing; does not say before crediting', url: 'https://www.codevasp.com/en', checked: '2026-12-07'}
