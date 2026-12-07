@@ -48,7 +48,6 @@ for (const file of readdirSync(`${DATA}/providers`)) {
   must(p.pricing?.verified, "pricing.verified");
   const facts = p.facts || [];
   must(facts.length && facts.every((f) => f.source), `facts sources (${facts.filter((f) => f.source).length}/${facts.length})`);
-  must(p.use_case_verdicts?.length, "use_case_verdicts");
   must(p.certifications?.length, "certifications");
   must(p.user_ratings?.length, "user_ratings (G2/Capterra: rating, count, date)");
   must(p.segments?.length, "segments");

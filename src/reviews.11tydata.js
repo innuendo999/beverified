@@ -11,6 +11,7 @@ import { isListed as inCertTracker } from "./_lib/cert-tracker.js";
 import { productGroups, keyFacts, bestEvidence, awardsFor, fitBlock, costAtVolume, sourceLinks } from "./_lib/review-v6.js";
 import { currentAwards } from "./_lib/awards.js";
 import { guilloche } from "./_lib/hero.js";
+import { useCaseVerdicts } from "./_lib/use-cases.js";
 
 // Travel Rule key facts: price, deployment, networks built in, founded (canvas page "Travel Rule")
 function trFacts(p, base, dep, nets) {
@@ -139,6 +140,8 @@ export default {
         evidence: bestEvidence(p),
         awards: awardsFor(p, awardsAll(), d.rankings),
         fit: fitBlock(p, d.rankings, d.categories, d.providers),
+        // Use-case fit table (use_case_verdicts[] shape, built from capabilities, certificates, networks and rank; src/_lib/use-cases.js)
+        useCases: useCaseVerdicts(p, d.rankings, d.categories),
         alts,
         sponsor: reviewSponsor(d.placements, ctx, p.slug),
         plans: p.pricing?.plans || [],
