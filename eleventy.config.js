@@ -69,7 +69,7 @@ export default function (eleventyConfig) {
 
   // One link per external URL per page (owner, 2026-12-06): the first link stays, later links to the
   // same URL render as plain text. Sponsored placements (data-ad), icon-only links and
-  // per-row evidence links in tools (data-keep-link: crypto checklist, fraud AI matrix) are never touched. Runs after vendor-nofollow.
+  // per-row links in tools (data-keep-link: crypto checklist, fraud AI matrix, Travel Rule ranking table) are never touched. Runs after vendor-nofollow.
   eleventyConfig.addTransform("external-dedupe", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
     const seen = new Set();
