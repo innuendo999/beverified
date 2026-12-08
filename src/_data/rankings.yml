@@ -2226,6 +2226,58 @@ south-africa:
     legacy_price_shown: Custom pricing
     legacy_rating_shown: null
     segments: []
+singapore:
+  title: Best KYC & AML Providers for Singapore in 2026
+  # Order: Singapore 1.0 score (owner approved 2026-12-08; docs/scoring-singapore.md, category_scores.singapore).
+  # Eligibility: Singpass or Myinfo verification on the vendor's own site or docs; early access counts (owner, 2026-12-08).
+  # Evidence check 8 Dec 2026: reports/verification/singapore-singpass-2026-12.md. No MAS-supervised client named by any of the three.
+  providers:
+  - slug: sumsub
+    name: Sumsub
+    award: Editor's Choice
+    tagline: Document-free Singpass checks as an aggregator, listed in its API docs, with data hosting in Singapore.
+    coverage: Global
+    size: null
+    pros:
+    - Its API reference documents a Singapore Singpass check, sgp_gov_singpass
+    - Acts as an aggregator, so clients reach Singpass without building their own integration, per Sumsub (November 2025)
+    - Stores and processes applicant data in Singapore through its Local Data Processing option
+    cons:
+    - Singpass checks are non-document checks, which sit only in the Enterprise plan, from $12,000 a year
+    - Clients must be registered in Singapore with a UEN, and Singpass approves each client's request case by case
+    - Disclosed in February 2026 that an attacker had access to a support system from July 2024 to January 2026
+    segments: []
+  - slug: shufti-pro
+    name: Shufti Pro
+    award: Best for Corporate Onboarding
+    tagline: Singpass and Myinfo onboarding, Myinfo business and live ACRA checks for companies, with NRIC, pass and NFC passport checks.
+    coverage: Global
+    size: null
+    pros:
+    - Uses Myinfo business and confirms each UEN with a live ACRA call, per its Singapore page
+    - Checks the NRIC, FIN-linked passes and the Singapore passport, with the chip read over NFC, per Shufti
+    - Liveness tested by iBeta to ISO/IEC 30107-3 Level 3
+    cons:
+    - Its Singpass route is described on its Singapore page only, with no developer docs or approval statement we could find
+    - No public sub-processor list or status page found
+    - Enterprise pricing above the Essentials tier is quote-only
+    segments: []
+  - slug: persona
+    name: Persona
+    award: Best for Custom Workflows
+    tagline: Singpass authentication and Myinfo data inside configurable verification workflows, in early access since July 2026.
+    coverage: Global, 200+ countries and territories
+    size: Mid-market to Enterprise
+    pros:
+    - Says GovTech approved it to operate as a Singpass aggregator, after it registered a Singapore entity (July 2026)
+    - Adds Myinfo data such as legal name, NRIC number, date of birth and address to the verification record, per Persona
+    - Selfie Liveness 2.0 tested by iBeta to ISO/IEC 30107-3 Level 2
+    cons:
+    - Singpass through Persona is in early access, by request
+    - Data centers in the US or EU only, with no Singapore hosting option
+    - Only the Essential plan is priced (from $250 a month), with a 12-month minimum term
+    segments: []
+
 kyc:
   title: Best KYC Providers in 2026
   providers:
