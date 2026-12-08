@@ -21,6 +21,7 @@ export const CAP_LABELS = {
   // Fraud 1.0 keys (docs/scoring-fraud.md); labels for glossary "Providers that offer it" tables.
   fraud_ato: "Account takeover detection", fraud_scam: "Scam (APP) detection", fraud_mule: "Money mule detection",
   payee_verification: "Payee name check (CoP or VoP)",
+  behavioral_biometrics: "Behavioral biometrics", device_intelligence: "Device intelligence", fraud_check: "Check fraud detection",
 };
 // Keys whose note is always shown (coverage counts, price points, evidence level), not only for add-on or partial cells.
 // injection_detection notes start with the evidence level: "independently tested" or "vendor-stated".

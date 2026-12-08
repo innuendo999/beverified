@@ -1,0 +1,60 @@
+term: Device fingerprinting
+also_known_as: [Device fingerprint, Device intelligence, Device identification]
+cluster: fraud
+definition: Device fingerprinting identifies a phone, tablet or computer by combining details it exposes, such as browser, operating system, settings and network data, into one identifier. Fraud tools use it to recognize returning devices, spot new devices on existing accounts and link accounts that share a device.
+seo_title: "What Is Device Fingerprinting? | BeVerified"
+seo_description: "Device fingerprinting: how banks recognize devices to catch account takeover and linked fake accounts, what the FFIEC and EDPB say, and what to ask vendors."
+capability: device_intelligence
+rankings: [fraud-prevention]
+related: [behavioral-biometrics, account-takeover, money-mule, synthetic-identity-fraud, injection-attack-detection]
+body: |
+  ## How device fingerprinting works
+
+  A script on a web page or an SDK inside a mobile app reads details the device reveals: browser and version, operating system, language and time zone, screen and hardware traits, and network data such as the IP address. Combined, these give an identifier that is usually stable for one device and different from most others. It is a best match, not a serial number: a software update or a new browser can change it, and many devices of the same model look alike.
+
+  The FFIEC's 2021 guidance [Authentication and Access to Financial Institution Services and Systems](https://www.fdic.gov/sites/default/files/2024-03/fil21055a.pdf) describes device identification and enrollment as identifying unique identifiers or characteristics of a customer's device and using them to authenticate. It also warns that some identifiers, such as device cookies, geolocation and IP address matching, are insecure and ineffective when used alone, but can be combined with other controls.
+
+  Fraud tools use the fingerprint in three main ways. They check whether a login comes from a device the customer has used before, which matters for [account takeover](/glossary/account-takeover/). They count how many accounts or applications come from one device, which exposes [synthetic identity fraud](/glossary/synthetic-identity-fraud/) and [money mule](/glossary/money-mule/) networks. And many products add device intelligence on top: signs of emulators, rooted or jailbroken phones, remote access tools and location spoofing.
+
+  ## What the rules say
+
+  In the EU, device fingerprinting falls under Article 5(3) of the ePrivacy Directive, which covers storing information on, or gaining access to information in, a user's device. The EDPB's [Guidelines 2/2023](https://edpb.europa.eu/system/files/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf) (version 2.0, adopted 7 October 2024) recall that the Article 29 Working Party's Opinion 9/2014 already placed fingerprinting within that scope. They add that collecting context data such as HTTP headers or the user agent for fingerprinting can bring Article 5(3) into play. The guidelines do not settle when the consent exemptions apply; that has to be assessed case by case.
+
+  For strong customer authentication under PSD2, the EBA's [Opinion EBA-Op-2019-06](https://www.eba.europa.eu/sites/default/files/documents/10180/2622242/4bf4e536-69a5-44a5-a685-de42e292ef78/EBA%20Opinion%20on%20SCA%20elements%20under%20PSD2%20.pdf) says an app or browser can be evidence of possession only through a device-binding process that ensures a unique connection with the device. An app that is simply installed on the device is not a compliant possession element.
+
+  ## Common confusions
+
+  A device fingerprint recognizes a device from what it exposes. Device binding, in the EBA's sense, ties an app or key to one device on purpose, usually with cryptographic keys, so it can serve as an authentication element. [Behavioral biometrics](/glossary/behavioral-biometrics/) is about how the person uses the device, not the device itself. Cookies and IP addresses are single identifiers that a fingerprint may use, but on their own they are easy to clear or change.
+
+  ## What to check when you compare providers
+
+  Ask how stable the identifier is across browser updates, private browsing and app reinstalls, whether the tool detects emulators, remote access and spoofed locations, and whether it links accounts across your whole customer base. Check how the vendor handles consent or the legal basis for collection in each market you serve. The [fraud prevention ranking](/providers/fraud-prevention/) shows which reviewed providers describe device intelligence.
+buyer_questions:
+  - How stable is your device identifier across browser updates, private browsing and app reinstalls?
+  - Do you detect emulators, rooted or jailbroken devices, remote access tools and location spoofing?
+  - Can you show every account and application linked to one device across our customer base?
+  - Does a new device on an existing account change the payment decision in real time?
+  - What legal basis or consent model do you recommend for collecting device data in the EU and UK?
+faq:
+  - q: Is device fingerprinting allowed in the EU?
+    a: It falls under Article 5(3) of the ePrivacy Directive, according to the Article 29 Working Party and the EDPB. Whether consent is needed or an exemption applies depends on the specific use and has to be assessed case by case.
+  - q: Can fraudsters fake a device fingerprint?
+    a: They can change single attributes such as cookies, IP address or location, which is why the FFIEC calls those identifiers insecure when used alone. Tools combine many attributes and look for signs of emulators and spoofing.
+  - q: What is the difference between device fingerprinting and device binding?
+    a: Fingerprinting recognizes a device from the details it exposes. Device binding deliberately links an app or key to one device, and the EBA accepts it as evidence of possession for strong customer authentication.
+sources:
+  - title: Authentication and Access to Financial Institution Services and Systems
+    publisher: Federal Financial Institutions Examination Council (published by the FDIC)
+    url: https://www.fdic.gov/sites/default/files/2024-03/fil21055a.pdf
+    accessed: 2026-12
+  - title: "Guidelines 2/2023 on Technical Scope of Art. 5(3) of ePrivacy Directive, version 2.0"
+    publisher: European Data Protection Board
+    url: https://edpb.europa.eu/system/files/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf
+    accessed: 2026-12
+  - title: "Opinion of the European Banking Authority on the elements of strong customer authentication under PSD2 (EBA-Op-2019-06)"
+    publisher: European Banking Authority
+    url: https://www.eba.europa.eu/sites/default/files/documents/10180/2622242/4bf4e536-69a5-44a5-a685-de42e292ef78/EBA%20Opinion%20on%20SCA%20elements%20under%20PSD2%20.pdf
+    accessed: 2026-12
+author: andrii-klymenko
+published: 2026-12-08
+updated: 2026-12-08

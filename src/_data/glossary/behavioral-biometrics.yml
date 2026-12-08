@@ -1,0 +1,60 @@
+term: Behavioral biometrics
+also_known_as: [Behavioural biometrics, Behavioral biometric authentication]
+cluster: fraud
+definition: Behavioral biometrics recognizes a person by how they use a device, such as typing rhythm, swipes, taps and mouse movement, rather than by what they know or carry. Banks and fintechs use it to spot account takeover and sessions that do not look like the account owner.
+seo_title: "What Are Behavioral Biometrics? | BeVerified"
+seo_description: "Behavioral biometrics: how typing, swipe and mouse patterns help banks spot account takeover, what the EBA and ICO say, and what to ask vendors."
+capability: behavioral_biometrics
+rankings: [fraud-prevention]
+related: [device-fingerprinting, account-takeover, liveness-detection, authorised-push-payment-fraud, transaction-monitoring]
+body: |
+  ## How behavioral biometrics works
+
+  The US banking agencies list behavioral biometrics among authentication solutions in the FFIEC's 2021 guidance [Authentication and Access to Financial Institution Services and Systems](https://www.fdic.gov/sites/default/files/2024-03/fil21055a.pdf). There, the software studies how a customer interacts with a phone or other access device, using data such as finger swipes, taps, keystrokes and mouse usage.
+
+  In practice a tool builds a profile from a customer's earlier sessions: how fast they type, the pauses between fields, how they hold and tilt the phone, how they scroll and move the pointer. Each new session is compared with that profile and with patterns seen in fraud, and the result is a score that a risk engine can use next to device, location and payment data. The check runs in the background, so a genuine customer usually notices nothing.
+
+  Fraud teams use the same data for two questions. The first is whether this is the same person who normally uses the account, which matters for [account takeover](/glossary/account-takeover/). The second is whether a human is there at all, since scripts and bots move and type in ways people do not.
+
+  ## What the rules say
+
+  In the EU, strong customer authentication under PSD2 needs two of three elements: knowledge, possession and inherence. In its [Opinion on the elements of strong customer authentication](https://www.eba.europa.eu/sites/default/files/documents/10180/2622242/4bf4e536-69a5-44a5-a685-de42e292ef78/EBA%20Opinion%20on%20SCA%20elements%20under%20PSD2%20.pdf) (EBA-Op-2019-06, 21 June 2019), the EBA says inherence includes behavioural biometrics. It gives keystroke dynamics, heart rate and the angle at which the user holds the device as examples, on the condition that the approach gives a very low probability of the wrong person being authenticated. A swiping path the user has memorised is not inherence, though it may count as knowledge.
+
+  In the UK, the ICO's [guidance on biometric data](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/biometric-data-guidance-biometric-recognition/key-data-protection-concepts/) says information about physical, physiological or behavioural characteristics, such as the way someone types, can be biometric data. It becomes special category biometric data when it is used to uniquely identify someone, and the ICO says biometric recognition systems process that kind of data. That brings stricter conditions for lawful processing.
+
+  ## Common confusions
+
+  Behavioral biometrics is about the person. [Device fingerprinting](/glossary/device-fingerprinting/) is about the phone or computer, and the two are often sold together as session signals. It is also different from [liveness detection](/glossary/liveness-detection/), which checks that a face capture comes from a live person at one moment, and from [transaction monitoring](/glossary/transaction-monitoring/), which looks at payments rather than how the customer moves through the app.
+
+  ## What to check when you compare providers
+
+  Ask which signals the tool reads on web and in the mobile app, how many sessions it needs before a profile is useful, and how the score reaches the payment decision. Ask how it treats people whose patterns change for good reasons, such as a new phone, an injury or assistive technology, and what data is stored and where. The [fraud prevention ranking](/providers/fraud-prevention/) shows which reviewed providers describe behavioral biometrics, and the guide to [AI fraud detection in banking](/guide/ai-fraud-detection/) explains how such signals are tested.
+buyer_questions:
+  - Which behavioral signals do you collect on web and on mobile, and which ones need an SDK in our app?
+  - How many sessions does a customer need before their profile is reliable, and what happens before that?
+  - Does the behavioral score feed the payment decision in real time, or only the login?
+  - How do you avoid false alerts for customers who use assistive technology or change devices?
+  - What raw data and templates do you store, for how long, and in which region?
+faq:
+  - q: Can behavioral biometrics count as strong customer authentication?
+    a: Under the EBA's 2019 Opinion it can count as the inherence element if the implementation gives a very low probability of the wrong person being authenticated. A memorised swiping path does not count as inherence.
+  - q: Is behavioral biometric data personal data?
+    a: Yes. The ICO treats behavioural characteristics such as the way someone types as possible biometric data, and as special category biometric data when used to uniquely identify a person.
+  - q: Does behavioral biometrics replace passwords or one-time codes?
+    a: Usually not. It runs in the background as one layer next to other controls, and the FFIEC guidance lists it among several authentication solutions rather than as a replacement for them.
+sources:
+  - title: "Opinion of the European Banking Authority on the elements of strong customer authentication under PSD2 (EBA-Op-2019-06)"
+    publisher: European Banking Authority
+    url: https://www.eba.europa.eu/sites/default/files/documents/10180/2622242/4bf4e536-69a5-44a5-a685-de42e292ef78/EBA%20Opinion%20on%20SCA%20elements%20under%20PSD2%20.pdf
+    accessed: 2026-12
+  - title: Authentication and Access to Financial Institution Services and Systems
+    publisher: Federal Financial Institutions Examination Council (published by the FDIC)
+    url: https://www.fdic.gov/sites/default/files/2024-03/fil21055a.pdf
+    accessed: 2026-12
+  - title: "Biometric data guidance: key data protection concepts"
+    publisher: Information Commissioner's Office
+    url: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/biometric-data-guidance-biometric-recognition/key-data-protection-concepts/
+    accessed: 2026-12
+author: andrii-klymenko
+published: 2026-12-08
+updated: 2026-12-08

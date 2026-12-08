@@ -1,0 +1,68 @@
+term: Check fraud
+also_known_as: [Cheque fraud, Check washing, Mail theft-related check fraud]
+cluster: fraud
+definition: Check fraud is the use of stolen, altered, counterfeit or forged paper checks to take money, usually by depositing them into an account the criminal controls before the bank notices. FinCEN has warned of a nationwide surge in US check fraud linked to checks stolen from the mail.
+seo_title: "What Is Check Fraud? Washing, Counterfeits and Holds | BeVerified"
+seo_description: "Check fraud: how stolen checks are washed, counterfeited and deposited, what FinCEN and the Fed report, how Reg CC holds work, and what to ask vendors."
+capability: fraud_check
+rankings: [fraud-prevention]
+related: [money-mule, synthetic-identity-fraud, suspicious-activity-report, account-takeover, structuring]
+body: |
+  ## How check fraud works
+
+  On 27 February 2023 FinCEN and the US Postal Inspection Service issued an alert (FIN-2023-Alert003) on a nationwide surge in check fraud linked to mail theft. The alert says criminals target personal, business and tax refund checks as well as government benefit checks, and describes check washing: using chemicals to remove the original ink so the payee, and often the amount, can be rewritten.
+
+  FinCEN's later [Financial Trend Analysis](https://fincen.gov/sites/default/files/shared/FTA-Check-Fraud-FINAL508.pdf) looked at reports filed in the six months after the alert. In a manual review, about 44% of the stolen checks were altered and deposited, about 26% were used as templates for counterfeits and about 20% were signed fraudulently and deposited. ATMs and remote deposit capture were the preferred ways to deposit them, so that nobody at the receiving bank handled the paper. Criminals also opened accounts, usually online, with stolen or [synthetic identities](/glossary/synthetic-identity-fraud/), and some romance and employment scams told victims to deposit a check and send the money on, using them as [money mules](/glossary/money-mule/).
+
+  ## How big the problem is
+
+  FinCEN says fraud, including check fraud, is the largest source of illicit proceeds in the United States. In its [2023 release](https://www.fincen.gov/news/news-releases/fincen-alert-nationwide-surge-mail-theft-related-check-fraud-schemes-targeting) it reported more than 350,000 suspicious activity reports on potential check fraud in 2021, up 23% on 2020, and more than 680,000 in 2022. In the six months after the alert, 841 institutions filed 15,417 reports on mail theft-related check fraud covering more than $688 million in suspicious activity, 88% of them from banks.
+
+  In the Federal Reserve Financial Services [2026 Risk Officer Report](https://frbservices.org/news/press-releases/042226-financial-institutions-report-rising-fraud-trends-major-payment-channels-criminal-tactics-evolve-risk-officer-survey-finds), based on a survey of more than 400 risk professionals in the fourth quarter of 2025, 60% of institutions reported check fraud. The release lists increases for counterfeit checks (+32%), check washing (+21%) and forgery (+18%). In June 2025 the Federal Reserve, FDIC and OCC asked for public comment on how to reduce payments fraud, with a particular focus on check fraud.
+
+  ## Holds, reporting and what to check
+
+  Regulation CC (12 CFR 229.13) lets a US bank hold check deposits longer than the normal schedule in set cases: new accounts in their first 30 days, deposits over $6,725 in one banking day, redeposited checks, repeated overdrafts and reasonable cause to doubt that a check will be paid. That last reason must rest on facts, not on the type of check or customer, and the customer must get a written notice with the reason. For reporting, FinCEN asked institutions to use the key term "FIN-2023-MAILTHEFT" and tick the check fraud box on the [suspicious activity report](/glossary/suspicious-activity-report/).
+
+  When you compare tools, ask whether they analyze the check image itself (payee and amount changes, signatures, check stock) and combine it with account signals: a new account, a first large deposit through mobile or ATM, a payee name that does not match the account holder, money leaving soon after funds become available. The [fraud prevention ranking](/providers/fraud-prevention/) shows which reviewed providers describe check fraud detection.
+buyer_questions:
+  - Do you analyze the image of each deposited check for altered payees, amounts and signatures, or only the deposit data?
+  - Can you compare a deposited check with earlier checks from the same payer account to catch counterfeits?
+  - How do you score deposits made through mobile remote deposit capture and ATMs?
+  - Do you link check deposits to account age, payee name match and how fast funds leave the account?
+  - "Can your alerts support a Regulation CC hold notice with the reason in plain words?"
+faq:
+  - q: What is check washing?
+    a: Check washing is using chemicals to remove the ink on a stolen check so the criminal can write in a new payee, and often a higher amount. FinCEN describes it in its 2023 alert on mail theft-related check fraud.
+  - q: Can a bank hold a check it thinks is fraudulent?
+    a: In the US, Regulation CC lets a bank extend a hold when it has reasonable cause, based on facts, to doubt that the check will be paid. It must give the customer written notice with the reason.
+  - q: How should banks report check fraud linked to mail theft?
+    a: FinCEN asked institutions to include the key term "FIN-2023-MAILTHEFT" in suspicious activity reports and to mark the check fraud box.
+sources:
+  - title: FinCEN Alert on Nationwide Surge in Mail Theft-Related Check Fraud Schemes Targeting the U.S. Mail (news release)
+    publisher: Financial Crimes Enforcement Network
+    url: https://www.fincen.gov/news/news-releases/fincen-alert-nationwide-surge-mail-theft-related-check-fraud-schemes-targeting
+    accessed: 2026-12
+  - title: "FIN-2023-Alert003, official Spanish translation (the English version is authoritative)"
+    publisher: Financial Crimes Enforcement Network
+    url: https://fincen.gov/sites/default/files/2024-12/FinCEN-Alert-Mail-Theft-Related-Check-Fraud-Spanish-Translation-FINAL-508c.pdf
+    accessed: 2026-12
+  - title: "Financial Trend Analysis: Mail Theft-Related Check Fraud"
+    publisher: Financial Crimes Enforcement Network
+    url: https://fincen.gov/sites/default/files/shared/FTA-Check-Fraud-FINAL508.pdf
+    accessed: 2026-12
+  - title: Financial institutions report rising fraud trends across all major payment channels as criminal tactics evolve, risk officer survey finds
+    publisher: Federal Reserve Financial Services
+    url: https://frbservices.org/news/press-releases/042226-financial-institutions-report-rising-fraud-trends-major-payment-channels-criminal-tactics-evolve-risk-officer-survey-finds
+    accessed: 2026-12
+  - title: Federal bank regulatory agencies seek comment to address payments and check fraud
+    publisher: Board of Governors of the Federal Reserve System
+    url: https://www.federalreserve.gov/newsevents/pressreleases/bcreg20250616a.htm
+    accessed: 2026-12
+  - title: "12 CFR 229.13, Exceptions (Regulation CC)"
+    publisher: Electronic Code of Federal Regulations
+    url: https://www.ecfr.gov/current/title-12/chapter-II/subchapter-A/part-229/subpart-B/section-229.13
+    accessed: 2026-12
+author: andrii-klymenko
+published: 2026-12-08
+updated: 2026-12-08
