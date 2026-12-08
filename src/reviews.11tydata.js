@@ -9,7 +9,7 @@ import { profileFor, heroFacts, networkRows, factRows, certRows, incidentRow, fi
 import { fitCheckData, deployHero } from "./_lib/fit-check.js";
 import { isListed as inCertTracker } from "./_lib/cert-tracker.js";
 import { productGroups, keyFacts, bestEvidence, awardsFor, fitBlock, costAtVolume, sourceLinks } from "./_lib/review-v6.js";
-import { currentAwards } from "./_lib/awards.js";
+import { shownAwards } from "./_lib/awards.js";
 import { guilloche } from "./_lib/hero.js";
 import { useCaseVerdicts } from "./_lib/use-cases.js";
 import { priceLead } from "./_lib/seo-description.js";
@@ -27,7 +27,7 @@ function trFacts(p, base, dep, nets) {
 }
 
 let awardList = null; // computed once per build
-const awardsAll = () => (awardList ??= currentAwards().out);
+const awardsAll = () => (awardList ??= shownAwards());
 
 export default {
   pagination: { data: "providers", size: 1, alias: "p", resolve: "values", addAllPagesToCollections: true },

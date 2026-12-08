@@ -1,10 +1,15 @@
-// Every current award must be in src/_data/awardsIssued.json (run node scripts/awards-register.mjs), so badge URLs stay stable.
+// Badge URLs stay stable: every award of every year (fixed or live) must be in src/_data/awardsIssued.json
+// (run node scripts/awards-register.mjs, or scripts/awards-fix.mjs when a year is fixed). Spec docs/award-badges.md.
 import fs from "node:fs";
-import { currentAwards } from "../../src/_lib/awards.js";
+import { awardYears } from "../../src/_lib/awards.js";
 const issued = JSON.parse(fs.readFileSync(new URL("../../src/_data/awardsIssued.json", import.meta.url), "utf8"));
-const { out, held } = currentAwards();
-const missing = out.filter((a) => !issued.includes(a.id));
-missing.forEach((a) => console.log(`awards: ${a.id} not registered (run node scripts/awards-register.mjs)`));
+const { years, held } = awardYears();
+let missing = 0, n = 0;
+for (const y of years) for (const a of y.awards) {
+  n++;
+  const id = y.year === 2026 ? a.id : `${y.year}/${a.id}`;
+  if (!issued.includes(id)) { missing++; console.log(`awards: ${id} not registered (run node scripts/awards-register.mjs)`); }
+}
 held.forEach((h) => console.log(`awards: held ${h.id}: ${h.why}`));
-console.log(`awards: ${out.length} live, ${held.length} held, ${missing.length} issue(s)`);
-process.exit(missing.length ? 1 : 0);
+console.log(`awards: ${years.map((y) => `${y.year} ${y.fixed ? "fixed" : "live"} ${y.awards.length}`).join(", ")}; ${n} total, ${missing} issue(s)`);
+process.exit(missing ? 1 : 0);
