@@ -14,7 +14,7 @@ export default {
   pagination: { data: "categories", size: 1, alias: "c", resolve: "values", addAllPagesToCollections: true },
   permalink: (data) => data.c.url,
   eleventyComputed: {
-    navCurrent: (d) => (["australia", "brazil", "canada", "eu", "india", "mexico", "nigeria", "peru", "south-africa", "uk"].includes(d.c.slug) ? "regions" : "use-cases"),
+    navCurrent: (d) => (["australia", "brazil", "canada", "eu", "india", "mexico", "nigeria", "peru", "singapore", "south-africa", "uk"].includes(d.c.slug) ? "regions" : "use-cases"),
     seoTitle: (d) => d.c.seo?.title,
     seoDescription: (d) => d.c.seo?.description,
     updated: (d) => [d.c.updated, d.c.last_verified].filter(Boolean).sort().pop(),
