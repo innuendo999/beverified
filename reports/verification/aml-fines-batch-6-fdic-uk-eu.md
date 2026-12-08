@@ -74,4 +74,4 @@ Source: gov.uk "Businesses that have not complied with the money laundering regu
   - The other MSB rows are registration or notification penalties (regulations 21, 56, 57, 66): late registration, material change not notified, registration information.
 - Later windows (from 1 Oct 2025) are not published yet.
 
-Questions for the owner: (1) do registration and notification penalties count (Swedbank-type rule says no)? (2) how to date an HMRC entry that only has a six-month window (skip windows that start before 2025, or use the window end with `date_basis: published`)?
+Owner decisions, 9 Dec 2026: registration and notification penalties do not count; only windows that start in 2025 or later are used (the October 2024 to March 2025 window is skipped). Result: no HMRC entry so far; HMRC set live, to be re-read when the window from 1 October 2025 is published.
