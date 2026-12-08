@@ -1672,3 +1672,154 @@ items:
   repeat: false
   verified: '2026-12-08'
   corrections: []
+
+- id: ofsi-vanquis-2025-09
+  case_id: vanquis-2025-09
+  firm: Vanquis Bank Limited
+  firm_group: Vanquis
+  firm_type: bank
+  firm_desc: UK consumer lender regulated by the FCA
+  country: GB
+  regulator: ofsi
+  date: '2025-09-08'
+  date_basis: published
+  action: order_no_penalty
+  monetary: false
+  failures: [sanctions]
+  position: not_stated
+  document:
+    title: OFSI disclosure notice, Vanquis Bank Limited
+    type: decision
+    number: Disclosure under s149(3) Policing and Crime Act 2017
+    url: https://assets.publishing.service.gov.uk/media/68beb534de0987fe84e0dd0f/VBL_Disclosure_Notice_08SEPT2025.pdf
+  findings:
+  - text: Vanquis dealt with and made funds available to a designated person after designation, a £200 cash withdrawal and an £8.99 purchase.
+    pin: '¶¶9-10'
+    level: order
+  - text: Its screening flagged the person the day after designation, but the alert sat for eight days because first-line staff had been moved to remediation work.
+    pin: '¶¶8, 11, 15'
+    level: order
+  - text: OFSI found the bank had not ensured business continuity in its screening and published the breach instead of imposing a penalty.
+    pin: '¶¶4, 19'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-08'
+  corrections: []
+
+- id: ofsi-bank-of-scotland-2025-11
+  case_id: bank-of-scotland-2025-11
+  firm: Bank of Scotland PLC
+  firm_group: Lloyds Banking Group
+  firm_type: bank
+  firm_desc: UK bank in Lloyds Banking Group
+  country: GB
+  regulator: ofsi
+  date: '2025-11-10'
+  date_basis: signed
+  action: penalty
+  monetary: true
+  amount: {value: 160000, currency: GBP, pin: '¶7'}
+  failures: [sanctions, edd]
+  position: not_stated
+  position_note: OFSI states it was satisfied on the balance of probabilities (¶5); the bank made representations and did not ask for ministerial review (¶¶7, 9).
+  conduct_period: {from: '2023-02', to: '2023-02', pin: '¶3'}
+  document:
+    title: OFSI penalty notice, Bank of Scotland PLC
+    type: decision
+    number: Penalty under s146 Policing and Crime Act 2017
+    url: https://assets.publishing.service.gov.uk/media/697741f167ae94b3280137ee/Penalty_Publication_Notice_LBG_2026.pdf
+  findings:
+  - text: The bank let 24 payments totalling £77,383.39 go through an unrestricted account of a designated person in February 2023.
+    pin: '¶3'
+    level: order
+  - text: Screening missed a spelling variant of the name, and a PEP review did not escalate the account.
+    pin: '¶¶16, 19-20'
+    level: order
+  - text: OFSI rated the breach serious and applied the full voluntary disclosure discount.
+    pin: '¶¶24-26'
+    level: order
+  earlier: []
+  repeat: false
+  parallel_note: OFSI published the notice on 26 January 2026.
+  verified: '2026-12-08'
+  corrections: []
+
+- id: ofsi-deutsche-bank-london-2026-04
+  case_id: deutsche-bank-london-2026-04
+  firm: Deutsche Bank AG, London Branch
+  firm_group: Deutsche Bank
+  firm_type: bank
+  firm_desc: London branch of Deutsche Bank AG
+  country: GB
+  regulator: ofsi
+  date: '2026-04-30'
+  date_basis: signed
+  action: penalty
+  monetary: true
+  amount: {value: 165000, currency: GBP, pin: '¶¶1, 24'}
+  failures: [sanctions, kyb_ubo]
+  position: not_stated
+  position_note: The bank asked for ministerial review and then settled, waiving review and appeal (¶¶6, 30).
+  conduct_period: {from: '2022-06', to: '2022-07', pin: '¶15'}
+  document:
+    title: OFSI penalty notice, Deutsche Bank AG London Branch
+    type: decision
+    number: Penalty under s146 Policing and Crime Act 2017
+    url: https://assets.publishing.service.gov.uk/media/6a0c287bfcae986635db916d/DB_Penalty_Notice.pdf
+  findings:
+  - text: Two payments totalling £635,618.75 went to a company wholly owned by a designated person.
+    pin: '¶¶3, 15'
+    level: order
+  - text: Its screening lists held no ownership data for the company, so no alert was raised.
+    pin: '¶16'
+    level: order
+  - text: OFSI also questioned how the bank managed the customer's risk and relied on its self-certification.
+    pin: '¶¶19(d), 20(a)'
+    level: order
+  earlier: []
+  repeat: false
+  parallel_note: OFSI published the notice on 19 May 2026.
+  verified: '2026-12-08'
+  corrections: []
+
+- id: ofsi-citibank-london-2026-08
+  case_id: citibank-london-2026-08
+  firm: Citibank, N.A., London Branch
+  firm_group: Citi
+  firm_type: bank
+  firm_desc: London branch of Citibank, N.A.
+  country: GB
+  regulator: ofsi
+  date: '2026-08-11'
+  date_basis: signed
+  action: penalty
+  monetary: true
+  amount: {value: 4732830.58, currency: GBP, pin: '¶¶1, 60'}
+  failures: [sanctions, correspondent_cdd]
+  position: not_stated
+  position_note: The case was settled; the bank paid and waived ministerial review and appeal (¶¶8, 65-66). OFSI did not consider the breaches intentional (¶36).
+  conduct_period: {from: '2022-02', to: '2025-07', pin: '¶¶4, 22, 27, 30'}
+  document:
+    title: OFSI penalty notice, Citibank N.A. London Branch
+    type: decision
+    number: Penalty under s146 Policing and Crime Act 2017
+    url: https://assets.publishing.service.gov.uk/media/6a97e3ba5a0c25165ae46760/CBNA_London_Public_Penalty_Notice.pdf
+  findings:
+  - text: 970 payments totalling £19,720,127.43 breached UK financial sanctions.
+    pin: '¶12'
+    level: order
+  - text: Accounts of designated persons were not restricted promptly, and screening was not set to match a designated name to its variant.
+    pin: '¶¶16-17, 20'
+    level: order
+  - text: Correspondent banking chains were not re-screened, internal bank lists were not screened and screening lists lacked BIC data.
+    pin: '¶¶22-24'
+    level: order
+  - text: OFSI rated the case at its highest level and found controls relied on manual steps.
+    pin: '¶¶32, 37-38, 49-50'
+    level: order
+  earlier: []
+  repeat: false
+  parallel_note: OFSI published the notice on 2 September 2026.
+  verified: '2026-12-08'
+  corrections: []
