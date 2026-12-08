@@ -12,6 +12,7 @@ import { productGroups, keyFacts, bestEvidence, awardsFor, fitBlock, costAtVolum
 import { currentAwards } from "./_lib/awards.js";
 import { guilloche } from "./_lib/hero.js";
 import { useCaseVerdicts } from "./_lib/use-cases.js";
+import { priceLead } from "./_lib/seo-description.js";
 
 // Travel Rule key facts: price, deployment, networks built in, founded (canvas page "Travel Rule")
 function trFacts(p, base, dep, nets) {
@@ -37,7 +38,8 @@ export default {
     // Review is listed in the KYC Certification Tracker (same rule as the page): its certifications block links to its row.
     certTrackerRow: (d) => (d.p && d.p.status === "published" && (d.p.certifications || []).length && inCertTracker(d.p) ? `/kyc-certification-tracker/#${d.p.slug}` : null),
     seoTitle: (d) => d.p.seo?.title || `${d.p.name} Review | BeVerified`,
-    seoDescription: (d) => d.p.seo?.description,
+    // SEO test 2026-12: price-first description where seo.price_lead is set (src/_lib/seo-description.js)
+    seoDescription: (d) => priceLead(d.p) || d.p.seo?.description,
     updated: (d) => [d.p.updated, d.p.last_verified].filter(Boolean).sort().pop(),
     author: (d) => d.authors?.[d.p.author] || null,
     alts: (d) => (d.p.choose_instead || [])
