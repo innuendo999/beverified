@@ -4,7 +4,7 @@ Owner decisions, 23 Nov 2026 (canvas "BeVerified: award badges for providers, de
 
 - Badges only for **Editor's Choice (rank 1) and the awards of ranks 2 and 3** in each ranking (`rankings.yml`). Editor's Choice anywhere but rank 1 is held back.
 - Every "Best for" award must rest on a fact in the provider record or its ranking entry; checked before launch (`reports/awards-check-2026-11.md`).
-- Rules and the embed picker live on **/about/#awards** (no separate page). `/about/#<slug>` preselects the provider.
+- Rules and the embed picker live on **/about/#awards** (no separate page). `/about/#<slug>` preselects the provider's first award; `/about/#<ranking>/<slug>` (e.g. `/about/#uk/veriff`) preselects that award. Both scroll to the picker (fixed 8 Dec 2026: before, the page stayed at the top). Use the `<ranking>/<slug>` form in emails to vendors.
 - Vendors are told in a **separate email** after launch (not in the 1 Dec tracker emails).
 - Awards and badges are never sold (sentence in `site.json` `v3.adPolicy`).
 - Review pages: an awards block under the score card on desktop is proposed on the canvas (artboard ReviewHero), not built yet.
