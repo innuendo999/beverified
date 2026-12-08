@@ -64,4 +64,14 @@ FINRA Disciplinary Actions Online, full-text search "3310" and "anti-money laund
 
 FINRA monthly report PDFs use Identity-H fonts (no plain text layer for our in-page reader) and WebFetch is blocked by robots, so each AWC has to be read in the Chrome viewer.
 
-## HMRC (not started)
+## HMRC (read, nothing added yet: owner decision needed)
+
+Source: gov.uk "Businesses that have not complied with the money laundering regulations" pages for 2024 to 2025 and 2025 to 2026, read in the owner's Chrome on 9 Dec 2026. Sector codes per entry (EAB, ASP, AMP, HVD, TCSP, MSB). Only MSB rows were checked (owner rule).
+
+- 2025 to 2026 page (penalty notices 1 Apr to 30 Sep 2025; 337 entries): one MSB, DZX Limited, £1,740, regulation 57 (registration information).
+- 2024 to 2025 page (889 entries, 16 MSB): the only MSB window that can touch 2025 is "penalty notice between 1 October 2024 and 31 March 2025"; HMRC gives no exact date, so an entry cannot be placed before or after 1 January 2025.
+  - Control failures: United Worldwide Travel Ltd, £4,936, regulations 19 and 33 (policies, controls and procedures; due diligence), appeal received. Mat & Sam Afric Link Ltd, £1,620, regulations 19, 33 and 40 (policies, due diligence, record keeping), no appeal.
+  - The other MSB rows are registration or notification penalties (regulations 21, 56, 57, 66): late registration, material change not notified, registration information.
+- Later windows (from 1 Oct 2025) are not published yet.
+
+Questions for the owner: (1) do registration and notification penalties count (Swedbank-type rule says no)? (2) how to date an HMRC entry that only has a six-month window (skip windows that start before 2025, or use the window end with `date_basis: published`)?
