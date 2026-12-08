@@ -134,8 +134,19 @@ updated: "2026-11-23"
   }
   box.addEventListener("change", render);
   copy.addEventListener("click", function () { code.select(); try { navigator.clipboard.writeText(code.value); copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy code"; }, 1500); } catch (e) { document.execCommand("copy"); } });
-  if (location.hash.length > 1) { var h = location.hash.slice(1); for (var i = 0; i < pick.options.length; i++) if (pick.options[i].value.split("/").pop() === h) { pick.selectedIndex = i; break; } }
+  // /about/#<slug> or /about/#<ranking>/<slug>: pick that award and scroll to the picker (no element has the slug as id).
+  // Scroll again after images load: they move the section down while the page settles.
+  function toPicker() { var s = document.getElementById("awards"); s.scrollIntoView(); if (document.readyState !== "complete") window.addEventListener("load", function () { s.scrollIntoView(); }, { once: true }); }
+  function fromHash() {
+    var h = decodeURIComponent(location.hash.slice(1)); if (!h || h === "awards") return;
+    for (var i = 0; i < pick.options.length; i++) {
+      var v = pick.options[i].value.replace(/^\/badges\//, "");
+      if (v === h || v.split("/").pop() === h) { pick.selectedIndex = i; render(); toPicker(); return; }
+    }
+  }
   render();
+  fromHash();
+  window.addEventListener("hashchange", fromHash);
 })();
 </script>
 {%- endif %}
