@@ -9,3 +9,19 @@ layout: v3.njk
 {%- include "v3/review-v6.njk" %}
 {%- endif %}
 {%- include "v3/to-top.njk" %}
+{#- Counts clicks to the provider's site from this review (desk, Providers tab). Sends only the provider slug, the link kind
+    and the page path; the desk keeps a daily count per provider. No cookies, nothing stored in the browser. -#}
+<script>
+(function () {
+  var EP = "{{ site.v3.outClicks.endpoint }}";
+  if (!EP || !navigator.sendBeacon) return;
+  function send(e) {
+    if (e.type === "auxclick" && e.button !== 1) return;
+    var a = e.target.closest && e.target.closest("a[data-vendor]");
+    if (!a) return;
+    try { navigator.sendBeacon(EP, JSON.stringify({ p: a.getAttribute("data-vendor"), k: a.getAttribute("data-vendor-kind") || "review", page: location.pathname })); } catch (err) {}
+  }
+  document.addEventListener("click", send, true);
+  document.addEventListener("auxclick", send, true);
+})();
+</script>

@@ -670,6 +670,10 @@
       "turnstileSitekey": "0x4AAAAAAGgF8-OJAWc7cPOL",
       "note": "Claim profile and placement dialog: src/_includes/v3/contact-dialog.njk + src/assets/js/contact-form.js. Buttons opt in with data-form=\"claim\" or \"placement\" and keep their mailto href as the no-JS fallback. Messages go to the desk Worker (stored in the desk, emailed to support@)."
     },
+    "outClicks": {
+      "endpoint": "https://crm.beverified.org/api/out",
+      "note": "Clicks on a provider's own Visit button on its review (data-vendor) and on sponsored cards on reviews (data-vendor-kind=\"ad\"). The review page sends the provider slug with navigator.sendBeacon; the desk keeps only a daily count per provider, no cookies, no IP stored. Shown in the desk, Providers tab (owner, 2026-12-08)."
+    },
     "submitForm": {
       "endpoint": "https://crm.beverified.org/api/submit",
       "note": "Provider submission page /placement-options/submit/ (owner approved the canvas 2026-12-06): src/placement-options/submit.njk, questions src/_data/submitForm.yml, script src/assets/js/submit-form.js, styles .sf-* in v3.css. Turnstile site key from contactForm. The desk stores it, sends a confirmation link and only then puts it in the Inbox."
