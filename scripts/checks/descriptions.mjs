@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
+import { priceLead, missingPriceLead } from "../../src/_lib/seo-description.js";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const dir = path.join(root, "src/_data/categories");
@@ -45,6 +46,15 @@ for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".yml"))) {
 
   const ranked = new Set(list.flatMap(names));
   for (const n of reviewed) if (!ranked.has(n) && pos(d, n) >= 0) fail(slug, `names ${n}, which is not in this ranking`);
+}
+// Reviews with seo.price_lead (SEO test 2026-12): every label must exist in pricing.items.
+for (const f of fs.readdirSync(provDir).filter((f) => f.endsWith(".yml"))) {
+  const p = yaml.load(fs.readFileSync(path.join(provDir, f), "utf8"));
+  if (!p?.seo?.price_lead) continue;
+  const miss = missingPriceLead(p);
+  if (miss.length) { fail(p.slug, `seo.price_lead names labels not in pricing.items: ${miss.join("; ")}`); continue; }
+  const d = priceLead(p);
+  if (d.length > 160) { notes++; console.log(`${p.slug}: note, price lead ${d.length} characters (Google may cut over ~160)`); }
 }
 console.log(`descriptions: ${issues} issue(s), ${notes} length note(s)`);
 process.exit(issues ? 1 : 0);
