@@ -26,7 +26,7 @@
         </div>
         {%- if p.link.url and (p.link.type == "affiliate" or p.link.type == "paid") %}<p class="rv6-disclosure">{{ site.v3.disclosure }} <a href="{{ site.v3.disclosureHref }}">How we make money</a></p>{% endif %}
         <div class="rv6-cta">
-          {%- if p.link.url %}<a class="btn btn--primary" href="{{ p.link.url }}" rel="{{ p.link | outRel }}" target="_blank">Visit {{ p.name }} <span aria-hidden="true">↗</span></a>{% if (p.link.type == "paid" or p.link.type == "affiliate") and p.link.label != false %}<span class="paid-note">Sponsored link</span>{% endif %}{% endif %}
+          {%- if p.link.url %}<a class="btn btn--primary" href="{{ p.link.url }}" rel="{{ p.link | outRel }}" target="_blank" data-vendor="{{ p.slug }}">Visit {{ p.name }} <span aria-hidden="true">↗</span></a>{% if (p.link.type == "paid" or p.link.type == "affiliate") and p.link.label != false %}<span class="paid-note">Sponsored link</span>{% endif %}{% endif %}
           {%- if v.alts.length %}<a class="btn btn--secondary" href="#alternatives">Compare {{ v.alts.length }} alternative{% if v.alts.length > 1 %}s{% endif %}</a>{% endif %}
         </div>
       </div>
@@ -37,7 +37,7 @@
           <span class="rv6-ad__label">Sponsored</span>
           <a class="rv6-ad__name" href="/providers/{{ sp.provider.slug }}/">{{ sp.provider.name }}</a>
           <span class="rv6-ad__meta num">{{ sp.provider.score | score1 }} · #{{ sp.rank }} in {{ sp.category }}</span>
-          <a class="rv6-ad__go" href="{{ sp.provider.link.url }}" data-ad target="_blank">Visit <span aria-hidden="true">↗</span></a>
+          <a class="rv6-ad__go" href="{{ sp.provider.link.url }}" data-ad data-vendor="{{ sp.provider.slug }}" data-vendor-kind="ad" target="_blank">Visit <span aria-hidden="true">↗</span></a>
         </div>
         {%- endif %}
         {%- if p.score != null %}
@@ -204,7 +204,7 @@
         <span role="cell" class="rv6-table__brand"><span class="rv6-ad__label">Sponsored</span><b>{{ sp.provider.name }}</b></span>
         <span role="cell">{{ sp.provider.tagline }} <span class="c-muted">#{{ sp.rank }} in {{ sp.category }}</span></span>
         <span role="cell" class="num">{{ sp.provider.score | score1 }}</span>
-        <span role="cell"><a href="{{ sp.provider.link.url }}" data-ad target="_blank">Visit ↗</a></span>
+        <span role="cell"><a href="{{ sp.provider.link.url }}" data-ad data-vendor="{{ sp.provider.slug }}" data-vendor-kind="ad" target="_blank">Visit ↗</a></span>
       </div>
       {%- endif %}
     </div>

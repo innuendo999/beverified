@@ -19,6 +19,17 @@
     window.gtag = function () { dataLayer.push(arguments); };
     gtag("js", new Date());
     gtag("config", ID, { anonymize_ip: true });
+    // A click that leaves for a vendor's site: sponsored cards, sponsored links and the "Visit" / "Official website"
+    // buttons. Sent only after consent; citations to regulators and other sources are not counted.
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.hostname === location.hostname || !/^https?:$/.test(a.protocol)) return;
+      var rel = a.getAttribute("rel") || "", text = (a.textContent || "").trim();
+      var type = a.hasAttribute("data-ad") ? "ad" : /\bsponsored\b/.test(rel) ? "sponsored"
+        : /^(visit\b|official website)/i.test(text) ? (/\bnofollow\b/.test(rel) ? "nofollow" : "followed") : null;
+      if (!type) return;
+      gtag("event", "vendor_click", { link_type: type, link_domain: a.hostname.replace(/^www\./, ""), provider: a.getAttribute("data-vendor") || "", page_path: location.pathname, transport_type: "beacon" });
+    }, true);
   }
   var choice = null;
   try { choice = localStorage.getItem(KEY); } catch (e) {}

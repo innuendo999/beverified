@@ -50,7 +50,7 @@
           <div class="rv4-ad__row">
             <span class="rv4-ad__logo">{% if sp.provider.logo.wordmark %}<img src="{{ sp.provider.logo.wordmark }}" alt="">{% else %}{{ sp.provider.name }}{% endif %}</span>
             <span class="rv4-ad__text"><a href="/providers/{{ sp.provider.slug }}/">{{ sp.provider.name }}</a><span class="num">{{ sp.provider.score | score1 }} / 5 · #{{ sp.rank }} in {{ sp.category }}</span></span>
-            <a class="rv4-ad__btn" href="{{ sp.provider.link.url }}" data-ad target="_blank">Visit site <span aria-hidden="true">↗</span></a>
+            <a class="rv4-ad__btn" href="{{ sp.provider.link.url }}" data-ad data-vendor="{{ sp.provider.slug }}" data-vendor-kind="ad" target="_blank">Visit site <span aria-hidden="true">↗</span></a>
           </div>
         </aside>
         {%- endif %}
@@ -65,9 +65,9 @@
           {%- if p.link.url %}
           <p class="rv4-score__disc">{{ site.v3.disclosure }} <a href="{{ site.v3.disclosureHref }}">How we make money</a></p>
           {%- if v4.button == "primary" %}
-          <a class="btn btn--primary btn--block" href="{{ p.link.url }}" rel="{{ p.link | outRel }}" target="_blank">Visit site <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--primary btn--block" href="{{ p.link.url }}" rel="{{ p.link | outRel }}" target="_blank" data-vendor="{{ p.slug }}">Visit site <span aria-hidden="true">↗</span></a>
           {%- else %}
-          <a class="rv4-quiet" href="{{ p.link.url }}" rel="{{ p.link | outRel }}" target="_blank">Official website <span aria-hidden="true">↗</span></a>
+          <a class="rv4-quiet" href="{{ p.link.url }}" rel="{{ p.link | outRel }}" target="_blank" data-vendor="{{ p.slug }}">Official website <span aria-hidden="true">↗</span></a>
           {%- endif %}
           {%- if (p.link.type == "paid" or p.link.type == "affiliate") and p.link.label != false %}<span class="paid-note">Sponsored link</span>{% endif %}
           {%- endif %}
@@ -333,7 +333,7 @@
         {%- if sp.provider.tagline %}<p class="rv4-p">{{ sp.provider.tagline }}</p>{% endif %}
       </div>
       <div class="rv4-ad-wide__cta">
-        <a class="btn btn--primary" href="{{ sp.provider.link.url }}" data-ad target="_blank">Visit site <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--primary" href="{{ sp.provider.link.url }}" data-ad data-vendor="{{ sp.provider.slug }}" data-vendor-kind="ad" target="_blank">Visit site <span aria-hidden="true">↗</span></a>
         <a href="/providers/{{ sp.provider.slug }}/">Read our review</a>
       </div>
       <p class="rv4-small rv4-ad-wide__note">Paid placement. It does not change scores or rankings. <a href="/methodology/#advertising">How sponsored placements work</a></p>
@@ -410,7 +410,7 @@
     <span class="rv4-bar__logo">{% if p.logo.wordmark %}<img src="{{ p.logo.wordmark }}" alt="" width="64" height="24">{% endif %}</span>
     <span class="rv4-bar__text"><b>{{ p.name }}</b>{% if p.score != null %}<span class="num"> {{ p.score | score1 }} / 5{% if v4.rank %} · #{{ v4.rank.pos }} in {{ v4.rank.label }}{% endif %}</span>{% endif %}</span>
     {%- if (p.link.type == "paid" or p.link.type == "affiliate") and p.link.label != false %}<span class="paid-note">Sponsored link</span>{% endif %}
-    <a class="btn btn--primary rv4-bar__btn" href="{{ p.link.url }}" rel="{{ p.link | outRel }}" target="_blank">Visit site <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--primary rv4-bar__btn" href="{{ p.link.url }}" rel="{{ p.link | outRel }}" target="_blank" data-vendor="{{ p.slug }}">Visit site <span aria-hidden="true">↗</span></a>
   </div>
 </div>
 <script>
