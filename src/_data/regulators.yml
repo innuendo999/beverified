@@ -48,8 +48,8 @@ items:
     region: US
     list_url: https://www.federalreserve.gov/supervisionreg/enforcementactions.htm
     tracked_since: '2026-11-26'
-    live: false
-    readable: List page needs JavaScript; the press_enforcement RSS feed is used by the news collector
+    live: true
+    readable: List page needs JavaScript; its data file (supervisionreg/files/ea-cms-recent.json) and the press releases were read in the owner's Chrome on 8 Dec 2026; order PDFs readable. The news collector uses the press_enforcement RSS feed
     cite: bluebook
   fdic:
     name: Federal Deposit Insurance Corporation
@@ -57,8 +57,8 @@ items:
     region: US
     list_url: https://www.fdic.gov/bank-examinations/enforcement-decisions-and-orders
     tracked_since: '2026-11-26'
-    live: false
-    readable: Request refused from the session on 26 Nov 2026
+    live: true
+    readable: Monthly releases on fdic.gov link to orders.fdic.gov press-release lists (Salesforce, needs JavaScript); read in the owner's Chrome on 8 Dec 2026, order PDFs fetched and scanned for BSA/AML terms in the page; WebFetch is blocked (robots)
     cite: bluebook
   finra:
     name: Financial Industry Regulatory Authority
@@ -75,8 +75,8 @@ items:
     region: UK
     list_url: https://www.fca.org.uk/news/news-stories
     tracked_since: '2026-11-26'
-    live: false
-    readable: robots.txt blocks our fetch tool; the RSS feed is used by the news collector
+    live: true
+    readable: Yearly fines pages (news-stories/2025-fines, 2026-fines) and final notice PDFs read in the owner's Chrome on 8 Dec 2026 (PDFs are encrypted, read in the viewer); robots.txt blocks WebFetch
     cite: oscola
   ofsi:
     name: Office of Financial Sanctions Implementation
@@ -84,8 +84,8 @@ items:
     region: UK
     list_url: https://www.gov.uk/government/collections/enforcement-of-financial-sanctions
     tracked_since: '2026-11-26'
-    live: false
-    readable: Not tested
+    live: true
+    readable: gov.uk collection and notice PDFs readable (WebFetch), checked 8 Dec 2026; only notices against financial firms are recorded
     cite: oscola
   hmrc:
     name: HM Revenue and Customs
@@ -93,8 +93,8 @@ items:
     region: UK
     list_url: https://www.gov.uk/government/publications/businesses-that-have-not-complied-with-the-money-laundering-regulations
     tracked_since: '2026-11-26'
-    live: false
-    readable: Request refused from the session on 26 Nov 2026
+    live: true
+    readable: gov.uk lists of businesses that have not complied with the MLRs, read in the owner's Chrome on 9 Dec 2026; only MSB control-failure penalties in windows that start in 2025 or later count (owner, 9 Dec 2026); none so far
     cite: oscola
   cbi:
     name: Central Bank of Ireland
@@ -111,8 +111,8 @@ items:
     region: EU
     list_url: https://www.cssf.lu/en/
     tracked_since: '2026-11-26'
-    live: false
-    readable: robots.txt blocks our fetch tool
+    live: true
+    readable: Publication library filter content_type=559 read in the owner's Chrome on 8 Dec 2026; sanction PDFs are encrypted, read with WebFetch or the Chrome viewer
     cite: plain
   acpr:
     name: Autorité de contrôle prudentiel et de résolution
@@ -120,6 +120,6 @@ items:
     region: EU
     list_url: https://acpr.banque-france.fr/en
     tracked_since: '2026-11-26'
-    live: false
-    readable: Request refused from the session on 26 Nov 2026
+    live: true
+    readable: Recueil des sanctions (reglementation/recueil-des-sanctions) read in the owner's Chrome on 8 Dec 2026; decision PDFs readable (WebFetch and Chrome)
     cite: plain
