@@ -31,3 +31,19 @@ export function currentAwards() {
   return { cfg, out, held, P };
 }
 
+
+// Awards by year (owner, 2026-12-08): a year's awards are fixed on 1 December (a ranking launched later fixes on its
+// launch day) by scripts/awards-fix.mjs into awardsFixed.json and never change again. The current year, until it is
+// fixed, follows the rankings live. Badge paths: 2026 keeps /badges/<ranking>/<slug>; later years /badges/<year>/...
+export function awardYears() {
+  const fixedFile = new URL("../_data/awardsFixed.json", import.meta.url);
+  const fixed = fs.existsSync(fixedFile) ? JSON.parse(fs.readFileSync(fixedFile, "utf8")) : {};
+  const { cfg, out, held, P } = currentAwards();
+  const years = Object.entries(fixed).map(([y, v]) => ({ year: Number(y), fixed: true, fixedOn: v.fixed_on, awards: v.awards }));
+  if (!fixed[cfg.year]) years.push({ year: cfg.year, fixed: false, fixedOn: null, awards: out });
+  years.sort((a, b) => b.year - a.year);
+  return { cfg, years, held, P };
+}
+export const badgeBase = (year, key, slug) => (year === 2026 ? `/badges/${key}/${slug}` : `/badges/${year}/${key}/${slug}`);
+// The awards a review shows: the newest year (fixed or live).
+export const shownAwards = () => awardYears().years[0]?.awards || [];

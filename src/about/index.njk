@@ -96,7 +96,7 @@ updated: "2026-11-23"
 <section id="awards">
 <h2>Awards and badges</h2>
 <p>Every award comes from one of our rankings: Editor's Choice goes to the provider ranked first, and a "Best for" award names what a provider in the top 3 does best for a buyer, backed by a fact in its review. Awards are never sold. Payment, sponsored placements and paid links never change who gets one.</p>
-<p>An award lasts as long as the ranking keeps it, and at most until 31 December {{ awards.year }}. The badge image is served from beverified.org, so when an award ends it turns into a plain "Reviewed on BeVerified" badge by itself. Copy the code as HTML, keep the link to the ranking and do not edit the image; site builders that re-upload images stop the badge from updating.</p>
+<p>Awards are given every year. The awards of a year are fixed on 1 December; a ranking that launches or moves to a new methodology after that date fixes its awards on its launch day. After that a {{ awards.years[0].year }} award stays a {{ awards.years[0].year }} award, even when the ranking changes later, and a provider can win again the next year. Copy the code as HTML, keep the link to the ranking and do not edit the image.</p>
 {%- if awards.badges.length %}
 <div class="aw" id="aw" hidden>
   <div class="aw__controls">
@@ -140,7 +140,7 @@ updated: "2026-11-23"
   function fromHash() {
     var h = decodeURIComponent(location.hash.slice(1)); if (!h || h === "awards") return;
     for (var i = 0; i < pick.options.length; i++) {
-      var v = pick.options[i].value.replace(/^\/badges\//, "");
+      var v = pick.options[i].value.replace(/^\/badges\//, "").replace(/^\d{4}\//, "");
       if (v === h || v.split("/").pop() === h) { pick.selectedIndex = i; render(); toPicker(); return; }
     }
   }
