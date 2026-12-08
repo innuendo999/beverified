@@ -2228,35 +2228,21 @@ south-africa:
     segments: []
 singapore:
   title: Best KYC & AML Providers for Singapore in 2026
-  # Scored providers: Singpass or Myinfo verification described on the vendor's own site or docs; early access counts
-  # with a con (owner, 2026-12-08). Evidence check 8 Dec 2026: reports/verification/singapore-singpass-2026-12.md.
-  # Order: v3.1 score. No MAS-supervised client using the Singpass route is named by any of the three (shown, not a filter).
+  # Order: Singapore 1.0 score (owner approved 2026-12-08; docs/scoring-singapore.md, category_scores.singapore).
+  # Eligibility: Singpass or Myinfo verification on the vendor's own site or docs; early access counts (owner, 2026-12-08).
+  # Persona and Shufti Pro tie at 2.7: Persona first on the Singpass route (rule in the spec).
+  # Evidence check 8 Dec 2026: reports/verification/singapore-singpass-2026-12.md. No MAS-supervised client named by any of the three.
   providers:
-  - slug: shufti-pro
-    name: Shufti Pro
-    award: Editor's Choice
-    tagline: Singpass and Myinfo verification for citizens, PRs and FIN holders, with NRIC, pass and NFC passport checks as fallback.
-    coverage: Global
-    size: null
-    pros:
-    - Verifies Singapore citizens, PRs and FIN holders through Singpass and Myinfo, per Shufti
-    - Checks the NRIC, FIN-linked passes and the Singapore passport, with the chip read over NFC, per Shufti
-    - KYB collects the ACRA business profile and the register of controllers, per Shufti
-    cons:
-    - Its Singpass route is described on marketing pages only, with no developer docs or approval statement we could find
-    - Enterprise pricing above the Essentials tier is quote-only
-    - The free tier is capped at 10 verifications a month
-    segments: []
   - slug: sumsub
     name: Sumsub
-    award: Best for Document-Free Checks
-    tagline: Document-free Singpass checks as an aggregator, listed in its API docs, on a platform with published plans.
+    award: Editor's Choice
+    tagline: Document-free Singpass checks as an aggregator, listed in its API docs, with data hosting in Singapore.
     coverage: Global
     size: null
     pros:
     - Its API reference documents a Singapore Singpass check, sgp_gov_singpass
     - Acts as an aggregator, so clients reach Singpass without building their own integration, per Sumsub (November 2025)
-    - Published per-verification pricing with a 14-day free trial
+    - Stores and processes applicant data in Singapore through its Local Data Processing option
     cons:
     - Singpass checks are non-document checks, which sit only in the Enterprise plan, from $12,000 a year
     - Clients must be registered in Singapore with a UEN, and Singpass approves each client's request case by case
@@ -2274,9 +2260,25 @@ singapore:
     - Selfie Liveness 2.0 tested by iBeta to ISO/IEC 30107-3 Level 2
     cons:
     - Singpass through Persona is in early access, by request
+    - Data centers in the US or EU only, with no Singapore hosting option
     - Only the Essential plan is priced (from $250 a month), with a 12-month minimum term
-    - Flexibility means a steeper configuration curve
     segments: []
+  - slug: shufti-pro
+    name: Shufti Pro
+    award: Best Free Plan
+    tagline: Singpass and Myinfo onboarding on its Singapore page, with NRIC, pass and NFC passport checks and an on-premises option.
+    coverage: Global
+    size: null
+    pros:
+    - Checks the NRIC, FIN-linked passes and the Singapore passport, with the chip read over NFC, per Shufti
+    - Liveness tested by iBeta to ISO/IEC 30107-3 Level 3
+    - Free plan of 10 verifications a month and a sandbox trial
+    cons:
+    - Its Singpass route is described on marketing pages only, with no developer docs or approval statement we could find
+    - No public sub-processor list or status page found
+    - Enterprise pricing above the Essentials tier is quote-only
+    segments: []
+
 kyc:
   title: Best KYC Providers in 2026
   providers:

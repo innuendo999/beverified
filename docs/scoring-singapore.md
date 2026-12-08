@@ -1,6 +1,6 @@
-# Singapore scoring methodology, Singapore 1.0 (draft, 2026-12-08)
+# Singapore scoring methodology, Singapore 1.0 (2026-12-08)
 
-Status: **draft for the owner's approval.** Nothing is scored with it yet. After approval: methodology section `/methodology/#singapore` and `site.json` rubric with a changelog line, data collected for every eligible provider, scores written to `category_scores.singapore`, the ranking switched to `score_source: category`, before/after shown to the owner.
+Status: **approved by the owner on 2026-12-08** (weights as below; proof at MAS-supervised firms stays scored although no provider has it yet; the page waits for the rubric). Published on /methodology/#singapore and `site.json` → `v3.rubricSingapore` with a changelog line. Inputs in each record's `singapore{}` block; scores written to `category_scores.singapore` by `scripts/rescore-singapore.mjs --write` (report `reports/rescore-singapore-1.0.csv`); the ranking uses `score_source: category`.
 
 Applies to the ranking `/providers/singapore/`. H1 and title stay as they are (owner's).
 
@@ -51,7 +51,7 @@ A provider that fails is left out, not scored low.
 - 2: described on marketing pages only, no docs, release or approval statement
 - +0.5 (cap 5): Myinfo business documented
 
-**2. Fallback for non-Myinfo customers, 20%**: iBeta ISO/IEC 30107-3 letter confirmed (Level 2 = 2, Level 3 = 2.5); NFC chip reading 1.5; document authenticity checks with MRZ validation documented 1. Cap 5.
+**2. Fallback for non-Myinfo customers, 20%**: iBeta ISO/IEC 30107-3 letter confirmed (Level 2 = 2, Level 3 = 2.5); NFC chip reading 1.5; document authenticity checks documented (`capabilities.doc_forensics`) 1. Cap 5.
 
 **3. Corporate customers, 10%**: Myinfo business 5; ACRA registry check documented 4; ACRA documents collected only 2; nothing 0.
 
@@ -65,14 +65,14 @@ A provider that fails is left out, not scored low.
 
 Score = weighted sum, one decimal; ties broken by criterion 1, then unrounded score.
 
-## Partial dry run, 8 Dec 2026 (criteria 1 and 2 only, 55% of the weight)
+## Scores, 8 Dec 2026 (Singapore 1.0)
 
-| Provider | Route (35%) | Fallback (20%) | Partial score |
-|---|---|---|---|
-| Sumsub | 5: `sgp_gov_singpass` in API reference | 5: iBeta L3, NFC, doc checks* | 5.0 |
-| Persona | 3: GovTech approval stated, early access | 4.5: iBeta L2, NFC, doc checks* | 3.5 |
-| Shufti Pro | 2: country page and guide only | 5: iBeta L3, NFC, doc checks* | 3.1 |
+| Rank | Provider | Route 35 | Fallback 20 | Corporate 10 | Outsourcing 15 | MAS 10 | CDD 5 | Pricing 5 | Score | Overall v3.1 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Sumsub | 5 | 5 | 0 | 4 | 0 | 5 | 5 | 3.9 | 4.8 |
+| 2 | Persona | 3 | 4.5 | 0 | 2.5 | 0 | 3 | 3.5 | 2.7 (2.65) | 4.0 |
+| 3 | Shufti Pro | 2 | 5 | 2 | 2.5 | 0 | 3 | 5 | 2.7 (2.675) | 4.9 |
 
-\* MRZ validation not yet checked in each vendor's docs; assumed for the dry run (1 point of 5).
+Persona and Shufti Pro tie at 2.7; Persona ranks second on the Singpass route (tie rule). Before: Shufti Pro, Sumsub, Persona (v3.1 order in the first draft of PR #352, never published).
 
-Criteria 3 to 7 still need data (Singapore hosting, Singapore entity, ACRA checks, MAS clients). With the route weighted at 35%, Shufti Pro cannot overtake Sumsub unless its Singpass route is documented.
+What would move the order: Shufti Pro documenting its Singpass route in developer docs (+0.35 for each route level), Persona leaving early access with docs (up to +0.7), any provider naming a client we find in the MAS Financial Institutions Directory (+0.3 to +0.5), a Singapore registry check for Sumsub or Persona (+0.4).
