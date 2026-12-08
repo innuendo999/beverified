@@ -61,9 +61,10 @@
       "matched": "acquires",
       "route": "news",
       "priority": 1,
-      "reason": "Ownership or brand change at a ranked provider: news item plus a check of the provider record.",
+      "reason": "Not our provider: \"Alloy\" matched an alloy wheel maker (Sigit acquisition), no KYC/AML relevance.",
       "also": "record-check",
-      "first_seen": "2026-12-06"
+      "first_seen": "2026-12-06",
+      "status": "dropped"
     },
     {
       "id": "6eec67694bd1894d",
@@ -81,8 +82,9 @@
       "matched": "age verification",
       "route": "news",
       "priority": 1,
-      "reason": "Rule, standard or deadline that changes what KYC and AML buyers must do.",
-      "first_seen": "2026-12-06"
+      "reason": "Poll (YouGov for Big Brother Watch, via TechCrunch 30 Nov 2026), no new rule or deadline.",
+      "first_seen": "2026-12-06",
+      "status": "dropped"
     },
     {
       "id": "1fb5e692a5fb6ec2",
@@ -106,8 +108,9 @@
       "matched": "fine",
       "route": "incident",
       "priority": 1,
-      "reason": "Incident, lawsuit or regulatory action at a provider in our records: goes to /incidents/ with the vendor's response.",
-      "first_seen": "2026-12-06"
+      "reason": "covered by /incidents/ entry yoti-2026-03; FT revenue story adds no development (appeal still pending, no new fine)",
+      "first_seen": "2026-12-06",
+      "status": "dropped"
     },
     {
       "id": "29452fb02283b9c0",
@@ -131,9 +134,10 @@
       "matched": "acquires",
       "route": "news",
       "priority": 1,
-      "reason": "Ownership or brand change at a ranked provider: news item plus a check of the provider record.",
+      "reason": "covered by /news/visa-completes-biocatch-acquisition/ (2 Dec 2026); no new development",
       "also": "record-check",
-      "first_seen": "2026-12-05"
+      "first_seen": "2026-12-05",
+      "status": "dropped"
     },
     {
       "id": "7ab40af17a11099b",
@@ -157,9 +161,11 @@
       "matched": "acquisition",
       "route": "news",
       "priority": 1,
-      "reason": "Ownership or brand change at a ranked provider: news item plus a check of the provider record.",
+      "reason": "same story as 29452fb02283b9c0",
       "also": "record-check",
-      "first_seen": "2026-12-05"
+      "first_seen": "2026-12-05",
+      "merged-with": "29452fb02283b9c0",
+      "status": "merged-with"
     },
     {
       "id": "540945a64a0f6816",
@@ -183,9 +189,11 @@
       "matched": "acquisition",
       "route": "news",
       "priority": 1,
-      "reason": "Ownership or brand change at a ranked provider: news item plus a check of the provider record.",
+      "reason": "same story as 29452fb02283b9c0",
       "also": "record-check",
-      "first_seen": "2026-12-05"
+      "first_seen": "2026-12-05",
+      "merged-with": "29452fb02283b9c0",
+      "status": "merged-with"
     },
     {
       "id": "b3629a0e16a8231e",
@@ -209,8 +217,10 @@
       "matched": "digital verification services",
       "route": "record-check",
       "priority": 2,
-      "reason": "Possible change to certifications or prices in a provider record.",
-      "first_seen": "2026-12-05"
+      "reason": "Routed as record-check by a spurious CODE match; handled as an update to /news/uk-tests-machine-readable-dvs-register/",
+      "first_seen": "2026-12-05",
+      "status": "drafted",
+      "pr": "https://github.com/innuendo999/beverified/pull/342"
     },
     {
       "id": "78c35c08114ebfcc",
