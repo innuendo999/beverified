@@ -1,14 +1,14 @@
 ---
 title: "UK Starts Testing a Machine-Readable DVS Register"
 seoTitle: "UK Tests Machine-Readable DVS Register | BeVerified"
-seoDescription: "OfDIA has begun testing API checks against the UK digital verification services register, while the code for sharing public data with DVS awaits Parliament."
-lede: "The Office for Digital Identities and Attributes started testing machine access to the UK digital verification services (DVS) register on 10 November 2026. A minimum viable product is expected in winter 2026, and the code that would let public authorities share data with registered services still needs Parliament's approval."
+seoDescription: "OfDIA has begun testing API checks against the UK digital verification services register, and the code for sharing public data with DVS is now in force."
+lede: "The Office for Digital Identities and Attributes started testing machine access to the UK digital verification services (DVS) register on 10 November 2026. A minimum viable product is expected in winter 2026, and the code that lets public authorities share data with registered services was published as final on 3 December 2026."
 section: news
 cover_label: "Register checks by API"
 cover_motif: network
 cover_palette: light
 published: 2026-11-19
-updated: 2026-11-19
+updated: 2026-12-08
 author: andrii-klymenko
 takeaways:
   - "OfDIA announced on 10 November 2026 that testing of machine-readable checks against the DVS register has started, in phases, with the first phase expected to last two weeks."
@@ -33,7 +33,7 @@ faq:
   - q: "Who can take part in the DVS register testing?"
     a: "Registered digital verification service providers. The first phase runs in a controlled environment, so participants do not connect to the live register or use real data."
   - q: "What is the DVS information gateway?"
-    a: "It is the power in section 45 of the Data (Use and Access) Act 2025 that lets public authorities share information with registered digital verification services, subject to conditions. It is meant to start when the code of practice is approved and published."
+    a: "It is the power in section 45 of the Data (Use and Access) Act 2025 that lets public authorities share information with registered digital verification services, subject to conditions. The final code of practice for it was published on 3 December 2026; GOV.UK gives no start date for the power itself."
 sources:
   - title: "Testing secure and scalable checks against the DVS register (10 November 2026)"
     publisher: "Office for Digital Identities and Attributes, Enabling digital identity blog"
@@ -51,6 +51,18 @@ sources:
     publisher: "GOV.UK (DCMS and OfDIA)"
     url: "https://www.gov.uk/government/publications/draft-code-of-practice-for-public-authorities-sharing-information-with-digital-verification-services"
     accessed: 2026-11
+  - title: "Code of practice for public authorities sharing information with digital verification services (updated 3 December 2026)"
+    publisher: "GOV.UK (DCMS and OfDIA)"
+    url: "https://www.gov.uk/government/publications/code-of-practice-for-public-authorities-sharing-information-with-digital-verification-services"
+    accessed: 2026-12
+  - title: "Code of Practice for Public Authorities Sharing Information with Digital Verification Services (December 2026, accessible PDF)"
+    publisher: "GOV.UK (DCMS and OfDIA)"
+    url: "https://assets.publishing.service.gov.uk/media/6b0da740dd1c746a6c9dc174/Code_Accessible_Iv2.pdf"
+    accessed: 2026-12
+  - title: "Data (Use and Access) Act 2025: plans for commencement"
+    publisher: "GOV.UK (DSIT)"
+    url: "https://www.gov.uk/guidance/data-use-and-access-act-2025-plans-for-commencement"
+    accessed: 2026-12
   - title: "New rules pave the way for businesses to adopt digital proof of age for alcohol sales (15 September 2026)"
     publisher: "GOV.UK (DCMS, Home Office, OfDIA)"
     url: "https://www.gov.uk/government/news/new-rules-pave-the-way-for-businesses-to-adopt-digital-proof-of-age-for-alcohol-sales"
@@ -109,4 +121,17 @@ For the EU side of the same trend, see our item on the [EU Digital Identity Wall
 
 ## What has happened since
 
-As of 19 November 2026, OfDIA had not published phase 2 results, a launch date for the machine-readable register, or confirmation that Parliament had approved the information gateway code. We checked the OfDIA blog and the GOV.UK page for the draft code on that date.
+On 3 December 2026 GOV.UK published the final [code of practice](https://www.gov.uk/government/publications/code-of-practice-for-public-authorities-sharing-information-with-digital-verification-services) for public authorities sharing information with digital verification services. The update note on that page says the code was added "because the guidance is now in force". The [code itself](https://assets.publishing.service.gov.uk/media/6b0da740dd1c746a6c9dc174/Code_Accessible_Iv2.pdf) is dated December 2026 and issued under section 49 of the Data (Use and Access) Act 2025.
+
+Neither document gives a start date for the section 45 power. The government's [commencement plan](https://www.gov.uk/guidance/data-use-and-access-act-2025-plans-for-commencement), last updated on 12 October 2026, does not name one either. The code repeats that, when section 45 starts, it will not cover HMRC, the Welsh Revenue Authority or Revenue Scotland; their power will be commenced later.
+
+What the code asks of a public authority that shares data with a provider:
+
+- check that the service is on the DVS register before sharing, and again immediately before each share;
+- consider whether a data protection impact assessment is needed (one is always required where the processing is likely to be high risk);
+- have a secure technical solution in place and update its privacy notice;
+- agree terms with the DVS provider, including fees, before sharing (recommended, not mandatory).
+
+For KYC buyers nothing changes yet. Once section 45 starts, the question to ask a UK provider is which public authority data it receives through the gateway, and under what agreement.
+
+As of 19 November 2026 OfDIA had not published phase 2 results or a launch date for the machine-readable register. We could not open the OfDIA blog for this update, so that part has not been re-checked. On 8 December 2026 we checked the GOV.UK page for the code, the final code and the commencement plan.
