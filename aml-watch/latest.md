@@ -1,4 +1,4 @@
-# AML watch 2026-12-07
+# AML watch 2026-12-08
 
 50 of 61 pages read for 10 providers in the AML ranking.
 
