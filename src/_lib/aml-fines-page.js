@@ -10,6 +10,9 @@ const dayShort = (iso) => { const [, m, d] = String(iso).split("-"); return `${N
 const usdFull = (n) => "$" + Number(n).toLocaleString("en-US");
 export const usdShort = (n) => n >= 1e9 ? "$" + (n / 1e9).toFixed(2).replace(/\.?0+$/, "") + "bn"
   : n >= 1e6 ? "$" + (n / 1e6).toFixed(1).replace(/\.0$/, "") + "m" : usdFull(n);
+const SYM = { USD: "$", GBP: "£", EUR: "€" };
+const moneyFull = (n, cur) => (SYM[cur] || "") + Number(n).toLocaleString("en-US") + (SYM[cur] ? "" : " " + cur);
+const moneyShort = (n, cur) => cur === "USD" ? usdShort(n) : (SYM[cur] || "") + (n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "m" : Number(n).toLocaleString("en-US")) + (SYM[cur] ? "" : " " + cur);
 
 const TYPE = { bank: "Bank", broker: "Broker-dealer", msb: "Money services", emi: "E-money", payment: "Payments", neobank: "Neobank", vasp: "Crypto", card: "Cards", casino: "Casino", individual: "Individual", other: "Other" };
 const ACTION = { penalty: "Penalty", settlement: "Settlement", restriction: "Restriction", licence_revoked: "Licence revoked", cease_and_desist: "Cease and desist", order_no_penalty: "Order, no penalty", formal_agreement: "Formal agreement" };
@@ -48,7 +51,8 @@ export function entries(d) {
     const controls = CONTROLS.filter((c) => hits(it, c));
     const ledger = [];
     if (it.monetary) {
-      ledger.push({ k: ACTION[it.action], v: `${usdFull(it.amount.value)}${it.amount.currency !== "USD" ? " " + it.amount.currency : ""}`, strong: true });
+      ledger.push({ k: ACTION[it.action], v: moneyFull(it.amount.value, it.amount.currency), strong: true });
+      if (it.amount.currency !== "USD" && usd != null) ledger.push({ k: "In US dollars", v: `about ${usdFull(usd)} (ECB rate, ${day(fx[String(it.date)]?.date || it.date)})` });
       for (const c of it.credits || []) ledger.push({ k: `Credited for ${c.regulator}`, v: usdFull(c.value) });
       if (it.amount_payable) ledger.push({ k: `Payable to ${reg.short}`, v: usdFull(it.amount_payable.value), strong: true });
     } else {
@@ -69,7 +73,7 @@ export function entries(d) {
       id: it.id, iso: String(it.date), month: String(it.date).slice(0, 7), year: year(it),
       firm: it.firm, firmType: TYPE[it.firm_type] || it.firm_type, firmDesc: it.firm_desc || "", nonBank: isNonBank(it),
       reg: reg.short, regFull: reg.name, action: ACTION[it.action], monetary: !!it.monetary,
-      usd, amountShort: usd != null ? usdShort(usd) : (it.monetary ? "" : "No penalty"),
+      usd, amountShort: it.monetary ? moneyShort(it.amount.value, it.amount.currency) : "No penalty",
       day: day(it.date), dayShort: dayShort(it.date),
       controls: controls.map((c) => ({ label: c.full, short: c.label, href: c.href, link: c.link })),
       failText: controls.map((c) => c.label).slice(0, 3).join(", ") + (controls.length > 3 ? ` +${controls.length - 3}` : ""),
