@@ -70,9 +70,9 @@ Score = weighted sum, one decimal; ties broken by criterion 1, then unrounded sc
 | Rank | Provider | Route 35 | Fallback 20 | Corporate 10 | Outsourcing 15 | MAS 10 | CDD 5 | Pricing 5 | Score | Overall v3.1 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Sumsub | 5 | 5 | 0 | 4 | 0 | 5 | 5 | 3.9 | 4.8 |
-| 2 | Persona | 3 | 4.5 | 0 | 2.5 | 0 | 3 | 3.5 | 2.7 (2.65) | 4.0 |
-| 3 | Shufti Pro | 2 | 5 | 2 | 2.5 | 0 | 3 | 5 | 2.7 (2.675) | 4.9 |
+| 2 | Shufti Pro | 2.5 | 5 | 5 | 2.5 | 0 | 3 | 5 | 3.2 | 4.9 |
+| 3 | Persona | 3 | 4.5 | 0 | 2.5 | 0 | 3 | 3.5 | 2.7 | 4.0 |
 
-Persona and Shufti Pro tie at 2.7; Persona ranks second on the Singpass route (tie rule). Before: Shufti Pro, Sumsub, Persona (v3.1 order in the first draft of PR #352, never published).
+Correction the same evening: Shufti's Singapore page, read in full in Chrome, states Myinfo business and a live ACRA check per UEN (WebFetch had returned only part of the page), so its corporate score went 2 → 5 and its route got the +0.5 Myinfo business bonus (2.7 → 3.2, #3 → #2). Before the rubric: Shufti Pro, Sumsub, Persona (v3.1 order in the first draft of PR #352, never published).
 
-What would move the order: Shufti Pro documenting its Singpass route in developer docs (+0.35 for each route level), Persona leaving early access with docs (up to +0.7), any provider naming a client we find in the MAS Financial Institutions Directory (+0.3 to +0.5), a Singapore registry check for Sumsub or Persona (+0.4).
+What would move the order: Shufti Pro documenting its Singpass route in developer docs (+0.35 per route level), Persona leaving early access with docs (up to +0.7), any provider naming a client we find in the MAS Financial Institutions Directory (+0.3 to +0.5), a Singapore registry check for Sumsub or Persona (+0.4).
