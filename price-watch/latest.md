@@ -1,4 +1,4 @@
-# Price watch 2026-12-07
+# Price watch 2026-12-08
 
 31 of 37 pricing pages read.
 
@@ -28,8 +28,7 @@ Each line is a price in our record that the vendor page no longer shows. Open th
 
 Figures added to or removed from a page since the previous read. Often a new plan or a price change; sometimes a banner or currency switch.
 
-- Didit: added $19, $23, $24, $4, $50, $59, $60, $62, $68, $76, $73, $74, $89, $93; removed $18, $20, $40, $41, $42, $61, $63, $64, $66, $70, $77, $80, $97, $98. https://didit.me/pricing
-- GBG: added £500000; removed none. https://www.loqate.com/en-gb/pricing/
+- Blockpass: added $375, $198; removed $0.8, $0.43, $0.78, $0.34, $50. https://www.blockpass.org/pricing/
 
 ## Pages we could not read
 
