@@ -14,12 +14,14 @@ const topo = JSON.parse(fs.readFileSync(new URL("node_modules/world-atlas/countr
 const land = feature(topo, topo.objects.land);
 const countries = feature(topo, topo.objects.countries).features;
 const home = yaml.load(fs.readFileSync(new URL("src/_data/home.yml", root), "utf8"));
-const CODES = "123456789a";   // at most 10 lit regions (owner, 2026-11-23)
+const CODES = "123456789ab";   // at most 11 lit regions (owner, 2026-11-23: 10; Singapore proposal 2026-12-08: 11)
 const lit = home.regions.filter((r) => r.slug && r.iso);
 if (lit.length > CODES.length) throw new Error(`region-map: at most ${CODES.length} lit regions`);
 const shapes = lit.map((r) => {
   const isos = [].concat(r.iso).map(String);
   const found = countries.filter((c) => isos.includes(c.id));
+  // Too small for the 1:110m map (Singapore): light the one cell under the pin instead (home.yml pin_cell: true).
+  if (!found.length && r.pin_cell) return [{ pinCell: [Math.floor((r.lon + 180) / 1.8), Math.floor((82 - r.lat) / 1.8)] }];
   if (!found.length) throw new Error(`region-map: no country with iso ${isos.join(", ")} (${r.name})`);
   const missing = isos.filter((x) => !found.some((c) => c.id === x));
   if (missing.length) console.log(`region-map: ${r.name}: not in the 1:110m map (too small): ${missing.join(", ")}`);
@@ -32,8 +34,10 @@ for (let r = 0; r < rows; r++) {
   let row = "";
   for (let c = 0; c < cols; c++) {
     const pt = [-180 + (c + 0.5) * step, top - (r + 0.5) * step];
+    const pinned = shapes.findIndex((s) => s.some((f) => f.pinCell && f.pinCell[0] === c && f.pinCell[1] === r));
+    if (pinned >= 0) { row += CODES[pinned]; continue; }
     if (!geoContains(land, pt)) { row += "."; continue; }
-    const i = shapes.findIndex((s) => s.some((f) => geoContains(f, pt)));
+    const i = shapes.findIndex((s) => s.some((f) => (f.pinCell ? f.pinCell[0] === c && f.pinCell[1] === r : geoContains(f, pt))));
     row += i < 0 ? "0" : CODES[i];
   }
   grid.push(row);
