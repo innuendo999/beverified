@@ -1,4 +1,4 @@
-# Price watch 2026-12-08
+# Price watch 2026-12-09
 
 31 of 37 pricing pages read.
 
@@ -6,7 +6,6 @@
 
 Each line is a price in our record that the vendor page no longer shows. Open the page, confirm, then fix the record in a PR (pricing.items, budget{} if used, verification note).
 
-- **CryptoSwift** (cryptoswift), "Professional": record says "€1,200 / month on annual billing paid upfront (minimum €14,400 a year); €1,500 / month on quarterly billing; 6,000 monthly credits"; not on the page: €1200, €14400, €1500. https://cryptoswift.eu/pricing/
 - **Didit** (didit), "Checks without a document": record says "Priced per country, from $0.05 to $4.30 per lookup"; not on the page: $4.3. https://didit.me/pricing
 - **Didit** (didit), "AML screening, in our console": record says "$0.27 per screening (list price shown in the workflow editor, 27 Nov 2026; the pricing page lists $0.20)"; not on the page: $0.27, $0.2. https://business.didit.me/
 - **Didit** (didit), "KYC and AML workflow, in our console": record says "$0.65 per completed session at list price (ID verification $0.15, liveness $0.15, face match $0.05, AML screening $0.27, device and IP $0.03), seen 27 Nov 2026"; not on the page: $0.65, $0.15, $0.05, $0.27, $0.03. https://business.didit.me/
@@ -28,7 +27,7 @@ Each line is a price in our record that the vendor page no longer shows. Open th
 
 Figures added to or removed from a page since the previous read. Often a new plan or a price change; sometimes a banner or currency switch.
 
-- Blockpass: added $375, $198; removed $0.8, $0.43, $0.78, $0.34, $50. https://www.blockpass.org/pricing/
+- CryptoSwift: added €0, €0.3, €1200, €14400, €0.2, €2000, €2250, €0.375, €1500, €4500, €0.25; removed €7, €1, €14. https://cryptoswift.eu/pricing/
 
 ## Pages we could not read
 
