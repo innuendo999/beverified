@@ -3884,3 +3884,48 @@ a.trk-card__award:hover { text-decoration: underline; }
   .afr-months__n { font-size: 11px; }
   .afr-months__usd { display: none; }
 }
+/* PEP, sanctions and adverse media guide (2026-12-09): screening price list (.scp) and case cards (.mlc--scr).
+   Navy control bar like the AMLR tracker, plain hairline rows, marks that read by shape (dot, ring, dash). */
+.mlc--scr { --mls-c: var(--cc-navy, #0B1730); }
+.scp { margin: 24px 0 32px; border: 1px solid var(--line); border-radius: 14px; background: #fff; padding-bottom: 4px; }
+.scp__bar { background: var(--cc-navy, #0B1730); color: #fff; border-radius: 13px 13px 0 0; padding: 18px 22px 14px; display: grid; gap: 8px; }
+.legacy-prose .scp__bar p { margin: 0; }
+.legacy-prose .scp__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; color: #fff; }
+.scp__h span { font-size: 14px; font-weight: 400; color: #DCE5FB; }
+.scp__f { border: 0; margin: 4px 0 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.legacy-prose .scp__lg { float: left; width: 100%; padding: 0; margin: 0 0 2px; font: 500 11px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .02em; color: #AFC0E6; }
+.scp__f[hidden] { display: none; }
+.scp__f label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; color: #DCE5FB; min-height: 44px; }
+.scp__f input { width: 18px; height: 18px; accent-color: #fff; margin: 0; }
+.scp__f input:checked + span { color: #fff; font-weight: 600; }
+.scp__f input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.legacy-prose .scp__count { font-size: 13px; color: #AFC0E6; font-variant-numeric: tabular-nums; min-height: 0; }
+.legacy-prose .scp__key { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 12px 22px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.legacy-prose .scp__key li { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.scp__m { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: 0; }
+.scp__m--y { background: var(--cc-navy, #0B1730); }
+.scp__m--sep { box-shadow: inset 0 0 0 2px var(--cc-navy, #0B1730); }
+.scp__m--n { width: 10px; height: 2px; border-radius: 0; background: #6B778C; vertical-align: 3px; }
+.scp__k { font: 500 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #5F6B83; }
+.scp__ent { font: 500 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #6B778C; }
+.legacy-prose .scp__list { list-style: none; margin: 0; padding: 0 22px; }
+.legacy-prose .scp__row { margin: 0; padding: 16px 0 14px; border-top: 1px solid var(--line); }
+.legacy-prose .scp__row:first-child { border-top: 0; }
+.scp__row[hidden] { display: none; }
+.scp__who { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 8px; }
+.scp__who a { font-weight: 700; font-size: 17px; }
+.scp__lists { display: inline-flex; gap: 12px; font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #5F6B83; }
+.scp__l { display: inline-flex; align-items: center; gap: 5px; }
+.legacy-prose .scp__dl { margin: 0; display: grid; grid-template-columns: 1.25fr 1fr 1fr 1.15fr; gap: 8px 18px; }
+.legacy-prose .scp__dl > div { margin: 0; min-width: 0; }
+.legacy-prose .scp__dl dt { font: 500 11px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .02em; color: #6B778C; margin: 0 0 3px; }
+.legacy-prose .scp__dl dd { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--ink); font-variant-numeric: tabular-nums; }
+.scp__v { display: block; }
+.scp__lab { color: var(--muted); }
+.scp__none { color: var(--muted); }
+@media (max-width: 640px) {
+  .scp__bar { padding: 16px 16px 12px; }
+  .legacy-prose .scp__key,   .legacy-prose .scp__list { padding: 0 16px; }
+  .legacy-prose .scp__dl { grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+}
+.legacy-prose .amx-cards--three { grid-template-columns: 1fr; }

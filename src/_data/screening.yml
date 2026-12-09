@@ -1,0 +1,94 @@
+# Guide "PEP, sanctions and adverse media screening" (/guide/pep-sanctions-adverse-media-screening/).
+# Prices are never typed here: each row names pricing.items labels in the provider record, and
+# screeningView.js reads the value and the verified month from there (a missing label fails the build).
+# What is typed here is what the pricing page says the check covers, with the page it was read on.
+# lists: sanctions / pep / adverse = stated | separate | enterprise | none
+#   stated     the pricing page names this list for the priced check
+#   separate   the provider sells it as a separate priced check (named in `separate`)
+#   enterprise named only for a custom Enterprise plan
+#   none       the pricing page does not name it
+checked: 2026-12-09
+rows:
+  - slug: complycube
+    price: ["Standard AML screening", "Extensive AML screening (with adverse media)"]
+    monitoring: Continuous AML monitoring
+    plan: ["Starter plan", "Core plan"]
+    lists: { sanctions: stated, pep: stated, adverse: separate }
+    separate: Extensive AML screening (with adverse media)
+    note: Standard covers sanctions and level 1 PEPs; Extensive adds adverse media.
+    lists_url: https://www.complycube.com/en/pricing/
+  - slug: didit
+    price: ["AML screening"]
+    monitoring: Ongoing AML monitoring
+    plan: ["Spend commitment"]
+    lists: { sanctions: stated, pep: stated, adverse: stated }
+    note: One screen against sanctions, PEP and adverse media lists.
+    lists_url: https://didit.me/pricing.md
+  - slug: kycaid
+    price: ["Database screening (PEP, sanctions, watchlists)"]
+    monitoring: Ongoing monitoring (add-on)
+    plan: ["Monthly minimum"]
+    lists: { sanctions: stated, pep: stated, adverse: separate }
+    separate: Adverse media check
+    note: Adverse media is a separate check at the same price.
+    lists_url: https://kycaid.com/pricing/
+  - slug: ondato
+    price: ["AML screening"]
+    monitoring: AML monitoring
+    plan: []
+    lists: { sanctions: stated, pep: stated, adverse: stated }
+    note: The price falls with volume; the page does not list the tiers.
+    lists_url: https://ondato.com/identity-verification-pricing/
+  - slug: veriff
+    price: ["PEP and sanctions add-on"]
+    monitoring: Ongoing monitoring add-on
+    plan: ["Essential, per verification", "Essential, monthly minimum"]
+    lists: { sanctions: stated, pep: stated, adverse: enterprise }
+    note: Sold on top of an identity verification, not on its own.
+    lists_url: https://www.veriff.com/pricing
+  - slug: zyphe
+    price: ["AML screening"]
+    monitoring: Ongoing AML monitoring
+    plan: []
+    lists: { sanctions: none, pep: none, adverse: none }
+    note: The pricing page does not say which lists the screen covers.
+    lists_url: https://www.zyphe.com/pricing
+  - slug: blockpass
+    price: ["AML screening"]
+    monitoring: null
+    plan: ["Basic"]
+    lists: { sanctions: none, pep: none, adverse: none }
+    note: The per-check price falls on higher plans, each with a monthly minimum.
+    lists_url: https://www.blockpass.org/pricing/
+  - slug: enigma
+    price: ["Watchlist or person screening"]
+    monitoring: null
+    plan: []
+    lists: { sanctions: none, pep: none, adverse: separate }
+    separate: Negative news or bankruptcy check
+    note: Billed per request, including searches with no hit.
+    lists_url: https://www.enigma.com/pricing/rate-card
+# Not rendered (owner, 9 Dec 2026: no "not in the table" block). Kept as an editor note: records with a
+# screening figure that the table leaves out, and why (checked on the same day).
+# excluded:
+#   - slug: yoti
+#     reason: Its pricing page was not found on 9 December 2026, so the price could not be re-checked.
+#   - slug: complead
+#     reason: The Sanction Scanner pricing page returned an error on 9 December 2026.
+#   - slug: socure
+#     reason: Watchlist screening is priced only inside bundles with identity checks.
+#   - slug: trp
+#     reason: A Travel Rule tool; its database screening is billed from a plan with a monthly minimum, and the lists are not named.
+#   - slug: onfido
+#     reason: The only price is a 2024 UK government marketplace listing, not Onfido's own page.
+# Real screening failures from the AML Fines Tracker (item id + finding pin in enforcement.yml).
+cases:
+  - item: ofsi-bank-of-scotland-2025-11
+    pin: "¶¶16, 19-20"
+    lesson: Two controls failed on one account. The matcher missed a spelling variant, and the PEP review did not escalate it.
+  - item: ofsi-citibank-london-2026-08
+    pin: "¶¶16-17, 20"
+    lesson: A matcher finds only the name variants it is set up to match, and this variant of the designated name was not one of them.
+  - item: ofac-2025-07-15-interactive-brokers
+    pin: "p. 4"
+    lesson: Orders the system created by itself, here margin liquidations, went through without a sanctions screen.
