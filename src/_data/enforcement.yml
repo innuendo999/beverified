@@ -189,7 +189,9 @@ items:
   monetary: true
   amount: {value: 125000000, currency: USD, pin: 'p. 36'}
   credits:
-  - {regulator: 'CFTC, SEC and FINRA', value: 48000000, currency: USD, pin: 'pp. 36-37'}
+  - {regulator: CFTC, value: 8000000, currency: USD, pin: 'pp. 36-37'}
+  - {regulator: SEC, value: 20000000, currency: USD, pin: 'pp. 36-37'}
+  - {regulator: FINRA, value: 20000000, currency: USD, pin: 'pp. 36-37'}
   amount_payable: {value: 62000000, currency: USD, pin: 'p. 37'}
   payment_note: A further $15 million is due to FinCEN by 31 May 2028 unless FinCEN waives it (p. 37).
   failures: [aml_programme, monitoring, sar, remediation]
@@ -2200,4 +2202,1491 @@ items:
   earlier: []
   repeat: false
   verified: '2026-12-08'
+  corrections: []
+
+
+- id: finra-2022073318201
+  case_id: banyan-securities-2025-02
+  firm: 'Banyan Securities, LLC'
+  firm_group: 'Banyan Securities'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-02-06'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 15000, currency: USD, pin: '§ I.A, Overview, p. 1'}
+  failures: [aml_programme]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2022073318201'
+    url: https://www.finra.org/sites/default/files/fda_documents/2022073318201%20Banyan%20Securities%2C%20LLC%20CRD%2022395%20AWC%20lp%20%282025-1741479611171%29.pdf
+  findings:
+  - text: 'Banyan did not have its AML program independently tested in any calendar year from at least 2018.'
+    pin: '§ I.A, Overview, p. 1'
+    level: order
+  - text: 'From February 2022 its written AML program had no procedures for independent testing.'
+    pin: '§ I.A, Overview, p. 1'
+    level: order
+  requirements:
+  - text: 'Run an independent test and revise the written AML program to require yearly testing, within 90 days.'
+    pin: '§ I.A, Overview, p. 1'
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2021069389701
+  case_id: young-america-capital-2025-02
+  firm: 'Young America Capital LLC'
+  firm_group: 'Young America Capital'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-02-26'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 50000, currency: USD, pin: '§ I.A, Overview, p. 1'}
+  failures: [monitoring, sar, aml_programme]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2020-08', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2021069389701'
+    url: https://www.finra.org/sites/default/files/fda_documents/2021069389701%20Young%20America%20Capital%20LLC%20CRD%20150443%20AWC%20vr%20%282025-1743207613247%29.pdf
+  findings:
+  - text: 'Since at least August 2020 the firm had no policies and procedures that could reasonably be expected to detect and report suspicious transactions.'
+    pin: '§ I.A, Overview, p. 1'
+    level: order
+  - text: 'It also did not give its registered representatives reasonable AML training.'
+    pin: '§ I.A, Overview, p. 1'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2022076211301
+  case_id: network-1-financial-2025-03
+  firm: 'Network 1 Financial Securities Inc.'
+  firm_group: 'Network 1 Financial'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-03-04'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 400000, currency: USD, pin: '§ I.B, p. 7'}
+  failures: [cdd, monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2019-10', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2022076211301'
+    url: https://www.finra.org/sites/default/files/fda_documents/2022076211301%20Network%201%20Financial%20Securities%20Inc.%20CRD%20No.%2013577%20and%20Michael%20Molinaro%20CRD%202358346%20AWC%20gg%20%282025-1743726009514%29.pdf
+  findings:
+  - text: 'The firm''s customer identification program could not reasonably verify foreign customers who opened accounts without appearing in person to invest in small-cap IPOs.'
+    pin: '§ I.A, Overview, p. 2'
+    level: order
+  - text: 'The firm and its AML compliance officer did not set up procedures to detect and report suspicious transactions tied to its investment banking business.'
+    pin: '§ I.A, Overview, p. 2'
+    level: order
+  - text: 'The fine also covers failures to supervise and keep business communications sent on unapproved platforms.'
+    pin: '§ I.A, Overview, p. 2'
+    level: order
+  requirements:
+  - text: 'Hire an independent consultant to review the AML program against FINRA Rules 3310(a), (b) and (f) and adopt its recommendations.'
+    pin: '§ I.B, pp. 7 to 9'
+  earlier:
+  - {regulator: 'FINRA', date: '2020', title: 'AWC with a $60,000 fine for an AML program not designed to detect suspicious trading by known insiders', amount: {value: 60000, currency: USD}, pin: 'Background, p. 1'}
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2022076211301-molinaro
+  case_id: network-1-financial-2025-03
+  firm: 'Michael Molinaro'
+  firm_group: 'Network 1 Financial'
+  firm_type: individual
+  firm_desc: 'AML compliance officer of Network 1 Financial Securities since July 2017'
+  country: US
+  regulator: finra
+  date: '2025-03-04'
+  date_basis: published
+  action: restriction
+  monetary: false
+  failures: [aml_programme, monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2022076211301'
+    url: https://www.finra.org/sites/default/files/fda_documents/2022076211301%20Network%201%20Financial%20Securities%20Inc.%20CRD%20No.%2013577%20and%20Michael%20Molinaro%20CRD%202358346%20AWC%20gg%20%282025-1743726009514%29.pdf
+  findings:
+  - text: 'As AML compliance officer, Molinaro shared the firm''s failure to set up procedures to detect and report suspicious transactions.'
+    pin: '§ I.A, Overview, p. 2'
+    level: order
+  - text: 'FINRA imposed no money sanction because he showed he could not pay.'
+    pin: '§ I.B, p. 9'
+    level: order
+  requirements:
+  - text: 'Three-month suspension from any principal role and from acting as an AML compliance officer.'
+    pin: '§ I.B, p. 9'
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2019060756501
+  case_id: robinhood-2025-03
+  firm: 'Robinhood Financial, LLC and Robinhood Securities, LLC'
+  firm_group: 'Robinhood'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-03-06'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 26000000, currency: USD, pin: '§ I.B'}
+  failures: [aml_programme, monitoring, sar, cdd]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2017-01', to: '2021-11', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2019060756501'
+    url: https://www.finra.org/sites/default/files/fda_documents/2019060756501%20Robinhood%20Financial%2C%20LLC%20CRD%20165998%20and%20Robinhood%20Securities%2C%20LLC%20CRD%20287900%20AWC%20vr%20%282025-1743985200840%29.pdf
+  findings:
+  - text: 'From January 2017 (Robinhood Securities from November 2018) to November 2021 the two firms'' AML programs were not reasonable, so they did not detect, investigate or report many kinds of suspicious activity.'
+    pin: '§ I.A, Overview, p. 2'
+    level: order
+  - text: 'The missed activity included manipulative trading, suspicious money movements and accounts taken over by hackers.'
+    pin: '§ I.A, Overview, p. 2'
+    level: order
+  - text: 'From November 2018 to August 2020 Robinhood Financial had no reasonable customer identification program.'
+    pin: '§ I.A, Overview, p. 2'
+    level: order
+  - text: 'The joint fine also covers many non-AML findings, among them disclosures, clearing technology, registrations and trade reporting; restitution of about $3.75 million to customers is separate and not counted here.'
+    pin: '§ I.B'
+    level: order
+  earlier:
+  - {regulator: 'FINRA', date: '2021-06', title: 'AWC with a $57 million fine that included a customer identification program failure', amount: {value: 57000000, currency: USD}, pin: 'Background, pp. 1 to 2'}
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2020068737101
+  case_id: redbridge-securities-2025-03
+  firm: 'Redbridge Securities LLC'
+  firm_group: 'Redbridge Securities'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-03-06'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 475000, currency: USD, pin: '§ I.B, p. 7'}
+  failures: [monitoring, sar, cdd, aml_programme]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2019-09', to: '2023-10', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2020068737101'
+    url: https://www.finra.org/sites/default/files/fda_documents/2020068737101%20Redbridge%20Securities%20LLC%20CRD%20287912%20AWC%20lp%20%282025-1743898801210%29.pdf
+  findings:
+  - text: 'From September 2019 to October 2023 Redbridge had no AML program reasonably designed to detect and report its customers'' suspicious transactions.'
+    pin: '§ I.A, Overview, p. 1'
+    level: order
+  - text: 'Until October 2022 it also had no reasonable program for customer identification and customer risk profiles.'
+    pin: '§ I.A, Overview, p. 1'
+    level: order
+  - text: 'Its AML testing in 2019 and 2020 was not reasonable and there was no independent test in 2021.'
+    pin: '§ I.A, Overview, p. 1'
+    level: order
+  requirements:
+  - text: 'Hire a third-party consultant to review compliance with FINRA Rules 3310(a), (b), (c) and (f) and adopt its recommendations.'
+    pin: '§ I.B, pp. 7 to 8'
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2023077024501
+  case_id: sanctuary-securities-2025-03
+  firm: 'Sanctuary Securities, Inc.'
+  firm_group: 'Sanctuary Securities'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-03-11'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 150000, currency: USD, pin: '§ I.B'}
+  failures: [aml_programme, monitoring, sar, cdd]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2022-01', to: '2024-07', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2023077024501'
+    url: https://www.finra.org/sites/default/files/fda_documents/2023077024501%20Sanctuary%20Securities%2C%20Inc.%20CRD%20205%20AWC%20lp%20%282025-1744330805642%29.pdf
+  findings:
+  - text: 'From January 2022 to July 2024 Sanctuary did not have an AML program reasonably designed to comply with the Bank Secrecy Act.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'Its independent test of the AML program in 2022 was not adequate.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2018060034002
+  case_id: tigress-financial-2025-03
+  firm: 'Tigress Financial Partners, LLC'
+  firm_group: 'Tigress Financial Partners'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-03-20'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 100000, currency: USD, pin: '§ I.B'}
+  failures: [monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2018-01', to: '2022-03', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2018060034002'
+    url: https://www.finra.org/sites/default/files/fda_documents/2018060034002%20Tigress%20Financial%20Partners%2C%20LLC%20CRD%20154717%20AWC%20vr%20%282025-1745108403185%29.pdf
+  findings:
+  - text: 'From 2018 Tigress took on hundreds of new customers based in high-risk foreign jurisdictions.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'Until March 2022 its AML program was not reasonably designed to detect and report suspicious transactions from that business.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'The fine also covers mark-up and mark-down disclosures missing from over 2,000 customer confirmations.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2023077098101
+  case_id: liberty-partners-2025-04
+  firm: 'Liberty Partners Financial Services, LLC'
+  firm_group: 'Liberty Partners'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-04-04'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 55000, currency: USD, pin: '§ I.B'}
+  failures: [aml_programme]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2020', to: '2023', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2023077098101'
+    url: https://www.finra.org/sites/default/files/fda_documents/2023077098101%20Liberty%20Partners%20Financial%20Services%2C%20LLC%20CRD%20130390%20AWC%20gg%20%282025-1746404401063%29.pdf
+  findings:
+  - text: 'Between 2020 and 2023 Liberty did not have its AML program independently tested and had no written procedures for that testing.'
+    pin: '§ I.A'
+    level: order
+  - text: 'The fine also covers Regulation Best Interest and net capital findings.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2021069276401
+  case_id: sonenshine-2025-04
+  firm: 'Sonenshine & Company LLC'
+  firm_group: 'Sonenshine'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-04-15'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 20000, currency: USD, pin: '§ I.B'}
+  failures: [records, aml_programme]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2017-07', to: '2023-12', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2021069276401'
+    url: https://www.finra.org/sites/default/files/fda_documents/2021069276401%20Sonenshine%20%26%20Company%20LLC%20CRD%20104357%20AWC%20lp%20%282025-1747354798052%29.pdf
+  findings:
+  - text: 'From July 2017 the firm had no reasonable procedures for searching its records in response to FinCEN information requests, and in 2021 it did not search them on time.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'Its AML program did not provide for independent testing each calendar year from July 2017 to December 2023.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2019062225601
+  case_id: speedroute-2025-04
+  firm: 'SpeedRoute LLC'
+  firm_group: 'SpeedRoute'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-04-22'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 300000, currency: USD, pin: '§ I.A, Overview'}
+  payment_note: 'The AWC says $75,000 of the fine is paid to FINRA (Overview).'
+  failures: [aml_programme, monitoring, sar, cdd]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2017', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2019062225601'
+    url: https://www.finra.org/sites/default/files/fda_documents/2019062225601%20SpeedRoute%20LLC%20%20CRD%20104138%20AWC%20lp%20%282025-1747959606961%29.pdf
+  findings:
+  - text: 'From at least 2017 SpeedRoute did not have a written AML program reasonably designed to comply with the Bank Secrecy Act.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'The fine also covers market access risk controls and supervision findings.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2022073322301-us-tiger
+  case_id: us-tiger-tradeup-2025-04
+  firm: 'US Tiger Securities, Inc.'
+  firm_group: 'US Tiger and TradeUP'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-04-25'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 250000, currency: USD, pin: '§ I.B'}
+  failures: [monitoring, sar, correspondent_cdd]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2019-11', to: '2021-03', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2022073322301'
+    url: https://www.finra.org/sites/default/files/fda_documents/2022073322301%20TradeUP%20Securities%2C%20Inc.%20fka%20Marsco%20Investment%20Corp.%20CRD%2018483%20and%20US%20Tiger%20Securities%2C%20Inc.%20CRD%20120583%20AWC%20vr%20%282025-1748218799037%29.pdf
+  findings:
+  - text: 'US Tiger served omnibus accounts of foreign financial institutions trading thinly traded low-priced securities, and its AML program was not designed to detect and report suspicious transactions in them.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'It also did not do proper due diligence on correspondent accounts of foreign financial institutions.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'The fine also covers communications kept on an unapproved messaging platform.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2022073322301-tradeup
+  case_id: us-tiger-tradeup-2025-04
+  firm: 'TradeUP Securities, Inc.'
+  firm_group: 'US Tiger and TradeUP'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-04-25'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 700000, currency: USD, pin: '§ I.B'}
+  failures: [monitoring, sar, correspondent_cdd]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2021-04', to: '2023-06', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2022073322301'
+    url: https://www.finra.org/sites/default/files/fda_documents/2022073322301%20TradeUP%20Securities%2C%20Inc.%20fka%20Marsco%20Investment%20Corp.%20CRD%2018483%20and%20US%20Tiger%20Securities%2C%20Inc.%20CRD%20120583%20AWC%20vr%20%282025-1748218799037%29.pdf
+  findings:
+  - text: 'TradeUP, an affiliate of US Tiger, served the same kind of foreign omnibus accounts, and its AML program was not designed to detect and report suspicious transactions in them.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'It also did not do proper due diligence on correspondent accounts of foreign financial institutions.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'The fine also covers communications kept on an unapproved messaging platform.'
+    pin: '§ I.A, Overview'
+    level: order
+  requirements:
+  - text: 'Hire an independent consultant to review its AML program.'
+    pin: '§ I.B'
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2020065115301
+  case_id: btg-pactual-us-2025-05
+  firm: 'BTG Pactual US Capital, LLC'
+  firm_group: 'BTG Pactual'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-05-14'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 400000, currency: USD, pin: '§ I.A, Overview'}
+  failures: [monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2018-01', to: '2022-11', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2020065115301'
+    url: https://www.finra.org/sites/default/files/fda_documents/2020065115301%20BTG%20Pactual%20US%20Capital%2C%20LLC%2C%20CRD%20149486%20AWC%20gg%20%282025-1749860408185%29.pdf
+  findings:
+  - text: 'From January 2018 to November 2022 BTG had no AML policies and procedures that could reasonably be expected to detect and report suspicious transactions.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'Its procedures did not say how AML monitoring of customer wire requests, before and after approval, would be done and recorded.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2020066079904
+  case_id: canaccord-daly-2025-06
+  firm: 'Diane Daly'
+  firm_group: 'Canaccord Genuity'
+  firm_type: individual
+  firm_desc: 'Chief compliance officer of Canaccord Genuity from 2013 to June 2023 and its AML compliance officer from 2007 to December 2022'
+  country: US
+  regulator: finra
+  date: '2025-06-16'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 10000, currency: USD, pin: '§ I.B'}
+  failures: [aml_programme]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2016-10', to: '2022-12', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2020066079904'
+    url: https://www.finra.org/sites/default/files/fda_documents/2020066079904%20Diane%20Daly%20CRD%202372551%20AWC%20%282025-1752711603922%29.pdf
+  findings:
+  - text: 'From at least October 2016 to December 2022 Daly did not develop and implement an AML program at Canaccord reasonably designed to comply with the Bank Secrecy Act.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'She also did not reasonably supervise Canaccord''s surveillance of securities transactions.'
+    pin: '§ I.A, Overview'
+    level: order
+  requirements:
+  - text: 'Twelve-month suspension from any principal role and from acting as an AML compliance officer, and requalification as a principal.'
+    pin: '§ I.B'
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2022077267702
+  case_id: velox-clearing-2025-06
+  firm: 'Velox Clearing LLC'
+  firm_group: 'Velox Clearing'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-06-23'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 1300000, currency: USD, pin: '§ I.B'}
+  failures: [monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2019-01', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2022077267702'
+    url: https://www.finra.org/sites/default/files/fda_documents/2022077267702%20Velox%20Clearing%20LLC%20%20CRD%20290215%20AWC%20gg%20%282025-1753316402405%29.pdf
+  findings:
+  - text: 'Since January 2019 Velox, which clears for foreign financial institutions trading thinly traded low-priced securities through omnibus accounts, had no AML program designed to detect and report suspicious transactions in that business.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'As a result it did not detect or look into red flags of spoofing, layering, bid support and marking the close.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'The fine also covers communications on unapproved platforms and supervision of outside brokerage accounts.'
+    pin: '§ I.A, Overview'
+    level: order
+  requirements:
+  - text: 'Senior management certifies that the firm has remediated its AML procedures.'
+    pin: '§ I.B'
+  earlier:
+  - {regulator: 'Nasdaq Stock Market', date: '2025-01', title: 'AWC with a $500,000 fine and a third-party consultant review of controls against manipulative trading', amount: {value: 500000, currency: USD}, pin: 'Background'}
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2021069328101
+  case_id: isaak-bond-2025-07
+  firm: 'Isaak Bond Investments, Inc.'
+  firm_group: 'Isaak Bond Investments'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-07-07'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 20000, currency: USD, pin: '§ I.B'}
+  failures: [aml_programme]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2021069328101'
+    url: https://www.finra.org/sites/default/files/fda_documents/2021069328101%20Isaak%20Bond%20Investments%2C%20Inc.%20CRD%207413%20AWC%20vr%20%282025-1754526007861%29.pdf
+  findings:
+  - text: 'The firm did not meet the independent testing requirement for its AML program.'
+    pin: '§ I.A'
+    level: order
+  - text: 'The fine also covers net capital, books and records and reporting findings.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2023079913301
+  case_id: us-bancorp-investments-2025-08
+  firm: 'U.S. Bancorp Investments, Inc.'
+  firm_group: 'U.S. Bancorp'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-08-22'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 500000, currency: USD, pin: '§ I.A, Overview'}
+  failures: [sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2020-04', to: '2023-08', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2023079913301'
+    url: https://www.finra.org/sites/default/files/fda_documents/2023079913301%20U.S.%20Bancorp%20Investments%2C%20Inc.%20CRD%2017868%20AWC%20kess%20%282025-1758932396464%29.pdf
+  findings:
+  - text: 'When deciding whether to file suspicious activity reports, the firm used the $25,000 threshold for banks instead of the $5,000 threshold for broker-dealers.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'As a result it did not file 42 suspicious activity reports on time between April 2020 and August 2023.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'The matter started with the firm''s own disclosure to FINRA.'
+    pin: '§ I.A'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2023077033101
+  case_id: woodside-capital-2025-09
+  firm: 'Woodside Capital Securities LLC'
+  firm_group: 'Woodside Capital'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-09-08'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 30000, currency: USD, pin: '§ I.A, Overview, p. 1'}
+  failures: [aml_programme]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2023077033101'
+    url: https://www.finra.org/sites/default/files/fda_documents/2023077033101%20Woodside%20Capital%20Securities%20LLC%20CRD%20152603%20AWC%20ks%20%282025-1760142000893%29.pdf
+  findings:
+  - text: 'Woodside, a FINRA member since 2010, did not have its AML program independently tested until 2023.'
+    pin: '§ I.A, Overview, p. 1'
+    level: order
+  - text: 'The fine also covers having fewer general securities principals than FINRA requires.'
+    pin: '§ I.A, Overview, p. 1'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2021069508201
+  case_id: efg-capital-2025-10
+  firm: 'EFG Capital International'
+  firm_group: 'EFG'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-10-09'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 650000, currency: USD, pin: '§ I.A, Overview, p. 2'}
+  failures: [monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2018-05', to: '2022-08', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2021069508201'
+    url: https://www.finra.org/sites/default/files/fda_documents/2021069508201%20EFG%20Capital%20International%20CRD%2040118%20AWC%20lp%20%282025-1762647600944%29.pdf
+  findings:
+  - text: 'Between May 2018 and August 2022 EFG had no AML policies and procedures that could reasonably be expected to detect and report suspicious transactions.'
+    pin: '§ I.A, Overview, p. 1'
+    level: order
+  earlier:
+  - {regulator: 'FINRA', date: '2018-05', title: 'AWC with an $800,000 fine for an AML program that did not reasonably review wire activity of certain foreign customers', amount: {value: 800000, currency: USD}, pin: 'Background, p. 1'}
+  repeat: false
+  repeat_note: 'The new findings start in May 2018, the month of the earlier AWC on the same rule; the AWC does not itself say the conduct continued.'
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2022074525601
+  case_id: mundial-financial-2025-12
+  firm: 'Mundial Financial Group, LLC'
+  firm_group: 'Mundial Financial'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2025-12-19'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 100000, currency: USD, pin: '§ I.A, Overview'}
+  failures: [aml_programme, monitoring, sar, cdd]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2019-09', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2022074525601'
+    url: https://www.finra.org/sites/default/files/fda_documents/2022074525601%20Mundial%20Financial%20Group%2C%20LLC%20CRD%20149531%20AWC%20ks%20%282026-1768782001507%29.pdf
+  findings:
+  - text: 'From September 2019 Mundial did not have an AML program reasonably designed to comply with the Bank Secrecy Act, in breach of FINRA Rules 3310(a), (b) and (f).'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'The fine also covers letting an unregistered indirect owner take part in its securities business.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2023077031601
+  case_id: osaic-institutions-2025-12
+  firm: 'Osaic Institutions, Inc.'
+  firm_group: 'Osaic'
+  firm_type: broker
+  firm_desc: 'Formerly Infinex Investments, Inc.'
+  country: US
+  regulator: finra
+  date: '2025-12-22'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 650000, currency: USD, pin: '§ I.A, Overview'}
+  failures: [monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2021-09', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2023077031601'
+    url: https://www.finra.org/sites/default/files/fda_documents/2023077031601%20Osaic%20Institutions%2C%20Inc.%20fka%20Infinex%20Investments%2C%20Inc.%20CRD%2035371%20AWC%20%282026-1769041203758%29.pdf
+  findings:
+  - text: 'Since September 2021 the firm had no policies and procedures reasonably expected to detect and report suspicious transactions.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'Before December 2024 it did not review, or did not review on time, the AML exception reports it relied on to spot suspicious trades and money movements.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2018057331002
+  case_id: cetera-2026-01
+  firm: 'Cetera Advisors LLC, Cetera Wealth Services, LLC and Cetera Investment Services LLC'
+  firm_group: 'Cetera'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-01-16'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 1100000, currency: USD, pin: '§ I.B'}
+  failures: [monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2019-03', to: '2021-08', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2018057331002'
+    url: https://www.finra.org/sites/default/files/fda_documents/2018057331002%20Cetera%20Advisors%20LLC%20CRD%2010299%20Cetera%20Wealth%20Services%2C%20LLC%20%28fka%20Cetera%20Advisor%20Networks%20LLC%20CRD%2013572%20Cetera%20Investment%20Services%20LLC%20CRD%2015340%20AWC%20ks.pdf
+  findings:
+  - text: 'From at least March 2019 to August 2021 the Cetera firms'' AML program was not reasonably designed to detect and report suspicious transactions.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'The joint and several fine also covers supervision of Securities Act Section 5 compliance and of consolidated reports.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2022076848801
+  case_id: herold-lantern-2026-03
+  firm: 'Herold & Lantern Investments, Inc.'
+  firm_group: 'Herold & Lantern'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-03-03'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 125000, currency: USD, pin: '§ I.A, Overview'}
+  failures: [monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2022076848801'
+    url: https://www.finra.org/sites/default/files/fda_documents/2022076848801%20Herold%20%26%20Lantern%20Investments%2C%20Inc.%20CRD%2030996%20AWC%20lp.pdf
+  findings:
+  - text: 'The firm did not implement an AML program reasonably designed to detect and report suspicious transactions in low-priced securities.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2020066079906
+  case_id: canaccord-genuity-2026-03
+  firm: 'Canaccord Genuity LLC'
+  firm_group: 'Canaccord Genuity'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-03-06'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 20000000, currency: USD, pin: '§ I.B'}
+  failures: [aml_programme, monitoring, sar, correspondent_cdd]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2016-10', to: '2025-11', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2020066079906'
+    url: https://www.finra.org/sites/default/files/fda_documents/2020066079906%20Canaccord%20Genuity%20LLC%20CRD%201020%20AWC%20ks.pdf
+  findings:
+  - text: 'From October 2016 to November 2025 Canaccord did not have an AML program reasonably designed to comply with the Bank Secrecy Act.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'It had no policies reasonably expected to detect and report suspicious transactions and did not reasonably apply its due diligence program for foreign financial institutions.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'The fine also covers years of unreviewed trade surveillance reports on low-priced over-the-counter securities.'
+    pin: '§ I.A, Overview'
+    level: order
+  requirements:
+  - text: 'Hire one or more third-party consultants to revise the AML compliance program.'
+    pin: '§ I.B'
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2023078062701
+  case_id: ultima-global-markets-2026-03
+  firm: 'The Ultima Global Markets (USA), Inc.'
+  firm_group: 'Ultima Global Markets'
+  firm_type: broker
+  firm_desc: 'Formerly BCS Global Markets'
+  country: US
+  regulator: finra
+  date: '2026-03-16'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 100000, currency: USD, pin: '§ I.B'}
+  failures: [monitoring, sar, correspondent_cdd]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2023078062701'
+    url: https://www.finra.org/sites/default/files/fda_documents/2023078062701%20The%20Ultima%20Global%20Markets%20%28USA%29%2C%20Inc.%2C%20fka%20BCS%20Global%20Markets%20CRD%2047895%20AWC%20vrp.pdf
+  findings:
+  - text: 'Ultima''s AML program could not reasonably detect and report suspicious low-priced securities trading in correspondent accounts controlled by its affiliated foreign financial institutions.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'It also had no reasonably designed due diligence program for those correspondent accounts.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2022076038801
+  case_id: stash-capital-2026-03
+  firm: 'Stash Capital LLC'
+  firm_group: 'Stash'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-03-20'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 450000, currency: USD, pin: '§ I.B'}
+  failures: [cdd, monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2019-01', to: '2023-06', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2022076038801'
+    url: https://www.finra.org/sites/default/files/fda_documents/2022076038801%20Stash%20Capital%20LLC%20CRD%20287728%20AWC%20ks.pdf
+  findings:
+  - text: 'Between January 2019 and June 2023 Stash Capital''s customer identification program was not reasonable for the size and nature of its customer base.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'Its AML program was not reasonably designed to detect and report suspicious transactions.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'The fine also covers the lack of a reasonable identity theft prevention program under Regulation S-ID.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2023077010801
+  case_id: mcap-2026-04
+  firm: 'MCAP LLC'
+  firm_group: 'MCAP'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-04-09'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 15000, currency: USD, pin: '§ I.A, Overview'}
+  failures: [aml_programme]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2021', to: '2024', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2023077010801'
+    url: https://www.finra.org/sites/default/files/fda_documents/2023077010801%20MCAP%20LLC%20CRD%20139515%20AWC%20ks.pdf
+  findings:
+  - text: 'MCAP did not have its AML program independently tested in 2021 and 2022, and its testing in 2023 and 2024 was not reasonable.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2023077012601
+  case_id: brentwood-capital-2026-04
+  firm: 'Brentwood Capital Advisors LLC'
+  firm_group: 'Brentwood Capital'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-04-14'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 45000, currency: USD, pin: '§ I.A, Overview, p. 2'}
+  failures: [kyb_ubo, aml_programme]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2018-01', to: '2025-12', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2023077012601'
+    url: https://www.finra.org/sites/default/files/fda_documents/2023077012601%20Brentwood%20Capital%20Advisors%20LLC%20CRD%20118712%20AWC%20lp.pdf
+  findings:
+  - text: 'Between January 2021 and December 2025 the firm''s AML program could not reasonably identify and verify the beneficial owners of its legal entity customers.'
+    pin: '§ I.A, Overview, p. 1'
+    level: order
+  - text: 'Between January 2018 and January 2024 its written AML program did not provide for yearly independent testing, and no testing was done from 2018 to 2023.'
+    pin: '§ I.A, Overview, p. 1'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2024080158101
+  case_id: blue-ocean-ats-2026-05
+  firm: 'Blue Ocean ATS'
+  firm_group: 'Blue Ocean'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-05-04'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 550000, currency: USD, pin: '§ I.B'}
+  failures: [monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2023-01', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2024080158101'
+    url: https://www.finra.org/sites/default/files/fda_documents/2024080158101%20Blue%20Ocean%20ATS%20CRD%20306512%20AWC%20vrp.pdf
+  findings:
+  - text: 'Blue Ocean''s trading system handled about 95% of overnight session volume, including much trading in low-priced securities.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'Since at least January 2023 the firm had no reasonable policies and procedures to detect and report suspicious activity.'
+    pin: '§ I.A, Overview'
+    level: order
+  requirements:
+  - text: 'Senior management certifies that the firm has remediated its AML procedures, within 180 days.'
+    pin: '§ I.B'
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2022073261701
+  case_id: moody-capital-2026-05
+  firm: 'Moody Capital Solutions, Inc.'
+  firm_group: 'Moody Capital'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-05-07'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 50000, currency: USD, pin: '§ I.A, Overview'}
+  failures: [aml_programme]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2020', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2022073261701'
+    url: https://www.finra.org/sites/default/files/fda_documents/2022073261701%20Moody%20Capital%20Solutions%2C%20Inc.%20CRD%2015989%20AWC%20vrp.pdf
+  findings:
+  - text: 'The firm did not have its AML program independently tested from 2020 onward.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'The fine also covers supervision of outside business activities and outside securities accounts.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2022076395201
+  case_id: pictet-overseas-2026-05
+  firm: 'Pictet Overseas Inc.'
+  firm_group: 'Pictet'
+  firm_type: broker
+  firm_desc: 'Executing broker-dealer headquartered in Montreal'
+  country: CA
+  regulator: finra
+  date: '2026-05-18'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 610000, currency: USD, pin: '§ I.A, Overview, p. 2'}
+  failures: [monitoring, sar, correspondent_cdd]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2021-09', to: '2025-02', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2022076395201'
+    url: https://www.finra.org/sites/default/files/fda_documents/2022076395201%20Pictet%20Overseas%20Inc%20CRD%2036500%20AWC%20lp.pdf
+  findings:
+  - text: 'From September 2021 to February 2025 Pictet''s AML program was not reasonably designed to detect and report suspicious transactions in low-priced securities.'
+    pin: '§ I.A, Overview, p. 1'
+    level: order
+  - text: 'It also did not implement reasonable due diligence on correspondent accounts of foreign financial institutions, including periodic reviews.'
+    pin: '§ I.A, Overview, p. 1'
+    level: order
+  - text: 'The fine also covers supervision of Securities Act Section 5 compliance for low-priced securities.'
+    pin: '§ I.A, Overview, p. 2'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2023077078301
+  case_id: tradingblock-2026-06
+  firm: 'TradingBlock'
+  firm_group: 'TradingBlock'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-06-05'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 210000, currency: USD, pin: '§ I.A, Overview'}
+  failures: [monitoring, sar, cdd]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2018-12', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2023077078301'
+    url: https://www.finra.org/sites/default/files/fda_documents/2023077078301%20TradingBlock%20CRD%20128605%20AWC%20ks.pdf
+  findings:
+  - text: 'From December 2018 TradingBlock did not have an AML program reasonably designed to detect and report suspicious transactions.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'Its AML program had no appropriate risk-based procedures for ongoing customer due diligence.'
+    pin: '§ I.A, Overview'
+    level: order
+  requirements:
+  - text: 'Certify that the firm has remediated its AML policies and procedures.'
+    pin: '§ I.A, Overview'
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2023076995501
+  case_id: prime-number-capital-2026-06
+  firm: 'Prime Number Capital, LLC'
+  firm_group: 'Prime Number Capital'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-06-10'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 335000, currency: USD, pin: '§ I.B'}
+  failures: [monitoring, sar, aml_programme]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2021-01', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2023076995501'
+    url: https://www.finra.org/sites/default/files/fda_documents/2023076995501%20Prime%20Number%20Capital%2C%20LLC%20CRD%20297029%20AWC%20ks.pdf
+  findings:
+  - text: 'From January 2021 the firm had no AML program reasonably designed to detect and report suspicious transactions, and its AML testing was not reasonable.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'The fine also covers business communications on unapproved platforms.'
+    pin: '§ I.A, Overview'
+    level: order
+  requirements:
+  - text: 'Hire an independent consultant.'
+    pin: '§ I.B'
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2024080217601
+  case_id: outset-global-trading-2026-06
+  firm: 'Outset Global Trading Limited'
+  firm_group: 'Outset Global Trading'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-06-16'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 130000, currency: USD, pin: '§ I.A, Overview'}
+  failures: [monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2024080217601'
+    url: https://www.finra.org/sites/default/files/fda_documents/2024080217601%20Outset%20Global%20Trading%20Limited%20CRD%20281065%20AWC%20vrp.pdf
+  findings:
+  - text: 'The firm''s AML program was not reasonably designed to detect and report potentially suspicious activity, including possible manipulative trading in thinly traded low-priced securities by its institutional customers.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2022073419001
+  case_id: beta-capital-2026-06
+  firm: 'Beta Capital Securities LLC'
+  firm_group: 'Creand'
+  firm_type: broker
+  firm_desc: 'Does business as Creand Securities since December 2021'
+  country: US
+  regulator: finra
+  date: '2026-06-29'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 145000, currency: USD, pin: '§ I.A, Overview'}
+  failures: [monitoring, sar, cdd]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2019-10', to: '2023-07', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2022073419001'
+    url: https://www.finra.org/sites/default/files/fda_documents/2022073419001%20Beta%20Capital%20Securities%20LLC%20dba%20Creand%20Securities%20CRD%2038964%20AWC%20lp.pdf
+  findings:
+  - text: 'From October 2019 to July 2023 Beta Capital had no AML program reasonably designed to detect and report suspicious transactions.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'It also had no appropriate risk-based procedures for ongoing customer due diligence.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2022075967301
+  case_id: rbc-capital-markets-2026-07
+  firm: 'RBC Capital Markets, LLC'
+  firm_group: 'RBC'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-07-28'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 275000, currency: USD, pin: '§ I.A, Overview'}
+  failures: [monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2016-02', to: '2023-09', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2022075967301'
+    url: https://www.finra.org/sites/default/files/fda_documents/2022075967301%20RBC%20Capital%20Markets%20LLC%20CRD%2031194%20AWC%20lp%20.pdf
+  findings:
+  - text: 'From February 2016 through September 2023 RBC did not have an AML program reasonably designed to detect and report suspicious transactions.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2021069426901
+  case_id: ubs-financial-services-2026-08
+  firm: 'UBS Financial Services Inc.'
+  firm_group: 'UBS'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-07-31'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 20000000, currency: USD, pin: '§ I.A, Overview'}
+  failures: [monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2019-01', to: '2023-06', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2021069426901'
+    url: https://www.finra.org/sites/default/files/fda_documents/2021069426901%20UBS%20Financial%20Services%20Inc.%20CRD%208174%20AWC%20vrp.pdf
+  findings:
+  - text: 'From January 2019 through June 2023 the firm had no AML policies that could reasonably be expected to detect and report suspicious foreign currency wires.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'It did not reasonably monitor or investigate foreign currency wires with high-risk locations, unusually large amounts and other red flags.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'The AWC notes that UBS settled related actions with the SEC and FinCEN.'
+    pin: 'Background, p. 1'
+    level: order
+  earlier:
+  - {regulator: 'FINRA', date: '2018-12', title: 'AWC with a $4.5 million fine for an AML program that could not detect suspicious foreign currency wires', amount: {value: 4500000, currency: USD}, pin: 'Background, p. 1'}
+  repeat: false
+  repeat_note: 'The AWC refers to the 2018 AWC on the same wire monitoring failure; FinCEN''s order on this conduct calls the firm a recidivist.'
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2022073341601
+  case_id: moors-cabot-2026-08
+  firm: 'Moors & Cabot, Inc.'
+  firm_group: 'Moors & Cabot'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-08-24'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 125000, currency: USD, pin: '§ I.B'}
+  failures: [monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2020-01', to: '2024-05', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2022073341601'
+    url: https://www.finra.org/sites/default/files/fda_documents/2022073341601%20Moors%20%26%20Cabot%2C%20Inc.%20CRD%20594%20AWC%20vrp.pdf
+  findings:
+  - text: 'From at least January 2020 to May 2024 the firm had no AML program reasonably expected to detect and report suspicious transactions, including money movements, or to monitor them on an ongoing basis.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'The fine also covers Form CRS delivery to 3,264 retail investors.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2023080788201
+  case_id: revere-securities-2026-10
+  firm: 'Revere Securities LLC'
+  firm_group: 'Revere Securities'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-10-05'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 800000, currency: USD, pin: '§ I.A, Overview'}
+  failures: [monitoring, sar, cdd]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2022', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2023080788201'
+    url: https://www.finra.org/sites/default/files/fda_documents/2023080788201%20Revere%20Securities%20LLC%20CRD%2014178%20AWC%20lp.pdf
+  findings:
+  - text: 'Since 2022 Revere took part in about 60 small-cap IPOs, more than 40 with issuers in Hong Kong or China, some with signs of possible manipulation.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'Despite the known pump-and-dump risk, its AML program was not designed to detect and report suspicious transactions or to verify customer identities.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'The fine also covers supervision of potentially manipulative trading.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2021073404901
+  case_id: webull-2026-11
+  firm: 'Webull Financial LLC'
+  firm_group: 'Webull'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-11-05'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 4200000, currency: USD, pin: '§ I.A, Overview, p. 2'}
+  failures: [cdd, monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2020-01', to: '2023-09', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2021073404901'
+    url: https://www.finra.org/sites/default/files/fda_documents/2021073404901%20Webull%20Financial%20LLC%20CRD%20289063%20AWC%20lp.pdf
+  findings:
+  - text: 'Between January 2020 and September 2023 Webull did not have a reasonable AML program, including its customer identification program and its procedures to detect and report suspicious transactions.'
+    pin: '§ I.A, Overview, p. 1'
+    level: order
+  - text: 'The fine also covers its identity theft prevention program and best execution findings.'
+    pin: '§ I.A, Overview, pp. 1 to 2'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2023080495301
+  case_id: citigroup-global-markets-2026-11
+  firm: 'Citigroup Global Markets Inc.'
+  firm_group: 'Citi'
+  firm_type: broker
+  country: US
+  regulator: finra
+  date: '2026-11-06'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 250000, currency: USD, pin: '§ I.A, Overview'}
+  failures: [monitoring, sar]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2022-01', to: '2023-02', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2023080495301'
+    url: https://www.finra.org/sites/default/files/fda_documents/2023080495301%20Citigroup%20Global%20Markets%20Inc.%2C%20CRD%207059%20AWC%20lp.pdf
+  findings:
+  - text: 'From January 2022 through February 2023 an error in rolling out revised AML procedures left the firm without policies reasonably expected to detect and report suspicious transactions.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
+  corrections: []
+
+- id: finra-2023077007401
+  case_id: simetria-2026-12
+  firm: 'Simetria International Markets LLC'
+  firm_group: 'Simetria'
+  firm_type: broker
+  firm_desc: 'Formerly Brasil Plural Securities LLC'
+  country: US
+  regulator: finra
+  date: '2026-12-07'
+  date_basis: published
+  action: penalty
+  monetary: true
+  amount: {value: 105000, currency: USD, pin: '§ I.A, Overview'}
+  failures: [monitoring, sar, cdd, kyb_ubo, records, aml_programme]
+  position: neither_admit_nor_deny
+  position_pin: '§ I.A, p. 1'
+  conduct_period: {from: '2022-01', to: '2025-05', pin: '§ I.A, Overview'}
+  document:
+    title: Letter of Acceptance, Waiver, and Consent
+    type: consent_order
+    number: '2023077007401'
+    url: https://www.finra.org/sites/default/files/fda_documents/2023077007401%20Simetria%20International%20Markets%20LLC%20fka%20Brasil%20Plural%20Securities%20LLC%20CRD%20159384%20AWC%20ks.pdf
+  findings:
+  - text: 'From January 2022 through May 2025 Simetria had no policies reasonably expected to detect and report suspicious transactions.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'Its controls did not meet customer identification and customer due diligence rules, including verifying beneficial owners of legal entity customers.'
+    pin: '§ I.A, Overview'
+    level: order
+  - text: 'It also missed some record searches for FinCEN 314(a) requests, skipped independent testing for one year and did not train some staff.'
+    pin: '§ I.A, Overview'
+    level: order
+  earlier: []
+  repeat: false
+  verified: '2026-12-09'
   corrections: []
