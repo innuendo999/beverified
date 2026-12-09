@@ -160,7 +160,7 @@ Reading and verifying an ID document with a selfie costs more than matching a na
 
 ### AML add-ons
 
-Sanctions, PEP and adverse media screening is often a separate line. Veriff adds {{ pricingIndex.price("veriff", "PEP and sanctions add-on") }} for PEP and sanctions screening and {{ pricingIndex.price("veriff", "Ongoing monitoring add-on") }} for ongoing monitoring. Sumsub moves AML screening into its Compliance plan at {{ pricingIndex.price("sumsub", "Compliance, per verification") }}. At ComplyCube, extensive screening with adverse media costs {{ pricingIndex.price("complycube", "Extensive AML screening (with adverse media)") }}, against {{ pricingIndex.price("complycube", "Standard AML screening") }} for standard screening.
+Sanctions, PEP and adverse media screening is often a separate line. Our [screening guide](/guide/pep-sanctions-adverse-media-screening/#what-screening-costs-published-prices) lists every published screening price we could re-check, with the lists each one covers. Veriff adds {{ pricingIndex.price("veriff", "PEP and sanctions add-on") }} for PEP and sanctions screening and {{ pricingIndex.price("veriff", "Ongoing monitoring add-on") }} for ongoing monitoring. Sumsub moves AML screening into its Compliance plan at {{ pricingIndex.price("sumsub", "Compliance, per verification") }}. At ComplyCube, extensive screening with adverse media costs {{ pricingIndex.price("complycube", "Extensive AML screening (with adverse media)") }}, against {{ pricingIndex.price("complycube", "Standard AML screening") }} for standard screening.
 
 ### Manual review
 

@@ -1,0 +1,19 @@
+{#- Screening failures from the AML Fines Tracker for the PEP, sanctions and adverse media guide.
+Firm, regulator, date, finding text and document come from src/_data/enforcement.yml (item id + pin), nothing is retyped.
+Cases and lessons: src/_data/screening.yml (cases). Reuses the case cards of the three-stages guide (.mlc). -#}
+<div class="mlc mlc--scr" role="list">
+{%- for c in screeningView.cases %}
+{%- set _it = null -%}{%- set _f = null -%}
+{%- for it in enforcement.items %}{% if it.id == c.item %}{% set _it = it %}{% endif %}{% endfor -%}
+{%- if _it %}{% for f in _it.findings %}{% if f.pin == c.pin %}{% set _f = f %}{% endif %}{% endfor %}{% endif -%}
+{%- if _it and _f %}
+  <article class="mlc__case" role="listitem">
+    <p class="mlc__who"><span class="mlc__reg">{{ regulators.items[_it.regulator].short }}</span> <span class="mlc__date">{{ _it.date | displayDate }}</span></p>
+    <p class="mlc__firm">{{ _it.firm }}</p>
+    <p class="mlc__text">{{ _f.text }}</p>
+    <p class="mlc__doc"><a href="{{ _it.document.url }}" rel="noopener">{{ regulators.items[_it.regulator].short }} document, {{ _f.pin }}<span class="visually-hidden"> (external)</span>&nbsp;<span aria-hidden="true">↗</span></a> · <a href="/aml-fines/#{{ _it.id }}">Tracker entry<span class="visually-hidden">: {{ _it.firm }}</span></a></p>
+    <p class="mlc__read"><span>What it shows</span> {{ c.lesson }}</p>
+  </article>
+{%- endif %}
+{%- endfor %}
+</div>

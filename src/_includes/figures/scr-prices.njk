@@ -1,0 +1,41 @@
+{#- Screening prices tool for the PEP, sanctions and adverse media guide.
+Data: src/_data/screening.yml via screeningView.js; every price is the provider record's pricing item, read by label.
+Without JS every provider shows. With JS two filters hide rows that do not price adverse media or ongoing monitoring.
+Nothing is stored. Marks read by shape: filled dot = named on the pricing page, ring = sold as a separate check,
+dash = not named. No blank lines inside the markup: markdown would end the HTML block there. -#}
+{%- set sv = screeningView -%}
+{%- macro mark(state, what) -%}{% if state == 'stated' %}<span class="scp__m scp__m--y" aria-hidden="true"></span><span class="visually-hidden">{{ what }}: named on the pricing page</span>{% elif state == 'separate' %}<span class="scp__m scp__m--sep" aria-hidden="true"></span><span class="visually-hidden">{{ what }}: separate check</span>{% elif state == 'enterprise' %}<span class="scp__ent" aria-hidden="true">Ent.</span><span class="visually-hidden">{{ what }}: Enterprise plan only</span>{% else %}<span class="scp__m scp__m--n" aria-hidden="true"></span><span class="visually-hidden">{{ what }}: not named</span>{% endif %}{%- endmacro -%}
+<div class="scp" data-scp role="region" aria-labelledby="scp-h">
+<div class="scp__bar">
+<h3 class="scp__h" id="scp-h">Published screening prices <span>{{ sv.count }} providers, prices re-checked on {{ sv.checked }}</span></h3>
+<fieldset class="scp__f" data-scp-ctl hidden><legend class="scp__lg">Show only providers that price</legend><label><input type="checkbox" value="adverse" data-scp-f><span>Adverse media ({{ sv.withAdverse }})</span></label><label><input type="checkbox" value="monitoring" data-scp-f><span>Ongoing monitoring ({{ sv.withMonitoring }})</span></label></fieldset>
+<p class="scp__count" data-scp-count aria-live="polite"></p>
+</div>
+<ul class="scp__key" aria-label="Key"><li><span class="scp__k" aria-hidden="true">S P A</span>sanctions, PEP, adverse media</li><li><span class="scp__m scp__m--y" aria-hidden="true"></span>named on the pricing page</li><li><span class="scp__m scp__m--sep" aria-hidden="true"></span>sold as a separate check</li><li><span class="scp__m scp__m--n" aria-hidden="true"></span>not named</li><li><span class="scp__ent" aria-hidden="true">Ent.</span>Enterprise plan only</li></ul>
+<ul class="scp__list">
+{%- for r in sv.rows %}
+<li class="scp__row" data-scp-row data-adverse="{{ 'y' if r.adverse else 'n' }}" data-monitoring="{{ 'y' if r.monitoring else 'n' }}"><div class="scp__who"><a href="/providers/{{ r.slug }}/">{{ r.name }}</a><span class="scp__lists" role="group" aria-label="Lists named on the pricing page"><span class="scp__l"><span aria-hidden="true">S</span> {{ mark(r.lists.sanctions, 'Sanctions') }}</span><span class="scp__l"><span aria-hidden="true">P</span> {{ mark(r.lists.pep, 'PEP') }}</span><span class="scp__l"><span aria-hidden="true">A</span> {{ mark(r.lists.adverse, 'Adverse media') }}</span></span></div><dl class="scp__dl"><div><dt>Screening</dt><dd>{% for p in r.prices %}<span class="scp__v">{% if r.prices.length > 1 %}<span class="scp__lab">{{ p.label | replace(' AML screening', '') | replace(' (with adverse media)', '') }}</span> {% endif %}{{ p.value }}</span>{% endfor %}</dd></div><div><dt>Adverse media</dt><dd>{% if r.lists.adverse == "stated" %}Included in the screen{% elif r.lists.adverse == "separate" and r.separate.label == r.prices[r.prices.length - 1].label %}In the Extensive check{% elif r.lists.adverse == "separate" %}<span class="scp__v">{{ r.separate.value }}</span><span class="scp__lab">{{ r.separate.label }}</span>{% elif r.lists.adverse == "enterprise" %}<span class="scp__none">Enterprise plan only</span>{% else %}<span class="scp__none">Not named</span>{% endif %}</dd></div><div><dt>Ongoing monitoring</dt><dd>{% if r.monitoring %}<span class="scp__v">{{ r.monitoring.value }}</span>{% else %}<span class="scp__none">No price published</span>{% endif %}</dd></div><div><dt>Plan or minimum</dt><dd>{% if r.plan.length %}{% for p in r.plan %}<span class="scp__v"><span class="scp__lab">{{ p.label }}:</span> {{ p.value }}</span>{% endfor %}{% else %}<span class="scp__none">Not stated on the pricing page</span>{% endif %}</dd></div></dl></li>
+{%- endfor %}
+</ul>
+</div>
+<script>
+(function () {
+  var root = document.querySelector("[data-scp]");
+  if (!root) return;
+  var rows = [].slice.call(root.querySelectorAll("[data-scp-row]"));
+  var boxes = [].slice.call(root.querySelectorAll("[data-scp-f]"));
+  var count = root.querySelector("[data-scp-count]");
+  root.querySelector("[data-scp-ctl]").hidden = false;
+  function apply() {
+    var on = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+    var shown = 0;
+    rows.forEach(function (li) {
+      var ok = on.every(function (k) { return li.getAttribute("data-" + k) === "y"; });
+      li.hidden = !ok;
+      if (ok) shown++;
+    });
+    count.textContent = on.length ? shown + " of " + rows.length + " shown" : "All " + rows.length + " shown";
+  }
+  boxes.forEach(function (b) { b.addEventListener("change", apply); });
+})();
+</script>
