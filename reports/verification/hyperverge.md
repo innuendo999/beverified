@@ -11,6 +11,13 @@ New record `src/_data/providers/hyperverge.yml`, built from public sources check
 - ISO/IEC 30107-3 Level 2 (Feb 2024, lab not named), SOC 2 (badge, type not stated), ISO/IEC 27018 (badge). No ISO 27001 claim found.
 - 195+ countries, 2B+ verifications, 500+ enterprises, $1.1M raised.
 
+## Browser re-check in Chrome (9 Dec 2026)
+- documentation.hyperverge.co sends every page we tried to the dashboard sign-in. Older REST API docs and SDK repositories are public on GitHub, so `docs_public` stays yes with that note; the web SDK guide is behind the sign-in.
+- Footer badges (hyperverge.co/us/): GDPR Ready, ISO 27001:2013, AICPA SOC 2, FATF. Added ISO/IEC 27001:2013 as vendor-stated; the 2013 edition lost validity on 31 Oct 2025 (IAF MD 26). No security or trust page exists.
+- Pricing page unchanged: Start, Grow, Enterprise, custom prices, one-month sandbox trial; it lists NFC reading and "Verified 100+ countries IDs from Govt" (the workflow builder page says 195+).
+- US visitors are redirected to /us/, which now leads with small business underwriting.
+- Scores unchanged: v3.1 3.8, eKYC 3.4, Liveness 3.8.
+
 ## Not used
 - DHS RIVTD 2024 Track 2 claim (press profile): RIVTD is not RIVR and no alias was matched.
 - AWS Marketplace usage prices shown as a third-party listing only; pricing.model stays `none`.

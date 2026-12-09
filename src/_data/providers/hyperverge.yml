@@ -78,20 +78,20 @@ integration:
   checked: '2026-12'
   docs_public:
     status: 'yes'
-    note: SDK guides and API reference open without login
+    note: REST API docs and SDK repositories public on GitHub; the current docs portal asks for a sign-in
     source: 12
   sdk_web:
     status: 'yes'
-    note: HyperKYC Web SDK
-    source: 13
+    note: HyperKYC Web SDK; its guide sits behind the docs sign-in
+    source: 21
   sdk_ios:
     status: 'yes'
-    note: HyperKYC iOS SDK
-    source: 12
+    note: HyperKYC iOS SDK, public repository and Flutter plugin
+    source: 13
   sdk_android:
     status: 'yes'
-    note: HyperKYC Android SDK, plus React Native and Flutter
-    source: 12
+    note: HyperKYC Android SDK, public repository and Flutter plugin
+    source: 13
   sandbox:
     status: 'yes'
     note: free one-month sandbox trial on the Start plan
@@ -99,7 +99,7 @@ integration:
   no_code:
     status: 'yes'
     note: HyperVerge ONE no-code workflow builder
-    source: 21
+    source: 16
   support_hours:
     status: not_disclosed
     note: no support hours published
@@ -157,11 +157,11 @@ facts:
 pros:
 - BixeLab letters from October 2026 confirm PAD Level 3 and an injection test with all 630 attacks rejected on Android, iOS and web
 - 'India stack in one platform: Aadhaar e-KYC, DigiLocker, CKYC, PAN checks and agent-led video KYC built for RBI V-CIP'
-- Public SDK guides for web, iOS, Android, React Native and Flutter, a no-code workflow builder and a free one-month sandbox trial
+- SDKs for web, iOS, Android, React Native and Flutter, a no-code workflow builder and a free one-month sandbox trial
 cons:
 - No prices on its own site; the only list prices are on its AWS Marketplace listing, with no currency code stated
 - No document type count, and the AML page does not name its watchlist data provider or offer transaction monitoring
-- SOC 2 is shown only as a badge; we found no report, auditor or public sub-processor list
+- SOC 2 and ISO 27001 are badges only, the ISO badge shows the expired 2013 edition, and the current API docs need a sign-in
 alternatives:
 - slug: signzy
   name: Signzy
@@ -196,11 +196,11 @@ faq:
 - q: Is HyperVerge's liveness independently tested?
   a: Yes. BixeLab letters issued to HyperVerge Technologies Private Limited confirm a PAD Level 3 evaluation of the HyperKYC SDK on Android and iOS (report 8 October 2026, 0 of 150 attacks accepted) and an injection attack evaluation on Android, iOS and web (report 12 October 2026, all 630 attacks rejected). iBeta's public list also shows a Level 1 letter from June 2021.
 - q: Does HyperVerge support Aadhaar, DigiLocker and CKYC?
-  a: Yes. HyperVerge lists Aadhaar e-KYC, DigiLocker document fetch with an XML verification API, and CKYC record search, download and upload among its India APIs, and its video KYC runs Aadhaar eKYC, PAN and CKYC checks before the call.
+  a: Yes. HyperVerge lists Aadhaar e-KYC, DigiLocker with analytics, and CKYC record search, download and upload among its India APIs, and its video KYC runs Aadhaar eKYC, PAN and CKYC checks before the call.
 - q: Is HyperVerge RBI compliant for video KYC?
   a: HyperVerge sells agent-led video KYC built for the RBI's V-CIP rules, with an audit portal, and says liveness, deepfake checks and face match run during the call. Compliance stays with the regulated entity, which must run V-CIP with its own trained officials.
 - q: Is HyperVerge SOC 2 or ISO 27001 certified?
-  a: HyperVerge shows SOC 2 and ISO 27018 badges on its homepage. We found no SOC 2 report, auditor or certificate to confirm them, so we treat both as vendor-stated.
+  a: HyperVerge's footer shows GDPR, ISO 27001 (2013 edition), AICPA SOC 2 and FATF badges, and its homepage also lists ISO 27018. We found no certificate, SOC 2 report or auditor to confirm them, so we treat all of them as vendor-stated. Certificates to ISO/IEC 27001:2013 lost validity on 31 October 2025, so ask for the current certificate.
 - q: What is the best alternative to HyperVerge?
   a: Signzy is the closest India-first alternative for CKYC and V-CIP video KYC. KYCAID publishes per-check prices, and Shufti Pro suits teams whose users are spread across many countries.
 segments: []
@@ -367,7 +367,12 @@ certifications:
   program: soc2
   what: Security controls report (type not stated)
   status: vendor_stated
-  source: 2
+  source: 14
+- name: ISO/IEC 27001:2013
+  program: iso27001
+  what: Information security (footer badge shows the 2013 edition)
+  status: vendor_stated
+  source: 14
 - name: ISO/IEC 27018
   program: other
   what: Protection of personal data in the cloud
@@ -452,17 +457,17 @@ sources:
   publisher: HyperVerge
   url: https://hyperverge.co/in/solutions/know-your-business/
   accessed: '2026-12'
-- title: SDK integration guides
-  publisher: HyperVerge
-  url: https://documentation.hyperverge.co/sdks
+- title: HyperVerge public repositories (SDKs and REST API docs)
+  publisher: GitHub
+  url: https://github.com/orgs/hyperverge/repositories
   accessed: '2026-12'
-- title: Web SDK integration guide
-  publisher: HyperVerge
-  url: https://documentation.hyperverge.co/sdks/web/integration_guide_websdk
+- title: hyperkyc_flutter (HyperKYC SDK for Android and iOS)
+  publisher: pub.dev
+  url: https://pub.dev/packages/hyperkyc_flutter
   accessed: '2026-12'
-- title: DigiLocker Verify XML File API
+- title: HyperVerge US homepage (footer badges)
   publisher: HyperVerge
-  url: https://documentation.hyperverge.co/api-reference/india_api/Digilocker%20APIs/verify-xml
+  url: https://hyperverge.co/us/
   accessed: '2026-12'
 - title: HyperVerge ONE (API list)
   publisher: HyperVerge
@@ -470,7 +475,7 @@ sources:
   accessed: '2026-12'
 - title: No-code workflow builder
   publisher: HyperVerge
-  url: https://hyperverge.co/workflow-builder
+  url: https://hyperverge.co/workflow-builder-4/
   accessed: '2026-12'
 - title: CCCD chip reading and verification via NFC
   publisher: HyperVerge
@@ -488,9 +493,9 @@ sources:
   publisher: HyperVerge
   url: https://hyperverge.co/privacy-policy/
   accessed: '2026-12'
-- title: Documentation introduction (HyperVerge One)
+- title: HyperVerge documentation portal (sign-in required)
   publisher: HyperVerge
-  url: https://documentation.hyperverge.co/introduction
+  url: https://documentation.hyperverge.co/
   accessed: '2026-12'
 entity:
   wikidata: null
@@ -506,7 +511,8 @@ verification_notes:
 - 'PAD Level 3 and injection: both BixeLab letters opened on 9 Dec 2026 on bixelab.com, issued to HyperVerge Technologies Private Limited. PAD: HyperKYC SDK with HyperVerge FAS, Android v2.10.0 and iOS v1.6.1, tested September 2026, report 26_BXL027.3_TR_02 of 8 Oct 2026, BixeLab internal Level C tier, 150 attacks with APCER 0%, BPCER 4% per transaction and 0% per user. Injection: Android v2.12.1, iOS 1.6.1, Web v11.0.0, 1 Jul to 10 Sep 2026, report 12 Oct 2026, "Substantial" evaluation aligned with CEN/TS 18099 (not NVLAP-accredited), 630 transactions rejected, bona fide BPCER 1.33%.'
 - 'iBeta: the full list shows one HyperVerge entry, Level 1, 25 Jun 2021 (HyperVerge Onboard 2.1.6, HyperVerge Liveness 1.9.6). No Level 2 entry under HyperVerge; the Feb 2024 Level 2 announcement does not name the lab, so it stays vendor-stated.'
 - 'DHS: a 2025 press profile says HyperVerge met all benchmarks in the 2024 DHS RIVTD Track 2 selfie-to-ID test. RIVTD is not RIVR, and no alias was matched, so it is not scored or shown.'
-- 'Security: homepage badges show AICPA SOC 2 and ISO 27018; the about page footer shows GDPR, ISO, AICPA and FATF logos. No ISO 27001 claim, no SOC 2 report or auditor found. hyperverge.co/security returned an error.'
+- 'Security: the footer (checked in Chrome on 9 Dec 2026 on hyperverge.co/us/) shows GDPR Ready, ISO 27001:2013 certified, AICPA SOC 2 and FATF badges; the homepage also lists ISO 27018. No certificate, SOC 2 report or auditor found; there is no security or trust page (hyperverge.co/security/ redirects to an image file).'
+- 'Browser re-check in Chrome, 9 Dec 2026: documentation.hyperverge.co redirects to the dashboard sign-in for every page we tried (SDK guides, DigiLocker API), so the current docs are not public; older REST API docs (kyc-india-rest-api, db-verification-india-rest-api, face match) and SDK repositories (hyperkyc-android, HyperKYC iOS, HVNFCReaderSDK) are public on GitHub, which we count as public docs. The pricing page lists NFC reading and validation and "Verified 100+ countries IDs from Govt", against 195+ countries on the workflow builder page. hyperverge.co geo-redirects US visitors to /us/, which now leads with small business underwriting.'
 - 'Pricing: AWS Marketplace listing (stored copy of 11 Oct 2026) shows usage prices with a dollar sign and no currency code, plus a free trial of unstated length. Recorded as third_party, like the Veridas AWS listing; pricing.model stays none (owner decision 2026-11-05: quote-only scores 2).'
 - 'Coverage: 195+ countries from the workflow builder page; the about page dates the 195+ claim to 2022. No document type count found.'
 - 'Customer counts differ by page: homepage 2B+ verifications and 500+ enterprises; about page 1B+ identities and 200+ customers (2024) and 900 million users. Homepage figures used, labelled vendor-stated.'
