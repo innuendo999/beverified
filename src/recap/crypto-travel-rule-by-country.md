@@ -7,7 +7,7 @@ section: recap
 layout: recap.njk
 recap_kicker: "Travel Rule, recapped"
 published: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-09
 author: andrii-klymenko
 sources_inline: generated
 takeaways:
@@ -41,6 +41,7 @@ faq:
     a: "From 31 March 2026, and from 1 July 2026 for newly regulated virtual asset services. It covers transfers of any amount."
 sources:
   - {title: "Regulation (EU) 2023/1113 on information accompanying transfers of funds and certain crypto-assets", publisher: "EUR-Lex", url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1113", accessed: 2026-12}
+  - {title: "Regulation (EU) 2024/1624 on preventing the use of the financial system for money laundering or terrorist financing (AMLR), Art. 40 and 90", publisher: "EUR-Lex", url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1624", accessed: 2026-12}
   - {title: "31 CFR 1010.410, Records to be made and retained by financial institutions", publisher: "eCFR", url: "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-D/section-1010.410", accessed: 2026-12}
   - {title: "The Money Laundering and Terrorist Financing (Amendment) Regulations 2026, reg. 32", publisher: "legislation.gov.uk", url: "https://www.legislation.gov.uk/uksi/2026/621/regulation/32/made", accessed: 2026-12}
   - {title: "FCA sets out expectations for UK cryptoasset businesses complying with the Travel Rule", publisher: "FCA", url: "https://www.fca.org.uk/news/statements/fca-sets-out-expectations-uk-cryptoasset-businesses-complying-travel-rule", accessed: 2026-12}
