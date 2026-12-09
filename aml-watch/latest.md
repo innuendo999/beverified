@@ -1,4 +1,4 @@
-# AML watch 2026-12-08
+# AML watch 2026-12-09
 
 50 of 61 pages read for 10 providers in the AML ranking.
 
@@ -44,8 +44,9 @@ A term is not a point. Read the passage on the page; change the record only if i
 
 ## Changes since the last run
 
-None (or first run).
+Lists, terms or stated update times added (+) or removed (-) on a page since the previous read.
 
+- KYC360 (kyc360-1d0356): lists -eu. https://kyc360.com/ad-hoc-screening
 
 ## Pages we could not read
 
