@@ -6,7 +6,7 @@ lede: "Choose ComplyCube if you want lower published per-check prices on a month
 section: compare
 compare: [complycube, idenfy]
 cover_label: "iDenfy vs ComplyCube"
-cover_motif: face
+cover_motif: pair
 published: 2026-11-24
 updated: 2026-11-24
 author: andrii-klymenko

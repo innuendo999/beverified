@@ -6,7 +6,6 @@ lede: "In KYC and AML, AI agents mostly do the first pass of review work: they c
 section: guide
 cover_label: "Agents in compliance"
 cover_motif: flow
-cover_palette: dark
 published: 2026-11-20
 updated: 2026-11-20
 author: andrii-klymenko

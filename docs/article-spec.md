@@ -41,16 +41,18 @@ sponsored_by: "Partner name"               # only for a paid partner article (ow
 
 ## Cover image
 
-Covers never repeat the article title (the card and the page already show it). Front matter:
+Covers never repeat the article title (the card and the page already show it). Design chosen by the owner on 2026-12-09: an article about a jurisdiction gets a dot map on navy with that jurisdiction lit; every other article gets a geometric motif on white (navy shapes, one document blue element). The art comes from the article's own data, never from stock or AI images. Front matter:
 
 ```yaml
 cover_label: "Allowlists explained"   # 2-4 words, the topic in plain words, not the headline
-cover_motif: list                      # illustration from scripts/cover-motifs.cjs
-cover_palette: violet                  # optional: light | warm | violet | dark | accent (default cycles per section)
+cover_motif: tiles                     # geometric motif, see below
+cover_regions: [eu]                    # optional: only when the article is about a jurisdiction
 ```
 
-Motifs: list, stacks, magnifier, coin, wallet, bank, cycle, cyclebiz, flow, bars, threshold, org, gavel, globe, document, idcard, face, gear, newspaper, network, fingerprint, passport, unlock. Pick one that differs from the neighbouring posts where possible; add a new motif to `scripts/cover-motifs.cjs` if none fits.
-Then run `npm run covers` (renders `src/assets/img/covers/<slug>.png`, 1600x900; `--force` re-renders all). The cover is used on the article, on post cards (title + date only), as og:image and as schema `image`. A custom image can be set with `cover: /assets/img/...`.
+Motifs (pick by what the article is about): `seal` rules and enforcement, `cut` cut off or removed, `scale` prices, amounts, thresholds, `pair` comparisons and mergers, `anomaly` fraud, screening, monitoring, `tiles` lists, registers, checklists, `cycle` ongoing or perpetual checks, `stack` documents and lists of lists, `person` identity, faces, age, `flow` processes, networks, agents, `tree` ownership, `breach` breaches and theft, `columns` banks. The motif is drawn from the slug, so two articles with the same motif still differ.
+
+`cover_regions` codes: `eu` (27 member states) `us` `uk` `br` `hk` `ke` `ci` `sy` `za` `ae` `ca` `au` `ch` `sg` `kr` `jp` `in` `mx` `ng` `pe` (add a code to `REGIONS` in `scripts/covers.mjs` with its ISO 3166 numeric id). A data file name instead of a list (`cover_regions: travelRuleJurisdictions`) lights every `jurisdictions[].code` in that file, so the cover follows the data. A compact area is shown zoomed in; regions far apart show the whole world. Leave it out when the article only mentions a country in passing.
+Then run `npm run covers` (needs Chrome, or `CHROME_PATH`; renders `src/assets/img/covers/<slug>.png`, 1600x900; `--force` re-renders all). The cover is used on the article, on post cards (title + date only), as og:image and as schema `image`. A custom image can be set with `cover: /assets/img/...`.
 
 ## Body
 

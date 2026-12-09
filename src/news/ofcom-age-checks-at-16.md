@@ -5,7 +5,8 @@ seoDescription: "Ofcom named four age check methods that can work at 16, suggest
 lede: "On 29 October 2026 Ofcom published a rapid assessment, requested by the Government, of what highly effective age assurance looks like at 16. It names four methods, rules out several that work at 18, and asks services using facial age estimation to set a higher challenge age because of the error near the threshold."
 section: news
 cover_label: "Age checks at 16"
-cover_motif: idcard
+cover_motif: person
+cover_regions: [uk]
 published: 2026-11-11
 updated: 2026-11-11
 author: andrii-klymenko

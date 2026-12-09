@@ -5,7 +5,7 @@ seoDescription: "What card schemes and AML rules ask a PSP to check before a mer
 lede: "A PSP onboarding a merchant has to verify the business and its owners, check Mastercard MATCH and Visa VMSS, confirm the merchant category code and review the website. Standard KYB covers the first part, and none of the providers in our KYB ranking documents a MATCH or VMSS check."
 section: guide
 cover_label: "Onboarding merchants"
-cover_motif: bank
+cover_motif: columns
 updated: 2026-11-23
 author: andrii-klymenko
 takeaways:

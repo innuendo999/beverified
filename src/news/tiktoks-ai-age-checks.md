@@ -5,7 +5,7 @@ seoDescription: "In November 2025 US TikTok users reported AI age flags. Since t
 lede: "In November 2025 US users reported that TikTok was flagging suspected under-13 accounts and restricting features until they proved their age. Since then TikTok has rolled out age detection in Europe, settled a US children's privacy case for $400 million and come under a formal Ofcom investigation over its age assurance."
 section: news
 cover_label: "AI age checks"
-cover_motif: face
+cover_motif: person
 published: 2025-11-04
 updated: 2026-10-18
 author: andrii-klymenko

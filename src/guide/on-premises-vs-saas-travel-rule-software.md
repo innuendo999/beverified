@@ -5,8 +5,7 @@ seoDescription: How on-premises and SaaS Travel Rule software differ for data pr
 lede: Choosing a Travel Rule solution is not just a technical decision. For crypto asset service providers (CASPs), the software's deployment model can influence how sensitive customer information is stored, how quickly compliance records can be retrieved, and how much the business depends on external technology providers.
 section: guide
 cover_label: On-prem or SaaS
-cover_motif: network
-cover_palette: light
+cover_motif: flow
 published: 2026-10-30
 updated: 2026-10-30
 author: andrii-klymenko

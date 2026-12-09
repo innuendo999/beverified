@@ -5,7 +5,7 @@ seoDescription: "Perpetual KYB keeps business customer files current by reacting
 lede: "Perpetual KYB is ongoing due diligence on business customers that reacts to changes, such as a new director, a shift in ownership or a sanctions designation, instead of waiting for the next periodic review. It rests on the same legal duty as perpetual KYC: keep customer information current and monitor the relationship."
 section: guide
 cover_label: "Always-on KYB"
-cover_motif: cyclebiz
+cover_motif: cycle
 published: 2025-06-16
 updated: 2026-10-18
 author: andrii-klymenko

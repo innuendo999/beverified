@@ -5,8 +5,8 @@ seoDescription: "EU states must offer a digital identity wallet by late December
 lede: "Under Regulation (EU) 2024/1183 every member state has to offer at least one European Digital Identity Wallet by 24 December 2026 on our reading of the dates, and banks and other regulated private firms must accept it at the user's request a year after that. Six weeks out, Denmark has an app live, Germany has set a January 2027 start, and the Netherlands says its wallet will come later than planned."
 section: news
 cover_label: "EU wallet countdown"
-cover_motif: wallet
-cover_palette: violet
+cover_motif: stack
+cover_regions: [eu]
 published: 2026-11-13
 updated: 2026-11-25
 author: andrii-klymenko

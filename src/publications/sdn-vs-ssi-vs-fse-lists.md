@@ -5,7 +5,7 @@ seoDescription: "The SDN list blocks; the SSI and FSE lists are narrower non-SDN
 lede: "The SDN list is OFAC's main blocking list: a listed party's property is frozen and US persons generally cannot deal with it. The SSI and FSE lists are separate, narrower lists with specific restrictions, and they do not replace the SDN list."
 section: publications
 cover_label: "SDN, SSI, FSE"
-cover_motif: stacks
+cover_motif: stack
 published: 2025-04-22
 updated: 2026-11-17
 author: andrii-klymenko

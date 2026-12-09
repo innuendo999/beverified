@@ -6,6 +6,7 @@ lede: "The EU Anti-Money Laundering Authority published its final guidelines on 
 section: news
 cover_label: "Monitoring rules"
 cover_motif: cycle
+cover_regions: [eu]
 published: 2026-12-06
 updated: 2026-12-06
 author: andrii-klymenko

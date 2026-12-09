@@ -5,8 +5,7 @@ seoDescription: 'What the TRUST Travel Rule network is, who runs it, who can joi
 lede: 'TRUST is a members-only Travel Rule network that a coalition of crypto exchanges set up in 2022, with Coinbase playing a leading role in operating it. Members pass an independent due diligence review, then send encrypted originator and beneficiary data straight to each other.'
 section: guide
 cover_label: 'Inside the TRUST network'
-cover_motif: network
-cover_palette: violet
+cover_motif: flow
 published: 2026-11-03
 updated: 2026-11-04
 author: andrii-klymenko

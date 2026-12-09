@@ -5,7 +5,7 @@ seoDescription: "How to choose a KYC or identity verification provider: the evid
 lede: "Choose a KYC provider by asking for evidence you can check, not for accuracy claims: a liveness lab letter in the vendor's own name, a price for a full check with the minimums, and the countries and documents you actually need. Then test the shortlist on your own users before you sign."
 section: guide
 cover_label: "Choosing a KYC vendor"
-cover_motif: document
+cover_motif: stack
 published: 2026-11-18
 updated: 2026-11-18
 author: andrii-klymenko

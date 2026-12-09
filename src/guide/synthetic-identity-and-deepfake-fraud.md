@@ -5,8 +5,7 @@ seoDescription: "How synthetic identities and deepfakes get through KYC checks, 
 lede: "Synthetic identities and deepfakes attack different parts of onboarding. A synthetic identity fakes the person's data; a deepfake fakes the face or the document. No single check covers both, so this guide maps each attack to the control and the standard that deals with it."
 section: guide
 cover_label: "Fake faces, fake people"
-cover_motif: face
-cover_palette: dark
+cover_motif: anomaly
 published: 2026-10-29
 updated: 2026-11-17
 author: andrii-klymenko

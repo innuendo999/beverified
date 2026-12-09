@@ -6,7 +6,7 @@ lede: "Choose Veriff if you want a price per check you can read today, a free tr
 section: compare
 compare: [veriff, persona]
 cover_label: "Veriff vs Persona"
-cover_motif: face
+cover_motif: pair
 published: 2026-11-16
 updated: 2026-11-16
 author: andrii-klymenko

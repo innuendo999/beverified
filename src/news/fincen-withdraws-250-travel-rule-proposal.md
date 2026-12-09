@@ -5,8 +5,8 @@ seoDescription: "FinCEN and the Fed withdrew the 2020 plan to cut the US Travel 
 lede: "FinCEN and the Federal Reserve have withdrawn the 2020 proposal that would have cut the US recordkeeping and Travel Rule threshold for cross-border transfers from $3,000 to $250. The same week, the FATF launched a targeted review of jurisdictions with large virtual asset sectors, with first results due in June 2027."
 section: news
 cover_label: "Travel Rule thresholds"
-cover_motif: threshold
-cover_palette: violet
+cover_motif: scale
+cover_regions: [us]
 published: 2026-11-09
 updated: 2026-11-09
 author: andrii-klymenko

@@ -5,8 +5,8 @@ seoDescription: "A FinCEN order under section 9714 bars US financial institution
 lede: "FinCEN has ordered US financial institutions to stop all transmittals of funds to and from MEXC Global, a crypto exchange incorporated in the Seychelles. The order was published in the Federal Register on 10 November 2026 with no end date; on 4 December FinCEN pushed its effective date back to 9 January 2027."
 section: news
 cover_label: "Exchange cut off"
-cover_motif: coin
-cover_palette: dark
+cover_motif: cut
+cover_regions: [us]
 published: 2026-11-16
 updated: 2026-12-09
 author: andrii-klymenko

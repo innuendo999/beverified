@@ -5,8 +5,8 @@ seoDescription: "Bank of America's $1.2bn FinCEN penalty, UBS's $125m, OFAC's $1
 lede: "Between August and October 2026 US regulators penalised Bank of America and UBS Financial Services for monitoring systems that let suspicious activity go unreported, and the FCA restricted six unregulated UK lenders over their AML controls. The same failures keep coming up: monitoring that misses whole flows, thin due diligence on correspondent accounts, and fixes promised to a regulator but not made."
 section: news
 cover_label: "AML enforcement"
-cover_motif: gavel
-cover_palette: dark
+cover_motif: seal
+cover_regions: [us, uk]
 published: 2026-11-12
 updated: 2026-11-26
 author: andrii-klymenko

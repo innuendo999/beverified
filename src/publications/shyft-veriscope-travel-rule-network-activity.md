@@ -5,8 +5,7 @@ seoDescription: 'A 90-day audit of public Shyft Veriscope records found four pos
 lede: 'Over 90 days in 2026, only four organisations posted Travel Rule attestations on the public Shyft Veriscope contract, and one Indian exchange made 90.2% of the posts. The public records show requests going out. They do not show any recipient getting the data.'
 section: publications
 cover_label: 'Veriscope public records'
-cover_motif: magnifier
-cover_palette: dark
+cover_motif: anomaly
 published: 2026-11-30
 updated: 2026-11-30
 author: andrii-klymenko

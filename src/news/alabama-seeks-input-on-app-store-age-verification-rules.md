@@ -5,7 +5,8 @@ seoDescription: "Alabama's Attorney General wants comments by 8 January 2027 on 
 lede: "On 19 November 2026 Alabama Attorney General Steve Marshall issued a Request for Information on the rules app stores will use to verify users' ages under the Alabama App Store Accountability Act. Responses are due by 8 January 2027, a week after the law is scheduled to take effect."
 section: news
 cover_label: "App store age rules"
-cover_motif: list
+cover_motif: tiles
+cover_regions: [us]
 published: 2026-11-26
 updated: 2026-11-26
 author: andrii-klymenko

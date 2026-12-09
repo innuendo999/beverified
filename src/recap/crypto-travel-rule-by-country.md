@@ -57,6 +57,9 @@ sources:
   - {title: "Seventh Targeted Update on Implementation of the FATF Standards on Virtual Assets/VASPs", publisher: "FATF", url: "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/targeted-updated-virtualassets-vasps-2026.html", accessed: 2026-12}
   - {title: "FATF public consultation on guidance for revised Recommendation 16", publisher: "FATF", url: "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/R16-Public-Consultation-June-2026.html", accessed: 2026-12}
   - {title: "Euro foreign exchange reference rates", publisher: "European Central Bank", url: "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html", accessed: 2026-12}
+cover_label: "Travel Rule by country"
+cover_motif: tiles
+cover_regions: travelRuleJurisdictions
 ---
 Most country guides to the [Travel Rule](/glossary/travel-rule/) repeat each other, and several are out of date. We read the laws instead.
 

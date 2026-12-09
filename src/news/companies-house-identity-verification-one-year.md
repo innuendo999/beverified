@@ -5,8 +5,8 @@ seoDescription: "One year into mandatory identity verification, Companies House 
 lede: "One year after mandatory identity verification started on 18 November 2025, Companies House says around 90% of live companies have complied and more than 12 million appointments have been verified. The transition for existing directors ended with confirmation statements due by 17 November 2026, and enforcement has begun."
 section: news
 cover_label: "Verified directors"
-cover_motif: cyclebiz
-cover_palette: warm
+cover_motif: cycle
+cover_regions: [uk]
 published: 2026-11-24
 updated: 2026-11-24
 author: andrii-klymenko

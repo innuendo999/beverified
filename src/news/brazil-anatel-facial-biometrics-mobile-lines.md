@@ -5,8 +5,8 @@ seoDescription: "Anatel's standard GT-SEG.2026.11 requires face biometrics with 
 lede: "Brazil's telecom regulator Anatel published technical standard GT-SEG.2026.11 on 28 October 2026. It requires mobile operators to verify individual subscribers with facial recognition and a liveness check, starting with new prepaid lines by 30 September 2027 and ending with every unverified line facing suspension from January 2029."
 section: news
 cover_label: "Face check for SIMs"
-cover_motif: face
-cover_palette: warm
+cover_motif: person
+cover_regions: [br]
 published: 2026-11-13
 updated: 2026-11-13
 author: andrii-klymenko

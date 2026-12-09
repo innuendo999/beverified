@@ -5,7 +5,7 @@ seoDescription: "An intruder took ID images of 8,583 Total Wireless customers fr
 lede: "In November 2025 an unauthorised party took images of government-issued IDs from Veriff's systems, affecting 8,583 customers of Total Wireless, a Verizon prepaid brand. Veriff blames phishing of a customer employee's credentials, and three class actions naming Veriff are pending in New York."
 section: news
 cover_label: "Veriff incident"
-cover_motif: idcard
+cover_motif: breach
 published: 2026-11-05
 updated: 2026-11-05
 author: andrii-klymenko
