@@ -18,7 +18,7 @@ layout: v3.njk
           {%- set big = s.largest %}
           <p class="af-hero__answer">The largest {{ s.year }} case in our data is {{ big.firm }}: {{ big.usdText }} from {{ big.regText }} on {{ big.date }}. Suspicious activity reporting was cited in {{ s.controls.sar }} of the {{ s.actions }} actions we recorded in {{ s.year }}.</p>
           <p class="af-hero__cta"><a class="btn btn--primary" href="#actions">Browse the {{ af.rows.length }} actions</a><a class="btn btn--secondary" href="#reuse">Download the data</a></p>
-          <p class="af-hero__meta">Regulators tracked: {{ af.regsText }}. Checked <time datetime="{{ af.checked | iso }}">{{ af.checked | displayDate }}</time>.</p>
+          <p class="af-hero__meta">Regulators tracked: {{ af.regsText }}. Checked <time datetime="{{ af.checked | iso }}">{{ af.checked | displayDate }}</time>.{% for y in enforcement.reports | reverse %} <a href="/aml-fines/{{ y }}/">Read the {{ y }} report</a>.{% endfor %}</p>
         </div>
         <aside class="af-card" aria-labelledby="af-card-h">
           <div class="af-card__body">

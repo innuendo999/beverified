@@ -1,0 +1,173 @@
+---
+layout: v3.njk
+pagination: { data: enforcement.reports, size: 1, alias: reportYear }
+permalink: "/aml-fines/{{ reportYear }}/"
+---
+{#- Yearly report of the AML Fines Tracker (owner approved the canvas page "2025 report", 9 Dec 2026).
+    Every figure comes from yearReport() in src/_lib/aml-fines-page.js; nothing is typed here. -#}
+{%- set r = rep -%}{%- set s = r.stats -%}
+<main id="main" class="af afr">
+  <div class="af-top">
+    <svg class="af-top__guilloche" viewBox="0 0 1280 460" preserveAspectRatio="none" aria-hidden="true" focusable="false">{% for g in r.guilloche %}<path d="{{ g.d }}"{% if g.strong %} class="is-strong"{% endif %}/>{% endfor %}</svg>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li class="sep" aria-hidden="true">›</li><li><a href="/aml-fines/">AML fines tracker</a></li><li class="sep" aria-hidden="true">›</li><li aria-current="page">{{ r.year }}</li></ol></nav>
+      <header class="af-hero">
+        <div class="af-hero__text">
+          <p class="afr-kicker">Annual report · 1 Jan to 31 Dec {{ r.year }}</p>
+          <h1 class="af-hero__title">AML Fines in {{ r.year }}</h1>
+          <p class="af-hero__sub">Every AML, KYC and sanctions action against a financial firm by the {{ r.tracked }} regulators we track, read from the regulator's own order.</p>
+          <p class="af-hero__answer">{{ r.answer }}</p>
+          <p class="af-hero__cta"><a class="btn btn--primary" href="#largest">See the largest cases</a><a class="btn btn--secondary" href="#reuse">Download the {{ r.year }} data</a></p>
+          <p class="af-hero__meta">By <a href="/authors/andrii-klymenko/">Andrii Klymenko</a>. Data checked <time datetime="{{ r.checked | iso }}">{{ r.checked | displayDate }}</time>. Free to reuse under CC BY 4.0.</p>
+        </div>
+        <aside class="af-card" aria-labelledby="afr-card-h">
+          <div class="af-card__body">
+            <h2 id="afr-card-h" class="af-card__title">{{ r.year }} in figures</h2>
+            <p class="af-card__big num">{{ s.usdShort }}</p>
+            <p class="af-card__note num">{{ s.usdText }} in penalties across {{ s.actions }} actions in {{ s.cases }} cases, each case counted once.</p>
+            <dl class="af-card__rows num">
+              <div><dt>Against non-banks</dt><dd>{{ s.nonBankActions }} actions, {{ s.nonBankShort }}</dd></div>
+              <div><dt>Median penalty</dt><dd>{{ r.median }}</dd></div>
+              <div><dt>Regulators that acted</dt><dd>{{ r.acted }} of {{ r.tracked }}</dd></div>
+              <div><dt>Same failure after an earlier order</dt><dd>{% if s.repeats.length %}{{ s.repeats.length }}{% if s.repeats.length == 1 %}, {{ s.repeats[0] }}{% endif %}{% else %}None{% endif %}</dd></div>
+            </dl>
+            {%- if r.pendingText %}<p class="af-card__prev">{{ r.pendingText }}</p>{% endif %}
+          </div>
+          <div class="af-mrz" aria-hidden="true"><div>{{ ["AMLF", "FY", r.year, "", s.actions, "ACTIONS", "", s.cases, "CASES"] | join("<") | mrzLine }}</div><div>{{ ["CHECKED", r.checked | iso | replace("-", ""), "", "BEVERIFIED", "ORG"] | join("<") | mrzLine }}</div></div>
+        </aside>
+      </header>
+    </div>
+  </div>
+  <div class="container">
+    <div class="af-micro" aria-hidden="true"></div>
+
+    <section class="afr-sec" aria-labelledby="afr-key-h">
+      <h2 id="afr-key-h" class="af-h2">Five findings from {{ r.year }}</h2>
+      <ol class="afr-finds">
+        {%- for f in r.findings %}
+        <li><span class="afr-finds__n">{{ f.n }}</span><strong class="afr-finds__big num">{{ f.big }}</strong><span class="afr-finds__t">{{ f.text }}</span></li>
+        {%- endfor %}
+      </ol>
+    </section>
+
+    <section id="largest" class="afr-sec" aria-labelledby="afr-top-h">
+      <h2 id="afr-top-h" class="af-h2">The ten largest cases</h2>
+      <p class="af-lede">Together they make up {{ r.topSum }}, {{ r.topShare }}% of the year. Each firm opens its order in the tracker.</p>
+      <div class="afr-table-wrap">
+        <table class="afr-table">
+          <caption class="visually-hidden">The ten largest AML cases of {{ r.year }} by penalty</caption>
+          <thead><tr><th scope="col">#</th><th scope="col">Firm</th><th scope="col">Regulator</th><th scope="col">Firm type</th><th scope="col">Date</th><th scope="col">Main failure</th><th scope="col" class="is-num">Penalty</th></tr></thead>
+          <tbody>
+            {%- for t in r.top %}
+            <tr><td class="afr-table__rank">{{ t.rank }}</td><th scope="row"><a href="/aml-fines/#{{ t.id }}">{{ t.firm }}</a></th><td>{{ t.reg }}</td><td>{{ t.type }}</td><td class="nowrap">{{ t.date }}</td><td>{{ t.fail }}</td><td class="is-num num"><strong>{{ t.usd }}</strong>{% if t.orig %}<span class="afr-table__orig">{{ t.orig }}</span>{% endif %}</td></tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+      </div>
+      {%- if r.topForeign %}<p class="afr-note">Pound and euro amounts are converted at the ECB rate on the order date.</p>{% endif %}
+    </section>
+
+    <section class="afr-sec" aria-labelledby="afr-reg-h" data-afr-regs>
+      <div class="afr-head">
+        <div>
+          <h2 id="afr-reg-h" class="af-h2">Who fined whom</h2>
+          <p class="af-lede">{{ r.mostN.short }} took the most actions, {{ r.mostN.n }} of {{ s.actions }}, for {{ r.mostN.usdLong }}.{% if r.mostUsd.short != r.mostN.short %} {{ r.mostUsd.short }} took {{ r.mostUsd.n }} and imposed {{ r.mostUsd.usdLong }}.{% endif %} {{ r.regionsText }}.</p>
+        </div>
+        <div class="af-seg" role="group" aria-label="Sort regulators by" data-afr-seg hidden>
+          <button type="button" aria-pressed="true" data-afr-by="usd">Penalties</button>
+          <button type="button" aria-pressed="false" data-afr-by="n">Actions</button>
+        </div>
+      </div>
+      {%- for list in [{ by: "usd", rows: r.regsByUsd }, { by: "n", rows: r.regsByN }] %}
+      <ol class="afr-bars" data-afr-list="{{ list.by }}"{% if list.by == "n" %} hidden{% endif %}>
+        {%- for g in list.rows %}
+        <li><span class="afr-bars__name"><b>{{ g.short }}</b> <span class="c-muted">{{ g.region }}</span></span><span class="afr-bars__track" aria-hidden="true"><span style="width: {{ g.wUsd if list.by == 'usd' else g.wN }}%"></span></span><span class="afr-bars__val num">{% if list.by == "usd" %}{{ g.usdText }} · {{ g.nText }}{% else %}{{ g.nText }} · {{ g.usdText }}{% endif %}</span></li>
+        {%- endfor %}
+      </ol>
+      {%- endfor %}
+      <p class="afr-note">{% if r.noPenalty.length %}The {{ r.noPenalty | join(" and ") }} orders in {{ r.year }} set requirements without a penalty.{% endif %}{% if r.idle.length %} {{ r.idleText }} took no action in scope in {{ r.year }}.{% endif %}</p>
+    </section>
+
+    <section class="afr-sec" aria-labelledby="afr-month-h">
+      <h2 id="afr-month-h" class="af-h2">Month by month</h2>
+      <p class="af-lede">{{ r.busiest.name }} had the most actions, {{ r.busiest.n }}. {{ r.richest.name }} carried the most money{% if r.richestBig %}, the month of the {{ r.richestBig }} case{% endif %}. Bars show penalties; the figures above each bar are the actions and the money.</p>
+      <ol class="afr-months">
+        {%- for m in r.months %}
+        <li><span class="afr-months__n num">{{ m.n }}</span><span class="afr-months__usd num">{{ m.usdText }}</span><span class="afr-months__bar" style="height: {{ m.h }}px" aria-hidden="true"></span><span class="afr-months__mon">{{ m.mon }}<span class="visually-hidden"> {{ r.year }}: {{ m.nText }}, {{ m.usdText }} in penalties</span></span></li>
+        {%- endfor %}
+      </ol>
+    </section>
+
+    <section class="afr-sec" aria-labelledby="afr-ctrl-h">
+      <h2 id="afr-ctrl-h" class="af-h2">What failed, and where to compare vendors for it</h2>
+      <p class="af-lede">An action can cite several failures. Counts are actions whose order names the control, out of {{ s.actions }}.</p>
+      <ol class="af-bars">
+        {%- for c in r.controls %}
+        <li>
+          <span class="af-bars__name">{{ c.full }}</span>
+          <span class="af-bars__vals"><span class="af-bar"><span style="width: {{ c.w }}%"></span><b class="num">{{ c.n }}</b><span class="visually-hidden"> of {{ s.actions }} actions</span></span></span>
+          <span class="af-bars__link">{% if c.href %}<a href="{{ c.href }}">{{ c.link }}</a>{% else %}<span class="c-muted">{{ c.link }}</span>{% endif %}</span>
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+
+    <div class="afr-two">
+      <section class="afr-box" aria-labelledby="afr-type-h">
+        <h2 id="afr-type-h" class="afr-h3">By type of firm</h2>
+        <table class="afr-mini num">
+          <caption class="visually-hidden">Actions and penalties by type of firm, {{ r.year }}</caption>
+          <thead><tr><th scope="col">Type</th><th scope="col" class="is-num">Actions</th><th scope="col" class="is-num">Penalties</th></tr></thead>
+          <tbody>{% for t in r.types %}<tr><th scope="row">{{ t.label }}</th><td class="is-num">{{ t.n }}</td><td class="is-num">{{ t.usd }}</td></tr>{% endfor %}</tbody>
+        </table>
+        {%- if r.others.length %}<p class="afr-note">Other financial firms: {{ r.others | join(", ") }}.</p>{% endif %}
+      </section>
+      <section class="afr-box" aria-labelledby="afr-pos-h">
+        <h2 id="afr-pos-h" class="afr-h3">What the firms said</h2>
+        <table class="afr-mini num">
+          <caption class="visually-hidden">Firms' positions in the orders, {{ r.year }}</caption>
+          <thead><tr><th scope="col">Position in the order</th><th scope="col" class="is-num">Actions</th></tr></thead>
+          <tbody>{% for p in r.positions %}<tr><th scope="row">{{ p.label }}</th><td class="is-num">{{ p.n }}</td></tr>{% endfor %}</tbody>
+        </table>
+        {%- if r.people.length %}
+        <h3 class="afr-h4">Individuals, counted apart</h3>
+        <ul class="afr-people">{% for p in r.people %}<li><strong>{{ p.name }}</strong>{% if p.desc %}, {{ p.desc }}{% endif %} ({{ p.reg }}): {{ p.sanction }}.</li>{% endfor %}</ul>
+        <p class="afr-note">They are not in the firm totals.</p>
+        {%- endif %}
+      </section>
+    </div>
+
+    <section class="afr-sec afr-method" aria-labelledby="afr-method-h">
+      <h2 id="afr-method-h" class="af-h2">How we counted</h2>
+      <ul>
+        <li>Actions dated 1 January to 31 December {{ r.year }} by {{ r.regList }}.</li>
+        <li>Only financial firms, and only AML, KYC and sanctions control failures. Complaints, warnings and actions under appeal before a final decision are left out.</li>
+        <li>A case is one set of orders on the same conduct. Where a regulator credits another's penalty, the money is counted once.</li>
+        <li>Pounds and euros are converted at the ECB reference rate on the order date. Restitution paid to customers is left out unless the order counts it in the penalty.</li>
+      </ul>
+      <p><a href="/aml-fines/">Open the AML Fines Tracker</a> for every order, with page references and archived copies.</p>
+    </section>
+
+    <section id="reuse" class="reg-reuse af-reuse" aria-labelledby="reuse-h">
+      <div>
+        <h2 id="reuse-h">Cite or reuse this report</h2>
+        <p>BeVerified, AML Fines in {{ r.year }}, beverified.org/aml-fines/{{ r.year }}/, data checked {{ r.checked | displayDate }}. Free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a> with a link to this page. The files hold the document number, page references, archived copy and SHA-256 for every action. To correct an entry, write to <a href="mailto:support@beverified.org?subject=AML%20fines%20{{ r.year }}%3A%20correction">support@beverified.org</a>.</p>
+      </div>
+      <p class="reg-reuse__btns"><a class="btn btn--secondary" href="/aml-fines/{{ r.year }}/aml-fines-{{ r.year }}.csv" download>{{ r.year }} CSV</a><a class="btn btn--secondary" href="/aml-fines/{{ r.year }}/aml-fines-{{ r.year }}.json" download>{{ r.year }} JSON</a></p>
+    </section>
+  </div>
+</main>
+<script>
+(() => {
+  const box = document.querySelector("[data-afr-regs]");
+  if (!box) return;
+  const seg = box.querySelector("[data-afr-seg]");
+  seg.hidden = false;
+  seg.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-afr-by]");
+    if (!b) return;
+    seg.querySelectorAll("[data-afr-by]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    box.querySelectorAll("[data-afr-list]").forEach((l) => { l.hidden = l.dataset.afrList !== b.dataset.afrBy; });
+  });
+})();
+</script>
