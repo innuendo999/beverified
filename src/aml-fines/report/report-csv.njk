@@ -1,0 +1,8 @@
+---
+pagination: { data: enforcement.reports, size: 1, alias: reportYear }
+permalink: "/aml-fines/{{ reportYear }}/aml-fines-{{ reportYear }}.csv"
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  jsonld: null
+---
+{{ repCsv | safe }}

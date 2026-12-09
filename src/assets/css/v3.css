@@ -3828,3 +3828,59 @@ a.trk-card__award:hover { text-decoration: underline; }
   .trk-pc__body { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
   .trk-pc__more { margin-left: 0; }
 }
+
+/* AML Fines Tracker yearly report /aml-fines/{year}/ (owner approved the canvas page "2025 report", 9 Dec 2026). Shares .af-*; own .afr-* below. */
+.afr-kicker { margin: 0 0 14px; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.afr-sec { margin-top: 64px; }
+.af-micro + .afr-sec { margin-top: 40px; }
+.afr-finds { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; }
+.afr-finds > li { display: flex; flex-direction: column; gap: 10px; padding: 22px 20px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.afr-finds__n { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 12px; letter-spacing: 0.12em; color: var(--muted); }
+.afr-finds__big { font-size: 32px; line-height: 1; letter-spacing: -0.03em; font-weight: 600; }
+.afr-finds__t { font-size: 15px; line-height: 1.55; color: var(--body); }
+.afr-table-wrap { margin-top: 18px; overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.afr-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 15px; }
+.afr-table thead th { background: var(--ink); color: #fff; font-weight: 500; text-align: left; padding: 12px 16px; }
+.afr-table td, .afr-table tbody th { padding: 12px 16px; border-top: 1px solid #E8EDF4; text-align: left; vertical-align: top; color: var(--body); }
+.afr-table tbody th { font-weight: 500; color: var(--ink); }
+.afr-table .is-num { text-align: right; white-space: nowrap; }
+.afr-table .is-num strong { color: var(--ink); font-weight: 600; }
+.afr-table__rank { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 13px; color: var(--muted); width: 40px; }
+.afr-table__orig { display: block; font-size: 13px; color: var(--muted); }
+.afr-table .nowrap { white-space: nowrap; }
+.afr-note { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.afr-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; }
+.afr-head > div:first-child { max-width: 720px; }
+.afr-bars { list-style: none; margin: 18px 0 0; padding: 0; }
+.afr-bars > li { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) minmax(0, 210px); gap: 20px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.afr-bars__name .c-muted { font-size: 13px; }
+.afr-bars__track { display: block; height: 14px; background: #E8EDF4; border-radius: 3px; }
+.afr-bars__track > span { display: block; height: 14px; border-radius: 3px; background: var(--accent); }
+.afr-bars__val { font-size: 14px; text-align: right; }
+.afr-months { list-style: none; margin: 22px 0 0; padding: 0 4px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; align-items: end; height: 290px; border-bottom: 1px solid #B8C2D3; }
+.afr-months > li { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; padding-bottom: 0; }
+.afr-months__n { font-size: 12px; color: var(--muted); }
+.afr-months__usd { font-size: 12px; font-weight: 500; }
+.afr-months__bar { display: block; width: 100%; max-width: 48px; border-radius: 4px 4px 0 0; background: var(--accent); }
+.afr-months__mon { position: absolute; bottom: -26px; font-size: 13px; color: var(--muted); }
+.afr-months { margin-bottom: 30px; }
+.afr-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 24px; margin-top: 64px; }
+.afr-box { padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.afr-h3 { font-size: 20px; font-weight: 600; }
+.afr-h4 { margin-top: 22px; font-size: 16px; font-weight: 600; }
+.afr-mini { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: 15px; }
+.afr-mini thead th { padding: 6px 0; font-size: 13px; font-weight: 500; color: var(--muted); text-align: left; }
+.afr-mini tbody th, .afr-mini td { padding: 9px 0; border-top: 1px solid #E8EDF4; text-align: left; font-weight: 400; }
+.afr-mini .is-num { text-align: right; }
+.afr-people { margin: 8px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.6; color: var(--body); }
+.afr-people li + li { margin-top: 8px; }
+.afr-method { max-width: 820px; }
+.afr-method ul { margin: 14px 0 0; padding-left: 20px; font-size: 16px; line-height: 1.7; color: var(--body); }
+.afr-method p { margin-top: 14px; font-size: 15px; }
+@media (max-width: 760px) {
+  .afr-bars > li { grid-template-columns: 1fr; gap: 6px; }
+  .afr-bars__val { text-align: left; }
+  .afr-months { gap: 4px; height: 240px; }
+  .afr-months__n { font-size: 11px; }
+  .afr-months__usd { display: none; }
+}

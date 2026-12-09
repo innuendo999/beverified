@@ -108,8 +108,9 @@ export function months(rows) {
 }
 
 // Headline figures for one year: counts, case totals (credited penalties counted once), controls.
+// Individuals are shown apart and never added to firm figures (owner, 26 Nov 2026).
 export function yearStats(d, y) {
-  const items = (d.enforcement?.items || []).filter((it) => year(it) === y);
+  const items = (d.enforcement?.items || []).filter((it) => year(it) === y && it.firm_type !== "individual");
   const fx = d.enforcementDocs?.fx || {};
   const totals = caseTotals(items, fx);
   const nb = items.filter(isNonBank);
@@ -177,4 +178,158 @@ export function exportRows(d) {
 export function toCsv(rows) {
   const esc = (v) => { const s = Array.isArray(v) ? v.join("; ") : v == null ? "" : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   return [CSV_COLS.join(","), ...rows.map((r) => CSV_COLS.map((c) => esc(r[c])).join(","))].join("\n") + "\n";
+}
+
+// Yearly report /aml-fines/{year}/ (owner approved the canvas "BeVerified: AML Fines Tracker page,
+// design proposal", page "2025 report", 9 Dec 2026). Every figure below is derived from the entries.
+const SHORT_FAIL = { aml_programme: "AML program", risk_assessment: "risk assessment", cdd: "CDD", edd: "EDD", correspondent_cdd: "correspondent due diligence", kyb_ubo: "ownership", monitoring: "monitoring", sar: "SAR", sanctions: "sanctions", travel_rule: "Travel Rule", crypto_controls: "crypto controls", registration: "registration", records: "records", remediation: "remediation" };
+const TYPES_PLURAL = { bank: "Banks", broker: "Broker-dealers", msb: "Money services", emi: "E-money", payment: "Payments", neobank: "Neobanks", vasp: "Crypto", card: "Cards", casino: "Casinos", other: "Other financial firms" };
+const usdLong = (n) => n >= 1e9 ? "$" + (n / 1e9).toFixed(2).replace(/\.?0+$/, "") + " billion" : n >= 1e6 ? "$" + (n / 1e6).toFixed(1) + " million" : usdFull(n);
+const usdM = (n) => n >= 1e6 ? "$" + (n / 1e6).toFixed(1) + "m" : n > 0 ? usdFull(n) : "No penalty";
+const PHRASE = { program: "the AML program itself", cdd: "customer due diligence", monitoring: "transaction monitoring", sar: "suspicious activity reporting", sanctions: "sanctions screening", correspondent: "correspondent due diligence", crypto: "crypto-specific controls", other: "registration or record keeping" };
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const listText = (a) => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0] || "";
+const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+export function reportYears(d) {
+  return (d.enforcement?.reports || []).map(String);
+}
+
+export function yearReport(d, y) {
+  const all = (d.enforcement?.items || []).filter((it) => year(it) === y);
+  const items = all.filter((it) => it.firm_type !== "individual");
+  const people = all.filter((it) => it.firm_type === "individual");
+  if (!items.length) return null; // also during Eleventy's dependency pass, which passes proxies
+  const fx = d.enforcementDocs?.fx || {};
+  const regs = d.regulators?.items || {};
+  const usdOf = (it) => (it.monetary ? toUsd(it.amount, String(it.date), fx) : 0);
+  const stats = yearStats(d, y);
+  const totals = caseTotals(items, fx);
+  const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+
+  // Money still waiting for an ECB rate.
+  const pending = items.filter((it) => it.monetary && toUsd(it.amount, String(it.date), fx) == null);
+  const pendingSum = pending.reduce((a, it) => a + it.amount.value, 0);
+  const pendingCur = [...new Set(pending.map((it) => it.amount.currency))];
+  const pendingText = pending.length
+    ? `${["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][pending.length - 1] || pending.length} ${pendingCur.length === 1 && pendingCur[0] === "EUR" ? "euro " : ""}${pending.length === 1 ? "penalty" : "penalties"} (${pendingCur.length === 1 ? moneyFull(pendingSum, pendingCur[0]) : pending.map((it) => moneyFull(it.amount.value, it.amount.currency)).join(", ")}: ${listText(pending.map((it) => it.firm_group || it.firm))}) ${pending.length === 1 ? "waits" : "wait"} for an ECB rate and ${pending.length === 1 ? "is" : "are"} not yet in the dollar total.`
+    : "";
+
+  // Largest cases.
+  const top = Object.entries(totals).sort((a, b) => b[1].usd - a[1].usd).slice(0, 10).map(([cid, t], i) => {
+    const rows = items.filter((it) => it.case_id === cid).sort((a, b) => usdOf(b) - usdOf(a));
+    const lead = rows[0];
+    const foreign = rows.filter((r) => r.monetary && r.amount.currency !== "USD");
+    return {
+      rank: String(i + 1).padStart(2, "0"), id: lead.id, firm: rows.length > 1 ? (lead.firm_group || lead.firm) : lead.firm,
+      reg: [...new Set(rows.map((r) => regs[r.regulator]?.short || r.regulator))].join(", "),
+      type: TYPE[lead.firm_type] || lead.firm_type, date: day(rows.map((r) => String(r.date)).sort().pop()),
+      fail: capital((lead.failures || []).slice(0, 2).map((f) => SHORT_FAIL[f] || f).join(", ")),
+      usd: foreign.length ? usdM(t.usd) : usdFull(t.usd),
+      orig: foreign.length === 1 && rows.length === 1 ? moneyFull(foreign[0].amount.value, foreign[0].amount.currency) : null,
+    };
+  });
+  const topSum = Object.values(totals).sort((a, b) => b.usd - a.usd).slice(0, 10).reduce((a, t) => a + t.usd, 0);
+
+  // Regulators, with credits inside a case taken off the crediting regulator.
+  const byReg = {};
+  for (const it of items) {
+    const r = (byReg[it.regulator] ??= { key: it.regulator, n: 0, usd: 0 });
+    r.n++;
+    if (!it.monetary) continue;
+    let net = toUsd(it.amount, String(it.date), fx) ?? 0;
+    const inCase = new Set(items.filter((x) => x.case_id === it.case_id).map((x) => String(x.regulator).toLowerCase()));
+    for (const c of it.credits || []) if (inCase.has(String(c.regulator).toLowerCase())) net -= toUsd(c, String(it.date), fx) ?? 0;
+    r.usd += net;
+  }
+  const regRows = Object.values(byReg).map((r) => ({ ...r, short: regs[r.key]?.short || r.key, region: regs[r.key]?.region || "" }));
+  const maxU = Math.max(1, ...regRows.map((r) => r.usd)), maxN = Math.max(1, ...regRows.map((r) => r.n));
+  const regView = (r) => ({
+    short: r.short, region: r.region, n: r.n, usd: r.usd,
+    wUsd: r.usd > 0 ? Math.max(1, (r.usd / maxU) * 100).toFixed(1) : "0", wN: Math.max(1, (r.n / maxN) * 100).toFixed(1),
+    usdText: usdM(r.usd), usdLong: usdLong(r.usd), nText: plural(r.n, "action"),
+  });
+  const regsByUsd = [...regRows].sort((a, b) => b.usd - a.usd || b.n - a.n).map(regView);
+  const regsByN = [...regRows].sort((a, b) => b.n - a.n || b.usd - a.usd).map(regView);
+  const regions = ["US", "UK", "EU"].map((g) => {
+    const rs = regRows.filter((r) => r.region === g);
+    return { region: g, n: rs.reduce((a, r) => a + r.n, 0), usd: rs.reduce((a, r) => a + r.usd, 0) };
+  }).filter((g) => g.n);
+  const liveKeys = Object.keys(regs).filter((k) => regs[k].live);
+  const live = liveKeys.map((k) => regs[k]);
+  const idle = liveKeys.filter((k) => !byReg[k]).map((k) => regs[k].short);
+  const noPenalty = regRows.filter((r) => r.usd === 0).map((r) => r.short);
+  const mostN = regsByN[0], mostUsd = regsByUsd[0];
+
+  // Months: actions by date, money by the month of each case's latest order.
+  const months = MON.map((mon) => ({ mon, n: 0, usd: 0 }));
+  for (const it of items) months[Number(String(it.date).slice(5, 7)) - 1].n++;
+  for (const [cid, t] of Object.entries(totals)) {
+    const last = items.filter((it) => it.case_id === cid).map((it) => String(it.date)).sort().pop();
+    months[Number(last.slice(5, 7)) - 1].usd += t.usd;
+  }
+  const maxMonth = Math.max(1, ...months.map((m) => m.usd));
+  const monthsView = months.map((m, i) => ({ ...m, name: MONTHS[i], nText: plural(m.n, "action"), usdText: "$" + (m.usd / 1e6).toFixed(1) + "m", h: Math.max(2, Math.round((m.usd / maxMonth) * 190)) }));
+  const busiest = months.reduce((a, m, i) => (m.n > months[a].n ? i : a), 0);
+  const richest = months.reduce((a, m, i) => (m.usd > months[a].usd ? i : a), 0);
+
+  // Controls.
+  const controls = CONTROLS.map((c) => ({ ...c, n: items.filter((it) => hits(it, c)).length }))
+    .map((c) => ({ ...c, w: ((c.n / Math.max(1, items.length)) * 100).toFixed(1) })).sort((a, b) => b.n - a.n);
+
+  // Firm types and positions.
+  const types = {};
+  for (const it of items) {
+    const t = (types[it.firm_type] ??= { key: it.firm_type, n: 0, usd: 0, pending: [] });
+    t.n++;
+    if (it.monetary) { const u = toUsd(it.amount, String(it.date), fx); if (u == null) t.pending.push(it); else t.usd += u; }
+  }
+  const typeRows = Object.values(types).sort((a, b) => b.usd - a.usd || b.n - a.n).map((t) => ({
+    label: TYPES_PLURAL[t.key] || t.key, n: t.n,
+    usd: t.usd > 0 ? usdM(t.usd) + (t.pending.length ? " + " + t.pending.map((p) => moneyFull(p.amount.value, p.amount.currency)).join(" + ") : "")
+      : t.pending.length ? t.pending.map((p) => moneyFull(p.amount.value, p.amount.currency)).join(" + ") + ", rate pending" : "No penalty",
+  }));
+  const others = items.filter((it) => it.firm_type === "other").map((it) => it.firm_group || it.firm);
+  const positions = ["neither_admit_nor_deny", "not_stated", "admitted", "contested"]
+    .map((k) => ({ label: POSITION[k], n: items.filter((it) => it.position === k).length })).filter((p) => p.n);
+
+  // Penalty sizes.
+  const conv = items.filter((it) => it.monetary).map((it) => toUsd(it.amount, String(it.date), fx)).filter((x) => x != null).sort((a, b) => a - b);
+  const median = conv.length ? (conv.length % 2 ? conv[(conv.length - 1) / 2] : Math.round((conv[conv.length / 2 - 1] + conv[conv.length / 2]) / 2)) : 0;
+  const under1m = conv.filter((x) => x < 1e6).length;
+
+  const nb = stats.nonBankUsd, banks = items.filter((it) => it.firm_type === "bank");
+  const bankUsd = Object.values(caseTotals(banks, fx)).reduce((a, t) => a + t.usd, 0);
+  const big = stats.largest;
+  const bigShare = pct(big?.usd || 0, stats.usd);
+  const topCtrl = controls[0], next = controls.filter((c) => c !== topCtrl && c.n === controls[1].n);
+
+  const findings = [
+    { big: pct(nb, stats.usd) + "%", text: `of the money came from actions against non-banks: ${usdLong(nb)} across ${stats.nonBankActions} actions. Banks drew ${banks.length} actions and ${usdLong(bankUsd)}.` },
+    { big: bigShare + "%", text: `of the year was one case: ${big.regText} against ${big.firm}, ${usdLong(big.usd)}.` },
+    { big: String(mostN.n), text: `of the ${stats.actions} actions came from ${mostN.short}, the most of any regulator, for ${usdLong(mostN.usd)}. ${mostUsd.short} took ${plural(mostUsd.n, "action")} and ${usdLong(mostUsd.usd)}.` },
+    { big: String(topCtrl.n), text: `actions cited ${PHRASE[topCtrl.key]}. ${capital(listText(next.map((c) => PHRASE[c.key])))} followed with ${next[0]?.n}${next.length > 1 ? " each" : ""}.` },
+    { big: usdFull(median), text: `was the median penalty. ${under1m} of the ${conv.length} penalties with a dollar figure were under $1 million.` },
+  ].map((f, i) => ({ ...f, n: String(i + 1).padStart(2, "0") }));
+
+  const answer = `Regulators took ${stats.actions} actions against financial firms in ${y} and imposed ${usdLong(stats.usd)} in penalties. Non-banks drew ${stats.nonBankActions} of the actions and ${usdLong(nb)}.`
+    + (bigShare >= 20 ? ` One case, ${big.regText} against ${big.firm}, was ${bigShare}% of the year's total.` : ` The largest case was ${big.firm}: ${usdLong(big.usd)} from ${big.regText}.`);
+
+  return {
+    year: y, stats, answer, findings, pendingText, pending: pending.length,
+    top, topSum: usdLong(topSum), topShare: pct(topSum, stats.usd), topForeign: top.some((t) => t.orig),
+    regsByUsd, regsByN, regions, idle, idleText: listText(idle), noPenalty, mostN, mostUsd,
+    regionsText: regions.map((g) => `${g.region} regulators ${g.region === regions[0].region ? "account for " : ""}${plural(g.n, "action")} and ${usdLong(g.usd)}`).join(", ").replace(/, ([^,]*)$/, " and $1"),
+    months: monthsView, busiest: monthsView[busiest], richest: monthsView[richest],
+    richestBig: !!big && big.date.split(" ")[1] === MON[richest] ? big.firm : null,
+    controls, types: typeRows, others, positions,
+    median: usdFull(median), medianShort: usdFull(median), under1m, converted: conv.length,
+    tracked: live.length, acted: regRows.length, people: people.map((p) => ({ name: p.firm, desc: (p.firm_desc || "").replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()), reg: regs[p.regulator]?.short || p.regulator,
+      sanction: [p.monetary ? "fined " + moneyFull(p.amount.value, p.amount.currency) : "", ...(p.requirements || []).map((r) => r.text.charAt(0).toLowerCase() + r.text.slice(1).replace(/\.$/, ""))].filter(Boolean).join("; ") })),
+    regList: listText(live.map((r) => r.short)),
+  };
+}
+
+export function reportRows(d, y) {
+  return exportRows(d).filter((r) => r.date.startsWith(y));
 }
