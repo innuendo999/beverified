@@ -5,7 +5,7 @@ seoDescription: "What OFAC's SDN and non-SDN lists are, which programmes are act
 lede: "OFAC publishes the SDN list plus six smaller non-SDN lists, and US banks have to screen customers and payments against them. In November 2026 OFAC runs 36 active sanctions programmes; Syria's comprehensive programme is gone, replaced by targeted Assad-related sanctions."
 section: publications
 cover_label: "OFAC lists"
-cover_motif: magnifier
+cover_motif: anomaly
 published: 2025-04-18
 updated: 2026-11-17
 author: andrii-klymenko

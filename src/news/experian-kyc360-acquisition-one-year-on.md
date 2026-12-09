@@ -5,7 +5,7 @@ seoDescription: "Experian completed its purchase of KYC360 on 24 October 2025. A
 lede: "Experian completed its purchase of KYC360, the Jersey-based AML and customer lifecycle software firm, on 24 October 2025. One year on, KYC360 runs inside Experian under a new managing director, and we found no announcement that its tools are live on Experian Ascend."
 section: news
 cover_label: "Experian and KYC360"
-cover_motif: org
+cover_motif: pair
 published: 2026-11-05
 updated: 2026-11-05
 author: andrii-klymenko

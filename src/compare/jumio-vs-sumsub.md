@@ -6,7 +6,7 @@ lede: "Choose Sumsub if you want prices you can read before a sales call, KYB in
 section: compare
 compare: [sumsub, jumio]
 cover_label: "Sumsub vs Jumio"
-cover_motif: idcard
+cover_motif: pair
 published: 2026-11-05
 updated: 2026-11-05
 author: andrii-klymenko

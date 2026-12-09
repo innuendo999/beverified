@@ -5,7 +5,7 @@ seoDescription: "OFAC screening process, requirements and best practices for 202
 lede: "OFAC screening means checking customers, counterparties and payments against the US Treasury's sanctions lists before you deal with them, then blocking or rejecting anything that truly matches. This guide walks through the process step by step, with the reporting deadlines and record rules in force in November 2026."
 section: publications
 cover_label: "OFAC screening"
-cover_motif: list
+cover_motif: anomaly
 published: 2025-04-23
 updated: 2026-11-17
 author: andrii-klymenko

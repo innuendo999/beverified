@@ -5,8 +5,8 @@ seoDescription: "Colorado took its myColorado digital ID app offline after unaut
 lede: "Colorado's Office of Information Technology took the myColorado app offline after it detected what appeared to be unauthorised activity late on 18 November 2026. The state now says documents that about 100,000 users had uploaded, such as passport photos and vehicle registrations, were involved."
 section: news
 cover_label: "Digital ID breach"
-cover_motif: unlock
-cover_palette: dark
+cover_motif: breach
+cover_regions: [us]
 published: 2026-11-27
 updated: 2026-11-27
 author: andrii-klymenko

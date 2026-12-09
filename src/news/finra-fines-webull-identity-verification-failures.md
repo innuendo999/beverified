@@ -5,8 +5,8 @@ seoDescription: "Webull opened 120,000+ accounts without knowing who its custome
 lede: "On 5 November 2026 FINRA fined Webull Financial $4.2 million, finding that it approved more than 120,000 accounts through a third-party identity verification vendor without a reasonable belief that it knew who its customers were. The case is a reminder that a broker-dealer keeps its customer identification duty when it buys the check from someone else."
 section: news
 cover_label: "Outsourced KYC"
-cover_motif: passport
-cover_palette: warm
+cover_motif: person
+cover_regions: [us]
 published: 2026-11-12
 updated: 2026-11-12
 author: andrii-klymenko

@@ -5,7 +5,7 @@ seoDescription: "A whitelist (now often called an allowlist) is a list of approv
 lede: "A whitelist is a list of things you have approved in advance: email senders, IP addresses, apps, payees or wallet addresses. Anything on it gets through, and anything not on it is blocked or checked first. Many organisations now call it an allowlist."
 section: guide
 cover_label: "Allowlists explained"
-cover_motif: list
+cover_motif: tiles
 published: 2025-06-19
 updated: 2026-10-18
 author: andrii-klymenko

@@ -5,7 +5,8 @@ seoDescription: "Delegated Regulation (EU) 2025/1184 added Kenya and Côte d'Ivo
 lede: "Kenya and Côte d'Ivoire have been on the EU's list of high-risk third countries for money laundering since 5 August 2025. Both were still on the EU list and the FATF grey list in October 2026."
 section: news
 cover_label: "EU high-risk list"
-cover_motif: globe
+cover_motif: tiles
+cover_regions: [ke, ci]
 published: 2025-09-30
 updated: 2026-10-18
 author: andrii-klymenko

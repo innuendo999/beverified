@@ -5,7 +5,7 @@ seoDescription: "Our April 2025 view on why corporate banks should automate publ
 lede: "Corporate onboarding is still the slowest part of KYC at many banks, because analysts assemble registry extracts, ownership charts and filings by hand. In April 2025 we argued that automating that public-data work was overdue; the rule changes since then have made the case stronger."
 section: news
 cover_label: "Corporate KYC"
-cover_motif: bank
+cover_motif: columns
 published: 2025-04-12
 updated: 2026-10-18
 author: andrii-klymenko

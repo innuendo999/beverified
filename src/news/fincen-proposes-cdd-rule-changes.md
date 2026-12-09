@@ -5,8 +5,8 @@ seoDescription: "FinCEN's 17 November 2026 proposal would make the February 2026
 lede: "FinCEN has proposed amendments to the Customer Due Diligence Rule at 31 CFR 1010.230. Banks and other covered institutions would no longer re-identify the beneficial owners of a business customer every time it opens an account, the rule would spell out what to collect on each owner, and an ITIN would no longer stand in for a Social Security number."
 section: news
 cover_label: "Beneficial owners"
-cover_motif: org
-cover_palette: dark
+cover_motif: tree
+cover_regions: [us]
 published: 2026-11-17
 updated: 2026-11-20
 author: andrii-klymenko

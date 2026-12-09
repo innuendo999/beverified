@@ -5,8 +5,8 @@ seoDescription: "Crypto exchange compliance in the US and EU: FinCEN registratio
 lede: "A crypto exchange serving US customers registers with FinCEN as a money services business, runs a Bank Secrecy Act program, applies the Travel Rule and screens against OFAC sanctions, plus any state licence such as New York's BitLicense. In the EU it needs MiCA authorisation as a crypto-asset service provider, applies the Travel Rule to every transfer and has to prepare for the AML Regulation. Use the interactive checklist below to filter the obligations for your exchange; every item is re-checked monthly against its primary source."
 section: guide
 cover_label: "Exchange compliance"
-cover_motif: list
-cover_palette: light
+cover_motif: tiles
+cover_regions: [us, eu]
 article_style: accent
 published: 2026-12-02
 updated: 2026-12-03

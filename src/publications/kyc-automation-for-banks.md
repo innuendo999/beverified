@@ -5,7 +5,7 @@ seoDescription: "What KYC automation covers for banks, its benefits, what regula
 lede: "KYC automation uses software to collect, verify, screen and risk-score customers with fewer manual steps, from onboarding through ongoing monitoring. For banks, the gains come from consistency and audit trails as much as speed, and regulators expect the automated parts to be explainable and tested."
 section: publications
 cover_label: "KYC automation"
-cover_motif: gear
+cover_motif: flow
 published: 2025-05-07
 updated: 2026-10-18
 author: andrii-klymenko

@@ -5,8 +5,8 @@ seoDescription: "OfDIA has begun testing API checks against the UK digital verif
 lede: "The Office for Digital Identities and Attributes started testing machine access to the UK digital verification services (DVS) register on 10 November 2026. A minimum viable product is expected in winter 2026, and the code that lets public authorities share data with registered services was published as final on 3 December 2026."
 section: news
 cover_label: "Register checks by API"
-cover_motif: network
-cover_palette: light
+cover_motif: flow
+cover_regions: [uk]
 published: 2026-11-19
 updated: 2026-12-08
 author: andrii-klymenko

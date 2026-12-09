@@ -5,8 +5,7 @@ seoDescription: "How to choose blockchain analytics tools for crypto AML: wallet
 lede: "Choose a blockchain analytics tool by checking where its address labels come from, whether you can see and tune what drives a risk score, and whether it covers the chains and tokens you actually handle. No independent lab tests these tools, so a pilot on your own past transfers is the best evidence you can get."
 section: guide
 cover_label: "Picking a KYT vendor"
-cover_motif: magnifier
-cover_palette: dark
+cover_motif: anomaly
 published: 2026-12-02
 updated: 2026-12-02
 author: andrii-klymenko

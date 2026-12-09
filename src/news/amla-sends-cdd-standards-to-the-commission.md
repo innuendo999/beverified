@@ -5,8 +5,8 @@ seoDescription: "AMLA finalised its draft RTS on customer due diligence, busines
 lede: "The EU Anti-Money Laundering Authority has finalised three sets of draft regulatory technical standards under the AML Regulation, covering customer due diligence, business relationships and group-wide controls, and sent them to the European Commission. The CDD standard is the one identity verification buyers should read first: it says how remote checks and PEP screening must work once the new rulebook applies."
 section: news
 cover_label: "EU due diligence rules"
-cover_motif: document
-cover_palette: light
+cover_motif: stack
+cover_regions: [eu]
 published: 2026-11-10
 updated: 2026-11-10
 author: andrii-klymenko

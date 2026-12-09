@@ -5,7 +5,7 @@ seoDescription: "NICE is selling Actimize, its AML and fraud software unit. Broo
 lede: "NICE is selling Actimize, its financial crime and compliance software business, and Brookfield is reported to be in exclusive talks to buy it for about $2 billion. As of 30 October 2026, no deal has been signed or announced."
 section: news
 cover_label: "Actimize sale"
-cover_motif: stacks
+cover_motif: pair
 published: 2026-10-30
 updated: 2026-10-30
 author: andrii-klymenko

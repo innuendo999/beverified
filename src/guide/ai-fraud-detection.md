@@ -5,8 +5,7 @@ seoDescription: "How banks and fintechs use machine learning to catch fraud and 
 lede: "AI fraud detection uses machine learning models to score logins, payments and new accounts in real time, usually next to rules a fraud team writes itself. It catches patterns rules miss, such as a scam victim's hesitant typing or a ring of mule accounts, but it only works as well as the fraud labels and the testing behind it."
 section: guide
 cover_label: "Models against fraud"
-cover_motif: network
-cover_palette: dark
+cover_motif: anomaly
 published: 2026-11-30
 updated: 2026-11-30
 author: andrii-klymenko

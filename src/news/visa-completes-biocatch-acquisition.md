@@ -5,7 +5,7 @@ seoDescription: "Visa closed its purchase of BioCatch on 1 December 2026, four m
 lede: "Visa closed its acquisition of BioCatch, the behavioural biometrics vendor used by banks against account takeover, scams and money mules, on 1 December 2026. BioCatch becomes part of Visa's Value-Added Services business, and its products will be folded into Visa's fraud and risk tools."
 section: news
 cover_label: "Visa and BioCatch"
-cover_motif: fingerprint
+cover_motif: pair
 published: 2026-12-02
 updated: 2026-12-02
 author: andrii-klymenko

@@ -5,7 +5,7 @@ seoDescription: "Negative news (adverse media) screening finds financial crime r
 lede: "Negative news screening, also called adverse media screening, searches public sources for reports that link a customer to financial crime before that customer appears on any official list. It sits next to sanctions and PEP screening as part of customer due diligence."
 section: news
 cover_label: "Adverse media"
-cover_motif: newspaper
+cover_motif: stack
 published: 2025-02-18
 updated: 2026-10-18
 author: andrii-klymenko

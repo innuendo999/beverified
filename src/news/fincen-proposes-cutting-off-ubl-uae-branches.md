@@ -5,8 +5,8 @@ seoDescription: "FinCEN proposes a section 311 rule that would bar US banks from
 lede: "FinCEN has proposed barring US financial institutions from opening or keeping correspondent accounts for the UAE branches of Pakistan's United Bank Limited. The notice was published in the Federal Register on 4 December 2026, and the bank's parent and its non-UAE operations are excluded."
 section: news
 cover_label: "Correspondent access"
-cover_motif: bank
-cover_palette: dark
+cover_motif: cut
+cover_regions: [us, ae]
 published: 2026-12-07
 updated: 2026-12-07
 author: andrii-klymenko

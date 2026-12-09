@@ -5,7 +5,7 @@ seoDescription: "Fourthline and Veridas closed their merger on 3 November 2026, 
 lede: "Fourthline, the Amsterdam identity and compliance provider, and Veridas, the Spanish biometrics company, closed their merger on 3 November 2026. Paul Stoddart of Fourthline runs the combined company, which has not announced a new name."
 section: news
 cover_label: "Fourthline and Veridas"
-cover_motif: network
+cover_motif: pair
 published: 2026-11-05
 updated: 2026-11-05
 author: andrii-klymenko

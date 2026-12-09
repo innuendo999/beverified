@@ -6,8 +6,7 @@ lede: "Enter your monthly volume to see what each provider with a public price l
 calculator: true
 section: publications
 cover_label: "Published KYC prices"
-cover_motif: coin
-cover_palette: warm
+cover_motif: scale
 published: 2026-11-02
 updated: 2026-11-20
 author: andrii-klymenko

@@ -5,7 +5,7 @@ seoDescription: "Equifax, Facebook, Optus, Medibank, National Public Data, Coinb
 lede: "The largest identity theft cases since 2017 started with stolen or scraped personal data and ended with fines, lawsuits and prison sentences. Here is what happened in each one, based on regulator, court and company records, and what each case means for identity checks."
 section: publications
 cover_label: "Identity theft"
-cover_motif: fingerprint
+cover_motif: breach
 published: 2025-07-30
 updated: 2026-10-18
 author: andrii-klymenko

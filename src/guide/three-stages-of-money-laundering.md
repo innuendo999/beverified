@@ -5,8 +5,7 @@ seoDescription: "Placement, layering and integration in plain words, each shown 
 lede: "Money laundering usually runs in three stages: placement puts criminal money into the financial system, layering moves it until its source is hard to trace, and integration brings it back as money that looks legal. Below, each stage is shown on real regulator orders, with the red flags and controls that catch it."
 section: guide
 cover_label: "Follow the money"
-cover_motif: stages
-cover_palette: light
+cover_motif: flow
 article_style: accent
 published: 2026-12-04
 updated: 2026-12-04
