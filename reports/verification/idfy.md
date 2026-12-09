@@ -26,3 +26,6 @@ New record `src/_data/providers/idfy.yml` (Baldor Technologies Pvt Ltd), built f
 
 ## Ranking cards
 - India: added at #5 (v3.1 3.0, between Trulioo 3.1 and Signzy 2.6). No award.
+
+## Owner decision (9 Dec 2026)
+Not added to the eKYC, Liveness or Identity Verification rankings, although the scores would place it there; India only. Category score blocks stay in the record.

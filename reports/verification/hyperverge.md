@@ -30,3 +30,6 @@ New record `src/_data/providers/hyperverge.yml`, built from public sources check
 
 ## Ranking cards
 - India: added at #2 (v3.1 3.8, between KYCAID 4.1 and Onfido 3.6). No award (2026 awards fixed on 1 Dec).
+
+## Owner decision (9 Dec 2026)
+Not added to the eKYC, Liveness or Identity Verification rankings, although the scores would place it there; India only. Category score blocks stay in the record.
