@@ -22,11 +22,18 @@ md.core.ruler.push("heading_ids", (state) => {
 });
 export const renderMd = (s) => md.render(String(s || ""));
 
-// Capability key -> term URL (first term that declares it), for links from matrix headers.
+// Capability key -> term URL, for links from matrix headers. When several terms declare the same key
+// (sanctions_pep: Sanctions screening and Politically exposed person), the term whose slug starts with
+// the key's first word wins, so "Sanctions & PEP" links to sanctions screening; otherwise the first term.
 export const termForCapability = (terms) => {
   const out = {};
-  for (const t of terms || []) if (t.capability && !out[t.capability]) out[t.capability] = t.url;
-  return out;
+  for (const t of terms || []) {
+    if (!t.capability) continue;
+    const lead = t.capability.split("_")[0];
+    const slug = String(t.url || "").split("/").filter(Boolean).pop() || "";
+    if (!out[t.capability] || (slug.startsWith(lead) && !out[t.capability].lead)) out[t.capability] = { url: t.url, lead: slug.startsWith(lead) };
+  }
+  return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.url]));
 };
 
 // Providers whose record shows the capability (core, add-on, partial; for certificates: confirmed or vendor-stated).
