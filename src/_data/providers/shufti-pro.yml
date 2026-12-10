@@ -233,6 +233,7 @@ capabilities:
     status: 'yes'
     note: liveness checked selfie, no document
     source: 16
+    run_by: own
   age_email_estimation:
     status: not_disclosed
     note: not listed for age checks
@@ -416,6 +417,56 @@ capabilities:
     note: not found
     source: 43
     checked: '2026-12-10'
+  age_database:
+    status: 'yes'
+    note: docless database age verification
+    source: 16
+    checked: '2026-12-10'
+  age_step_up:
+    status: 'yes'
+    note: stepping up to stronger checks only when confidence is low
+    source: 16
+    checked: '2026-12-10'
+  age_liveness:
+    status: 'yes'
+    note: facial analysis with configurable thresholds and liveness detection
+    source: 16
+    checked: '2026-12-10'
+  age_challenge_age:
+    status: 'yes'
+    note: configure age thresholds, confidence margins and fallback methods
+    source: 16
+    checked: '2026-12-10'
+  age_signal_only:
+    status: 'partial'
+    note: on-device flow returns only an age eligibility decision; other flows also return threshold and timestamp
+    source: 16
+    checked: '2026-12-10'
+  age_image_retention:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 16
+    checked: '2026-12-10'
+  age_on_device:
+    status: 'yes'
+    note: patented on-device facial age estimation
+    source: 16
+    checked: '2026-12-10'
+  age_appeal:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 16
+    checked: '2026-12-10'
+  age_double_blind:
+    status: 'yes'
+    note: zero-knowledge proof-of-age credentials; EUDI listed
+    source: 16
+    checked: '2026-12-10'
+  age_price:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 16
+    checked: '2026-12-10'
 integration:
   checked: '2026-11'
   docs_public:
@@ -518,6 +569,11 @@ certifications:
   what: Age verification to protect minors, announced 2020
   status: vendor_stated
   source: 18
+- name: NIST FATE age estimation (NISTIR 8525)
+  program: other
+  what: 'Age estimation results listed under the developer name Shufti in the FATE AEV report, checked 10 Dec 2026'
+  status: confirmed
+  source: 47
 user_ratings:
 - platform: G2
   rating: 4.5
@@ -746,6 +802,10 @@ sources:
 - title: Social networks (1:N Facial Deduplication)
   publisher: Shufti
   url: https://shuftipro.com/social-networks/
+  accessed: '2026-12'
+- title: FATE Age Estimation and Verification report (developer names)
+  publisher: NIST
+  url: https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf
   accessed: '2026-12'
 entity:
   wikidata: null

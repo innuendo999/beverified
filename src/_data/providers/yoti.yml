@@ -285,6 +285,7 @@ capabilities:
     status: 'yes'
     note: facial age estimation from a selfie
     source: 3
+    run_by: own
   age_email_estimation:
     status: 'yes'
     note: email age estimation
@@ -318,6 +319,56 @@ capabilities:
     note: MyFace sold for existing flows; liveness also in Yoti IDV
     source: 24
     checked: '2026-12'
+  age_database:
+    status: 'yes'
+    note: database listed among the age check methods
+    source: 3
+    checked: '2026-12-10'
+  age_step_up:
+    status: 'yes'
+    note: age estimation with liveness, failing which an age attribute is verified by Digital ID or an ID document
+    source: 3
+    checked: '2026-12-10'
+  age_liveness:
+    status: 'yes'
+    note: liveness detection and anti-spoofing with facial age estimation; presentation and injection attack defence
+    source: 3
+    checked: '2026-12-10'
+  age_challenge_age:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 3
+    checked: '2026-12-10'
+  age_signal_only:
+    status: 'yes'
+    note: businesses receive the estimated age or an over/under threshold result; only the result is shared
+    source: 3
+    checked: '2026-12-10'
+  age_image_retention:
+    status: 'partial'
+    note: all data deleted after the check; no period stated
+    source: 3
+    checked: '2026-12-10'
+  age_on_device:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 3
+    checked: '2026-12-10'
+  age_appeal:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 3
+    checked: '2026-12-10'
+  age_double_blind:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 3
+    checked: '2026-12-10'
+  age_price:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 3
+    checked: '2026-12-10'
 certifications:
 - name: ISO/IEC 30107-3 Level 3 (iBeta)
   program: ibeta_pad
@@ -345,6 +396,11 @@ certifications:
   what: Facial age estimation
   status: vendor_stated
   source: 11
+- name: NIST FATE age estimation (NISTIR 8525)
+  program: other
+  what: 'Age estimation results listed under the developer name Yoti in the FATE AEV report, checked 10 Dec 2026'
+  status: confirmed
+  source: 25
 user_ratings: []
 use_case_verdicts: []
 score_breakdown:
@@ -475,6 +531,10 @@ sources:
 - title: Protect your business from fraudsters - MyFace AI Services
   publisher: Yoti
   url: https://www.yoti.com/business/myface-ai-services/
+  accessed: '2026-12'
+- title: FATE Age Estimation and Verification report (developer names)
+  publisher: NIST
+  url: https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf
   accessed: '2026-12'
 entity:
   wikidata: null

@@ -1,0 +1,1157 @@
+{
+ "yoti": {
+  "sources": [
+   {
+    "title": "Age verification",
+    "publisher": "Yoti",
+    "url": "https://www.yoti.com/business/age-verification/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_database": {
+    "status": "yes",
+    "note": "database listed among the age check methods",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_step_up": {
+    "status": "yes",
+    "note": "age estimation with liveness, failing which an age attribute is verified by Digital ID or an ID document",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_liveness": {
+    "status": "yes",
+    "note": "liveness detection and anti-spoofing with facial age estimation; presentation and injection attack defence",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_challenge_age": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_signal_only": {
+    "status": "yes",
+    "note": "businesses receive the estimated age or an over/under threshold result; only the result is shared",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_image_retention": {
+    "status": "partial",
+    "note": "all data deleted after the check; no period stated",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_on_device": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_appeal": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_double_blind": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_price": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_reusable": {
+    "status": "yes",
+    "merge": true
+   },
+   "age_facial_estimation": {
+    "status": "yes",
+    "run_by": "own",
+    "merge": true
+   }
+  }
+ },
+ "incode": {
+  "sources": [
+   {
+    "title": "Age assurance",
+    "publisher": "Incode",
+    "url": "https://www.incode.com/use-cases/age-assurance",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_database": {
+    "status": "yes",
+    "note": "carrier, credit, banking and email signals",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_step_up": {
+    "status": "partial",
+    "note": "adults who fail one method are stepped to another; no trigger near the threshold stated",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_liveness": {
+    "status": "yes",
+    "note": "age and liveness models run on the user's phone; iBeta-certified passive liveness",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_challenge_age": {
+    "status": "partial",
+    "note": "thresholds configurable through rules; no buffer stated",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_signal_only": {
+    "status": "yes",
+    "note": "a platform can learn a user is over the threshold without learning who they are",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_image_retention": {
+    "status": "partial",
+    "note": "immediate deletion; no period stated",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_on_device": {
+    "status": "yes",
+    "note": "on-device age estimation available",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_appeal": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_double_blind": {
+    "status": "partial",
+    "note": "double anonymization stated; no zero-knowledge or EU blueprint",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_price": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_facial_estimation": {
+    "status": "yes",
+    "run_by": "own",
+    "merge": true
+   }
+  }
+ },
+ "shufti-pro": {
+  "sources": [
+   {
+    "title": "Age verification",
+    "publisher": "Shufti",
+    "url": "https://shuftipro.com/age-verification/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_database": {
+    "status": "yes",
+    "note": "docless database age verification",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_step_up": {
+    "status": "yes",
+    "note": "stepping up to stronger checks only when confidence is low",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_liveness": {
+    "status": "yes",
+    "note": "facial analysis with configurable thresholds and liveness detection",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_challenge_age": {
+    "status": "yes",
+    "note": "configure age thresholds, confidence margins and fallback methods",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_signal_only": {
+    "status": "partial",
+    "note": "on-device flow returns only an age eligibility decision; other flows also return threshold and timestamp",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_image_retention": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_on_device": {
+    "status": "yes",
+    "note": "patented on-device facial age estimation",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_appeal": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_double_blind": {
+    "status": "yes",
+    "note": "zero-knowledge proof-of-age credentials; EUDI listed",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_price": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_facial_estimation": {
+    "status": "yes",
+    "run_by": "own",
+    "merge": true
+   }
+  }
+ },
+ "sumsub": {
+  "sources": [
+   {
+    "title": "Age verification",
+    "publisher": "Sumsub",
+    "url": "https://sumsub.com/age-verification/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_database": {
+    "status": "yes",
+    "note": "trusted data sources such as government or credit databases",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_step_up": {
+    "status": "partial",
+    "note": "fallback logic configurable with no code; no automatic trigger near the threshold stated",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_liveness": {
+    "status": "yes",
+    "note": "catches deepfakes, masks and video playback",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_challenge_age": {
+    "status": "yes",
+    "note": "age verification logic with a buffer of 3, 7 or 10 years",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_signal_only": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_image_retention": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_on_device": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_appeal": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_double_blind": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_price": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "veriff": {
+  "sources": [
+   {
+    "title": "Age validation",
+    "publisher": "Veriff",
+    "url": "https://www.veriff.com/product/age-validation",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Age estimation",
+    "publisher": "Veriff",
+    "url": "https://www.veriff.com/product/age-estimation",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_database": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_step_up": {
+    "status": "partial",
+    "note": "age validation can be the step-up layer in a risk flow; no automatic trigger from estimation stated",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_liveness": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_challenge_age": {
+    "status": "yes",
+    "note": "any minimum age threshold, set by product, market or region",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_signal_only": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_image_retention": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_on_device": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_appeal": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_double_blind": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_price": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "idenfy": {
+  "sources": [
+   {
+    "title": "Age estimation software",
+    "publisher": "iDenfy",
+    "url": "https://idenfy.com/age-estimation-service/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_database": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_step_up": {
+    "status": "yes",
+    "note": "borderline ages routed automatically to a document check in the same session",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_liveness": {
+    "status": "yes",
+    "note": "passive and active liveness blocks photo and deepfake attacks",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_challenge_age": {
+    "status": "yes",
+    "note": "configurable thresholds 13+, 18+, 21+ and Challenge 25 with a buffer",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_signal_only": {
+    "status": "yes",
+    "note": "by default only an age group result is returned",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_image_retention": {
+    "status": "partial",
+    "note": "store nothing or a selfie with a retention period the client sets",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_on_device": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_appeal": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_double_blind": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_price": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_facial_estimation": {
+    "status": "yes",
+    "merge": true
+   }
+  }
+ },
+ "persona": {
+  "sources": [
+   {
+    "title": "Verifying age: how Persona can help provide age assurance",
+    "publisher": "Persona",
+    "url": "https://help.withpersona.com/articles/6sBm3U81qDvDMyQ4bxTKVB/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_database": {
+    "status": "yes",
+    "note": "database verification against credit bureaus and public records",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_step_up": {
+    "status": "yes",
+    "note": "escalate to government ID when the estimate is near the threshold",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_liveness": {
+    "status": "yes",
+    "note": "selfie age estimation also checks for spoofing and presentation attacks",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_challenge_age": {
+    "status": "partial",
+    "note": "thresholds 13, 16, 18 named for email inference; no buffer stated for estimation",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_signal_only": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_image_retention": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_on_device": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_appeal": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_double_blind": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_price": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "jumio": {
+  "sources": [
+   {
+    "title": "Age verification",
+    "publisher": "Jumio",
+    "url": "https://www.jumio.com/use-case/age-verification/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_database": {
+    "status": "yes",
+    "note": "government database checks",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_step_up": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_liveness": {
+    "status": "yes",
+    "note": "advanced and premium liveness detection",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_challenge_age": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_signal_only": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_image_retention": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_on_device": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_appeal": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_double_blind": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_price": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "verifymy": {
+  "sources": [
+   {
+    "title": "Age assurance",
+    "publisher": "Verifymy",
+    "url": "https://verifymy.io/age-assurance/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_database": {
+    "status": "yes",
+    "note": "credit bureau check",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_step_up": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_liveness": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_challenge_age": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_signal_only": {
+    "status": "partial",
+    "note": "verify user age without seeing their personal data; result format not stated",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_image_retention": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_on_device": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_appeal": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_double_blind": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_price": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "kycaid": {
+  "sources": [
+   {
+    "title": "Age verification",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/age-verification/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_database": {
+    "status": "yes",
+    "note": "government database check in Brazil, Mexico, Peru, India, Nigeria, South Africa, Kazakhstan, Ukraine, USA",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_step_up": {
+    "status": "yes",
+    "note": "only users near the threshold go on to a document check",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_liveness": {
+    "status": "yes",
+    "note": "passive or active liveness check with age estimation",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_challenge_age": {
+    "status": "yes",
+    "note": "any threshold the client sets",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_signal_only": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_image_retention": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_on_device": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_appeal": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_double_blind": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_price": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_facial_estimation": {
+    "status": "yes",
+    "note": "facial age estimation from a selfie, no document, no name",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "ondato": {
+  "sources": [
+   {
+    "title": "Age verification software",
+    "publisher": "Ondato",
+    "url": "https://ondato.com/age-verification/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_database": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_step_up": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_liveness": {
+    "status": "yes",
+    "note": "secure, spoof-resistant facial age estimation",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_challenge_age": {
+    "status": "partial",
+    "note": "age thresholds configurable by region; no buffer stated",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_signal_only": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_image_retention": {
+    "status": "partial",
+    "note": "verify age without storing or processing personally identifiable information; no period stated",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_on_device": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_appeal": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_double_blind": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_price": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_document": {
+    "status": "yes",
+    "note": "selfie or document scan",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_reusable": {
+    "status": "yes",
+    "note": "OnAge reusable, token-based biometric verification",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "didit": {
+  "sources": [
+   {
+    "title": "Age estimation",
+    "publisher": "Didit",
+    "url": "https://didit.me/products/age-estimation/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_database": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_step_up": {
+    "status": "yes",
+    "note": "estimate inside the band or low confidence routes to an ID check",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_liveness": {
+    "status": "yes",
+    "note": "liveness included with every estimate",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_challenge_age": {
+    "status": "yes",
+    "note": "the client sets the borderline band in an adaptive age verification workflow",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_signal_only": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_image_retention": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_on_device": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_appeal": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_double_blind": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_price": {
+    "status": "yes",
+    "note": "USD 0.10 per age estimation on every plan; ID fallback USD 0.15 per document",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "per_check": 0.1,
+    "currency": "USD",
+    "volume": "any"
+   },
+   "age_document": {
+    "status": "yes",
+    "note": "ID check when the estimate falls in the borderline band",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "regula": {
+  "sources": [
+   {
+    "title": "Age verification solution",
+    "publisher": "Regula",
+    "url": "https://regulaforensics.com/solutions/use-cases/age-verification/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_database": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_step_up": {
+    "status": "yes",
+    "note": "start with age estimation; near the threshold ask for an ID scan",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_liveness": {
+    "status": "partial",
+    "note": "liveness stated for the ID and biometrics route; not stated for the estimation step",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_challenge_age": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_signal_only": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_image_retention": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_on_device": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_appeal": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_double_blind": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_price": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_facial_estimation": {
+    "status": "yes",
+    "note": "selfie age estimation, no document required",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "run_by": "own"
+   },
+   "age_document": {
+    "status": "yes",
+    "note": "ID scanning with biometrics, liveness and document authenticity checks",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "socure": {
+  "sources": [
+   {
+    "title": "Age assurance",
+    "publisher": "Socure",
+    "url": "https://www.socure.com/use-cases/age-assurance",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_database": {
+    "status": "yes",
+    "note": "passive data age checks against Socure's identity network graph",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_step_up": {
+    "status": "yes",
+    "note": "escalate age estimation into document checks or guardian flows",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_liveness": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_challenge_age": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_signal_only": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_image_retention": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_on_device": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_appeal": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_double_blind": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_price": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "au10tix": {
+  "sources": [
+   {
+    "title": "Age verification",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/solutions/age-verification/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_database": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_step_up": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_liveness": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_challenge_age": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_signal_only": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_image_retention": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_on_device": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_appeal": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_double_blind": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_price": {
+    "status": "not_disclosed",
+    "note": "not stated on the vendor's age pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "age_facial_estimation": {
+    "status": "not_disclosed",
+    "note": "the age verification page lists no methods",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ }
+}

@@ -278,8 +278,10 @@ capabilities:
     note: ID document check, wide coverage
     source: 16
   age_facial_estimation:
-    status: not_disclosed
-    note: nothing found on vendor pages
+    status: 'yes'
+    note: facial age estimation from a selfie, no document, no name
+    source: 29
+    checked: '2026-12-10'
   age_email_estimation:
     status: not_disclosed
     note: nothing found on vendor pages
@@ -532,6 +534,56 @@ capabilities:
     note: no trust or security page found
     source: 25
     checked: '2026-12-10'
+  age_database:
+    status: 'yes'
+    note: government database check in Brazil, Mexico, Peru, India, Nigeria, South Africa, Kazakhstan, Ukraine, USA
+    source: 29
+    checked: '2026-12-10'
+  age_step_up:
+    status: 'yes'
+    note: only users near the threshold go on to a document check
+    source: 29
+    checked: '2026-12-10'
+  age_liveness:
+    status: 'yes'
+    note: passive or active liveness check with age estimation
+    source: 29
+    checked: '2026-12-10'
+  age_challenge_age:
+    status: 'yes'
+    note: any threshold the client sets
+    source: 29
+    checked: '2026-12-10'
+  age_signal_only:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 29
+    checked: '2026-12-10'
+  age_image_retention:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 29
+    checked: '2026-12-10'
+  age_on_device:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 29
+    checked: '2026-12-10'
+  age_appeal:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 29
+    checked: '2026-12-10'
+  age_double_blind:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 29
+    checked: '2026-12-10'
+  age_price:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 29
+    checked: '2026-12-10'
 integration:
   checked: '2026-11'
   docs_public:
@@ -753,6 +805,10 @@ sources:
 - title: Source of Funds (SoF) & Wealth Verification
   publisher: KYCAID
   url: https://kycaid.com/source-of-funds-check
+  accessed: '2026-12'
+- title: Age verification
+  publisher: KYCAID
+  url: https://kycaid.com/age-verification/
   accessed: '2026-12'
 entity:
   wikidata: null

@@ -165,6 +165,7 @@ capabilities:
     status: 'yes'
     note: selfie estimation, can run on-device
     source: 18
+    run_by: own
   age_email_estimation:
     status: 'yes'
     note: email signals, no camera needed
@@ -261,6 +262,56 @@ capabilities:
     note: liveness part of Incode identity verification and authentication products
     source: 42
     checked: '2026-12'
+  age_database:
+    status: 'yes'
+    note: carrier, credit, banking and email signals
+    source: 18
+    checked: '2026-12-10'
+  age_step_up:
+    status: 'partial'
+    note: adults who fail one method are stepped to another; no trigger near the threshold stated
+    source: 18
+    checked: '2026-12-10'
+  age_liveness:
+    status: 'yes'
+    note: age and liveness models run on the user's phone; iBeta-certified passive liveness
+    source: 18
+    checked: '2026-12-10'
+  age_challenge_age:
+    status: 'partial'
+    note: thresholds configurable through rules; no buffer stated
+    source: 18
+    checked: '2026-12-10'
+  age_signal_only:
+    status: 'yes'
+    note: a platform can learn a user is over the threshold without learning who they are
+    source: 18
+    checked: '2026-12-10'
+  age_image_retention:
+    status: 'partial'
+    note: immediate deletion; no period stated
+    source: 18
+    checked: '2026-12-10'
+  age_on_device:
+    status: 'yes'
+    note: on-device age estimation available
+    source: 18
+    checked: '2026-12-10'
+  age_appeal:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 18
+    checked: '2026-12-10'
+  age_double_blind:
+    status: 'partial'
+    note: double anonymization stated; no zero-knowledge or EU blueprint
+    source: 18
+    checked: '2026-12-10'
+  age_price:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 18
+    checked: '2026-12-10'
 integration:
   checked: '2026-11'
   docs_public:
@@ -351,6 +402,11 @@ certifications:
   what: ID and selfie age check for gambling, announced 2022
   status: vendor_stated
   source: 19
+- name: NIST FATE age estimation (NISTIR 8525)
+  program: other
+  what: 'Age estimation results listed under the developer name Incode in the FATE AEV report, checked 10 Dec 2026'
+  status: confirmed
+  source: 43
 user_ratings:
 - platform: G2
   rating: 5.0
@@ -563,6 +619,10 @@ sources:
 - title: Products
   publisher: Incode
   url: https://www.incode.com/products/
+  accessed: '2026-12'
+- title: FATE Age Estimation and Verification report (developer names)
+  publisher: NIST
+  url: https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf
   accessed: '2026-12'
 entity:
   wikidata: null
