@@ -75,3 +75,19 @@
 - jumio: FAIL. https://www.jumio.com/crypto/ and crypto datasheet: KYC, AML name screening, GeoIP, device checks; no crypto controls
 - idenfy: FAIL (see above)
 - idnow, signicat, fourthline, veridas, incode, onfido (entrust): FAIL. No crypto-specific control found (searches 10 Dec 2026)
+
+## Repeat in the owner's Chrome, 10 Dec 2026 ~15:45 Bucharest (direct page opens, no Google)
+- complycube: PASS. https://www.complycube.com/en/use-cases/industry/crypto/trust-node-level-2-on-chain-kyc/ (opened): VASP and wallet risk scoring, crypto transaction screening, blockchain transaction monitoring (source not named on page); IP verification, geolocation matching, network spoofing; risk scoring with audit trail; KYB; Trust Center in footer. Scorechain partnership announced on complycube.com (opened) -> wallet_screening/kyt data_source Scorechain (partner)
+- shufti-pro: PASS. https://shuftipro.com/crypto-wallet-screening/ (opened): screens wallets and holders against 215+ sanctions lists, data from government and regulatory sources incl. OFAC, refreshed every 15 min (own, sanctions only). https://shuftipro.com/travel-rule/ (opened): own Travel Rule, four wallet ownership methods incl. Satoshi Test and Signature
+- socure: PASS. https://www.socure.com/industries/crypto (opened): risk triggers include high-risk wallets, connections to other wallets, proximity to sanctioned wallets; device risk incl. IP address; source not named -> wallet_screening not_named, wallet_risk_profile yes. WalletConnect partnership (wallet linked to identity) only in press (The Paypers, IDTechWire), not on socure.com
+- veriff: FAIL confirmed (https://www.veriff.com/industry/cryptocurrency opened: KYC, AML screening, network and device analytics; no crypto controls)
+- jumio: FAIL confirmed (https://www.jumio.com/industries/crypto/ opened: KYC, AML, device checks; no crypto controls)
+- idenfy: FAIL confirmed (https://idenfy.com/identity-verification-crypto/ opened: KYC, fraud scoring, Travel Rule only explained in FAQ)
+- zyphe: FAIL confirmed (https://www.zyphe.com/industry/kyc-for-crypto opened: "Travel Rule-ready" means its KYC record feeds a Travel Rule tool; no route, no wallet checks)
+- ondato: FAIL (https://ondato.com/industries/crypto/ redirects to a blog post; Scorechain partnership only on scorechain.com)
+- idnow: FAIL confirmed (https://idnow.io/industry/crypto/ opened: KYC, MFA, device fingerprinting for wallets; no crypto controls)
+- incode: FAIL confirmed (https://www.incode.com/industries/crypto/ opened: KYC, sanctions screening; no crypto controls)
+- signicat: FAIL (no crypto industry page; /industries/crypto lands on the homepage) -> fails rule 3 too
+- fourthline: FAIL (no crypto industry page on the homepage menu) -> fails rule 3 too
+- veridas: FAIL (crypto link in menu; no crypto controls found on site)
+- onfido (entrust): not re-opened: entrust.com showed a Cloudflare check page; not bypassed. Earlier search found no crypto controls -> FAIL
