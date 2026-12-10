@@ -36,9 +36,20 @@ jobs:
       # Live sitemap before this deploy, to find new or changed URLs for IndexNow
       - run: curl -sf https://beverified.org/sitemap.xml -o previous-sitemap.xml || true
       - run: npm run build
+      # OFAC name check: copy the latest list index from the ofac-data branch (workflow ofac-list.yml).
+      - name: Add the OFAC list index
+        run: |
+          if git ls-remote --exit-code --heads origin ofac-data; then
+            git fetch --depth 1 origin ofac-data
+            mkdir -p _site/assets/ofac
+            git show origin/ofac-data:ofac/index.json > _site/assets/ofac/index.json
+            ls -l _site/assets/ofac
+          else
+            echo "No ofac-data branch yet: the name check will tell readers to use OFAC's search"
+          fi
       - run: node scripts/checks/css.mjs && npm run check:strict
       - run: pip install --quiet beautifulsoup4 && npm run check:html
-      - run: node scripts/checks/articles.mjs && node scripts/checks/provider.mjs && node scripts/checks/glossary.mjs && node scripts/checks/quick-answers.mjs && node scripts/checks/descriptions.mjs && node scripts/checks/verdicts.mjs && node scripts/checks/placements.mjs && node scripts/checks/icons.mjs && node scripts/checks/terms.mjs
+      - run: node scripts/checks/articles.mjs && node scripts/checks/provider.mjs && node scripts/checks/glossary.mjs && node scripts/checks/quick-answers.mjs && node scripts/checks/descriptions.mjs && node scripts/checks/verdicts.mjs && node scripts/checks/placements.mjs && node scripts/checks/icons.mjs && node scripts/checks/terms.mjs && node scripts/checks/ofac.mjs && node scripts/ofac/test.mjs
       - run: npm run gaps
       - name: List URLs for IndexNow
         run: |

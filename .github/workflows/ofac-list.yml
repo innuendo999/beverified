@@ -1,0 +1,79 @@
+name: OFAC list
+
+# Four times a day: download OFAC's SDN and Consolidated lists (public domain US government data)
+# from the Sanctions List Service, build the index for the OFAC name check and keep it on the
+# `ofac-data` branch (never on main). When the index changes, start the deploy so the site serves it.
+# Spec: docs/ofac-name-check.md
+
+on:
+  schedule:
+    - cron: "17 1,7,13,19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ofac-list
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download OFAC files
+        run: |
+          set -euo pipefail
+          mkdir -p dl
+          B=https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports
+          curl -fsSL --retry 4 --retry-delay 20 -o dl/sdn.zip "$B/SDN_XML.ZIP"
+          curl -fsSL --retry 4 --retry-delay 20 -o dl/cons.zip "$B/CONSOLIDATED.ZIP"
+          unzip -o -q dl/sdn.zip -d dl && unzip -o -q dl/cons.zip -d dl
+          ls -l dl
+      - name: Test the parser and matcher
+        run: node scripts/ofac/test.mjs
+      - name: Check out the data branch
+        run: |
+          if git ls-remote --exit-code --heads origin ofac-data; then
+            git fetch --depth 1 origin ofac-data
+            git worktree add -B ofac-data state origin/ofac-data
+          else
+            git worktree add --orphan -b ofac-data state
+          fi
+          mkdir -p state/ofac
+      - name: Build the index
+        run: |
+          set -euo pipefail
+          SDN=$(ls dl | grep -i '^sdn\.xml$'); CONS=$(ls dl | grep -i '^consolidated\.xml$')
+          node scripts/ofac/build-index.mjs --sdn "dl/$SDN" --cons "dl/$CONS" --out new.json --fetched "$(date -u +%FT%TZ)"
+          # Only the lists decide whether anything changed, not the fetch time.
+          strip() { node -e 'const j=JSON.parse(require("fs").readFileSync(process.argv[1]));delete j.fetched;process.stdout.write(JSON.stringify(j))' "$1"; }
+          if [ -f state/ofac/index.json ] && [ "$(strip new.json | sha256sum)" = "$(strip state/ofac/index.json | sha256sum)" ]; then
+            echo "CHANGED=false" >> "$GITHUB_ENV"
+            # Keep the fetch time current so the page can show the copy is fresh.
+            cp new.json state/ofac/index.json
+          else
+            echo "CHANGED=true" >> "$GITHUB_ENV"
+            cp new.json state/ofac/index.json
+          fi
+          node -e 'const j=JSON.parse(require("fs").readFileSync("state/ofac/index.json"));console.log(JSON.stringify({fetched:j.fetched,files:j.files}))' | tee state/ofac/meta.json
+      - name: Commit and push
+        working-directory: state
+        run: |
+          git config user.name "beverified-ofac-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ofac
+          git commit -q -m "OFAC lists $(date -u +%FT%H:%MZ)" || echo "Nothing to commit"
+          git push origin ofac-data
+      - name: Deploy when the lists changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$CHANGED" = "true" ]; then gh workflow run deploy.yml --ref main; echo "Deploy started"; else echo "Lists unchanged"; fi
+      - name: Summary
+        run: cat state/ofac/meta.json >> "$GITHUB_STEP_SUMMARY"
