@@ -79,7 +79,7 @@ A monthly minimum can change the real price a lot at low volume. Our [Budget KYC
 
 Ask for the API documentation and a sandbox before you sign, not after. Check that there are web, iOS and Android SDKs if you need them, and whether a hosted or no-code flow exists for a quick start.
 
-Then ask who decides the cases the automated check can't. Some vendors include a human review team, some sell it as an add-on, and some leave it to you. Ask for the hours that team works and the turnaround they commit to. A queue that waits until the next working day means lost sign-ups on a Saturday night.
+Then ask who decides the cases the automated check can't. Some vendors include a human review team, some sell it as an add-on, and some leave it to you. Ask for the hours that team works and the turnaround they commit to. A queue that waits until the next working day means lost sign-ups on a Saturday night. Banks that combine several tools can check which steps each provider covers in our [KYC automation stack map](/publications/kyc-automation-for-banks/#kyc-automation-tools-by-step).
 
 ## Compliance fit and data
 
