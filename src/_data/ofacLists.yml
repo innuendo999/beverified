@@ -1,0 +1,144 @@
+# OFAC lists, programmes, sanctioned jurisdictions, penalties and changes for /publications/ofac-sanctions-lists/
+# (owner approved the refresh on 2026-12-10). Every fact here was re-checked in the owner's browser on 10 Dec 2026.
+# Values change: re-check monthly (review_days) and update `checked`. Do not store per-programme "last updated" dates:
+# they change almost daily on OFAC's programmes page, so the page links to each programme instead.
+checked: 2026-12-10
+review_days: 31
+
+sources:
+  faq10: { url: "https://ofac.treasury.gov/faqs/10", title: "OFAC FAQ 10: What jurisdictions or countries are sanctioned by the United States?", updated: 2026-10-26 }
+  programs: { url: "https://ofac.treasury.gov/sanctions-programs-and-country-information", title: "Sanctions Programs and Country Information" }
+  other_lists: { url: "https://ofac.treasury.gov/other-ofac-sanctions-lists", title: "Additional Sanctions Lists" }
+  sls: { url: "https://ofac.treasury.gov/sanctions-list-service", title: "Sanctions List Service" }
+  search: { url: "https://sanctionssearch.ofac.treas.gov/", title: "Sanctions List Search" }
+
+# The SDN list and the six non-SDN lists. `file` says which OFAC download carries the list
+# (Sanctions List Service: the SDN list or the Consolidated (non-SDN) list).
+lists:
+  - code: SDN
+    name: Specially Designated Nationals and Blocked Persons List
+    effect: Property is blocked; US persons generally cannot deal with the person without an OFAC licence.
+    file: sdn
+  - code: SSI
+    name: Sectoral Sanctions Identifications List
+    effect: Persons in sectors of the Russian economy; only the debt, equity and energy project dealings named in OFAC's directives are prohibited.
+    file: consolidated
+  - code: FSE
+    name: Foreign Sanctions Evaders List
+    effect: Foreign persons who evaded US sanctions on Iran or Syria (E.O. 13608). Empty since OFAC removed the last name on 18 December 2025.
+    file: consolidated
+    source: "https://ofac.treasury.gov/faqs/336"
+  - code: NS-MBS
+    name: Non-SDN Menu-Based Sanctions List
+    effect: Persons under sanctions that are less than full blocking, chosen from a menu of measures.
+    file: consolidated
+  - code: NS-PLC
+    name: Non-SDN Palestinian Legislative Council List
+    effect: Members of the Palestinian Legislative Council who are not on the SDN list.
+    file: consolidated
+  - code: CAPTA
+    name: List of Foreign Financial Institutions Subject to Correspondent Account or Payable-Through Account Sanctions
+    effect: Foreign banks that US banks may not keep correspondent or payable-through accounts for, or may do so only on conditions.
+    file: consolidated
+  - code: NS-CMIC
+    name: Non-SDN Chinese Military-Industrial Complex Companies List
+    effect: Companies whose publicly traded securities US persons may not buy.
+    file: consolidated
+
+# Jurisdictions as OFAC FAQ 10 describes them. `broad`: "broad jurisdiction-based sanctions (at times referred to as
+# comprehensive sanctions)"; `government`: "government blocking sanctions"; `partial`: the Russia note in FAQ 10.
+# Rows with none of these are jurisdictions with their own programme that FAQ 10 does not name as broad: the programme
+# page sets what is prohibited. Program slugs are the paths under /sanctions-programs-and-country-information/.
+jurisdictions:
+  - { name: Cuba, broad: true, government: true, programs: [cuba-sanctions] }
+  - { name: Iran, broad: true, government: true, programs: [iran-sanctions] }
+  - { name: North Korea, broad: true, government: true, programs: [north-korea-sanctions] }
+  - { name: Crimea region of Ukraine, broad: true, programs: [ukraine-russia-related-sanctions] }
+  - { name: "So-called Donetsk and Luhansk People's Republic regions of Ukraine", broad: true, programs: [ukraine-russia-related-sanctions] }
+  - { name: Venezuela, government: true, programs: [venezuela-related-sanctions] }
+  - { name: Russia, partial: true, programs: [russian-harmful-foreign-activities-sanctions, ukraine-russia-related-sanctions] }
+  - { name: Afghanistan, programs: [afghanistan-related-sanctions] }
+  - { name: Western Balkans, programs: [balkans-related-sanctions] }
+  - { name: Belarus, programs: [belarus-sanctions] }
+  - { name: Burma (Myanmar), programs: [burma] }
+  - { name: Central African Republic, programs: [central-african-republic-sanctions] }
+  - { name: Democratic Republic of the Congo, programs: [democratic-republic-of-the-congo-related-sanctions] }
+  - { name: Hong Kong, programs: [hong-kong-related-sanctions] }
+  - { name: Iraq, programs: [iraq-related-sanctions] }
+  - { name: Lebanon, programs: [lebanon-related-sanctions] }
+  - { name: Libya, programs: [libya-sanctions] }
+  - { name: Mali, programs: [mali-related-sanctions] }
+  - { name: Nicaragua, programs: [nicaragua-related-sanctions] }
+  - { name: Somalia, programs: [somalia-sanctions] }
+  - { name: South Sudan, programs: [south-sudan-related-sanctions] }
+  - { name: Sudan, programs: [sudan-and-darfur-sanctions] }
+  - { name: "Syria (Assad and former regime figures only)", programs: [paarss] }
+  - { name: Yemen, programs: [yemen-related-sanctions] }
+
+# All active programmes on OFAC's programmes page, in OFAC's order. `group` is our reading of the name:
+# country = tied to a country or region; theme = an activity anywhere in the world.
+programs:
+  - { slug: afghanistan-related-sanctions, name: Afghanistan-Related Sanctions, group: country }
+  - { slug: balkans-related-sanctions, name: Balkans-Related Sanctions, group: country }
+  - { slug: belarus-sanctions, name: Belarus Sanctions, group: country }
+  - { slug: burma, name: Burma-Related Sanctions, group: country }
+  - { slug: central-african-republic-sanctions, name: Central African Republic Sanctions, group: country }
+  - { slug: chinese-military-companies-sanctions, name: Chinese Military Companies Sanctions, group: theme }
+  - { slug: counter-narcotics-trafficking-sanctions, name: Counter Narcotics Trafficking Sanctions, group: theme }
+  - { slug: counter-terrorism-sanctions, name: Counter Terrorism Sanctions, group: theme }
+  - { slug: countering-americas-adversaries-through-sanctions-act-related-sanctions, name: "Countering America's Adversaries Through Sanctions Act-Related Sanctions", group: theme }
+  - { slug: cuba-sanctions, name: Cuba Sanctions, group: country }
+  - { slug: sanctions-related-to-significant-malicious-cyber-enabled-activities, name: Cyber-Related Sanctions, group: theme }
+  - { slug: democratic-republic-of-the-congo-related-sanctions, name: Democratic Republic of the Congo-Related Sanctions, group: country }
+  - { slug: foreign-interference-in-a-united-states-election-sanctions, name: Foreign Interference in a United States Election Sanctions, group: theme }
+  - { slug: global-magnitsky-sanctions, name: Global Magnitsky Sanctions, group: theme }
+  - { slug: hong-kong-related-sanctions, name: Hong Kong-Related Sanctions, group: country }
+  - { slug: hostages-and-wrongfully-detained-us-nationals-sanctions, name: Hostages and Wrongfully Detained U.S. Nationals Sanctions, group: theme }
+  - { slug: international-criminal-court-related-sanctions, name: International Criminal Court-Related Sanctions, group: theme }
+  - { slug: iran-sanctions, name: Iran Sanctions, group: country }
+  - { slug: iraq-related-sanctions, name: Iraq-Related Sanctions, group: country }
+  - { slug: lebanon-related-sanctions, name: Lebanon-Related Sanctions, group: country }
+  - { slug: libya-sanctions, name: Libya Sanctions, group: country }
+  - { slug: the-magnitsky-sanctions, name: Magnitsky Sanctions, group: theme }
+  - { slug: mali-related-sanctions, name: Mali-Related Sanctions, group: country }
+  - { slug: nicaragua-related-sanctions, name: Nicaragua-related Sanctions, group: country }
+  - { slug: non-proliferation-sanctions, name: Non-Proliferation Sanctions, group: theme }
+  - { slug: north-korea-sanctions, name: North Korea Sanctions, group: country }
+  - { slug: paarss, name: Promoting Accountability for Assad and Regional Stabilization Sanctions (PAARSS), group: country }
+  - { slug: rough-diamond-trade-controls, name: Rough Diamond Trade Controls, group: theme }
+  - { slug: russian-harmful-foreign-activities-sanctions, name: Russian Harmful Foreign Activities Sanctions, group: country }
+  - { slug: somalia-sanctions, name: Somalia Sanctions, group: country }
+  - { slug: south-sudan-related-sanctions, name: South Sudan-Related Sanctions, group: country }
+  - { slug: sudan-and-darfur-sanctions, name: Sudan and Darfur Sanctions, group: country }
+  - { slug: transnational-criminal-organizations, name: Transnational Criminal Organizations, group: theme }
+  - { slug: ukraine-russia-related-sanctions, name: Ukraine-/Russia-related Sanctions, group: country }
+  - { slug: venezuela-related-sanctions, name: Venezuela-Related Sanctions, group: country }
+  - { slug: yemen-related-sanctions, name: Yemen-related Sanctions, group: country }
+
+# OFAC civil penalties and settlements by year, from OFAC's own yearly totals ("Year to date totals").
+penalties:
+  - { year: 2023, count: 17, total: 1541380594, url: "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2023-enforcement-information" }
+  - { year: 2024, count: 12, total: 48790404, url: "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2024-enforcement-information" }
+  - { year: 2025, count: 14, total: 265746819, url: "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2025-enforcement-information" }
+  - { year: 2026, count: 10, total: 297513285, as_of: 2026-10-27, url: "https://ofac.treasury.gov/civil-penalties-and-enforcement-information" }
+
+# Recordkeeping under 31 CFR 501.601.
+records:
+  years: 10
+  previous_years: 5
+  effective: 2025-03-12
+  rule_url: "https://www.federalregister.gov/documents/2024/09/13/2024-20674/reporting-procedures-and-penalties"
+  cfr_url: "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-V/part-501/subpart-C/section-501.601"
+
+# Dated changes shown in the timeline. `tag` is the jurisdiction or theme.
+changes:
+  - { date: 2025-07-01, tag: Syria, text: "Executive Order 14312 removes the Syria sanctions programme; Assad-related sanctions stay.", url: "https://ofac.treasury.gov/faqs/1220" }
+  - { date: 2025-08-26, tag: Syria, text: "OFAC removes the Syrian Sanctions Regulations from the Code of Federal Regulations.", url: "https://ofac.treasury.gov/faqs/1220" }
+  - { date: 2025-12-18, tag: Syria, text: "The Caesar Act is repealed.", url: "https://ofac.treasury.gov/faqs/1220" }
+  - { date: 2025-12-18, tag: FSE list, text: "OFAC removes the last name on the Foreign Sanctions Evaders list.", url: "https://ofac.treasury.gov/faqs/336" }
+  - { date: 2026-03-31, tag: 50 Percent Rule, text: "OFAC advisory on sham transactions: a transfer on paper does not end a blocked person's interest in property.", url: "https://ofac.treasury.gov/media/935441/download?inline" }
+  - { date: 2026-04-14, tag: Venezuela, text: "General Licenses 56 and 57 allow contingent contract talks with the Government of Venezuela and financial services with certain Venezuelan banks.", url: "https://ofac.treasury.gov/recent-actions/20260414_33" }
+  - { date: 2026-05-01, tag: Cuba, text: "Executive Order 14404 adds blocking sanctions on those responsible for repression in Cuba.", url: "https://ofac.treasury.gov/media/935581/download?inline" }
+  - { date: 2026-08-24, tag: Syria, text: "Syria's State Sponsor of Terrorism designation is rescinded and Hay'at Tahrir al-Sham is removed as a Specially Designated Global Terrorist.", url: "https://ofac.treasury.gov/faqs/1220" }
+  - { date: 2026-09-18, tag: Russia, text: "The Lindsey O. Graham Sanctioning Russia and Iran Act of 2026 becomes law (Pub. L. 119-111).", url: "https://www.govinfo.gov/content/pkg/PLAW-119publ111/html/PLAW-119publ111.htm" }
+  - { date: 2026-10-16, tag: Russia, text: "Executive Order 14436 implements the Act and waives its duties and most of its sanctions provisions.", url: "https://www.federalregister.gov/documents/2026/10/21/2026-21599/implementing-the-lindsey-o-graham-sanctioning-russia-and-iran-act-of-2026" }

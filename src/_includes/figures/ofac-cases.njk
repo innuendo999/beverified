@@ -1,0 +1,3 @@
+{#- OFAC enforcement findings on lists and ownership, for /publications/ofac-sanctions-lists/. Data: ofacView.cases; markup: enf-cases.njk. -#}
+{%- set ec = { cases: ofacView.cases, checked: ofacView.enforcementChecked } -%}
+{% include "figures/enf-cases.njk" %}

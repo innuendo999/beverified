@@ -38,6 +38,10 @@ sources:
     publisher: "FFIEC"
     url: "https://bsaaml.ffiec.gov/manual/OfficeOfForeignAssetsControl/01"
     accessed: 2026-10
+  - title: "Reporting, Procedures and Penalties Regulations: interim final rule (89 FR 74832)"
+    publisher: "Federal Register"
+    url: "https://www.federalregister.gov/documents/2024/09/13/2024-20674/reporting-procedures-and-penalties"
+    accessed: 2026-12
   - title: "31 CFR 501.603 Reports of blocked property"
     publisher: "eCFR"
     url: "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-V/part-501/subpart-C/section-501.603"
@@ -151,7 +155,7 @@ Both reports go through the OFAC Reporting System (ORS) with supporting document
 
 ### Step 7: Keep records for 10 years
 
-This changed in 2025. OFAC's final rule, published on 20 March 2025 and effective 21 March 2025, doubled the record retention period from five to 10 years, matching the longer statute of limitations Congress set in April 2024 ([Greenberg Traurig summary](https://www.gtlaw.com/en/insights/2025/4/us-treasury-extends-recordkeeping-requirement-for-economic-sanctions-compliance-to-10-years)). [31 CFR 501.601](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-V/part-501/subpart-C/section-501.601) now requires transaction records for at least 10 years, and blocked property records for as long as the property is blocked and at least 10 years after it is unblocked. Keep alert decisions and the reasons behind them too.
+This changed in 2025. An [interim final rule](https://www.federalregister.gov/documents/2024/09/13/2024-20674/reporting-procedures-and-penalties) published in September 2024 doubled the record retention period from five to 10 years from 12 March 2025, matching the longer statute of limitations Congress set in April 2024; OFAC's final rule of March 2025 kept it ([Greenberg Traurig summary](https://www.gtlaw.com/en/insights/2025/4/us-treasury-extends-recordkeeping-requirement-for-economic-sanctions-compliance-to-10-years)). [31 CFR 501.601](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-V/part-501/subpart-C/section-501.601) now requires transaction records for at least 10 years, and blocked property records for as long as the property is blocked and at least 10 years after it is unblocked. Keep alert decisions and the reasons behind them too.
 
 ## What goes wrong: lessons from a 2026 case
 
@@ -164,7 +168,7 @@ On 13 October 2026, OFAC announced a $11,662,930 settlement with Bank of America
 
 OFAC's compliance points from the case: supervise and audit alert rules, keep screening software current and manage technology changes carefully, and remember that relying on a vendor does not move responsibility to the vendor.
 
-For scale, OFAC's [2025 enforcement page](https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2025-enforcement-information) shows 14 penalties and settlements totalling $265,746,819. In 2026 to mid-October there were nine, totalling $295,983,600, most of it a single $275 million settlement with Adani Enterprises.
+For scale, OFAC's [2025 enforcement page](https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2025-enforcement-information) shows 14 penalties and settlements totalling $265,746,819. In {{ ofacView.latestPenalty.year }} up to {{ ofacView.latestPenalty.asOfLabel }} there were {{ ofacView.latestPenalty.count }}, totalling {{ ofacView.latestPenalty.totalLabel }}, most of it a single $275 million settlement with Adani Enterprises; our [OFAC lists guide](/publications/ofac-sanctions-lists/#penalties-and-enforcement) has every year.
 
 ## Manual vs automated screening
 
