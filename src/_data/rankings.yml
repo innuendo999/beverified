@@ -1915,90 +1915,89 @@ travel-rule:
 age-verification:
   title: Best Age Verification Providers in 2026
   providers:
-  - slug: shufti-pro
-    name: Shufti Pro
-    award: Editor's Choice
-    tagline: Facial age estimation that steps up to database or document checks when the score is below your threshold.
-    coverage: Global
-    size: null
-    pros:
-    - Facial estimation, ID document checks and authoritative database lookups
-    - Step-up to a stronger check when the estimate falls below an operator-set threshold
-    - Zero-knowledge proof credential lets returning users skip a fresh check
-    cons:
-    - Its Online Safety Act notes refer to Ofcom's draft codes, so check them against the final guidance
-    - Email and mobile based estimation are not listed
-    - Database coverage by country is not detailed on the page
-    legacy_price_shown: Free (10/mo); from $1.50/verification
-    legacy_rating_shown: null
-    segments: []
-  - slug: sumsub
-    name: Sumsub
-    award: Best All-in-One Platform
-    tagline: Document checks, selfie age estimation and database checks in one platform, with published per-verification pricing.
-    coverage: Global
-    size: SMB to Enterprise
-    pros:
-    - Offers document, selfie age estimation and non-document database checks from one account
-    - Lists KJM approval for the German market on its age verification page
-    - Publishes per-verification pricing
-    cons:
-    - Its 99.8% age estimation accuracy figure is a vendor claim, not an independent test
-    - A full KYC platform can be more than a simple age gate needs
-    - Email and phone based age checks are not listed on its age verification page
-    legacy_price_shown: From $1.35/verification
-    legacy_rating_shown: null
-    segments: []
   - slug: yoti
     price_item: Age check
     name: Yoti
     award: Best Age Check Specialist
-    tagline: Ten age check methods behind one integration, from facial age estimation to the Yoti Digital ID, at £0.15 per age-only check.
+    tagline: Seven accepted age check methods behind one integration, with an ACCS 1:2025 age assurance certificate we confirmed in the registry.
     coverage: Global, 200+ countries and territories
     size: null
     pros:
-    - Ten age check methods in one integration, including facial age estimation, ID document, Digital ID, mobile, credit card and email
-    - Liveness tested by iBeta to ISO/IEC 30107-3 Level 3 (January 2026)
-    - Published price of £0.15 per age-only check
+    - ACCS 1:2025 age assurance certificate, active until September 2029 in the ACCS public registry
+    - Age estimation results published by NIST under Yoti's name
+    - The business receives only the estimated age or an over or under result
     cons:
-    - £15 minimum spend a month on age checks
+    - Its pricing page was offline on 10 Dec 2026, so confirm the £0.15 per check price listed in November
     - Spain's data protection authority fined Yoti €950,000 in March 2026 over its Digital ID app; Yoti is appealing
     - Open banking age checks are not listed
     legacy_price_shown: null
     legacy_rating_shown: null
     segments: []
-  - slug: veriff
-    name: Veriff
-    award: Best selfie-only estimation
-    tagline: Selfie age estimation with no document, returning a result in seconds with liveness and fraud checks built in.
+  - slug: shufti-pro
+    name: Shufti Pro
+    award: Editor's Choice
+    tagline: On-device facial age estimation that steps up to database or document checks when confidence is low, with NIST results under its name.
     coverage: Global
     size: null
     pros:
-    - Estimates age from one selfie with no identity document
-    - Liveness and fraud checks run in real time with no extra steps for the user
-    - Lists ISO/IEC 30107-3 presentation attack testing
+    - Challenge age, confidence margins and fallback methods the client sets
+    - Patented on-device facial age estimation and zero-knowledge proof-of-age credentials
+    - Age estimation results published by NIST under Shufti's name
     cons:
-    - No document fallback described on its age estimation page
-    - No published accuracy figures for age estimation
-    - Age estimation is not priced separately in its published plans
-    legacy_price_shown: From $0.80/verification ($49/mo min)
+    - No age assurance certificate in the ACCS public registry
+    - Email and mobile based estimation are not listed
+    - Database coverage by country is not detailed on the page
+    legacy_price_shown: Free (10/mo); from $1.50/verification
     legacy_rating_shown: null
     segments: []
-  - slug: kycaid
-    name: KYCAID
-    award: Best for document-based checks
-    tagline: Document and face verification with liveness, plus address, tax number and mobile number checks.
-    coverage: Global
-    size: SMB to Mid-market
+  - slug: ondato
+    price_item: Age verification
+    name: Ondato
+    award: null
+    tagline: Selfie age estimation with a document fallback and a reusable OnAge token, with ACCS 1:2025 and IEEE 2089.1 certificates we confirmed.
+    coverage: 192 countries for document checks
     pros:
-    - ID document check with face verification and liveness
-    - Address, tax number and mobile number checks as add-on modules
-    - Published entry price of €0.75 per verification
+    - ACCS 1:2025 and IEEE 2089.1-2024 certificates, active in the ACCS public registry
+    - Asks for an ID document when the selfie check is inconclusive
+    - OnAge reusable age token for returning users
     cons:
-    - Age estimation is listed under face verification, with no accuracy data published
-    - Document-first flows add friction for simple age gates
-    - Names no age assurance certification or regulator approval
-    legacy_price_shown: From €0.50/check
+    - Age verification costs €0.30 to €0.01 per check, but the volume behind each price is not published
+    - No liveness lab letter in Ondato's own name; its liveness comes from an unnamed supplier
+    - Its age page does not say whether the client receives only an over or under result
+    legacy_price_shown: From €0.01
+    segments: []
+  - slug: incode
+    name: Incode
+    award: Best on-device age estimation
+    tagline: On-device face age estimation, backed by passive liveness tested by iBeta to Level 3.
+    coverage: Global
+    size: Mid-market to Enterprise
+    pros:
+    - Age and liveness models run on the device
+    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 3
+    - Non-document and digital ID (mDL, eID, wallet) verification paths
+    cons:
+    - We found no Incode certificate in the ACCS public registry, although Incode states ACCS certification
+    - Enterprise-oriented, so pricier for smaller teams
+    - No public pricing
+    legacy_price_shown: Custom pricing
+    legacy_rating_shown: null
+    segments: []
+  - slug: idenfy
+    name: iDenfy
+    award: Best pay-per-approval pricing
+    tagline: Selfie age estimation with Challenge 25 and an automatic document check for borderline ages, on one integration.
+    coverage: Global
+    size: null
+    pros:
+    - Borderline ages go to a document check in the same session automatically
+    - Thresholds of 13+, 18+, 21+ and Challenge 25, with a buffer the client sets
+    - By default returns only an age group, with no raw biometrics
+    cons:
+    - $135 monthly minimum on the Basic plan ($325 on Premium)
+    - Names no regulator approval for age assurance
+    - Age-specific pricing is not published separately
+    legacy_price_shown: $1.35/verification
     legacy_rating_shown: null
     segments: []
   - slug: persona
@@ -2018,55 +2017,69 @@ age-verification:
     legacy_price_shown: From $250/mo
     legacy_rating_shown: null
     segments: []
-  - slug: ondato
-    price_item: Age verification
-    name: Ondato
-    award: null
-    tagline: 'Facial age estimation without a document, document checks and a reusable age result, with KJM approval stated.'
-    coverage: '192 countries for document checks'
-    pros:
-    - 'Checks age from a selfie with no document upload'
-    - 'KJM-approved age verification and IEEE 2089.1 age estimation, per Ondato'
-    - 'Age verification priced from €0.01 on its pricing page'
-    cons:
-    - 'Approvals are shown without a certifier or certificate number'
-    - 'No liveness lab letter in Ondatos own name; its liveness comes from an unnamed supplier'
-    - 'Volume tiers behind its price ranges are not published'
-    legacy_price_shown: 'From €0.01'
-    segments: []
-  - slug: incode
-    name: Incode
-    award: Best on-device age estimation
-    tagline: On-device face age estimation, backed by passive liveness tested by iBeta to Level 3.
+  - slug: sumsub
+    name: Sumsub
+    award: Best All-in-One Platform
+    tagline: Document checks, selfie age estimation and database checks in one platform, with published per-verification pricing.
     coverage: Global
-    size: Mid-market to Enterprise
+    size: SMB to Enterprise
     pros:
-    - Age and liveness models run on the device
-    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 3
-    - Non-document and digital ID (mDL, eID, wallet) verification paths
+    - Offers document, selfie age estimation and non-document database checks from one account
+    - Lists KJM approval for the German market on its age verification page
+    - Publishes per-verification pricing
     cons:
-    - The ACCS register lists Incode but shows no certified scope or dates
-    - Enterprise-oriented, so pricier for smaller teams
-    - No public pricing
-    legacy_price_shown: Custom pricing
+    - Its 99.8% age estimation accuracy figure is a vendor claim, not an independent test
+    - A full KYC platform can be more than a simple age gate needs
+    - Email and phone based age checks are not listed on its age verification page
+    legacy_price_shown: From $1.35/verification
     legacy_rating_shown: null
     segments: []
-  - slug: idenfy
-    name: iDenfy
-    award: Best pay-per-approval pricing
-    tagline: Document and selfie age checks, with an option to pay only for approved verifications.
+  - slug: kycaid
+    name: KYCAID
+    award: null
+    tagline: Selfie age estimation with liveness that sends users near your threshold to a document or government database check.
     coverage: Global
+    size: SMB to Mid-market
+    pros:
+    - Facial age estimation with passive or active liveness, without a document or a name
+    - Government database age checks in nine countries, including Brazil, Mexico, India and the US
+    - Published entry price of €0.75 per verification
+    cons:
+    - Names no age assurance certification or regulator approval
+    - Its age page does not say what the client receives or how long images are kept
+    - No published accuracy figures for its age estimation
+    legacy_price_shown: From €0.50/check
+    legacy_rating_shown: null
+    segments: []
+  - slug: didit
+    name: Didit
+    award: null
+    tagline: Selfie age estimation for $0.10 a check on every plan, with liveness included and an ID check for borderline ages.
+    coverage: Global, 220+ countries
     size: null
     pros:
-    - Document and selfie verification with liveness
-    - Option to pay only for approved verifications (add-on, +$0.50 per check)
-    - In-house manual review, with 24/7 coverage as an add-on
+    - $0.10 per age estimation on every plan, with liveness included
+    - The client sets a borderline band; users inside it show an ID, charged at $0.15 a document
+    - iBeta ISO/IEC 30107-3 Level 1 and Level 2 liveness letters, confirmed
     cons:
-    - $135 monthly minimum on the Basic plan ($325 on Premium)
-    - Names no regulator approval for age assurance
-    - Age-specific pricing is not published separately
-    legacy_price_shown: $1.35/verification
-    legacy_rating_shown: null
+    - No age assurance certificate or NIST age estimation results under its name
+    - 'Only two age check methods: selfie estimation and ID documents'
+    - Founded in 2023, a shorter track record than most ranked providers
+    segments: []
+  - slug: socure
+    name: Socure
+    award: null
+    tagline: Age assurance that checks entered details against its identity graph first and escalates to documents when needed.
+    coverage: Global, document checks in 190 countries
+    size: null
+    pros:
+    - Passive data age checks on its identity network graph, with no document
+    - Escalates age estimation into document checks or guardian flows
+    - Facial, ID, mobile, digital ID and email age checks on one platform
+    cons:
+    - No age assurance certificate or NIST age estimation results under its name
+    - Its age page does not say what the client receives or how long data is kept
+    - Age check prices are not published separately
     segments: []
 nigeria:
   title: Best KYC & AML Providers for Nigeria in 2026
