@@ -237,7 +237,41 @@ export function livenessTools(c, q) {
   };
 }
 
+// Age verification ranking (proposal 2026-12-10, docs/scoring-age-verification.md). Methods from the age_* keys, green only
+// for an age assurance certificate or KJM assessment we opened. Fit flags for the fit filter; no shortlist yet.
+const AGE_METHODS = [["age_facial_estimation", "Face estimation"], ["age_document", "Photo ID"], ["age_open_banking", "Open banking"],
+  ["age_mobile_operator", "Mobile operator"], ["age_credit_card", "Credit card"], ["age_digital_id", "Digital ID"], ["age_email_estimation", "Email estimation"]];
+const AGE_NO_FACE = ["age_open_banking", "age_mobile_operator", "age_credit_card", "age_email_estimation"];
+const AGE_CERT = /27566|ACCS|PAS ?1296/;
+const ageMethods = (q) => AGE_METHODS.filter(([k]) => q?.capabilities?.[k]?.status === "yes").map(([, l]) => l);
+const ageCert = (q) => {
+  const c = certs(q).filter((x) => AGE_CERT.test(x.name));
+  return c.find((x) => x.status === "confirmed") ? "confirmed" : c.length ? "vendor" : "";
+};
+export function ageTop3(q) {
+  const m = ageMethods(q), cert = ageCert(q);
+  return { cols: [
+    { label: "Age checks offered", icon: "id-card", ok: "", text: m.length ? `${m.length} of 7: ${m.join(", ")}` : "None stated" },
+    { label: "Age assurance certificate", icon: "certificate", ok: cert === "confirmed" ? "Confirmed" : "", text: cert === "vendor" ? "Vendor-stated only" : cert ? "" : "None found" },
+  ] };
+}
+export function ageChips(q) {
+  if (!q) return [];
+  const out = [], cert = ageCert(q);
+  if (cert) out.push({ label: cert === "confirmed" ? "Age assurance certificate" : "Age certificate (vendor-stated)", ok: cert === "confirmed", icon: "certificate" });
+  const kjmOk = certs(q).some((c) => /KJM/.test(c.name) && c.status === "confirmed");
+  if (certs(q).some((c) => /KJM/.test(c.name))) out.push({ label: kjmOk ? "KJM approval (Germany)" : "KJM approval (vendor-stated)", ok: kjmOk, icon: "shield-check" });
+  for (const l of ageMethods(q)) out.push({ label: l, ok: false });
+  return out.slice(0, 5);
+}
+export function ageTools(q) {
+  const c = q?.capabilities || {}, yes = (k) => c[k]?.status === "yes";
+  // Device and over/under filters wait for age_on_device and age_signal_only (Age Verification 1.0 data pass).
+  return { fit: { noface: AGE_NO_FACE.some((k) => yes(k)), reuse: yes("age_reusable") } };
+}
+
 export function v2Evidence(c, q, fit) {
+  if (c.evidence === "age") return { ...ageTop3(q), chips: ageChips(q), tools: ageTools(q) };
   if (c.evidence === "liveness") return { ...livenessTop3(q), chips: livenessChips(q), tools: livenessTools(c, q) };
   if (c.evidence === "aml") return { ...amlTop3(q), chips: amlChips(q) };
   if (c.evidence === "fraud") return { ...fraudTop3(q), chips: fraudChips(q) };
