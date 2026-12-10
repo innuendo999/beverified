@@ -219,6 +219,67 @@ capabilities:
     note: liveness sold as a standalone check; also in the Regula IDV Platform
     source: 24
     checked: '2026-12'
+  age_database:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 25
+    checked: '2026-12-10'
+  age_step_up:
+    status: 'yes'
+    note: start with age estimation; near the threshold ask for an ID scan
+    source: 25
+    checked: '2026-12-10'
+  age_liveness:
+    status: 'partial'
+    note: liveness stated for the ID and biometrics route; not stated for the estimation step
+    source: 25
+    checked: '2026-12-10'
+  age_challenge_age:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 25
+    checked: '2026-12-10'
+  age_signal_only:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 25
+    checked: '2026-12-10'
+  age_image_retention:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 25
+    checked: '2026-12-10'
+  age_on_device:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 25
+    checked: '2026-12-10'
+  age_appeal:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 25
+    checked: '2026-12-10'
+  age_double_blind:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 25
+    checked: '2026-12-10'
+  age_price:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 25
+    checked: '2026-12-10'
+  age_facial_estimation:
+    status: 'yes'
+    note: selfie age estimation, no document required
+    source: 25
+    checked: '2026-12-10'
+    run_by: own
+  age_document:
+    status: 'yes'
+    note: ID scanning with biometrics, liveness and document authenticity checks
+    source: 25
+    checked: '2026-12-10'
 integration:
   checked: '2026-11'
   docs_public:
@@ -298,6 +359,11 @@ certifications:
   what: Environmental management
   status: vendor_stated
   source: 4
+- name: NIST FATE age estimation (NISTIR 8525)
+  program: other
+  what: 'Age estimation results listed under the developer name Regula in the FATE AEV report, checked 10 Dec 2026'
+  status: confirmed
+  source: 26
 user_ratings:
 - platform: G2
   rating: 4.8
@@ -438,6 +504,14 @@ sources:
 - title: Face Liveness Detection Technology by Regula
   publisher: Regula
   url: https://regulaforensics.com/liveness-detection/
+  accessed: '2026-12'
+- title: Age verification solution
+  publisher: Regula
+  url: https://regulaforensics.com/solutions/use-cases/age-verification/
+  accessed: '2026-12'
+- title: FATE Age Estimation and Verification report (developer names)
+  publisher: NIST
+  url: https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf
   accessed: '2026-12'
 entity:
   wikidata: null

@@ -463,6 +463,64 @@ capabilities:
     note: Security and Compliance center
     source: 34
     checked: '2026-12-10'
+  age_database:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 39
+    checked: '2026-12-10'
+  age_step_up:
+    status: 'yes'
+    note: estimate inside the band or low confidence routes to an ID check
+    source: 39
+    checked: '2026-12-10'
+  age_liveness:
+    status: 'yes'
+    note: liveness included with every estimate
+    source: 39
+    checked: '2026-12-10'
+  age_challenge_age:
+    status: 'yes'
+    note: the client sets the borderline band in an adaptive age verification workflow
+    source: 39
+    checked: '2026-12-10'
+  age_signal_only:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 39
+    checked: '2026-12-10'
+  age_image_retention:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 39
+    checked: '2026-12-10'
+  age_on_device:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 39
+    checked: '2026-12-10'
+  age_appeal:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 39
+    checked: '2026-12-10'
+  age_double_blind:
+    status: 'not_disclosed'
+    note: not stated on the vendor's age pages
+    source: 39
+    checked: '2026-12-10'
+  age_price:
+    status: 'yes'
+    note: USD 0.10 per age estimation on every plan; ID fallback USD 0.15 per document
+    source: 39
+    checked: '2026-12-10'
+    per_check: 0.1
+    currency: USD
+    volume: any
+  age_document:
+    status: 'yes'
+    note: ID check when the estimate falls in the borderline band
+    source: 39
+    checked: '2026-12-10'
 integration:
   checked: '2026-11'
   docs_public:
@@ -755,6 +813,10 @@ sources:
 - title: Questionnaires
   publisher: Didit Docs
   url: https://docs.didit.me/core-technology/questionnaires/overview
+  accessed: '2026-12'
+- title: Age estimation
+  publisher: Didit
+  url: https://didit.me/products/age-estimation/
   accessed: '2026-12'
 entity:
   wikidata: null
