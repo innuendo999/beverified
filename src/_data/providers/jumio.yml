@@ -346,6 +346,12 @@ capabilities:
     source: 33
     checked: '2026-12-10'
     url: https://www.jumio.com/industries/gaming/
+  db_verification:
+    status: 'yes'
+    note: product page lists UK Electoral Roll, Brazil CPF and Receita Federal, US DMV driver's licence check and Netherlands Kadaster
+    source: 34
+    checked: '2026-12-10'
+    markets: ['{''market'': ''GB'', ''data_source'': ''electoral roll''}', '{''market'': ''BR'', ''data_source'': ''Receita Federal CPF''}', '{''market'': ''US'', ''data_source'': "state DMV driver''s licence records"}', '{''market'': ''NL'', ''data_source'': ''Kadaster (land registry)''}']
 integration:
   checked: '2026-11'
   docs_public:
@@ -596,6 +602,10 @@ sources:
 - title: Gambling or iGaming page
   publisher: jumio
   url: https://www.jumio.com/industries/gaming/
+  accessed: '2026-12'
+- title: Government database checks
+  publisher: Jumio
+  url: https://www.jumio.com/products/government-database-checks/
   accessed: '2026-12'
 entity:
   wikidata: null
