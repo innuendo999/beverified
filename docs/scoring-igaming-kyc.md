@@ -1,0 +1,167 @@
+# iGaming KYC scoring methodology, iGaming KYC 1.0 (draft v1, 2026-12-10)
+
+Status: **draft for the owner's approval** (buyer profile, eligibility, criteria, weights, URL and H1). Nothing is published or scored. Same order as Crypto KYC 1.0 and Age Verification 1.0: this spec, then the methodology section with a date, then data, then scores, then the new ranking page.
+
+The owner approved a separate iGaming KYC ranking on 10 Dec 2026, after the Age Verification review showed that gambling buyers need checks that neither the Identity Verification nor the Age rubric scores. The draft was reviewed against its own weak spots before it was sent (section 10); the answers are already in the criteria.
+
+## 1. Why a separate ranking (live SERP, AI Mode and Ahrefs, 10 Dec 2026)
+
+Owner's Chrome, Google US `pws=0`, AI Mode `peek_pws=0`; full log in `claude/beverified-semantics.md`.
+- **Demand is small but commercial.** Ahrefs US, matching terms for "kyc gambling": 64 keywords, 1.1K US and 1.9K global a month, about a third of it players looking for "no KYC" casinos. Operator terms: online gambling kyc 200 (KD 27), kyc gambling 200 (KD 25), gambling kyc 150 (KD 31), igaming kyc 90, gambling aml kyc software 60, kyc for igaming 20, igaming kyc providers 10.
+- **Google "kyc gambling"**: no AI Overview; operator guides from vendors (Sumsub, IDnow, Persona, Smile ID, Alessa), GLI's glossary, player pages. No independent ranking.
+- **AI Mode, "best kyc provider for an online casino or sportsbook"**: Sumsub, Veriff, Jumio, Socure, Plaid, IDnow. Its buyer checklist: database (2+2) matching before a document upload; bonus abuse and multi-accounting defence; licence-market coverage including US self-exclusion lists; source of funds and step-up at deposit or withdrawal thresholds; PAM integrations (SOFTSWISS, EveryMatrix, Delasport). Its sources are vendor lists (Workanova, Track360, KYCAID).
+
+What this means: a buyer checklist exists, AI answers take it from vendor listicles, and no independent page scores it.
+
+## 2. Buyer profile (ICP)
+
+**Firm:** a licensed online casino, sportsbook or poker operator (B2C) that onboards players remotely. **Markets we track:** Great Britain (UKGC), Germany (GGL), Netherlands (KSA), Ontario (AGCO), US states (New Jersey as the reference), Brazil (SPA/MF). Other markets have the same jobs; the score does not change by market except where a criterion names one.
+
+**Size:** from a new licensee with a few thousand registrations a month to a multi-brand group with hundreds of thousands; registrations spike on big sporting events, so price at volume and review capacity matter.
+
+**Buying group:** MLRO and compliance (will the regulator accept our checks, and our source of funds controls?), fraud and risk (bonus abuse, multi-accounting), product and CRM (how many depositing players finish registration?), safer gambling team (self-exclusion, financial risk), engineering and the PAM provider (one connector or a custom build?).
+
+Not the ICP: B2B game suppliers and platform providers (they do not onboard players); land-based casinos; sweepstakes and social casinos in the US (different rules); geolocation (a separate vendor category: GeoComply and others; named on the page, not scored).
+
+## 3. Jobs to be done and the evidence behind them
+
+Obligations come from licence conditions, law and enforcement. A vendor difference needs evidence that the failure or the threat sits at the vendor's layer. The UKGC fines below are against operators for their own controls (source of funds, customer interaction); they show what the buyer must do, not which vendor is better, and do not set weights.
+
+| # | Job | Obligation | Where vendors differ | Criterion |
+|---|---|---|---|---|
+| 1 | Verify identity and age before the first deposit or bet, without losing good players | UKGC Licence Condition 17: name, address and date of birth verified before the customer gambles; age verified before deposit, since 7 May 2019. New Jersey N.J.A.C. 13:69O-1.3: verified date of birth and full or last four digits of the SSN, method and date recorded. Brazil SPA/MF: CPF and facial recognition at registration, re-authentication with facial recognition for password recovery and unlocking. Germany GlüStV 2021: identification of every player | Database (eIDV) routes per market, document and liveness as fallback, NFC and eID in Germany, a confirmed PAD lab letter for the face step | **Player verification routes** 25% |
+| 2 | Stop bonus abuse, multi-accounting and account farms | Licensing terms on one account per person; AML duty to know the real player | LexisNexis Risk Solutions survey of 993 North American gaming decision makers (5 Mar 2026): bonus abuse is the most cited threat (78%), account creation and withdrawal hold about 60% of fraud exposure. Sumsub (vendor, 2026): bonus abuse 63.8% of iGaming fraud. Shufti (vendor, H1 2026): 38.07% of fraud linked to multi-account activity, 22.73% of VPN and proxy cases aimed at restricted markets. Vendors differ in 1:N face search, device linking, document reuse checks and VPN detection | **Bonus abuse and multi-accounting** 25% |
+| 3 | Screen players and get source of funds evidence when spend rises | UKGC LC 12.1.1 and SRCP 3.4.3; MLR 2017; EU AMLD; FinCEN rules for casinos. UKGC actions: Entain £17M (customer deposited £742,000 in 14 months without proper SoF checks); Platinum Gaming £10M; QuinnBet £609,104 (over-reliance on source of wealth rather than source of funds); Casumo £6M (payslips not corroborated with bank statements) | Sanctions and PEP screening with ongoing monitoring, SoF document collection and parsing, open banking statements, risk rules that trigger step-up at thresholds | **AML, source of funds and step-up** 15% |
+| 4 | Check self-exclusion registers and financial risk | GAMSTOP (UK), OASIS (Germany, checked at every login), CRUKS (NL), Spelpaus (SE), ROFUS (DK), SIGAP self-exclusion (Brazil), state lists (New Jersey matches SSN or last four and date of birth); UKGC financial risk checks | Built-in connectors to national registers; credit-reference or open banking data for financial risk. Many operators run register checks in their PAM, so this weighs less | **Self-exclusion and financial risk** 10% |
+| 5 | Integrate with the PAM, handle event-day spikes and re-checks | none specific (operational) | Published PAM connectors, SDKs, sandbox, manual review with stated hours, re-verification at login or withdrawal | **Integration and operations** 10% |
+| 6 | Keep cost per depositing player low | none (commercial) | Published per-check prices and minimums; AI Mode asks buyers to compare cost per approved user | **Pricing at volume** 10% |
+| 7 | Protect players' ID documents | GDPR, UK GDPR; Brazil requires ISO 27001 infrastructure for licensees | Confirmed ISO/IEC 27001 or SOC 2 Type 2, retention controls, data residency, a security incident in the last 24 months | **Data protection** 5% |
+
+Kept out of the score:
+- **iGaming customer logos and "trusted by" counts.** Marketing; may appear as a vendor-stated fact on the card.
+- **Pass rates, approval uplift, fraud-stopped figures** (including the vendor figures in job 2, which explain the job but never score a vendor).
+- **"Licensed in 30 jurisdictions" claims.** Licences belong to operators; a KYC vendor is at most a registered supplier.
+- **Geolocation.** Required by US states and others, sold by other vendors; the page names it in the buyer checklist.
+
+## 4. Ranking eligibility
+
+1. A published BeVerified review on the current scoring version.
+2. The vendor offers its product for gambling on its own site (an iGaming or gambling page, docs or case study), not only a generic KYC page.
+3. Document verification with liveness, plus at least one database verification route in a tracked market, both generally available.
+
+A provider that fails is left out, not scored low. No "Not in this ranking" block (owner rule, 10 Dec 2026).
+
+## 5. Rules for every criterion
+
+- Evidence: product pages, docs and datasheets on the vendor's own site, its trust centre, PAM marketplaces, registers and lab letters. Pages behind a login or a contact form don't count. A feature we can't find earns no points.
+- `add_on` and partner features count half, a partner by name only when the vendor names it.
+- Certificates and lab letters count in full only when we opened them (`confirmed`, or `seen_under_nda`).
+- Every sub-score is 1 + points, capped at 5, weighted, rounded to one decimal for display; ties go to the unrounded score, then the bonus abuse criterion, then the old order.
+
+## 6. Criteria and weights
+
+| Criterion | Weight |
+|---|---|
+| Player verification routes | 25% |
+| Bonus abuse and multi-accounting | 25% |
+| AML, source of funds and step-up | 15% |
+| Self-exclusion and financial risk | 10% |
+| Integration and operations | 10% |
+| Pricing at volume | 10% |
+| Data protection | 5% |
+
+### 6.1 Player verification routes (25%)
+
+Database verification in each tracked market (`db_verification{ markets[] }`: GB, US, DE, NL, CA, BR) +0.5 each, cap 2.5. Document and liveness with a confirmed PAD lab letter at Level 2 or higher +1 (no letter: +0.5). NFC chip reading or a German eID route (`nfc`, `eid`) +0.5. Database first, document only on a miss, in one configured flow (`db_first_fallback`) +0.5.
+
+### 6.2 Bonus abuse and multi-accounting (25%)
+
+1:N face search across the operator's players (`face_search`) +1.5; device fingerprinting or linking (`device_intelligence`) +1; document reuse across accounts (`doc_reuse`) +0.5; VPN and proxy detection (`vpn_detection`) +0.5; email and phone risk signals (`digital_footprint`) +0.5. No credit for a vendor's abuse statistics.
+
+### 6.3 AML, source of funds and step-up (15%)
+
+Sanctions and PEP screening (`sanctions_pep`) +1, ongoing monitoring of the player base (`ongoing_monitoring`) +0.5; source of funds collection (`source_of_funds`) +1, with document parsing or open banking statements +0.5 more; risk rules or scores that trigger step-up at deposit or withdrawal thresholds (`risk_scoring`, `reverification`) +1.
+
+### 6.4 Self-exclusion and financial risk (10%)
+
+Each national self-exclusion register the vendor checks itself (`self_exclusion{ registers[] }`: GAMSTOP, OASIS, CRUKS, Spelpaus, ROFUS, SIGAP, a US state list) +0.75, cap 3; financial risk or affordability data from a credit reference agency or open banking (`financial_risk`) +1.
+
+### 6.5 Integration and operations (10%)
+
+Each published PAM connector (`pam_connectors[]`, on the vendor's page or the PAM's marketplace) +0.5, cap 1.5; self-serve sandbox +1; SDKs for web, iOS and Android +0.5; manual review with published hours or turnaround (`manual_review`) +1.
+
+### 6.6 Pricing at volume (10%)
+
+Budget KYC bands on the cheapest `budget{}` option at 10,000 and 100,000 checks a month. Without `budget{}` the v3.1 pricing score, capped at 2.
+
+### 6.7 Data protection (5%)
+
+Confirmed ISO/IEC 27001 or SOC 2 Type 2 +1.5; retention controls +1; data residency choice +0.5; public subprocessor list +0.5; a counted incident in `incidents.yml` in the last 24 months costs 1.
+
+## 7. Expected effect (no data yet, direction only)
+
+- Moves up: vendors with database routes in several tracked markets, face search and device linking, and published PAM connectors.
+- Moves down: document-only vendors and vendors without gambling-specific evidence (they fail rule 2 or 3).
+- The ranking will share names with Identity Verification; the difference comes from database routes, abuse controls, self-exclusion and PAM fit.
+
+## 8. What the score cannot measure
+
+Approval rates in your markets, how many abusers get through, how a regulator judges your source of funds process, and event-day latency. The page carries a plain line next to the table and a "What to ask before you sign" list: database hit rates per market on your own traffic, whether face search runs across all your brands, which registers the vendor checks and how often, how the vendor plugs into your PAM, cost per depositing player in a pilot.
+
+## 9. New data fields
+
+- `capabilities.db_verification{ status, markets[]: GB | US | DE | NL | CA | BR | other, source, checked }`.
+- `capabilities.self_exclusion{ status, registers[]: gamstop | oasis | cruks | spelpaus | rofus | sigap | us_state, source, checked }`.
+- `capabilities.financial_risk`, `capabilities.db_first_fallback`, `capabilities.digital_footprint`: same shape as other capabilities.
+- `integration.pam_connectors[]`: names of PAM platforms with a published connector, each with a source.
+- Reused: `face_search`, `device_intelligence`, `doc_reuse`, `vpn_detection`, `sanctions_pep`, `ongoing_monitoring`, `source_of_funds`, `risk_scoring`, `reverification`, `manual_review`, `nfc`, `eid`, `retention_controls`, `data_residency`, `subprocessors`, PAD certificates, `budget{}`, `integration.sandbox`, `integration.sdk_*`.
+- `category_scores.igaming-kyc{ score, unrounded, breakdown[], methodology: igaming-kyc-1.0, scored }`, written by `scripts/rescore-igaming.mjs --write`.
+- New category file `src/_data/categories/igaming-kyc.yml` with `score_source: category`, `score_label: iGaming KYC score`, `rubric: rubricIGaming`, `methodology_label: iGaming KYC 1.0`, `methodology_anchor: '#igaming-kyc'`, layout v2.
+
+**Candidate pool (rules 2 and 3 first):** reviewed vendors named by AI Mode or with a gambling page: Sumsub, Veriff, Jumio, Socure, IDnow, Persona, Shufti Pro, iDenfy, Ondato, Incode, Onfido (Entrust), GBG, Trulioo, KYCAID, Signicat, ComplyCube, Didit, Veridas, AU10TIX, Prove, SEON (fraud; KYC route to check), Yoti. Not reviewed: Plaid, LexisNexis Risk Solutions, Experian, TransUnion, Smile ID, Xpoint. Launch at 8 scored providers or more, like Payment Fraud.
+
+**Page (owner to approve):** URL `/providers/igaming-kyc/`; H1 and title are the owner's. A starting point from the queries above: "Best KYC Providers for Online Gambling in 2026".
+
+## 10. Self-review of this draft (10 Dec 2026)
+
+| Risk | Answer in this draft |
+|---|---|
+| UKGC fines are about operators' own source of funds checks, not vendors | Used as obligations only; AML 15%, scored on vendor-layer features (collection, parsing, open banking, step-up rules) |
+| Bonus abuse figures come from vendors who sell the fix | Only the LexisNexis survey and the obligation carry the weight; vendor figures explain the job and never score |
+| Market-by-market database routes favour large suites | Capped at five markets (2.5 points); document and liveness still earn points everywhere |
+| Self-exclusion checks often sit in the PAM, not the KYC vendor | 10% only; the page says so |
+| PAM connector lists are marketing | Count only a connector shown on the vendor's own page or the PAM's marketplace |
+| Geolocation is a must in the US but not a KYC feature | Out of scope, named in the buyer checklist |
+| Overlap with Identity Verification and Crypto KYC | Shared parts (liveness, PAD, face search) reuse the same fields; weights differ by job |
+
+## 11. Rollout
+
+1. This file. Owner approves ICP, eligibility, weights, URL and H1.
+2. Methodology page section with criteria, weights, buyer profile and date, changelog, `site.json v3.rubricIGaming`.
+3. Data pass for the pool: rules 2 and 3, then the new fields (`scripts/igaming-data/batch-1.json`), sources opened in the owner's Chrome where needed.
+4. `scripts/rescore-igaming.mjs`, report `reports/rescore-igaming-1.0.csv`, owner review.
+5. New ranking page on layout v2, quick answer, FAQ, link from Identity Verification and Age Verification (humanizer, invisible-characters, pre-publish check). Template changes with screenshots first.
+
+## 12. Open questions for the owner
+
+1. **Weights** as in section 6.
+2. **Tracked markets**: GB, DE, NL, Ontario, US (NJ as reference), BR. Add Italy, Spain or Sweden?
+3. **URL and H1** (section 9).
+4. **Reviews to add before launch**: Plaid and LexisNexis Risk Solutions are named by AI Mode for US sportsbooks; GBG and Trulioo already have reviews.
+
+## Sources
+
+Opened through search results on 10 Dec 2026 (to be opened in full in the data pass):
+1. UKGC, Licence Condition 17.1.1 Customer identity verification. https://www.gamblingcommission.gov.uk/licensees-and-businesses/lccp/condition/17-1-1-customer-identity-verification
+2. UKGC, new age and identity verification rules from 7 May 2019. https://gamblingcommission.gov.uk/news/article/new-age-and-identity-verification-rules-changes-to-the-lccp-from-tuesday-7
+3. UKGC, QuinnBet (Gibraltar) Limited to pay £609,104. https://www.gamblingcommission.gov.uk/news/article/quinnbet-gibraltar-limited-to-pay-gbp609-104-for-regulatory-failures
+4. UKGC, £10m fine for Platinum Gaming Limited. https://www.gamblingcommission.gov.uk/news/article/gbp10m-fine-for-online-operator-platinum-gaming-limited
+5. Gambling Insider, Entain to pay £17m. https://www.gamblinginsider.com/?p=54222
+6. European Gaming, Casumo £6m. https://europeangaming.eu/portal/?p=89347
+7. N.J.A.C. 13:69O-1.3 (Justia). https://regulations.justia.com/states/new-jersey/title-13/chapter-69o/subchapter-1/section-13-69o-1-3 ; 13:69O-1.11 prohibited persons https://regulations.justia.com/states/new-jersey/title-13/chapter-69o/subchapter-1/section-13-69o-1-11
+8. Brazil, Secom, regulations by the Secretariat of Prizes and Betting, Dec 2024 (CPF and facial recognition). https://www.gov.br/secom/en/latest-news/2024/12/regulations-introduced-by-the-secretariat-of-prizes-and-betting-will-place-brazil-in-a-regulated-betting-market-by-2025 ; SPA webinar on centralised self-exclusion (Portaria 1.231). https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/apresentacoes/apresentacao-webnar_autoexclusao-centralizada-19-11-2.pdf
+9. GGL brochure on gambling regulation in Germany (GlüStV 2021, OASIS, LUGAS). https://gluecksspiel-behoerde.de/images/pdf/231101_Broschuere_Gluecksspielregulierung%20in%20Deutschland.pdf
+10. LexisNexis Risk Solutions, Online Gaming Fraud Pulse North America, press release 5 Mar 2026. https://risk.lexisnexis.com/about-us/press-room/press-release/20260305-online-gaming-report
+11. Sumsub, iGaming bonus abuse prevention guide 2026 (vendor). https://sumsub.com/guides-reports/igaming-bonus-abuse-prevention_guide_2026/ ; Shufti, iGaming fraud report H1 2026 (vendor). https://shuftipro.com/resources/whitepapers-reports/igaming-fraud-report/
+
+Live SERP, AI Mode and Ahrefs, owner's Chrome, 10 Dec 2026: see `claude/beverified-semantics.md`.
