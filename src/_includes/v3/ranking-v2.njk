@@ -12,7 +12,7 @@
       <tbody>
       {%- for e in entries %}{% if e.rank <= 3 %}
         <tr{% if e.rank == 1 %} class="is-first"{% endif %}>
-          <th scope="row"><span class="r2-prov"><span class="r2-num">{{ e.rank | pad2 }}</span>{% if e.q and e.q.logo.wordmark %}<img class="wordmark wordmark--sm h-18 maxw-80" src="{{ e.q.logo.wordmark }}" alt="">{% endif %}<span{% if rankingTools and e.q and e.q.logo.wordmark %} class="visually-hidden"{% endif %}>{{ e.r.name }}</span></span></th>
+          <th scope="row"><span class="r2-prov"><span class="r2-num">{{ e.rank | pad2 }}</span>{% if e.q and e.q.logo.wordmark %}<img class="wordmark wordmark--sm h-18 maxw-80" src="{{ e.q.logo.wordmark }}" alt="">{% endif %}<span{% if rankingTools.compare and e.q and e.q.logo.wordmark %} class="visually-hidden"{% endif %}>{{ e.r.name }}</span></span></th>
           <td data-label="{{ c.score_label or 'Score' }}" class="num"><strong>{{ e.score | score1 }}</strong> <span class="c-muted">/ 5</span></td>
           {%- for col in e.v2.cols %}
           <td data-label="{{ col.label }}">{% if col.ok %}<span class="r2-ok"><span aria-hidden="true">✓</span> {{ col.ok }}</span>{% endif %}{% if col.ok and col.text %} <span class="c-muted" aria-hidden="true">·</span> {% endif %}{{ col.text }}</td>
@@ -72,11 +72,11 @@
   {%- endif %}
   <ol class="r2-rows list-none p-0">
   {%- for e in entries %}
-    <li id="rank-{{ e.rank }}" class="card r2-row{% if e.rank == 1 %} r2-row--top{% endif %}"{% if e.v2.tools %} data-r2-rank="{{ e.rank }}" {% for k, v in e.v2.tools.fit %} data-r2-{{ k }}="{{ 1 if v else 0 }}"{% endfor %}{% endif %}>
+    <li id="rank-{{ e.rank }}" class="card r2-row{% if e.rank == 1 %} r2-row--top{% endif %}"{% if e.v2.tools %} data-r2-rank="{{ e.rank }}"{% for k, v in e.v2.tools.fit %} data-r2-{{ k }}="{{ 1 if v else 0 }}"{% endfor %}{% endif %}>
       <span class="r2-row__num">{{ e.rank | pad2 }}</span>
       <span class="r2-row__brand">{% if e.q and e.q.logo.wordmark %}<img class="wordmark r2-row__logo" src="{{ e.q.logo.wordmark }}" alt="">{% else %}<span class="r2-row__wm" aria-hidden="true">{{ e.r.name }}</span>{% endif %}</span>
       <div class="r2-row__main">
-        <div class="r2-row__title"><h3{% if rankingTools and e.q and e.q.logo.wordmark %} class="visually-hidden"{% endif %}>{{ e.r.name }}</h3>{% if e.v2.tools and e.v2.tools.range %}<span class="r2-range">{% if e.v2.tools.range.lo == e.v2.tools.range.hi %}Rank holds at #{{ e.rank }}{% else %}Could rank #{{ e.v2.tools.range.lo }} to #{{ e.v2.tools.range.hi }}{% endif %}</span>{% endif %}{% if e.r.award %}{% if e.rank == 1 %}<a class="r2-award fs-12" href="/about/#awards">{% icon "award" %}{{ e.r.award }}</a>{% else %}<span class="pill fs-12">{{ e.r.award }}</span>{% endif %}{% endif %}</div>
+        <div class="r2-row__title"><h3{% if rankingTools.compare and e.q and e.q.logo.wordmark %} class="visually-hidden"{% endif %}>{{ e.r.name }}</h3>{% if e.v2.tools and e.v2.tools.range %}<span class="r2-range">{% if e.v2.tools.range.lo == e.v2.tools.range.hi %}Rank holds at #{{ e.rank }}{% else %}Could rank #{{ e.v2.tools.range.lo }} to #{{ e.v2.tools.range.hi }}{% endif %}</span>{% endif %}{% if e.r.award %}{% if e.rank == 1 %}<a class="r2-award fs-12" href="/about/#awards">{% icon "award" %}{{ e.r.award }}</a>{% else %}<span class="pill fs-12">{{ e.r.award }}</span>{% endif %}{% endif %}</div>
         {%- if e.r.tagline %}<p>{{ e.r.tagline }}</p>{% endif %}
       </div>
       <div class="r2-row__score">

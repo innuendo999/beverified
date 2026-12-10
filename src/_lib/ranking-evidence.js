@@ -259,14 +259,15 @@ export function ageChips(q) {
   if (!q) return [];
   const out = [], cert = ageCert(q);
   if (cert) out.push({ label: cert === "confirmed" ? "Age assurance certificate" : "Age certificate (vendor-stated)", ok: cert === "confirmed", icon: "certificate" });
-  if (certs(q).some((c) => /KJM/.test(c.name))) out.push({ label: "KJM (Germany)", ok: certs(q).some((c) => /KJM/.test(c.name) && c.status === "confirmed"), icon: "shield-check" });
+  const kjmOk = certs(q).some((c) => /KJM/.test(c.name) && c.status === "confirmed");
+  if (certs(q).some((c) => /KJM/.test(c.name))) out.push({ label: kjmOk ? "KJM approval (Germany)" : "KJM approval (vendor-stated)", ok: kjmOk, icon: "shield-check" });
   for (const l of ageMethods(q)) out.push({ label: l, ok: false });
   return out.slice(0, 5);
 }
 export function ageTools(q) {
   const c = q?.capabilities || {}, yes = (k) => c[k]?.status === "yes";
-  return { fit: { noface: AGE_NO_FACE.some((k) => ["yes", "add_on"].includes(c[k]?.status)), device: yes("age_on_device"),
-    reuse: yes("age_reusable"), signal: yes("age_signal_only") } };
+  // Device and over/under filters wait for age_on_device and age_signal_only (Age Verification 1.0 data pass).
+  return { fit: { noface: AGE_NO_FACE.some((k) => yes(k)), reuse: yes("age_reusable") } };
 }
 
 export function v2Evidence(c, q, fit) {
