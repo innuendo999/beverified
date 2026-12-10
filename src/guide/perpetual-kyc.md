@@ -118,7 +118,7 @@ Each feed brings noise. Adverse media in particular produces many weak matches. 
 
 Under the hood, pKYC links triggers to the customer risk model. Each trigger type carries a weight or a rule. A confirmed sanctions match might force an immediate freeze and escalation. A minor registry update might change the record with no human involved. Between those extremes sit rules such as "if the risk score rises past a set threshold and the customer has made large transfers in the last 30 days, open a review". The thresholds come from the institution's own risk assessment; there is no industry standard number.
 
-Two habits keep this defensible. Every automated decision should be logged with the input data and the rule that fired, so an examiner can follow it later. And the model should be tested and recalibrated on a schedule, because a trigger set built two years ago will drift as products and customer mix change.
+Two habits keep this defensible. Every automated decision should be logged with the input data and the rule that fired, so an examiner can follow it later. And the model should be tested and recalibrated on a schedule, because a trigger set built two years ago will drift as products and customer mix change. Our guide to [KYC automation for banks](/publications/kyc-automation-for-banks/) covers what EU and US supervisors expect from those automated decisions.
 
 ## Building a pKYC program step by step
 
