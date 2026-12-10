@@ -1,6 +1,6 @@
-# Age verification scoring methodology, Age Verification 1.0 (v2, approved 2026-12-10)
+# Age verification scoring methodology, Age Verification 1.0 (v3, approved 2026-12-10)
 
-Status: **approved by the owner on 10 Dec 2026** (buyer profile, eligibility, criteria and weights of v2). Nothing is published or scored yet. Same order as Crypto KYC 1.0: this spec, then the methodology section on /methodology/ with a date, then data, then scores, then the ranking switch.
+Status: **approved by the owner on 10 Dec 2026** (v2 in the afternoon; v3 weights after the independent review, approved the same evening). Nothing is published or scored yet. Same order as Crypto KYC 1.0: this spec, then the methodology section on /methodology/ with a date, then data, then scores, then the ranking switch.
 
 Applies to the ranking `/providers/age-verification/` (rankings.yml key `age-verification`). The H1 and title stay as they are (owner's).
 
@@ -46,11 +46,11 @@ Obligations come from law, guidance and enforcement. A vendor difference needs e
 
 | # | Job | Obligation | Where vendors differ | Criterion |
 |---|---|---|---|---|
-| 1 | Offer methods the regulators in your markets accept, with a fallback adults will complete | Ofcom HEAA guidance (updated 27 Jun 2025): seven methods capable of being highly effective (open banking, photo-ID matching, facial age estimation, MNO checks, credit card checks, digital identity services, email-based estimation); self-declaration, debit cards or payment methods that do not require the user to be 18, and general contractual restrictions are not. Texas HB 1181 (Civ. Prac. & Rem. Code 129B.003): digital identification, government-issued ID, or a commercially reasonable method that relies on public or private transactional data; in its 7 Mar 2024 opinion the Fifth Circuit listed facial appearance among the available means, while calling it only "allegedly" commercially reasonable (footnote 16). 129B.002(b) also bars keeping identifying information. Arcom standard (9 Oct 2024): self-declaration not enough | Ofcom, Report on the use of age assurance (15 Jul 2026; data Jul to Nov 2025): facial estimation 68% of completed checks on the pornography services analysed, email estimation and MNO checks 12% each, digital ID 2%; one provider removed digital ID after a week because its user flow was long; only five services offered a single method. Vendors differ in how many accepted methods they run themselves and whether they route a user to a second method automatically | **Accepted methods and fallback** 25% |
-| 2 | Stop children getting through with a photo, a mask, a parent's ID or an older-looking face | Ofcom: robustness criterion and a challenge age for estimation. Arcom: facial estimation must include liveness and be set so minors are not accepted as adults. KJM: a five-year buffer (estimated age at least 23 for 18+ content) and a liveness test as a technical requirement | Ofcom 2026 report: about a third of facial estimation services set no challenge age (two pornography services, four of five social media services, several dating services; the most common challenge age was 21, range 20 to 25); liveness was more common (25 of 29 facial estimation services cited it, two of four dating services had none). Ofcom also expects repeat checks after the first gate | **Robustness against circumvention** 20% |
-| 3 | Show a regulator independent evidence that the check works and is fair | Ofcom's four criteria: technical accuracy, robustness, reliability, fairness; regular due diligence on vendors (2026 report). Arcom standard, part 4: sets what an audit by an independent auditor covers (real-world error rates, circumvention, attack risks) and encourages a yearly audit; the 2024 law lets Arcom require one. Ofcom annex A2: services lack evidence of demographic fairness | NIST FATE AEV (ongoing, results updated 30 Nov 2026) reports accuracy per algorithm by age, sex and region; ISO/IEC 27566-1 (Dec 2025), PAS 1296 and ACCS certify providers; KJM assesses concepts for Germany (102 approved systems by Nov 2022, so approval alone separates little); Australia's trial (Aug 2025) tested more than 60 technologies from 48 vendors | **Independent assurance** 20% |
+| 1 | Offer methods the regulators in your markets accept, with a fallback adults will complete | Ofcom HEAA guidance (updated 27 Jun 2025): seven methods capable of being highly effective (open banking, photo-ID matching, facial age estimation, MNO checks, credit card checks, digital identity services, email-based estimation); self-declaration, debit cards or payment methods that do not require the user to be 18, and general contractual restrictions are not. Texas HB 1181 (Civ. Prac. & Rem. Code 129B.003): digital identification, government-issued ID, or a commercially reasonable method that relies on public or private transactional data; in its 7 Mar 2024 opinion the Fifth Circuit listed facial appearance among the available means, while calling it only "allegedly" commercially reasonable (footnote 16). 129B.002(b) also bars keeping identifying information. Arcom standard (9 Oct 2024): self-declaration not enough | Ofcom, Report on the use of age assurance (15 Jul 2026; data Jul to Nov 2025): facial estimation 68% of completed checks on the pornography services analysed, email estimation and MNO checks 12% each, digital ID 2%; one provider removed digital ID after a week because its user flow was long; only five services offered a single method. Vendors differ in how many accepted methods they run themselves and whether they route a user to a second method automatically | **Accepted methods and fallback** 20% |
+| 2 | Stop children getting through with a photo, a mask, a parent's ID or an older-looking face | Ofcom: robustness criterion and a challenge age for estimation. Arcom: facial estimation must include liveness and be set so minors are not accepted as adults. KJM: a five-year buffer (estimated age at least 23 for 18+ content) and a liveness test as a technical requirement | Ofcom 2026 report: about a third of facial estimation services set no challenge age (two pornography services, four of five social media services, several dating services; the most common challenge age was 21, range 20 to 25); liveness was more common (25 of 29 facial estimation services cited it, two of four dating services had none). Ofcom also expects repeat checks after the first gate | **Robustness against circumvention** 25% |
+| 3 | Show a regulator independent evidence that the check works and is fair | Ofcom's four criteria: technical accuracy, robustness, reliability, fairness; regular due diligence on vendors (2026 report). Arcom standard, part 4: sets what an audit by an independent auditor covers (real-world error rates, circumvention, attack risks) and encourages a yearly audit; the 2024 law lets Arcom require one. Ofcom annex A2: services lack evidence of demographic fairness | NIST FATE AEV (ongoing, results updated 30 Nov 2026) reports accuracy per algorithm by age, sex and region; ISO/IEC 27566-1 (Dec 2025), PAS 1296 and ACCS certify providers; KJM assesses concepts for Germany (102 approved systems by Nov 2022, so approval alone separates little); Australia's trial (Aug 2025) tested more than 60 technologies from 48 vendors | **Independent assurance** 25% |
 | 4 | Check age without collecting identity | UK GDPR and the joint Ofcom and ICO statement (25 Mar 2026); Arcom double anonymity; EU blueprint: prove over 18 without sharing other data; some US states forbid keeping the data used for the check | Discord (posted 3 Oct 2025, updated 9 Oct): about 70,000 users may have had government-ID photos exposed through 5CA, a third-party support vendor that handled age appeals. Vendors differ in returning only an over/under result, deleting images at once, estimating on the device and offering a reusable token | **Privacy and data minimisation** 15% |
-| 5 | Keep cost per check low at high volume | none (commercial) | Published per-check age prices; most suites quote only | **Pricing at volume** 10% |
+| 5 | Keep cost per check low at high volume | none (commercial) | Published per-check age prices; most suites quote only | **Pricing at volume** 5% |
 | 6 | Integrate fast, handle appeals, keep evidence for the regulator | Ofcom 2026 report: appeal processes were weak, only six services gave data on upheld appeals | Web plugins and SDKs, sandbox, an appeal or manual review route, logs the platform can export | **Integration, appeals and audit evidence** 10% |
 
 Kept out of the score:
@@ -85,22 +85,22 @@ Current entries against rules 2 and 3, records checked 2026-10 (re-checked in th
 
 | Criterion | Weight |
 |---|---|
-| Accepted methods and fallback | 25% |
-| Robustness against circumvention | 20% |
-| Independent assurance | 20% |
+| Accepted methods and fallback | 20% |
+| Robustness against circumvention | 25% |
+| Independent assurance | 25% |
 | Privacy and data minimisation | 15% |
-| Pricing at volume | 10% |
+| Pricing at volume | 5% |
 | Integration, appeals and audit evidence | 10% |
 
-### 6.1 Accepted methods and fallback (25%)
+### 6.1 Accepted methods and fallback (20%)
 
 Accepted methods: Ofcom's seven (`age_facial_estimation`, `age_document`, `age_open_banking`, `age_mobile_operator`, `age_credit_card`, `age_digital_id`, `age_email_estimation`) plus a database or transactional data check (`age_database`: credit file, public records, bank or telco data), which Texas and other US states accept. Each one run by the vendor +0.75, an add-on or partner method +0.35, capped at 3 points (four methods: the AI Mode checklist asks for a waterfall of two or three). Automatic step-up to a second method when an estimate is close to the threshold or a check fails (`age_step_up`) +1. A reusable result the user can carry to the next visit or site (`age_reusable`) +0.5.
 
-### 6.2 Robustness against circumvention (20%)
+### 6.2 Robustness against circumvention (25%)
 
-Liveness in the age estimation flow (`age_liveness`) +1.5, raised to +2 only when a confirmed iBeta, BixeLab or other accredited PAD letter names the age estimation SDK itself (a letter for the KYC selfie SDK does not count); injection or virtual camera detection (`injection_detection`) +1; a challenge age or buffer the buyer can set (`age_challenge_age`) +1; document forensics on the photo-ID route (`doc_forensics`) +0.5.
+Liveness in the age estimation flow (`age_liveness`) +1, raised to +1.5 only when a confirmed iBeta, BixeLab or other accredited PAD letter names the age estimation SDK itself (a letter for the KYC selfie SDK does not count); injection or virtual camera detection (`injection_detection`) +1; a challenge age or buffer the buyer can set (`age_challenge_age`) +1.5; document forensics on the photo-ID route (`doc_forensics`) +0.5.
 
-### 6.3 Independent assurance (20%)
+### 6.3 Independent assurance (25%)
 
 - A confirmed ISO/IEC 27566-1, PAS 1296 or ACCS age certificate that names the product +2 (vendor-stated +1).
 - Published results in NIST FATE AEV under the vendor's own name in the NIST report PDF +1.5. Presence only: NIST's tables rank differently by age, sex, region and threshold. A vendor that runs another company's estimation engine gets this only when its own docs name that engine and the engine has NIST results (`age_engine{ owner, source }`).
@@ -114,7 +114,7 @@ Liveness in the age estimation flow (`age_liveness`) +1.5, raised to +2 only whe
 
 Returns only an over/under or age-band result to the site (`age_signal_only`) +1; images and documents deleted right after the check, with the period stated (`age_image_retention`, or `retention_controls`) +1; estimation on the user's device (`age_on_device`) +1; a double-blind or zero-knowledge route, or EU blueprint or EUDI wallet support (`age_double_blind`) +0.5; a confirmed ISO/IEC 27001 or SOC 2 Type 2 +0.5.
 
-### 6.5 Pricing at volume (10%)
+### 6.5 Pricing at volume (5%)
 
 Cheapest published per-check price for an age check (`age_price{per_check, currency, source, checked}`) at 10,000 and 100,000 checks a month: up to USD 0.10 → 5, up to 0.25 → 4, up to 0.50 → 3, up to 1.00 → 2, else 1. A published KYC price only (no age price) falls back to the Budget KYC bands, capped at 3. Nothing published: 1. If fewer than four ranked providers publish an age price, the dry-run report shows the spread of this criterion and the owner decides whether to keep its weight.
 
@@ -192,6 +192,16 @@ Completion rates, the real accuracy on your users, how many children get through
 Rollout: (1) this file, owner approves; (2) methodology page section with criteria, weights, buyer profile and date, changelog, `site.json v3.rubricAge`; (3) data pass `scripts/age-data/batch-1.json`, sources opened in the owner's Chrome where needed; (4) `scripts/rescore-age.mjs`, report `reports/rescore-age-1.0.csv`, owner review; (5) one PR with the ranking switch, cards, quick answer and FAQ (humanizer, invisible-characters, pre-publish check), on the layout from PR #376 if approved.
 
 Decided by the owner, 10 Dec 2026: weights as in section 6; fit filter and layout v2 approved (PR #376); a separate iGaming KYC ranking with its own rubric, started the same day (`docs/scoring-igaming-kyc.md`). Gambling buyers go there once it launches, to Identity Verification until then.
+
+## 13. Changes from v2 to v3 (owner approved, 10 Dec 2026)
+
+| v2 | v3 | Why |
+|---|---|---|
+| Methods 25 | 20 | Six vendors already sit at the cap; a buyer needs two or three methods |
+| Robustness 20 | 25 | The gaps Ofcom found in practice are challenge age and liveness |
+| Assurance 20 | 25 | NIST results exist under vendors' own names; fairness evidence is what Ofcom says services lack |
+| Pricing 10 | 5 | Ofcom 2026 report: median cost about £0.06 per check, most at or under £0.10, so nearly every vendor lands in the top band; cost was a secondary factor for services |
+| Liveness +1.5 (+2 with a letter), challenge age +1 | Liveness +1 (+1.5 with a letter), challenge age +1.5 | About a third of facial estimation services set no challenge age; 25 of 29 cited liveness |
 
 ## Sources
 
