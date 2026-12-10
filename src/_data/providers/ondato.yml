@@ -341,9 +341,9 @@ capabilities:
     source: 20
     checked: '2026-12-10'
   age_step_up:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 20
+    status: 'yes'
+    note: requests an ID document when the biometric check is inconclusive
+    source: 22
     checked: '2026-12-10'
   age_liveness:
     status: 'yes'
@@ -351,8 +351,8 @@ capabilities:
     source: 20
     checked: '2026-12-10'
   age_challenge_age:
-    status: 'partial'
-    note: age thresholds configurable by region; no buffer stated
+    status: 'yes'
+    note: age thresholds configurable for different regions
     source: 20
     checked: '2026-12-10'
   age_signal_only:
@@ -381,9 +381,9 @@ capabilities:
     source: 20
     checked: '2026-12-10'
   age_price:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 20
+    status: 'partial'
+    note: EUR 0.30 to 0.01 per verification by volume; the volumes for each price are not published
+    source: 22
     checked: '2026-12-10'
   age_document:
     status: 'yes'
@@ -413,9 +413,14 @@ certifications:
   source: 8
 - name: IEEE 2089.1
   program: other
-  what: Age estimation
-  status: vendor_stated
-  source: 8
+  what: 'IEEE 2089.1-2024 Standard for Online Age Verification, category Age Estimation, two active certificates valid until 11 Feb 2028 and 8 Apr 2028 (ACCS public registry, checked 10 Dec 2026)'
+  status: confirmed
+  source: 21
+- name: ACCS 1:2025 age assurance
+  program: accs
+  what: 'ACCS 1:2025 Technical Requirements for Age Assurance Systems, category Age Assurance, active, valid until 9 Sep 2029 (ACCS public registry, checked 10 Dec 2026)'
+  status: confirmed
+  source: 21
 - name: ISO/IEC 30107-3 Level 1 and 2 (supplier's letters)
   program: pad_other
   level: [1, 2]
@@ -541,6 +546,14 @@ sources:
 - title: Age verification software
   publisher: Ondato
   url: https://ondato.com/age-verification/
+  accessed: '2026-12'
+- title: 'ACCS public registry, Ondato'
+  publisher: Age Check Certification Scheme
+  url: https://accscheme.com/registry/?reg_search=Ondato
+  accessed: '2026-12'
+- title: Age verification pricing
+  publisher: Ondato
+  url: https://ondato.com/age-verification-pricing/
   accessed: '2026-12'
 entity:
   wikidata: null
