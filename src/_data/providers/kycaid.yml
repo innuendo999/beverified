@@ -464,6 +464,74 @@ capabilities:
     note: separate liveness price line and Face SDK; liveness also in the KYC flow
     source: 1
     checked: '2026-12'
+  wallet_screening:
+    status: 'yes'
+    note: crypto address check against blockchain analytics data; provider not named
+    source: 11
+    checked: '2026-12-10'
+    data_source: not_named
+  kyt:
+    status: 'yes'
+    note: transaction verification endpoint; provider not named
+    source: 11
+    checked: '2026-12-10'
+    data_source: not_named
+  wallet_ownership:
+    status: 'not_disclosed'
+    note: no wallet ownership check found
+    source: 25
+    checked: '2026-12-10'
+  travel_rule:
+    status: 'not_disclosed'
+    note: no Travel Rule route on crypto pages
+    source: 25
+    checked: '2026-12-10'
+    route: not_named
+  wallet_risk_profile:
+    status: 'not_disclosed'
+    note: not stated
+    source: 25
+    checked: '2026-12-10'
+  geo_ip:
+    status: 'yes'
+    note: IP address check returns location and threat data
+    source: 27
+    checked: '2026-12-10'
+  vpn_detection:
+    status: 'yes'
+    note: VPN, proxy and Tor blocking (summer 2026 update)
+    source: 21
+    checked: '2026-12-10'
+  location_mismatch:
+    status: 'yes'
+    note: rule to block when IP country does not match the document's issuing country (KYCAID Hub, seen in a Google result; page later 404)
+    source: 27
+    checked: '2026-12-10'
+  face_search:
+    status: 'yes'
+    note: Face Duplicate Matching across users
+    source: 26
+    checked: '2026-12-10'
+  doc_reuse:
+    status: 'not_disclosed'
+    note: not found
+    source: 26
+    checked: '2026-12-10'
+  source_of_funds:
+    status: 'yes'
+    note: Source of Funds check with bank statements and tax returns
+    source: 28
+    checked: '2026-12-10'
+  retention_controls:
+    status: 'yes'
+    note: setting to delete applicant data after completion and callback
+    source: 21
+    checked: '2026-12-10'
+  trust_page:
+    status: 'not_disclosed'
+    note: no trust or security page found
+    source: 25
+    checked: '2026-12-10'
 integration:
   checked: '2026-11'
   docs_public:
@@ -669,6 +737,22 @@ sources:
 - title: Passive & Active Liveness Check API
   publisher: KYCAID
   url: https://kycaid.com/liveness-check/
+  accessed: '2026-12'
+- title: Crypto Compliance Solutions
+  publisher: KYCAID
+  url: https://kycaid.com/crypto-compliance/
+  accessed: '2026-12'
+- title: Duplicate Detection for KYC Compliance
+  publisher: KYCAID
+  url: https://kycaid.com/duplicates/
+  accessed: '2026-12'
+- title: IP address (risks check API)
+  publisher: KYCAID
+  url: https://docs.kycaid.com/risks-check/ip-address
+  accessed: '2026-12'
+- title: Source of Funds (SoF) & Wealth Verification
+  publisher: KYCAID
+  url: https://kycaid.com/source-of-funds-check
   accessed: '2026-12'
 entity:
   wikidata: null

@@ -399,6 +399,70 @@ capabilities:
     note: standalone Passive Liveness API billed per call; liveness also in KYC workflows
     source: 33
     checked: '2026-12'
+  wallet_screening:
+    status: 'yes'
+    note: managed screening or customer's own provider; providers not named on the page
+    source: 34
+    checked: '2026-12-10'
+    data_source: not_named
+  kyt:
+    status: 'yes'
+    note: same screening runs on every crypto transaction in monitoring
+    source: 34
+    checked: '2026-12-10'
+    data_source: not_named
+  wallet_ownership:
+    status: 'yes'
+    note: Satoshi test and hosted wallet ownership widget
+    source: 35
+    checked: '2026-12-10'
+    methods: [test_transfer, other]
+  travel_rule:
+    status: 'yes'
+    note: own Travel Rule messaging (IVMS-101)
+    source: 35
+    checked: '2026-12-10'
+    route: own
+  wallet_risk_profile:
+    status: 'not_disclosed'
+    note: not stated
+    source: 34
+    checked: '2026-12-10'
+  geo_ip:
+    status: 'yes'
+    note: IP geolocation in Device & IP analysis
+    source: 36
+    checked: '2026-12-10'
+  vpn_detection:
+    status: 'yes'
+    note: PRIVATE_NETWORK_DETECTED for VPN, proxy or Tor
+    source: 36
+    checked: '2026-12-10'
+  location_mismatch:
+    status: 'yes'
+    note: COUNTRY_FROM_DOCUMENT_DOES_NOT_MATCH_COUNTRY_FROM_IP
+    source: 36
+    checked: '2026-12-10'
+  doc_reuse:
+    status: 'yes'
+    note: POSSIBLE_DUPLICATED_USER by document number
+    source: 37
+    checked: '2026-12-10'
+  source_of_funds:
+    status: 'yes'
+    note: Source of Funds questionnaire template with document upload
+    source: 38
+    checked: '2026-12-10'
+  retention_controls:
+    status: 'yes'
+    note: retention window set in Business Console, automatic purge
+    source: 30
+    checked: '2026-12-10'
+  trust_page:
+    status: 'yes'
+    note: Security and Compliance center
+    source: 34
+    checked: '2026-12-10'
 integration:
   checked: '2026-11'
   docs_public:
@@ -671,6 +735,26 @@ sources:
 - title: Passive Liveness
   publisher: Didit
   url: https://docs.didit.me/standalone-apis/passive-liveness
+  accessed: '2026-12'
+- title: Wallet Screening API
+  publisher: Didit
+  url: https://didit.me/products/wallet-screening/
+  accessed: '2026-12'
+- title: Crypto Travel Rule, IVMS-101 and wallet screen
+  publisher: Didit
+  url: https://didit.me/solutions/crypto-travel-rule/
+  accessed: '2026-12'
+- title: Device & IP analysis warnings
+  publisher: Didit Docs
+  url: https://docs.didit.me/reference/warnings-ip-analysis
+  accessed: '2026-12'
+- title: ID verification warnings
+  publisher: Didit Docs
+  url: https://docs.didit.me/reference/warnings-id-verification
+  accessed: '2026-12'
+- title: Questionnaires
+  publisher: Didit Docs
+  url: https://docs.didit.me/core-technology/questionnaires/overview
   accessed: '2026-12'
 entity:
   wikidata: null

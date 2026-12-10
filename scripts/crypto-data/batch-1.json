@@ -1,0 +1,938 @@
+{
+ "sumsub": {
+  "sources": [
+   {
+    "title": "About Crypto Monitoring",
+    "publisher": "Sumsub",
+    "url": "https://docs.sumsub.com/docs/crypto-monitoring",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Unhosted wallet verification",
+    "publisher": "Sumsub",
+    "url": "https://docs.sumsub.com/docs/unhosted-wallet-verification",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Advanced IP check",
+    "publisher": "Sumsub",
+    "url": "https://docs.sumsub.com/docs/advanced-ip-check",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "User verification check results (duplicates)",
+    "publisher": "Sumsub",
+    "url": "https://docs.sumsub.com/docs/user-verification-check-results",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Reusable KYC Share (questionnaire source of funds documents)",
+    "publisher": "Sumsub",
+    "url": "https://docs.sumsub.com/docs/reusable-kyc-share",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Crypto KYC & Identity Verification Platform",
+    "publisher": "Sumsub",
+    "url": "https://sumsub.com/crypto/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "wallet_screening": {
+    "status": "yes",
+    "note": "counterparty and applicant wallet screening through a configured provider",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "data_source": "Chainalysis, Elliptic, Crystal, TRM Labs, Merkle Science, Nominis, CipherOwl"
+   },
+   "kyt": {
+    "status": "yes",
+    "note": "transaction screening with tx hash, rule bundles hold or reject",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "data_source": "Chainalysis, Elliptic, Crystal, TRM Labs, Merkle Science, Nominis, CipherOwl"
+   },
+   "wallet_ownership": {
+    "status": "yes",
+    "note": "unhosted wallet verification by signature or microtransaction (Satoshi test); screenshots accepted",
+    "source": "@2",
+    "checked": "2026-12-10",
+    "methods": [
+     "signed_message",
+     "test_transfer",
+     "other"
+    ]
+   },
+   "travel_rule": {
+    "status": "yes",
+    "note": "own Travel Rule product, integrated with Crypto Monitoring",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "route": "own"
+   },
+   "wallet_risk_profile": {
+    "status": "yes",
+    "note": "applicant's own wallet screened through Payment Method Check Advanced",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "geo_ip": {
+    "status": "yes",
+    "note": "Advanced IP check: location, ASN, risk level",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "vpn_detection": {
+    "status": "yes",
+    "note": "VPN, proxy and Tor flags in the IP check",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "location_mismatch": {
+    "status": "yes",
+    "note": "ID document country vs IP country and address country vs IP country",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "face_search": {
+    "status": "yes",
+    "note": "duplicate detection across the user base incl. facial features",
+    "source": "@4",
+    "checked": "2026-12-10"
+   },
+   "doc_reuse": {
+    "status": "yes",
+    "note": "duplicates by same ID documents",
+    "source": "@4",
+    "checked": "2026-12-10"
+   },
+   "source_of_funds": {
+    "status": "yes",
+    "note": "questionnaire with source of funds documents",
+    "source": "@5",
+    "checked": "2026-12-10"
+   },
+   "retention_controls": {
+    "status": "not_disclosed",
+    "note": "no client-set retention found in docs on 10 Dec 2026",
+    "source": "@6",
+    "checked": "2026-12-10"
+   },
+   "trust_page": {
+    "status": "yes",
+    "note": "Sumsub Trust Center linked from the site",
+    "source": "@6",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "kycaid": {
+  "sources": [
+   {
+    "title": "Crypto (risks check API)",
+    "publisher": "KYCAID",
+    "url": "https://docs.kycaid.com/risks-check/crypto",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Crypto Compliance Solutions",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/crypto-compliance/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYCAID Summer 2026 Updates",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/blog/product-updates-summer-2026/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Duplicate Detection for KYC Compliance",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/duplicates/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "IP address (risks check API)",
+    "publisher": "KYCAID",
+    "url": "https://docs.kycaid.com/risks-check/ip-address",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Source of Funds (SoF) & Wealth Verification",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/source-of-funds-check",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "wallet_screening": {
+    "status": "yes",
+    "note": "crypto address check against blockchain analytics data; provider not named",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "data_source": "not_named"
+   },
+   "kyt": {
+    "status": "yes",
+    "note": "transaction verification endpoint; provider not named",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "data_source": "not_named"
+   },
+   "wallet_ownership": {
+    "status": "not_disclosed",
+    "note": "no wallet ownership check found",
+    "source": "@2",
+    "checked": "2026-12-10"
+   },
+   "travel_rule": {
+    "status": "not_disclosed",
+    "note": "no Travel Rule route on crypto pages",
+    "source": "@2",
+    "checked": "2026-12-10",
+    "route": "not_named"
+   },
+   "wallet_risk_profile": {
+    "status": "not_disclosed",
+    "note": "not stated",
+    "source": "@2",
+    "checked": "2026-12-10"
+   },
+   "geo_ip": {
+    "status": "yes",
+    "note": "IP address check returns location and threat data",
+    "source": "@5",
+    "checked": "2026-12-10"
+   },
+   "vpn_detection": {
+    "status": "yes",
+    "note": "VPN, proxy and Tor blocking (summer 2026 update)",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "location_mismatch": {
+    "status": "yes",
+    "note": "rule to block when IP country does not match the document's issuing country (KYCAID Hub, seen in a Google result; page later 404)",
+    "source": "@5",
+    "checked": "2026-12-10"
+   },
+   "face_search": {
+    "status": "yes",
+    "note": "Face Duplicate Matching across users",
+    "source": "@4",
+    "checked": "2026-12-10"
+   },
+   "doc_reuse": {
+    "status": "not_disclosed",
+    "note": "not found",
+    "source": "@4",
+    "checked": "2026-12-10"
+   },
+   "source_of_funds": {
+    "status": "yes",
+    "note": "Source of Funds check with bank statements and tax returns",
+    "source": "@6",
+    "checked": "2026-12-10"
+   },
+   "retention_controls": {
+    "status": "yes",
+    "note": "setting to delete applicant data after completion and callback",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "trust_page": {
+    "status": "not_disclosed",
+    "note": "no trust or security page found",
+    "source": "@2",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "blockpass": {
+  "sources": [
+   {
+    "title": "Crypto AML Wallet Screening",
+    "publisher": "Blockpass",
+    "url": "https://www.blockpass.org/crypto-aml",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Unhosted Wallet KYC",
+    "publisher": "Blockpass",
+    "url": "https://www.blockpass.org/unhostedwalletkyc/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Which countries should I block?",
+    "publisher": "Blockpass Help",
+    "url": "https://help.blockpass.org/hc/en-us/articles/11881237",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Advanced KYC Bot",
+    "publisher": "Blockpass Help",
+    "url": "https://help.blockpass.org/hc/en-us/articles/32482448",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Data Privacy & Compliance",
+    "publisher": "Blockpass",
+    "url": "https://www.blockpass.org/blockpass-privacy",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "wallet_screening": {
+    "status": "yes",
+    "note": "Crypto AML multi-chain wallet risk score; data provider not named",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "data_source": "not_named"
+   },
+   "kyt": {
+    "status": "not_disclosed",
+    "note": "no automated crypto KYT engine found",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "data_source": "not_named"
+   },
+   "wallet_ownership": {
+    "status": "yes",
+    "note": "Unhosted Wallet KYC: Blockpass verifies the wallet's signature",
+    "source": "@2",
+    "checked": "2026-12-10",
+    "methods": [
+     "signed_message"
+    ]
+   },
+   "travel_rule": {
+    "status": "yes",
+    "note": "own Travel Rule solution (see Travel Rule ranking)",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "route": "own"
+   },
+   "wallet_risk_profile": {
+    "status": "not_disclosed",
+    "note": "not stated",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "geo_ip": {
+    "status": "yes",
+    "note": "geoblocking by country configured per service",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "vpn_detection": {
+    "status": "not_disclosed",
+    "note": "help asks users to disable VPN; no detection documented",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "location_mismatch": {
+    "status": "yes",
+    "note": "Advanced KYC Bot blocks on IP vs nationality mismatch",
+    "source": "@4",
+    "checked": "2026-12-10"
+   },
+   "doc_reuse": {
+    "status": "not_disclosed",
+    "note": "not found",
+    "source": "@4",
+    "checked": "2026-12-10"
+   },
+   "source_of_funds": {
+    "status": "not_disclosed",
+    "note": "EDD add-on on Corporate on request only",
+    "source": "@5",
+    "checked": "2026-12-10"
+   },
+   "retention_controls": {
+    "status": "no",
+    "note": "retention set by plan, not by the client",
+    "source": "@5",
+    "checked": "2026-12-10"
+   },
+   "trust_page": {
+    "status": "yes",
+    "note": "Data Privacy & Compliance page",
+    "source": "@5",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "didit": {
+  "sources": [
+   {
+    "title": "Wallet Screening API",
+    "publisher": "Didit",
+    "url": "https://didit.me/products/wallet-screening/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Crypto Travel Rule, IVMS-101 and wallet screen",
+    "publisher": "Didit",
+    "url": "https://didit.me/solutions/crypto-travel-rule/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Device & IP analysis warnings",
+    "publisher": "Didit Docs",
+    "url": "https://docs.didit.me/reference/warnings-ip-analysis",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "ID verification warnings",
+    "publisher": "Didit Docs",
+    "url": "https://docs.didit.me/reference/warnings-id-verification",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Data Retention & Deletion",
+    "publisher": "Didit Docs",
+    "url": "https://docs.didit.me/console/data-retention",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Questionnaires",
+    "publisher": "Didit Docs",
+    "url": "https://docs.didit.me/core-technology/questionnaires/overview",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "wallet_screening": {
+    "status": "yes",
+    "note": "managed screening or customer's own provider; providers not named on the page",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "data_source": "not_named"
+   },
+   "kyt": {
+    "status": "yes",
+    "note": "same screening runs on every crypto transaction in monitoring",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "data_source": "not_named"
+   },
+   "wallet_ownership": {
+    "status": "yes",
+    "note": "Satoshi test and hosted wallet ownership widget",
+    "source": "@2",
+    "checked": "2026-12-10",
+    "methods": [
+     "test_transfer",
+     "other"
+    ]
+   },
+   "travel_rule": {
+    "status": "yes",
+    "note": "own Travel Rule messaging (IVMS-101)",
+    "source": "@2",
+    "checked": "2026-12-10",
+    "route": "own"
+   },
+   "wallet_risk_profile": {
+    "status": "not_disclosed",
+    "note": "not stated",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "geo_ip": {
+    "status": "yes",
+    "note": "IP geolocation in Device & IP analysis",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "vpn_detection": {
+    "status": "yes",
+    "note": "PRIVATE_NETWORK_DETECTED for VPN, proxy or Tor",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "location_mismatch": {
+    "status": "yes",
+    "note": "COUNTRY_FROM_DOCUMENT_DOES_NOT_MATCH_COUNTRY_FROM_IP",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "doc_reuse": {
+    "status": "yes",
+    "note": "POSSIBLE_DUPLICATED_USER by document number",
+    "source": "@4",
+    "checked": "2026-12-10"
+   },
+   "source_of_funds": {
+    "status": "yes",
+    "note": "Source of Funds questionnaire template with document upload",
+    "source": "@6",
+    "checked": "2026-12-10"
+   },
+   "retention_controls": {
+    "status": "yes",
+    "note": "retention window set in Business Console, automatic purge",
+    "source": "@5",
+    "checked": "2026-12-10"
+   },
+   "trust_page": {
+    "status": "yes",
+    "note": "Security and Compliance center",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "persona": {
+  "sources": [
+   {
+    "title": "Persona for Crypto",
+    "publisher": "Persona",
+    "url": "https://withpersona.com/industry/cryptocurrency",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Crypto Address Watchlist Report",
+    "publisher": "Persona Help",
+    "url": "https://help.withpersona.com/articles/562IPh6XJ91ekE3kAEOrLj/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Correlated Verifications overview",
+    "publisher": "Persona Help",
+    "url": "https://help.withpersona.com/articles/Hle9tEjLOPc7iQI6SlG1sJ/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Security",
+    "publisher": "Persona",
+    "url": "https://withpersona.com/security",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "IP Address Report",
+    "publisher": "Persona Help",
+    "url": "https://help.withpersona.com/articles/6tQE4V09rCjRTl8tKiXsV7/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "wallet_screening": {
+    "status": "yes",
+    "note": "Crypto Address Watchlist Report: OFAC sanctions list only",
+    "source": "@2",
+    "checked": "2026-12-10",
+    "data_source": "OFAC sanctions list"
+   },
+   "kyt": {
+    "status": "partial",
+    "note": "transaction monitoring listed for crypto, source not named",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "data_source": "not_named"
+   },
+   "wallet_ownership": {
+    "status": "partial",
+    "note": "wallet ownership verification listed; method not named",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "methods": []
+   },
+   "travel_rule": {
+    "status": "partial",
+    "note": "Travel Rule listed; route not named",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "route": "not_named"
+   },
+   "wallet_risk_profile": {
+    "status": "not_disclosed",
+    "note": "not stated",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "geo_ip": {
+    "status": "yes",
+    "note": "IP Address Report (article behind login)",
+    "source": "@5",
+    "checked": "2026-12-10"
+   },
+   "vpn_detection": {
+    "status": "not_disclosed",
+    "note": "not found in public docs",
+    "source": "@5",
+    "checked": "2026-12-10"
+   },
+   "location_mismatch": {
+    "status": "not_disclosed",
+    "note": "not found in public docs",
+    "source": "@5",
+    "checked": "2026-12-10"
+   },
+   "face_search": {
+    "status": "yes",
+    "note": "Correlated Verifications compares selfie and ID images with submissions from the past 14 days",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "doc_reuse": {
+    "status": "yes",
+    "note": "Correlated Verifications also compares Government ID images",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "source_of_funds": {
+    "status": "not_disclosed",
+    "note": "not found",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "retention_controls": {
+    "status": "yes",
+    "note": "customer-controlled retention and field-level redaction",
+    "source": "@4",
+    "checked": "2026-12-10"
+   },
+   "trust_page": {
+    "status": "yes",
+    "note": "public security page",
+    "source": "@4",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "complycube": {
+  "sources": [
+   {
+    "title": "Trust Node Level 2: On-chain KYC",
+    "publisher": "ComplyCube",
+    "url": "https://www.complycube.com/en/use-cases/industry/crypto/trust-node-level-2-on-chain-kyc/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "ComplyCube and Scorechain Partner to Boost IDV",
+    "publisher": "ComplyCube",
+    "url": "https://www.complycube.com/en/complycube-scorechain-partnership-to-boost-idv/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "How long do you hold customers data",
+    "publisher": "ComplyCube Help",
+    "url": "https://support.complycube.com/hc/en-gb/articles/360009208117-How-long-do-you-hold-customers-data",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Compliance (Trust Center)",
+    "publisher": "ComplyCube Docs",
+    "url": "https://docs.complycube.com/documentation/trust-and-compliance/compliance",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYC checks",
+    "publisher": "ComplyCube",
+    "url": "https://www.complycube.com/en/?p=49",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "ComplyCube's face authentication combats fake signups",
+    "publisher": "Help Net Security",
+    "url": "https://www.helpnetsecurity.com/2022/06/22/complycube-face-authentication/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "wallet_screening": {
+    "status": "yes",
+    "note": "VASP and wallet risk scoring; Scorechain partnership announced by ComplyCube",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "data_source": "Scorechain (partner)"
+   },
+   "kyt": {
+    "status": "yes",
+    "note": "crypto transaction screening and blockchain transaction monitoring",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "data_source": "Scorechain (partner)"
+   },
+   "wallet_ownership": {
+    "status": "not_disclosed",
+    "note": "not found",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "travel_rule": {
+    "status": "not_disclosed",
+    "note": "no Travel Rule route found",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "route": "not_named"
+   },
+   "wallet_risk_profile": {
+    "status": "yes",
+    "note": "user risk scores update as new information arrives",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "geo_ip": {
+    "status": "yes",
+    "note": "IP verification and geolocation matching",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "vpn_detection": {
+    "status": "not_disclosed",
+    "note": "'network spoofing' named without detail",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "location_mismatch": {
+    "status": "yes",
+    "note": "geolocation matching against licensed regions",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "face_search": {
+    "status": "yes",
+    "note": "enrolled faces: screening for duplicate faces at onboarding (2022)",
+    "source": "@6",
+    "checked": "2026-12-10"
+   },
+   "doc_reuse": {
+    "status": "not_disclosed",
+    "note": "not found",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "source_of_funds": {
+    "status": "yes",
+    "note": "collect source of funds within the KYC workflow",
+    "source": "@5",
+    "checked": "2026-12-10"
+   },
+   "retention_controls": {
+    "status": "yes",
+    "note": "configurable retention policy and automated deletion",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "trust_page": {
+    "status": "yes",
+    "note": "trust.complycube.com",
+    "source": "@4",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "shufti-pro": {
+  "sources": [
+   {
+    "title": "Crypto Wallet Screening",
+    "publisher": "Shufti",
+    "url": "https://shuftipro.com/crypto-wallet-screening/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Crypto Travel Rule Compliance",
+    "publisher": "Shufti",
+    "url": "https://shuftipro.com/travel-rule/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Device Risk Signals",
+    "publisher": "Shufti for Developers",
+    "url": "https://developers.shuftipro.com/docs/backoffice/features/device_risk_signals",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Social networks (1:N Facial Deduplication)",
+    "publisher": "Shufti",
+    "url": "https://shuftipro.com/social-networks/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "wallet_screening": {
+    "status": "yes",
+    "note": "wallets and holders against 215+ sanctions lists from government and regulatory sources incl. OFAC, refreshed every 15 minutes (sanctions only)",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "data_source": "own (government sanctioned-address lists)"
+   },
+   "kyt": {
+    "status": "not_disclosed",
+    "note": "no on-chain transaction monitoring found",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "data_source": "not_named"
+   },
+   "wallet_ownership": {
+    "status": "yes",
+    "note": "four methods incl. Satoshi Test and Signature",
+    "source": "@2",
+    "checked": "2026-12-10",
+    "methods": [
+     "test_transfer",
+     "signed_message",
+     "other"
+    ]
+   },
+   "travel_rule": {
+    "status": "yes",
+    "note": "own Travel Rule product",
+    "source": "@2",
+    "checked": "2026-12-10",
+    "route": "own"
+   },
+   "wallet_risk_profile": {
+    "status": "yes",
+    "note": "wallet screened together with the verified owner",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "geo_ip": {
+    "status": "yes",
+    "note": "geolocation and IP signals",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "vpn_detection": {
+    "status": "yes",
+    "note": "VPN Detected and Proxy Server Detected warnings",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "location_mismatch": {
+    "status": "yes",
+    "note": "Country Mismatch warning: document country vs geolocation",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "face_search": {
+    "status": "yes",
+    "note": "1:N Facial Deduplication against every enrolled face",
+    "source": "@4",
+    "checked": "2026-12-10"
+   },
+   "doc_reuse": {
+    "status": "not_disclosed",
+    "note": "not found",
+    "source": "@3",
+    "checked": "2026-12-10"
+   },
+   "source_of_funds": {
+    "status": "not_disclosed",
+    "note": "no source of funds collection product found",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "retention_controls": {
+    "status": "not_disclosed",
+    "note": "not found",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "trust_page": {
+    "status": "not_disclosed",
+    "note": "not found",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "socure": {
+  "sources": [
+   {
+    "title": "KYC for Crypto",
+    "publisher": "Socure",
+    "url": "https://www.socure.com/industries/crypto",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Digital Intelligence Suite fact sheet",
+    "publisher": "Socure",
+    "url": "https://media.socure.com/app/uploads/2026/04/socure-digital-intelligence-suite.pdf",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "wallet_screening": {
+    "status": "yes",
+    "note": "risk triggers include high-risk wallets and proximity to sanctioned wallets; source not named",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "data_source": "not_named"
+   },
+   "kyt": {
+    "status": "partial",
+    "note": "monitoring of wallet connections and unusual transaction flows; source not named",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "data_source": "not_named"
+   },
+   "wallet_ownership": {
+    "status": "not_disclosed",
+    "note": "WalletConnect partnership only in press",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "travel_rule": {
+    "status": "not_disclosed",
+    "note": "no route found",
+    "source": "@1",
+    "checked": "2026-12-10",
+    "route": "not_named"
+   },
+   "wallet_risk_profile": {
+    "status": "yes",
+    "note": "wallet risk triggers step-up verification",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "geo_ip": {
+    "status": "yes",
+    "note": "network and geolocation information",
+    "source": "@2",
+    "checked": "2026-12-10"
+   },
+   "vpn_detection": {
+    "status": "yes",
+    "note": "geolocation can recognise fraudsters using a VPN",
+    "source": "@2",
+    "checked": "2026-12-10"
+   },
+   "location_mismatch": {
+    "status": "not_disclosed",
+    "note": "not found",
+    "source": "@2",
+    "checked": "2026-12-10"
+   },
+   "doc_reuse": {
+    "status": "not_disclosed",
+    "note": "not found",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "source_of_funds": {
+    "status": "not_disclosed",
+    "note": "not found",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "retention_controls": {
+    "status": "not_disclosed",
+    "note": "not found",
+    "source": "@1",
+    "checked": "2026-12-10"
+   },
+   "trust_page": {
+    "status": "not_disclosed",
+    "note": "not found",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ }
+}

@@ -604,6 +604,75 @@ capabilities:
     note: own Liveness product page with checks on demand (2FA); also in KYC plans
     source: 56
     checked: '2026-12'
+  wallet_screening:
+    status: 'yes'
+    note: counterparty and applicant wallet screening through a configured provider
+    source: 62
+    checked: '2026-12-10'
+    data_source: Chainalysis, Elliptic, Crystal, TRM Labs, Merkle Science, Nominis, CipherOwl
+  kyt:
+    status: 'yes'
+    note: transaction screening with tx hash, rule bundles hold or reject
+    source: 62
+    checked: '2026-12-10'
+    data_source: Chainalysis, Elliptic, Crystal, TRM Labs, Merkle Science, Nominis, CipherOwl
+  wallet_ownership:
+    status: 'yes'
+    note: unhosted wallet verification by signature or microtransaction (Satoshi test); screenshots accepted
+    source: 63
+    checked: '2026-12-10'
+    methods: [signed_message, test_transfer, other]
+  travel_rule:
+    status: 'yes'
+    note: own Travel Rule product, integrated with Crypto Monitoring
+    source: 62
+    checked: '2026-12-10'
+    route: own
+  wallet_risk_profile:
+    status: 'yes'
+    note: applicant's own wallet screened through Payment Method Check Advanced
+    source: 62
+    checked: '2026-12-10'
+  geo_ip:
+    status: 'yes'
+    note: 'Advanced IP check: location, ASN, risk level'
+    source: 64
+    checked: '2026-12-10'
+  vpn_detection:
+    status: 'yes'
+    note: VPN, proxy and Tor flags in the IP check
+    source: 64
+    checked: '2026-12-10'
+  location_mismatch:
+    status: 'yes'
+    note: ID document country vs IP country and address country vs IP country
+    source: 64
+    checked: '2026-12-10'
+  face_search:
+    status: 'yes'
+    note: duplicate detection across the user base incl. facial features
+    source: 30
+    checked: '2026-12-10'
+  doc_reuse:
+    status: 'yes'
+    note: duplicates by same ID documents
+    source: 30
+    checked: '2026-12-10'
+  source_of_funds:
+    status: 'yes'
+    note: questionnaire with source of funds documents
+    source: 65
+    checked: '2026-12-10'
+  retention_controls:
+    status: 'not_disclosed'
+    note: no client-set retention found in docs on 10 Dec 2026
+    source: 66
+    checked: '2026-12-10'
+  trust_page:
+    status: 'yes'
+    note: Sumsub Trust Center linked from the site
+    source: 66
+    checked: '2026-12-10'
 integration:
   checked: '2026-11'
   docs_public:
@@ -1038,6 +1107,26 @@ sources:
 - title: 'Local Data Processing (regions for v2 processing: UAE, Singapore)'
   publisher: Sumsub
   url: https://docs.sumsub.com/docs/local-data-processing
+  accessed: '2026-12'
+- title: About Crypto Monitoring
+  publisher: Sumsub
+  url: https://docs.sumsub.com/docs/crypto-monitoring
+  accessed: '2026-12'
+- title: Unhosted wallet verification
+  publisher: Sumsub
+  url: https://docs.sumsub.com/docs/unhosted-wallet-verification
+  accessed: '2026-12'
+- title: Advanced IP check
+  publisher: Sumsub
+  url: https://docs.sumsub.com/docs/advanced-ip-check
+  accessed: '2026-12'
+- title: Reusable KYC Share (questionnaire source of funds documents)
+  publisher: Sumsub
+  url: https://docs.sumsub.com/docs/reusable-kyc-share
+  accessed: '2026-12'
+- title: Crypto KYC & Identity Verification Platform
+  publisher: Sumsub
+  url: https://sumsub.com/crypto/
   accessed: '2026-12'
 entity:
   wikidata: null

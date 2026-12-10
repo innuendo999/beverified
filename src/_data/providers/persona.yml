@@ -357,6 +357,75 @@ capabilities:
     note: selfie verification runs inside Persona inquiries and workflows
     source: 50
     checked: '2026-12'
+  wallet_screening:
+    status: 'yes'
+    note: 'Crypto Address Watchlist Report: OFAC sanctions list only'
+    source: 53
+    checked: '2026-12-10'
+    data_source: OFAC sanctions list
+  kyt:
+    status: 'partial'
+    note: transaction monitoring listed for crypto, source not named
+    source: 52
+    checked: '2026-12-10'
+    data_source: not_named
+  wallet_ownership:
+    status: 'partial'
+    note: wallet ownership verification listed; method not named
+    source: 52
+    checked: '2026-12-10'
+    methods: []
+  travel_rule:
+    status: 'partial'
+    note: Travel Rule listed; route not named
+    source: 52
+    checked: '2026-12-10'
+    route: not_named
+  wallet_risk_profile:
+    status: 'not_disclosed'
+    note: not stated
+    source: 52
+    checked: '2026-12-10'
+  geo_ip:
+    status: 'yes'
+    note: IP Address Report (article behind login)
+    source: 55
+    checked: '2026-12-10'
+  vpn_detection:
+    status: 'not_disclosed'
+    note: not found in public docs
+    source: 55
+    checked: '2026-12-10'
+  location_mismatch:
+    status: 'not_disclosed'
+    note: not found in public docs
+    source: 55
+    checked: '2026-12-10'
+  face_search:
+    status: 'yes'
+    note: Correlated Verifications compares selfie and ID images with submissions from the past 14 days
+    source: 54
+    checked: '2026-12-10'
+  doc_reuse:
+    status: 'yes'
+    note: Correlated Verifications also compares Government ID images
+    source: 54
+    checked: '2026-12-10'
+  source_of_funds:
+    status: 'not_disclosed'
+    note: not found
+    source: 52
+    checked: '2026-12-10'
+  retention_controls:
+    status: 'yes'
+    note: customer-controlled retention and field-level redaction
+    source: 2
+    checked: '2026-12-10'
+  trust_page:
+    status: 'yes'
+    note: public security page
+    source: 2
+    checked: '2026-12-10'
 integration:
   checked: '2026-11'
   docs_public:
@@ -695,6 +764,22 @@ sources:
 - title: 'Persona launches Singpass integration to help companies scale in APAC (6 Jul 2026, early access)'
   publisher: Persona
   url: https://withpersona.com/blog/persona-launches-singpass-integration-to-help-companies-scale-in-apac
+  accessed: '2026-12'
+- title: Persona for Crypto
+  publisher: Persona
+  url: https://withpersona.com/industry/cryptocurrency
+  accessed: '2026-12'
+- title: Crypto Address Watchlist Report
+  publisher: Persona Help
+  url: https://help.withpersona.com/articles/562IPh6XJ91ekE3kAEOrLj/
+  accessed: '2026-12'
+- title: Correlated Verifications overview
+  publisher: Persona Help
+  url: https://help.withpersona.com/articles/Hle9tEjLOPc7iQI6SlG1sJ/
+  accessed: '2026-12'
+- title: IP Address Report
+  publisher: Persona Help
+  url: https://help.withpersona.com/articles/6tQE4V09rCjRTl8tKiXsV7/
   accessed: '2026-12'
 entity:
   wikidata: null

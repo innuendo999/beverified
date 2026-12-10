@@ -300,6 +300,70 @@ capabilities:
     note: face match with liveness inside the KYC service
     source: 9
     checked: '2026-12'
+  wallet_screening:
+    status: 'yes'
+    note: Crypto AML multi-chain wallet risk score; data provider not named
+    source: 29
+    checked: '2026-12-10'
+    data_source: not_named
+  kyt:
+    status: 'not_disclosed'
+    note: no automated crypto KYT engine found
+    source: 29
+    checked: '2026-12-10'
+    data_source: not_named
+  wallet_ownership:
+    status: 'yes'
+    note: 'Unhosted Wallet KYC: Blockpass verifies the wallet''s signature'
+    source: 30
+    checked: '2026-12-10'
+    methods: [signed_message]
+  travel_rule:
+    status: 'yes'
+    note: own Travel Rule solution (see Travel Rule ranking)
+    source: 29
+    checked: '2026-12-10'
+    route: own
+  wallet_risk_profile:
+    status: 'not_disclosed'
+    note: not stated
+    source: 29
+    checked: '2026-12-10'
+  geo_ip:
+    status: 'yes'
+    note: geoblocking by country configured per service
+    source: 31
+    checked: '2026-12-10'
+  vpn_detection:
+    status: 'not_disclosed'
+    note: help asks users to disable VPN; no detection documented
+    source: 31
+    checked: '2026-12-10'
+  location_mismatch:
+    status: 'yes'
+    note: Advanced KYC Bot blocks on IP vs nationality mismatch
+    source: 32
+    checked: '2026-12-10'
+  doc_reuse:
+    status: 'not_disclosed'
+    note: not found
+    source: 32
+    checked: '2026-12-10'
+  source_of_funds:
+    status: 'not_disclosed'
+    note: EDD add-on on Corporate on request only
+    source: 33
+    checked: '2026-12-10'
+  retention_controls:
+    status: 'no'
+    note: retention set by plan, not by the client
+    source: 33
+    checked: '2026-12-10'
+  trust_page:
+    status: 'yes'
+    note: Data Privacy & Compliance page
+    source: 33
+    checked: '2026-12-10'
 certifications:
 - name: ISO/IEC 27001:2022
   program: iso27001
@@ -472,6 +536,26 @@ sources:
 - title: Selfie Liveness (face and position detection)
   publisher: Blockpass
   url: https://help.blockpass.org/hc/en-us/articles/15595517998361-Selfie-Liveness-face-and-position-detection
+  accessed: '2026-12'
+- title: Crypto AML Wallet Screening
+  publisher: Blockpass
+  url: https://www.blockpass.org/crypto-aml
+  accessed: '2026-12'
+- title: Unhosted Wallet KYC
+  publisher: Blockpass
+  url: https://www.blockpass.org/unhostedwalletkyc/
+  accessed: '2026-12'
+- title: Which countries should I block?
+  publisher: Blockpass Help
+  url: https://help.blockpass.org/hc/en-us/articles/11881237
+  accessed: '2026-12'
+- title: Advanced KYC Bot
+  publisher: Blockpass Help
+  url: https://help.blockpass.org/hc/en-us/articles/32482448
+  accessed: '2026-12'
+- title: Data Privacy & Compliance
+  publisher: Blockpass
+  url: https://www.blockpass.org/blockpass-privacy
   accessed: '2026-12'
 entity:
   wikidata: null
