@@ -3964,3 +3964,16 @@ a.trk-card__award:hover { text-decoration: underline; }
   .legacy-prose .scp__dl { grid-template-columns: 1fr 1fr; gap: 10px 14px; }
 }
 .legacy-prose .amx-cards--three { grid-template-columns: 1fr; }
+/* Transaction monitoring guide chart (/guide/transaction-monitoring-a-complete-guide/, 2026-12-10); the card is .cc-cap */
+.tmt { padding: 20px 22px 14px; border-radius: 14px; background: #FBF1D9; border: 1px solid #F0DCA8; }
+.art--accent .tmt { background: var(--cc-saffron); border: 0; }
+.legacy-prose .tmt__h { margin: 0 0 12px; font-weight: 600; color: var(--cc-navy, #0B1730); }
+.legacy-prose .tmt__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.legacy-prose .tmt__row { margin: 0; display: grid; grid-template-columns: minmax(0, 15rem) 1fr auto; gap: 12px; align-items: center; font-size: 14px; color: var(--cc-navy, #0B1730); }
+.tmt__bar { display: block; height: 12px; background: rgba(11, 23, 48, .12); border-radius: 6px; overflow: hidden; }
+.tmt__bar i { display: block; height: 100%; background: var(--cc-navy, #0B1730); border-radius: 6px; }
+.tmt__n { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.tmt__n small { font-weight: 400; }
+.tmt figcaption { margin-top: 12px; font-size: 13px; color: #4A3A12; }
+.tmt figcaption a { color: var(--cc-navy, #0B1730); font-weight: 600; }
+@media (max-width: 600px) { .legacy-prose .tmt__row { grid-template-columns: 1fr auto; } .tmt__bar { grid-column: 1 / -1; grid-row: 2; } }

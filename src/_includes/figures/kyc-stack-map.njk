@@ -1,66 +1,10 @@
-{#- KYC automation stack map for /publications/kyc-automation-for-banks/ (owner's tool rule, variant A, 2026-12-03).
-Data: kycAutomationView.js, read from capabilities{} in the provider records. Nothing is typed here.
-Without JS the full table shows: 10 providers picked by rule in kycAutomationView.js (TABLE_SOURCES), in ranking order. With JS: pick the steps you want from one provider, count add-ons
-or not, on-premises only; count, CSV download and print. No state is stored. No blank lines inside the markup. -#}
-{%- set km = kycAutomationView -%}
-{%- macro mark(c) -%}{% if c.s == 'yes' %}<span class="kam__y" aria-hidden="true"></span><span class="visually-hidden">Yes</span>{% elif c.s == 'add_on' or c.s == 'partial' %}<span class="kam__h" aria-hidden="true"></span><span class="kam__w">{{ c.text }}</span>{% elif c.s == 'no' %}<span class="kam__w">No</span>{% elif c.s == 'nd' %}<span class="kam__n" aria-hidden="true">&ndash;</span><span class="visually-hidden">Not disclosed</span>{% else %}<span class="kam__u" aria-hidden="true">&middot;</span><span class="visually-hidden">Not checked</span>{% endif %}{%- endmacro -%}
-<div class="ccl kam" data-kam>
-<div class="ccl__bar" data-kam-bar hidden>
-<fieldset class="ccl__f"><legend>Steps you want from one provider</legend><div class="ccl__tags">{% for st in km.steps %}<label class="ccl__tag"><input type="checkbox" value="{{ st.key }}" data-kam-step><span>{{ st.short }}</span></label>{% endfor %}</div></fieldset>
-<fieldset class="ccl__f"><legend>Also</legend><div class="ccl__tags"><label class="ccl__tag"><input type="checkbox" data-kam-addon><span>Count add-ons and partial cover</span></label><label class="ccl__tag"><input type="checkbox" data-kam-onprem><span>On-premises option</span></label></div></fieldset>
-<div class="ccl__prog"><p class="ccl__count" aria-live="polite" data-kam-count></p><div class="ccl__btns"><button type="button" class="btn btn--secondary btn--sm" data-kam-csv>Download CSV</button><button type="button" class="btn btn--secondary btn--sm" data-kam-print>Print</button></div></div>
-</div>
-<div class="kam__scroll"><table class="kam__t"><caption>KYC steps that {{ km.rows | length }} providers say they cover, from their own pages, checked {{ km.checkedFrom }}{% if km.checkedTo != km.checkedFrom %} to {{ km.checkedTo }}{% endif %}: every provider in our AML software for banks ranking and the top 3 in our eKYC ranking, in ranking order.</caption><thead><tr><th scope="col">Provider</th>{% for st in km.steps %}<th scope="col" title="{{ st.label }}">{{ st.short }}</th>{% endfor %}</tr></thead><tbody>{% for r in km.rows %}<tr data-kam-row data-kam-yes="{{ r.yes | join(' ') }}" data-kam-has-addon="{{ r.addon | join(' ') }}" data-kam-has-onprem="{{ '1' if r.onPrem else '' }}"><th scope="row"><a href="/providers/{{ r.slug }}/">{{ r.name }}</a><small><a href="{{ r.rankUrl }}">#{{ r.rank }} {{ r.rankLabel }}</a>{% if r.onPrem %} · <span class="kam__nw">On-premises option</span>{% endif %}</small></th>{% for c in r.cells %}<td{% if c.note %} title="{{ c.note }}"{% endif %}>{{ mark(c) }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
-<p class="kam__empty" data-kam-empty hidden>None of these providers says it covers all of these steps. Most banks combine two or three tools for this; untick a step to see who covers the rest.</p>
-<p class="kam__key"><span><span class="kam__y" aria-hidden="true"></span> covered, as the provider states it</span><span><span class="kam__h" aria-hidden="true"></span> add-on, partner or partial</span><span><span class="kam__n" aria-hidden="true">&ndash;</span> not publicly disclosed</span><span><span class="kam__u" aria-hidden="true">&middot;</span> not checked yet</span></p>
-<p class="ccl__note">What a provider says it covers is not a test of how well it works. Each review links the page we read. Scores live in our <a href="/providers/aml/banks/">AML software for banks</a> and <a href="/providers/e-kyc/">eKYC</a> rankings.</p>
-</div>
-<script>
-(function () {
-  var root = document.querySelector("[data-kam]");
-  if (!root) return;
-  var bar = root.querySelector("[data-kam-bar]");
-  bar.hidden = false;
-  root.classList.add("is-live");
-  var rows = [].slice.call(root.querySelectorAll("[data-kam-row]"));
-  var total = rows.length;
-  var list = function (s) { return s ? s.split(" ") : []; };
-  function apply() {
-    var steps = [].slice.call(root.querySelectorAll("[data-kam-step]:checked")).map(function (x) { return x.value; });
-    var addon = root.querySelector("[data-kam-addon]").checked;
-    var onprem = root.querySelector("[data-kam-onprem]").checked;
-    var shown = 0;
-    rows.forEach(function (tr) {
-      var have = list(tr.dataset.kamYes).concat(addon ? list(tr.dataset.kamHasAddon) : []);
-      var on = steps.every(function (k) { return have.indexOf(k) > -1; }) && (!onprem || tr.dataset.kamHasOnprem === "1");
-      tr.hidden = !on;
-      if (on) shown++;
-    });
-    root.querySelector("[data-kam-count]").textContent = (steps.length || onprem)
-      ? shown + " of " + total + " providers match"
-      : total + " providers";
-    root.querySelector("[data-kam-empty]").hidden = shown > 0;
-  }
-  root.addEventListener("change", apply);
-  root.querySelector("[data-kam-csv]").addEventListener("click", function () {
-    var q = function (s) { return '"' + String(s || "").replace(/"/g, '""') + '"'; };
-    var head = [].slice.call(root.querySelectorAll("thead th")).map(function (th) { return th.textContent; });
-    var out = [head.concat(["Review"]).map(q).join(",")];
-    rows.filter(function (tr) { return !tr.hidden; }).forEach(function (tr) {
-      var a = tr.querySelector("th a");
-      var cells = [].slice.call(tr.querySelectorAll("td")).map(function (td) { var w = td.querySelector(".visually-hidden, .kam__w"); return w ? w.textContent : ""; });
-      out.push([a.textContent].concat(cells, [a.href]).map(q).join(","));
-    });
-    var link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([out.join("\r\n")], { type: "text/csv" }));
-    link.download = "kyc-automation-stack-map.csv";
-    document.body.appendChild(link); link.click(); link.remove();
-  });
-  root.querySelector("[data-kam-print]").addEventListener("click", function () {
-    document.documentElement.classList.add("kam-print");
-    window.print();
-  });
-  window.addEventListener("afterprint", function () { document.documentElement.classList.remove("kam-print"); });
-  apply();
-})();
-</script>
+{#- KYC automation stack map for /publications/kyc-automation-for-banks/. Data: kycAutomationView.js; markup and script: cap-map.njk. -#}
+{%- set cm = {
+  view: kycAutomationView,
+  legend: "Steps you want from one provider",
+  caption: "KYC steps that " + (kycAutomationView.rows | length) + " providers say they cover, from their own pages: every provider in our AML software for banks ranking and the top 3 in our eKYC ranking, in ranking order",
+  empty: "None of these providers says it covers all of these steps. Most banks combine two or three tools for this; untick a step to see who covers the rest.",
+  note: 'What a provider says it covers is not a test of how well it works. Each review links the page we read. Scores live in our <a href="/providers/aml/banks/">AML software for banks</a> and <a href="/providers/e-kyc/">eKYC</a> rankings.',
+  csv: "kyc-automation-stack-map.csv"
+} -%}
+{% include "figures/cap-map.njk" %}

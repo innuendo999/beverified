@@ -1,0 +1,5 @@
+{#- Enforcement findings cards for articles. Set before including: ec = { cases, checked } from a view that uses
+src/_lib/article-cases.js (picked by id and pin from src/_data/enforcement.yml, AML Fines Tracker). Nothing typed here.
+No blank lines inside the markup. -#}
+
+<figure class="art-fig kae"><ol class="kae__list">{% for c in ec.cases %}<li class="kae__item" id="case-{{ c.id }}"><p class="kae__step">{{ c.step }}</p><p class="kae__finding">{{ c.finding }}</p><p class="kae__meta"><strong>{{ c.firm }}</strong><span>{{ c.reg }}, {{ c.date }}</span><span>{{ c.amount }}</span><a href="{{ c.doc }}" rel="nofollow noopener" target="_blank" data-keep-link>{{ c.reg }} document, {{ c.pin }}</a><a href="/aml-fines/#{{ c.id }}">In the tracker</a></p></li>{% endfor %}</ol><figcaption>Findings from each regulator's document, summarised in our words, with the page they are on. From our <a href="/aml-fines/">AML Fines Tracker</a>, checked {{ ec.checked }}.</figcaption></figure>
