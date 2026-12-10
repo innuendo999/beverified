@@ -68,3 +68,24 @@ None.
 ### Score flag
 - Ownership: Companies House shows Ryan Shaw ceased as person with significant control on 9 Sep 2025 and Gethin James Taylor notified as PSC the same day (18). The about page still names Ryan Shaw as Founder and CEO; no announcement found. Check before the next content pass.
 - v3.1 draft: 4.4 -> 2.8 on 40% of weight (fraud defense, pricing, coverage n/d).
+
+## Re-check, 10 Dec 2026 (Age Verification 1.0)
+
+Opened in the owner's Chrome: verifymy.io home, /about/, /age-assurance/, developer documentation; Companies House 12050874; ACCS public registry.
+
+**Changed**
+- Users verified: 35M+ → 45M+ (homepage, Dec 2026; vendor figure, no date or method). Updated in `facts`, `what_is`, `pros`, FAQ and `seo.description`.
+- Offices (London, Lisbon, São Paulo) removed: the about page no longer lists them.
+- Features: credit bureau check added to the method list (age assurance page).
+- Age keys: `age_database` yes (credit bureau check), `age_signal_only` yes ("yes/no response shared with the platform only"), `age_image_retention` partial ("no personal data stored", no period).
+
+**Confirmed**
+- Companies House: VERIFYMY LIMITED active, registered office London EC2A.
+- ACCS public registry: ACCS 1:2025 age assurance (to 20 May 2029) and IEEE 2089.1-2024 (to 21 Sep 2027), both active.
+- Pricing still not published; sandbox environment still without a stated access route.
+
+**Not found:** liveness or anti-spoofing, a challenge age or buffer, appeals and fallback routing on the age pages or API docs.
+
+**Ranking:** VerifyMy now meets rule 1 of Age Verification 1.0 (v3.0 specialist re-checked within 90 days). Age score 2.5 (unrounded 2.525), the same as Socure; Socure ranks above it on the robustness tie-break (2.5 vs 1), so VerifyMy is #11 and outside the top 10.
+
+**Score flag:** none. Overall score 4.4 (v3.0) unchanged.
