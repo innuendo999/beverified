@@ -1,6 +1,6 @@
-# Age verification scoring methodology, Age Verification 1.0 (draft v2, 2026-12-10)
+# Age verification scoring methodology, Age Verification 1.0 (v2, approved 2026-12-10)
 
-Status: **draft v2 for the owner's approval** (buyer profile, eligibility, criteria and weights). Nothing here is published or scored yet. Same order as Crypto KYC 1.0: this spec, then the methodology section on /methodology/ with a date, then data, then scores, then the ranking switch.
+Status: **approved by the owner on 10 Dec 2026** (buyer profile, eligibility, criteria and weights of v2). Nothing is published or scored yet. Same order as Crypto KYC 1.0: this spec, then the methodology section on /methodology/ with a date, then data, then scores, then the ranking switch.
 
 Applies to the ranking `/providers/age-verification/` (rankings.yml key `age-verification`). The H1 and title stay as they are (owner's).
 
@@ -186,9 +186,7 @@ Completion rates, the real accuracy on your users, how many children get through
 
 Rollout: (1) this file, owner approves; (2) methodology page section with criteria, weights, buyer profile and date, changelog, `site.json v3.rubricAge`; (3) data pass `scripts/age-data/batch-1.json`, sources opened in the owner's Chrome where needed; (4) `scripts/rescore-age.mjs`, report `reports/rescore-age-1.0.csv`, owner review; (5) one PR with the ranking switch, cards, quick answer and FAQ (humanizer, invisible-characters, pre-publish check), on the layout from PR #376 if approved.
 
-Open:
-1. **Weights** as in section 6.
-2. **iGaming KYC ranking** (owner asked, 10 Dec 2026): evidence in `claude/beverified-semantics.md`. Recommended as a later ranking with its own rubric (database matching, multi-accounting and bonus abuse, self-exclusion checks, source of funds and affordability step-up, PAM connectors); until then gambling buyers go to Identity Verification.
+Decided by the owner, 10 Dec 2026: weights as in section 6; fit filter and layout v2 approved (PR #376); a separate iGaming KYC ranking with its own rubric, started the same day (`docs/scoring-igaming-kyc.md`). Gambling buyers go there once it launches, to Identity Verification until then.
 
 ## Sources
 
