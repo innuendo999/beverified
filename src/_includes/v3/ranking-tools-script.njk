@@ -30,6 +30,7 @@
   });
   clear.addEventListener("click", function () { on = {}; opts.forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); applyFit(); });
 
+  if (!data) return;
   var byRank = {};
   data.forEach(function (d) { byRank[d.rank] = d; });
   var buttons = [].slice.call(document.querySelectorAll("[data-r2-short]"));

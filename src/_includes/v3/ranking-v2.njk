@@ -56,21 +56,23 @@
   <p class="r2-fit__lede">Pick what you need. Providers that don't fit are hidden, and each keeps its rank number.</p>
   <div class="r2-fit__opts">{% for f in rankingTools.filters %}<button type="button" class="r2-fit__opt" aria-pressed="false" data-r2-key="{{ f.key }}">{{ f.label }} <span class="c-muted">· {{ f.listed }}</span></button>{% endfor %}<button type="button" class="r2-fit__clear" data-r2-clear hidden>Clear filters</button></div>
 </section>
+{%- if rankingTools.compare %}
 <section id="compare" class="card r2-cmp" aria-labelledby="cmp-h" data-r2-cmp hidden>
   <div class="r2-fit__head"><h2 id="cmp-h" class="r2-fit__h">Your shortlist, side by side</h2><button type="button" class="r2-fit__clear" data-r2-cmp-clear>Clear shortlist</button></div>
   <p class="r2-fit__lede" data-r2-cmp-more hidden>Add one or two more providers to compare. You can pick up to three.</p>
   <div class="r2-cmp__scroll"><table class="r2-cmp__table" data-r2-cmp-table><caption>Shortlisted providers, from the same records as the cards.</caption><thead><tr><th scope="col">Field</th></tr></thead></table></div>
 </section>
+{%- endif %}
 <script type="application/json" id="r2-tools-data">{{ rankingTools.compare | dump | safe }}</script>
 {%- endif %}
 <section id="list" class="r2-list" aria-labelledby="list-h">
   <h2 id="list-h" class="h-section r2-h"><span class="i-tile">{% iconFor "category", c.slug %}</span>All {{ entries.length }} {{ noun }}</h2>
-  {%- if rankingTools %}
+  {%- if rankingTools.compare %}
   <p class="r2-ev__legend"><span><i class="r2-ev__key r2-ev__key--i" aria-hidden="true"></i>Lab or register result</span><span><i class="r2-ev__key r2-ev__key--v" aria-hidden="true"></i>Vendor's own pages</span><span><i class="r2-ev__key r2-ev__key--b" aria-hidden="true"></i>Base points, nothing found</span></p>
   {%- endif %}
   <ol class="r2-rows list-none p-0">
   {%- for e in entries %}
-    <li id="rank-{{ e.rank }}" class="card r2-row{% if e.rank == 1 %} r2-row--top{% endif %}"{% if e.v2.tools %} data-r2-rank="{{ e.rank }}" data-r2-web="{{ 1 if e.v2.tools.fit.web else 0 }}" data-r2-mob="{{ 1 if e.v2.tools.fit.mob else 0 }}" data-r2-op="{{ 1 if e.v2.tools.fit.op else 0 }}" data-r2-passive="{{ 1 if e.v2.tools.fit.passive else 0 }}" data-r2-sdk="{{ 1 if e.v2.tools.fit.sdk else 0 }}"{% endif %}>
+    <li id="rank-{{ e.rank }}" class="card r2-row{% if e.rank == 1 %} r2-row--top{% endif %}"{% if e.v2.tools %} data-r2-rank="{{ e.rank }}" {% for k, v in e.v2.tools.fit %} data-r2-{{ k }}="{{ 1 if v else 0 }}"{% endfor %}{% endif %}>
       <span class="r2-row__num">{{ e.rank | pad2 }}</span>
       <span class="r2-row__brand">{% if e.q and e.q.logo.wordmark %}<img class="wordmark r2-row__logo" src="{{ e.q.logo.wordmark }}" alt="">{% else %}<span class="r2-row__wm" aria-hidden="true">{{ e.r.name }}</span>{% endif %}</span>
       <div class="r2-row__main">
@@ -85,7 +87,7 @@
         {%- for ch in e.v2.chips %}<li class="{% if ch.ok %}is-ok{% endif %}">{% if ch.icon %}{% icon ch.icon %}{% if ch.ok %}<span class="visually-hidden">Confirmed: </span>{% endif %}{% elif ch.ok %}<span aria-hidden="true">✓ </span>{% endif %}{{ ch.label }}</li>{% endfor %}
         {%- if e.v2.price %}<li class="is-price">{% if c.evidence == "aml" %}{% icon "price-tag" %}{% endif %}{% if e.v2.price == "Not publicly disclosed" %}Price not published{% else %}{{ e.v2.price }}{% endif %}</li>{% endif %}
       </ul>
-      {%- if e.v2.tools %}
+      {%- if e.v2.tools and e.v2.tools.share %}
       {%- set sh = e.v2.tools.share %}
       <div class="r2-ev">
         <div class="r2-ev__bar" role="img" aria-label="{{ sh.i }}% from lab or register results, {{ sh.v }}% from vendor pages, {{ sh.b }}% base points"><span class="r2-ev__i" style="width: {{ sh.i }}%"></span><span class="r2-ev__v" style="width: {{ sh.v }}%"></span></div>
@@ -114,7 +116,7 @@
       </details>
       {%- endif %}
       <div class="r2-row__foot">
-        {%- if e.v2.tools %}<button type="button" class="btn btn--secondary r2-short" aria-pressed="false" data-r2-short="{{ e.rank }}" hidden>+ Add to shortlist</button>{% endif %}
+        {%- if e.v2.tools and rankingTools.compare %}<button type="button" class="btn btn--secondary r2-short" aria-pressed="false" data-r2-short="{{ e.rank }}" hidden>+ Add to shortlist</button>{% endif %}
         {%- if e.q %}<a class="btn btn--secondary" href="/providers/{{ e.q.slug }}/">Read {{ e.r.name }} review <span aria-hidden="true">→</span></a>{% endif %}
         {%- if e.r.site_link and e.q and e.q.link.url %}<span class="r2-row__site"><a class="btn btn--primary" href="{{ e.q.link.url }}" rel="{{ e.q.link | outRel }}" target="_blank">Visit website <span aria-hidden="true">↗</span></a>{% if (e.q.link.type == "paid" or e.q.link.type == "affiliate") and e.q.link.label != false %}<span class="paid-note">Sponsored link</span>{% endif %}</span>{% endif %}
       </div>
@@ -123,7 +125,7 @@
   {%- endfor %}
   </ol>
   {%- if rankingTools %}
-  <div class="r2-shortbar" data-r2-bar hidden><span data-r2-bar-text></span><a class="btn btn--sm r2-shortbar__go" href="#compare">Compare side by side</a></div>
+  {%- if rankingTools.compare %}<div class="r2-shortbar" data-r2-bar hidden><span data-r2-bar-text></span><a class="btn btn--sm r2-shortbar__go" href="#compare">Compare side by side</a></div>{% endif %}
   {%- endif %}
 </section>
 {%- if rankingTools %}

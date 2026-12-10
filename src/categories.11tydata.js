@@ -78,6 +78,14 @@ export default {
     // Ranking tools (category file ranking_tools: liveness; owner approved the canvas "BeVerified Liveness: evidence coverage
     // and buyer fit filter (mockup)", 2026-12-01): fit filter counts over the listed providers, and the shortlist data.
     rankingTools: (d) => {
+      // Age verification (proposal 2026-12-10): fit filter only, no shortlist; same rule for showing a filter.
+      if (d.c.ranking_tools === "age") {
+        const listed = (d.entries || []).filter((e) => e.v2?.tools);
+        return { filters: [["noface", "No face scan or ID photo"], ["device", "Estimates on the user's device"], ["reuse", "Reusable age result"],
+          ["signal", "Your site gets only over or under"]]
+          .map(([key, label]) => ({ key, label, listed: listed.filter((e) => e.v2.tools.fit[key]).length }))
+          .filter((f) => f.listed > 0 && f.listed <= listed.length - 2), compare: null };
+      }
       if (d.c.ranking_tools !== "liveness") return null;
       const listed = (d.entries || []).filter((e) => e.v2?.tools);
       return {
