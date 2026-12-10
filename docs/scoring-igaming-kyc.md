@@ -130,10 +130,10 @@ Approval rates in your markets, how many abusers get through, how a regulator ju
 
 | Risk | Answer in this draft |
 |---|---|
-| UKGC fines are about operators' own source of funds checks, not vendors | Used as obligations only; AML 15%, scored on vendor-layer features (collection, parsing, open banking, step-up rules) |
+| UKGC fines are about operators' own source of funds checks, not vendors | Used as obligations only; AML 20%, scored on vendor-layer features (collection, parsing, open banking, step-up rules) |
 | Bonus abuse figures come from vendors who sell the fix, LexisNexis included | All of them are labelled vendor research; they explain the job and never score a vendor. No non-vendor source sizes bonus abuse, which is one reason the weight is open (section 12) |
 | Market-by-market database routes favour large suites | Capped at five markets (2.5 points); document and liveness still earn points everywhere |
-| Self-exclusion checks often sit in the PAM, not the KYC vendor | 10% only; the page says so |
+| Self-exclusion checks often sit in the PAM, not the KYC vendor | 5% only, scored on documented connectors; the page says so |
 | PAM connector lists are marketing | Count only a connector shown on the vendor's own page or the PAM's marketplace |
 | Geolocation is a must in the US but not a KYC feature | Out of scope, named in the buyer checklist |
 | Overlap with Identity Verification and Crypto KYC | Shared parts (liveness, PAD, face search) reuse the same fields; weights differ by job |
