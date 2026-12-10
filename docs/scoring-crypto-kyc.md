@@ -69,7 +69,7 @@ All must hold, each stored with a source and a date:
 4. **At least one crypto-specific control in its own product or a named integration:** wallet screening, wallet ownership check, KYT, or Travel Rule. A threshold only; the points come from the Crypto modules criterion. *(Owner to confirm.)*
 5. Generally available.
 
-A provider that fails a rule is left out, not scored low. The page shows "Not in this ranking, and why".
+A provider that fails a rule is left out, not scored low. The page has no "Not in this ranking" block (owner, 10 Dec 2026): providers that fail simply do not appear.
 
 ## 5. Rules for every criterion
 
@@ -194,16 +194,16 @@ Pass rates, how well a VPN detector or a face search works, the quality of a wal
 2. Methodology page: "Crypto KYC" section with criteria, weights, buyer profile and date, changelog, `site.json v3.rubricCrypto`. Published before any score. Sources 4 to 18 opened in full before this step.
 3. Data: rules 3 and 4 for the candidate pool, then the new fields (`scripts/crypto-data/batch-1.json`).
 4. `scripts/rescore-crypto.mjs` reuses the v3.1, IDV 1.0 and Budget KYC functions, writes `reports/rescore-crypto-1.0.csv`. Owner reviews; manual overrides only with a written reason.
-5. One PR: ranking re-ordered, fit filter, cards, quick answer, FAQ and "Not in this ranking, and why" from the records (humanizer, invisible-characters, pre-publish check).
+5. One PR: ranking re-ordered, fit filter, cards, quick answer and FAQ from the records (humanizer, invisible-characters, pre-publish check).
 
 ## 12. Open questions for the owner
 
-Decided by the owner, 10 Dec 2026: fit filter yes; no provider consultation, publish directly; no buyer check before the weights are final.
+Decided by the owner, 10 Dec 2026: fit filter yes; no "Not in this ranking" block; no provider consultation, publish directly; no buyer check before the weights are final.
 
 Still open:
 1. **Weights** as in section 6.
 2. **Rule 4** as a threshold only.
-3. **ComplyAdvantage and Chainalysis** leave the ranking under rule 2 (recommended: without customer KYC they would be ranked on screening alone, with the 30% fraud criterion shared out).
+3. **ComplyAdvantage and Chainalysis** leave the ranking under rule 2 (recommended: without customer KYC they would be ranked on screening alone, with the 30% fraud criterion shared out). They leave without a note on the page.
 
 ## Sources
 
