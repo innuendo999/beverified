@@ -1,6 +1,6 @@
 # iGaming KYC scoring methodology, iGaming KYC 1.0 (draft v1, 2026-12-10)
 
-Status: **weights approved by the owner on 10 Dec 2026** (the independent review's version); buyer profile, eligibility, tracked markets, URL and H1 still open (section 12). A second agent's fact-check of the sources is pending. Nothing is published or scored. Same order as Crypto KYC 1.0 and Age Verification 1.0: this spec, then the methodology section with a date, then data, then scores, then the new ranking page.
+Status: **approved by the owner on 10 Dec 2026** (weights, markets, URL and H1; section 12). Fact-checked and reviewed by independent agents the same day. Nothing is published or scored. Same order as Crypto KYC 1.0 and Age Verification 1.0: this spec, then the methodology section with a date, then data, then scores, then the new ranking page.
 
 The owner approved a separate iGaming KYC ranking on 10 Dec 2026, after the Age Verification review showed that gambling buyers need checks that neither the Identity Verification nor the Age rubric scores. The draft was reviewed against its own weak spots before it was sent (section 10); the answers are already in the criteria.
 
@@ -124,7 +124,7 @@ Approval rates in your markets, how many abusers get through, how a regulator ju
 
 **Candidate pool (rules 2 and 3 first).** First check, 10 Dec 2026, vendor sites through search results: likely fails are Ondato (no gambling page, no database route) and AU10TIX (no database route); Persona and ComplyCube have database routes but no gambling page found yet; Yoti's database route returns only over or under 18, which may not meet rule 3. Seventeen show both. Re-open all in the data pass. Pool: reviewed vendors named by AI Mode or with a gambling page: Sumsub, Veriff, Jumio, Socure, IDnow, Persona, Shufti Pro, iDenfy, Ondato, Incode, Onfido (Entrust), GBG, Trulioo, KYCAID, Signicat, ComplyCube, Didit, Veridas, AU10TIX, Prove, SEON (fraud; KYC route to check), Yoti. Not reviewed: Plaid, LexisNexis Risk Solutions, Experian, TransUnion, Smile ID, Xpoint. Launch at 8 scored providers or more, like Payment Fraud.
 
-**Page (owner to approve):** URL `/providers/igaming-kyc/`; H1 and title are the owner's. A starting point from the queries above: "Best KYC Providers for Online Gambling in 2026".
+**Page (owner approved, 10 Dec 2026):** URL `/providers/igaming-kyc/`, H1 "Best KYC Providers for Online Gambling in 2026".
 
 ## 10. Self-review of this draft (10 Dec 2026)
 
@@ -149,9 +149,9 @@ Approval rates in your markets, how many abusers get through, how a regulator ju
 ## 12. Open questions for the owner
 
 1. ~~Weights~~ Decided 10 Dec 2026: routes 25, bonus abuse 20, AML, source of funds and step-up 20 (financial risk and audit trail moved here), self-exclusion connectors 5, integration 10, pricing 10, data protection 10. Why: abuse figures are vendor research; self-exclusion checks are the operator's duty; AML and data protection carry the regulator and breach risk.
-2. **Tracked markets**: GB, DE, NL, Ontario, US (NJ as reference), BR. The fact-check suggests adding Spain (DGOJ real-time DNI/NIE check; €150 deposit cap and no withdrawals until documents are verified; RGIAJ ban register checked at activation, hourly and at payout), Pennsylvania (ID upload plus liveness and exact SSN, date of birth and surname match since 30 Sep 2025; MFA every 14 days per device from 28 Feb 2026), and Italy (SPID or CIE accepted for account opening since 13 Nov 2025, from a secondary summary). Each added market adds its register to criterion 4 and its eID to criterion 1.
-3. **URL and H1** (section 9).
-4. **Reviews to add before launch**: Plaid and LexisNexis Risk Solutions are named by AI Mode for US sportsbooks; GBG and Trulioo already have reviews.
+2. ~~Tracked markets~~ Decided 10 Dec 2026: GB, DE, NL, Ontario, US (NJ as reference), BR stay. Spain, Italy and US states get their own country iGaming rankings later (content plan); the fact-check notes for them (Spain DGOJ, Pennsylvania PGCB, Italy SPID/CIE) are kept for those specs.
+3. ~~URL and H1~~ Decided 10 Dec 2026: `/providers/igaming-kyc/`, H1 "Best KYC Providers for Online Gambling in 2026".
+4. ~~Reviews before launch~~ Decided 10 Dec 2026: launch first on reviewed providers; Plaid and LexisNexis Risk Solutions are reviewed after the launch and added if they pass.
 
 ## Sources
 
