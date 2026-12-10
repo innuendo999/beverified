@@ -4012,3 +4012,43 @@ a.trk-card__award:hover { text-decoration: underline; }
   .legacy-prose .ofc__t th, .legacy-prose .ofc__t td { border-bottom: 0; padding: 3px 12px; }
   .legacy-prose .ofc__t td[data-ofc-label]::before { content: attr(data-ofc-label) ": "; font-weight: 600; color: var(--muted); font-size: 12px; }
 }
+/* OFAC name check (/publications/ofac-sanctions-lists/, front matter article_tool: ofac-check; owner 2026-12-10) */
+.ofk { margin: 8px 0 32px; border-radius: 16px; overflow: hidden; border: 1px solid var(--cc-line, var(--line)); background: #fff; }
+.ofk__bar { background: var(--cc-navy, #0B1730); color: #fff; padding: 20px 22px 16px; }
+.ofk__kicker { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #AFC0E6; }
+.ofk .ofk__h { margin: 0 0 6px; font-size: 22px; line-height: 1.25; color: #fff; }
+.ofk__sub { margin: 0 0 14px; color: #DCE5FB; font-size: 15px; }
+.ofk__form { display: grid; grid-template-columns: 1fr 190px auto; gap: 12px; align-items: end; }
+.ofk__field label { display: block; font-size: 13px; font-weight: 600; color: #DCE5FB; margin-bottom: 5px; }
+.ofk__field output { font-variant-numeric: tabular-nums; color: #fff; margin-left: 4px; }
+.ofk__field input[type=search] { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1px solid #3A4D78; background: #fff; color: var(--ink); }
+.ofk__field input[type=range] { width: 100%; accent-color: #F1C24B; }
+.ofk__go { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 10px; border: 0; background: #F1C24B; color: var(--cc-navy, #0B1730); cursor: pointer; }
+.ofk__go:focus-visible, .ofk__field input:focus-visible { outline: 3px solid #F1C24B; outline-offset: 2px; }
+.ofk .ofk__fresh { margin: 12px 0 0; font-size: 13px; color: #AFC0E6; }
+.ofk .ofk__fresh.is-stale { color: #F7D27A; }
+.ofk .ofk__stale { margin: 8px 0 0; font-size: 13px; padding: 8px 10px; border-radius: 8px; background: #3A2E0B; color: #F7D27A; }
+.ofk__out:empty, .ofk__form[hidden], .ofk__fresh[hidden] { display: none; }
+.ofk__out { padding: 14px 22px 4px; }
+.ofk .ofk__count, .ofk .ofk__none { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+.ofk .ofk__list { list-style: none; margin: 0; padding: 0; }
+.ofk__hit { padding: 12px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 3em 1fr; column-gap: 10px; align-items: baseline; }
+.ofk__hit > * { grid-column: 2; }
+.ofk__hit > .ofk__score { grid-column: 1; grid-row: 1 / span 5; align-self: start; }
+.ofk__hit:first-child { border-top: 0; }
+.ofk__score { text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 13px; padding: 2px 6px; border-radius: 6px; background: var(--cc-navy, #0B1730); color: #fff; }
+.ofk__name { font-size: 16px; }
+.ofk .ofk__aka, .ofk .ofk__extra { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.ofk .ofk__facts { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.ofk__chip { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: #E8EDF8; color: var(--ink); }
+.ofk__chip--sdn { background: var(--cc-navy, #0B1730); color: #fff; }
+.ofk__chip--plain { background: transparent; border: 1px solid var(--line-strong, var(--line)); font-weight: 500; }
+.ofk .ofk__link { justify-self: start; margin: 6px 0 0; font-size: 13px; font-weight: 600; }
+.ofk .ofk__note { margin: 0; padding: 12px 22px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+@media (max-width: 640px) {
+  .ofk__bar { padding: 16px 16px 14px; }
+  .ofk__form { grid-template-columns: 1fr auto; }
+  .ofk__field--min { grid-column: 1 / -1; grid-row: 2; }
+  .ofk__out { padding: 12px 16px 2px; }
+  .ofk .ofk__note { padding: 12px 16px 14px; }
+}

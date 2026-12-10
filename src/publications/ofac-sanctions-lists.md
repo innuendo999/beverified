@@ -5,6 +5,7 @@ seoDescription: "OFAC's SDN and non-SDN lists, which countries are sanctioned by
 lede: "OFAC publishes the SDN list plus six non-SDN lists, and US banks are expected to screen customers and payments against them. In December 2026 OFAC runs 36 sanctions programmes; only Cuba, Iran, North Korea and three regions of Ukraine are under broad, place-wide sanctions."
 section: publications
 article_style: accent
+article_tool: ofac-check
 cover_label: "OFAC lists"
 cover_motif: anomaly
 published: 2025-04-18
