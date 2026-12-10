@@ -180,6 +180,9 @@ export function scoreCrypto(d) {
   return { rows, total, raw, coverage: w };
 }
 
+// Tie rule: same unrounded score -> higher Fraud defence against account abuse ranks first.
+const fraudOf = (x) => x.r.rows.find((r) => r.key === "fraud")?.score ?? 0;
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const rank = (yaml.load(fs.readFileSync(path.join(root, "src/_data/rankings.yml"), "utf8"))[KEY]?.providers || []).map((p) => p.slug);
   const rows = [];
@@ -199,7 +202,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     }
   }
   const ranked = rows.filter((x) => x.el.ok && x.complete && x.r.total != null)
-    .sort((a, b) => b.r.raw - a.r.raw || (a.oldRank || 99) - (b.oldRank || 99) || a.d.name.localeCompare(b.d.name))
+    .sort((a, b) => b.r.raw - a.r.raw || fraudOf(b) - fraudOf(a) || (a.oldRank || 99) - (b.oldRank || 99) || a.d.name.localeCompare(b.d.name))
     .slice(0, 10);
   ranked.forEach((x, i) => (x.newRank = i + 1));
   const head = ["slug", "name", "eligible", "data_complete", "old_rank", "new_rank", "overall_score", "crypto_score", "crypto_unrounded", "crypto_grade", "weight_scored", ...RUBRIC.map((r) => r[0]), "not_eligible_because", "notes"];

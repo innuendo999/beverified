@@ -699,69 +699,122 @@ crypto:
   - slug: sumsub
     name: Sumsub
     award: Editor's Choice
-    tagline: Onboarding KYC, AML screening and Travel Rule support in one platform, with published pricing.
-    coverage: Global
+    tagline: Identity checks, wallet and transaction screening through named data providers, and its own Travel Rule in one platform.
+    coverage: Global, 220+ countries and territories
     size: SMB to Enterprise
     pros:
-    - Travel Rule support included in the published plans
-    - Used by crypto businesses including Bybit and Wirex
-    - Stated average verification time of 20 seconds
+    - Wallet and transaction screening through named providers, including Chainalysis, Elliptic, Crystal and TRM Labs
+    - Own Travel Rule product with self-hosted wallet checks by signed message or test transfer
+    - Flags VPN, proxy and Tor use and a mismatch between document, address and IP country
     cons:
-    - Monthly minimums of $149 and $299 on the published plans
-    - No wallet screening or on-chain analytics listed in its features
-    - Fraud prevention and transaction monitoring are only in the custom plan
-    legacy_price_shown: From $1.35/verification
-    legacy_rating_shown: 4.7
+    - $1.35 a check on the Basic plan at 1,000 and 10,000 checks a month
+    - Crypto Monitoring is a paid add-on, and some data providers need your own API key
+    - An attacker in a support system went unnoticed for 18 months, reported in Feb 2026
     segments: []
-  - slug: complyadvantage
-    name: ComplyAdvantage
-    award: Best for Enterprise Risk Data
-    tagline: Off-chain sanctions, PEP and adverse-media data, with real-time transaction monitoring on the Enterprise plan.
-    coverage: Global
+  - slug: didit
+    name: Didit
+    award: null
+    tagline: Low published prices, face and document duplicate checks, and its own Travel Rule, with wallet screening on the same balance.
+    coverage: Global, 220+ countries
+    size: Startup to Mid-market
+    pros:
+    - $0.33 a full check at 1,000 and 10,000 checks a month on published prices
+    - 1:N face search and duplicate-document warnings across your users
+    - Own Travel Rule product with a Satoshi test for self-hosted wallets
+    cons:
+    - Its managed wallet screening names no data provider
+    - No human review of undecided cases found
+    - Ongoing monitoring of business customers not documented
+    segments: []
+  - slug: shufti-pro
+    name: Shufti Pro
+    award: null
+    tagline: Strong identity fraud checks, location controls and its own Travel Rule, with wallet screening against sanctions lists.
+    coverage: Global, 240+ countries and territories
     size: SMB to Enterprise
     pros:
-    - Sanctions, PEP and adverse-media screening with ongoing monitoring
-    - Real-time transaction monitoring and payment screening on the Enterprise plan
-    - Starter plan from $99/month is published
+    - Wallet screening against 215+ sanctions lists from government sources, refreshed every 15 minutes
+    - Four wallet ownership methods in its own Travel Rule product, including a Satoshi test and a signature
+    - 1:N facial deduplication plus VPN, proxy and country mismatch warnings
     cons:
-    - Not a native blockchain-analytics engine
-    - Initial setup can be involved, per user reviews
-    - No identity verification, so onboarding KYC needs a second vendor
-    legacy_price_shown: From $99/mo
-    legacy_rating_shown: 4.6
+    - Wallet screening covers sanctions lists only, with no on-chain risk scoring or KYT found
+    - No client-set data retention or public trust page found, and ISO 27001 and SOC 2 are vendor-stated
+    - Prices above the entry plan are quoted
+    segments: []
+  - slug: persona
+    name: Persona
+    award: null
+    tagline: Configurable identity and business checks with strong data controls, and OFAC screening of wallet addresses.
+    coverage: Global, 200+ countries and territories
+    size: Mid-market to Enterprise
+    pros:
+    - Correlated Verifications compares selfies and ID images with submissions from the past 14 days
+    - Client-controlled retention and field-level redaction, with US or EU data residency
+    - KYC and KYB in one platform, including beneficial owners and business monitoring
+    cons:
+    - Its crypto address check uses the OFAC sanctions list only
+    - Travel Rule, wallet ownership checks and transaction monitoring are listed with no named route or method
+    - No published price for a full check at volume
+    segments: []
+  - slug: complycube
+    name: ComplyCube
+    award: null
+    tagline: Identity checks with wallet risk scoring and crypto transaction screening, with Scorechain named as its blockchain analytics partner.
+    coverage: Global, 250+ countries and territories
+    size: SMB to Mid-market
+    pros:
+    - Wallet risk scoring and crypto transaction screening, with Scorechain announced as its partner
+    - Configurable retention with automated deletion, and a public Trust Center
+    - Source of funds collection and KYB with beneficial owners in the same workflow
+    cons:
+    - No iBeta liveness letter found under ComplyCube
+    - No Travel Rule route or self-hosted wallet check found
+    - VPN detection not documented beyond a mention of network spoofing
     segments: []
   - slug: kycaid
     name: KYCAID
     award: null
-    tagline: Configurable KYC and AML flows for exchanges and platforms, with source-of-funds checks.
-    coverage: Global
+    tagline: Configurable KYC flows with VPN blocking, face duplicate matching and crypto address checks.
+    coverage: Global, 240+ countries and territories
     size: SMB to Mid-market
     pros:
-    - Source of funds and payment method checks as add-on modules
-    - Built-in PEP and sanctions screening with ongoing monitoring
-    - Customisable verification flows from one dashboard
+    - Blocks VPN, proxy and Tor and checks IP country against document country
+    - Face duplicate matching and a source of funds check
+    - A setting deletes applicant data after the check is completed
     cons:
-    - Crypto address check (€0.50) names no data provider
-    - No Travel Rule support listed
-    - Its watchlist docs name no data provider (the sample response shows OpenSanctions)
-    legacy_price_shown: From €0.50/check
-    legacy_rating_shown: 4.6
+    - Its crypto address and transaction checks name no data provider
+    - No Travel Rule route or self-hosted wallet check found
+    - No iBeta liveness letter found under KYCAID
     segments: []
-  - slug: null
-    name: Chainalysis
-    tagline: KYT engine tracing on-chain fund flows and wallet-address risk.
-    coverage: Global
+  - slug: socure
+    name: Socure
+    award: null
+    tagline: Identity and fraud platform that uses wallet risk and device signals to trigger extra checks.
+    coverage: Global, document checks in 190 countries
     size: Mid-market to Enterprise
     pros:
-    - Dedicated on-chain forensics and KYT tooling
-    - Address Screening flags sanctioned wallets pre-transfer
-    - Says 50+ regulators worldwide use its data
+    - Wallet risk signals, including closeness to sanctioned wallets, trigger step-up checks
+    - Device intelligence and geolocation that can spot VPN use
+    - Watchlist screening with ongoing monitoring
     cons:
-    - Off-chain KYC/onboarding is not the core product
-    - Enterprise-only pricing
-    - Requires integration work
-    legacy_price_shown: Custom pricing
-    legacy_rating_shown: 4.8
+    - Wallet data source not named and no Travel Rule route found
+    - No client-set retention, trust page or confirmed security certificate found
+    - No human review of undecided cases offered
+    segments: []
+  - slug: blockpass
+    name: Blockpass
+    award: null
+    tagline: Crypto-native KYC with signed-message wallet proofs, its own Travel Rule and published per-check prices.
+    coverage: Global (vendor-stated)
+    size: Startups to mid-market
+    pros:
+    - Unhosted Wallet KYC proves a self-hosted wallet by a signed message
+    - Own Travel Rule solution and a confirmed ISO/IEC 27001:2022 certificate
+    - Published per-check prices, including crypto AML screening
+    cons:
+    - Wallet screening names no data provider, and no KYT engine found
+    - No VPN detection documented
+    - No independent liveness lab letter found
     segments: []
 e-kyc:
   title: Top eKYC Solution Providers in 2026
