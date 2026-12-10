@@ -76,7 +76,7 @@ sources:
     accessed: 2026-10
 ---
 
-OFAC, the US Treasury's sanctions office, publishes more than one list, and they do not carry the same consequences. A hit on the SDN list means you block and report. A hit on the SSI list means certain types of deals are off limits while others are allowed. Mixing them up leads either to frozen payments that should have gone through or to prohibited deals that should have been stopped. This guide explains the three lists people most often compare, plus the other non-SDN lists OFAC still maintains, as of October 2026.
+OFAC, the US Treasury's sanctions office, publishes more than one list, and they do not carry the same consequences. A hit on the SDN list means you block and report. A hit on the SSI list means certain types of deals are off limits while others are allowed. Mixing them up leads either to frozen payments that should have gone through or to prohibited deals that should have been stopped. This guide explains the three lists people most often compare, plus the other non-SDN lists OFAC still maintains, as of November 2026. For every list and programme in one place, see our [OFAC sanctions lists guide](/publications/ofac-sanctions-lists/).
 
 ## The short answer
 

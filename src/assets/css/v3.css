@@ -3977,3 +3977,38 @@ a.trk-card__award:hover { text-decoration: underline; }
 .tmt figcaption { margin-top: 12px; font-size: 13px; color: #4A3A12; }
 .tmt figcaption a { color: var(--cc-navy, #0B1730); font-weight: 600; }
 @media (max-width: 600px) { .legacy-prose .tmt__row { grid-template-columns: 1fr auto; } .tmt__bar { grid-column: 1 / -1; grid-row: 2; } }
+/* OFAC lists article tables (/publications/ofac-sanctions-lists/, 2026-12-10) */
+.ofc { margin: 20px 0 28px; }
+.legacy-prose .ofc__key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.ofc__scroll { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface, #fff); }
+.art--accent .ofc__scroll { background: #fff; border-color: var(--cc-line); }
+.legacy-prose .ofc__t caption { background: transparent; }
+.legacy-prose .ofc__t { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0; display: table; border: 0; }
+.legacy-prose .ofc__t caption { caption-side: top; text-align: left; font-size: 13px; color: var(--muted); padding: 12px 14px 4px; }
+.legacy-prose .ofc__t th, .legacy-prose .ofc__t td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.art--accent .ofc__t th, .art--accent .ofc__t td { border-bottom-color: var(--cc-line); }
+.legacy-prose .ofc__t thead th { font-size: 12px; font-weight: 600; color: var(--muted); }
+.legacy-prose .ofc__t tbody th { font-weight: 600; min-width: 9rem; }
+.ofc__t tbody th small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+.legacy-prose .ofc__t tbody tr:last-child th, .legacy-prose .ofc__t tbody tr:last-child td { border-bottom: 0; }
+.legacy-prose .ofc__key > span { margin-right: 10px; }
+.ofc__chip { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.4; padding: 2px 8px; border-radius: 6px; margin: 0 4px 4px 0; white-space: nowrap; }
+.ofc__chip--broad { background: var(--cc-navy, #0B1730); color: #fff; }
+.ofc__chip--government { background: var(--cc-blue, #1F4FD8); color: #fff; }
+.ofc__chip--partial { background: #FBE3D6; color: #7A2E0E; }
+.ofc__chip--targeted { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+.ofp { margin: 20px 0 28px; }
+.ofp__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+.legacy-prose .ofp__h { margin: 0 0 6px; font-weight: 600; }
+.legacy-prose .ofp ul { margin: 0; padding-left: 18px; font-size: 15px; }
+.legacy-prose .ofp li { margin: 0 0 4px; }
+@media (max-width: 640px) { .ofp__cols { grid-template-columns: 1fr; } }
+.art--accent .cc-tl__item p { color: #DCE5FB; }
+@media (max-width: 640px) {
+  .legacy-prose .ofc__t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .legacy-prose .ofc__t, .legacy-prose .ofc__t tbody, .legacy-prose .ofc__t tr, .legacy-prose .ofc__t th, .legacy-prose .ofc__t td { display: block; width: auto; }
+  .legacy-prose .ofc__t caption { display: block; }
+  .legacy-prose .ofc__t tr { border-bottom: 1px solid var(--line); padding: 6px 0; }
+  .legacy-prose .ofc__t th, .legacy-prose .ofc__t td { border-bottom: 0; padding: 3px 12px; }
+  .legacy-prose .ofc__t td[data-ofc-label]::before { content: attr(data-ofc-label) ": "; font-weight: 600; color: var(--muted); font-size: 12px; }
+}

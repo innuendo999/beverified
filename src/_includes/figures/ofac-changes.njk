@@ -1,0 +1,3 @@
+{#- Dated OFAC changes since 2025 (Syria, lists, 50 Percent Rule, Venezuela, Cuba, Russia). Data: ofacView.changes. No blank lines inside the markup. -#}
+{%- set ov = ofacView -%}
+<figure class="art-fig cc-tl ofx"><ol>{% for c in ov.changes %}<li class="cc-tl__item is-done"><time datetime="{{ c.iso }}">{{ c.label }}</time><span class="cc-tl__tag">{{ c.tag }}</span><p><a href="{{ c.url }}" rel="nofollow noopener" target="_blank">{{ c.text }}</a></p></li>{% endfor %}</ol><figcaption>Changes since July 2025, each linked to OFAC's notice, the order or the law; checked {{ ov.checkedLabel }}.</figcaption></figure>
