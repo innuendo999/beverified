@@ -1,0 +1,10 @@
+{#- Transaction monitoring systems table for /guide/transaction-monitoring-a-complete-guide/. Data: tmGuideView.js; markup and script: cap-map.njk. -#}
+{%- set cm = {
+  view: tmGuideView,
+  legend: "Features you need",
+  caption: "Monitoring features that " + (tmGuideView.rows | length) + " providers say they offer, from their own pages: every provider in our AML software for banks ranking, then providers from our Fraud Prevention ranking that state transaction monitoring, in ranking order",
+  empty: "None of these providers says it offers all of these features. Untick a feature to see who offers the rest.",
+  note: 'What a provider says it offers is not a test of how well it detects. Each review links the page we read. Scores live in our <a href="/providers/aml/banks/">AML software for banks</a> and <a href="/providers/fraud-prevention/">Fraud Prevention</a> rankings.',
+  csv: "transaction-monitoring-systems.csv"
+} -%}
+{% include "figures/cap-map.njk" %}

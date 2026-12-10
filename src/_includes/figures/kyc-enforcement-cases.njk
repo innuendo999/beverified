@@ -1,5 +1,3 @@
-{#- Enforcement findings where an automated or remote KYC step failed, for /publications/kyc-automation-for-banks/.
-Data: kycAutomationView.cases, picked by id and pin from src/_data/enforcement.yml (AML Fines Tracker). Nothing typed here.
-No blank lines inside the markup. -#}
-{%- set km = kycAutomationView -%}
-<figure class="art-fig kae"><ol class="kae__list">{% for c in km.cases %}<li class="kae__item" id="case-{{ c.id }}"><p class="kae__step">{{ c.step }}</p><p class="kae__finding">{{ c.finding }}</p><p class="kae__meta"><strong>{{ c.firm }}</strong><span>{{ c.reg }}, {{ c.date }}</span><span>{{ c.amount }}</span><a href="{{ c.doc }}" rel="nofollow noopener" target="_blank" data-keep-link>{{ c.reg }} document, {{ c.pin }}</a><a href="/aml-fines/#{{ c.id }}">In the tracker</a></p></li>{% endfor %}</ol><figcaption>Findings from each regulator's document, summarised in our words, with the page they are on. From our <a href="/aml-fines/">AML Fines Tracker</a>, checked {{ km.enforcementChecked }}.</figcaption></figure>
+{#- Enforcement cases for /publications/kyc-automation-for-banks/. Data: kycAutomationView.cases; markup: enf-cases.njk. -#}
+{%- set ec = { cases: kycAutomationView.cases, checked: kycAutomationView.enforcementChecked } -%}
+{% include "figures/enf-cases.njk" %}
