@@ -136,7 +136,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("inSection", (list, section) => section === "all" ? list : (list || []).filter((a) => a.data.section === section));
   // Top n related articles by shared providers (2), categories (1), topics (2); newest first on ties
   eleventyConfig.addFilter("relatedPosts", (list, url, data, n = 3) => {
-    const sh = (a, b) => (a || []).filter((x) => (b || []).includes(x)).length;
+    // Topics compare without case: "Sanctions screening" and "Sanctions Screening" are one topic.
+    const low = (v) => (v || []).map((x) => String(x).toLowerCase());
+    const sh = (a, b) => low(a).filter((x) => low(b).includes(x)).length;
     return (list || []).filter((a) => a.url !== url)
       .map((a, i) => ({ a, i, s: 2 * sh(arr(a.data.provider_slugs), data.providers) + sh(arr(a.data.ranking_keys), data.categories) + 2 * sh(a.data.topics, data.topics) }))
       .sort((x, y) => y.s - x.s || x.i - y.i).slice(0, n).map((x) => x.a);
