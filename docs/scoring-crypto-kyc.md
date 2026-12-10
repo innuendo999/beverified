@@ -1,6 +1,6 @@
 # Crypto KYC scoring methodology, Crypto KYC 1.0 (draft v2, 2026-12-10)
 
-Status: **draft v2 for the owner's approval** (buyer profile, eligibility, criteria and weights). Nothing here is published or scored yet. Same order as eKYC 1.0 and Liveness 1.1: this spec, then the methodology section on /methodology/ with a date, then data, then scores, then the ranking switch.
+Status: **draft v2.1 for the owner's approval** (buyer profile, eligibility, criteria and weights). Nothing here is published or scored yet. Same order as eKYC 1.0 and Liveness 1.1: this spec, then the methodology section on /methodology/ with a date, then data, then scores, then the ranking switch.
 
 Applies to the ranking `/providers/crypto/` (rankings.yml key `crypto`). The H1 and title stay as they are (owner's).
 
@@ -44,7 +44,7 @@ Two kinds of evidence, kept apart. **Obligations** (what the exchange must do) c
 
 | # | Job | Obligation | Where vendors differ | Criterion |
 |---|---|---|---|---|
-| 1 | Stop farmed, bought and synthetic accounts | EBA ML/TF Risk Factors Guidelines, Guideline 21 for CASPs (16 Jan 2024): 21.5(b)(iii) an IP or device linked to multiple customers; 21.12(a) more than one reliable source for identity | CoinDesk (via Yahoo News): one vendor of verified accounts said it produces 1,500 to 2,000 synthetic verified accounts a month. CertiK: a "KYC actor" can cost as little as USD 8 for a basic exchange or bank account. MIT Technology Review, 15 Apr 2026: nearly two dozen Telegram channels claiming to break major exchanges and banks; one KYC provider saw multi-step attempts including virtual-camera bypasses almost triple. FATF 7th targeted update (16 Jul 2026): deepfakes and synthetic identities growing at scale. FinCEN FIN-2024-Alert004 | **Fraud defence against account abuse** 30% |
+| 1 | Stop farmed, bought and synthetic accounts | EBA ML/TF Risk Factors Guidelines, Guideline 21 for CASPs (16 Jan 2024): 21.5(b)(iii) an IP or device linked to multiple customers; 21.12(a) more than one reliable source for identity | CoinDesk (via Yahoo News, date to confirm, possibly 2020): one vendor of verified accounts said it produces 1,500 to 2,000 synthetic verified accounts a month. CertiK: a "KYC actor" can cost as little as USD 8 for a basic exchange or bank account. MIT Technology Review, 15 Apr 2026: nearly two dozen Telegram channels claiming to break major exchanges and banks; one KYC provider saw multi-step attempts including virtual-camera bypasses almost triple. FATF 7th targeted update (16 Jul 2026): deepfakes and synthetic identities growing at scale. FinCEN FIN-2024-Alert004 | **Fraud defence against account abuse** 30% |
 | 2 | Keep sanctioned and prohibited users out, including on a VPN | OFAC Sanctions Compliance Guidance for the Virtual Currency Industry (Oct 2021): geolocation and IP blocking, known VPN IPs, improbable logins. OFAC Binance (21 Nov 2023) and Poloniex (1 May 2023) settlements. EBA GL 21.5(a)(vi) anonymising software incl. VPN | Whether the vendor gives IP, VPN and residence-mismatch signals in the onboarding decision, or the exchange must build them | **Location and sanctions controls** 15% |
 | 3 | Know the customer's wallets, prove a self-hosted wallet is theirs, send Travel Rule data | TFR (Regulation 2023/1113): ownership check over EUR 1,000 for self-hosted addresses, Travel Rule with no minimum between CASPs. EBA/GL/2024/11 para 83 (signed message, small test transfer, attended or unattended verification showing the address), para 77 (blockchain analytics or third-party data to identify self-hosted addresses). EBA GL 21.11 and 21.13 | One vendor vs three; whether the data source is named. Buyers who already run KYT and Travel Rule elsewhere do not need it (AI Mode, above) | **Crypto modules** 15% + fit filter |
 | 4 | Protect users' ID documents | GDPR Art 28 and 32 for EU processors; MiCA CASPs answer for their providers | Fractal ID, a web3 KYC vendor, breach of 14 Jul 2024: names, emails, phones, addresses, wallet addresses and document scans. Coinbase Form 8-K, 15 May 2025: government ID images among the data taken by bribed support agents; USD 180M to 400M estimated cost. KYC data tied to wallets makes users targets | **Data protection** 10% |
@@ -131,7 +131,7 @@ Points, sub-score = points + 1, cap 5:
 - configurable retention and deletion of documents and selfies (new key `capabilities.retention_controls`): +1;
 - data residency choice (`capabilities.data_residency`): +0.5;
 - public subprocessor list (`capabilities.subprocessors`): +0.5;
-- no counted breach in the last 24 months (`incidents.yml`): +0.5.
+- published security or trust page with the vendor's data handling (new key `capabilities.trust_page`): +0.5.
 
 Deduction: a counted data breach in the last 24 months, -1 on this criterion. A regulatory action against the vendor, -1 on the criterion it concerns. `counted: false` entries are not deducted.
 
@@ -163,7 +163,7 @@ Pass rates, how well a VPN detector or a face search works, the quality of a wal
 
 ## 9. New data fields
 
-- Same shape as other capabilities (`status`, `note`, `source`, `checked`), written by `scripts/set-capabilities.py`: `geo_ip`, `vpn_detection`, `location_mismatch`, `doc_reuse`, `source_of_funds`, `retention_controls`.
+- Same shape as other capabilities (`status`, `note`, `source`, `checked`), written by `scripts/set-capabilities.py`: `geo_ip`, `vpn_detection`, `location_mismatch`, `doc_reuse`, `source_of_funds`, `retention_controls`, `trust_page`.
 - `capabilities.wallet_screening{ status, data_source, … }` and `capabilities.kyt{ status, data_source, … }`; `data_source`: `own`, a partner name, or `not_named`.
 - `capabilities.wallet_ownership{ status, methods[]: signed_message | test_transfer | attended | unattended | other, … }`.
 - `capabilities.travel_rule{ status, route: own | <partner name> | not_named, … }`.
@@ -198,12 +198,12 @@ Pass rates, how well a VPN detector or a face search works, the quality of a wal
 
 ## 12. Open questions for the owner
 
+Decided by the owner, 10 Dec 2026: fit filter yes; no provider consultation, publish directly; no buyer check before the weights are final.
+
+Still open:
 1. **Weights** as in section 6.
 2. **Rule 4** as a threshold only.
-3. **Fit filter** "I already have a KYT or Travel Rule provider": build it, or no filter?
-4. **ComplyAdvantage and Chainalysis** leave the ranking under rule 2.
-5. **Provider consultation** before publishing (as Travel Rule 1.0) or publish directly (as eKYC 1.0)?
-6. **Buyer check:** 2 or 3 questions to MLROs at exchanges you know, before the weights are final? The jobs above come from regulators, incidents and AI Mode, not from buyers.
+3. **ComplyAdvantage and Chainalysis** leave the ranking under rule 2 (recommended: without customer KYC they would be ranked on screening alone, with the 30% fraud criterion shared out).
 
 ## Sources
 
