@@ -108,7 +108,7 @@ Few banks buy all of this from one vendor. The usual architecture is a few speci
 
 ## KYC automation tools by step
 
-BeVerified reviews {{ km.stats.providers }} providers that list at least one of these steps, and only {{ km.stats.all }} say they cover all seven, so most banks combine two or three tools. Sanctions and PEP screening is the most common step ({{ km.stats.perStep.sanctions_pep }} providers) and transaction monitoring the least common ({{ km.stats.perStep.transaction_monitoring }}). Tick the steps you want from one provider to see who claims them.
+BeVerified reviews {{ km.stats.providers }} providers that list at least one of these steps, and only {{ km.stats.all }} say they cover all seven, so most banks combine two or three tools. Sanctions and PEP screening is the most common step ({{ km.stats.perStep.sanctions_pep }} providers) and transaction monitoring the least common ({{ km.stats.perStep.transaction_monitoring }}). The table below shows ten of them: every provider in our [AML software for banks ranking](/providers/aml/banks/), which covers screening and monitoring, and the top three in our [eKYC ranking](/providers/e-kyc/), which covers identity checks. Tick the steps you want from one provider to see who claims them.
 
 {% include "figures/kyc-stack-map.njk" %}
 

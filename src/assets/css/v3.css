@@ -3642,15 +3642,19 @@ textarea.sf-in { resize: vertical; }
 .legacy-prose .kam__t caption { caption-side: top; text-align: left; font-size: 13px; color: var(--muted); padding: 12px 14px 4px; }
 .legacy-prose .kam__t th, .legacy-prose .kam__t td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
 .art--accent .kam__t th, .art--accent .kam__t td { border-bottom-color: var(--cc-line); }
-.legacy-prose .kam__t thead th { font-size: 12px; line-height: 1.25; font-weight: 600; color: var(--muted); vertical-align: bottom; min-width: 72px; }
+.legacy-prose .kam__t thead th { font-size: 12px; line-height: 1.25; font-weight: 600; color: var(--muted); vertical-align: bottom; min-width: 64px; }
 .legacy-prose .kam__t th[scope="row"], .legacy-prose .kam__t thead th:first-child { text-align: left; padding-left: 14px; white-space: nowrap; position: sticky; left: 0; background: inherit; }
 .art--accent .kam__t th[scope="row"], .art--accent .kam__t thead th:first-child { background: var(--cc-paper); }
-.kam__t th[scope="row"] small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+.kam__t th[scope="row"] small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); white-space: normal; }
+.legacy-prose .kam__t th[scope="row"] { min-width: 132px; max-width: 168px; white-space: normal; }
+.legacy-prose .kam__t th[scope="row"] small a { color: var(--muted); text-decoration: none; }
+.legacy-prose .kam__t th[scope="row"] small a:hover { text-decoration: underline; }
 .legacy-prose .kam__t tbody tr:last-child th, .legacy-prose .kam__t tbody tr:last-child td { border-bottom: 0; }
 .kam__y { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--cc-navy, #0B1730); }
 .kam__h { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--cc-navy, #0B1730); background: linear-gradient(90deg, var(--cc-navy, #0B1730) 50%, transparent 50%); box-sizing: border-box; }
 .kam__w { display: block; font-size: 11px; color: var(--muted); }
 .kam__n { color: #9AA5B8; }
+.kam__nw { white-space: nowrap; }
 .kam__u { color: #C4CBD6; font-weight: 700; }
 .legacy-prose .kam__key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin: 10px 0 0; }
 .kam__key > span { display: inline-flex; align-items: center; gap: 6px; }
