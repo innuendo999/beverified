@@ -335,8 +335,8 @@ capabilities:
     source: 3
     checked: '2026-12-10'
   age_challenge_age:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
+    status: 'yes'
+    note: age requirements set by country; the client sets the threshold the result is checked against
     source: 3
     checked: '2026-12-10'
   age_signal_only:
@@ -366,8 +366,8 @@ capabilities:
     checked: '2026-12-10'
   age_price:
     status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 3
+    note: the business pricing page cited for the age check price returned page not found on 10 Dec 2026; no other published price found
+    source: '2'
     checked: '2026-12-10'
 certifications:
 - name: ISO/IEC 30107-3 Level 3 (iBeta)
@@ -391,11 +391,11 @@ certifications:
   what: Annual audit
   status: vendor_stated
   source: 10
-- name: ACCS 1:2020 age estimation Level 2
+- name: ACCS 1:2025 age assurance
   program: accs
-  what: Facial age estimation
-  status: vendor_stated
-  source: 11
+  what: 'ACCS 1:2025 Technical Requirements for Age Assurance Systems, category Age Assurance, active, valid until 6 Sep 2029 (ACCS public registry, checked 10 Dec 2026)'
+  status: confirmed
+  source: 26
 - name: NIST FATE age estimation (NISTIR 8525)
   program: other
   what: 'Age estimation results listed under the developer name Yoti in the FATE AEV report, checked 10 Dec 2026'
@@ -535,6 +535,10 @@ sources:
 - title: FATE Age Estimation and Verification report (developer names)
   publisher: NIST
   url: https://pages.nist.gov/frvt/reports/aev/fate_aev_report.pdf
+  accessed: '2026-12'
+- title: 'ACCS public registry, Yoti Ltd'
+  publisher: Age Check Certification Scheme
+  url: https://accscheme.com/registry/?reg_search=Yoti+Ltd
   accessed: '2026-12'
 entity:
   wikidata: null
