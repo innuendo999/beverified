@@ -117,7 +117,7 @@ export const MAP = {
   category: {
     kyc: "id-card", "identity-verification": "person-check", "e-kyc": "phone", "liveness-detection": "liveness",
     "age-verification": "age", kyb: "company", aml: "screening", "aml/banks": "bank", crypto: "wallet",
-    "travel-rule": "travel-rule", "cheap-kyc": "price-tag", "know-your-agent": "agent", "fraud-prevention": "fraud",
+    "travel-rule": "travel-rule", "cheap-kyc": "price-tag", "know-your-agent": "agent", "fraud-prevention": "fraud", "igaming-kyc": "shield-check",
     uk: "location", eu: "location", australia: "location", brazil: "location", canada: "location", india: "location", mexico: "location", nigeria: "location", peru: "location", singapore: "location", "south-africa": "location",
   },
   section: { news: "news", guide: "guide", publications: "research", compare: "compare", recap: "research", incidents: "incident", glossary: "info" },

@@ -64,3 +64,17 @@ Every missing key was written with an explicit value (`scripts/igaming-data/batc
 No vendor documents a connector to GAMSTOP, OASIS, CRUKS, BetGuard, the Brazilian central register or the New Jersey list, so criterion 4 scores 1 for everyone. No vendor names a credit reference or open banking source for affordability.
 
 Open: SEON `manual_review` not checked; no `budget{}` for Jumio, Incode, Veridas, IDnow, SEON and Signicat, so they take the lowest pricing band.
+
+## Pricing and Signicat re-check (11 Dec 2026, owner's Chrome)
+
+Pricing pages re-opened for the six providers without `budget{}`; `pricing.verified` moved to 2026-12 for each.
+- Jumio, Incode, IDnow: no public price (Jumio and IDnow have no pricing page; Incode's AI information page says pricing is not publicly disclosed).
+- SEON: the pricing page prices fraud plans only ($699 a month Starter); identity verification is not priced.
+- Signicat: pricing page asks for a quote; it loaded without a bot check today.
+- Veridas: no price on its own site (the pricing URL redirects to the homepage). Its AWS Marketplace listing shows $1.37 per identity verification on a 12-month contract; added as `budget{}` (contract annual, not self-serve). Pricing criterion 2 to 3; Veridas stays #10.
+
+Signicat's gambling page and fraud hub opened today: bonus abuse is named as a threat, but no face search, device, document reuse, VPN or email and phone controls are described. Its batch 3 `not_disclosed` values became `no` (`scripts/igaming-data/batch-4.json`); no score change.
+
+## Didit re-check (11 Dec 2026)
+
+Re-opened: pricing page ($0.33 full KYC check), security and compliance page (ISO/IEC 27001:2022, SOC 2 Type 2 report on request, iBeta Level 1 and Level 2 reports, EU processing by default, retention set by the customer, public sub-processor list), questionnaires docs (Source of Funds template with file upload), database validation table (all six markets) and face search, device and IP, email and phone docs. Every scored key holds. Its lead comes from documented features; no correction.
