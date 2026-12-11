@@ -19,7 +19,7 @@ Vendor docs and product pages opened in the owner's Chrome (`scripts/igaming-dat
 |---|---|---|---|
 | Veriff | yes | GB, US, DE, NL, CA, BR (registry keys: credit bureau, consumer, residential, utility, phone, tax registration) | |
 | Didit | yes | GB, US, DE, NL, CA, BR (service table: credit bureau, DMV, residential, CPF, Datavalid) | |
-| Jumio | yes | GB electoral roll, BR Receita Federal CPF, US DMV, NL Kadaster | |
+| Jumio | yes | GB electoral roll, BR Receita Federal CPF, US DMV | NL (Kadaster, a land registry) |
 | Incode | yes | BR driver's licence and CPF registry, US state DMV (GovMatch) | |
 | iDenfy | yes | GB credit data, US identity graph | |
 | Veridas | yes | BR Receita Federal CPF (opt-in, after document capture), US AAMVA | |
@@ -38,4 +38,4 @@ Vendor docs and product pages opened in the owner's Chrome (`scripts/igaming-dat
 
 Not re-checked: Onfido (Entrust bot check), Yoti (database route returns an age result only, so it fails rule 3), Ondato and ComplyCube (fail rule 2).
 
-Open points for the owner: Jumio's NL Kadaster is a land registry, not a person register (counted because the source is named); Veridas `non_doc` stays `not_disclosed` because both routes run after document capture.
+Owner decision, 11 Dec 2026: a source counts only when it holds a name with a date of birth or an ID number, so Jumio's NL Kadaster (land registry) does not count. Veridas `non_doc` stays `not_disclosed` because both routes run after document capture.

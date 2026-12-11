@@ -75,7 +75,7 @@ A provider that fails is left out, not scored low. No "Not in this ranking" bloc
 
 ### 6.1 Player verification routes (25%)
 
-Database verification in each tracked market (`db_verification{ markets[]: { market, data_source } }`: GB, US, DE, NL, CA, BR) +0.5 each, cap 2.5; a market counts only with the data source named (credit bureau, electoral roll, Receita Federal CPF, bank or telco). Document and liveness with a confirmed PAD lab letter at Level 2 or higher +1 (no letter: +0.5). NFC chip reading or a German eID route (`nfc`, `eid`) +0.5. Database first, document only on a miss, in one configured flow (`db_first_fallback`) +0.5, only for markets whose rules allow database-only onboarding (Pennsylvania, for example, requires an ID upload and liveness).
+Database verification in each tracked market (`db_verification{ markets[]: { market, data_source } }`: GB, US, DE, NL, CA, BR) +0.5 each, cap 2.5; a market counts only with the data source named (credit bureau, electoral roll, Receita Federal CPF, bank or telco) and only when that source holds data about the person: a name with a date of birth or an ID number. Address or property registers without those fields (a land registry, for example) do not count (owner, 11 Dec 2026). Document and liveness with a confirmed PAD lab letter at Level 2 or higher +1 (no letter: +0.5). NFC chip reading or a German eID route (`nfc`, `eid`) +0.5. Database first, document only on a miss, in one configured flow (`db_first_fallback`) +0.5, only for markets whose rules allow database-only onboarding (Pennsylvania, for example, requires an ID upload and liveness).
 
 ### 6.2 Bonus abuse and multi-accounting (20%)
 
