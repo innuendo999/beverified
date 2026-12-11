@@ -190,6 +190,35 @@ items:
     publisher: Sumsub
     url: https://sumsub.com/newsroom/security-incident-update/
     accessed: '2026-11'
+- id: lexisnexis-2024-12
+  slug: lexisnexis
+  vendor: LexisNexis Risk Solutions
+  date: '2024-12-25'
+  occurred: 'Data taken Dec 25, 2024; LNRS learned of it Apr 1, 2025; notices dated May 2, 2025'
+  type: breach
+  sensitivity: high
+  status: contained
+  counted: true
+  confirmed_by: LNRS breach notice filed with the Nebraska Attorney General
+  timeline:
+  - {when: 'Dec 25, 2024', what: 'Data taken from a third-party software development platform'}
+  - {when: 'Apr 1, 2025', what: 'LNRS receives a report from an unknown third party'}
+  - {when: 'May 2, 2025', what: 'Notices sent; 364,333 people affected per the Maine filing'}
+  customer_actions: [Ask which of your customers' records were in the affected data, Check how the vendor secures its code repositories and developer accounts]
+  title: Personal data of 364,333 people taken through LexisNexis Risk Solutions' GitHub account
+  summary: LexisNexis Risk Solutions says an unauthorised third party took LNRS data from a third-party platform it used for software development. The data varied by person and could include names, contact details, Social Security numbers, driver's licence numbers and dates of birth.
+  data: [Names, Contact details, Social Security numbers, Driver's licence numbers, Dates of birth]
+  scale: 364,333 people (Maine filing, as reported)
+  response: LNRS says its own networks and systems were not affected and that it found no evidence of further misuse. It investigated with outside cybersecurity experts, notified law enforcement, strengthened its controls and offered two years of Experian IdentityWorks.
+  sources:
+  - title: LexisNexis Risk Solutions notice of data breach (2 May 2025)
+    publisher: Nebraska Attorney General
+    url: https://nebraska.gov/ago/data-breach/documents/5a0cb2ed-a27a-44c2-b803-f6417b396282.pdf
+    accessed: '2026-12'
+  - title: Data broker giant LexisNexis says breach exposed personal information of over 364,000 people
+    publisher: TechCrunch
+    url: https://techcrunch.com/?p=3012445
+    accessed: '2026-12'
 - id: veriff-2025-11
   slug: veriff
   vendor: Veriff
