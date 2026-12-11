@@ -1,0 +1,471 @@
+{
+ "veriff": {
+  "sources": [
+   {
+    "title": "Metadata database verification (registry list)",
+    "publisher": "Veriff",
+    "url": "https://devdocs.veriff.com/docs/metadata-database-verification",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "yes",
+    "markets": [
+     {
+      "market": "GB",
+      "data_source": "credit bureau, consumer and financial services data"
+     },
+     {
+      "market": "US",
+      "data_source": "credit bureau, consumer, financial services and phone data"
+     },
+     {
+      "market": "DE",
+      "data_source": "credit bureau, consumer, phone and utility data"
+     },
+     {
+      "market": "NL",
+      "data_source": "consumer, residential and utility data"
+     },
+     {
+      "market": "CA",
+      "data_source": "credit bureau (FINTRAC) and residential data"
+     },
+     {
+      "market": "BR",
+      "data_source": "national ID and tax registration (CPF) data"
+     }
+    ],
+    "note": "registry keys listed per country in Veriff developer docs",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "sumsub": {
+  "sources": [
+   {
+    "title": "Non-doc identity verification",
+    "publisher": "Sumsub",
+    "url": "https://docs.sumsub.com/docs/non-doc-identity-verification",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "yes",
+    "markets": [
+     {
+      "market": "CA",
+      "data_source": "credit reporting institutions (credit file, dual process)"
+     }
+    ],
+    "note": "non-doc list also names BR, NL, GB and US without naming the data source, so only CA counts",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "jumio": {
+  "sources": [
+   {
+    "title": "Government database checks",
+    "publisher": "Jumio",
+    "url": "https://www.jumio.com/products/government-database-checks/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "yes",
+    "markets": [
+     {
+      "market": "GB",
+      "data_source": "electoral roll"
+     },
+     {
+      "market": "BR",
+      "data_source": "Receita Federal CPF"
+     },
+     {
+      "market": "US",
+      "data_source": "state DMV driver's licence records"
+     },
+     {
+      "market": "NL",
+      "data_source": "Kadaster (land registry)"
+     }
+    ],
+    "note": "product page lists UK Electoral Roll, Brazil CPF and Receita Federal, US DMV driver's licence check and Netherlands Kadaster",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "socure": {
+  "sources": [
+   {
+    "title": "Socure Verify (identity verification)",
+    "publisher": "Socure",
+    "url": "https://www.socure.com/products/identity-verification",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "yes",
+    "markets": [
+     {
+      "market": "US",
+      "data_source": "credit bureau, alternative credit, telco and SSN data"
+     }
+    ],
+    "note": "US data sources only; no other tracked market named",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "idnow": {
+  "sources": [
+   {
+    "title": "Data verification",
+    "publisher": "IDnow",
+    "url": "https://www.idnow.io/solutions/identity-verification/data-verification/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "yes",
+    "markets": [
+     {
+      "market": "BR",
+      "data_source": "CPF verification"
+     }
+    ],
+    "note": "page also names 2+2 checks in the UK without naming the data source, so GB does not count",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "persona": {
+  "sources": [
+   {
+    "title": "Authoritative databases and issuing sources",
+    "publisher": "Persona",
+    "url": "https://withpersona.com/product/verifications/authoritative-databases-issuing-sources",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "yes",
+    "markets": [
+     {
+      "market": "US",
+      "data_source": "SSA records (eCBSV) and state DMV records (AAMVA)"
+     }
+    ],
+    "note": "40+ countries claimed; only US sources named. Persona states eCBSV is not a standalone identity check",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "shufti-pro": {
+  "sources": [
+   {
+    "title": "Database verification",
+    "publisher": "Shufti",
+    "url": "https://shuftipro.com/database-verification/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "partial",
+    "markets": [],
+    "note": "237 sources across 27+ countries by type (registries, credit bureaus, telco); Germany named with 75% coverage but no source per market",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "idenfy": {
+  "sources": [
+   {
+    "title": "Soft ID verification",
+    "publisher": "iDenfy",
+    "url": "https://documentation.idenfy.com/guides/dashboard/kyc/soft-id-verification",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "yes",
+    "markets": [
+     {
+      "market": "GB",
+      "data_source": "credit data"
+     },
+     {
+      "market": "US",
+      "data_source": "US identity graph"
+     }
+    ],
+    "note": "docs: available in the USA and UK only, two databases named 'Credit and US Identity Graph'",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "incode": {
+  "sources": [
+   {
+    "title": "Government verification sources (GovMatch)",
+    "publisher": "Incode",
+    "url": "https://developer.incode.com/general-reference/government-verification-sources/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "yes",
+    "markets": [
+     {
+      "market": "BR",
+      "data_source": "driver's licence and taxpayer (CPF) registry"
+     },
+     {
+      "market": "US",
+      "data_source": "state DMV issuing databases"
+     }
+    ],
+    "note": "country pages: Brazil system of record and United States GovMatch",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "gbg": {
+  "sources": [
+   {
+    "title": "Know your customer",
+    "publisher": "GBG",
+    "url": "https://www.gbg.com/en/assess-risk/know-your-customer/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "partial",
+    "markets": [],
+    "note": "identity data in 50 countries claimed; no market or source named on the KYC or gaming pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "trulioo": {
+  "sources": [
+   {
+    "title": "Person verification API reference",
+    "publisher": "Trulioo",
+    "url": "https://developer.trulioo.com/reference/kyc-person-verification",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "partial",
+    "markets": [],
+    "note": "195 countries claimed; no source per tracked market found on public pages",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "kycaid": {
+  "sources": [
+   {
+    "title": "Brazil non-doc verification",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/brazil/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "yes",
+    "markets": [
+     {
+      "market": "BR",
+      "data_source": "Receita Federal CPF"
+     }
+    ],
+    "note": "non-doc countries: Brazil, India, Kazakhstan, Peru, Mexico, Nigeria",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "didit": {
+  "sources": [
+   {
+    "title": "Database validation overview",
+    "publisher": "Didit",
+    "url": "https://docs.didit.me/core-technology/database-validation/overview",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "yes",
+    "markets": [
+     {
+      "market": "GB",
+      "data_source": "credit bureau, financial services and residential data"
+     },
+     {
+      "market": "US",
+      "data_source": "state DMV and credit bureau"
+     },
+     {
+      "market": "DE",
+      "data_source": "credit bureau"
+     },
+     {
+      "market": "NL",
+      "data_source": "residential data"
+     },
+     {
+      "market": "CA",
+      "data_source": "credit bureau (FINTRAC)"
+     },
+     {
+      "market": "BR",
+      "data_source": "CPF tax registration and Datavalid"
+     }
+    ],
+    "note": "service table lists each check by country",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "veridas": {
+  "sources": [
+   {
+    "title": "Receita Federal (third-party services)",
+    "publisher": "Veridas",
+    "url": "https://docs.veridas.com/digital-onboarding-general-information/cloud/2026.5/third-party-services/receita-federal/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AAMVA check",
+    "publisher": "Veridas",
+    "url": "https://veridas.com/en/aamva-check-identity-verification-trusted-data/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "yes",
+    "markets": [
+     {
+      "market": "BR",
+      "data_source": "Receita Federal CPF"
+     },
+     {
+      "market": "US",
+      "data_source": "DMV records via AAMVA"
+     }
+    ],
+    "note": "Receita Federal is opt-in and runs after document capture",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "seon": {
+  "sources": [
+   {
+    "title": "eKYC",
+    "publisher": "SEON",
+    "url": "https://docs.seon.io/identity/ekyc",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "yes",
+    "markets": [
+     {
+      "market": "BR",
+      "data_source": "CPF lookup"
+     }
+    ],
+    "note": "45 checks in 19 countries against registries and credit bureaus; SSN named as an input but no US source named",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "prove": {
+  "sources": [
+   {
+    "title": "Prove review record (product pages)",
+    "publisher": "Prove",
+    "url": "https://www.prove.com/solutions/pre-fill",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "partial",
+    "markets": [],
+    "note": "phone-centric identity data; developer docs need a login, so no source per market was checked",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "signicat": {
+  "sources": [
+   {
+    "title": "Data verification",
+    "publisher": "Signicat",
+    "url": "https://www.signicat.com/products/identity-proofing/data-verification",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "db_verification": {
+    "status": "yes",
+    "markets": [
+     {
+      "market": "DE",
+      "data_source": "SCHUFA Identity Check (credit bureau)"
+     }
+    ],
+    "note": "30+ registries; page read by our research agent on 10 Dec 2026; signicat.com shows a bot check in the browser, so it was not re-opened",
+    "source": "@1",
+    "checked": "2026-12-10"
+   }
+  }
+ },
+ "au10tix": {
+  "sources": [],
+  "capabilities": {
+   "db_verification": {
+    "status": "no",
+    "markets": [],
+    "note": "no database route found",
+    "checked": "2026-12-10"
+   }
+  }
+ }
+}

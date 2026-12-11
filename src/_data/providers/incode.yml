@@ -318,6 +318,12 @@ capabilities:
     source: 44
     checked: '2026-12-10'
     url: https://www.incode.com/industries/gambling/
+  db_verification:
+    status: 'yes'
+    note: 'country pages: Brazil system of record and United States GovMatch'
+    source: 45
+    checked: '2026-12-10'
+    markets: ['{''market'': ''BR'', ''data_source'': "driver''s licence and taxpayer (CPF) registry"}', '{''market'': ''US'', ''data_source'': ''state DMV issuing databases''}']
 integration:
   checked: '2026-11'
   docs_public:
@@ -633,6 +639,10 @@ sources:
 - title: Gambling or iGaming page
   publisher: incode
   url: https://www.incode.com/industries/gambling/
+  accessed: '2026-12'
+- title: Government verification sources (GovMatch)
+  publisher: Incode
+  url: https://developer.incode.com/general-reference/government-verification-sources/
   accessed: '2026-12'
 entity:
   wikidata: null
