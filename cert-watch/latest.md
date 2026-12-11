@@ -1,9 +1,9 @@
-# Certification watch, 2026-12-10
+# Certification watch, 2026-12-11
 
 ## Sources
 
-- ibeta_pad: ok, 291 rows
-- uk_dvs: ok, 68 rows
+- ibeta_pad: ok, 292 rows
+- uk_dvs: ok, 70 rows
 - fido: ok, 8 rows
 - rivr: ok
 - lab_news: ok
