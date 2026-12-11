@@ -79,7 +79,7 @@ Current entries against rules 2 and 3, records checked 2026-10 (re-checked in th
 - Each age method key records who runs it (`run_by: own | <partner name>`); a partner method counts as an add-on.
 - A price counts only when the item states a per-check amount for an age check and the volume it applies to; a "from" teaser with no volume falls back to the KYC bands.
 - Incidents: a security incident in `incidents.yml` in the last 24 months that exposed age-check or ID data costs 1 under 6.3; a regulator's privacy fine about age checks costs 0.5 under 6.4. Each event counts once.
-- VerifyMy is on v3.0 and fails rule 1 until its review is re-checked; that re-check comes before the ranking switch.
+- VerifyMy and Paravision kept v3.0 under rule 4 of `docs/scoring-v3.1.md` until their category had its own methodology. With Age Verification 1.0 in place, such a specialist meets rule 1 once its facts are re-checked (`last_verified` within 90 days); its overall review score is not changed. VerifyMy was re-checked on 10 Dec 2026.
 
 ## 6. Criteria and weights
 

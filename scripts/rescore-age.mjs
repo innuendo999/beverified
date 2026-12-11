@@ -137,7 +137,12 @@ const FNS = { methods, robustness, assurance, privacy, pricing: price, integrati
 export function eligibility(d) {
   const why = [];
   if (!d.score) why.push("no published review score");
-  if (d.methodology && d.methodology !== "v3.1") why.push(`review on ${d.methodology}, needs a re-check`);
+  // docs/scoring-v3.1.md rule 4: Quantexa, Verified, VerifyMy and Paravision kept v3.0 until their category had its own
+  // methodology. Age Verification 1.0 is that methodology, so a v3.0 specialist is ranked here once its facts are
+  // re-checked (last_verified within 90 days); its overall review score is not changed.
+  const SPECIALISTS = ["verifymy", "paravision", "verified", "quantexa"];
+  const fresh = d.last_verified && (TODAY - new Date(d.last_verified)) / 864e5 <= 90;
+  if (d.methodology && d.methodology !== "v3.1" && !(SPECIALISTS.includes(d.slug) && fresh)) why.push(`review on ${d.methodology}, needs a re-check`);
   const ownMethods = METHODS.filter(([k]) => own(cap(d, k))).length;
   if (ownMethods < 2) why.push(`${ownMethods} accepted method(s) run by the vendor, needs 2`);
   return { ok: !why.length, why };
