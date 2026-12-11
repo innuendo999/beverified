@@ -1,6 +1,6 @@
 # KYB scoring methodology, KYB 1.0 (draft v1, 2026-12-11)
 
-Status: **draft for the owner, not approved.** Nothing is published or scored. Same order as Crypto KYC 1.0, Age Verification 1.0 and iGaming KYC 1.0: this spec, then the methodology section with a date, then data, then scores, then the ranking switch on `/providers/kyb/`.
+Status: **approved by the owner on 11 Dec 2026** (weights, tracked markets, scope; section 12). Primary enforcement sources opened the same day. Nothing is published or scored yet. Same order as Crypto KYC 1.0, Age Verification 1.0 and iGaming KYC 1.0: this spec, then the methodology section with a date, then data, then scores, then the ranking switch on `/providers/kyb/`.
 
 The owner asked for KYB 1.0 on 11 Dec 2026. KYB is the last large ranking still sorted by the shared v3.1 identity score, which is why KYCAID (4.6) can sit above Sumsub (4.8) by hand and why the order says nothing about registry or ownership work.
 
@@ -30,7 +30,7 @@ Obligations come from law and enforcement. The fines below are against firms for
 | # | Job | Obligation | Where vendors differ | Criterion |
 |---|---|---|---|---|
 | 1 | Confirm the business exists and is what it says, from an authoritative source | UK MLR 2017 reg 28(3): obtain and verify name, registration number, registered office and principal place of business; reasonable measures for the law it is subject to, its constitution and its directors. FinCEN CDD rule 31 CFR 1010.230 and the CIP rules: identify and verify legal entity customers. AMLR (EU) 2024/1624 Art 22: identification data for legal entities | Direct connections to official registries vs aggregated or cached data, which markets have a named source, US Secretary of State and IRS TIN matching, retrieval of official extracts | **Registry verification** 25% |
-| 2 | Find the people who own or control it and verify them | UK reg 28(3A) and (4): understand ownership and control, identify and verify beneficial owners; reg 30A: check the PSC register before the relationship and report material discrepancies to Companies House. FinCEN CDD: verify each 25% owner and one control person at first account opening (exceptive relief order, Feb 2026). AMLR Art 22(7): the central register is consulted in addition to the firm's own verification, not instead of it; AMLA final draft CDD RTS, 1 Oct 2026, details what to collect. Enforcement: FCA, Monzo, 7 Jul 2025, £21.1M (until late 2020 its procedures did not require verifying all beneficial owners and PSCs of business customers, nor reporting discrepancies with Companies House; remediation verified over 19,000 of them); FCA, Nationwide, Dec 2025, £44.1M (controls did not capture beneficial ownership of business activity); FinCEN, Canaccord Genuity, 6 Mar 2026, $80M (failed to consistently verify beneficial ownership) | Automatic unwrapping through holding companies and across borders, control persons, lookup of BO and PSC registers, support for discrepancy reports, KYC with liveness on owners and directors in the same flow | **Ownership and people** 25% |
+| 2 | Find the people who own or control it and verify them | UK reg 28(3A) and (4): understand ownership and control, identify and verify beneficial owners; reg 30A: check the PSC register before the relationship and report material discrepancies to Companies House. FinCEN CDD: verify each 25% owner and one control person at first account opening (exceptive relief order, Feb 2026). AMLR Art 22(7): the central register is consulted in addition to the firm's own verification, not instead of it; AMLA final draft CDD RTS, 1 Oct 2026, details what to collect. Enforcement: FCA, Monzo final notice, 7 Jul 2025, £21,091,300 (its business-customer procedures did not provide for verifying all beneficial owners and PSCs, ¶5.3(3), nor for reporting material discrepancies to Companies House, ¶4.38; remediation verified about 19,198 of them, ¶4.37); FCA, Nationwide final notice, 11 Dec 2025, £44,078,500 (about 16,000 personal accounts used for business activity, ¶4.58(b); CDD did not capture sufficient data on businesses, including their beneficial owners, ¶2.10(a)); FinCEN, Canaccord Genuity consent order 2026-01, 6 Mar 2026, $80M (failed to consistently verify beneficial owners of legal entity customers, and its policies did not define control persons, section II.E.5.a) | Automatic unwrapping through holding companies and across borders, control persons, lookup of BO and PSC registers, support for discrepancy reports, KYC with liveness on owners and directors in the same flow | **Ownership and people** 25% |
 | 3 | Screen the company and its people | Sanctions laws (OFAC 50% rule, EU and UK ownership and control tests), PEP rules, AMLR risk factors | Screening of the entity, directors and owners in one case, ownership-based sanctions exposure, adverse media, risk scoring, industry classification and website checks for merchants | **Screening and risk** 15% |
 | 4 | Keep the file current | AMLR Art 26 and UK reg 28(11): ongoing monitoring; reg 30A(2A): register checks during ongoing monitoring | Alerts on registry status, director and ownership changes, re-screening, webhooks, scheduled refresh | **Ongoing monitoring** 15% |
 | 5 | Handle the cases that do not resolve automatically | none specific (operational) | Company document parsing, case management with an audit trail, hosted business onboarding form, API, SDKs and sandbox | **Integration and case handling** 10% |
@@ -142,22 +142,22 @@ Auto-approval and match rates on your customers, how fresh each registry feed is
 4. `scripts/rescore-kyb.mjs`, report `reports/rescore-kyb-1.0.csv`, owner review of the order.
 5. Ranking switch: cards, quick answer, FAQ, awards (humanizer, invisible-characters, pre-publish check). Template changes with screenshots first.
 
-## 12. Open questions for the owner
+## 12. Owner decisions
 
-1. **Weights:** registry 25, ownership 25, screening 15, monitoring 15, integration 10, pricing 5, security 5. Pricing is low because almost every vendor quotes KYB (6 of 24 records publish a price); raise it if you want price to decide more.
-2. **Tracked markets:** US, UK and EU only, or add one more (Singapore, UAE, Canada)?
-3. **Orchestration layers and data vendors** (Alloy, Taktile, Kyckr, Moody's): keep out, as drafted, or review Kyckr as a registry specialist?
-4. **New reviews before the switch:** none planned; the switch runs on reviewed providers, as with iGaming KYC.
+1. ~~Weights~~ Decided 11 Dec 2026: registry 25, ownership and people 25, screening 15, monitoring 15, integration and case handling 10, pricing 5, security 5. Pricing stays low because almost every vendor quotes KYB (6 of 24 records publish a price).
+2. ~~Tracked markets~~ Decided 11 Dec 2026: US, UK and EU only.
+3. ~~Orchestration layers and data vendors~~ Decided 11 Dec 2026: not scored (Alloy, Taktile, Kyckr, Moody's and the rest); named on the page as other tool types.
+4. New reviews before the switch: none; the switch runs on reviewed providers, as with iGaming KYC.
 
 ## Sources
 
 1. UK Money Laundering Regulations 2017, reg 28 (customer due diligence). https://www.legislation.gov.uk/uksi/2017/692/regulation/28
 2. UK Money Laundering Regulations 2017, reg 30A (register checks and discrepancy reporting). https://www.legislation.gov.uk/uksi/2017/692/regulation/30A
 3. Regulation (EU) 2024/1624 (AMLR). https://eur-lex.europa.eu/eli/reg/2024/1624/oj
-4. AMLA, final report on draft RTS on customer due diligence (Art 28(1) AMLR), 1 Oct 2026, as summarised by Forvis Mazars (Art 22(7): register is a cross-check). https://www.forvismazars.com/lu/en/insights/our-publications2/articles/amla-s-final-draft-rts-implications-for-luxembourg (open the AMLA final report itself before the methodology section)
+4. AMLA, final report on draft RTS on customer due diligence (Art 28(1) AMLR), 1 Oct 2026, as summarised by Forvis Mazars (Art 22(7): register is a cross-check). https://www.forvismazars.com/lu/en/insights/our-publications2/articles/amla-s-final-draft-rts-implications-for-luxembourg (the AMLA final report itself was not opened; the methodology section cites only the AMLR article)
 5. FinCEN, exceptive relief from CDD rule requirements (Feb 2026). https://fincen.gov/news/news-releases/fincen-issues-exceptive-relief-streamline-customer-due-diligence-requirements
-6. FCA, Monzo Bank Ltd final notice, 7 Jul 2025, £21,091,300, as summarised by Herbert Smith Freehills Kramer. https://www.hsfkramer.com/notes/fsrandcorpcrime/2025-posts/aml-update-5-aug-2025 (open the FCA final notice before the methodology section)
-7. FCA, Nationwide Building Society, Dec 2025, £44,078,500, as summarised by Stephenson Harwood. https://www.stephensonharwood.com/insights/nationwide-s-aml-fine-more-lessons-on-sars-and-the-need-to-know-your-customer/ (open the FCA final notice before the methodology section)
-8. FinCEN, Canaccord Genuity LLC, 6 Mar 2026, $80M, as summarised by Bass, Berry & Sims. https://www.jdsupra.com/legalnews/fincen-update-huge-penalty-on-broker-6073699/ (open the FinCEN order before the methodology section)
+6. FCA, Final Notice to Monzo Bank Limited, 7 Jul 2025 (¶2.5, 4.37, 4.38, 5.3). https://www.fca.org.uk/publication/final-notices/monzo-bank-limited.pdf
+7. FCA, Final Notice to Nationwide Building Society, 11 Dec 2025 (¶2.10, 4.50, 4.58). https://www.fca.org.uk/publication/final-notices/nationwide-building-society-2025.pdf
+8. FinCEN, Consent Order No. 2026-01, Canaccord Genuity LLC, 6 Mar 2026 (section II.E.5.a). https://www.fincen.gov/system/files/2026-03/Canaccord-Consent-Order-No-2026-01.pdf
 
 Ahrefs, GSC, live SERP and AI Mode: owner's Chrome and Ahrefs MCP, 11 Dec 2026; log to `claude/beverified-semantics.md`.
