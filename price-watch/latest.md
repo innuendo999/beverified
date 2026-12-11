@@ -1,6 +1,6 @@
-# Price watch 2026-12-10
+# Price watch 2026-12-11
 
-31 of 37 pricing pages read.
+32 of 38 pricing pages read.
 
 ## Record figures not found on the page
 
@@ -25,8 +25,10 @@ Each line is a price in our record that the vendor page no longer shows. Open th
 
 ## Money figures that changed since the last run
 
-None (or first run).
+Figures added to or removed from a page since the previous read. Often a new plan or a price change; sometimes a banner or currency switch.
 
+- Didit: added $53, $55, $57, $63, $65, $79, $77, $97; removed $50, $52, $54, $56, $58, $68, $73, $74, $78, $89, $93. https://didit.me/pricing
+- Socure: added $2, $10, $11, $12, $13, $14, $15, $16, $22, $25, $29, $21, $5, $8, $28, $35, $3, $40, $41, $42, $43, $44, $45, $47, $49, $70, $66, $74, $7; removed $5.2. https://www.socure.com/pricing
 
 ## Pages we could not read
 
