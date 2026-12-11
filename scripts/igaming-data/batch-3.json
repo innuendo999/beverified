@@ -1,0 +1,965 @@
+{
+ "veriff": {
+  "sources": [
+   {
+    "title": "Fraud Prevention Feature Overview (PDF)",
+    "publisher": "Veriff",
+    "url": "https://www.veriff.com/wp-content/uploads/2025/05/Fraud-Prevention-Feature-Overview.pdf",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "ProBet Database Verification",
+    "publisher": "Veriff",
+    "url": "https://devdocs.veriff.com/docs/pro-bet-database-verification",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Session deletion API",
+    "publisher": "Veriff",
+    "url": "https://devdocs.veriff.com/apidocs/v1sessionsid-3",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "face_search": {
+    "status": "partial",
+    "note": "face blocklist built from extracted face embeddings; no search across all verified players described",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "device_intelligence": {
+    "status": "yes",
+    "note": "device and network fingerprinting",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "vpn_detection": {
+    "status": "yes",
+    "note": "warning labels for VPN use and device network mismatch",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "doc_reuse": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "digital_footprint": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "source_of_funds": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "financial_risk": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "self_exclusion": {
+    "status": "partial",
+    "note": "ProBet check in Brazil covers people restricted from betting (minors, athletes, PEPs); not a self-exclusion register",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "db_first_fallback": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "retention_controls": {
+    "status": "yes",
+    "note": "session deletion through the API",
+    "source": "@3",
+    "checked": "2026-12-11"
+   }
+  },
+  "integration": {
+   "pam_connectors": {
+    "status": "no",
+    "names": [],
+    "note": "no PAM platform with a published connector found",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "didit": {
+  "sources": [
+   {
+    "title": "Face Search 1:N",
+    "publisher": "Didit",
+    "url": "https://docs.didit.me/core-technology/face-search/overview",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Device and IP Analysis",
+    "publisher": "Didit",
+    "url": "https://docs.didit.me/core-technology/ip-analysis/overview",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Email Verification",
+    "publisher": "Didit",
+    "url": "https://docs.didit.me/core-technology/email-verification/overview",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Non-document ID verification",
+    "publisher": "Didit",
+    "url": "https://docs.didit.me/core-technology/id-verification/non-doc-lookup",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Verified identity (step-up)",
+    "publisher": "Didit",
+    "url": "https://docs.didit.me/authentication/verified-identity",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "face_search": {
+    "status": "yes",
+    "note": "face compared against all approved users and the blocklist during liveness",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "device_intelligence": {
+    "status": "yes",
+    "note": "device fingerprinting with duplicate-device matches",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "digital_footprint": {
+    "status": "yes",
+    "note": "email risk (breached, disposable) and phone risk scoring",
+    "source": "@3",
+    "checked": "2026-12-11"
+   },
+   "reverification": {
+    "status": "yes",
+    "note": "step-up checks before payouts and other sensitive actions",
+    "source": "@5",
+    "checked": "2026-12-11"
+   },
+   "financial_risk": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "self_exclusion": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "db_first_fallback": {
+    "status": "yes",
+    "note": "database lookup falls back to document capture in one flow",
+    "source": "@4",
+    "checked": "2026-12-11"
+   }
+  },
+  "integration": {
+   "pam_connectors": {
+    "status": "no",
+    "names": [],
+    "note": "no PAM platform with a published connector found",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "jumio": {
+  "sources": [
+   {
+    "title": "Face Lookup (synthetic identity fraud)",
+    "publisher": "Jumio",
+    "url": "https://www.jumio.com/synthetic-identity-fraud/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Risk Signals",
+    "publisher": "Jumio",
+    "url": "https://www.jumio.com/products/risk-signals/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "face_search": {
+    "status": "yes",
+    "note": "Face Lookup searches ID and selfie faces against previous transactions",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "device_intelligence": {
+    "status": "yes",
+    "note": "Device Risk check",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "vpn_detection": {
+    "status": "yes",
+    "note": "Device Risk flags proxies, GPS emulation and rooting",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "digital_footprint": {
+    "status": "yes",
+    "note": "phone number and email risk checks",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "doc_reuse": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "source_of_funds": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "financial_risk": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "self_exclusion": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "db_first_fallback": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "retention_controls": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  },
+  "integration": {
+   "pam_connectors": {
+    "status": "no",
+    "names": [],
+    "note": "no PAM platform with a published connector found",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "incode": {
+  "sources": [
+   {
+    "title": "Online gambling",
+    "publisher": "Incode",
+    "url": "https://www.incode.com/industries/gambling/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "face_search": {
+    "status": "yes",
+    "note": "face-based duplicate detection across accounts",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "device_intelligence": {
+    "status": "yes",
+    "note": "device signals against bonus abusers and bot farms",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "risk_scoring": {
+    "status": "yes",
+    "note": "risk-based step-up, including on risky withdrawals",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "db_first_fallback": {
+    "status": "yes",
+    "note": "starts with data verification, document check only when needed",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "doc_reuse": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "vpn_detection": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "digital_footprint": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "source_of_funds": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "audit_trail": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "financial_risk": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "self_exclusion": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "eid": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "retention_controls": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "subprocessors": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  },
+  "integration": {
+   "pam_connectors": {
+    "status": "no",
+    "names": [],
+    "note": "no PAM platform with a published connector found",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "idenfy": {
+  "sources": [
+   {
+    "title": "Duplicate Check",
+    "publisher": "iDenfy",
+    "url": "https://documentation.idenfy.com/guides/dashboard/kyc/duplicate-check",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Proxy Check",
+    "publisher": "iDenfy",
+    "url": "https://documentation.idenfy.com/fraud-prevention/proxy-check",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Fraud probability",
+    "publisher": "iDenfy",
+    "url": "https://documentation.idenfy.com/fraud-prevention/fraud-probability",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Risk assessment",
+    "publisher": "iDenfy",
+    "url": "https://documentation.idenfy.com/fraud-prevention/risk-assessment",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Verification report",
+    "publisher": "iDenfy",
+    "url": "https://documentation.idenfy.com/kyc/verification-report",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Identification deletion",
+    "publisher": "iDenfy",
+    "url": "https://documentation.idenfy.com/kyc/deletion",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "NuxGame partners with iDenfy (PR Newswire, 28 Apr 2026)",
+    "publisher": "NuxGame",
+    "url": "https://www.tullahomanews.com/?p=105687",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "face_search": {
+    "status": "yes",
+    "note": "new face compared against all completed verifications",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "doc_reuse": {
+    "status": "partial",
+    "note": "duplicate check on the document photo face; no document number reuse check described",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "vpn_detection": {
+    "status": "yes",
+    "note": "proxy, VPN and Tor detection",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "digital_footprint": {
+    "status": "yes",
+    "note": "fraud probability from email and phone signals",
+    "source": "@3",
+    "checked": "2026-12-11"
+   },
+   "risk_scoring": {
+    "status": "yes",
+    "note": "AI risk assessment per session",
+    "source": "@4",
+    "checked": "2026-12-11"
+   },
+   "audit_trail": {
+    "status": "yes",
+    "note": "verification reports with an audit trail",
+    "source": "@5",
+    "checked": "2026-12-11"
+   },
+   "retention_controls": {
+    "status": "yes",
+    "note": "deletion through the API",
+    "source": "@6",
+    "checked": "2026-12-11"
+   },
+   "device_intelligence": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "source_of_funds": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "financial_risk": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "self_exclusion": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "db_first_fallback": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "eid": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "subprocessors": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  },
+  "integration": {
+   "pam_connectors": {
+    "status": "yes",
+    "names": [
+     "NuxGame"
+    ],
+    "note": "integration announced by NuxGame",
+    "source": "@7",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "veridas": {
+  "sources": [
+   {
+    "title": "iGaming",
+    "publisher": "Veridas",
+    "url": "https://veridas.com/en/igaming/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "face_search": {
+    "status": "yes",
+    "note": "Deduplication Check listed in the iGaming flow",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "device_intelligence": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "doc_reuse": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "vpn_detection": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "digital_footprint": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "source_of_funds": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "risk_scoring": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "audit_trail": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "financial_risk": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "self_exclusion": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "db_first_fallback": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "eid": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "retention_controls": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "subprocessors": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  },
+  "integration": {
+   "pam_connectors": {
+    "status": "no",
+    "names": [],
+    "note": "no PAM platform with a published connector found",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "sumsub": {
+  "sources": [
+   {
+    "title": "New account fraud prevention",
+    "publisher": "Sumsub",
+    "url": "https://sumsub.com/account-fraud-prevention/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Fraud prevention (iGaming)",
+    "publisher": "Sumsub",
+    "url": "https://sumsub.com/fraud-prevention/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Sumsub and SoftGamings partnership",
+    "publisher": "Sumsub",
+    "url": "https://sumsub.com/newsroom/sumsub-and-softgamings-forge-strategic-partnership-to-enhance-player-verification-and-fraud-prevention/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "digital_footprint": {
+    "status": "yes",
+    "note": "email and phone risk at registration",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "self_exclusion": {
+    "status": "partial",
+    "note": "iGaming page lists self-excluded players; no register connector named",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "financial_risk": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "db_first_fallback": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  },
+  "integration": {
+   "pam_connectors": {
+    "status": "yes",
+    "names": [
+     "SoftGamings"
+    ],
+    "note": "EvenBet Gaming and NuxGame integrations reported by the trade press",
+    "source": "@3",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "socure": {
+  "sources": [
+   {
+    "title": "Gaming",
+    "publisher": "Socure",
+    "url": "https://www.socure.com/industries/gaming",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "digital_footprint": {
+    "status": "yes",
+    "note": "Email RiskScore and Phone RiskScore",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "risk_scoring": {
+    "status": "yes",
+    "note": "RiskScore products",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "face_search": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "audit_trail": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "financial_risk": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "self_exclusion": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "db_first_fallback": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "eid": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "subprocessors": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  },
+  "integration": {
+   "pam_connectors": {
+    "status": "no",
+    "names": [],
+    "note": "no PAM platform with a published connector found",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "idnow": {
+  "sources": [
+   {
+    "title": "Gaming and gambling",
+    "publisher": "IDnow",
+    "url": "https://idnow.io/industry/gaming-gambling/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "financial_risk": {
+    "status": "partial",
+    "note": "affordability checks claimed; no credit reference or open banking source named",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "face_search": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "device_intelligence": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "doc_reuse": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "vpn_detection": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "digital_footprint": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "source_of_funds": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "self_exclusion": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "db_first_fallback": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "retention_controls": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  },
+  "integration": {
+   "pam_connectors": {
+    "status": "no",
+    "names": [],
+    "note": "no PAM platform with a published connector found",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "kycaid": {
+  "sources": [],
+  "capabilities": {
+   "device_intelligence": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "digital_footprint": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "financial_risk": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "self_exclusion": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "db_first_fallback": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  },
+  "integration": {
+   "pam_connectors": {
+    "status": "no",
+    "names": [],
+    "note": "gambling page says it integrates by REST API with any platform; no PAM connector named",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "seon": {
+  "sources": [
+   {
+    "title": "Duplicate detection",
+    "publisher": "SEON",
+    "url": "https://docs.seon.io/knowledge-base/idv/duplicate-detection",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "iGaming",
+    "publisher": "SEON",
+    "url": "https://seon.io/industries/igaming/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "face_search": {
+    "status": "yes",
+    "note": "face vector match across verification sessions",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "doc_reuse": {
+    "status": "yes",
+    "note": "exact document ID match across sessions",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "vpn_detection": {
+    "status": "partial",
+    "note": "VPN mentioned only in a customer quote on the iGaming page",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "digital_footprint": {
+    "status": "yes",
+    "note": "email, phone and online activity signals",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "source_of_funds": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "reverification": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "financial_risk": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "self_exclusion": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "db_first_fallback": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "nfc": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "eid": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "retention_controls": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "subprocessors": {
+    "status": "no",
+    "note": "not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  },
+  "integration": {
+   "pam_connectors": {
+    "status": "no",
+    "names": [],
+    "note": "no PAM platform with a published connector found",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "signicat": {
+  "sources": [],
+  "capabilities": {
+   "face_search": {
+    "status": "not_disclosed",
+    "note": "signicat.com showed a bot check in the browser on 10 and 11 Dec 2026; not bypassed, so not checked",
+    "checked": "2026-12-11"
+   },
+   "device_intelligence": {
+    "status": "not_disclosed",
+    "note": "signicat.com showed a bot check in the browser on 10 and 11 Dec 2026; not bypassed, so not checked",
+    "checked": "2026-12-11"
+   },
+   "doc_reuse": {
+    "status": "not_disclosed",
+    "note": "signicat.com showed a bot check in the browser on 10 and 11 Dec 2026; not bypassed, so not checked",
+    "checked": "2026-12-11"
+   },
+   "vpn_detection": {
+    "status": "not_disclosed",
+    "note": "signicat.com showed a bot check in the browser on 10 and 11 Dec 2026; not bypassed, so not checked",
+    "checked": "2026-12-11"
+   },
+   "digital_footprint": {
+    "status": "not_disclosed",
+    "note": "signicat.com showed a bot check in the browser on 10 and 11 Dec 2026; not bypassed, so not checked",
+    "checked": "2026-12-11"
+   },
+   "source_of_funds": {
+    "status": "not_disclosed",
+    "note": "signicat.com showed a bot check in the browser on 10 and 11 Dec 2026; not bypassed, so not checked",
+    "checked": "2026-12-11"
+   },
+   "financial_risk": {
+    "status": "not_disclosed",
+    "note": "signicat.com showed a bot check in the browser on 10 and 11 Dec 2026; not bypassed, so not checked",
+    "checked": "2026-12-11"
+   },
+   "self_exclusion": {
+    "status": "not_disclosed",
+    "note": "signicat.com showed a bot check in the browser on 10 and 11 Dec 2026; not bypassed, so not checked",
+    "checked": "2026-12-11"
+   },
+   "db_first_fallback": {
+    "status": "not_disclosed",
+    "note": "signicat.com showed a bot check in the browser on 10 and 11 Dec 2026; not bypassed, so not checked",
+    "checked": "2026-12-11"
+   },
+   "retention_controls": {
+    "status": "not_disclosed",
+    "note": "signicat.com showed a bot check in the browser on 10 and 11 Dec 2026; not bypassed, so not checked",
+    "checked": "2026-12-11"
+   }
+  },
+  "integration": {
+   "pam_connectors": {
+    "status": "not_disclosed",
+    "names": [],
+    "note": "signicat.com showed a bot check in the browser on 10 and 11 Dec 2026; not bypassed, so not checked",
+    "checked": "2026-12-11"
+   }
+  }
+ }
+}

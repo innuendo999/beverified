@@ -734,7 +734,25 @@ capabilities:
     note: non-doc list also names BR, NL, GB and US without naming the data source, so only CA counts
     source: 68
     checked: '2026-12-10'
-    markets: ['{''market'': ''CA'', ''data_source'': ''credit reporting institutions (credit file, dual process)''}']
+    markets: [{market: CA, data_source: 'credit reporting institutions (credit file, dual process)'}]
+  digital_footprint:
+    status: 'yes'
+    note: email and phone risk at registration
+    source: 69
+    checked: '2026-12-11'
+  self_exclusion:
+    status: 'partial'
+    note: iGaming page lists self-excluded players; no register connector named
+    source: 48
+    checked: '2026-12-11'
+  financial_risk:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  db_first_fallback:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
 integration:
   checked: '2026-11'
   docs_public:
@@ -769,6 +787,12 @@ integration:
     note: AML case webhooks and applicant status webhooks
     source: 43
     checked: '2026-11-23'
+  pam_connectors:
+    status: 'yes'
+    note: EvenBet Gaming and NuxGame integrations reported by the trade press
+    source: 70
+    checked: '2026-12-11'
+    names: [SoftGamings]
 coverage:
   checked: '2026-11'
   countries:
@@ -1201,6 +1225,14 @@ sources:
 - title: Non-doc identity verification
   publisher: Sumsub
   url: https://docs.sumsub.com/docs/non-doc-identity-verification
+  accessed: '2026-12'
+- title: New account fraud prevention
+  publisher: Sumsub
+  url: https://sumsub.com/account-fraud-prevention/
+  accessed: '2026-12'
+- title: Sumsub and SoftGamings partnership
+  publisher: Sumsub
+  url: https://sumsub.com/newsroom/sumsub-and-softgamings-forge-strategic-partnership-to-enhance-player-verification-and-fraud-prevention/
   accessed: '2026-12'
 entity:
   wikidata: null

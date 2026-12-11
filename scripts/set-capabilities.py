@@ -37,6 +37,8 @@ def scalar(v):
         return "true" if v else "false"
     if isinstance(v, (int, float)):
         return str(v)
+    if isinstance(v, dict):
+        return yaml.safe_dump(v, default_flow_style=True, width=10_000, allow_unicode=True, sort_keys=False).strip()
     s = str(v)
     if s in ("yes", "no", "partial", "add_on", "not_disclosed") or re.fullmatch(r"[\d-]+", s):
         return f"'{s}'"

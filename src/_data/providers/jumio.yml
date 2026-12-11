@@ -348,10 +348,54 @@ capabilities:
     url: https://www.jumio.com/industries/gaming/
   db_verification:
     status: 'yes'
-    note: product page lists UK Electoral Roll, Brazil CPF and Receita Federal, US DMV driver's licence check and Netherlands Kadaster
+    note: product page lists UK Electoral Roll, Brazil CPF and Receita Federal and the US DMV driver's licence check; Netherlands Kadaster is a land registry with no date of birth or ID number, so NL does not count
     source: 34
     checked: '2026-12-10'
-    markets: ['{''market'': ''GB'', ''data_source'': ''electoral roll''}', '{''market'': ''BR'', ''data_source'': ''Receita Federal CPF''}', '{''market'': ''US'', ''data_source'': "state DMV driver''s licence records"}', '{''market'': ''NL'', ''data_source'': ''Kadaster (land registry)''}']
+    markets: [{market: GB, data_source: electoral roll}, {market: BR, data_source: Receita Federal CPF}, {market: US, data_source: state DMV driver's licence records}]
+  face_search:
+    status: 'yes'
+    note: Face Lookup searches ID and selfie faces against previous transactions
+    source: 35
+    checked: '2026-12-11'
+  device_intelligence:
+    status: 'yes'
+    note: Device Risk check
+    source: 36
+    checked: '2026-12-11'
+  vpn_detection:
+    status: 'yes'
+    note: Device Risk flags proxies, GPS emulation and rooting
+    source: 36
+    checked: '2026-12-11'
+  digital_footprint:
+    status: 'yes'
+    note: phone number and email risk checks
+    source: 36
+    checked: '2026-12-11'
+  doc_reuse:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  source_of_funds:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  financial_risk:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  self_exclusion:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  db_first_fallback:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  retention_controls:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
 integration:
   checked: '2026-11'
   docs_public:
@@ -380,6 +424,11 @@ integration:
   support_hours:
     status: not_disclosed
     note: no support hours published
+  pam_connectors:
+    status: 'no'
+    note: no PAM platform with a published connector found
+    checked: '2026-12-11'
+    names: []
 coverage:
   checked: '2026-11'
   countries:
@@ -606,6 +655,14 @@ sources:
 - title: Government database checks
   publisher: Jumio
   url: https://www.jumio.com/products/government-database-checks/
+  accessed: '2026-12'
+- title: Face Lookup (synthetic identity fraud)
+  publisher: Jumio
+  url: https://www.jumio.com/synthetic-identity-fraud/
+  accessed: '2026-12'
+- title: Risk Signals
+  publisher: Jumio
+  url: https://www.jumio.com/products/risk-signals/
   accessed: '2026-12'
 entity:
   wikidata: null

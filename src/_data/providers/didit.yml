@@ -532,7 +532,40 @@ capabilities:
     note: service table lists each check by country
     source: 41
     checked: '2026-12-10'
-    markets: ['{''market'': ''GB'', ''data_source'': ''credit bureau, financial services and residential data''}', '{''market'': ''US'', ''data_source'': ''state DMV and credit bureau''}', '{''market'': ''DE'', ''data_source'': ''credit bureau''}', '{''market'': ''NL'', ''data_source'': ''residential data''}', '{''market'': ''CA'', ''data_source'': ''credit bureau (FINTRAC)''}', '{''market'': ''BR'', ''data_source'': ''CPF tax registration and Datavalid''}']
+    markets: [{market: GB, data_source: 'credit bureau, financial services and residential data'}, {market: US, data_source: state DMV and credit bureau}, {market: DE, data_source: credit bureau}, {market: NL, data_source: residential data}, {market: CA, data_source: credit bureau (FINTRAC)}, {market: BR, data_source: CPF tax registration and Datavalid}]
+  face_search:
+    status: 'yes'
+    note: face compared against all approved users and the blocklist during liveness
+    source: 31
+    checked: '2026-12-11'
+  device_intelligence:
+    status: 'yes'
+    note: device fingerprinting with duplicate-device matches
+    source: 42
+    checked: '2026-12-11'
+  digital_footprint:
+    status: 'yes'
+    note: email risk (breached, disposable) and phone risk scoring
+    source: 43
+    checked: '2026-12-11'
+  reverification:
+    status: 'yes'
+    note: step-up checks before payouts and other sensitive actions
+    source: 45
+    checked: '2026-12-11'
+  financial_risk:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  self_exclusion:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  db_first_fallback:
+    status: 'yes'
+    note: database lookup falls back to document capture in one flow
+    source: 44
+    checked: '2026-12-11'
 integration:
   checked: '2026-11'
   docs_public:
@@ -563,6 +596,11 @@ integration:
     status: 'yes'
     note: replies within 1 business day on Growth and 24 hours on Scale; AI assistant with a person on request on Free
     source: 2
+  pam_connectors:
+    status: 'no'
+    note: no PAM platform with a published connector found
+    checked: '2026-12-11'
+    names: []
 coverage:
   checked: '2026-11'
   countries:
@@ -837,6 +875,22 @@ sources:
 - title: Database validation overview
   publisher: Didit
   url: https://docs.didit.me/core-technology/database-validation/overview
+  accessed: '2026-12'
+- title: Device and IP Analysis
+  publisher: Didit
+  url: https://docs.didit.me/core-technology/ip-analysis/overview
+  accessed: '2026-12'
+- title: Email Verification
+  publisher: Didit
+  url: https://docs.didit.me/core-technology/email-verification/overview
+  accessed: '2026-12'
+- title: Non-document ID verification
+  publisher: Didit
+  url: https://docs.didit.me/core-technology/id-verification/non-doc-lookup
+  accessed: '2026-12'
+- title: Verified identity (step-up)
+  publisher: Didit
+  url: https://docs.didit.me/authentication/verified-identity
   accessed: '2026-12'
 entity:
   wikidata: null
