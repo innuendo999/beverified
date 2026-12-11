@@ -8,7 +8,7 @@ cover_label: "EU wallet countdown"
 cover_motif: stack
 cover_regions: [eu]
 published: 2026-11-13
-updated: 2026-11-25
+updated: 2026-12-11
 author: andrii-klymenko
 takeaways:
   - "Article 5a(1) of Regulation (EU) 2024/1183 gives each member state 24 months from the entry into force of the implementing acts to provide a wallet; the first acts entered into force on 24 December 2024, which puts the deadline at 24 December 2026."
@@ -17,7 +17,7 @@ takeaways:
   - "Denmark launched AltID on 3 June 2026, Germany plans to start d-you in early 2027 (2 January, per press reports), and the Dutch government says its wallet will be available later than originally anticipated."
   - "Before you pick an identity verification provider, ask whether and when it can accept wallet presentations; we found no basis to say any reviewed vendor does today."
 topics: [EUDI Wallet, eIDAS 2, Reusable Identity, Identity Verification, eKYC]
-provider_slugs: []
+provider_slugs: [regula]
 ranking_keys: [identity-verification, e-kyc]
 about_terms: [eidas-2, reusable-digital-identity, know-your-customer]
 mention_orgs:
@@ -105,6 +105,10 @@ sources:
     publisher: "Biometric Update"
     url: "https://www.biometricupdate.com/202611/wultra-led-consortium-wins-czech-eudi-wallet-concession-valetka-due-by-end-of-2027"
     accessed: 2026-11
+  - title: "Regula adds EUDI Wallet credential support to its identity verification solutions"
+    publisher: "Regula"
+    url: "https://regulaforensics.com/news/regula-adds-eudi-wallet-credential-support-to-its-identity-verification-solutions/"
+    accessed: 2026-12
 ---
 
 The EU set itself a hard date for digital identity, and that date is now six weeks away. Every member state is supposed to offer its residents a European Digital Identity Wallet before the end of 2026. A year later the obligation reaches the private sector: banks, payment firms and other businesses that have to authenticate users strongly must accept the wallet when a customer chooses to use it.
@@ -179,4 +183,8 @@ At launch Valetka is meant to cover proof of identity, ID card data, driving ent
 
 DIA names only Wultra. [Biometric Update reports](https://www.biometricupdate.com/202611/wultra-led-consortium-wins-czech-eudi-wallet-concession-valetka-due-by-end-of-2027) (secondary) that the consortium also includes [iProov](/providers/iproov/), [Signicat](/providers/signicat/), Youniqx Identity AG and Partners Bank, with Amdocs as a subcontractor. We have not seen that list confirmed by the agency or the companies, and it does not change anything in our reviews of the two providers.
 
-The table above still shows the status as of 13 November 2026. We checked the Polish government pages on 23 November 2026 and the Czech announcement on 25 November 2026; for the other countries in the table we have not re-checked since publication.
+**Regula, 8 December 2026.** [Regula](/providers/regula/), whose identity verification product we review, [announced](https://regulaforensics.com/news/regula-adds-eudi-wallet-credential-support-to-its-identity-verification-solutions/) that its IDV Platform and Document Reader SDK can now verify credentials presented from an EUDI Wallet. It covers person identification data and electronic attestations of attributes. Remote presentations work through OpenID4VP in the SD-JWT VC and mdoc formats, and in-person presentations of mdoc credentials under ISO/IEC 18013-5. Regula says it checks the electronic signature, data integrity and whether the issuer is trusted, using EU and national trust information, and it can add a selfie match against the credential's photo with liveness where the credential holds one.
+
+Regula names four wallets it tested with: the EU reference wallet, Germany's d-you, the France Identité partner playground and Austria's A-SIT Valera. Denmark's AltID, the one app live in our table, is not on the list, and d-you is only due to start in early 2027. The announcement names no customer that accepts wallet presentations in production and mentions no conformance testing or certification. It is the vendor's own statement, and we have not tested it. Since this article first ran, our [eKYC methodology](/methodology/#ekyc) has started to give credit for an EUDI Wallet integration. Regula is not in the eKYC ranking today, and its scores elsewhere do not change with this announcement. The questions in the previous section still apply. Regula's list is a useful yardstick when you ask other vendors which wallets they accept, in test or in production, and over which protocol.
+
+The table above still shows the status as of 13 November 2026. We checked the Polish government pages on 23 November 2026, the Czech announcement on 25 November 2026 and Regula's announcement on 11 December 2026; for the other countries in the table we have not re-checked since publication.
