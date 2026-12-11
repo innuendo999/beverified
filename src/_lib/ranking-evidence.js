@@ -270,7 +270,36 @@ export function ageTools(q) {
   return { fit: { noface: AGE_NO_FACE.some((k) => yes(k)), reuse: yes("age_reusable") } };
 }
 
+// iGaming KYC ranking (docs/scoring-igaming-kyc.md). Database routes count only markets with a named source that holds
+// person data (db_verification.markets[]); green only for a PAD letter we opened. No fit filter yet.
+const IG_MARKETS = { GB: "GB", US: "US", DE: "DE", NL: "NL", CA: "Canada", BR: "BR" };
+const igMarkets = (q) => {
+  const dv = q?.capabilities?.db_verification;
+  if (dv?.status !== "yes") return [];
+  return [...new Set((dv.markets || []).filter((m) => IG_MARKETS[m.market] && m.data_source).map((m) => m.market))];
+};
+const IG_ABUSE = [["face_search", "Face search 1:N"], ["device_intelligence", "Device linking"], ["doc_reuse", "Document reuse check"], ["vpn_detection", "VPN detection"], ["digital_footprint", "Email and phone risk"]];
+const igAbuse = (q) => IG_ABUSE.filter(([k]) => q?.capabilities?.[k]?.status === "yes").map(([, l]) => l);
+export function igamingTop3(q) {
+  const m = igMarkets(q), a = igAbuse(q);
+  return { cols: [
+    { label: "Database checks in our markets", icon: "location", ok: "", text: m.length ? `${m.length} of 6: ${m.map((x) => IG_MARKETS[x]).join(", ")}` : "None with a named source" },
+    { label: "Bonus abuse controls", icon: "fraud", ok: "", text: a.length ? a.join(", ") : "None found" },
+  ] };
+}
+export function igamingChips(q) {
+  if (!q) return [];
+  const out = [];
+  const lvl = Math.max(0, ...certs(q).filter((c) => c.status === "confirmed" && /30107/.test(c.name)).map((c) => +(((c.name + " " + (c.what || "")).match(/Level\s*(\d)/i) || [])[1] || 1)));
+  if (lvl >= 2) out.push({ label: `iBeta liveness Level ${lvl}`, ok: true, icon: "lab" });
+  const m = igMarkets(q);
+  if (m.length) out.push({ label: `Database checks: ${m.map((x) => IG_MARKETS[x]).join(", ")}`, ok: false, icon: "location" });
+  for (const l of igAbuse(q)) out.push({ label: l, ok: false });
+  return out.slice(0, 5);
+}
+
 export function v2Evidence(c, q, fit) {
+  if (c.evidence === "igaming") return { ...igamingTop3(q), chips: igamingChips(q) };
   if (c.evidence === "age") return { ...ageTop3(q), chips: ageChips(q), tools: ageTools(q) };
   if (c.evidence === "liveness") return { ...livenessTop3(q), chips: livenessChips(q), tools: livenessTools(c, q) };
   if (c.evidence === "aml") return { ...amlTop3(q), chips: amlChips(q) };
