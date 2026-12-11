@@ -20,11 +20,11 @@ Applies to the ranking `/providers/cheap-kyc/` (menu label "Budget KYC"). The H1
 All must hold, each stored with a source and a date:
 
 1. The provider has a published BeVerified review.
-2. An official price for a full KYC check is public: document verification, liveness and face match, per check, or a plan that states how many checks it includes. Visible on the vendor's site or docs without a login, demo or sales form (same rule as the KYC Pricing Index).
+2. An official price for a full KYC check is public: document verification, liveness and face match, per check, or a plan that states how many checks it includes. Visible on the vendor's site or docs without a login, demo or sales form (same rule as the KYC Pricing Index). A price the vendor itself lists on a cloud marketplace (AWS Marketplace, Azure Marketplace) counts as its own public price (owner, 11 Dec 2026).
 3. That price was checked no more than 90 days before the score is computed.
 4. Any monthly minimum is stated by the vendor to cover checks (see decision 5).
 5. The provider sells liveness: identity-rubric Fraud defense sub-score of 2.0 or more.
-6. Third-party price estimates (G2, Capterra, Vendr and similar) never make a provider eligible and never enter the score. They can still appear in the review.
+6. Third-party price estimates (G2, Capterra, Vendr and similar) never make a provider eligible; a vendor's own marketplace listing is not an estimate (rule 2) and never enter the score. They can still appear in the review.
 
 A provider that fails a rule is left out, not scored low. If fewer than 3 providers qualify, the page shows the cost table without rank numbers.
 

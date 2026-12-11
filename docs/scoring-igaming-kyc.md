@@ -95,7 +95,7 @@ Each published PAM connector (`pam_connectors[]`, on the vendor's page or the PA
 
 ### 6.6 Pricing at volume (10%)
 
-Budget KYC bands on the cheapest `budget{}` option at 1,000 and 10,000 checks a month, the volumes our records hold (most vendors quote above that). Without `budget{}` the v3.1 pricing score, capped at 2. The dry run reports this criterion's spread before the owner confirms its weight.
+Budget KYC bands on the cheapest `budget{}` option at 1,000 and 10,000 checks a month, the volumes our records hold (most vendors quote above that). A price the vendor itself lists on a cloud marketplace counts as its public price, as in Budget KYC (owner, 11 Dec 2026). Without `budget{}` the v3.1 pricing score, capped at 2. The dry run reports this criterion's spread before the owner confirms its weight.
 
 ### 6.7 Data protection (10%)
 
