@@ -342,6 +342,62 @@ capabilities:
     source: 26
     checked: '2026-12-10'
     markets: [{market: BR, data_source: CPF lookup}]
+  face_search:
+    status: 'yes'
+    note: face vector match across verification sessions
+    source: 27
+    checked: '2026-12-11'
+  doc_reuse:
+    status: 'yes'
+    note: exact document ID match across sessions
+    source: 27
+    checked: '2026-12-11'
+  vpn_detection:
+    status: 'partial'
+    note: VPN mentioned only in a customer quote on the iGaming page
+    source: 25
+    checked: '2026-12-11'
+  digital_footprint:
+    status: 'yes'
+    note: email, phone and online activity signals
+    source: 25
+    checked: '2026-12-11'
+  source_of_funds:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  reverification:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  financial_risk:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  self_exclusion:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  db_first_fallback:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  nfc:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  eid:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  retention_controls:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  subprocessors:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
 integration:
   checked: '2026-11'
   docs_public:
@@ -372,6 +428,11 @@ integration:
     status: 'yes'
     note: 'tickets and email; 24/7 on Premium'
     source: 1
+  pam_connectors:
+    status: 'no'
+    note: no PAM platform with a published connector found
+    checked: '2026-12-11'
+    names: []
 track_record:
   ownership:
     status: stable
@@ -548,6 +609,10 @@ sources:
 - title: eKYC
   publisher: SEON
   url: https://docs.seon.io/identity/ekyc
+  accessed: '2026-12'
+- title: Duplicate detection
+  publisher: SEON
+  url: https://docs.seon.io/knowledge-base/idv/duplicate-detection
   accessed: '2026-12'
 entity:
   wikidata: null

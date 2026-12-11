@@ -39,3 +39,28 @@ Vendor docs and product pages opened in the owner's Chrome (`scripts/igaming-dat
 Not re-checked: Onfido (Entrust bot check), Yoti (database route returns an age result only, so it fails rule 3), Ondato and ComplyCube (fail rule 2).
 
 Owner decision, 11 Dec 2026: a source counts only when it holds a name with a date of birth or an ID number, so Jumio's NL Kadaster (land registry) does not count. Veridas `non_doc` stays `not_disclosed` because both routes run after document capture.
+
+## Batch 3: abuse, AML, self-exclusion, PAM and data protection keys (11 Dec 2026)
+
+Eligible after rules 2 and 3 (12): Veriff, Didit, Jumio, Incode, iDenfy, Veridas, Sumsub, Socure, IDnow, KYCAID, SEON, Signicat. Left out: Persona (rule 2, blog only), Shufti Pro, GBG, Trulioo, Prove (rule 3, no market with a named source), AU10TIX, Ondato, ComplyCube, Onfido, Yoti.
+
+Every missing key was written with an explicit value (`scripts/igaming-data/batch-3.json`); keys found earlier in other passes were kept. Pages read in the owner's Chrome and through search results; a key with no evidence on the gambling, fraud and docs pages is `no`.
+
+| Vendor | Found (yes) | Partial (scores nothing) |
+|---|---|---|
+| Veriff | device fingerprinting, VPN warnings, session deletion API | face blocklist only; ProBet (Brazil restricted people, not self-exclusion) |
+| Didit | 1:N face search, device, email and phone risk, step-up before payouts, database first with document fallback | |
+| Jumio | Face Lookup, Device Risk with proxy flags, phone and email risk | |
+| Incode | face duplicate detection, device signals, risk-based step-up on withdrawals, data first with document only when needed | |
+| iDenfy | face duplicates, proxy and VPN, email and phone fraud probability, risk assessment, audit trail reports, deletion API, NuxGame PAM | document photo duplicates (no document number reuse) |
+| Veridas | Deduplication Check | |
+| Sumsub | email and phone risk, SoftGamings PAM (EvenBet, NuxGame in trade press) | self-excluded players named, no register connector |
+| Socure | Email and Phone RiskScore, risk scores | |
+| IDnow | | affordability claimed, no data source named |
+| SEON | face and document ID duplicates, email and phone signals | VPN only in a customer quote |
+| KYCAID | | |
+| Signicat | not checked: bot check on signicat.com, not bypassed (`not_disclosed`) | |
+
+No vendor documents a connector to GAMSTOP, OASIS, CRUKS, BetGuard, the Brazilian central register or the New Jersey list, so criterion 4 scores 1 for everyone. No vendor names a credit reference or open banking source for affordability.
+
+Open: SEON `manual_review` not checked; no `budget{}` for Jumio, Incode, Veridas, IDnow, SEON and Signicat, so they take the lowest pricing band.

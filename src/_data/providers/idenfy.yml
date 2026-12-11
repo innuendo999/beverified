@@ -411,6 +411,69 @@ capabilities:
     source: 39
     checked: '2026-12-10'
     markets: [{market: GB, data_source: credit data}, {market: US, data_source: US identity graph}]
+  face_search:
+    status: 'yes'
+    note: new face compared against all completed verifications
+    source: 40
+    checked: '2026-12-11'
+  doc_reuse:
+    status: 'partial'
+    note: duplicate check on the document photo face; no document number reuse check described
+    source: 40
+    checked: '2026-12-11'
+  vpn_detection:
+    status: 'yes'
+    note: proxy, VPN and Tor detection
+    source: 41
+    checked: '2026-12-11'
+  digital_footprint:
+    status: 'yes'
+    note: fraud probability from email and phone signals
+    source: 42
+    checked: '2026-12-11'
+  risk_scoring:
+    status: 'yes'
+    note: AI risk assessment per session
+    source: 43
+    checked: '2026-12-11'
+  audit_trail:
+    status: 'yes'
+    note: verification reports with an audit trail
+    source: 44
+    checked: '2026-12-11'
+  retention_controls:
+    status: 'yes'
+    note: deletion through the API
+    source: 45
+    checked: '2026-12-11'
+  device_intelligence:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  source_of_funds:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  financial_risk:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  self_exclusion:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  db_first_fallback:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  eid:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
+  subprocessors:
+    status: 'no'
+    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
+    checked: '2026-12-11'
 integration:
   checked: '2026-11'
   docs_public:
@@ -440,6 +503,12 @@ integration:
     status: partial
     note: SLA on Premium plan, no support hours published
     source: 8
+  pam_connectors:
+    status: 'yes'
+    note: integration announced by NuxGame
+    source: 46
+    checked: '2026-12-11'
+    names: [NuxGame]
 coverage:
   checked: '2026-11'
   countries:
@@ -685,6 +754,34 @@ sources:
 - title: Soft ID verification
   publisher: iDenfy
   url: https://documentation.idenfy.com/guides/dashboard/kyc/soft-id-verification
+  accessed: '2026-12'
+- title: Duplicate Check
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/guides/dashboard/kyc/duplicate-check
+  accessed: '2026-12'
+- title: Proxy Check
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/fraud-prevention/proxy-check
+  accessed: '2026-12'
+- title: Fraud probability
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/fraud-prevention/fraud-probability
+  accessed: '2026-12'
+- title: Risk assessment
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/fraud-prevention/risk-assessment
+  accessed: '2026-12'
+- title: Verification report
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/kyc/verification-report
+  accessed: '2026-12'
+- title: Identification deletion
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/kyc/deletion
+  accessed: '2026-12'
+- title: NuxGame partners with iDenfy (PR Newswire, 28 Apr 2026)
+  publisher: NuxGame
+  url: https://www.tullahomanews.com/?p=105687
   accessed: '2026-12'
 entity:
   wikidata: null
