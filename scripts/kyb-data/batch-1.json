@@ -1,0 +1,1042 @@
+{
+ "sumsub": {
+  "sources": [
+   {
+    "title": "Business verification sources",
+    "publisher": "Sumsub",
+    "url": "https://docs.sumsub.com/docs/business-verification-sources",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "How Business Verification works",
+    "publisher": "Sumsub",
+    "url": "https://docs.sumsub.com/docs/how-business-verification-works",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Business verification service",
+    "publisher": "Sumsub",
+    "url": "https://sumsub.com/kyb/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_markets": {
+    "status": "yes",
+    "note": "docs list all 50 US states and DC (state registries), UK Companies House and all 27 EU member states; some EU entries are commercial providers such as Pappers (FR) and Manz (AT)",
+    "markets": [
+     {
+      "market": "US",
+      "source": "state Secretary of State registries",
+      "via": "direct"
+     },
+     {
+      "market": "GB",
+      "source": "Companies House",
+      "via": "direct"
+     },
+     {
+      "market": "EU-27",
+      "source": "national registries and commercial providers",
+      "via": "direct"
+     }
+    ],
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_tin_match": {
+    "status": "yes",
+    "note": "company tax check confirms EIN matches company name, US only",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_registry_docs": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_coverage_list": {
+    "status": "yes",
+    "note": "per-country source list in the docs",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_layers": {
+    "status": "yes",
+    "note": "documents requested for each corporate layer; traces control through complex structures",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "directors, representatives and authorised signatories as associated parties",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_bo_register": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_discrepancy": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_kyc": {
+    "status": "yes",
+    "note": "all individuals must pass user verification in the KYB case",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_sanctions": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "no",
+    "note": "scheduled rechecks by risk level and ongoing corporate AML screening; no alerts on ownership changes described",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_webhooks": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_applicant_flow": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "shufti-pro": {
+  "sources": [
+   {
+    "title": "Know Your Business",
+    "publisher": "Shufti Pro",
+    "url": "https://shuftipro.com/know-your-business/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Standard KYB API responses",
+    "publisher": "Shufti Pro",
+    "url": "https://developers.shuftipro.com/docs/business_identification_risk/know_your_business/standard_kyb/responses",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_markets": {
+    "status": "partial",
+    "note": "240+ live registries stated; API sample returns UK Companies House as source; no per-market list of US states or EU registries found",
+    "markets": [
+     {
+      "market": "GB",
+      "source": "Companies House",
+      "via": "direct"
+     }
+    ],
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_tin_match": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_registry_docs": {
+    "status": "yes",
+    "note": "registry documents retrieved in Enhanced KYB, 1 to 3 business days",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_coverage_list": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_layers": {
+    "status": "yes",
+    "note": "full ownership-tree mapping for higher-risk counterparties",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "directors and authorised signatories",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_bo_register": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_discrepancy": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_kyc": {
+    "status": "yes",
+    "note": "each UBO and director verified with document, NFC and face checks",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_sanctions": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "partial",
+    "note": "webhooks on director changes; ownership changes not named",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_webhooks": {
+    "status": "yes",
+    "note": "webhooks fire on registry, director and sanctions changes",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_applicant_flow": {
+    "status": "yes",
+    "note": "no-code Journey Builder and due diligence forms",
+    "source": "@1",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "persona": {
+  "sources": [
+   {
+    "title": "Business Verifications Essentials Overview",
+    "publisher": "Persona",
+    "url": "https://help.withpersona.com/articles/3JDOsmCePnMLBuOSXtkRoX",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Business Associated Persons Report",
+    "publisher": "Persona",
+    "url": "https://help.withpersona.com/articles/3pBDySJ0AAqp35RaYmeKzc/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Business Registry Verification",
+    "publisher": "Persona",
+    "url": "https://help.withpersona.com/articles/3pkLBWKg5wIQJru7PATxBc/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Know Your Business",
+    "publisher": "Persona",
+    "url": "https://marketing-website.withpersona.com/solutions/know-your-business",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Integration Guide: KYB via API",
+    "publisher": "Persona",
+    "url": "https://docs.withpersona.com/integration-guide-kyb-via-api",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_markets": {
+    "status": "partial",
+    "note": "US business registry verification against Secretary of State offices; UK associated persons from Companies House PSC records; international registry verification in 100+ countries without a published list",
+    "markets": [
+     {
+      "market": "US",
+      "source": "Secretary of State offices",
+      "via": "direct"
+     },
+     {
+      "market": "GB",
+      "source": "Companies House PSC records",
+      "via": "direct"
+     }
+    ],
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_tin_match": {
+    "status": "yes",
+    "note": "TIN verification of US EINs against the IRS database",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_registry_docs": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_coverage_list": {
+    "status": "no",
+    "note": "coverage and access by country only through the account team",
+    "source": "@3",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_layers": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "associated persons include executives and officers",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_bo_register": {
+    "status": "yes",
+    "note": "UBO data from UK Companies House PSC records",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_discrepancy": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_kyc": {
+    "status": "yes",
+    "note": "KYC of beneficial owners in the KYB solution (Growth and Enterprise plans)",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_sanctions": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "yes",
+    "note": "continuous monitoring of business registries and ownership changes",
+    "source": "@4",
+    "checked": "2026-12-11"
+   },
+   "kyb_webhooks": {
+    "status": "yes",
+    "note": "transaction status webhooks for KYB",
+    "source": "@5",
+    "checked": "2026-12-11"
+   },
+   "kyb_applicant_flow": {
+    "status": "yes",
+    "note": "hosted inquiry templates for business onboarding",
+    "source": "@5",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "veriff": {
+  "sources": [
+   {
+    "title": "Know Your Business",
+    "publisher": "Veriff",
+    "url": "https://www.veriff.com/product/know-your-business",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_markets": {
+    "status": "not_disclosed",
+    "note": "data from over 300 jurisdictions stated; no market named; sales contact only",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_tin_match": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_registry_docs": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_coverage_list": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_layers": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_control_persons": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_bo_register": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_discrepancy": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_kyc": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_sanctions": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_webhooks": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_applicant_flow": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "idenfy": {
+  "sources": [
+   {
+    "title": "KYB overview",
+    "publisher": "iDenfy",
+    "url": "https://documentation.idenfy.com/kyb/overview",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Perpetual KYB",
+    "publisher": "iDenfy",
+    "url": "https://idenfy.com/pkyb-service/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYB",
+    "publisher": "iDenfy",
+    "url": "https://idenfy.com/kyb-v2/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_markets": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_tin_match": {
+    "status": "yes",
+    "note": "EIN/TIN verification and Secretary of State search (vendor statement)",
+    "source": "@3",
+    "checked": "2026-12-11"
+   },
+   "kyb_registry_docs": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_coverage_list": {
+    "status": "yes",
+    "note": "KYB API coverage by country page in the docs",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_layers": {
+    "status": "yes",
+    "note": "first-level ownership structure or full structure breakdown",
+    "source": "@3",
+    "checked": "2026-12-11"
+   },
+   "kyb_control_persons": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_bo_register": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_discrepancy": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_kyc": {
+    "status": "yes",
+    "note": "KYC checks triggered for UBOs",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_sanctions": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "partial",
+    "note": "perpetual KYB with real-time alerts; ownership changes not named",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_webhooks": {
+    "status": "yes",
+    "note": "KYB webhooks for business verification results",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_applicant_flow": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "middesk": {
+  "sources": [
+   {
+    "title": "Overview",
+    "publisher": "Middesk",
+    "url": "https://docs.middesk.com/docs/overview-1",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Monitoring events",
+    "publisher": "Middesk",
+    "url": "https://docs.middesk.com/monitor-activity/events",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Verify",
+    "publisher": "Middesk",
+    "url": "https://www.middesk.com/products/verify",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_markets": {
+    "status": "yes",
+    "note": "all 50 states and DC from Secretary of State records",
+    "markets": [
+     {
+      "market": "US",
+      "source": "Secretary of State filings",
+      "via": "direct"
+     }
+    ],
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_tin_match": {
+    "status": "yes",
+    "note": "name and TIN match with the IRS",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_registry_docs": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_coverage_list": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_layers": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "officers from Secretary of State filings with roles",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_bo_register": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_discrepancy": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_kyc": {
+    "status": "yes",
+    "note": "verify individual identity of owners in the same flow",
+    "source": "@3",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_sanctions": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "not_disclosed",
+    "note": "SOS registration, TIN, watchlist and lien events; no owner change event found",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_webhooks": {
+    "status": "yes",
+    "note": "monitoring events delivered by webhook",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_applicant_flow": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "enigma": {
+  "sources": [
+   {
+    "title": "KYB API response",
+    "publisher": "Enigma",
+    "url": "https://documentation.enigma.com/guides/risk/response",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYB",
+    "publisher": "Enigma",
+    "url": "https://documentation.enigma.com/kyb",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Registrations",
+    "publisher": "Enigma",
+    "url": "https://documentation.enigma.com/v1/reference/attributes/kyb-and-identity-attributes/registrations",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_markets": {
+    "status": "yes",
+    "note": "Secretary of State registrations in all 50 states, DC and Puerto Rico",
+    "markets": [
+     {
+      "market": "US",
+      "source": "Secretary of State offices",
+      "via": "direct"
+     }
+    ],
+    "source": "@3",
+    "checked": "2026-12-11"
+   },
+   "kyb_tin_match": {
+    "status": "add_on",
+    "note": "TIN verification against IRS records, sold as an add-on",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_registry_docs": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_coverage_list": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_layers": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "officers and registered persons from Secretary of State registrations",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_bo_register": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_discrepancy": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_kyc": {
+    "status": "partial",
+    "note": "SSN and name match with the IRS only, no identity document or liveness check",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_sanctions": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_webhooks": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_applicant_flow": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "gbg": {
+  "sources": [
+   {
+    "title": "Banking KYB",
+    "publisher": "GBG",
+    "url": "https://www.gbg.com/en/banking-kyb/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Which KYB APIs automate company checks and UBO discovery",
+    "publisher": "GBG",
+    "url": "https://www.gbg.com/en/glossary/which-kyb-apis-automate-company-checks-and-ubo-discovery-without-manual-document-chasing/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_markets": {
+    "status": "not_disclosed",
+    "note": "600m+ company records and 200 beneficial ownership registries stated; no market named",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_tin_match": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_registry_docs": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_coverage_list": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_layers": {
+    "status": "yes",
+    "note": "ownership mapping for layered structures, trusts and partnerships",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_control_persons": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_bo_register": {
+    "status": "yes",
+    "note": "200 beneficial ownership registries (vendor statement)",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_discrepancy": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_kyc": {
+    "status": "yes",
+    "note": "ID and document checks on key individuals",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_sanctions": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "yes",
+    "note": "ongoing monitoring for changes in risk or ownership",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_webhooks": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_applicant_flow": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "ondato": {
+  "sources": [
+   {
+    "title": "Automated KYB",
+    "publisher": "Ondato",
+    "url": "https://ondato.com/business-verification-services/automated-kyb/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_markets": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_tin_match": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_registry_docs": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_coverage_list": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_layers": {
+    "status": "yes",
+    "note": "maps complex ownership structures",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_control_persons": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_bo_register": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_discrepancy": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_kyc": {
+    "status": "yes",
+    "note": "company representatives verified with identity checks",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_sanctions": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "yes",
+    "note": "periodic monitoring of company status and ownership",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_webhooks": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_applicant_flow": {
+    "status": "yes",
+    "note": "KYB forms with conditional logic, prefilled from registry data",
+    "source": "@1",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "signicat": {
+  "sources": [
+   {
+    "title": "Data verification API overview",
+    "publisher": "Signicat",
+    "url": "https://developer.signicat.com/docs/data-verification/api-overview.html",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Risk and identity data sources",
+    "publisher": "Signicat",
+    "url": "https://www.signicat.com/products/identity-proofing/risk-and-identity-data-sources",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_markets": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_tin_match": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_registry_docs": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_coverage_list": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_layers": {
+    "status": "yes",
+    "note": "UBO endpoint covers indirect ownership",
+    "source": "@1",
+    "checked": "2026-12-11"
+   },
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "signatory rights of an organisation",
+    "source": "@2",
+    "checked": "2026-12-11"
+   },
+   "kyb_bo_register": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_discrepancy": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_kyc": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_sanctions": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_webhooks": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_applicant_flow": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "kycaid": {
+  "sources": [
+   {
+    "title": "KYB",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/kyb",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_markets": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_tin_match": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_registry_docs": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_coverage_list": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_layers": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_control_persons": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_bo_register": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_discrepancy": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ubo_kyc": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_sanctions": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_webhooks": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   },
+   "kyb_applicant_flow": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
+    "checked": "2026-12-11"
+   }
+  }
+ },
+ "_note": "First pass, 11 Dec 2026: the 11 providers ranked on /providers/kyb/ today. Not applied to records. Open: per-market lists (US, GB, EU) for Shufti Pro, iDenfy, GBG, Ondato, Signicat, KYCAID, Veriff; then the other 13 providers in the pool."
+}
