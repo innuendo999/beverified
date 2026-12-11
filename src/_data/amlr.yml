@@ -312,3 +312,161 @@ events:
     event: "AMLR applies to professional football clubs and football agents"
     source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1624
     checked: 2026-12
+
+# AMLR readiness check in /guide/amlr-2027/ (owner approved the questions, 2026-12-11; quizzes allowed again
+# on that date: every question rests on a named rule with a source, answers Yes / Partly / No / Not sure,
+# the result is a list of gaps, never a score, tier or benchmark; nothing leaves the reader's browser).
+# `rule` is an instrument id above (its status and dates are worked out from that entry) or `amlr`
+# (the AMLR itself, applies from `applies`). `anchor` is the guide section the gap links to.
+# `only: bank` shows the question only when the reader says they are a bank or financial institution.
+readiness:
+  groups:
+    - { id: bwra, label: "Your risk assessment" }
+    - { id: cdd, label: "Onboarding new customers" }
+    - { id: monitoring, label: "Keeping customer files current" }
+    - { id: vendors, label: "Vendors and automated decisions" }
+  items:
+    - id: bwra-exposure
+      group: bwra
+      q: "Do you know where your business is most exposed to money laundering?"
+      hint: "Your business-wide risk assessment names the customers, products and activities that carry money laundering, terrorist financing and sanctions risk."
+      fix: "Write down which customers, products and activities carry money laundering, terrorist financing and sanctions risk for your firm."
+      basis: "Art. 10 AMLR, AMLA guidelines"
+      rule: gl-bwra
+      anchor: amlr-gl-bwra
+      source: https://www.amla.europa.eu/document/download/c9f4296a-703d-4f6e-8bca-234b3f7a65e0_en?filename=Explainer%20-%20GLs%20on%20business-wide%20risk%20assessment.pdf
+      checked: 2026-12
+    - id: bwra-inherent
+      group: bwra
+      q: "Have you rated that risk from every angle AMLA asks for?"
+      hint: "Customer, product, delivery channel and geography, looked at before any controls."
+      fix: "Rate the risk before controls for your customers, products, delivery channels and geographies."
+      basis: "Art. 10 AMLR, AMLA guidelines"
+      rule: gl-bwra
+      anchor: amlr-gl-bwra
+      source: https://www.amla.europa.eu/document/download/c9f4296a-703d-4f6e-8bca-234b3f7a65e0_en?filename=Explainer%20-%20GLs%20on%20business-wide%20risk%20assessment.pdf
+      checked: 2026-12
+    - id: bwra-controls
+      group: bwra
+      q: "Do you know whether your controls actually work?"
+      hint: "AMLA asks you to check both how each control is designed and how it runs day to day."
+      fix: "Check each control twice: how it is designed and how it runs day to day."
+      basis: "Art. 10 AMLR, AMLA guidelines"
+      rule: gl-bwra
+      anchor: amlr-gl-bwra
+      source: https://www.amla.europa.eu/document/download/c9f4296a-703d-4f6e-8bca-234b3f7a65e0_en?filename=Explainer%20-%20GLs%20on%20business-wide%20risk%20assessment.pdf
+      checked: 2026-12
+    - id: bwra-residual
+      group: bwra
+      q: "Is what's left written down, approved and reviewed every year?"
+      hint: "The risk that remains after controls, with the fixes to do first. Your management body signs it off and sets a yearly review date."
+      fix: "Record the risk left after controls and the fixes to do first, have your management body approve it and set a yearly review date."
+      basis: "Art. 10 AMLR, AMLA guidelines"
+      rule: gl-bwra
+      anchor: amlr-gl-bwra
+      source: https://www.amla.europa.eu/document/download/c9f4296a-703d-4f6e-8bca-234b3f7a65e0_en?filename=Explainer%20-%20GLs%20on%20business-wide%20risk%20assessment.pdf
+      checked: 2026-12
+    - id: cdd-data
+      group: cdd
+      q: "Do you collect everything the AMLR asks you to know about a customer?"
+      hint: "All names, place and full date of birth, nationalities, national ID number where applicable and usual residence. Companies add their registration number, tax number and LEI where available."
+      fix: "Compare your onboarding fields with the Article 22(1) list and add what is missing."
+      basis: "Art. 22(1) AMLR"
+      rule: amlr
+      anchor: what-the-amlr-changes-for-kyc-on-10-july-2027
+      source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1624
+      checked: 2026-12
+    - id: cdd-eid
+      group: cdd
+      q: "Can customers verify with a digital ID?"
+      hint: "An eID at eIDAS level substantial or high. When a customer uses a document instead, AMLA's draft standard asks you to record why."
+      fix: "Offer an eID route at eIDAS level substantial or high, and record a reason whenever a customer verifies another way."
+      basis: "Art. 22(6) AMLR"
+      rule: amlr
+      anchor: what-the-amlr-changes-for-kyc-on-10-july-2027
+      providers: true
+      source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1624
+      checked: 2026-12
+    - id: cdd-ubo
+      group: cdd
+      q: "Would you spot a 25% owner hidden two companies down?"
+      hint: "Article 52 counts indirect stakes: multiply them along the chain and add them up."
+      fix: "Count indirect stakes through every layer of ownership, multiplying along the chain and adding them up."
+      basis: "Art. 52 AMLR"
+      rule: amlr
+      anchor: what-the-amlr-changes-for-kyc-on-10-july-2027
+      source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1624
+      checked: 2026-12
+    - id: cdd-start
+      group: cdd
+      q: "Do your checks start at the right moment?"
+      hint: "Every new business relationship. One-off transactions from EUR 10,000. Transfers of funds and crypto-asset service providers from EUR 1,000."
+      fix: "Set your triggers: every new business relationship, one-off transactions from EUR 10,000, transfers of funds and crypto-asset service providers from EUR 1,000."
+      basis: "Art. 19 AMLR"
+      rule: amlr
+      anchor: what-the-amlr-changes-for-kyc-on-10-july-2027
+      source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1624
+      checked: 2026-12
+    - id: mon-refresh
+      group: monitoring
+      q: "Do you know when each customer file is due for an update?"
+      hint: "At most one year apart for higher-risk customers, five years for everyone else."
+      fix: "Give each customer a review date: one year for higher risk, five years for the rest."
+      basis: "Art. 26(2) AMLR"
+      rule: amlr
+      anchor: what-the-amlr-changes-for-kyc-on-10-july-2027
+      source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1624
+      checked: 2026-12
+    - id: mon-sanctions
+      group: monitoring
+      only: bank
+      q: "When a new name lands on a sanctions list, do you re-check your customers?"
+      hint: "Article 26(4) asks banks and financial institutions to re-screen after every new designation."
+      fix: "Re-screen your customers each time a new sanctions designation is made."
+      basis: "Art. 26(4) AMLR"
+      rule: amlr
+      anchor: what-the-amlr-changes-for-kyc-on-10-july-2027
+      source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1624
+      checked: 2026-12
+    - id: mon-tool
+      group: monitoring
+      q: "Have you checked that your monitoring tool fits your business?"
+      hint: "The default settings of a ready-made tool need a written check against your own risks."
+      fix: "Test the default settings of your monitoring tool against your own risks and keep a record of the test."
+      basis: "Art. 26 AMLR, AMLA guidelines"
+      rule: gl-monitoring
+      anchor: amlr-gl-monitoring
+      source: https://www.amla.europa.eu/document/download/566dc3b5-6b3c-433b-80c2-e55d1380fa80_en?filename=Final%20Report%20-%20Guidelines%20under%2026%285%29%20AMLR.pdf
+      checked: 2026-12
+    - id: ven-scope
+      group: vendors
+      q: "Do you know exactly what your KYC provider does for you?"
+      hint: "If a provider carries out due diligence for you, you tell your supervisor before it starts, and you stay fully liable."
+      fix: "List the due diligence steps your provider carries out and plan the notice to your supervisor before it starts."
+      basis: "Art. 18 AMLR"
+      rule: amlr
+      anchor: your-kyc-vendor-under-article-18
+      providers: true
+      source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1624
+      checked: 2026-12
+    - id: ven-human
+      group: vendors
+      q: "Is a person involved when software says yes or no to a customer?"
+      hint: "Onboarding, refusing or changing the level of checks needs meaningful human intervention (Article 76(5))."
+      fix: "Put a person into the decisions to onboard, refuse or change the level of checks."
+      basis: "Art. 76(5) AMLR"
+      rule: amlr
+      anchor: what-the-amlr-changes-for-kyc-on-10-july-2027
+      source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1624
+      checked: 2026-12
+    - id: ven-exit
+      group: vendors
+      q: "Could you leave your vendor if you had to?"
+      hint: "Check the contract for a sub-processor list, audit rights and an exit plan. AMLA's outsourcing guidelines are still a draft."
+      fix: "Ask your vendor for its sub-processor list, audit rights and an exit plan."
+      basis: "AMLA draft guidelines on outsourcing"
+      rule: gl-outsourcing
+      anchor: your-kyc-vendor-under-article-18
+      providers: true
+      source: https://www.amla.europa.eu/document/download/38dbab1f-5ffe-41ac-a646-dded75ddbb57_en
+      checked: 2026-12
