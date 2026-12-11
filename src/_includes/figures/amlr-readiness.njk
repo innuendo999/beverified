@@ -1,0 +1,121 @@
+{#- AMLR readiness check (owner approved the questions, 2026-12-11). Data: src/_data/amlr.yml → readiness (via amlrView.js).
+Rules (working notes, 2026-12-11): every question rests on a named rule with a source; answers Yes / Partly / No / Not sure;
+the result is a list of gaps, never a score, tier or benchmark; answers stay in this browser (localStorage) and are never sent.
+Without JS every question shows with its hint, what to do and its rule. With JS: answers, the bank filter, progress,
+the gap list, CSV, print and a copyable summary.
+No blank lines inside the markup: markdown would end the HTML block there. -#}
+{%- set rq = amlrView.readiness -%}
+<div class="arq" data-arq>
+<div class="arq__bar" data-arq-bar hidden>
+<label class="arq__toggle"><input type="checkbox" data-arq-bank><span>We're a bank or another financial institution</span></label>
+<div class="arq__prog"><p class="arq__count" aria-live="polite" data-arq-count></p><div class="arq__meter" aria-hidden="true"><i data-arq-meter></i></div><div class="arq__btns"><button type="button" class="btn btn--secondary btn--sm" data-arq-csv>Download CSV</button><button type="button" class="btn btn--secondary btn--sm" data-arq-print>Print</button><button type="button" class="arq__reset" data-arq-reset>Clear answers</button></div></div>
+</div>
+<p class="arq__note">Answer for how your firm works today. Anything other than Yes goes on your list of gaps. Each question links to the rule behind it; last checked {{ amlrView.checkedLabel }}. Your answers stay in your browser. Not legal advice.</p>
+{%- for g in rq.groups %}
+<section class="arq__grp" aria-label="{{ g.label }}"><h3 class="arq__gh">{{ g.label }}</h3><ol class="arq__list">{% for q in rq.items %}{% if q.group == g.id %}<li class="arq__item" data-arq-item="{{ q.id }}" data-arq-only="{{ q.only or '' }}" data-arq-sort="{{ q.status.sort }}"><fieldset class="arq__fs"><legend class="arq__q">{{ q.q }}{% if q.only == "bank" %} <span class="arq__only">Banks and financial institutions</span>{% endif %}</legend><p class="arq__hint">{{ q.hint }}</p><div class="arq__ans">{% for a in [["yes", "Yes"], ["partly", "Partly"], ["no", "No"], ["unsure", "Not sure"]] %}<label class="arq__a"><input type="radio" name="arq-{{ q.id }}" value="{{ a[0] }}" data-arq-a><span>{{ a[1] }}</span></label>{% endfor %}</div><div class="arq__fix" data-arq-fix><p class="arq__todo"><span class="arq__todo-k">What to do</span> <span data-arq-todo>{{ q.fix }}</span></p><p class="arq__meta"><span class="arq__st arq__st--{{ q.status.key }}" data-arq-st>{{ q.status.label }}</span><span data-arq-basis>{{ q.basis }}</span><a href="#{{ q.anchor }}" data-arq-why>Why</a>{% if q.providers %}<a href="#which-identity-providers-document-amlr-remote-identification-routes">What providers publish</a>{% endif %}<a href="{{ q.source }}" rel="nofollow noopener" target="_blank" data-keep-link data-arq-src>{{ q.host }}</a></p></div></fieldset></li>{% endif %}{% endfor %}</ol></section>
+{%- endfor %}
+<section class="arq__result" data-arq-result hidden><h3 class="arq__rh" data-arq-rh>Your gaps</h3><p class="arq__rsub" data-arq-rsub></p><ol class="arq__gaps" data-arq-gaps></ol><p class="arq__share"><button type="button" class="btn btn--secondary btn--sm" data-arq-copy>Copy summary</button> <span class="arq__copied" data-arq-copied aria-live="polite"></span></p></section>
+</div>
+<script>
+(function () {
+  var root = document.querySelector("[data-arq]");
+  if (!root) return;
+  var KEY = "bv-amlr-readiness-v1";
+  var state = { bank: false, a: {} };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) state = Object.assign(state, saved); } catch (e) {}
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  var track = function (name, params) { if (window.gtag) try { window.gtag("event", name, params || {}); } catch (e) {} };
+  var items = [].slice.call(root.querySelectorAll("[data-arq-item]"));
+  var $ = function (s) { return root.querySelector(s); };
+  $("[data-arq-bar]").hidden = false;
+  root.classList.add("is-live");
+  $("[data-arq-bank]").checked = !!state.bank;
+  items.forEach(function (li) {
+    var v = state.a[li.dataset.arqItem];
+    li.querySelectorAll("[data-arq-a]").forEach(function (r) { r.checked = r.value === v; });
+  });
+  var shown = function () { return items.filter(function (li) { return !li.hidden; }); };
+  var gapOf = function (li) { var v = state.a[li.dataset.arqItem]; return !!v && v !== "yes"; };
+  function apply() {
+    items.forEach(function (li) {
+      li.hidden = li.dataset.arqOnly === "bank" && !state.bank;
+      li.classList.toggle("is-gap", gapOf(li));
+      li.classList.toggle("is-ok", state.a[li.dataset.arqItem] === "yes");
+    });
+    var list = shown();
+    var answered = list.filter(function (li) { return state.a[li.dataset.arqItem]; }).length;
+    var gaps = list.filter(gapOf).sort(function (x, y) { return x.dataset.arqSort.localeCompare(y.dataset.arqSort); });
+    $("[data-arq-count]").textContent = answered + " of " + list.length + " answered";
+    $("[data-arq-meter]").style.width = (list.length ? Math.round(100 * answered / list.length) : 0) + "%";
+    var res = $("[data-arq-result]");
+    res.hidden = answered === 0;
+    var done = answered === list.length;
+    if (gaps.length) {
+      $("[data-arq-rh]").textContent = gaps.length + (gaps.length === 1 ? " thing to fix" : " things to fix");
+      $("[data-arq-rsub]").textContent = (done ? "" : "So far, with " + (list.length - answered) + " still to answer. ") + "Sorted by the date each rule applies.";
+    } else {
+      $("[data-arq-rh]").textContent = done ? "Nothing flagged today." : "No gaps so far.";
+      $("[data-arq-rsub]").textContent = done ? "Check again when AMLA's standards are final." : (list.length - answered) + " still to answer.";
+    }
+    var ol = $("[data-arq-gaps]");
+    ol.textContent = "";
+    gaps.forEach(function (li) {
+      var g = document.createElement("li");
+      var head = document.createElement("p"); head.className = "arq__gk";
+      head.textContent = li.querySelector("[data-arq-basis]").textContent + " · " + li.querySelector("[data-arq-st]").textContent;
+      var body = document.createElement("p"); body.className = "arq__gt";
+      body.textContent = li.querySelector("[data-arq-todo]").textContent + " ";
+      var a = document.createElement("a"); a.href = li.querySelector("[data-arq-why]").getAttribute("href"); a.textContent = "Read more";
+      body.appendChild(a);
+      g.appendChild(head); g.appendChild(body); ol.appendChild(g);
+    });
+    return { answered: answered, total: list.length, gaps: gaps.length };
+  }
+  root.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.hasAttribute("data-arq-bank")) state.bank = t.checked;
+    else if (t.hasAttribute("data-arq-a")) {
+      var first = !Object.keys(state.a).length;
+      state.a[t.closest("[data-arq-item]").dataset.arqItem] = t.value;
+      if (first) track("amlr_check_start");
+    }
+    save();
+    var r = apply();
+    if (t.hasAttribute("data-arq-a") && r.answered === r.total) track("amlr_check_complete", { gaps: r.gaps, total: r.total });
+  });
+  $("[data-arq-csv]").addEventListener("click", function () {
+    var q = function (s) { return '"' + String(s || "").replace(/"/g, '""') + '"'; };
+    var label = { yes: "Yes", partly: "Partly", no: "No", unsure: "Not sure" };
+    var rows = [["Area", "Question", "Answer", "Gap", "What to do", "Rule", "Status", "Source"].map(q).join(",")];
+    shown().forEach(function (li) {
+      var v = state.a[li.dataset.arqItem];
+      rows.push([li.closest(".arq__grp").getAttribute("aria-label"), li.querySelector(".arq__q").firstChild.textContent.trim(), v ? label[v] : "", gapOf(li) ? "yes" : "", li.querySelector("[data-arq-todo]").textContent, li.querySelector("[data-arq-basis]").textContent, li.querySelector("[data-arq-st]").textContent, li.querySelector("[data-arq-src]").href].map(q).join(","));
+    });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([rows.join("\r\n")], { type: "text/csv" }));
+    a.download = "amlr-readiness-check.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    track("amlr_check_csv");
+  });
+  $("[data-arq-print]").addEventListener("click", function () {
+    document.documentElement.classList.add("arq-print");
+    track("amlr_check_print");
+    window.print();
+  });
+  window.addEventListener("afterprint", function () { document.documentElement.classList.remove("arq-print"); });
+  $("[data-arq-copy]").addEventListener("click", function () {
+    var r = apply();
+    var text = "I checked my firm against " + r.total + " AMLR questions on BeVerified: " + (r.gaps ? r.gaps + (r.gaps === 1 ? " gap" : " gaps") + " to work on." : "nothing flagged today.") + " " + location.origin + location.pathname + "#amlr-readiness-check";
+    var done = function () { $("[data-arq-copied]").textContent = "Copied"; setTimeout(function () { $("[data-arq-copied]").textContent = ""; }, 3000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+    track("amlr_check_copy");
+  });
+  var reset = $("[data-arq-reset]"), armed = false;
+  reset.addEventListener("click", function () {
+    if (!armed) { armed = true; reset.textContent = "Click again to clear"; setTimeout(function () { armed = false; reset.textContent = "Clear answers"; }, 4000); return; }
+    state.a = {}; items.forEach(function (li) { li.querySelectorAll("[data-arq-a]").forEach(function (r) { r.checked = false; }); });
+    armed = false; reset.textContent = "Clear answers"; save(); apply();
+  });
+  apply();
+})();
+</script>

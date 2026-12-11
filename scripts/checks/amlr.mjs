@@ -54,6 +54,21 @@ for (const t of d.instruments || []) {
   }
 }
 (d.bridge || []).forEach((b, i) => { src(`bridge ${i + 1}`, b.source); month(`bridge ${i + 1}`, b.checked); });
+// Readiness check (owner, 2026-12-11): every question needs a known group, a rule that exists, an https source,
+// a checked month and no en or em dash in visible text.
+const groups = new Set(((d.readiness || {}).groups || []).map((g) => g.id));
+const rqIds = new Set();
+for (const q of (d.readiness || {}).items || []) {
+  const w = `readiness ${q.id}`;
+  if (rqIds.has(q.id)) errors.push(`${w}: duplicate id`);
+  rqIds.add(q.id);
+  if (!groups.has(q.group)) errors.push(`${w}: unknown group "${q.group}"`);
+  if (q.rule !== "amlr" && !ids.has(q.rule)) errors.push(`${w}: unknown rule "${q.rule}"`);
+  if (!q.q || !q.hint || !q.fix || !q.anchor) errors.push(`${w}: needs q, hint, fix and anchor`);
+  if (dash.test(`${q.q} ${q.hint} ${q.fix} ${q.basis || ""}`)) errors.push(`${w}: en or em dash in visible text`);
+  src(w, q.source);
+  month(w, q.checked);
+}
 for (const e of d.events || []) {
   const w = `event ${iso(e.date)}`;
   src(w, e.source);

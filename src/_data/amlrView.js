@@ -130,7 +130,34 @@ export default function () {
     .sort((a, b) => b.n - a.n);
   const providerChecked = providers.map((p) => p.checkedIso).filter(Boolean).sort()[0] || "";
 
+  // AMLR readiness check (owner, 2026-12-11): each question's status comes from the AMLR date or its AMLA
+  // instrument above, so it moves on its own when an instrument becomes final or applies. `sort` orders the
+  // gaps by the date the rule applies; drafts go last.
+  const instOf = Object.fromEntries(instruments.map((t) => [t.id, t]));
+  const rq = data.readiness || { groups: [], items: [] };
+  const readiness = {
+    groups: rq.groups || [],
+    items: (rq.items || []).map((q) => {
+      let status;
+      if (q.rule === "amlr") {
+        const on = at(data.applies) <= now;
+        status = { key: on ? "applies" : "coming", label: `${on ? "Applies since" : "Applies from"} ${dayLabel(data.applies)}`, sort: iso(data.applies) };
+      } else {
+        const t = instOf[q.rule];
+        if (!t) throw new Error(`amlr.yml readiness ${q.id}: unknown rule "${q.rule}"`);
+        if (t.final && t.applies) {
+          const on = at(t.applies) <= now;
+          status = { key: on ? "applies" : "coming", label: `${on ? "Applies since" : "Applies from"} ${dayLabel(t.applies)}`, sort: iso(t.applies) };
+        } else {
+          status = { key: "draft", label: t.status.key === "open" ? `Draft, consultation open until ${dayLabel(t.consultation[1])}` : "Draft guidelines, not final yet", sort: "9999" };
+        }
+      }
+      return { ...q, status, host: new URL(q.source).hostname.replace(/^www\./, "") };
+    }),
+  };
+
   return {
+    readiness,
     v: data.v || {},
     appliesIso: iso(data.applies),
     appliesLabel: dayLabel(data.applies),
