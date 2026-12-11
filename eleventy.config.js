@@ -130,8 +130,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("headingToc", (html) =>
     [...String(html || "").matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], title: m[2].replace(/<[^>]+>/g, "") })));
   // Articles mentioning a provider slug or a category key
-  eleventyConfig.addFilter("articlesAbout", (list, kind, key, n = 4) =>
-    (list || []).filter((a) => arr(a.data[kind === "providers" ? "provider_slugs" : "ranking_keys"]).includes(key)).slice(0, n));
+  // On ranking pages evergreen pieces (guides, research, recaps, comparisons) come before news, newest first within each group,
+  // so daily news does not push the guides off the ranking (owner approved, 2026-12-11).
+  eleventyConfig.addFilter("articlesAbout", (list, kind, key, n = 4) => {
+    const hits = (list || []).filter((a) => arr(a.data[kind === "providers" ? "provider_slugs" : "ranking_keys"]).includes(key));
+    if (kind === "providers") return hits.slice(0, n);
+    const isNews = (a) => a.data.section === "news";
+    return [...hits.filter((a) => !isNews(a)), ...hits.filter(isNews)].slice(0, n);
+  });
   eleventyConfig.addFilter("byAuthor", (list, key) => (list || []).filter((a) => a.data.author === key));
   eleventyConfig.addFilter("inSection", (list, section) => section === "all" ? list : (list || []).filter((a) => a.data.section === section));
   // Top n related articles by shared providers (2), categories (1), topics (2); newest first on ties
