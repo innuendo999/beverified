@@ -52,10 +52,30 @@ export const providersFor = (key, allProviders) => {
     const st = CAP_STATUS[v.status] || CAP_STATUS.not_disclosed;
     let label = st[1], note = v.note || v.names || null;
     if (key === "liveness_pad" && v.level) label = v.status === "confirmed" ? `Level ${v.level}` : `Level ${v.level}, vendor-stated`;
-    const c = p.capabilities?.checked || p.last_verified?.slice(0, 7);
+    // Prefer the date this key was checked; fall back to the record-level date.
+    const c = (v.checked ? String(v.checked).slice(0, 7) : null) || p.capabilities?.checked || p.last_verified?.slice(0, 7);
     if (c && (!checked || c > checked)) checked = c;
     rows.push({ slug: p.slug, name: p.name, score: p.score, status: v.status, sym: st[0], label, note: note ? note.charAt(0).toUpperCase() + note.slice(1) : null });
   }
   rows.sort((a, b) => ORDER[a.status] - ORDER[b.status] || (b.score ?? 0) - (a.score ?? 0) || a.name.localeCompare(b.name));
-  return rows.length ? { key, label: CAP_LABELS[key], rows, recorded, checked, cert: CERT_KEYS.includes(key) } : null;
+  if (!rows.length) return null;
+  const cert = CERT_KEYS.includes(key);
+  return { key, label: CAP_LABELS[key], rows, recorded, checked, cert, summary: offerSummary(rows, recorded, CAP_LABELS[key], cert) };
+};
+
+// The sentence above the "Providers that offer it" table. Counts come from the rows, so "All N offer it"
+// is said only when every recorded answer is core or add-on; partial and "no" answers are counted out loud.
+const FULL = new Set(["yes", "add_on", "confirmed"]);
+const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
+export const offerSummary = (rows, recorded, label, cert) => {
+  if (cert) return `${n(rows.length, "reviewed provider has", "reviewed providers have")} a result on record for ${label}.`;
+  const full = rows.filter((r) => FULL.has(r.status)).length, part = rows.length - full, none = recorded - rows.length;
+  const answer = `reviewed providers with a recorded answer for "${label}"`;
+  if (!part && !none) return `${recorded === 2 ? "Both" : `All ${recorded}`} ${answer} offer it, in the core product or as an add-on.`;
+  const bits = [];
+  if (full) bits.push(`${n(full, "offers", "offer")} it in the core product or as an add-on`);
+  if (part) bits.push(`${n(part, "covers", "cover")} it only in part`);
+  if (none) bits.push(`${n(none, "does", "do")} not offer it`);
+  const list = bits.length > 1 ? `${bits.slice(0, -1).join(", ")} and ${bits.at(-1)}` : bits[0];
+  return `Of the ${recorded} ${answer}, ${list}.`;
 };
