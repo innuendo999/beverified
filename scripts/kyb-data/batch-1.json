@@ -430,13 +430,37 @@
     "publisher": "iDenfy",
     "url": "https://idenfy.com/kyb-v2/",
     "accessed": "2026-12"
+   },
+   {
+    "title": "KYB API coverage by country",
+    "publisher": "iDenfy",
+    "url": "https://documentation.idenfy.com/kyb/coverage",
+    "accessed": "2026-12"
    }
   ],
   "capabilities": {
    "kyb_markets": {
-    "status": "not_disclosed",
-    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
-    "checked": "2026-12-11"
+    "status": "yes",
+    "note": "US: Secretary of State records in all 50 states (full report in 40, lite in 43); UK: government registry with full report; all 27 EU member states with a government registry source",
+    "markets": [
+     {
+      "market": "US",
+      "source": "Secretary of State of each state",
+      "via": "direct"
+     },
+     {
+      "market": "GB",
+      "source": "government registry",
+      "via": "direct"
+     },
+     {
+      "market": "EU-27",
+      "source": "government registries",
+      "via": "direct"
+     }
+    ],
+    "source": "@4",
+    "checked": "2026-12-13"
    },
    "kyb_tin_match": {
     "status": "yes",
@@ -445,15 +469,16 @@
     "checked": "2026-12-11"
    },
    "kyb_registry_docs": {
-    "status": "not_disclosed",
-    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
-    "checked": "2026-12-11"
+    "status": "yes",
+    "note": "registry reports: extracts, formation documents, annual accounts and filings ordered from the registry",
+    "source": "@4",
+    "checked": "2026-12-13"
    },
    "kyb_coverage_list": {
     "status": "yes",
-    "note": "KYB API coverage by country page in the docs",
-    "source": "@1",
-    "checked": "2026-12-11"
+    "note": "searchable table of 176 countries with sources and data points",
+    "source": "@4",
+    "checked": "2026-12-13"
    },
    "kyb_ubo_layers": {
     "status": "yes",
@@ -2018,9 +2043,8 @@
     "checked": "2026-12-13"
    },
    "kyb_coverage_list": {
-    "status": "yes",
-    "note": "KYB coverage page in the developer docs",
-    "source": "@1",
+    "status": "not_disclosed",
+    "note": "KYB coverage page returned page not found on 13 Dec 2026",
     "checked": "2026-12-13"
    },
    "kyb_ubo_layers": {
