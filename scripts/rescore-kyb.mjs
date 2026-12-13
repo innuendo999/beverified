@@ -23,7 +23,15 @@ const sum = (list) => {
 };
 
 // Not generally available on the check date (rule 2), with the reason shown in the report.
-const NOT_GA = { veriff: "KYB still in early access (veriff.com/kyb-signup, 13 Dec 2026)", vespia: "KYB now sold as Veriff KYB, still in early access" };
+// Left out by owner decision, 13 Dec 2026 (docs/scoring-kyb.md section 12).
+const NOT_GA = {
+  veriff: "KYB still in early access (veriff.com/kyb-signup, 13 Dec 2026); owner: out",
+  vespia: "KYB now sold as Veriff KYB, still in early access; owner: out",
+  kychub: "registry verification only as an Enterprise add-on, rule 2; owner: out",
+  enigma: "returns officers from state filings, not beneficial owners, rule 3; owner: out",
+};
+// Pending owner decision: shown in the report, still scored.
+const PENDING = { kycaid: "rule 3 question: owners declared by the applicant, no registry-based UBO found (owner reviewing)" };
 
 export const RUBRIC = [
   ["registry", "Registry verification", 25],
@@ -175,6 +183,7 @@ const head = ["rank", "slug", "kyb_score", "unrounded", "data", ...RUBRIC.map(([
 fs.mkdirSync(path.join(root, "reports"), { recursive: true });
 fs.writeFileSync(path.join(root, "reports/rescore-kyb-1.0.csv"), [head, ...out].join("\n") + "\n");
 console.log(head); out.forEach((l) => console.log(l));
+Object.entries(PENDING).forEach(([k, v]) => console.log(`\nPending: ${k}: ${v}`));
 console.log("\nNot eligible:");
 rows.filter((r) => !r.ok).forEach((r) => console.log(`  ${r.slug}: ${r.reason}`));
 if (args.includes("--why")) for (const r of ranked) { console.log(`\n${r.slug} ${r.score}`); r.breakdown.forEach((b) => console.log(`  ${b.name} ${b.score}: ${b.why}`)); }
