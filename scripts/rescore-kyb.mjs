@@ -176,7 +176,9 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".yml"))) {
   const [ok, reason] = eligible(d);
   rows.push({ slug, name: d.name, ok, reason, batched: !!over, ...(ok ? score(d) : {}) });
 }
-const ranked = rows.filter((r) => r.ok).sort((a, b) => b.unrounded - a.unrounded
+// Ties: unrounded score (to 3 decimals, so float noise cannot decide), then the ownership criterion.
+const r3 = (x) => Math.round(x * 1000);
+const ranked = rows.filter((r) => r.ok).sort((a, b) => r3(b.unrounded) - r3(a.unrounded)
   || b.breakdown[1].score - a.breakdown[1].score);
 const out = ranked.map((r, i) => [i + 1, r.slug, r.score, r.unrounded.toFixed(3), r.batched ? "data pass" : "old keys only", ...r.breakdown.map((b) => b.score)].join(","));
 const head = ["rank", "slug", "kyb_score", "unrounded", "data", ...RUBRIC.map(([k]) => k)].join(",");
