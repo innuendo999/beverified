@@ -125,21 +125,49 @@
     "publisher": "Shufti Pro",
     "url": "https://developers.shuftipro.com/docs/business_identification_risk/know_your_business/standard_kyb/responses",
     "accessed": "2026-12"
+   },
+   {
+    "title": "KYC UK: Companies House KYB",
+    "publisher": "Shufti Pro",
+    "url": "https://shuftipro.com/supported-countries/united-kingdom/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYC United States",
+    "publisher": "Shufti Pro",
+    "url": "https://shuftipro.com/supported-countries/united-states/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYC Germany",
+    "publisher": "Shufti Pro",
+    "url": "https://shuftipro.com/supported-countries/germany/",
+    "accessed": "2026-12"
    }
   ],
   "capabilities": {
    "kyb_markets": {
-    "status": "partial",
-    "note": "240+ live registries stated; API sample returns UK Companies House as source; no per-market list of US states or EU registries found",
+    "status": "yes",
+    "note": "country pages name the source: UK Companies House and PSCs; US live calls to the state registry where the company sits (all 50 states not stated); all 27 EU member states with the national register named (e.g. Handelsregister and Transparenzregister, Firmenbuch, KVK, KRS)",
     "markets": [
+     {
+      "market": "US",
+      "source": "state Secretary of State registries",
+      "via": "direct"
+     },
      {
       "market": "GB",
       "source": "Companies House",
       "via": "direct"
+     },
+     {
+      "market": "EU-27",
+      "source": "national company registers",
+      "via": "direct"
      }
     ],
-    "source": "@2",
-    "checked": "2026-12-11"
+    "source": "@3",
+    "checked": "2026-12-13"
    },
    "kyb_tin_match": {
     "status": "not_disclosed",
@@ -153,9 +181,10 @@
     "checked": "2026-12-11"
    },
    "kyb_coverage_list": {
-    "status": "not_disclosed",
-    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
-    "checked": "2026-12-11"
+    "status": "yes",
+    "note": "one page per supported country naming the KYB registry",
+    "source": "@3",
+    "checked": "2026-12-13"
    },
    "kyb_ubo_layers": {
     "status": "yes",
@@ -170,9 +199,10 @@
     "checked": "2026-12-11"
    },
    "kyb_bo_register": {
-    "status": "not_disclosed",
-    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
-    "checked": "2026-12-11"
+    "status": "yes",
+    "note": "PSCs from Companies House; Transparenzregister in Germany",
+    "source": "@3",
+    "checked": "2026-12-13"
    },
    "kyb_discrepancy": {
     "status": "not_disclosed",
@@ -915,13 +945,32 @@
     "publisher": "Signicat",
     "url": "https://www.signicat.com/products/identity-proofing/risk-and-identity-data-sources",
     "accessed": "2026-12"
+   },
+   {
+    "title": "Data sources for Data Verification",
+    "publisher": "Signicat",
+    "url": "https://developer.signicat.com/docs/data-verification/data-sources/",
+    "accessed": "2026-12"
    }
   ],
   "capabilities": {
    "kyb_markets": {
-    "status": "not_disclosed",
-    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
-    "checked": "2026-12-11"
+    "status": "partial",
+    "note": "Companies House (UK); official EU registries named for Sweden, Denmark, Belgium, Netherlands and Finland only; other markets via Bureau van Dijk, Creditsafe, OpenCorporates and Kausate",
+    "markets": [
+     {
+      "market": "GB",
+      "source": "Companies House",
+      "via": "direct"
+     },
+     {
+      "market": "EU-5",
+      "source": "Bolagsverket, CVR, KBO, KvK, PRH",
+      "via": "direct"
+     }
+    ],
+    "source": "@3",
+    "checked": "2026-12-13"
    },
    "kyb_tin_match": {
     "status": "not_disclosed",
@@ -934,9 +983,10 @@
     "checked": "2026-12-11"
    },
    "kyb_coverage_list": {
-    "status": "not_disclosed",
-    "note": "not found on the vendor's KYB pages and docs checked on 11 Dec 2026",
-    "checked": "2026-12-11"
+    "status": "yes",
+    "note": "named organisation data sources in the docs",
+    "source": "@3",
+    "checked": "2026-12-13"
    },
    "kyb_ubo_layers": {
     "status": "yes",
@@ -1564,6 +1614,12 @@
     "publisher": "Trulioo",
     "url": "https://content.trulioo.com/flip-book/351985/2515536",
     "accessed": "2026-12"
+   },
+   {
+    "title": "Platform Update 6.7 release notes",
+    "publisher": "Trulioo",
+    "url": "https://developer.trulioo.com/docs/release-notes",
+    "accessed": "2026-12"
    }
   ],
   "capabilities": {
@@ -1635,7 +1691,8 @@
     "note": "not found on the vendor's KYB pages and docs checked on 13 Dec 2026",
     "checked": "2026-12-13"
    }
-  }
+  },
+  "_note": "Release notes 6.7 list business-record monitoring in UK, US and 12 EU and other countries; registry sources per market still not named."
  },
  "signzy": {
   "sources": [
