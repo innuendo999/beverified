@@ -1,4 +1,4 @@
-# Price watch 2026-12-12
+# Price watch 2026-12-13
 
 32 of 38 pricing pages read.
 
@@ -25,8 +25,9 @@ Each line is a price in our record that the vendor page no longer shows. Open th
 
 ## Money figures that changed since the last run
 
-None (or first run).
+Figures added to or removed from a page since the previous read. Often a new plan or a price change; sometimes a banner or currency switch.
 
+- Didit: added $0.026; removed $0.0261. https://didit.me/pricing
 
 ## Pages we could not read
 
