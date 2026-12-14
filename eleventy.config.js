@@ -132,11 +132,12 @@ export default function (eleventyConfig) {
   // Articles mentioning a provider slug or a category key
   // On ranking pages evergreen pieces (guides, research, recaps, comparisons) come before news, newest first within each group,
   // so daily news does not push the guides off the ranking (owner approved, 2026-12-11).
+  // Recaps come first: there are few of them and each one is the data page for its rankings.
   eleventyConfig.addFilter("articlesAbout", (list, kind, key, n = 4) => {
     const hits = (list || []).filter((a) => arr(a.data[kind === "providers" ? "provider_slugs" : "ranking_keys"]).includes(key));
     if (kind === "providers") return hits.slice(0, n);
-    const isNews = (a) => a.data.section === "news";
-    return [...hits.filter((a) => !isNews(a)), ...hits.filter(isNews)].slice(0, n);
+    const group = (a) => (a.data.section === "recap" ? 0 : a.data.section === "news" ? 2 : 1);
+    return [0, 1, 2].flatMap((g) => hits.filter((a) => group(a) === g)).slice(0, n);
   });
   eleventyConfig.addFilter("byAuthor", (list, key) => (list || []).filter((a) => a.data.author === key));
   eleventyConfig.addFilter("inSection", (list, section) => section === "all" ? list : (list || []).filter((a) => a.data.section === section));

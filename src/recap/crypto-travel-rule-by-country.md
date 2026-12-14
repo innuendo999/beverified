@@ -88,7 +88,7 @@ Five of the {{ recap.stats.jurisdictions }} changed their crypto Travel Rule or 
 
 Four jurisdictions have no threshold: the EU, Australia, Switzerland and Japan. Four apply the rule to every transfer but ask for more above a threshold: the UK (£800), Singapore (above SGD 1,500), Hong Kong (from HKD 8,000) and the UAE, where identity checks start at AED 3,500 a day. Three owe nothing below their threshold: Canada (CAD 1,000), South Korea (KRW 1,000,000, until 19 February 2027) and the US (USD 3,000).
 
-Those three sit below the FATF baseline. FATF guidance lets countries set a de minimis threshold of USD or EUR 1,000, but even below it expects the names and wallet addresses of both sides (Updated Guidance on VAs and VASPs, 2021, para. 191).
+Those three sit below the FATF baseline. FATF guidance lets countries set a de minimis threshold of USD or EUR 1,000, but even below it expects the names and wallet addresses of both sides (Updated Guidance on VAs and VASPs, 2021, para. 191). Our [FATF Travel Rule guide](/guide/fatf-travel-rule/) explains what the standard requires and gives the status of all {{ recap.annex.total }} jurisdictions in Annex A.
 
 {% include "recap/travel-rule/ladder.njk" %}
 
