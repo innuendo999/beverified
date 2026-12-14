@@ -82,6 +82,18 @@ The dry run showed that the score follows how deep we search: NICE Actimize's pr
 
 One pass over 1 to 3 public pages per vendor plus existing record fields, with the criteria above. AML 1.0 screening fields are missing for NICE Actimize, Feedzai and Quantexa, so their screening scores are too low. Result: ComplyAdvantage 3.4, Napier 2.9, Unit21 2.5, NICE Actimize 2.5, Hawk 2.4, Feedzai 2.4, Quantexa 2.0. The criteria separate providers (sub-score spread 2 to 3 points per criterion), but the order is not final until the evidence protocol has been run in full for every provider.
 
+## AML for Banks 1.1 proposal: calibration (2026-12-14, not approved, not published)
+
+The owner asked on 2026-12-14 why the #3 provider scores only 2.8. Reason: a criterion reaches 5 only with evidence the market does not publish (data model, change log with approvers, validation pack, list update time), so every provider sits low on the same items, and the numbers look harsh next to rankings where vendors publish more (IDV #1 is 4.6).
+
+Proposal: the calibration rule already approved for Travel Rule 1.0 (2026-12-01). Each criterion gets a top: the most points any eligible provider reached, never below 3 points and never above what the criterion can give (Detection 4, Alerts 3.5, Tuning 3, Validation 3, Integration 3.5, Screening 4, Vendor risk 2.5). Criterion score = 1 + 4 x min(points, top) / top, not rounded. Tops are recomputed only at a full re-score of every provider, never for one provider. Weights, criteria and evidence rules do not change.
+
+Effect in the dry run (`node scripts/dry-run-aml-banks-1.1.mjs`, report `reports/rescore-aml-banks-1.1-dry-run.md`): every score rises by 0.2 to 0.5 and the order barely moves; the #1 goes from 3.3 to 3.8 and #3 from 2.8 to 3.3. A floor of 2 points instead of 3 would add at most 0.3 more; 3 is kept for consistency with Travel Rule 1.0.
+
+Same run fixes the incident lookup in `scripts/rescore-aml-banks.mjs` (it read `incidents` and `provider`, while `incidents.yml` has `items` keyed by `slug`, so no incident was ever deducted). The fix changes no current score.
+
+If approved: methodology section and `site.json v3.rubricAmlBanks` updated with the version (1.1), a dated changelog entry, then every provider re-scored at once with before and after shown, separate from any vendor conversation.
+
 ## What the score cannot measure
 
 Public evidence cannot show detection rates on your data, false-positive volumes, data quality, how long implementation really takes, or support quality during an exam. The page says so next to the table and keeps a "What to ask in a pilot" block:

@@ -14,7 +14,7 @@ const KEY = "aml/banks"; // = the ranking slug, which the category template read
 const TODAY = new Date();
 const load = (f) => yaml.load(fs.readFileSync(path.join(root, f), "utf8"));
 const EV = load("src/_data/amlBanksEvidence.yml");
-const INC = (() => { const x = load("src/_data/incidents.yml"); return Array.isArray(x) ? x : x?.incidents || []; })();
+const INC = (() => { const x = load("src/_data/incidents.yml"); return Array.isArray(x) ? x : x?.items || x?.incidents || []; })();
 
 export const RUBRIC = [
   ["detection", "Detection", 20],
@@ -50,7 +50,7 @@ export function scoreBanks(d, e) {
   const rows = [];
   const add = (key, pts, note) => {
     const [, name, weight] = RUBRIC.find((r) => r[0] === key);
-    rows.push({ key, criterion: name, weight, score: cap5(1 + pts), note: note.filter(Boolean).join("; ") || "no evidence found", evidence: "Vendor-stated" });
+    rows.push({ key, criterion: name, weight, pts: Math.max(0, pts), score: cap5(1 + pts), note: note.filter(Boolean).join("; ") || "no evidence found", evidence: "Vendor-stated" });
   };
   // Detection
   {
@@ -112,13 +112,31 @@ export function scoreBanks(d, e) {
   {
     const cert = (d.certifications || []).some((x) => /27001|SOC 2/.test(x.name || "") && x.status === "confirmed") ? 1.5 : 0;
     const pr = yp(c.published_pricing);
-    const inc = INC.filter((i) => i && i.provider === d.slug && i.counted !== false && i.date && within24m(i.date)).length;
+    const inc = INC.filter((i) => i && (i.slug || i.provider) === d.slug && i.counted !== false && i.date && within24m(i.date)).length;
     const pts = Math.max(0, cert + pr - inc);
     add("vendor", pts, [cert && "confirmed ISO/IEC 27001 or SOC 2 +1.5", pr && `price basis published +${pr}`, inc && `${inc} incident(s) in 24 months -${inc}`]);
   }
   const total = Math.round(rows.reduce((a, r) => a + r.weight * r.score, 0) / 100 * 10) / 10;
   const exact = rows.reduce((a, r) => a + r.weight * r.score, 0) / 100;
   return { rows, total, exact };
+}
+
+// AML for Banks 1.1 proposal (dry run only, --calibrate): the Travel Rule 1.0 calibration rule.
+// Each criterion gets a top = the most points any eligible provider reached, never below 3 points and
+// never above what the criterion can give; criterion score = 1 + 4 x min(points, top) / top, not rounded.
+export const MAX_POINTS = { detection: 4, alerts: 3.5, tuning: 3, validation: 3, integration: 3.5, screening: 4, vendor: 2.5 };
+export function calibrate(results) {
+  const tops = {};
+  for (const [k] of RUBRIC) {
+    const best = Math.max(0, ...results.map((r) => r.rows.find((x) => x.key === k).pts));
+    tops[k] = Math.min(MAX_POINTS[k], Math.max(3, best));
+  }
+  const out = results.map((r) => {
+    const rows = r.rows.map((x) => ({ ...x, score: Math.round((1 + 4 * Math.min(x.pts, tops[x.key]) / tops[x.key]) * 100) / 100 }));
+    const exact = rows.reduce((a, x) => a + x.weight * x.score, 0) / 100;
+    return { rows, exact, total: Math.round(exact * 10) / 10 };
+  });
+  return { tops, out };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
