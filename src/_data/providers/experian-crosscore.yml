@@ -350,8 +350,8 @@ capabilities:
     note: not described for CrossCore
     checked: '2026-12'
   payment_interventions:
-    status: 'yes'
-    note: step-up with one-time passcode or knowledge-based questions (Precise ID), or document capture
+    status: partial
+    note: step-up with one-time passcode or knowledge-based questions at account opening (Precise ID); no hold, delay or warning on a payment described
     source: 5
     checked: '2026-12'
   explainability:
@@ -553,13 +553,13 @@ directory_categories:
 - Identity Verification
 category_scores:
   fraud-prevention:
-    score: 2.9
+    score: 2.8
     methodology: fraud-1.0
     scored: '2026-12-14'
     breakdown:
     - {key: coverage, score: 3.5}
     - {key: signals, score: 4.5}
-    - {key: decisioning, score: 3}
+    - {key: decisioning, score: 2}
     - {key: investigations, score: 1}
     - {key: fit, score: 1}
     - {key: integration, score: 2.5}

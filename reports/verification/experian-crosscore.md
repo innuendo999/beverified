@@ -8,7 +8,7 @@ New record `src/_data/providers/experian-crosscore.yml`, built from public sourc
 - NeuroID page has no "headless browser" wording (fixed: bots detected by framework such as Puppeteer and Stealth). Incode is "announced in August 2025" (the post says "will be offered"), not "since 2025". Doc Capture: 2022 sheet says hosted entirely by Experian with a selfie match; the current page says hosted or on-site.
 - Experian plc data security page also names annual SOC 2 reviews (vendor-stated, type not given).
 - Live DVS register: Identity Connect roles Identity, Attribute, Orchestration, Component, codes Right to Work, Right to Rent, DBS; Device Intelligence and Behavioural Biometrics, Component.
-- Scores unchanged: v3.1 2.7, Fraud 2.9, IDV 2.6.
+- Scores after the pass: v3.1 2.7, Fraud 2.9, IDV 2.6 (Fraud later 2.8, see Ranking cards).
 
 ## Confirmed
 - UK DVS register (cert-watch snapshot of the register CSV, 13 Dec 2026): Experian Limited, Identity Connect and Device Intelligence and Behavioural Biometrics, certified 24 Nov 2026, expire 29 Nov 2029. The Identity Connect product sheet says it integrates via the CrossCore API. Owner decision 14 Dec 2026: counts, with the service names in the certificate text.
@@ -30,11 +30,11 @@ New record `src/_data/providers/experian-crosscore.yml`, built from public sourc
 
 ## Scores (generated, nothing written to category_scores)
 - v3.1: 2.7 (Fraud defense n/d, Pricing 2, Coverage n/d, Breadth 3, Integration 2, Trust 4.5). Scored weight 60%: no own liveness and no coverage count. The identity rubric fits an orchestration platform poorly; Fraud 1.0 is the fairer view.
-- Fraud 1.0 (dry run): 2.9, would rank #9 of the top 10 (above Socure 2.7; Quantexa 2.5 would drop out).
+- Fraud 1.0: 2.8 after the strict reading of PR #414 (step-up at account opening is not a payment intervention).
 - IDV 1.0 (dry run): 2.6, below the top 10.
 
 ## Ranking cards
-- Fraud Prevention: added at #9 (owner decision 14 Dec 2026), Fraud 2.9 written to `category_scores.fraud-prevention`; Quantexa (2.5) leaves the top 10. Scam FAQ now names Experian CrossCore instead of Quantexa. No award (2026 awards fixed on 1 Dec).
+- Fraud Prevention: added at #9 (owner decision 14 Dec 2026), Fraud 2.8 written to `category_scores.fraud-prevention`; Quantexa (2.5) leaves the top 10. **PR #414 (open) re-checks and reorders the whole ranking; under its scorer Experian is also 2.8 and would sit at #10 (after ComplyAdvantage 3.1, above Quantexa 2.6). Whichever PR merges second must re-place Experian: #10 in #414's order.** Scam FAQ now names Experian CrossCore instead of Quantexa. No award (2026 awards fixed on 1 Dec).
 - UK: Experian also qualifies by the DVS rule (Identity Connect) but was not added: owner to decide.
 
 ## Logo
