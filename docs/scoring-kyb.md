@@ -149,6 +149,7 @@ Auto-approval and match rates on your customers, how fresh each registry feed is
 3. ~~Orchestration layers and data vendors~~ Decided 11 Dec 2026: not scored (Alloy, Taktile, Kyckr, Moody's and the rest); named on the page as other tool types.
 4. New reviews before the switch: none; the switch runs on reviewed providers, as with iGaming KYC.
 5. Decided 13 Dec 2026, after the first dry run: Veriff and Vespia are out (Veriff KYB still in early access, rule 2); KYC Hub is out (registry verification only as an Enterprise add-on; rule 2 needs `kyb_registry` yes, an add-on does not count); Enigma is out (it returns officers from state filings, not beneficial owners, rule 3). KYCAID: owners are declared by the applicant and then verified by KYC, with no registry-based UBO identification found on kycaid.com/kyb (re-checked 14 Dec 2026); owner decided on 14 Dec 2026 that this does not meet rule 3, so KYCAID is out until it publishes how it identifies owners from registries.
+6. Decided 14 Dec 2026, after a data pass on three more candidates: ComplyCube is in (Company Search is part of the Growth plan, not an add-on, so it meets rule 2; owners and directors come from official registers, rule 3). Sardine is out (UBO Screening screens owners the customer submits; registry and TIN only through Middesk, US only; rule 3, as with KYCAID). Socure is out (its KYB is RiskOS orchestration of partner data it resells from Middesk, Kyckr, Baselayer and Markaaz, which section 2 places outside the ICP, although its own KYC verifies the owners).
 
 ## Sources
 
