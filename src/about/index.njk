@@ -102,7 +102,7 @@ updated: "2026-11-23"
   <div class="aw__controls">
     <label for="aw-pick">Find your award</label>
     <select id="aw-pick">
-      {%- for g in awards.groups %}<optgroup label="{{ g.title }}">{% for b in g.items %}<option value="{{ b.base }}" data-aw-href="{{ b.href }}" data-aw-alt="{{ b.award }}, {{ b.ranking }}, BeVerified">#{{ b.rank }} {{ b.name }}: {{ b.award }}</option>{% endfor %}</optgroup>{% endfor %}
+      {%- for g in awards.groups %}<optgroup label="{{ g.title }}">{% for b in g.items %}<option value="{{ b.base | replace("/badges/", "") | replace("/", ":") }}" data-aw-href="{{ b.href }}" data-aw-alt="{{ b.award }}, {{ b.ranking }}, BeVerified">#{{ b.rank }} {{ b.name }}: {{ b.award }}</option>{% endfor %}</optgroup>{% endfor %}
     </select>
     <fieldset class="aw__opts"><legend>Size</legend>
       {%- for o in [["card", "Card 300 x 130"], ["square", "Square 200 x 200"], ["small", "Small 120 x 120"], ["banner", "Banner 468 x 60"], ["compact", "Compact"]] %}<label><input type="radio" name="aw-size" value="{{ o[0] }}"{% if loop.first %} checked{% endif %}> {{ o[1] }}</label>{% endfor %}
@@ -126,10 +126,14 @@ updated: "2026-11-23"
   var W = { card: 300, square: 200, small: 120, banner: 468, compact: 0 };
   var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };
   function val(n) { var r = box.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ""; }
+  // Option values are "ranking:slug" (or "year:ranking:slug"), not paths: Google read path-like option values
+  // as links and crawled them as 404s (GSC, Dec 2026). The badge path is built only here.
+  function base(o) { return ["", "badges"].concat(o.value.split(":")).join("/"); }
   function render() {
     var o = pick.options[pick.selectedIndex], size = val("aw-size"), theme = val("aw-theme");
-    var src = "{{ site.url }}" + o.value + "-" + size + "-" + theme + ".svg", alt = o.getAttribute("data-aw-alt");
-    img.src = o.value + "-" + size + "-" + theme + ".svg"; img.alt = alt;
+    var file = base(o) + "-" + size + "-" + theme + ".svg", alt = o.getAttribute("data-aw-alt");
+    var src = "{{ site.url }}" + file;
+    img.src = file; img.alt = alt;
     code.value = '<a href="{{ site.url }}' + o.getAttribute("data-aw-href") + '"><img src="' + src + '" alt="' + esc(alt) + '"' + (W[size] ? ' width="' + W[size] + '"' : "") + "></a>";
   }
   box.addEventListener("change", render);
@@ -140,7 +144,7 @@ updated: "2026-11-23"
   function fromHash() {
     var h = decodeURIComponent(location.hash.slice(1)); if (!h || h === "awards") return;
     for (var i = 0; i < pick.options.length; i++) {
-      var v = pick.options[i].value.replace(/^\/badges\//, "").replace(/^\d{4}\//, "");
+      var v = pick.options[i].value.split(":").join("/").replace(/^\d{4}\//, "");
       if (v === h || v.split("/").pop() === h) { pick.selectedIndex = i; render(); toPicker(); return; }
     }
   }
