@@ -232,13 +232,15 @@ capabilities:
     note: Socure Launch prices published, Enterprise quoted
     source: 1
   kyb_registry:
-    status: partial
-    note: registry checks through KYB partner integrations
-    source: 12
-  kyb_ubo:
     status: 'yes'
-    note: UBO verification in the Business Onboarding workflow
-    source: 12
+    note: registry checks through KYB partners resold by Socure under one contract (Middesk, Kyckr, Baselayer, Markaaz)
+    source: 32
+    checked: '2026-12-14'
+  kyb_ubo:
+    status: 'add_on'
+    note: UBO identification through Kyckr UBO Verify, resold by Socure
+    source: 34
+    checked: '2026-12-14'
   kyb_entity_screening:
     status: 'yes'
     note: Watchlist Plus screens business entities
@@ -578,6 +580,72 @@ capabilities:
     status: 'no'
     note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
     checked: '2026-12-11'
+  kyb_markets:
+    status: 'partial'
+    note: US Secretary of State filings through Middesk; Kyckr covers 200+ jurisdictions but no UK or EU registry is named on Socure's pages
+    source: 33
+    checked: '2026-12-14'
+    markets: [{market: US, source: Secretary of State filings (Middesk), via: partner}]
+  kyb_tin_match:
+    status: 'add_on'
+    note: IRS data through Middesk
+    source: 33
+    checked: '2026-12-14'
+  kyb_registry_docs:
+    status: 'add_on'
+    note: filed documents retrieved through Kyckr
+    source: 34
+    checked: '2026-12-14'
+  kyb_coverage_list:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 14 Dec 2026
+    source: 31
+    checked: '2026-12-14'
+  kyb_ubo_layers:
+    status: 'add_on'
+    note: ownership structures analysed through Kyckr UBO Verify
+    source: 34
+    checked: '2026-12-14'
+  kyb_control_persons:
+    status: 'add_on'
+    note: directors and shareholders filed at the registry, through Kyckr Enhanced Profile
+    source: 34
+    checked: '2026-12-14'
+  kyb_bo_register:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 14 Dec 2026
+    source: 31
+    checked: '2026-12-14'
+  kyb_discrepancy:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 14 Dec 2026
+    source: 31
+    checked: '2026-12-14'
+  kyb_ubo_kyc:
+    status: 'yes'
+    note: UBOs verified with Socure's own identity and fraud products in the same workflow
+    source: 31
+    checked: '2026-12-14'
+  kyb_ownership_sanctions:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 14 Dec 2026
+    source: 31
+    checked: '2026-12-14'
+  kyb_ownership_monitoring:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 14 Dec 2026
+    source: 31
+    checked: '2026-12-14'
+  kyb_webhooks:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 14 Dec 2026
+    source: 31
+    checked: '2026-12-14'
+  kyb_applicant_flow:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 14 Dec 2026
+    source: 31
+    checked: '2026-12-14'
 integration:
   checked: '2026-11'
   docs_public:
@@ -817,6 +885,22 @@ sources:
 - title: Socure Verify (identity verification)
   publisher: Socure
   url: https://www.socure.com/products/identity-verification
+  accessed: '2026-12'
+- title: Business Onboarding
+  publisher: Socure
+  url: https://help.socure.com/riskos/docs/business-onboarding
+  accessed: '2026-12'
+- title: Partner integration FAQ
+  publisher: Socure
+  url: https://help.socure.com/riskos/docs/partner-integration-faq
+  accessed: '2026-12'
+- title: Middesk in RiskOS
+  publisher: Socure
+  url: https://help.socure.com/riskos/docs/middesk
+  accessed: '2026-12'
+- title: Kyckr in RiskOS
+  publisher: Socure
+  url: https://help.socure.com/riskos/docs/kyckr
   accessed: '2026-12'
 entity:
   wikidata: null
