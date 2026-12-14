@@ -488,6 +488,68 @@ capabilities:
     source: 29
     checked: '2026-12-10'
     markets: [{market: US, data_source: SSA records (eCBSV) and state DMV records (AAMVA)}]
+  kyb_markets:
+    status: 'partial'
+    note: US business registry verification against Secretary of State offices; UK associated persons from Companies House PSC records; international registry verification in 100+ countries without a published list
+    source: 57
+    checked: '2026-12-11'
+    markets: [{market: US, source: Secretary of State offices, via: direct}, {market: GB, source: Companies House PSC records, via: direct}]
+  kyb_tin_match:
+    status: 'yes'
+    note: TIN verification of US EINs against the IRS database
+    source: 57
+    checked: '2026-12-11'
+  kyb_registry_docs:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_coverage_list:
+    status: 'no'
+    note: coverage and access by country only through the account team
+    source: 59
+    checked: '2026-12-11'
+  kyb_ubo_layers:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_control_persons:
+    status: 'yes'
+    note: associated persons include executives and officers
+    source: 58
+    checked: '2026-12-11'
+  kyb_bo_register:
+    status: 'yes'
+    note: UBO data from UK Companies House PSC records
+    source: 58
+    checked: '2026-12-11'
+  kyb_discrepancy:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_ubo_kyc:
+    status: 'yes'
+    note: KYC of beneficial owners in the KYB solution (Growth and Enterprise plans)
+    source: 58
+    checked: '2026-12-11'
+  kyb_ownership_sanctions:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_ownership_monitoring:
+    status: 'yes'
+    note: continuous monitoring of business registries and ownership changes
+    source: 60
+    checked: '2026-12-11'
+  kyb_webhooks:
+    status: 'yes'
+    note: transaction status webhooks for KYB
+    source: 18
+    checked: '2026-12-11'
+  kyb_applicant_flow:
+    status: 'yes'
+    note: hosted inquiry templates for business onboarding
+    source: 18
+    checked: '2026-12-11'
 integration:
   checked: '2026-11'
   docs_public:
@@ -846,6 +908,22 @@ sources:
 - title: Gambling or iGaming page
   publisher: persona
   url: https://withpersona.com/blog/kyc-for-online-gaming-igaming
+  accessed: '2026-12'
+- title: Business Verifications Essentials Overview
+  publisher: Persona
+  url: https://help.withpersona.com/articles/3JDOsmCePnMLBuOSXtkRoX
+  accessed: '2026-12'
+- title: Business Associated Persons Report
+  publisher: Persona
+  url: https://help.withpersona.com/articles/3pBDySJ0AAqp35RaYmeKzc/
+  accessed: '2026-12'
+- title: Business Registry Verification
+  publisher: Persona
+  url: https://help.withpersona.com/articles/3pkLBWKg5wIQJru7PATxBc/
+  accessed: '2026-12'
+- title: Know Your Business
+  publisher: Persona
+  url: https://marketing-website.withpersona.com/solutions/know-your-business
   accessed: '2026-12'
 entity:
   wikidata: null

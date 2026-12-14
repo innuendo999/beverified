@@ -298,6 +298,61 @@ capabilities:
     note: liveness only inside KYC face checks
     source: 21
     checked: '2026-12'
+  kyb_markets:
+    status: 'yes'
+    note: Secretary of State registries in all 50 states, Companies House, 26 of 27 EU member states (Hungary not listed)
+    source: 23
+    checked: '2026-12-11'
+    markets: [{market: US, source: Secretary of State registries, via: direct}, {market: GB, source: Companies House, via: direct}, {market: EU-26, source: 'national registries, Hungary missing', via: direct}]
+  kyb_tin_match:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_registry_docs:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_coverage_list:
+    status: 'yes'
+    note: registry name per country in the docs
+    source: 23
+    checked: '2026-12-11'
+  kyb_ubo_layers:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_control_persons:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_bo_register:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_discrepancy:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_ubo_kyc:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_ownership_sanctions:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_ownership_monitoring:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_webhooks:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_applicant_flow:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
 certifications:
 - name: SOC 2 Type II
   program: soc2
@@ -436,6 +491,10 @@ sources:
 - title: Understanding Onboarding Configuration Modules on AiPrise
   publisher: AiPrise
   url: https://support.aiprise.com/articles/5169355620-understanding-onboarding-configuration-modules-on-aiprise
+  accessed: '2026-12'
+- title: KYB Registries
+  publisher: AiPrise
+  url: https://docs.aiprise.com/docs/kyb-registries
   accessed: '2026-12'
 entity:
   wikidata: null

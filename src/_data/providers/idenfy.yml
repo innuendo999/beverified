@@ -474,6 +474,67 @@ capabilities:
     status: 'no'
     note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
     checked: '2026-12-11'
+  kyb_markets:
+    status: 'yes'
+    note: 'US: Secretary of State records in all 50 states (full report in 40, lite in 43); UK: government registry with full report; all 27 EU member states with a government registry source'
+    source: 48
+    checked: '2026-12-13'
+    markets: [{market: US, source: Secretary of State of each state, via: direct}, {market: GB, source: government registry, via: direct}, {market: EU-27, source: government registries, via: direct}]
+  kyb_tin_match:
+    status: 'yes'
+    note: EIN/TIN verification and Secretary of State search (vendor statement)
+    source: 47
+    checked: '2026-12-11'
+  kyb_registry_docs:
+    status: 'yes'
+    note: 'registry reports: extracts, formation documents, annual accounts and filings ordered from the registry'
+    source: 48
+    checked: '2026-12-13'
+  kyb_coverage_list:
+    status: 'yes'
+    note: searchable table of 176 countries with sources and data points
+    source: 48
+    checked: '2026-12-13'
+  kyb_ubo_layers:
+    status: 'yes'
+    note: first-level ownership structure or full structure breakdown
+    source: 47
+    checked: '2026-12-11'
+  kyb_control_persons:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_bo_register:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_discrepancy:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_ubo_kyc:
+    status: 'yes'
+    note: KYC checks triggered for UBOs
+    source: 19
+    checked: '2026-12-11'
+  kyb_ownership_sanctions:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_ownership_monitoring:
+    status: 'partial'
+    note: perpetual KYB with real-time alerts; ownership changes not named
+    source: 19
+    checked: '2026-12-11'
+  kyb_webhooks:
+    status: 'yes'
+    note: KYB webhooks for business verification results
+    source: 34
+    checked: '2026-12-11'
+  kyb_applicant_flow:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
 integration:
   checked: '2026-11'
   docs_public:
@@ -782,6 +843,14 @@ sources:
 - title: NuxGame partners with iDenfy (PR Newswire, 28 Apr 2026)
   publisher: NuxGame
   url: https://www.tullahomanews.com/?p=105687
+  accessed: '2026-12'
+- title: KYB
+  publisher: iDenfy
+  url: https://idenfy.com/kyb-v2/
+  accessed: '2026-12'
+- title: KYB API coverage by country
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/kyb/coverage
   accessed: '2026-12'
 entity:
   wikidata: null

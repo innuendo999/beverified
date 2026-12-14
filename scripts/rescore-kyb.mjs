@@ -174,7 +174,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".yml"))) {
   if (over?.capabilities) d.capabilities = { ...(d.capabilities || {}), ...over.capabilities };
   if (!cap(d, "kyb_registry") && !over) continue;
   const [ok, reason] = eligible(d);
-  rows.push({ slug, name: d.name, ok, reason, batched: !!over, ...(ok ? score(d) : {}) });
+  rows.push({ slug, name: d.name, ok, reason, batched: !!over || !!cap(d, "kyb_markets"), ...(ok ? score(d) : {}) });
 }
 // Ties: unrounded score (to 3 decimals, so float noise cannot decide), then the ownership criterion.
 const r3 = (x) => Math.round(x * 1000);

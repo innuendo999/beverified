@@ -753,6 +753,66 @@ capabilities:
     status: 'no'
     note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
     checked: '2026-12-11'
+  kyb_markets:
+    status: 'yes'
+    note: docs list all 50 US states and DC (state registries), UK Companies House and all 27 EU member states; some EU entries are commercial providers such as Pappers (FR) and Manz (AT)
+    source: 71
+    checked: '2026-12-11'
+    markets: [{market: US, source: state Secretary of State registries, via: direct}, {market: GB, source: Companies House, via: direct}, {market: EU-27, source: national registries and commercial providers, via: direct}]
+  kyb_tin_match:
+    status: 'yes'
+    note: company tax check confirms EIN matches company name, US only
+    source: 72
+    checked: '2026-12-11'
+  kyb_registry_docs:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_coverage_list:
+    status: 'yes'
+    note: per-country source list in the docs
+    source: 71
+    checked: '2026-12-11'
+  kyb_ubo_layers:
+    status: 'yes'
+    note: documents requested for each corporate layer; traces control through complex structures
+    source: 72
+    checked: '2026-12-11'
+  kyb_control_persons:
+    status: 'yes'
+    note: directors, representatives and authorised signatories as associated parties
+    source: 72
+    checked: '2026-12-11'
+  kyb_bo_register:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_discrepancy:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_ubo_kyc:
+    status: 'yes'
+    note: all individuals must pass user verification in the KYB case
+    source: 72
+    checked: '2026-12-11'
+  kyb_ownership_sanctions:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_ownership_monitoring:
+    status: 'no'
+    note: scheduled rechecks by risk level and ongoing corporate AML screening; no alerts on ownership changes described
+    source: 72
+    checked: '2026-12-11'
+  kyb_webhooks:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
+  kyb_applicant_flow:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
+    checked: '2026-12-11'
 integration:
   checked: '2026-11'
   docs_public:
@@ -1233,6 +1293,14 @@ sources:
 - title: Sumsub and SoftGamings partnership
   publisher: Sumsub
   url: https://sumsub.com/newsroom/sumsub-and-softgamings-forge-strategic-partnership-to-enhance-player-verification-and-fraud-prevention/
+  accessed: '2026-12'
+- title: Business verification sources
+  publisher: Sumsub
+  url: https://docs.sumsub.com/docs/business-verification-sources
+  accessed: '2026-12'
+- title: How Business Verification works
+  publisher: Sumsub
+  url: https://docs.sumsub.com/docs/how-business-verification-works
   accessed: '2026-12'
 entity:
   wikidata: null
