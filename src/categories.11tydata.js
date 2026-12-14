@@ -5,6 +5,7 @@ import { buildMatrix } from "./_lib/capabilities.js";
 import { termForCapability } from "./_lib/glossary.js";
 import { calcProvider } from "./_lib/budget.js";
 import { v2Evidence } from "./_lib/ranking-evidence.js";
+import { shownRank } from "./_lib/rank.js";
 import { rankingSponsor } from "./_lib/placements.js";
 import { amlGrid } from "./_lib/aml-grid.js";
 import { amlBanksFit } from "./_lib/aml-banks-fit.js";
@@ -54,7 +55,7 @@ export default {
       const fit = d.c.fit_line === "aml-banks" && q ? amlBanksFit(q, d.amlBanksEvidence?.[q.slug]) : null;
       // Travel Rule layout (layout: tr): networks, deployment and criterion scores from the record.
       const tr = d.c.layout === "tr" && q ? trEntry(d.c, q, d.travelRuleFit) : null;
-      return { rank: i + 1, r, q, price, priceVerified, score, costS, costM, v2, fit, tr };
+      return { rank: shownRank(d.rankings[d.c.slug].providers, i), pos: i + 1, r, q, price, priceVerified, score, costS, costM, v2, fit, tr };
     }),
     // Layout v2: month of the oldest price check among the top 3 (pricing.verified), for the top 3 caption.
     top3Checked: (d) => {

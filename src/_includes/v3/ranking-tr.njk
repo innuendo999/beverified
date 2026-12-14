@@ -57,7 +57,7 @@
       <thead><tr><th scope="col">#</th><th scope="col">Provider</th><th scope="col" data-trk-head>{{ c.score_label }}</th><th scope="col">Networks</th><th scope="col">Deployment</th><th scope="col">Price</th><th scope="col"><span class="visually-hidden">Links</span></th></tr></thead>
       <tbody>
       {%- for e in entries %}{% if e.q %}
-        <tr id="rank-{{ e.rank }}" data-trk-row="{{ e.rank }}">
+        <tr id="rank-{{ e.pos }}" data-trk-row="{{ e.rank }}">
           <td class="num trk-rank">{{ e.rank | pad2 }}</td>
           <th scope="row">{{ brand(e, "S") }}{% if e.r.award %}<span class="trk-award">{{ e.r.award }}</span>{% endif %}</th>
           <td class="num trk-score" data-trk-cell data-trk-score="{{ e.score | score1 }}"{% for v in e.tr.crit %} data-trk-c{{ loop.index0 }}="{{ v | score1 }}"{% endfor %}><strong>{{ e.score | score1 }}</strong></td>

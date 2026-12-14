@@ -2,6 +2,7 @@
 // Builders for src/_includes/v3/review-v6.njk. Everything is read from the provider record and shared data;
 // nothing is typed here. Empty results hide their block.
 import { calcProvider } from "./budget.js";
+import { shownRank } from "./rank.js";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const month = (s) => { const [y, m] = String(s).split("-"); return m ? `${MONTHS[+m - 1]} ${y}` : String(s); };
@@ -117,7 +118,7 @@ export function fitBlock(p, rankings, categories, providers) {
     if (i < 0 || i > 2) continue;
     const c = Object.values(categories || {}).find((x) => x.slug === key) || {};
     const e = r.providers[i];
-    strong.push({ pos: i + 1, title: c.breadcrumb_label || r.title.replace(/\s+in\s+\d{4}$/, ""), url: c.url || `/providers/${key}/`, why: e.tradeoff || e.tagline || "", primary: key === p.primary_category });
+    strong.push({ pos: shownRank(r.providers, i), title: c.breadcrumb_label || r.title.replace(/\s+in\s+\d{4}$/, ""), url: c.url || `/providers/${key}/`, why: e.tradeoff || e.tagline || "", primary: key === p.primary_category });
   }
   strong.sort((a, b) => (b.primary - a.primary) || (a.pos - b.pos));
   const away = (p.choose_instead || []).filter((a) => a.slug && providers[a.slug]).slice(0, 3)

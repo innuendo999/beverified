@@ -1,5 +1,6 @@
 import { rowsToCsv, annexCsv } from "./src/_lib/recap-travel-rule.js";
 import { grade } from "./src/_lib/grade.js";
+import { shownRank } from "./src/_lib/rank.js";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import yaml from "js-yaml";
@@ -211,7 +212,7 @@ export default function (eleventyConfig) {
       const i = (r.providers || []).findIndex((p) => p.slug === slug);
       if (i < 0) continue;
       const c = Object.values(categories || {}).find((x) => x.slug === cat) || {};
-      out.push({ pos: i + 1, title: c.breadcrumb_label || r.title, url: c.url || `/providers/${cat}/` });
+      out.push({ pos: shownRank(r.providers, i), title: c.breadcrumb_label || r.title, url: c.url || `/providers/${cat}/` });
     }
     return out.sort((a, b) => a.pos - b.pos);
   });

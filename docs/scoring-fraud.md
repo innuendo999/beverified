@@ -170,7 +170,7 @@ Independent tests: no public independent test of fraud detection vendors compara
 
 Reviewed, to be checked against eligibility in the data pass: SEON, Sardine, Feedzai, Unit21, Hawk AI, Socure, NICE Actimize, Quantexa, ComplyAdvantage, Sumsub. A vendor whose fraud product is only an add-on to KYC or AML is checked on rule 2 like everyone else.
 
-Review coming (tracked, not ranked): Featurespace (Visa), BioCatch, Alloy, DataVisor, Oscilar, Verafin (Nasdaq). More may be added from the data pass.
+Review coming (tracked, not ranked): Featurespace (Visa), BioCatch, Alloy, DataVisor, Oscilar. Verafin (Nasdaq) reviewed 14 Dec 2026 and ranked: Fraud 2.5, exactly level with Quantexa, so both show #10 (owner, 2026-12-14: a ranking entry with `tie: true` shares the rank above it; 11 listed). More may be added from the data pass.
 
 ## Page (proposal, needs owner approval before it is built)
 

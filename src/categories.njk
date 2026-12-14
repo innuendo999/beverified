@@ -26,7 +26,7 @@ layout: v3.njk
 
   {%- if entries.length and c.layout != "v2" and c.layout != "tr" %}
   <nav class="jump" aria-label="Jump to provider">
-    {%- for e in entries %}<a href="#rank-{{ e.rank }}"><b>{{ e.rank | pad2 }}</b>{{ e.r.name }}</a>{% endfor %}
+    {%- for e in entries %}<a href="#rank-{{ e.pos }}"><b>{{ e.rank | pad2 }}</b>{{ e.r.name }}</a>{% endfor %}
   </nav>
 
   <div class="card table-scroll">
@@ -72,7 +72,7 @@ layout: v3.njk
       <ol class="stack list-none p-0">
       {%- for e in entries %}
         <li>
-        <article id="rank-{{ e.rank }}" class="card rank-card{% if e.rank == 1 %} rank-card--top{% endif %}">
+        <article id="rank-{{ e.pos }}" class="card rank-card{% if e.rank == 1 %} rank-card--top{% endif %}">
           <div class="rank-card__num">{{ e.rank | pad2 }}</div>
           <div class="rank-card__body">
             {%- if e.r.award %}<span class="pill{% if e.rank == 1 %} pill--dark{% endif %}">{% if e.rank == 1 %}◆ {% endif %}{{ e.r.award }}</span>{% endif %}

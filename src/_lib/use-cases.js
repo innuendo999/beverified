@@ -1,3 +1,4 @@
+import { shownRank } from "./rank.js";
 // Use-case fit table on reviews ("{Provider} for KYC / KYB / AML / age verification / crypto").
 // Fills the use_case_verdicts[] shape of docs/data-schema.md at build time; nothing is typed per provider.
 // Read from: capabilities{} statuses, confirmed certifications[], networks[] and the rank order in
@@ -58,7 +59,7 @@ function rankIn(p, uc, rankings, categories) {
     const i = (r?.providers || []).findIndex((x) => x.slug === p.slug);
     if (i < 0) continue;
     const c = Object.values(categories || {}).find((x) => x.slug === key.replace("/", "-")) || Object.values(categories || {}).find((x) => x.slug === key) || {};
-    return { pos: i + 1, of: r.providers.length, url: c.url || `/providers/${key}/`, short: SHORT[key] || key };
+    return { pos: shownRank(r.providers, i), of: r.providers.length, url: c.url || `/providers/${key}/`, short: SHORT[key] || key };
   }
   return null;
 }

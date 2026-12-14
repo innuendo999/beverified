@@ -5,6 +5,7 @@ import { organization, offerFor } from "./_lib/schema.js";
 import { termForCapability } from "./_lib/glossary.js";
 import { buildSidebar, companyFacts } from "./_lib/sidebar.js";
 import { reviewSponsor, shortLabel } from "./_lib/placements.js";
+import { shownRank } from "./_lib/rank.js";
 import { profileFor, heroFacts, networkRows, factRows, certRows, incidentRow, fitRows, questions, sourceGroups, reviewYear, pricingCalc, productJobs } from "./_lib/review-v4.js";
 import { fitCheckData, deployHero } from "./_lib/fit-check.js";
 import { isListed as inCertTracker } from "./_lib/cert-tracker.js";
@@ -104,7 +105,7 @@ export default {
         sponsor,
         button,
         // "#1 in Travel Rule": best position, with the short ranking name from the header menu
-        rank: Object.entries(d.rankings || {}).map(([k, r]) => ({ k, pos: (r.providers || []).findIndex((x) => x.slug === p.slug) + 1 }))
+        rank: Object.entries(d.rankings || {}).map(([k, r]) => ({ k, pos: shownRank(r.providers || [], (r.providers || []).findIndex((x) => x.slug === p.slug)) }))
           .filter((x) => x.pos > 0).sort((a, b) => a.pos - b.pos).slice(0, 1).map((x) => {
             const c = Object.values(d.categories || {}).find((c) => c.slug === x.k) || {};
             return { pos: x.pos, label: shortLabel(d.site.v3.menu, x.k) || c.breadcrumb_label || d.rankings[x.k].title, url: c.url || `/providers/${x.k}/` };
