@@ -150,18 +150,21 @@ capabilities:
     status: 'yes'
     note: optional explainable AI
     source: 2
+    checked: '2026-12-14'
   case_management:
     status: 'yes'
     note: unified case manager
-    source: 2
+    source: 14
+    checked: '2026-12-14'
   identity_verification:
     status: 'no'
     note: not in product list
     source: 2
   deployment:
-    status: cloud
+    status: private_cloud
     note: SaaS or private cloud
     source: 2
+    checked: '2026-12-14'
   published_pricing:
     status: 'no'
     note: quote on request
@@ -250,101 +253,105 @@ capabilities:
   fraud_transaction:
     status: 'yes'
     note: transaction fraud across channels and payment methods
-    source: 11
-    checked: '2026-11-27'
+    source: 15
+    checked: '2026-12-14'
   fraud_ato:
     status: 'yes'
     note: account takeover named
-    source: 11
-    checked: '2026-11-27'
+    source: 14
+    checked: '2026-12-14'
   fraud_scam:
     status: 'yes'
     note: APP scam use case and scam-specific models
     source: 12
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   fraud_check:
     status: 'yes'
     note: check image forensics and cross-channel check protection
-    source: 11
-    checked: '2026-11-27'
+    source: 16
+    checked: '2026-12-14'
   fraud_onboarding:
     status: 'not_disclosed'
     note: not described
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   fraud_mule:
     status: 'yes'
     note: mule detection across incoming and outgoing funds
     source: 12
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   behavioral_biometrics:
     status: 'yes'
     note: behavioural analytics and biometrics
-    source: 11
-    checked: '2026-11-27'
+    source: 14
+    checked: '2026-12-14'
   device_intelligence:
     status: 'partial'
     note: device usage signals only
-    source: 11
-    checked: '2026-11-27'
+    source: 12
+    checked: '2026-12-14'
   graph_analytics:
-    status: 'not_disclosed'
-    note: not described for fraud
-    checked: '2026-11-27'
+    status: 'yes'
+    note: network tracing of payments, relationships and shared devices across accounts
+    source: 12
+    checked: '2026-12-14'
   fraud_consortium:
-    status: 'not_disclosed'
-    note: not described
-    checked: '2026-11-27'
+    status: 'partial'
+    note: Mitek consortium data for check images only
+    source: 16
+    checked: '2026-12-14'
   realtime_decisioning:
     status: 'yes'
     note: 150 ms average
-    source: 11
-    checked: '2026-11-27'
+    source: 14
+    checked: '2026-12-14'
   fraud_rules:
     status: 'yes'
     note: self-serve no-code rule builder
-    source: 11
-    checked: '2026-11-27'
+    source: 14
+    checked: '2026-12-14'
   rule_testing:
-    status: 'partial'
-    note: production-grade sandbox with live data; backtesting not named
-    source: 11
-    checked: '2026-11-27'
+    status: 'yes'
+    note: rule simulation on the customer's historical production data
+    source: 17
+    checked: '2026-12-14'
   payment_interventions:
-    status: 'partial'
-    note: blocking before payments clear; graduated steps not described
-    source: 11
-    checked: '2026-11-27'
+    status: 'yes'
+    note: block, hold and release transactions
+    source: 15
+    checked: '2026-12-14'
   explainability:
     status: 'yes'
     note: reason codes and AI explanations
-    source: 11
-    checked: '2026-11-27'
+    source: 15
+    checked: '2026-12-14'
   ai_investigation:
-    status: 'partial'
-    note: contextual AI explanations for case review
-    source: 11
-    checked: '2026-11-27'
+    status: 'yes'
+    note: Fraud Investigation Agent investigates each alert and recommends the next step
+    source: 15
+    checked: '2026-12-14'
   regulatory_filing:
     status: 'not_disclosed'
     note: not described for fraud
     checked: '2026-11-27'
   alert_prioritisation:
-    status: 'not_disclosed'
-    note: not described for fraud
-    checked: '2026-11-27'
+    status: 'partial'
+    note: alert prioritisation listed as a platform use case, not on the fraud pages
+    source: 2
+    checked: '2026-12-14'
   payee_verification:
     status: 'not_disclosed'
     note: not described
     checked: '2026-11-27'
   instant_payments:
-    status: 'not_disclosed'
-    note: no rail named
-    checked: '2026-11-27'
+    status: 'partial'
+    note: RTP given as an example payment type; FedNow and Pix as future rails
+    source: 15
+    checked: '2026-12-14'
   custom_models:
     status: 'yes'
     note: Day One Defense models fine-tuned on the institution's data
-    source: 11
-    checked: '2026-11-27'
+    source: 14
+    checked: '2026-12-14'
   data_orchestration:
     status: 'not_disclosed'
     note: not described
@@ -352,12 +359,13 @@ capabilities:
   named_fi_customers:
     status: 'yes'
     note: Ebury, Alviere
-    source: 13
-    checked: '2026-11-27'
+    source: 2
+    checked: '2026-12-14'
   fraud_pricing:
     status: quote
     note: quote only
-    checked: '2026-11-27'
+    source: 14
+    checked: '2026-12-14'
 integration:
   checked: '2026-11'
   docs_public:
@@ -493,6 +501,22 @@ sources:
   publisher: Hawk
   url: https://www.hawk.ai/
   accessed: '2026-11'
+- title: Fraud
+  publisher: Hawk AI
+  url: https://hawk.ai/solutions/fraud
+  accessed: '2026-12'
+- title: Transaction fraud
+  publisher: Hawk AI
+  url: https://hawk.ai/solutions/fraud/transaction-fraud
+  accessed: '2026-12'
+- title: Check fraud
+  publisher: Hawk AI
+  url: https://hawk.ai/solutions/fraud/check-fraud
+  accessed: '2026-12'
+- title: Production sandbox
+  publisher: Hawk AI
+  url: https://hawk.ai/platform/production-sandbox
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -602,14 +626,15 @@ category_scores:
       evidence: Vendor-stated
 # end AML Banks score
   fraud-prevention:
-    score: 3.2
+    score: 3.8
+    unrounded: 3.75
     methodology: fraud-1.0
-    scored: '2026-11-27'
+    scored: '2026-12-14'
     breakdown:
     - {key: coverage, score: 4.5}
-    - {key: signals, score: 2.5}
-    - {key: decisioning, score: 3}
-    - {key: investigations, score: 2.5}
+    - {key: signals, score: 3.5}
+    - {key: decisioning, score: 5}
+    - {key: investigations, score: 3.5}
     - {key: fit, score: 3}
     - {key: integration, score: 2}
     - {key: trust, score: 4}

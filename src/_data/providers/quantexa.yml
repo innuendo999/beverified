@@ -147,7 +147,8 @@ capabilities:
   deployment:
     status: cloud_and_on_prem
     note: Hybrid, cloud or on-prem
-    source: 9
+    source: 16
+    checked: '2026-12-14'
   published_pricing:
     status: 'no'
     note: Quote on request
@@ -182,16 +183,16 @@ capabilities:
     status: 'partial'
     note: payment fraud optimisation; scoring not described
     source: 14
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   fraud_ato:
     status: 'not_disclosed'
     note: not described
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   fraud_scam:
     status: 'yes'
     note: scam victim detection
     source: 14
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   fraud_check:
     status: 'not_disclosed'
     note: not described
@@ -205,7 +206,7 @@ capabilities:
     status: 'yes'
     note: scams and mule network detection
     source: 14
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   behavioral_biometrics:
     status: 'not_disclosed'
     note: not described
@@ -227,7 +228,7 @@ capabilities:
     status: 'partial'
     note: near-real-time detection
     source: 14
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   fraud_rules:
     status: 'not_disclosed'
     note: not described
@@ -235,17 +236,17 @@ capabilities:
   rule_testing:
     status: 'not_disclosed'
     note: not described
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   payment_interventions:
     status: 'partial'
     note: blocking payments mentioned
     source: 14
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   explainability:
     status: 'yes'
     note: explainable data linking and decision models
     source: 14
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   ai_investigation:
     status: 'yes'
     note: Q Assist investigations copilot
@@ -268,21 +269,22 @@ capabilities:
   instant_payments:
     status: 'not_disclosed'
     note: no rail named
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   custom_models:
     status: 'yes'
     note: build with own data
     source: 14
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   data_orchestration:
     status: 'yes'
     note: ingestion of internal and external sources
     source: 14
     checked: '2026-11-27'
   named_fi_customers:
-    status: 'not_disclosed'
-    note: not on the page checked
-    checked: '2026-11-27'
+    status: 'yes'
+    note: ABN AMRO case study
+    source: 17
+    checked: '2026-12-14'
   fraud_pricing:
     status: quote
     note: quote only
@@ -420,6 +422,14 @@ sources:
   publisher: Quantexa
   url: https://www.quantexa.com/solutions/lending-fraud/
   accessed: '2026-11'
+- title: Decision intelligence platform
+  publisher: Quantexa
+  url: https://www.quantexa.com/platform/decision-intelligence-platform/
+  accessed: '2026-12'
+- title: Banking
+  publisher: Quantexa
+  url: https://www.quantexa.com/industries/banking/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -487,15 +497,16 @@ category_scores:
       evidence: Vendor-stated
 # end AML Banks score
   fraud-prevention:
-    score: 2.5
+    score: 2.6
+    unrounded: 2.55
     methodology: fraud-1.0
-    scored: '2026-11-27'
+    scored: '2026-12-14'
     breakdown:
     - {key: coverage, score: 3}
     - {key: signals, score: 2}
     - {key: decisioning, score: 1}
     - {key: investigations, score: 4}
-    - {key: fit, score: 2.5}
+    - {key: fit, score: 3}
     - {key: integration, score: 2.5}
     - {key: trust, score: 3}
     - {key: pricing, score: 2}

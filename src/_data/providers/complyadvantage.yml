@@ -205,16 +205,17 @@ capabilities:
     source: 1
     checked: '2026-11-23'
   transaction_monitoring:
-    status: add_on
+    status: 'add_on'
     note: Enterprise plan only
     source: 1
+    checked: '2026-12-14'
   case_management:
     status: 'yes'
     four_eyes: 'partial'
     four_eyes_source: 16
     note: configurable review workflows
-    source: 6
-    checked: '2026-11-23'
+    source: 18
+    checked: '2026-12-14'
   identity_verification:
     status: 'no'
     note: no ID document checks
@@ -337,37 +338,37 @@ capabilities:
   fraud_transaction:
     status: 'yes'
     note: 50+ payment fraud scenarios
-    source: 17
-    checked: '2026-11-27'
+    source: 18
+    checked: '2026-12-14'
   fraud_ato:
     status: 'yes'
     note: account takeover listed
-    source: 17
-    checked: '2026-11-27'
+    source: 18
+    checked: '2026-12-14'
   fraud_scam:
     status: 'yes'
     note: APP fraud listed
-    source: 17
-    checked: '2026-11-27'
+    source: 18
+    checked: '2026-12-14'
   fraud_check:
     status: 'yes'
     note: check, mobile deposit and duplicate check scenarios
-    source: 17
-    checked: '2026-11-27'
+    source: 18
+    checked: '2026-12-14'
   fraud_onboarding:
     status: 'yes'
     note: synthetic identity scenario
-    source: 17
-    checked: '2026-11-27'
+    source: 18
+    checked: '2026-12-14'
   fraud_mule:
     status: 'not_disclosed'
     note: not described
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   behavioral_biometrics:
     status: 'partial'
     note: behavioural analytics; biometrics not described
-    source: 17
-    checked: '2026-11-27'
+    source: 18
+    checked: '2026-12-14'
   device_intelligence:
     status: 'not_disclosed'
     note: not described
@@ -375,8 +376,8 @@ capabilities:
   graph_analytics:
     status: 'yes'
     note: graph network detection
-    source: 17
-    checked: '2026-11-27'
+    source: 18
+    checked: '2026-12-14'
   fraud_consortium:
     status: 'not_disclosed'
     note: not described
@@ -384,26 +385,27 @@ capabilities:
   realtime_decisioning:
     status: 'yes'
     note: real-time API, 24x7 for instant payments
-    source: 17
-    checked: '2026-11-27'
+    source: 18
+    checked: '2026-12-14'
   fraud_rules:
     status: 'yes'
     note: no-code rule builder
-    source: 17
-    checked: '2026-11-27'
+    source: 18
+    checked: '2026-12-14'
   rule_testing:
-    status: 'not_disclosed'
-    note: not described
-    checked: '2026-11-27'
+    status: 'partial'
+    note: rule sandbox on the transaction monitoring product to see alert volumes before go-live; no backtesting or shadow mode described
+    source: 19
+    checked: '2026-12-14'
   payment_interventions:
     status: 'not_disclosed'
     note: alerts and cases only
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   explainability:
     status: 'yes'
     note: reason shown for each alert
-    source: 17
-    checked: '2026-11-27'
+    source: 18
+    checked: '2026-12-14'
   ai_investigation:
     status: 'partial'
     note: AI-prioritised alerts; agentic resolution described elsewhere for AML
@@ -412,12 +414,12 @@ capabilities:
   regulatory_filing:
     status: 'not_disclosed'
     note: not described
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   alert_prioritisation:
     status: 'yes'
     note: alerts tagged high to lowest
-    source: 17
-    checked: '2026-11-27'
+    source: 18
+    checked: '2026-12-14'
   payee_verification:
     status: 'not_disclosed'
     note: not described
@@ -425,25 +427,27 @@ capabilities:
   instant_payments:
     status: 'yes'
     note: FedNow, Faster Payments, RTP named
-    source: 17
-    checked: '2026-11-27'
+    source: 18
+    checked: '2026-12-14'
   custom_models:
     status: 'partial'
     note: custom rules and data formats
-    source: 17
-    checked: '2026-11-27'
+    source: 18
+    checked: '2026-12-14'
   data_orchestration:
     status: 'not_disclosed'
     note: not described
     checked: '2026-11-27'
   named_fi_customers:
-    status: 'not_disclosed'
-    note: not on the page checked
-    checked: '2026-11-27'
+    status: 'yes'
+    note: Holvi (digital bank) named as a fraud detection customer
+    source: 18
+    checked: '2026-12-14'
   fraud_pricing:
     status: quote
     note: fraud product priced by quote
-    checked: '2026-11-27'
+    source: 1
+    checked: '2026-12-14'
 integration:
   checked: '2026-11'
   docs_public:
@@ -600,6 +604,14 @@ sources:
   publisher: ComplyAdvantage
   url: https://complyadvantage.com/fraud-detection/
   accessed: '2026-11'
+- title: Fraud detection
+  publisher: ComplyAdvantage
+  url: https://complyadvantage.com/mesh/fraud-detection/
+  accessed: '2026-12'
+- title: Transaction monitoring software
+  publisher: ComplyAdvantage
+  url: https://complyadvantage.com/mesh/transaction-monitoring-software/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -705,14 +717,15 @@ category_scores:
 # end AML Banks score
   fraud-prevention:
     score: 3.1
+    unrounded: 3.125
     methodology: fraud-1.0
-    scored: '2026-11-27'
+    scored: '2026-12-14'
     breakdown:
     - {key: coverage, score: 4.5}
     - {key: signals, score: 2}
     - {key: decisioning, score: 3}
     - {key: investigations, score: 3}
-    - {key: fit, score: 3}
+    - {key: fit, score: 3.5}
     - {key: integration, score: 2}
     - {key: trust, score: 3}
     - {key: pricing, score: 2}

@@ -81,7 +81,8 @@ function fit(d) {
     [on(c(d, "payee_verification")), 1, "payee verification"],
     [on(c(d, "instant_payments")), 1, "instant rails named"],
     [on(c(d, "transaction_monitoring")), 1, "fraud and AML on one platform"],
-    [["on_prem", "cloud_and_on_prem", "private_cloud"].includes(dep) || /private cloud|on-prem/i.test(c(d, "deployment")?.note || "") || on(c(d, "data_residency")), 0.5, "on-prem, private cloud or residency"],
+    // Status only: a note such as "no on-prem" or "older on-prem installs" must not earn the point (fixed 14 Dec 2026).
+    [["on_prem", "cloud_and_on_prem", "private_cloud"].includes(dep) || on(c(d, "data_residency")), 0.5, "on-prem, private cloud or residency"],
     [on(c(d, "named_fi_customers")), 0.5, "named FI customers"],
   ]);
   return [cap5(half(p + 1)), why];
@@ -138,7 +139,7 @@ export function eligible(d) {
 export function score(d) {
   const parts = RUBRIC.map(([k, name, w]) => { const [s, why] = FN[k](d); return { key: k, name, weight: w, score: s, why }; });
   const total = parts.reduce((a, p) => a + p.score * p.weight, 0) / 100;
-  return { total: Math.round(total * 10) / 10, parts };
+  return { total: Math.round(total * 10) / 10, raw: Math.round(total * 1000) / 1000, parts };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
@@ -150,15 +151,16 @@ if (isMain) {
     const d = yaml.load(text);
     return { s, file, text, d, el: eligible(d), r: score(d) };
   });
-  rows.sort((a, b) => (b.el.ok - a.el.ok) || (b.r.total - a.r.total) || a.d.name.localeCompare(b.d.name));
+  // Rank by the rounded score, then by the unrounded score, then by name (owner, 14 Dec 2026; same rule as Liveness 1.1).
+  rows.sort((a, b) => (b.el.ok - a.el.ok) || (b.r.total - a.r.total) || (b.r.raw - a.r.raw) || a.d.name.localeCompare(b.d.name));
   let rank = 0;
   for (const x of rows) x.rank = x.el.ok ? ++rank : "";
   if (only.length) for (const x of rows) {
     console.log(`\n${x.d.name}: ${x.r.total} (${x.el.ok ? "eligible" : "not eligible: " + x.el.why})`);
     for (const p of x.r.parts) console.log(`  ${p.name} ${p.weight}%: ${p.score}  ${p.why.join("; ")}`);
   }
-  const head = ["rank", "provider", "eligible", "eligibility", "fraud_score", "overall_score", ...RUBRIC.map(([k]) => k), ...RUBRIC.map(([k]) => `${k}_why`)];
-  const out = [head, ...rows.map((x) => [x.rank, x.d.name, x.el.ok, x.el.why, x.r.total, x.d.score, ...x.r.parts.map((p) => p.score), ...x.r.parts.map((p) => p.why.join("; "))])];
+  const head = ["rank", "provider", "eligible", "eligibility", "fraud_score", "unrounded", "overall_score", ...RUBRIC.map(([k]) => k), ...RUBRIC.map(([k]) => `${k}_why`)];
+  const out = [head, ...rows.map((x) => [x.rank, x.d.name, x.el.ok, x.el.why, x.r.total, x.r.raw, x.d.score, ...x.r.parts.map((p) => p.score), ...x.r.parts.map((p) => p.why.join("; "))])];
   if (!only.length) {
     const csv = out.map((r) => r.map((v) => (/[",;\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v)).join(",")).join("\n") + "\n";
     fs.writeFileSync(path.join(root, "reports/rescore-fraud-1.0.csv"), csv);
@@ -169,7 +171,7 @@ if (isMain) {
   if (process.argv.includes("--write")) {
     for (const x of rows) {
       if (!x.el.ok) continue;
-      const block = [`  ${KEY}:`, `    score: ${x.r.total.toFixed(1)}`, `    methodology: fraud-1.0`, `    scored: '${TODAY.toISOString().slice(0, 10)}'`, `    breakdown:`,
+      const block = [`  ${KEY}:`, `    score: ${x.r.total.toFixed(1)}`, `    unrounded: ${x.r.raw}`, `    methodology: fraud-1.0`, `    scored: '${TODAY.toISOString().slice(0, 10)}'`, `    breakdown:`,
         ...x.r.parts.map((p) => `    - {key: ${p.key}, score: ${p.score}}`)].join("\n");
       let t = x.text.replace(new RegExp(`\\n  ${KEY}:\\n(    .*\\n)+`), "\n");
       if (/^category_scores:/m.test(t)) {
