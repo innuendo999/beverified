@@ -164,8 +164,15 @@ layout: v3.njk
     </section>
     {%- endif %}
 
-    {%- for h in c.explainer_html %}
-    <section class="legacy-prose">{{ h | cleanHtml | safe }}</section>
+    {%- for b in explainerBlocks %}
+    {%- if b.html %}<section class="legacy-prose">{{ b.html | cleanHtml | safe }}</section>{% endif %}
+    {%- if b.matrix %}
+    <div class="ex-matrix">
+      {%- set matrix = b.matrix %}{% set matrixCaption = b.caption %}
+      {%- include "v3/cap-matrix.njk" %}
+    </div>
+    {%- endif %}
+    {%- if b.after %}<section class="legacy-prose">{{ b.after | cleanHtml | safe }}</section>{% endif %}
     {%- endfor %}
 
     {%- set reading = collections.articles | articlesAbout("categories", c.slug, 3) %}

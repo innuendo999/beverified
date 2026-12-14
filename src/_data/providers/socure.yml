@@ -220,13 +220,15 @@ capabilities:
     note: enrol evaluations in continuous Watchlist Monitoring
     source: 11
   transaction_monitoring:
-    status: 'yes'
-    note: vendor says RiskOS includes transaction monitoring since the Effectiv deal
-    source: 13
+    status: 'partial'
+    note: 'vendor-stated only: transaction monitoring described as a separate control that connects through RiskOS; no product page'
+    source: 24
+    checked: '2026-12-14'
   case_management:
     status: 'yes'
     note: RiskOS case management and AI-assisted alert review
-    source: 11
+    source: 35
+    checked: '2026-12-14'
   published_pricing:
     status: 'yes'
     note: Socure Launch prices published, Enterprise quoted
@@ -234,12 +236,12 @@ capabilities:
   kyb_registry:
     status: 'yes'
     note: registry checks through KYB partners resold by Socure under one contract (Middesk, Kyckr, Baselayer, Markaaz)
-    source: 32
+    source: 39
     checked: '2026-12-14'
   kyb_ubo:
     status: 'add_on'
     note: UBO identification through Kyckr UBO Verify, resold by Socure
-    source: 34
+    source: 41
     checked: '2026-12-14'
   kyb_entity_screening:
     status: 'yes'
@@ -298,29 +300,30 @@ capabilities:
     status: 'partial'
     note: transaction-level risk signals in payment screening
     source: 24
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   fraud_ato:
-    status: 'partial'
-    note: adaptive login checks; ATO not named
-    source: 23
-    checked: '2026-11-27'
+    status: 'yes'
+    note: login risk checks to stop account takeover
+    source: 31
+    checked: '2026-12-14'
   fraud_scam:
     status: 'not_disclosed'
     note: not described
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   fraud_check:
     status: 'not_disclosed'
     note: not described
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   fraud_onboarding:
     status: 'yes'
     note: Sigma identity, synthetic and first-party fraud
-    source: 23
-    checked: '2026-11-27'
+    source: 32
+    checked: '2026-12-14'
   fraud_mule:
-    status: 'not_disclosed'
-    note: not described
-    checked: '2026-11-27'
+    status: 'partial'
+    note: mules found in a portfolio scrub service; no ongoing mule detection described
+    source: 23
+    checked: '2026-12-14'
   behavioral_biometrics:
     status: 'yes'
     note: device behavioural biometrics
@@ -339,33 +342,33 @@ capabilities:
   fraud_consortium:
     status: 'partial'
     note: known outcomes on the identity graph; consortium not stated
-    source: 23
-    checked: '2026-11-27'
+    source: 32
+    checked: '2026-12-14'
   realtime_decisioning:
-    status: 'partial'
-    note: real-time decisioning claimed; no figure
-    source: 23
-    checked: '2026-11-27'
+    status: 'yes'
+    note: under 150 ms average workflow execution
+    source: 33
+    checked: '2026-12-14'
   fraud_rules:
     status: 'yes'
     note: no-code RiskOS workflows
-    source: 24
-    checked: '2026-11-27'
+    source: 33
+    checked: '2026-12-14'
   rule_testing:
-    status: 'partial'
-    note: testing before deployment mentioned
-    source: 23
-    checked: '2026-11-27'
+    status: 'yes'
+    note: backtests on history and shadow mode on live traffic
+    source: 33
+    checked: '2026-12-14'
   payment_interventions:
     status: 'partial'
     note: adaptive authentication; step-up not described
-    source: 23
-    checked: '2026-11-27'
+    source: 34
+    checked: '2026-12-14'
   explainability:
-    status: 'partial'
-    note: transparency mentioned; reason codes not
-    source: 23
-    checked: '2026-11-27'
+    status: 'yes'
+    note: reason codes per decision
+    source: 34
+    checked: '2026-12-14'
   ai_investigation:
     status: 'yes'
     note: RiskOS agents for investigations
@@ -382,12 +385,13 @@ capabilities:
   payee_verification:
     status: 'partial'
     note: bank account ownership and status checks
-    source: 23
-    checked: '2026-11-27'
+    source: 34
+    checked: '2026-12-14'
   instant_payments:
-    status: 'not_disclosed'
-    note: no rail named
-    checked: '2026-11-27'
+    status: 'partial'
+    note: instant payments mentioned, no rail named
+    source: 24
+    checked: '2026-12-14'
   custom_models:
     status: 'partial'
     note: customised RiskOS deployments
@@ -402,7 +406,7 @@ capabilities:
     status: 'yes'
     note: Citi, Capital One, Chime, SoFi
     source: 23
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   fraud_pricing:
     status: entry_plan
     note: self-serve Launch plan published
@@ -580,78 +584,84 @@ capabilities:
     status: 'no'
     note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
     checked: '2026-12-11'
+  deployment:
+    status: cloud
+    note: SaaS with multi-region failover
+    source: 24
+    checked: '2026-12-14'
   kyb_markets:
     status: 'partial'
     note: US Secretary of State filings through Middesk; Kyckr covers 200+ jurisdictions but no UK or EU registry is named on Socure's pages
-    source: 33
+    source: 40
     checked: '2026-12-14'
     markets: [{market: US, source: Secretary of State filings (Middesk), via: partner}]
   kyb_tin_match:
     status: 'add_on'
     note: IRS data through Middesk
-    source: 33
+    source: 40
     checked: '2026-12-14'
   kyb_registry_docs:
     status: 'add_on'
     note: filed documents retrieved through Kyckr
-    source: 34
+    source: 41
     checked: '2026-12-14'
   kyb_coverage_list:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 14 Dec 2026
-    source: 31
+    source: 38
     checked: '2026-12-14'
   kyb_ubo_layers:
     status: 'add_on'
     note: ownership structures analysed through Kyckr UBO Verify
-    source: 34
+    source: 41
     checked: '2026-12-14'
   kyb_control_persons:
     status: 'add_on'
     note: directors and shareholders filed at the registry, through Kyckr Enhanced Profile
-    source: 34
+    source: 41
     checked: '2026-12-14'
   kyb_bo_register:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 14 Dec 2026
-    source: 31
+    source: 38
     checked: '2026-12-14'
   kyb_discrepancy:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 14 Dec 2026
-    source: 31
+    source: 38
     checked: '2026-12-14'
   kyb_ubo_kyc:
     status: 'yes'
     note: UBOs verified with Socure's own identity and fraud products in the same workflow
-    source: 31
+    source: 38
     checked: '2026-12-14'
   kyb_ownership_sanctions:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 14 Dec 2026
-    source: 31
+    source: 38
     checked: '2026-12-14'
   kyb_ownership_monitoring:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 14 Dec 2026
-    source: 31
+    source: 38
     checked: '2026-12-14'
   kyb_webhooks:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 14 Dec 2026
-    source: 31
+    source: 38
     checked: '2026-12-14'
   kyb_applicant_flow:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 14 Dec 2026
-    source: 31
+    source: 38
     checked: '2026-12-14'
 integration:
   checked: '2026-11'
   docs_public:
     status: 'yes'
     note: RiskOS docs and API reference open without login
-    source: 10
+    source: 36
+    checked: '2026-12-14'
   sdk_web:
     status: 'yes'
     note: DocV Web SDK
@@ -667,7 +677,8 @@ integration:
   sandbox:
     status: 'yes'
     note: self-serve sandbox account, no sales call
-    source: 10
+    source: 37
+    checked: '2026-12-14'
   no_code:
     status: 'yes'
     note: Hosted Flow, Socure hosts the onboarding UI
@@ -886,6 +897,34 @@ sources:
   publisher: Socure
   url: https://www.socure.com/products/identity-verification
   accessed: '2026-12'
+- title: Login authentication
+  publisher: Socure
+  url: https://www.socure.com/use-cases/login-authentication
+  accessed: '2026-12'
+- title: Products
+  publisher: Socure
+  url: https://www.socure.com/products
+  accessed: '2026-12'
+- title: RiskOS platform
+  publisher: Socure
+  url: https://www.socure.com/platform/riskos
+  accessed: '2026-12'
+- title: Banking
+  publisher: Socure
+  url: https://www.socure.com/industries/banking
+  accessed: '2026-12'
+- title: Enterprise
+  publisher: Socure
+  url: https://www.socure.com/solutions/enterprise
+  accessed: '2026-12'
+- title: RiskOS solutions overview (docs)
+  publisher: Socure
+  url: https://help.socure.com/riskos/docs/solutions-overview
+  accessed: '2026-12'
+- title: RiskOS sandbox sign-up
+  publisher: Socure
+  url: https://riskos.sandbox.socure.com/signup/register
+  accessed: '2026-12'
 - title: Business Onboarding
   publisher: Socure
   url: https://help.socure.com/riskos/docs/business-onboarding
@@ -1078,19 +1117,6 @@ category_scores:
       note: "sanctions and PEP screening, facial age estimation, re-verification"
       evidence: vendor
 # end IDV score
-  fraud-prevention:
-    score: 2.7
-    methodology: fraud-1.0
-    scored: '2026-11-27'
-    breakdown:
-    - {key: coverage, score: 1.5}
-    - {key: signals, score: 4.5}
-    - {key: decisioning, score: 1}
-    - {key: investigations, score: 3.5}
-    - {key: fit, score: 2.5}
-    - {key: integration, score: 4}
-    - {key: trust, score: 3}
-    - {key: pricing, score: 4}
 # Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
   liveness-detection:
     score: 2.3
@@ -1318,3 +1344,17 @@ category_scores:
       note: "none found"
       evidence: vendor
 # end iGaming KYC score
+  fraud-prevention:
+    score: 3.3
+    unrounded: 3.3
+    methodology: fraud-1.0
+    scored: '2026-12-14'
+    breakdown:
+    - {key: coverage, score: 2.5}
+    - {key: signals, score: 4.5}
+    - {key: decisioning, score: 4}
+    - {key: investigations, score: 3.5}
+    - {key: fit, score: 1.5}
+    - {key: integration, score: 4}
+    - {key: trust, score: 3}
+    - {key: pricing, score: 4}

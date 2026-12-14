@@ -117,6 +117,12 @@ export default {
       termForCapability(d.glossaryTerms),
       d.logoTiles,
     ),
+    // Explainer blocks. A string is prose; an object { html, matrix_columns, matrix_caption, after_html } adds a
+    // capability table built from the ranked providers' records between two prose parts (Fraud Prevention, 2026-12-14).
+    explainerBlocks: (d) => (d.c.explainer_html || []).map((h) => (typeof h === "string" ? { html: h } : {
+      html: h.html || "", after: h.after_html || "", caption: h.matrix_caption || "",
+      matrix: buildMatrix(h.matrix_columns, (d.rankings[d.c.slug]?.providers || []).map((r) => (r.slug ? d.providers[r.slug] : null)), termForCapability(d.glossaryTerms), d.logoTiles),
+    })),
     // Rank and the score this page ranks on, for the first column of the capabilities table.
     matrixRank: (d) => Object.fromEntries((d.entries || []).filter((e) => e.q).map((e) => [e.q.slug, { rank: e.rank, score: e.score }])),
     // "Best for" by industry or use case: category file c.segments = [{segment, slug, reason}].

@@ -53,7 +53,7 @@ As v3.1, IDV 1.0 and Budget KYC 1.0:
 - Sub-score 1 to 5, in steps of 0.5, from the guide below (round half up). The same data gives the same sub-score.
 - Each sub-score lists its evidence level (Independent, Vendor-stated, Hands-on). Almost all fraud evidence is Vendor-stated; the review says so.
 - A feature we can't find in the vendor's public material earns no points, and the criterion's weight does not move to other criteria, so keeping documentation private never lifts a score (same rule as AML 1.0 and AML for Banks 1.0). Pages behind a login or a contact form don't count.
-- Fraud score = weighted average, rounded to 0.1. Stored in `category_scores.fraud-prevention`, never replaces the overall score.
+- Fraud score = weighted average, rounded to 0.1. Ties on the rounded score: higher unrounded score first, then name (owner, 14 Dec 2026). Stored in `category_scores.fraud-prevention`, never replaces the overall score.
 - User ratings stay outside. Payment, affiliate, paid-link or sponsored status never enters any criterion.
 - Values are read from the record (`capabilities{}`, `integration{}`, `certifications[]`, `pricing`, `incidents.yml`), never retyped. `yes` and `add_on` both count.
 
@@ -170,7 +170,7 @@ Independent tests: no public independent test of fraud detection vendors compara
 
 Reviewed, to be checked against eligibility in the data pass: SEON, Sardine, Feedzai, Unit21, Hawk AI, Socure, NICE Actimize, Quantexa, ComplyAdvantage, Sumsub. A vendor whose fraud product is only an add-on to KYC or AML is checked on rule 2 like everyone else.
 
-Review coming (tracked, not ranked): Featurespace (Visa), BioCatch, Alloy, DataVisor, Oscilar, Verafin (Nasdaq). More may be added from the data pass.
+Review coming (tracked, not ranked): Featurespace (Visa), BioCatch, Alloy, DataVisor, Oscilar. Verafin (Nasdaq) reviewed 14 Dec 2026 and scored: Fraud 2.5, #11, below Quantexa (2.6), so not listed. More may be added from the data pass.
 
 ## Page (proposal, needs owner approval before it is built)
 
