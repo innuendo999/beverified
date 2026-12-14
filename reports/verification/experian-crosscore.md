@@ -15,7 +15,7 @@ New record `src/_data/providers/experian-crosscore.yml`, built from public sourc
 - Serasa Experian (Brazil) has iBeta Level 1 and 2 letters for "Liveness Serasa"; not described as part of CrossCore.
 
 ## Regulatory action, not added (owner to decide)
-- CFPB v. Experian Information Solutions, Inc. (filed 7 Jan 2025, C.D. Cal. 8:25-cv-00024): FCRA claims about consumer credit report disputes. Dismissed with leave to amend on 6 Aug 2025; second amended complaint 22 Aug 2025; motion to dismiss time-barred claims denied 22 Oct 2025. It is about the credit bureau, not CrossCore, but the same US entity sells CrossCore. If added to `incidents.yml`: Trust -1 in v3.1 (2.7 to about 2.6) and in Fraud 1.0.
+- CFPB v. Experian Information Solutions, Inc. (filed 7 Jan 2025, C.D. Cal. 8:25-cv-00024): FCRA claims about consumer credit report disputes. Dismissed with leave to amend on 6 Aug 2025; second amended complaint 22 Aug 2025; motion to dismiss time-barred claims denied 22 Oct 2025. That is the latest step we found; the status in December 2026 was not checked. It is about the credit bureau, not CrossCore, but the same US entity sells CrossCore. If added to `incidents.yml`: Trust -1 in v3.1 (2.7 to about 2.6) and in Fraud 1.0.
 
 ## Pricing
 - No price on Experian's site. UK G-Cloud: document verification with facial comparison (Mitek and IDVerse, via CrossCore) £0.65 to £1.50 a unit (third_party).
