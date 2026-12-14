@@ -4,7 +4,7 @@ export const TYPE = { breach: "Data breach", security_incident: "Security incide
 export const STATUS = { contained: "Contained", investigating: "Under investigation", disputed: "Disputed by vendor", litigation: "Litigation pending", resolved: "Resolved" };
 export const OUTCOME = { pending: "Appeal under review", upheld: "Appeal upheld", partly_upheld: "Appeal partly upheld", rejected: "Appeal not upheld" };
 const OPEN = new Set(["investigating", "disputed", "litigation"]);
-const NOT_COUNTED = { test_system: "Not counted, test system", older_than_24_months: "Not counted, older than 24 months", not_reviewed: "Not counted, vendor not reviewed" };
+const NOT_COUNTED = { test_system: "Not counted, test system", older_than_24_months: "Not counted, older than 24 months", not_reviewed: "Not counted, vendor not reviewed", other_business_line: "Not counted, another business of the group" };
 const WINDOW_DAYS = 730; // scores use incidents from the last 24 months (docs/scoring-v3.1.md)
 const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const fmt = (d) => `${M[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;

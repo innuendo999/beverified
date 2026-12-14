@@ -1327,6 +1327,7 @@ kyb:
     - SOC 2 Type 2 and ISO/IEC 27001 are vendor-stated, with no report or certificate linked
       from its Trust Center
     legacy_price_shown: Custom pricing
+    price_from: false
     segments: []
   - slug: shufti-pro
     name: Shufti Pro
@@ -1346,6 +1347,7 @@ kyb:
     - ISO 27001, SOC 2 Type II and PCI DSS are vendor-stated, with no certification body or
       auditor named
     legacy_price_shown: Custom pricing
+    price_from: false
     segments: []
   - slug: idenfy
     name: iDenfy
@@ -1364,6 +1366,7 @@ kyb:
     - Smaller brand and scale than category leaders
     - Primary focus and case studies skew toward the EU market
     legacy_price_shown: Custom pricing
+    price_from: false
     segments: []
   - slug: didit
     name: Didit
@@ -1382,9 +1385,10 @@ kyb:
       11 Dec 2026
     - Company document collection still in staging
     - No support for reporting register discrepancies found
-    legacy_price_shown: From $2.00 per registry check
+    price_item: KYB registry check
     segments: []
   - slug: zyphe
+    price_from: false
     name: Zyphe
     tagline: Official company registers in all 50 US states and DC, the UK and all 27 EU member
       states, with every covered jurisdiction listed.
@@ -1395,7 +1399,7 @@ kyb:
     - Follows corporate shareholders through every available ownership tier
     - Company, owners and directors screened in the KYB case
     cons:
-    - No identity check of owners inside the KYB case found
+    - EIN match with the IRS is a separate TIN Check product
     - No alerts on ownership changes found
     - SOC 2 and ISO 27001 still in progress, per Zyphe
     segments: []
@@ -1415,6 +1419,7 @@ kyb:
     - Flexibility means a steeper configuration curve
     - Less specialized AML data depth than dedicated screening vendors
     legacy_price_shown: Custom pricing
+    price_from: false
     segments: []
   - slug: middesk
     name: Middesk
@@ -1434,6 +1439,7 @@ kyb:
     - International verification is new, starts with 30 countries and needs the Verify plan
     - KYC on owners runs through Socure as a separate module
     legacy_price_shown: Custom pricing
+    price_from: false
     segments: []
   - slug: smartsearch
     name: SmartSearch
@@ -1448,8 +1454,9 @@ kyb:
     cons:
     - No registry source named outside the UK
     - KYB prices are quoted, not published
-    - No identity check of owners inside the KYB case found
+    - No webhooks for KYB results found in its public docs
     legacy_price_shown: Custom pricing
+    price_from: false
     segments: []
   - slug: trulioo
     name: Trulioo
@@ -1469,23 +1476,25 @@ kyb:
     - KYB prices are quoted only
     - ISO 27001 and SOC 2 Type 2 are vendor-stated
     legacy_price_shown: Custom pricing
+    price_from: false
     segments: []
-  - slug: signzy
-    name: Signzy
-    tagline: KYB with EIN validation, ownership chains traced to people and director and shareholder
-      KYC in one flow.
-    coverage: 50 US states and 180+ countries (per Signzy)
-    size: Mid-market to Enterprise
+  - slug: complycube
+    name: ComplyCube
+    tagline: Company search in official registers, each named on a coverage page, with directors and owners verified in the KYB flow.
+    coverage: 50+ jurisdictions (per ComplyCube docs)
+    size: SMB to Mid-market
     pros:
-    - EIN validated against official records for US businesses
-    - Ownership chains traced through holding companies
-    - Directors and shareholders go through KYC in the same flow
+    - Coverage page names the registry for each country, including Companies House, US state registries and 22 EU member states
+    - Directors, shareholders and beneficial owners returned from official registers where available
+    - Directors, shareholders and UBOs go through identity checks in the KYB flow
     cons:
-    - No registry named for any market in its public pages
-    - KYB prices are quoted only
-    - ISO 27001, SOC 2 and PCI DSS are vendor-stated
+    - KYB is only on the quoted Growth plan, not on Starter or Core
+    - No alerts on registry or ownership changes found; monitoring covers AML screening
+    - No IRS TIN match or registry document retrieval found
     legacy_price_shown: Custom pricing
+    price_from: false
     segments: []
+
 liveness-detection:
   title: Best Liveness Detection Providers in 2026
   providers:
@@ -2666,6 +2675,20 @@ uk:
     - UK-centric; international checks exist but the product and client base centre on the UK
     - Built around data-based AML checks; document and facial checks come through SmartDoc rather than a document-first IDV flow
     segments: []
+  - slug: mitek
+    name: Mitek
+    tagline: MiVIP is on the DVS register for identity, Right to Work, Right to Rent and DBS checks, with Mitek's own IDLive Face liveness.
+    coverage: null
+    size: null
+    pros:
+    - MiVIP is on the DVS register with Right to Work, Right to Rent and DBS (Sep 2026 to Oct 2029)
+    - Own IDLive Face liveness with iBeta ISO/IEC 30107-3 Level 1 and Level 2 letters
+    - Sanctions, PEP and adverse media screening in the same MiVIP journey
+    cons:
+    - No published pricing; quoted by sales
+    - The iBeta letters date from 2019 and 2020 and cover older IDLive Face versions
+    - No country or document count published
+    segments: []
   - slug: onfido
     name: Onfido
     award: Best for Developer SDKs
@@ -2740,6 +2763,20 @@ uk:
     - $500 monthly minimum on entry plans rules out very low volumes
     - Per-check prices are not published
     - Narrower AML-workflow depth than dedicated AML platforms
+    segments: []
+  - slug: experian-crosscore
+    name: Experian CrossCore
+    tagline: Experian's Identity Connect, delivered through the CrossCore API, is on the DVS register for Right to Work, Right to Rent and DBS checks.
+    coverage: null
+    size: null
+    pros:
+    - Identity Connect is on the DVS register with Right to Work, Right to Rent and DBS (Nov 2026 to Nov 2029)
+    - Experian's Device Intelligence and Behavioural Biometrics is also on the register as a component service
+    - PEP and mortality screening inside UK Identity Connect
+    cons:
+    - No prices for commercial contracts; quoted by sales
+    - Document, selfie and liveness checks come from partners, so their lab results are not Experian's own
+    - No public API documentation or self-serve sandbox
     segments: []
 know-your-agent:
   title: Best Know Your Agent (KYA) Providers in 2026
@@ -3126,18 +3163,18 @@ fraud-prevention:
     - Rules can be tried only in a sandbox; no backtesting or shadow mode described
     - Its fraud product is priced by quote; published prices cover screening only
     segments: []
-  - slug: quantexa
-    name: Quantexa
-    tagline: Entity resolution and network analytics for scam, mule and lending fraud, with an investigation copilot.
+  - slug: experian-crosscore
+    name: Experian CrossCore
+    tagline: Orchestration of Experian identity data, device and NeuroID behavioural signals and partner document checks for banks and lenders.
     price_from: false
     pros:
-    - Entity resolution and graph analytics link accounts, people and payments
-    - Q Assist copilot helps triage alerts and investigate
-    - Runs on premises, in the cloud or hybrid
+    - NeuroID behavioural analytics flag bots, account takeover and customers acting under coercion
+    - Precise ID scores identity theft, first-party and synthetic identity fraud at account opening (US)
+    - One API and workflow manager call Experian, partner and in-house services
     cons:
-    - Near-real-time detection only; no real-time decisions described
-    - No no-code rules or rule testing described
-    - No device or behavioural signals described
+    - No card, payment or check fraud scoring described
+    - No public API documentation or self-serve sandbox
+    - No alert queue, rule testing before go-live or reason codes described
     segments: []
 igaming-kyc:
   title: Best KYC Providers for Online Gambling in 2026

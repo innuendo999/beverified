@@ -156,7 +156,7 @@
 
   {#- Pricing -#}
   <section id="pricing" aria-labelledby="pr-h">
-    <div class="rv6-head"><h2 id="pr-h" class="rv6-h2">{{ p.name }} pricing</h2>{% if p.pricing.verified %}<span class="rv6-head__note">Pricing verified: <b>{{ p.pricing.verified | displayDate }}</b>{% if v.src[v.priceSrc] %} on <a href="{{ v.src[v.priceSrc] }}" rel="nofollow noopener" target="_blank">{{ p.name }}’s pricing page</a>{% endif %}</span>{% endif %}</div>
+    <div class="rv6-head"><h2 id="pr-h" class="rv6-h2">{{ p.name }} pricing</h2>{% if p.pricing.verified %}<span class="rv6-head__note">Pricing verified: <b>{{ p.pricing.verified | displayDate }}</b>{% if v.src[v.priceSrc] %} on <a href="{{ v.src[v.priceSrc] }}" rel="nofollow noopener" target="_blank">{{ v.priceSrcLabel or (p.name + '’s site') }}</a>{% endif %}</span>{% endif %}</div>
     {%- if v.plans.length %}
     <div class="rv6-plans">
       {%- for pl in v.plans %}
