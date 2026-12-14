@@ -12,7 +12,7 @@ logo:
   background: '#FFFFFF'
   wordmark: /assets/img/wordmarks/mitek.png
 tagline: Identity verification and check fraud tools for banks, with its own IDLive Face liveness and a UK DVS-registered platform
-score: 3.7
+score: 3.8
 methodology: v3.1
 primary_category: identity-verification
 categories:
@@ -26,17 +26,17 @@ last_verified: '2026-12-14'
 updated: '2026-12-14'   # last content edit; last_verified = last fact re-check
 verdict: 'Mitek is an identity verification and fraud provider for banks that want document, selfie and liveness checks from the same vendor that runs their mobile check deposit. Its IDLive Face liveness holds iBeta Level 1 and 2 letters from 2019 and 2020, and its MiVIP platform is on the UK DVS register. Prices are quoted by sales; its only public figure is a $80,000 a year contract on AWS Marketplace.'
 what_is:
-- 'Mitek Systems was founded in 1986 and is based in San Diego, California, and trades on NASDAQ as MITK. It built the mobile check deposit software many US banks use, and it says it serves 7,000+ organizations and has verified 1.3 billion+ identities. In fiscal 2026 (to 30 September) it reported revenue of $200.6 million, and its fraud and identity business is now the larger part of that revenue. Edward West has been CEO since 2024.'
+- 'Mitek Systems was founded in 1986 and is based in San Diego, California, and trades on NASDAQ as MITK. It launched Mobile Deposit, its smartphone check deposit app, in 2008, and it says it serves 7,000+ organizations and has verified 1.3 billion+ identities. In fiscal 2026 (to 30 September) it reported revenue of $200.6 million, and its fraud and identity business is now the larger part of that revenue. Edward West has been CEO since 2024.'
 - 'Mitek grew its identity business through acquisitions: ICAR (2017), A2iA (2018), ID R&D (2021) for passive liveness and voice biometrics, and HooYu (2022) for identity orchestration. Today it sells the Mitek Verified Identity Platform (MiVIP) for onboarding, IDLive Face and IDLive Doc for liveness, MiPass for biometric login, Digital Fraud Defender against deepfakes and injection attacks, and Check Fraud Defender for banks.'
 features:
 - 'MiVIP checks government ID documents, reads their data, flags tampered or synthetic documents and matches a selfie to the ID photo, in journeys set up from an admin console.'
 - 'IDLive Face passive liveness, made by its ID R&D unit, sold on its own as an SDK, Docker container or API, or inside MiVIP.'
-- 'NFC chip reading of passports (ICAO Doc 9303) inside the Mobile Verify flow, with a fallback to document checks when NFC is not available.'
+- 'NFC chip reading of ID documents through the MiSnapNFC module of its mobile SDK.'
 - 'Digital Fraud Defender: injection attack detection, document template attack detection and deepfake detection inside MiVIP.'
 - 'Sanctions, PEP and adverse media screening inside MiVIP, and unassisted video verification for Spanish SEPBLAC onboarding.'
 - 'Check Fraud Defender and Mobile Deposit for US banks, with a check consortium Mitek says covers more than 8,500 financial institutions.'
 pricing:
-  summary: Mitek does not publish prices on its own site and quotes on request. Its AWS Marketplace listing for Mobile Verify shows a 12-month contract at $80,000 for a quantity of verifications it does not state. MiPass biometric login is sold on a Starter plan with an enrolment fee and an annual fee per user, without figures.
+  summary: Mitek does not publish prices on its own site and quotes on request. Its AWS Marketplace listing for Mobile Verify shows a 12-month contract at $80,000 for a quantity of verifications it does not state. MiPass biometric login has a pay-per-authentication Starter plan and an Unlimited plan, both with enrolment and annual per-user fees and no figures.
   plans:
   - tier: Mobile Verify on AWS Marketplace
     price: $80,000 a year
@@ -44,7 +44,11 @@ pricing:
     extra: Third-party listing
   - tier: MiPass Starter
     price: Custom
-    note: one-time enrolment fee and annual fee per user, no user minimum
+    note: pay per authentication; one-time enrolment fee, annual fee per user, no user minimum
+    extra: Contact sales
+  - tier: MiPass Unlimited
+    price: Custom
+    note: unlimited authentications; enrolment fee and annual fee per user
     extra: Contact sales
   legacy_verified_note: null
   verified: '2026-12'
@@ -60,7 +64,7 @@ pricing:
     source: 12
     verified: '2026-12'
   - label: MiPass plans
-    value: Starter plan with a one-time enrolment fee and an annual fee per user; no figures published
+    value: Starter (pay per authentication) and Unlimited plans with enrolment and annual per-user fees; no figures published
     kind: official
     source: 14
     verified: '2026-12'
@@ -73,11 +77,12 @@ integration:
   checked: '2026-12'
   docs_public:
     status: 'yes'
-    note: MiSnap SDK guides on GitHub; MiVIP API docs not public
+    note: MiSnap SDK guides for web, iOS and Android on GitHub; no public MiVIP API reference found
     source: 10
   sdk_web:
-    status: not_disclosed
-    note: no public web SDK guide found; MiVIP web journey is hosted
+    status: 'yes'
+    note: MiSnap Web SDK
+    source: 9
   sdk_ios:
     status: 'yes'
     note: MiSnap iOS SDK with document, face and NFC modules
@@ -104,7 +109,7 @@ coverage:
     note: no country count on Mitek's current pages
   document_types:
     value: null
-    note: 'no document count; MiVIP page says "hundreds of documents globally"'
+    note: no document count on Mitek's current pages
   non_doc:
     status: not_disclosed
     note: no data-only identity check described for MiVIP
@@ -112,7 +117,7 @@ track_record:
   ownership:
     status: stable
     note: public company on NASDAQ (MITK); no sale announced
-    source: 2
+    source: 17
 facts:
 - label: From
   value: Custom quote
@@ -128,12 +133,12 @@ facts:
   evidence: vendor
 - label: Owner
   value: Public company (NASDAQ MITK)
-  source: 2
+  source: 17
   evidence: vendor
 - label: Revenue
   value: $200.6M in fiscal 2026, to 30 Sep 2026
   source: 17
-  evidence: independent
+  evidence: vendor
 - label: Liveness
   value: iBeta ISO/IEC 30107-3 Level 2 (IDLive Face 1.16.0, Sep 2020) and Level 1 (Dec 2019)
   source: 5
@@ -152,7 +157,7 @@ pros:
 - One vendor for onboarding checks and US check fraud, with a check consortium Mitek says spans more than 8,500 financial institutions
 cons:
 - No prices on its own site and no self-serve trial; the AWS Marketplace contract starts at $80,000 a year
-- The iBeta letters date from 2019 and 2020 and name ID R&D's IDLive Face 1.16.0, so no lab result covers the current version
+- The iBeta letters date from 2019 and 2020 and cover IDLive Face 1.9.0 and 1.16.0, so no lab result covers the current version
 - No country or document count published, and no public API docs for MiVIP, only SDK guides on GitHub
 alternatives:
 - slug: jumio
@@ -184,11 +189,11 @@ user_reviews:
   - Startups and small teams that want to try before talking to sales will find no trial or published price.
 faq:
 - q: How much does Mitek cost?
-  a: Mitek does not publish prices on its own site and quotes on request. Its AWS Marketplace listing for Mobile Verify shows a 12-month contract at $80,000 without stating how many verifications it includes. MiPass biometric login has a Starter plan with an enrolment fee and an annual per-user fee, without figures.
+  a: Mitek does not publish prices on its own site and quotes on request. Its AWS Marketplace listing for Mobile Verify shows a 12-month contract at $80,000 without stating how many verifications it includes. MiPass biometric login has a pay-per-authentication Starter plan and an Unlimited plan, both priced on request.
 - q: Is Mitek's liveness independently tested?
-  a: Yes, but not recently. iBeta's list holds two letters for IDLive Face from ID R&D, now a Mitek company, Level 1 dated 31 December 2019 and Level 2 dated 30 September 2020, both for older versions. ID R&D also reports results in a 2024 DHS remote identity test, which we do not score because no named lab letter covers it.
+  a: Yes, but not recently. iBeta's list holds two letters for IDLive Face from ID R&D, now a Mitek company, Level 1 dated 31 December 2019 and Level 2 dated 30 September 2020, both for older versions. ID R&D also reports results from the 2024 DHS RIVTD liveness test; we do not score it because RIVTD is not the RIVR programme we count and no Mitek alias appears in the RIVR results.
 - q: Is Mitek certified under the UK trust framework?
-  a: Yes. The UK register of digital verification services lists Mitek Systems inc. with the service MiVIP, certified on 11 September 2026 and expiring on 6 October 2029, as read on 13 December 2026.
+  a: Yes. The UK register of digital verification services lists Mitek Systems inc. with the service MiVIP, as an identity service with Right to Work, Right to Rent and DBS codes, certified on 11 September 2026 and expiring on 6 October 2029 (read on 14 December 2026).
 - q: Is Mitek ISO 27001 or SOC 2 certified?
   a: Mitek says it holds ISO/IEC 27001 (certified by MSECB) and shows an AICPA SOC badge. We did not open the certificate or a SOC 2 report, so we treat both as vendor-stated.
 - q: Does Mitek detect deepfakes and injection attacks?
@@ -212,8 +217,8 @@ capabilities:
     source: 8
   nfc:
     status: 'yes'
-    note: passport chip reading (ICAO Doc 9303) in the Mobile Verify flow
-    source: 9
+    note: MiSnapNFC SDK module reads ID document chips (iPhone 7 and newer)
+    source: 10
   video_ident:
     status: 'yes'
     note: unassisted video verification for SEPBLAC onboarding in Spain
@@ -307,8 +312,9 @@ capabilities:
     note: no public status page found
     checked: '2026-12'
   risk_scoring:
-    status: not_disclosed
-    note: nothing found on vendor pages
+    status: 'yes'
+    note: a risk score decides whether AML screening runs in a MiVIP journey
+    source: 3
     checked: '2026-12'
   audit_trail:
     status: 'yes'
@@ -358,7 +364,7 @@ capabilities:
     checked: '2026-12'
   device_intelligence:
     status: partial
-    note: virtual camera and emulator detection inside Digital Fraud Defender; no device fingerprinting product
+    note: virtual camera, suspicious resolution and duplicate frame detection (Digital Fraud Defender), emulator detection (IDLive Face); no device fingerprinting product
     source: 8
     checked: '2026-12'
   graph_analytics:
@@ -376,8 +382,8 @@ capabilities:
     source: 13
     checked: '2026-12'
   fraud_rules:
-    status: 'yes'
-    note: real-time business rules and custom alerts in Check Fraud Defender
+    status: partial
+    note: real-time business rules and customisable alerts in Check Fraud Defender; who writes the rules is not stated
     source: 13
     checked: '2026-12'
   rule_testing:
@@ -390,7 +396,7 @@ capabilities:
     checked: '2026-12'
   explainability:
     status: partial
-    note: MiControl shows why an item was flagged; no reason codes described
+    note: MiControl helps analysts see why a check was flagged; no reason codes described
     source: 13
     checked: '2026-12'
   ai_investigation:
@@ -446,7 +452,7 @@ certifications:
   source: 6
 - name: UK DIATF (DVS register)
   program: uk_dvs
-  what: MiVIP, certified 11 Sep 2026, expires 6 Oct 2029 (roles not shown in our register snapshot)
+  what: 'MiVIP: identity service provider, Right to Work, Right to Rent and DBS codes, certified 11 Sep 2026, expires 6 Oct 2029'
   status: confirmed
   source: 7
 - name: ISO/IEC 27001
@@ -458,7 +464,7 @@ certifications:
   program: soc2
   what: Security controls report (type not stated)
   status: vendor_stated
-  source: 2
+  source: 1
 user_ratings: []
 use_case_verdicts: []
 score_breakdown:
@@ -484,8 +490,8 @@ score_breakdown:
   evidence: vendor
 - criterion: "Integration and time to launch"
   weight: 15
-  score: 3.5
-  note: "public API docs, no-code or hosted flow, 2 of 3 SDKs"
+  score: 4
+  note: "public API docs, no-code or hosted flow, web, iOS and Android SDKs"
   evidence: vendor
 - criterion: "Trust and track record"
   weight: 10
@@ -498,17 +504,17 @@ sources:
   publisher: Mitek Systems
   url: https://www.miteksystems.com/about
   accessed: '2026-12'
-- title: Mitek site index (llms.txt)
-  publisher: Mitek Systems
-  url: https://www.miteksystems.com/llms.txt
+- title: Mitek Systems Inc, company filings (business address)
+  publisher: US SEC EDGAR
+  url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000807863
   accessed: '2026-12'
 - title: Mitek Verified Identity Platform (MiVIP)
   publisher: Mitek Systems
-  url: https://www.miteksystems.com/verified-identity-platform
+  url: https://www.miteksystems.com/en-gb/products/mitek-verified-identity-platform
   accessed: '2026-12'
 - title: IDLive Face passive liveness detection
   publisher: Mitek Systems
-  url: https://www.miteksystems.com/products/face-liveness-detection
+  url: https://www.miteksystems.com/en-gb/products/face-liveness-detection
   accessed: '2026-12'
 - title: ID R&D PAD Level 2 confirmation letter (30 Sep 2020)
   publisher: iBeta
@@ -524,11 +530,11 @@ sources:
   accessed: '2026-12'
 - title: Digital Fraud Defender
   publisher: Mitek Systems
-  url: https://www.miteksystems.com/gen-ai-identity-fraud
+  url: https://www.miteksystems.com/en-gb/products/digital-fraud-defender
   accessed: '2026-12'
-- title: NFC authentication
-  publisher: Mitek Systems
-  url: https://www.miteksystems.com/technology/nfc-authentication
+- title: MiSnap Web SDK
+  publisher: Mitek Systems on GitHub
+  url: https://github.com/Mitek-Systems/MiSnap-Web
   accessed: '2026-12'
 - title: MiSnap for iOS (SDK and guides)
   publisher: Mitek Systems on GitHub
@@ -548,19 +554,19 @@ sources:
   accessed: '2026-12'
 - title: MiPass plans
   publisher: Mitek Systems
-  url: https://www.miteksystems.com/biometric-authentication/plans
+  url: https://www.miteksystems.com/en-gb/products/mipass-biometric-authentication/plans
   accessed: '2026-12'
 - title: Mitek strengthens its unassisted video verification solution for the Spanish market (11 Feb 2026)
-  publisher: Mitek Systems via Business Wire
-  url: https://www.businesswire.com/news/home/20260211007051/en
+  publisher: Mitek Systems
+  url: https://www.miteksystems.com/en-gb/press-releases/mitek-strengthens-its-unassisted-video-verification-solution-for-the-spanish-market
   accessed: '2026-12'
 - title: ID R&D delivers industry-leading liveness results in US Homeland Security evaluation (18 Feb 2025)
   publisher: Mitek Systems
   url: https://www.miteksystems.com/press-releases/id-rd-delivers-industry-leading-liveness-results-in-us-homeland-security-evaluation
   accessed: '2026-12'
-- title: Mitek reports record $200.6 million in fiscal 2026 revenue (10 Dec 2026)
-  publisher: ID Tech Wire
-  url: https://idtechwire.com/mitek-reports-record-200-6-million-in-fiscal-2026-revenue-as-fraud-and-identity-becomes-majority-of-sales/
+- title: Mitek reports record fiscal 2026 revenue of over $200 million (10 Dec 2026)
+  publisher: Mitek Systems
+  url: https://www.miteksystems.com/en-gb/press-releases/mitek-reports-record-fiscal-2026-revenue-of-over-200-million-fraud-and-identity-revenue-grows-22
   accessed: '2026-12'
 entity:
   wikidata: null
@@ -573,14 +579,16 @@ legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
 - 'link.type set to none: no commercial relationship with Mitek is recorded.'
+- 'iBeta letters opened 14 Dec 2026: Level 1, 31 Dec 2019, ID R&D IDLive Face 1.9.0, Galaxy S8 Plus and iPhone 6S Plus, 675 attacks per device, 0% attack success; Level 2, 30 Sep 2020, IDLive Face 1.16.0, same devices, 1,500 attacks (750 per device), 0% attack success. Both signed by Gail Audette, iBeta. The IDLive Face page cites the 1,500-attack Level 2 test.'
 - 'iBeta: our cert-watch snapshot of iBeta''s list (13 Dec 2026) and the list page (read 14 Dec 2026) show two entries under ID R&D, IDLive Face 1.9.0 Level 1 (31 Dec 2019) and IDLive Face 1.16.0 Level 2 (30 Sep 2020), and none under Mitek. ID R&D is a Mitek company since 2021 (Mitek about page). Letters not reopened today; levels, versions and dates from the list.'
 - 'DHS: ID R&D reports it took part in the 2024 DHS RIVTD Track 3 as PAD-P9 with 0 APCER. RIVTD is not RIVR and our RIVR snapshot has no Mitek or ID R&D alias, so it is not scored (same rule as HyperVerge).'
 - 'NIST FATE PAD (NIST IR 8491, 2023): ID R&D says it ranked first in several attack categories. We did not open the report tables, so no FATE bonus is scored.'
 - 'CITeR LiveDet-Face 2026: cited on the IDLive Face page; a competition, not a lab letter. Not scored.'
-- 'UK DVS: row "Mitek Systems inc. | MiVIP", certified 2026-09-11, expires 2029-10-06, from our cert-watch snapshot of the register CSV (13 Dec 2026). The snapshot has no roles or supplementary codes; owner to check them in a browser.'
+- 'UK DVS: live register read in the owner''s Chrome on 14 Dec 2026: MiVIP, Mitek Systems inc., role Identity, supplementary codes Right to Work, DBS and Right to Rent, certified 11 Sep 2026, expires 6 Oct 2029.'
 - 'Security: ISO/IEC 27001 "certified by MSECB" and an AICPA SOC badge on Mitek pages; a 2018 press release announced ISO 27001:2013 certification. Certificate and SOC 2 report not opened, so vendor-stated.'
+- 'Pages moved: miteksystems.com redirects EU visitors to /en-gb/; the NFC page (/technology/nfc-authentication) now redirects to a face comparison page, so NFC rests on the MiSnapNFC SDK docs. The old llms.txt facts (HQ, certifications) are gone from the live file; HQ now from SEC EDGAR, SOC 2 and ISO 27001 from the about page.'
 - 'Coverage: no current country or document count. An old Id Valid app listing (2020) says 180+ countries; not used.'
-- 'Pricing: AWS Marketplace stored copy of 13 Dec 2026, $80,000 for 12 months, overage $0.01 per unit, included units not stated. Recorded as third_party; pricing.model stays none (quote-only scores 2).'
+- 'Pricing: AWS Marketplace listing (sold by Mitek Systems) re-read in Chrome on 14 Dec 2026, $80,000 for 12 months, overage $0.01 per unit, included units not stated. Recorded as third_party; pricing.model stays none (quote-only scores 2).'
 - 'Incidents: none found for Mitek (searched 14 Dec 2026).'
 - 'Logo tile and wordmark from the owner''s image (2026-12-14), 106 px wide; a larger or SVG file would be sharper.'
 application_category: Identity Verification Software
