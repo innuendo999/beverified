@@ -90,7 +90,7 @@ Four of the jurisdictions we read go further than the FATF minimum and have no t
 
 Three sit below the baseline, because they ask for nothing under their threshold: {{ fatfTravelRuleView.below | join(", ") | replace(", South Korea", " and South Korea") }}. In the US, FinCEN [withdrew its 2020 proposal](/news/fincen-withdraws-250-travel-rule-proposal/) to cut the threshold to USD 250 for cross-border transfers, so USD 3,000 stays. South Korea has approved a change that removes its threshold.
 
-The [crypto Travel Rule recap](/recap/crypto-travel-rule-by-country/) compares the data fields, wallet rules and counterparty expectations of these jurisdictions side by side.
+Our [crypto Travel Rule by country](/recap/crypto-travel-rule-by-country/) table compares the thresholds, data fields, wallet rules and counterparty expectations of these jurisdictions side by side.
 
 ## What the table means when you choose a Travel Rule tool
 
