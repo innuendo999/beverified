@@ -60,7 +60,7 @@ facts:
 - label: Formed
   value: '2019 (Banker''s Toolbox renamed Abrigo)'
   source: 10
-  evidence: independent
+  evidence: vendor
 - label: HQ
   value: Austin, Texas, US
   source: 9
@@ -80,7 +80,7 @@ pros:
 cons:
 - 'No published prices for BAM+ or its add-ons'
 - 'Three security incidents in about 14 months, the latest an October 2026 breach of its Sageworks lending platform'
-- 'No public BAM+ API or data specification, and the core systems it connects to are not listed on its pages'
+- 'Intelligent Scan counts its sanctions lists (200+) but does not name them or say how fast they are updated'
 alternatives:
 - slug: verafin
   name: Nasdaq Verafin
@@ -94,7 +94,7 @@ alternatives:
 choose_instead:
 - slug: verafin
   need: "Analytics across institutions"
-  text: "you want cross-institutional analytics on consortium data from more than 2,600 banks and credit unions, with relationship graphs that reach beyond your own institution."
+  text: "you want cross-institutional analytics on consortium data from more than 2,800 customer institutions, with relationship graphs that reach beyond your own institution."
 - slug: unit21
   need: "Public data schema"
   text: "you want a published data schema, API and flat-file ingestion, and back-testing or shadow mode for rule changes."
@@ -118,7 +118,7 @@ faq:
 - q: Which sanctions lists does Abrigo screen?
   a: 'Intelligent Scan screens against what Abrigo describes as 200+ sanctions lists, 3,000+ enforcement lists and PEPs in 240+ countries. The page does not name the lists or say how fast they are updated.'
 - q: What is the best alternative to Abrigo?
-  a: 'Nasdaq Verafin is the closest alternative for US community banks and credit unions, with analytics on consortium data from more than 2,600 banks and credit unions. Unit21 suits teams that want a public data schema and shadow mode. Hawk AI fits banks that want to keep their current monitoring system.'
+  a: 'Nasdaq Verafin is the closest alternative for US community banks and credit unions, with analytics on consortium data from more than 2,800 customer institutions. Unit21 suits teams that want a public data schema and shadow mode. Hawk AI fits banks that want to keep their current monitoring system.'
 segments: []
 capabilities:
   checked: '2026-12-14'
@@ -277,7 +277,12 @@ certifications:
   what: Controls over financial reporting; reports for clients through the vendor due diligence portal
   status: vendor_stated
   source: 4
-user_ratings: []
+user_ratings:
+- platform: G2
+  rating: 4.6
+  count: 70
+  checked: '2026-12'
+  url: https://www.g2.com/products/abrigo-anti-money-laundering/reviews
 use_case_verdicts: []
 score_breakdown:
 - criterion: "Screening data and match quality"
@@ -381,6 +386,10 @@ sources:
   publisher: Abrigo
   url: https://www.abrigo.com/success-stories/how-abrigos-bam-software-configures-with-new-core-systems
   accessed: '2026-12'
+- title: Core system integration
+  publisher: Abrigo
+  url: https://www.abrigo.com/?p=9464
+  accessed: '2026-12'
 - title: Fintech platform Sageworks taken offline after suspected cyberattack (2 November 2026)
   publisher: BleepingComputer
   url: https://www.bleepingcomputer.com/news/security/fintech-platform-sageworks-taken-offline-after-suspected-cyberattack/
@@ -400,7 +409,8 @@ verification_notes:
 - 'SOC 1 Type 2 and SOC 2 Type 2 are listed on the data platform security page; reports go to clients through a vendor due diligence portal. No report seen. Vendor-stated.'
 - 'AML Assistant is "an optional extension" for BAM+ per the BAM+ page, so alert scoring and alert factors are recorded as add-on.'
 - 'Monitoring channels: the April 2020 release names remote deposit capture and daily ACH debit scenarios. Current pages name no channels.'
-- 'Core systems: the BAM+ FAQ says it integrates with major core banking systems but lists none; a case study names credit unions on Fiserv and Corelation KeyStone. Not used as a published integration list.'
+- 'Core systems: the BAM+ FAQ lists none, but Abrigo''s company-wide core integration page claims 2,000+ integrations across 52 cores and names Jack Henry 20-20, Fiserv Premier and FIS Horizon (vendor-stated, not BAM+-specific). Corrected 2026-12-14 after a self-review: the first draft said no cores were listed.'
+- 'Re-checked in Chrome 2026-12-14: BAM+ page FAQ says it integrates with major core banking systems and asks buyers to contact Abrigo for the current list; no public BAM+ datasheet or brochure found on abrigo.com (site and web search). Have I Been Pwned entry read in full (711.1k addresses, data allegedly from the Salesforce instance; the earlier Drift compromise described as separate). American Banker article is paywalled beyond its summary. G2: 4.6/5 from 70 reviews.'
 - 'Award claims (FinTech Breakthrough 2025, Best AML Solution for Scenario Tuner) are vendor marketing and are not used.'
 application_category: AML Software
 author: andrii-klymenko
@@ -408,3 +418,47 @@ directory_categories:
 - AML
 - AML for Banks
 - Fraud Prevention
+# AML Banks score: generated by scripts/rescore-aml-banks.mjs, do not edit
+category_scores:
+  aml/banks:
+    score: 3.3
+    grade: Good
+    methodology: aml-banks-1.1
+    scored: '2026-12-14'
+    breakdown:
+    - criterion: "Detection"
+      weight: 20
+      score: 3.86
+      note: "typologies named +1; channels remote deposit capture, ACH +0.5; links across accounts +0.5; customer risk scoring +0.5; 2.5 of 3.5 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Alert quality and analyst workload"
+      weight: 20
+      score: 5
+      note: "alert prioritisation +1; alert reason (factors) +1; report filing (named_channel) +1; 3 of 3 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Tuning without depending on the vendor"
+      weight: 15
+      score: 4
+      note: "own rules +0.75; simulation or back-testing +1.5; 2.25 of 3 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Validation and audit for examiners"
+      weight: 15
+      score: 3.67
+      note: "model documentation or validation +0.5; change log (log_only) +0.5; alert audit trail +1; 2 of 3 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Implementation and data integration"
+      weight: 15
+      score: 1
+      note: "no evidence found; 0 of 3 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Sanctions screening of customers and payments"
+      weight: 10
+      score: 2.14
+      note: "payment screening +0.5; matching (fuzzy) +0.5; 1 of 3.5 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Vendor risk and cost transparency"
+      weight: 5
+      score: 1
+      note: "2 incident(s) in 24 months -2; 0 of 2.5 points (calibrated top)"
+      evidence: Vendor-stated
+# end AML Banks score
