@@ -163,6 +163,17 @@ export default {
         legal: String(p.what_is?.[0] || "").match(/legal name ([^)]+)\)/)?.[1] || null,
         src: sourceLinks(p),
         priceSrc: p.pricing?.model?.source || (p.pricing?.items || []).find((i) => i.source)?.source || null,
+        // Link text for the pricing source (owner, 2026-12-14): "{name}'s pricing page" only when the source is the provider's own
+        // pricing, plans or billing page; "{name}'s site" for another page on its domain; the publisher's name for a third-party page.
+        priceSrcLabel: (() => {
+          const n = p.pricing?.model?.source || (p.pricing?.items || []).find((i) => i.source)?.source;
+          const x = n ? (p.sources || [])[n - 1] : null;
+          if (!x) return null;
+          const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, "").split(".").slice(-2).join("."); } catch { return ""; } };
+          const own = host(x.url) && host(x.url) === host(p.link?.url || "");
+          if (!own) return x.publisher || null;
+          return /pric|plans?\b|billing|cost/i.test(`${x.title || ""} ${x.url || ""}`) ? `${p.name}’s pricing page` : `${p.name}’s site`;
+        })(),
         // In use viewer (owner, 2026-11-27): clips first, then screenshots, in page order; m = position in the viewer.
         clips: (p.clips || []).map((c, i) => ({ ...c, m: i })),
         shots: (p.screenshots || []).map((s, i) => ({ ...s, i, m: (p.clips || []).length + i })),

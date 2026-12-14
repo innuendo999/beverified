@@ -34,7 +34,7 @@ New record `src/_data/providers/mitek.yml`, built from public sources checked on
 - Fraud 1.0 (dry run): 2.2 (eligible through onboarding fraud), below the top 10.
 
 ## Ranking cards
-- None added. No ranking changed in this PR (owner decision). UK ranking: Mitek qualifies by the DVS rule (MiVIP on the register); v3.1 3.8 would tie SmartSearch (3.8), above Onfido (Entrust) (3.6). Owner to decide.
+- UK: added at #6 (owner decision 14 Dec 2026), after SmartSearch on the unrounded v3.1 score (3.794 vs 3.800), no award (2026 awards fixed on 1 Dec). UK page now 11 providers; quick answer count, DBS count, price count, register FAQ and certificate range updated. UK ranking: Mitek qualifies by the DVS rule (MiVIP on the register); v3.1 3.8 would tie SmartSearch (3.8), above Onfido (Entrust) (3.6). Owner to decide.
 
 ## Logo
 - Tile and wordmark from the owner's image (106 x 32 px). A larger or SVG file would be sharper.

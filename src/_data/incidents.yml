@@ -11,7 +11,9 @@
 # sensitivity: high (ID documents, biometrics, national ID numbers) | medium (contact or account data) | low (no personal data reported)
 # status: contained | investigating | disputed | litigation | resolved
 # corrections: [{date, change}]  every accepted correction, newest first (shown on the entry)
-# not_counted_reason (when counted: false): test_system | older_than_24_months | not_reviewed
+# not_counted_reason (when counted: false): test_system | older_than_24_months | not_reviewed | other_business_line
+#   other_business_line (owner, 2026-12-14): a regulatory action against the group's other business (for example a credit
+#   bureau), not against the reviewed product; shown on the tracker and the review, never deducted
 # confirmed_by: who confirms the incident, in a few words, from the sources above (shown in the register row)
 # timeline: [{when, what}] dated steps taken from `occurred`, `since` and the sources; no step without a source
 # customer_actions: steps the vendor itself asked customers to take (shown as "If you use {vendor}"); empty = none published
@@ -289,6 +291,40 @@ items:
     publisher: Sumsub
     url: https://sumsub.com/newsroom/security-incident-update/
     accessed: '2026-11'
+- id: experian-crosscore-2025-01
+  slug: experian-crosscore
+  vendor: Experian (Experian Information Solutions, Inc.)
+  date: '2025-01-07'
+  occurred: 'Lawsuit filed Jan 7, 2025; conduct alleged in the complaint concerns consumer credit report disputes'
+  type: regulatory
+  sensitivity: medium
+  status: litigation
+  counted: false
+  not_counted_reason: other_business_line
+  confirmed_by: CFPB enforcement action page and Experian's own statement
+  timeline:
+  - {when: 'Jan 7, 2025', what: CFPB files its lawsuit in the US District Court for the Central District of California}
+  - {when: 'Aug 6, 2025', what: Court dismisses the complaint with leave to amend}
+  - {when: 'Aug 22, 2025', what: CFPB files a second amended complaint}
+  - {when: 'Oct 22, 2025', what: Court denies Experian's motion to dismiss}
+  - {when: 'Nov 3, 2025', what: Experian files its answer}
+  - {when: 'Jan 26, 2026', what: 'Court grants in part a CFPB motion to strike some of Experian''s defences; discovery continues'}
+  customer_actions: []
+  title: CFPB lawsuit against Experian's US credit bureau over consumer report disputes
+  summary: The Consumer Financial Protection Bureau sued Experian Information Solutions, Inc., Experian's US consumer reporting agency, alleging that it did not properly investigate consumers' disputes about their credit reports, did not pass all relevant information to the companies that supplied the data, and let deleted information reappear. These are allegations; no court has ruled on them. The case concerns the credit bureau, not CrossCore, but the same company sells CrossCore in the US.
+  data: [Consumer credit report data]
+  scale: Not stated in the CFPB summary
+  response: Experian says the lawsuit concerns matters the industry had been discussing with the CFPB, that it acted in good faith, that the suit is completely without merit, and that it will defend it and does not expect a material impact on its business.
+  since: The CFPB lists the case as pending litigation, with discovery ongoing, as read on 14 December 2026. Not deducted from Experian CrossCore's scores because it concerns another Experian business (owner decision, 14 Dec 2026).
+  sources:
+  - title: Experian Information Solutions, Inc. (enforcement action)
+    publisher: Consumer Financial Protection Bureau
+    url: https://www.consumerfinance.gov/enforcement/actions/experian-information-solutions-inc/
+    accessed: '2026-12'
+  - title: Experian response to CFPB lawsuit
+    publisher: Experian
+    url: https://www.experian.com/blogs/news/2025/01/07/experian-response-to-cfpb-lawsuit/
+    accessed: '2026-12'
 - id: lexisnexis-2024-12
   slug: lexisnexis
   vendor: LexisNexis Risk Solutions
