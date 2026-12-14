@@ -1,5 +1,5 @@
-// AML for Banks 1.0 scorer (docs/scoring-aml-banks.md).
-// node scripts/rescore-aml-banks.mjs          -> report: reports/rescore-aml-banks-1.0.csv (+ table on stdout)
+// AML for Banks 1.1 scorer (docs/scoring-aml-banks.md): 1.0 points, then the calibration of 1.1 (2026-12-14).
+// node scripts/rescore-aml-banks.mjs          -> report: reports/rescore-aml-banks-1.1.csv (+ table on stdout)
 // node scripts/rescore-aml-banks.mjs --write  -> also writes category_scores["aml/banks"] into eligible records
 // Reads src/_data/amlBanksEvidence.yml plus the provider record (capabilities{}, integration{}, certifications[], incidents.yml).
 // The overall score is never touched.
@@ -14,7 +14,7 @@ const KEY = "aml/banks"; // = the ranking slug, which the category template read
 const TODAY = new Date();
 const load = (f) => yaml.load(fs.readFileSync(path.join(root, f), "utf8"));
 const EV = load("src/_data/amlBanksEvidence.yml");
-const INC = (() => { const x = load("src/_data/incidents.yml"); return Array.isArray(x) ? x : x?.incidents || []; })();
+const INC = (() => { const x = load("src/_data/incidents.yml"); return Array.isArray(x) ? x : x?.items || x?.incidents || []; })();
 
 export const RUBRIC = [
   ["detection", "Detection", 20],
@@ -50,7 +50,7 @@ export function scoreBanks(d, e) {
   const rows = [];
   const add = (key, pts, note) => {
     const [, name, weight] = RUBRIC.find((r) => r[0] === key);
-    rows.push({ key, criterion: name, weight, score: cap5(1 + pts), note: note.filter(Boolean).join("; ") || "no evidence found", evidence: "Vendor-stated" });
+    rows.push({ key, criterion: name, weight, pts: Math.max(0, pts), score: cap5(1 + pts), note: note.filter(Boolean).join("; ") || "no evidence found", evidence: "Vendor-stated" });
   };
   // Detection
   {
@@ -112,13 +112,31 @@ export function scoreBanks(d, e) {
   {
     const cert = (d.certifications || []).some((x) => /27001|SOC 2/.test(x.name || "") && x.status === "confirmed") ? 1.5 : 0;
     const pr = yp(c.published_pricing);
-    const inc = INC.filter((i) => i && i.provider === d.slug && i.counted !== false && i.date && within24m(i.date)).length;
+    const inc = INC.filter((i) => i && (i.slug || i.provider) === d.slug && i.counted !== false && i.date && within24m(i.date)).length;
     const pts = Math.max(0, cert + pr - inc);
     add("vendor", pts, [cert && "confirmed ISO/IEC 27001 or SOC 2 +1.5", pr && `price basis published +${pr}`, inc && `${inc} incident(s) in 24 months -${inc}`]);
   }
   const total = Math.round(rows.reduce((a, r) => a + r.weight * r.score, 0) / 100 * 10) / 10;
   const exact = rows.reduce((a, r) => a + r.weight * r.score, 0) / 100;
   return { rows, total, exact };
+}
+
+// AML for Banks 1.1 proposal (dry run only, --calibrate): the Travel Rule 1.0 calibration rule.
+// Each criterion gets a top = the most points any eligible provider reached, never below 3 points and
+// never above what the criterion can give; criterion score = 1 + 4 x min(points, top) / top, not rounded.
+export const MAX_POINTS = { detection: 4, alerts: 3.5, tuning: 3, validation: 3, integration: 3.5, screening: 4, vendor: 2.5 };
+export function calibrate(results) {
+  const tops = {};
+  for (const [k] of RUBRIC) {
+    const best = Math.max(0, ...results.map((r) => r.rows.find((x) => x.key === k).pts));
+    tops[k] = Math.min(MAX_POINTS[k], Math.max(3, best));
+  }
+  const out = results.map((r) => {
+    const rows = r.rows.map((x) => ({ ...x, score: Math.round((1 + 4 * Math.min(x.pts, tops[x.key]) / tops[x.key]) * 100) / 100 }));
+    const exact = rows.reduce((a, x) => a + x.weight * x.score, 0) / 100;
+    return { rows, exact, total: Math.round(exact * 10) / 10 };
+  });
+  return { tops, out };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
@@ -129,6 +147,13 @@ if (isMain) {
     const d = yaml.load(fs.readFileSync(path.join(dir, `${slug}.yml`), "utf8"));
     const e = EV[slug];
     return { d, e, el: e ? eligibility(d, e) : { ok: false, why: ["no evidence entry"] }, r: e ? scoreBanks(d, e) : null, oldRank: rank.indexOf(slug) + 1 || "" };
+  });
+  // 1.1: calibrate over every eligible provider at once (tops are never set for one provider).
+  const elig = rows.filter((x) => x.el.ok && x.r);
+  const { tops, out: cal } = calibrate(elig.map((x) => x.r));
+  elig.forEach((x, i) => {
+    const notes = Object.fromEntries(x.r.rows.map((r) => [r.key, r.note]));
+    x.r = { ...cal[i], rows: cal[i].rows.map((r) => ({ ...r, note: `${notes[r.key]}; ${r.pts} of ${tops[r.key]} points (calibrated top)` })) };
   });
   // Ties: the unrounded score decides, then the current order.
   const ranked = rows.filter((x) => x.el.ok && x.r).sort((a, b) => b.r.exact - a.r.exact || (a.oldRank || 99) - (b.oldRank || 99));
@@ -144,13 +169,16 @@ if (isMain) {
     for (const x of rows) {
       const file = path.join(dir, `${x.d.slug}.yml`);
       const text = fs.readFileSync(file, "utf8");
-      let next = text.replace(/\n# AML Banks score: generated by scripts\/rescore-aml-banks\.mjs[\s\S]*?# end AML Banks score\n/, "\n");
+      // Keep a category_scores header that sits inside the generated block outside it, so other scores below it survive the removal.
+      let next = text.replace(/\n# AML Banks score: generated by scripts\/rescore-aml-banks\.mjs, do not edit\ncategory_scores:\n/, "\ncategory_scores:\n# AML Banks score: generated by scripts/rescore-aml-banks.mjs, do not edit\n");
+      next = next.replace(/\n# AML Banks score: generated by scripts\/rescore-aml-banks\.mjs[\s\S]*?# end AML Banks score\n/, "\n");
+      if (/\ncategory_scores:\n(?![ #])/.test(next + "x")) next = next.replace(/\ncategory_scores:\n(?=[^ #]|$)/, "\n");
       if (x.el.ok && x.r) {
         const head = /^category_scores:/m.test(next) ? [] : ["category_scores:"];
         if (!head.length && next.slice(next.search(/^category_scores:/m)).split("\n").slice(1).some((l) => /^[^\s#]/.test(l)))
           throw new Error(`${x.d.slug}: category_scores is not the last key; move it to the end first`);
         const block = [`# AML Banks score: generated by scripts/rescore-aml-banks.mjs, do not edit`, ...head, `  ${KEY}:`,
-          `    score: ${x.r.total.toFixed(1)}`, `    grade: ${grade(x.r.total)}`, `    methodology: aml-banks-1.0`, `    scored: '${TODAY.toISOString().slice(0, 10)}'`, `    breakdown:`,
+          `    score: ${x.r.total.toFixed(1)}`, `    grade: ${grade(x.r.total)}`, `    methodology: aml-banks-1.1`, `    scored: '${TODAY.toISOString().slice(0, 10)}'`, `    breakdown:`,
           ...x.r.rows.flatMap((r) => [`    - criterion: ${JSON.stringify(r.criterion)}`, `      weight: ${r.weight}`, `      score: ${r.score}`,
             `      note: ${JSON.stringify(r.note)}`, `      evidence: ${r.evidence}`]), `# end AML Banks score`].join("\n");
         next = next.replace(/\n*$/, "\n") + block + "\n";
@@ -162,7 +190,7 @@ if (isMain) {
     console.log("wrote category_scores." + KEY);
   }
   const csv = out.map((r) => r.map((c) => (/[",;\n|]/.test(String(c)) ? `"${String(c).replace(/"/g, '""')}"` : c)).join(",")).join("\n") + "\n";
-  fs.writeFileSync(path.join(root, "reports/rescore-aml-banks-1.0.csv"), csv);
+  fs.writeFileSync(path.join(root, "reports/rescore-aml-banks-1.1.csv"), csv);
   console.log("rank  provider          overall  banks  exact  detect alerts tuning valid integ screen vendor  was");
   for (const x of ranked) {
     const s = Object.fromEntries(x.r.rows.map((r) => [r.key, r.score]));
@@ -170,5 +198,5 @@ if (isMain) {
   }
   const left = rows.filter((x) => !ranked.includes(x));
   if (left.length) console.log("\nnot ranked:\n" + left.map((x) => `  ${x.d.slug}: ${x.el.why.join("; ")}`).join("\n"));
-  console.log("report: reports/rescore-aml-banks-1.0.csv");
+  console.log("report: reports/rescore-aml-banks-1.1.csv");
 }
