@@ -200,21 +200,21 @@ verafin:
   latency: {value: none, note: real-time analysis is described for fraud and payment interdiction, not for AML monitoring, url: 'https://verafin.com/wp-content/uploads/2025/10/financial-crime-management-overview-international-brochure-nasdaq-verafin-20251009.pdf'}
   channels: {value: [ATM, POS], note: international ATM and point-of-sale activity named in AML analytics; otherwise "multiple channels", url: 'https://verafin.com/wp-content/uploads/2025/10/financial-crime-management-overview-international-brochure-nasdaq-verafin-20251009.pdf'}
   entity_links: {value: yes, note: cross-institutional analysis and interactive relationship graphs, url: 'https://verafin.com/wp-content/uploads/2025/10/financial-crime-management-overview-international-brochure-nasdaq-verafin-20251009.pdf'}
-  segmentation: {value: yes, note: customers scored relative to others in the same group; peer analysis for CTR under-filing, url: 'https://verafin.com/product/bsa-aml-compliance-management/'}
+  segmentation: {value: yes, note: flow-of-funds alerts segmented by individuals, businesses, sole proprietors, groups and households, url: 'https://verafin.com/solution/transaction-monitoring/'}
   alert_priority: {value: yes, note: risk-rated alerts with risk scores by alert type, url: 'https://verafin.com/product/bsa-aml-compliance-management/'}
   alert_reason: {value: generic, note: alerts packaged with key evidence elements; no rule or factor breakdown described, url: 'https://verafin.com/product/bsa-aml-compliance-management/'}
   filing: {value: named_channel, note: SARs and CTRs pre-filled and e-filed directly with FinCEN; FINTRAC reporting in Canada, url: 'https://verafin.com/solution/ctrs'}
-  four_eyes: {value: no, note: tasks can be assigned to other users; no second-reviewer step stated, url: 'https://verafin.com/wp-content/uploads/2025/10/financial-crime-management-overview-international-brochure-nasdaq-verafin-20251009.pdf'}
-  self_service_rules: {value: partial, note: risk analytics customised to the institution's risk appetite and policies; who changes them is not stated, url: 'https://verafin.com/wp-content/uploads/2025/10/financial-crime-management-overview-international-brochure-nasdaq-verafin-20251009.pdf'}
+  four_eyes: {value: no, note: the SAR log shows who generated, reviewed and submitted a report; a required second reviewer is not stated, url: 'https://verafin.com/wp-content/uploads/2025/10/financial-crime-management-overview-international-brochure-nasdaq-verafin-20251009.pdf'}
+  self_service_rules: {value: partial, note: users set alert thresholds for segmented flow-of-funds alerts; rule writing is replaced by managed analytics, url: 'https://verafin.com/solution/transaction-monitoring/'}
   simulation: {value: no, note: sensitivity testing is named for sanctions screening only, url: 'https://verafin.com/solution/sanctions-screening-management/'}
   model_docs: {value: no, url: 'https://verafin.com/product/bsa-aml-compliance-management/'}
   change_log: {value: no, url: 'https://verafin.com/product/bsa-aml-compliance-management/'}
   data_model: {value: no, url: 'https://verafin.com/wp-content/uploads/2025/10/financial-crime-management-overview-international-brochure-nasdaq-verafin-20251009.pdf'}
-  ingestion: {value: both, note: imports core system, ancillary, third-party and consortium data; real-time integration with online banking, wire, check, ACH and card processors, url: 'https://verafin.com/wp-content/uploads/2025/10/financial-crime-management-overview-international-brochure-nasdaq-verafin-20251009.pdf'}
+  ingestion: {value: one, note: imports core system, ancillary, third-party and consortium data; the real-time integrations with online banking and payment processors are described for fraud blocking, not AML monitoring, url: 'https://verafin.com/wp-content/uploads/2025/10/financial-crime-management-overview-international-brochure-nasdaq-verafin-20251009.pdf'}
   fit:
     deployment: {value: cloud (Nasdaq Verafin Cloud), url: 'https://verafin.com/wp-content/uploads/2025/10/financial-crime-management-overview-international-brochure-nasdaq-verafin-20251009.pdf'}
-    core_systems: {value: [Fiserv DNA, Fiserv Portico, Jack Henry Symitar Episys, FIS IBS, FIS Horizon, Corelation KeyStone], note: cores of customers in its case studies, not a published integration list, url: 'https://verafin.com/content-type/case-study'}
-    overlay: {value: not stated}
+    core_systems: {value: [Fiserv DNA, Fiserv Portico, Fiserv Premier, Jack Henry Symitar Episys, FIS IBS, FIS Horizon, Corelation KeyStone, DXC Hogan], note: cores of customers in its case studies, not a published integration list, url: 'https://verafin.com/content-type/case-study'}
+    overlay: {value: yes, note: Targeted Typology Analytics deliver risk-scored alerts into an existing AML system through an API (Sep 2024 release), url: 'https://www.nasdaq.com/press-release/nasdaq-verafin-announces-targeted-typology-analytics-innovative-approach-fighting'}
     framl: {value: yes, url: 'https://verafin.com/framl'}
     filing_channel: {value: FinCEN and FINTRAC, url: 'https://verafin.com/solution/ctrs'}
 abrigo:
@@ -237,7 +237,7 @@ abrigo:
   ingestion: {value: no, note: ingests and validates transaction feeds; batch or streaming not stated, url: 'https://www.abrigo.com/software/bsa-aml-and-fraud/bam/'}
   fit:
     deployment: {value: not stated}
-    core_systems: {value: not stated, note: major core banking systems claimed without a list; a case study names credit unions on Fiserv and Corelation KeyStone, url: 'https://www.abrigo.com/success-stories/how-abrigos-bam-software-configures-with-new-core-systems'}
+    core_systems: {value: [Jack Henry 20-20, Fiserv Premier, FIS Horizon], note: Abrigo-wide core integration page claims 2,000+ integrations across 52 cores and names these three; not specific to BAM+, url: 'https://www.abrigo.com/?p=9464'}
     overlay: {value: not stated}
     framl: {value: yes, note: fraud, AML and sanctions share case management, url: 'https://www.abrigo.com/software/bsa-aml-and-fraud/fraud-detection/'}
     filing_channel: {value: FinCEN, url: 'https://www.abrigo.com/software/bsa-aml-and-fraud/bam/'}

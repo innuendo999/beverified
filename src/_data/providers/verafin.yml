@@ -24,17 +24,19 @@ link:
   type: none
 last_verified: '2026-12-14'
 updated: '2026-12-14'   # last content edit; last_verified = last fact re-check
-verdict: 'Nasdaq Verafin is AML software for US and Canadian banks and credit unions that want transaction monitoring, sanctions scanning, case management and FinCEN e-filing in one cloud platform, with analytics that use consortium data from the more than 2,600 institutions it says use it. Prices are not published. Its public pages describe no tool to test rule changes before they go live, and name only OFAC among sanctions lists.'
+verdict: 'Nasdaq Verafin is AML software for US and Canadian banks and credit unions that want transaction monitoring, sanctions scanning, case management and FinCEN e-filing in one cloud platform, with analytics that use consortium data from more than 2,800 customer institutions, by its own count. Prices are not published. Its public pages describe no tool to test rule changes before they go live, and name only OFAC among sanctions lists.'
 what_is:
 - 'Nasdaq Verafin is a financial crime software company based in St. John''s, Newfoundland and Labrador, Canada. It was founded in 2003 and signed its first credit union customer in 2004. Nasdaq bought it for about $2.75 billion in cash, closing the deal on 11 February 2021, and runs it as part of its financial technology business.'
-- 'Its cloud platform covers AML/CFT compliance and management, fraud detection, high-risk customer management, sanctions screening and information sharing between institutions. Verafin says more than 2,600 banks and credit unions use it, and its analytics draw on core system, third-party and consortium data from those institutions.'
+- 'Its cloud platform covers AML/CFT compliance and management, fraud detection, high-risk customer management, sanctions screening and information sharing between institutions. Verafin says more than 2,800 customer institutions contribute to its consortium data, and its analytics draw on core system, third-party and consortium data from those institutions.'
 features:
 - 'AML transaction monitoring with named typologies: structuring, funnel accounts, human trafficking and smuggling, terrorist financing and international flow of funds.'
 - 'Cross-institutional analysis and interactive relationship graphs that show a customer''s activity and links beyond your own institution.'
 - 'SARs and CTRs pre-filled and e-filed directly with FinCEN from the platform; automated FINTRAC reporting for Canadian institutions.'
 - 'Watch list scanning of customers, non-customers, vendors, wires and ACH (IAT) files, with nightly OFAC scans and 314(a) uploads.'
 - 'Integrated case management: open a case from an alert, attach files, link entities and document the investigation in one place.'
+- 'Flow-of-funds alerts segmented by individuals, businesses, sole proprietors, groups and households, with alert thresholds set by the institution.'
 - 'High-risk customer management with automatic customer risk scoring and CDD/EDD review workflows.'
+- 'Targeted Typology Analytics can also send risk-scored alerts into a bank''s existing AML system through an API.'
 pricing:
   summary: 'Nasdaq Verafin does not publish prices; it quotes per institution.'
   plans:
@@ -69,11 +71,11 @@ facts:
   source: 7
   evidence: independent
 - label: Customers
-  value: 2,600+ banks and credit unions (vendor brochure, Oct 2025)
-  source: 2
+  value: 2,800+ customer institutions in its consortium (vendor site, Dec 2026)
+  source: 12
   evidence: vendor
 pros:
-- 'Cross-institutional analytics use consortium data from its customers (more than 2,600 banks and credit unions, per Verafin), with relationship graphs that reach beyond your own institution'
+- 'Cross-institutional analytics use consortium data from its customers (more than 2,800 customer institutions, per Verafin), with relationship graphs that reach beyond your own institution'
 - 'SARs and CTRs are pre-filled and e-filed directly with FinCEN, and Canadian institutions get automated FINTRAC reporting'
 - 'Watch list scanning covers customers, vendors, wires and ACH (IAT) files, with nightly OFAC scans and 314(a) uploads'
 cons:
@@ -115,7 +117,7 @@ faq:
 - q: Which sanctions lists does Nasdaq Verafin screen?
   a: 'Its watch list feature sheet names OFAC and 314(a) lists, updated automatically and scanned nightly for OFAC, plus internal lists. It scans customers, non-customers, vendors, wires and ACH (IAT) files. EU, UK and UN lists are not named on the pages we read.'
 - q: Is Nasdaq Verafin built for community banks and credit unions?
-  a: 'Yes. Most of its published case studies are US community banks and credit unions, from Tewksbury FCU ($94M in assets) to Needham Bank ($2.8B), on Fiserv, Jack Henry, FIS and Corelation cores. Verafin says nearly 1,400 credit unions use it.'
+  a: 'Yes. Most of its published case studies are US community banks and credit unions, from Tewksbury FCU ($94M in assets) to Needham Bank ($2.8B), on Fiserv, Jack Henry, FIS and Corelation cores. Verafin says more than 1,400 credit unions use it.'
 - q: What is the best alternative to Nasdaq Verafin?
   a: 'Abrigo BAM+ is the closest alternative for US community banks that want to test thresholds before go-live. Unit21 suits teams that want a public data schema and shadow mode. Hawk AI fits banks that want to keep their current monitoring system.'
 segments: []
@@ -123,7 +125,7 @@ capabilities:
   checked: '2026-12-14'
   sanctions_pep:
     status: 'yes'
-    note: OFAC, 314(a) and internal watch lists; sanctions screening and management
+    note: OFAC, 314(a) and internal watch lists; PEP lists not named
     source: 4
   adverse_media:
     status: not_disclosed
@@ -323,8 +325,8 @@ capabilities:
     source: 16
     checked: '2026-11-30'
   instant_payments:
-    status: 'partial'
-    note: Faster Payments solution and Instant Payments link
+    status: 'yes'
+    note: Real-Time Payments (Faster Payments) fraud detection with consortium insights
     source: 16
     checked: '2026-11-30'
   custom_models:
@@ -383,7 +385,12 @@ certifications:
   what: Security and privacy processes (type and auditor not named)
   status: vendor_stated
   source: 6
-user_ratings: []
+user_ratings:
+- platform: G2
+  rating: 4.1
+  count: 5
+  checked: '2026-12'
+  url: https://www.g2.com/products/verafin/reviews
 use_case_verdicts: []
 score_breakdown:
 - criterion: "Screening data and match quality"
@@ -481,6 +488,18 @@ sources:
   publisher: Nasdaq Verafin
   url: https://verafin.com/supporting-credit-unions
   accessed: '2026-12'
+- title: Transaction Monitoring
+  publisher: Nasdaq Verafin
+  url: https://verafin.com/solution/transaction-monitoring/
+  accessed: '2026-12'
+- title: Suspicious Activity Reports (SARs)
+  publisher: Nasdaq Verafin
+  url: https://verafin.com/solution/sars/
+  accessed: '2026-12'
+- title: Nasdaq Verafin announces Targeted Typology Analytics (Sep 2024)
+  publisher: Nasdaq (Business Wire release)
+  url: https://www.nasdaq.com/press-release/nasdaq-verafin-announces-targeted-typology-analytics-innovative-approach-fighting
+  accessed: '2026-12'
 - title: Tewksbury FCU reduces workload by 90% with Nasdaq Verafin (case study)
   publisher: Nasdaq Verafin
   url: https://verafin.com/resource/tewksbury-fcu-reduces-workload-by-90-with-nasdaq-verafin/
@@ -507,7 +526,8 @@ legacy_editorial_note: null
 verification_notes:
 - 'New review, written 2026-12-14 from public sources (vendor pages and PDFs, SEC filing, web search). Score computed by scripts/rescore.mjs (v3.1); owner to confirm before merge.'
 - 'Logo and wordmark from files the owner sent on 2026-12-14; logo tile cut from the symbol.'
-- 'Customer count: the Oct 2025 international brochure (source 2) says more than 2,600 banks and credit unions; Nasdaq''s author page says over 3,800 financial institutions (undated) and an older ACAMS listing 3,500. The record uses the dated brochure figure.'
+- 'Customer count: verafin.com/canada (source 12, read in Chrome 2026-12-14) says more than 2,800 customer partners contribute to the consortium; the Oct 2025 brochure (source 2) says 2,600+ banks and credit unions; Nasdaq''s author page says over 3,800 financial institutions (undated). The record uses the current site figure.'
+- 'Re-checked in Chrome 2026-12-14: Needham Bank ($2.8B, Fiserv DNA) and Tewksbury FCU ($94M, Fiserv Portico) case studies, more than 1,400 credit unions (Supporting Credit Unions page), FINTRAC e-filing of STRs, EFTRs and LCTRs (Canada page), SAR one-click e-filing to FinCEN and a log of who generated, reviewed and submitted each SAR (SAR page), segmented flow-of-funds alerts with institution-set thresholds (Transaction Monitoring page), Wikipedia infobox (2003, St. John''s, parent Nasdaq). G2: 4.1/5 from 5 reviews.'
 - 'verafin.com homepage served only a noindex shell to WebFetch on 2026-12-14; product pages, feature sheets and PDFs were readable.'
 - 'SOC 2: the Privacy by Design page says Verafin maintains "SOC2-audited processes"; no report, type or auditor seen. Vendor-stated.'
 - 'Fincom partnership (source 11): real-time sanctions screening for wire, ACH and instant payments through a partner. Not used as evidence of Verafin''s own list coverage.'
@@ -520,3 +540,47 @@ directory_categories:
 - AML
 - AML for Banks
 - Fraud Prevention
+# AML Banks score: generated by scripts/rescore-aml-banks.mjs, do not edit
+category_scores:
+  aml/banks:
+    score: 3.0
+    grade: Good
+    methodology: aml-banks-1.1
+    scored: '2026-12-14'
+    breakdown:
+    - criterion: "Detection"
+      weight: 20
+      score: 5
+      note: "typologies named +1; channels ATM, POS +0.5; links across accounts +1; segmentation +0.5; customer risk scoring +0.5; 3.5 of 3.5 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Alert quality and analyst workload"
+      weight: 20
+      score: 4.33
+      note: "alert prioritisation +1; alert reason (generic) +0.5; report filing (named_channel) +1; 2.5 of 3 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Tuning without depending on the vendor"
+      weight: 15
+      score: 2
+      note: "own rules +0.75; 0.75 of 3 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Validation and audit for examiners"
+      weight: 15
+      score: 2.33
+      note: "alert audit trail +1; 1 of 3 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Implementation and data integration"
+      weight: 15
+      score: 1.67
+      note: "ingestion (one) +0.5; 0.5 of 3 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Sanctions screening of customers and payments"
+      weight: 10
+      score: 2.14
+      note: "payment screening +1; 1 of 3.5 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Vendor risk and cost transparency"
+      weight: 5
+      score: 1
+      note: "no evidence found; 0 of 2.5 points (calibrated top)"
+      evidence: Vendor-stated
+# end AML Banks score
