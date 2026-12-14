@@ -13,7 +13,7 @@ const providers = Object.fromEntries(fs.readdirSync(path.join(root, "src/_data/p
   .map((f) => [f.replace(/\.yml$/, ""), yaml.load(fs.readFileSync(path.join(root, "src/_data/providers", f), "utf8"))]));
 const rankings = yaml.load(fs.readFileSync(path.join(root, "src/_data/rankings.yml"), "utf8"));
 const catUrls = fs.readdirSync(path.join(root, "src/_data/categories")).map((f) => yaml.load(fs.readFileSync(path.join(root, "src/_data/categories", f), "utf8")).url);
-const articleUrls = ["guide", "news", "publications"].flatMap((s) => {
+const articleUrls = ["guide", "news", "publications", "compare", "recap"].flatMap((s) => {
   const d = path.join(root, "src", s);
   return fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith(".md")).map((f) => `/${s}/${f.replace(/\.md$/, "")}/`) : [];
 });
