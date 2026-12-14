@@ -22,10 +22,16 @@ export const CAP_LABELS = {
   fraud_ato: "Account takeover detection", fraud_scam: "Scam (APP) detection", fraud_mule: "Money mule detection",
   payee_verification: "Payee name check (CoP or VoP)",
   behavioral_biometrics: "Behavioral biometrics", device_intelligence: "Device intelligence", fraud_check: "Check fraud detection",
+  // Bank and payment fraud sections of the Fraud Prevention ranking (matrix in explainer_html, 2026-12-14).
+  fraud_transaction: "Card and payment fraud", instant_payments: "Instant rails named",
+  realtime_decisioning: "Real-time decision", payment_interventions: "Hold, step-up or warning",
 };
 // Keys whose note is always shown (coverage counts, price points, evidence level), not only for add-on or partial cells.
 // injection_detection notes start with the evidence level: "independently tested" or "vendor-stated".
-export const NOTE_KEYS = ["kyb_registry", "kyb_pricing", "kya_protocols", "injection_detection"];
+export const NOTE_KEYS = ["kyb_registry", "kyb_pricing", "kya_protocols", "injection_detection", "instant_payments", "realtime_decisioning"];
+// Keys whose note is shown only in some cells: a published decision time ("under 150 ms"), not "no figure";
+// rail names only where the rails are named (status yes), so a partial cell stays one short line.
+const NOTE_IF = { realtime_decisioning: (v) => /\d+\s*ms\b/.test(v.note || ""), instant_payments: (v) => v.status === "yes" };
 export const CAP_STATUS = {
   yes: ["full", "Yes"], add_on: ["half", "Add-on"], no: ["empty", "No"], not_disclosed: ["unknown", "Not disclosed"],
   partial: ["half", "Partial"], cloud: ["", "Cloud"], on_prem: ["", "On-premises"], cloud_and_on_prem: ["", "Cloud and on-premises"],
@@ -105,8 +111,9 @@ export const buildMatrix = (cols, provs, terms = {}, tiles = {}) => {
         const st = CAP_STATUS[status] || CAP_STATUS.not_disclosed;
         // Notes only where they carry the value (counts, prices, evidence level, names); the reason for an add-on
         // or partial cell is on the provider's review, so rows stay one line (owner, 2026-11-23).
-        let label = st[1], note = (NOTE_KEYS.includes(k) && status !== "not_disclosed") ? v.note : null;
+        let label = st[1], note = (NOTE_KEYS.includes(k) && status !== "not_disclosed" && (!NOTE_IF[k] || NOTE_IF[k](v))) ? v.note : null;
         if (k === "liveness_pad" && v.level) { label = `Level ${v.level}`; if (status === "vendor_stated") note = "Vendor-stated"; }
+        if (note && k === "instant_payments") note = note.replace(/ named$/, ""); // the column label already says "named"
         if (note) note = note.charAt(0).toUpperCase() + note.slice(1);
         // Framework names keep their own casing (eIDAS, not EIDAS).
         if ((k === "trust_framework" || k === "age_certification") && v.names) note = v.names;

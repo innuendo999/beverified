@@ -23,9 +23,42 @@ explainer_html:
 
   <p>Fraud prevention software scores logins, payments and new accounts before they go through, and decides whether to approve, block, hold or ask for more proof. It draws on the payment itself, the device and how the customer behaves in the session, links between accounts, and fraud data shared across the vendor''s customers. Analysts work the alerts it raises in a case manager.</p>
 
-  <p>The losses have moved. A growing share of fraud now passes through a real login (<a href="/glossary/account-takeover/">account takeover</a>), or comes from a customer talked into sending money (<a href="/glossary/authorised-push-payment-fraud/">authorised push payment fraud</a>), often to a <a href="/glossary/money-mule/">money mule</a> account, so card and password checks alone miss it. In the UK, banks refund most of these scam losses under the <a href="https://www.psr.org.uk/information-for-consumers/app-scams-reimbursement-dashboard/" rel="nofollow">Payment Systems Regulator''s reimbursement rules</a>, and the EU has <a href="https://www.dlapiper.com/en/insights/publications/2026/03/psd3-and-psr" rel="nofollow">agreed similar duties</a> for bank impersonation scams, along with a payee name check (<a href="/glossary/confirmation-of-payee/">Confirmation or Verification of Payee</a>) on every credit transfer.</p>
+  <p>The losses have moved. A growing share of fraud now passes through a real login (<a href="/glossary/account-takeover/">account takeover</a>), or comes from a customer talked into sending money (<a href="/glossary/authorised-push-payment-fraud/">authorised push payment fraud</a>), often to a <a href="/glossary/money-mule/">money mule</a> account, so card and password checks alone miss it. In the UK, banks refund most of these scam losses under the <a href="https://www.psr.org.uk/information-for-consumers/app-scams-reimbursement-dashboard/" rel="nofollow">Payment Systems Regulator''s reimbursement rules</a>, and the EU has <a href="https://www.dlapiper.com/en/insights/publications/2026/03/psd3-and-psr" rel="nofollow">agreed similar duties</a> for bank impersonation scams, along with a payee name check (<a href="/glossary/confirmation-of-payee/">Confirmation or Verification of Payee</a>) on every credit transfer.</p>'
+- html: '<h2>Fraud detection in banking: what a bank needs and who covers it</h2>
 
-  <h2>Vendors we have not reviewed yet</h2>
+  <p>Fraud detection in banking covers every channel a bank runs: card and account payments, checks, logins, new accounts, and the accounts that receive stolen money. The alerts often go to the same team, or draw on the same data, as AML monitoring, because a mule account is both a fraud case and a laundering case.</p>
+
+  <p>Checks still matter for US banks. In the <a href="https://frbservices.org/news/press-releases/042226-financial-institutions-report-rising-fraud-trends-major-payment-channels-criminal-tactics-evolve-risk-officer-survey-finds" rel="nofollow">Federal Reserve Financial Services 2026 Risk Officer Survey</a>, 60% of institutions reported check fraud, with counterfeit checks up 32%, and 75% saw debit card fraud attempts. Banks also run older core systems, some cannot send customer data to a public cloud, and their model risk teams have to review a vendor''s models much like their own (see <a href="/guide/ai-fraud-detection/#rules-that-apply-to-ai-fraud-models">the rules section of our AI fraud detection guide</a>).</p>'
+  matrix_columns: [fraud_check, fraud_scam, fraud_mule, fraud_ato, transaction_monitoring, deployment]
+  matrix_caption: 'Bank fraud coverage of the ranked providers, from each provider''s own pages.'
+  after_html: '<p>Hawk AI, ComplyAdvantage and NICE Actimize are the only providers in this ranking that describe a <a href="/glossary/check-fraud/">check fraud</a> product. Sardine and Unit21 list checks among the rails they watch but do not describe check fraud detection. NICE Actimize and Quantexa are the only two that offer on-premises deployment. Seven of the ten run fraud and AML monitoring in the core product; SEON, Sumsub and ComplyAdvantage sell AML monitoring as an add-on or on a higher plan.</p>
+
+  <p>Questions a bank can add to its pilot:</p>
+
+  <ul>
+
+  <li>If checks matter to you, send images from your own returned and fraudulent checks and see what the system flags.</li>
+
+  <li>Ask for the model documentation your model risk team needs: the data the model uses, how it was validated, and what changes when the vendor retrains it.</li>
+
+  <li>Ask where customer data is stored and processed, and whether fraud and AML analysts work the same case.</li>
+
+  </ul>
+
+  <p>For AML tools built for banks, see <a href="/providers/aml/banks/">AML software for banks</a>.</p>'
+- html: '<h2>Payment fraud detection for banks: instant payments, scams and payee checks</h2>
+
+  <p>Payment fraud detection at a bank scores each outgoing transfer before it leaves, and on instant rails a wrong approval cannot be undone. A FedNow payment settles in seconds and is <a href="https://www.stlouisfed.org/-/media/project/frbstl/stlouisfed/paese/fednow-overview-paese-29-sep-2023.pdf" rel="nofollow">irrevocable</a>, so the check has to run before the money is sent.</p>
+
+  <p>Rules now put more of the cost of scams on the paying bank. In the UK, payment firms reimbursed 88% (£316m) of in-scope APP scam losses, according to the <a href="https://www.psr.org.uk/information-for-consumers/app-scams-reimbursement-dashboard/" rel="nofollow">Payment Systems Regulator''s dashboard</a> updated on 30 July 2026. In the euro area, payment providers have had to offer <a href="https://www.ecb.europa.eu/paym/retail/instant_payments/html/instant_payments_regulation.en.html" rel="nofollow">Verification of Payee</a> on every credit transfer, instant or not, since 9 October 2025; in other EU countries the date is 9 July 2027. In the US, 41% of institutions in the Federal Reserve survey above reported ACH scams aimed at account holders.</p>'
+  matrix_columns: [instant_payments, realtime_decisioning, payment_interventions, payee_verification, fraud_scam, behavioral_biometrics]
+  matrix_caption: 'Payment fraud controls of the ranked providers, from each provider''s own pages.'
+  after_html: '<p>None of the ten providers describes a <a href="/glossary/confirmation-of-payee/">Confirmation of Payee</a> or Verification of Payee service. Sardine and Socure check who owns the receiving bank account, which helps against the same scams but is not the payee name check under the UK or EU schemes. A bank still needs a separate CoP or VoP service, and should check that its fraud system can use the result.</p>
+
+  <p>Only Sardine, Unit21 and ComplyAdvantage name the instant rails they support, and only Unit21 and Hawk AI publish a decision time. Sardine, Sumsub and Feedzai describe more than approve or block: they can hold a payment, step up authentication or warn the customer. Sardine is the only provider here with all four: named instant rails, those graduated responses, scam detection and behavioural biometrics.</p>
+
+  <p>This ranking covers fraud against banks and their customers. Tools that score card payments for online shops, such as Stripe Radar, Signifyd and Forter, are not in it.</p>'
+- '<h2>Vendors we have not reviewed yet</h2>
 
   <p>Featurespace, BioCatch, Alloy, DataVisor, Oscilar and Verafin also sell fraud prevention to banks and fintechs. They enter this ranking once their reviews are published, and the ranking is then scored again.</p>
 
@@ -55,6 +88,10 @@ faq:
   a: Sardine, Unit21, Hawk AI, ComplyAdvantage, NICE Actimize, Feedzai and Quantexa describe detection of scams where the customer is manipulated into paying. Feedzai describes delaying the payment, stepping up authentication or warning the customer in the session when a scam is likely.
 - q: Which vendors cover check fraud?
   a: Hawk AI, ComplyAdvantage and NICE Actimize describe check and deposit fraud, including mobile deposits and check image analysis in Hawk AI's case. Sardine and Unit21 list checks among the payment rails they monitor.
+- q: Which fraud prevention vendors support FedNow and RTP?
+  a: Sardine, Unit21 and ComplyAdvantage name FedNow and RTP on their own pages; Sardine also names SEPA and Zelle, and ComplyAdvantage names Faster Payments. NICE Actimize describes real-time payments without naming a rail, and the other providers name none.
+- q: Do any of these vendors offer Confirmation of Payee or Verification of Payee?
+  a: None of the ten ranked providers describes a CoP or VoP service on its public pages. Sardine and Socure check who owns the receiving bank account, which is related but is not a payee name check, so plan for a separate CoP or VoP service.
 - q: Can we test a rule before it blocks real customers?
   a: SEON, Sardine, Unit21 and NICE Actimize describe testing rules on past data or in shadow mode on live traffic, and Sumsub describes a dry-run mode. For the others we found no such feature on their public pages.
 - q: Why are vendor detection rates not in the score?
@@ -70,6 +107,9 @@ segments:
 - segment: 'Scam and APP fraud'
   slug: feedzai
   reason: 'Feedzai describes scam detection with behavioural biometrics and can delay a payment, step up authentication or warn the customer in the session.'
+- segment: 'Instant payments and scams'
+  slug: sardine
+  reason: 'Sardine names RTP, FedNow, SEPA and Zelle, detects coached and remote-controlled sessions, and can step up checks instead of only blocking a payment.'
 - segment: 'Fraud and AML on one platform'
   slug: unit21
   reason: 'Unit21 runs real-time payment fraud scoring next to AML transaction monitoring, case management and pre-filled SARs.'
