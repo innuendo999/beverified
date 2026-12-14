@@ -1,15 +1,21 @@
-# News candidates, 2026-12-13
+# News candidates, 2026-12-14
 
-New this run: 5 kept (news 4, incident 0, record-check 1, research-check 0, digest 0), 109 skipped.
-Open candidates in total: 62.
+New this run: 8 kept (news 5, incident 2, record-check 0, research-check 1, digest 0), 215 skipped.
+Open candidates in total: 37.
 
 ## news
 
-- [Chainalysis acquires AI agent payment infrastructure startup Zenlabs](https://news.google.com/rss/articles/CBMitAFBVV95cUxQeWpLTEkyN18xdnBrajV2Vi1DZ1EyQ284WERwbG53cndvejlZZmZza0FTd1prMU5vY25jdDdpZFYxWVJhVXVjRVJEbG9UeV9zX1o2ZFBPSURzVklORFBVNjF4eWEzaU1BbWs3bklmWGU2TWpxSEpCMEtiOGZ1dlpCZDNFVnNNWWtDcktRcXZ6ZFY5anVjcGw1VDJjWXZuWGhhX1duaXFjSXN1N1BPY0NlUUh0WEc?oc=5) (디지털투데이, 2026-12-13) · find primary source, record-check
-- [Big digital ID investments put security and resilience in focus](https://www.biometricupdate.com/202612/big-digital-id-investments-put-security-and-resilience-in-focus) (Biometric Update, 2026-12-12) · find primary source
-- [Equifax completes $750M acquisition of Mexican credit bureau Círculo de Crédito](https://news.google.com/rss/articles/CBMigAFBVV95cUxPX0M5UmhWdndMWklpNmNnZWVfbDc1M01ManFQTDBCZklXbTdGUjBzb0M5RGZqeHpwQXc1MVR1dFdrSEhvMzVTbWVqYW1ETi11RkdtbHJ1OGNHcVdaNmNzckxOZUlJeU9CMmg3RlNUb3lUdjZqWGx6c3c0eVgyYUd6RQ?oc=5) (ValueWalk, 2026-12-08) · find primary source, record-check
-- [Equifax Completes Acquisition of Círculo de Crédito](https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQ3BVSjJZYWNjTjU2aWpKT0FaRmtHY3pQd0RIcjFLSlV4TUh5QV9zemo0SXlaUDdvNUZqRllveVRQSFBnS21aMW9UdEFjeEJGQXdkbUJvRlo1OVVpaGowdzhGT0xVekl1cENtb2hSVGJvSXlSc2U0QjVzX0ttSXVjUERVaS05eXlGSFNoZ3ZfRkJtdnV1cDMtVk9jbTlKYklXTWxZVkRZUXJUd2NPM0taOWNCQlhuWlpn?oc=5) (Equifax, 2026-12-07) · find primary source, record-check
+- [Account takeover displaces synthetic identity fraud as top concern for US financial institutions](https://www.biometricupdate.com/202612/account-takeover-displaces-synthetic-identity-fraud-as-top-concern-for-us-financial-institutions) (Biometric Update, 2026-12-14) · find primary source, record-check
+- [Funding Weekly | AI search company Exa closes $500M Series D; Chainalysis acquires AI agent payments company Gen Labs](https://news.google.com/rss/articles/CBMif0FVX3lxTE5sekZvVzBvRnFnN25FeVBLZWNIUDdJdmk3WHVZdHdDMFBWeWZ0eU81VWhUcG1DemdINHNFUFFJWmZkbkhSM3NiVlBMbGwxVmFHaG9CU0dsdjl0S2pNekFlbGtOOEhSWW9xMkRfbTNFSTBYZUc4UHhBRS11OEU5T3M?oc=5) (PANews, 2026-12-14) · find primary source, record-check
+- [Alloy Report: Account Takeover Overtakes Synthetic Fraud as AI Reshapes Financial Risk](https://news.google.com/rss/articles/CBMiswFBVV95cUxQY0xoa0VCcGNkUWliN1hsWjJnV21Ib2JnRm1xa19qWVRTNXZSSmkxbEF5WkxjM1podzl4ZU51X19RLVRaZ24tbFkwbXQ3Uzg4V0dMZDR2YUM1QXczS21uZUpzY1VfT2hKQzBjQmdyekk3cF9mSDlOMFN3blBSNGlqZE9jZ3pTcmI0N3Z0ZUpPbmhuaHQxUjdBemFQZkc5dEhyMWtFNVpuWS1PQXRKeHJmVWhmYw?oc=5) (FF News, 2026-12-14) · find primary source, record-check
+- [Equifax finalized its $825 million acquisition of Mexican credit bureau Círculo de Crédito on Dec. 7.](https://news.google.com/rss/articles/CBMipAFBVV95cUxOTXpod0xmVGZWVWJxWHBXZVFKcE5kc1J1UGluM2doSlI2V1Zta3hoNWtWbUk0NTNuSHk2bEhkYVdPamJmempYMTlTNnJfejMzd1ZyUFFBdHE3ZHcwTDhHQmR4b2N1UndpZ2YtamEwY21RRjVNQnRTbXNzS0Y0SWROZDhnem5tellmS2RVcVppMGZsZl9KelYzTmNVYlBHSENhWGxrLQ?oc=5) (Pluang, 2026-12-13) · find primary source, record-check
+- [Regula Adds EUDI Wallet Credential Support to Its Identity Verification Solutions](https://news.google.com/rss/articles/CBMi_AFBVV95cUxOYTVNaUdZczR5cEQ0THFkUmtWenAwMmNtNUdJX010Qy1DSVF3ek1mcXhlMkNPZmxPNmlvQW9BaDFpcGRJcjdkZ2pqWlhiRThjWE1VTUpHOXh4OXJkbzViMjQ5WFd3Ymt2MUlKZER1Rmd2MkY5bktoc2NQTlItRUxRbk1XRWJOdGNxaEZaMklVMF9aeHdYTE1iMzJraDVuOHNidFhDMGZmUGlKUUFaTjdPeWRqLTJwZWItUW1EMjRWalJrRkQwbjJuaEZRYUtCbEdjQkgxSGwxRXplWl9oZnFSYkNRU1Y2ek9wLXoxWEpjMDNVdDVrV3BzazhYNms?oc=5) (The Globe and Mail, 2026-12-08) · find primary source
 
-## record-check
+## incident
 
-- [LexisNexis Risk Solutions Earns FedRAMP Moderate Certification](https://news.google.com/rss/articles/CBMikgFBVV95cUxOVVJ3ODMwY1p0bjQ4Vkx0bklVUTVGU2Z5bndaOHQ4ZU15OTdVa2p6Ulg2dGd3bE91cmQybDdHUk9oUTRHVmIyWmF4WmZiNTdaT3ZVOTBlZXgtd0hEUlVLVWgxOW51TjNVdnUwWG9ld2s5SGx1eWhBUHRIY3M0elFJUk8xUXo2NlhTZnFscjhLRFJDdw?oc=5) (Briefs Finance, 2026-12-13) · find primary source
+- [Chainalysis: $30B in Bitcoin Fled Quantum-Exposed Addresses](https://news.google.com/rss/articles/CBMiaEFVX3lxTE9BZkViM0s1S1h1ZEZEb0lleGtuR1FnU0MyNGpLM1puZE1SREZxa3U5ZUdLeFV0aXdHeTFLbktKaW56ekpOdHcydFNuN3BpUUFqZXNZeHhpVnVOQ3JNRmdSY2pkMGZGdmdJ?oc=5) (Bitbo, 2026-12-14) · find primary source
+- [Chainalysis: 'agentic' breach exposed all users' tokens](https://news.google.com/rss/articles/CBMikwFBVV95cUxPRlFORzI2a0lfcUVjN0RpdzFfZUx6ZmowSTE3TmR3aDNYV25qV216QjRxQVZteHdEVGZXOFNHdW4yNjRGeTlJc1RHYTB2dC1RYWpYWnZ5akFkbVZ4ZEJKdmlBeHh0Q3FTRUVJa3ViWFhXcU9BRHVpVXJsMW8xeDU0ZVRvcUVhQU1tNHJEZng1d2pQRGc?oc=5) (OrcaRouter, 2026-12-14) · find primary source
+
+## research-check
+
+- [UK to evaluate ‘identity repair solution’ in fight against rising identity theft and fraud](https://www.biometricupdate.com/202612/uk-to-evaluate-identity-repair-solution-in-fight-against-rising-identity-theft-and-fraud) (Biometric Update, 2026-12-14) · find primary source
