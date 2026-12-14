@@ -3,6 +3,8 @@
 # Every row was read against the legal text or the regulator's own guidance on `checked`. Re-read once a quarter (owner);
 # change `checked` only after a real re-check. USD figures: ECB reference rates of `rates.date`, AED at the CBUAE peg.
 # flag = file in src/assets/img/flags/ (flag-icons 7.6.0, MIT, 4x3 set; licence file next to them).
+# basics_checked (optional) = threshold, date in force, regulator and legal text re-read on that date for the FATF Travel Rule
+# guide (/guide/fatf-travel-rule/); it does not re-date the full row (`checked`).
 # Field codes (fields[], same order as `field_names`): R = required, A = one of several accepted options, N = not required.
 checked: 2026-12-02
 next_check: 2027-03
@@ -34,6 +36,7 @@ jurisdictions:
   - anchor: eu
     flag: eu
     code: EU
+    basics_checked: 2026-12-14
     name: European Union
     regulator: National CASP supervisors
     group: none
@@ -55,6 +58,7 @@ jurisdictions:
   - anchor: us
     flag: us
     code: US
+    basics_checked: 2026-12-14
     name: United States
     regulator: FinCEN
     group: below
@@ -76,6 +80,7 @@ jurisdictions:
   - anchor: uk
     flag: gb
     code: UK
+    basics_checked: 2026-12-14
     name: United Kingdom
     regulator: FCA
     group: tiered
@@ -97,6 +102,7 @@ jurisdictions:
   - anchor: ca
     flag: ca
     code: CA
+    basics_checked: 2026-12-14
     name: Canada
     regulator: FINTRAC
     group: below
@@ -118,6 +124,7 @@ jurisdictions:
   - anchor: au
     flag: au
     code: AU
+    basics_checked: 2026-12-14
     name: Australia
     regulator: AUSTRAC
     group: none
@@ -139,6 +146,7 @@ jurisdictions:
   - anchor: ch
     flag: ch
     code: CH
+    basics_checked: 2026-12-14
     name: Switzerland
     regulator: FINMA
     group: none
@@ -223,6 +231,7 @@ jurisdictions:
   - anchor: jp
     flag: jp
     code: JP
+    basics_checked: 2026-12-14
     name: Japan
     regulator: FSA
     group: none
