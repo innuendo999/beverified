@@ -13,7 +13,7 @@ const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const KEY = "fraud-prevention";
 const TODAY = new Date(process.env.FRAUD_TODAY || new Date().toISOString().slice(0, 10));
 const INCIDENTS = yaml.load(fs.readFileSync(path.join(root, "src/_data/incidents.yml"), "utf8")).items || [];
-export const CANDIDATES = ["seon", "sardine", "feedzai", "unit21", "hawkai", "socure", "nice-actimize", "quantexa", "complyadvantage", "sumsub"];
+export const CANDIDATES = ["seon", "sardine", "feedzai", "unit21", "hawkai", "socure", "nice-actimize", "quantexa", "complyadvantage", "sumsub", "experian-crosscore", "mitek"];
 
 const half = (x) => Math.round(x * 2) / 2;
 const cap5 = (x) => Math.max(1, Math.min(5, x));
