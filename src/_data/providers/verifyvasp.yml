@@ -14,7 +14,7 @@ logo:
   background: '#FFFFFF'
   wordmark: /assets/img/wordmarks/verifyvasp.png
 tagline: Members-only Travel Rule network from Singapore, strong among Asia-Pacific exchanges, that now also owns Sygna Bridge
-score: 3.8
+score: 3.7
 methodology: v3.0
 primary_category: travel-rule
 categories:
@@ -23,7 +23,7 @@ link:
   url: https://www.verifyvasp.com
   type: none
 last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+updated: '2026-12-14'   # last content edit; last_verified = last fact re-check
 verdict: 'VerifyVASP is a members-only Travel Rule network for firms whose counterparties are mostly in Asia-Pacific, above all South Korea, Singapore and, since it bought Sygna in April 2026, Japan. Prices are not published; it charges a subscription plus API usage. Its SOC 2 Type II claim names no auditor, and we found no TRUST, TRP or GTR link.'
 what_is:
 - 'VerifyVASP sells Travel Rule messaging to VASPs. Members exchange the originator and beneficiary data that FATF Recommendation 16 requires through its TravelRule API, and only VASPs that pass VerifyVASP''s due diligence can join. VerifyVASP describes the network as peer to peer, with personal data encrypted end to end by the sending VASP and no central storage of it. In its 2024 response to an EBA consultation it described central servers in the cloud and Travel Rule data held in enclave servers that member VASPs manage, and Notabene calls it a closed, centralized protocol. Two other products sit beside it. VerifyName checks whether the sender and recipient of a first-party transfer are the same person, for jurisdictions where the Travel Rule does not apply yet. VerifyWallet checks that a customer controls a self-hosted wallet through signature challenges and small test payments. VerifyVASP is also a GLEIF Validation Agent, so it can issue Legal Entity Identifiers to VASPs.'
@@ -226,8 +226,8 @@ score_breakdown:
   evidence: vendor
 - criterion: Track record
   weight: 10
-  score: 4.1
-  note: Founded in 2019, live since 2021, funded in 2022, a GLEIF Validation Agent since 2023 and the buyer of Sygna in 2026, with no regulatory actions, breach disclosures or litigation found. The ownership change to Upbit Global and the Sygna migration are recent, and the processed-volume figures are vendor-stated.
+  score: 3.1
+  note: Founded in 2019, live since 2021, funded in 2022, a GLEIF Validation Agent since 2023 and the buyer of Sygna in 2026. On 10 December 2026 CoinTrade's operator disclosed that unauthorised access to Sygna Gate leaked Travel Rule records on 3,553 people, including customers of other exchanges; Sygna had stopped the service on 30 November. We found no regulatory action or litigation. The ownership change to Upbit Global and the Sygna migration are recent, and the processed-volume figures are vendor-stated.
   evidence: independent
 hands_on: null
 sources:
@@ -383,6 +383,10 @@ sources:
   publisher: Sygna
   url: https://www.sygna.io/
   accessed: '2026-10'
+- title: 当社が利用する外部サービスの不正アクセスに起因する、お客さまの個人情報の流出について
+  publisher: CoinTrade (Mercury)
+  url: https://blog.coin-trade.cc/attention-20261210/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -406,6 +410,7 @@ verification_notes:
 - 'Still open, pricing: no figures anywhere. Structured data lists products at "0" USD with a contact link (schema placeholder). Notabene says alliance membership is free; conflicts with the fee clauses in the terms, not used. Coincub: pay as you go; Sygna Bridge sign-up plus annual fee.'
 - 'Not used: superlatives in the acquisition release and EBA response; Upbit CCO testimonial on independent audits; homepage partner logos (Amber, BitMEX, Bitget, Bybit, Crypto.com, HTX, OKX, Upbit, BingX, Flipster, Gate, HashKey) as customers. Independent membership evidence: Bybit (Blockmedia, 18 Mar 2022), Upbit (Notabene). No Capterra, SourceForge or Gartner Peer Insights listing found; rfp.wiki pages are AI-generated, not used.'
 - 'No enforcement action, breach disclosure or litigation involving VerifyVASP or Sygna found in searches to 22 Oct 2026. VerifyVASP is not a licensed VASP and claims no licence.'
+- 'Incident, 14 Dec 2026: Sygna Gate data leak disclosed 10 Dec 2026 by Mercury (CoinTrade) and Ceres; incidents.yml verifyvasp-2026-12, counted (owner). v3.0 Track record 4.1 to 3.1 (minus 1 per counted incident, the same rule v3.1 uses on Trust and track record); overall 3.765 to 3.665, 3.8 to 3.7. Other sub-scores and last_verified unchanged: no full re-check. No statement from Sygna or VerifyVASP on their sites as of 14 Dec 2026; comment requested.'
 application_category: Travel Rule Compliance Software
 author: andrii-klymenko
 directory_categories:
