@@ -148,7 +148,7 @@ Auto-approval and match rates on your customers, how fresh each registry feed is
 2. ~~Tracked markets~~ Decided 11 Dec 2026: US, UK and EU only.
 3. ~~Orchestration layers and data vendors~~ Decided 11 Dec 2026: not scored (Alloy, Taktile, Kyckr, Moody's and the rest); named on the page as other tool types.
 4. New reviews before the switch: none; the switch runs on reviewed providers, as with iGaming KYC.
-5. Decided 13 Dec 2026, after the first dry run: Veriff and Vespia are out (Veriff KYB still in early access, rule 2); KYC Hub is out (registry verification only as an Enterprise add-on; rule 2 needs `kyb_registry` yes, an add-on does not count); Enigma is out (it returns officers from state filings, not beneficial owners, rule 3). KYCAID: owners are declared by the applicant and then verified by KYC, with no registry-based UBO identification found; whether that meets rule 3 is under the owner's review.
+5. Decided 13 Dec 2026, after the first dry run: Veriff and Vespia are out (Veriff KYB still in early access, rule 2); KYC Hub is out (registry verification only as an Enterprise add-on; rule 2 needs `kyb_registry` yes, an add-on does not count); Enigma is out (it returns officers from state filings, not beneficial owners, rule 3). KYCAID: owners are declared by the applicant and then verified by KYC, with no registry-based UBO identification found on kycaid.com/kyb (re-checked 14 Dec 2026); owner decided on 14 Dec 2026 that this does not meet rule 3, so KYCAID is out until it publishes how it identifies owners from registries.
 
 ## Sources
 
