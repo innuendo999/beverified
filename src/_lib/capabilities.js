@@ -34,7 +34,7 @@ export const NOTE_KEYS = ["kyb_registry", "kyb_pricing", "kya_protocols", "injec
 const NOTE_IF = { realtime_decisioning: (v) => /\d+\s*ms\b/.test(v.note || ""), instant_payments: (v) => v.status === "yes" };
 export const CAP_STATUS = {
   yes: ["full", "Yes"], add_on: ["half", "Add-on"], no: ["empty", "No"], not_disclosed: ["unknown", "Not disclosed"],
-  partial: ["half", "Partial"], cloud: ["", "Cloud"], on_prem: ["", "On-premises"], cloud_and_on_prem: ["", "Cloud and on-premises"],
+  partial: ["half", "Partial"], cloud: ["", "Cloud"], on_prem: ["", "On-premises"], cloud_and_on_prem: ["", "Cloud and on-premises"], private_cloud: ["", "Cloud or private cloud"],
   confirmed: ["full", "Confirmed"], vendor_stated: ["half", "Vendor-stated"], in_progress: ["unknown", "In progress"],
   beta: ["half", "Beta"], planned: ["unknown", "Planned"],
 };
