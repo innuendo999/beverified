@@ -4122,3 +4122,37 @@ a.trk-card__award:hover { text-decoration: underline; }
 .legacy-prose .ftr__none { color: var(--muted); font-size: 13px; }
 .ftr__cap { font-size: 13px; color: var(--muted); margin-top: 8px; }
 .legacy-prose .ftr .ofc__t td a { overflow-wrap: anywhere; }
+
+/* CPF guide (how-to-verify-a-brazilian-cpf): check-digit tool .cpk (reuses .ofk), statuses .cps, providers .cpp.
+   No green or red: the tool result is not a check BeVerified made. Marks read by shape. */
+.cpk__form { grid-template-columns: 1fr auto; }
+.cpk__res { border-left: 3px solid var(--cc-navy, #0B1730); padding: 4px 0 4px 12px; margin: 0 0 12px; }
+.cpk__res--bad { border-left-color: var(--cc-saffron, #E8B84A); }
+.cpk .cpk__head { margin: 0 0 4px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+.cpk .cpk__line { margin: 0 0 4px; font-size: 14px; color: var(--muted); }
+.legacy-prose .amx-flow--three { grid-template-columns: repeat(3, 1fr); }
+.legacy-prose .cps__list { list-style: none; margin: 0; padding: 0; background: #fff; }
+.legacy-prose .cps__row { display: grid; margin: 0; grid-template-columns: 14px minmax(140px, 1fr) 2fr 2fr; gap: 6px 14px; align-items: baseline; padding: 12px 14px; border-top: 1px solid var(--line); }
+.cps__row:first-child { border-top: 0; }
+.cps__m { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--cc-navy, #0B1730); align-self: center; }
+.cps__row--review .cps__m { background: linear-gradient(90deg, var(--cc-navy, #0B1730) 50%, transparent 50%); }
+.cps__row--stop .cps__m { width: 12px; height: 4px; border-radius: 1px; box-shadow: none; background: var(--cc-navy, #0B1730); }
+.cps__who strong { display: block; font-size: 15px; }
+.cps__en { display: block; font: 500 11px/16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #6B778C; }
+.cps .cps__what, .cps .cps__do { margin: 0; font-size: 14px; line-height: 1.5; }
+.cps .cps__do { color: var(--muted); }
+.legacy-prose .cpp__t { display: table; width: 100%; margin: 0; border-collapse: collapse; font-size: 14px; background: #fff; border: 0; }
+.legacy-prose .cpp__t th, .legacy-prose .cpp__t td { text-align: left; background: none; padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: baseline; }
+.cpp__t thead th { border-top: 0; font: 500 11px/16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #6B778C; text-transform: none; }
+.cpp__t td:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cpp__none { color: var(--muted); }
+@media (max-width: 720px) {
+  .cpk__form { grid-template-columns: 1fr; }
+  .cps__row { grid-template-columns: 14px 1fr; }
+  .cps__row > .cps__what, .cps__row > .cps__do { grid-column: 2; }
+  .cpp__t thead { display: none; }
+  .cpp__t tr { display: grid; grid-template-columns: 1fr auto; padding: 10px 12px; border-top: 1px solid var(--line); }
+  .cpp__t tr:first-child { border-top: 0; }
+  .cpp__t th, .cpp__t td { border: 0; padding: 0; }
+  .cpp__t td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; margin-top: 4px; }
+}
