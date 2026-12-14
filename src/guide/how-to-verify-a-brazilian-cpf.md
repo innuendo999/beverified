@@ -15,10 +15,10 @@ takeaways:
   - "A CPF is 11 digits. The last two are check digits and the ninth shows the fiscal region of the first registered address, so a typo can be caught without any database."
   - "The Receita Federal gives every CPF one of six statuses: Regular, Pendente de Regularização, Suspensa, Cancelada, Titular Falecido or Nula."
   - "The Central Bank's KYC rule names the full name and the CPF as the minimum identification of a person, and says the identity must be verified and validated."
-  - "Licensed betting operators must register each bettor's CPF and use facial recognition with liveness to authenticate them."
+  - "Brazil banned fixed-odds betting by Provisional Measure 1.394 of 25 September 2026, so the betting rules that required CPF registration and facial recognition with liveness no longer apply to a live market."
 topics: [CPF, Brazil, Identity Verification, Database Verification]
 provider_slugs: [kycaid, didit, jumio, veridas, veriff, incode]
-ranking_keys: [brazil, igaming-kyc, identity-verification]
+ranking_keys: [brazil, identity-verification, liveness-detection]
 about_terms: [database-verification, face-matching, liveness-detection]
 mention_orgs:
   - name: "Receita Federal do Brasil"
@@ -73,6 +73,14 @@ sources:
     publisher: "Ministério da Fazenda, Secretaria de Prêmios e Apostas"
     url: "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/legislacao/portaria-1-231-consolidada.pdf"
     accessed: 2026-12
+  - title: "Medida Provisória nº 1.394/2026: entenda as novas regras para as apostas de quota fixa"
+    publisher: "Ministério da Fazenda"
+    url: "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/medida-provisoria-ndeg-1-394-2026-entenda-as-novas-regras-para-as-apostas-de-quota-fixa"
+    accessed: 2026-12
+  - title: "MPV 1394/2026"
+    publisher: "Congresso Nacional"
+    url: "https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/175871"
+    accessed: 2026-12
   - title: "Instrução Normativa RFB nº 2.119, de 6 de dezembro de 2022 (CNPJ)"
     publisher: "Lex (reproduction of the DOU text)"
     url: "https://www.lex.com.br/instrucao-normativa-rfb-no-2-119-de-6-de-dezembro-de-2022/"
@@ -87,7 +95,7 @@ Almost every Brazilian onboarding flow asks for a CPF. A made-up number is easy 
 
 ## What a CPF is
 
-The CPF (Cadastro de Pessoas Físicas) is the register of individuals kept by the Receita Federal, Brazil's federal tax authority, and the number it gives each person. [Law 14.534 of 2023](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14534.htm) made the CPF number the single, sufficient number for identifying a citizen in public service databases, and new identity documents now carry it. In practice it works as Brazil's national ID number: banks, betting sites, telecoms and online shops ask for it at sign-up.
+The CPF (Cadastro de Pessoas Físicas) is the register of individuals kept by the Receita Federal, Brazil's federal tax authority, and the number it gives each person. [Law 14.534 of 2023](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14534.htm) made the CPF number the single, sufficient number for identifying a citizen in public service databases, and new identity documents now carry it. In practice it works as Brazil's national ID number: banks, telecoms and online shops ask for it at sign-up.
 
 Foreigners can register for a CPF too, at a Brazilian consulate or in Brazil, under the same [Receita Federal rules](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/135611). For a business, that means some CPF holders are not Brazilian citizens, so a check cannot assume a Brazilian ID card behind every number.
 
@@ -133,7 +141,7 @@ The limit is coverage: the biometric check compares against driver's licence rec
 
 **Banks and payment institutions.** The Central Bank's anti-money laundering rule, [Circular 3.978/2020](https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50905/Circ_3978_v6_L.pdf), asks institutions to verify and validate each customer's identity, and article 16 names the full name and the CPF number as the minimum for a person. Checks against public and private databases are allowed as part of that. Article 23 bars starting a business relationship before identification and qualification are complete, with up to 30 days allowed when only qualification data is missing.
 
-**Licensed betting operators.** Under [Portaria SPA/MF nº 1.231/2024](https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/legislacao/portaria-1-231-consolidada.pdf), the bettor's account must hold the CPF, and the CPF cannot be changed after registration (article 31). Authentication must include facial recognition with liveness, and facial recognition is required again for changes to account details, withdrawals, periodic confirmation and closing the account (article 36). Our [iGaming KYC ranking](/providers/igaming-kyc/) compares providers on these checks. Brazil also requires facial biometrics for new mobile lines, covered in our [Anatel news item](/news/brazil-anatel-facial-biometrics-mobile-lines/).
+**Betting, now banned.** Until September 2026, licensed betting operators had to hold each bettor's CPF and authenticate bettors with facial recognition with liveness, under [Portaria SPA/MF nº 1.231/2024](https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/legislacao/portaria-1-231-consolidada.pdf) (articles 31 and 36). [Provisional Measure 1.394](https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/medida-provisoria-ndeg-1-394-2026-entenda-as-novas-regras-para-as-apostas-de-quota-fixa) of 25 September 2026 banned fixed-odds betting across Brazil, sports and online games alike, and betting sites had to go offline from 6 October 2026. A provisional measure has force of law but lapses unless Congress converts it: [Congress's page](https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/175871) gives a deadline of 4 March 2027 and, on 14 December 2026, showed no vote yet. Brazil also requires facial biometrics for new mobile lines, covered in our [Anatel news item](/news/brazil-anatel-facial-biometrics-mobile-lines/).
 
 The rules ask for an outcome, a verified and validated identity. They do not name one technique, so the level of check is a risk decision for each firm.
 
@@ -154,3 +162,4 @@ Before you sign, ask which of the three levels the provider runs, whether it rea
 ## What changed
 
 - 15 December 2026: first published. Statuses, rules and provider data checked in December 2026.
+- 15 December 2026: betting section corrected. Fixed-odds betting is banned in Brazil under Provisional Measure 1.394 of 25 September 2026.
