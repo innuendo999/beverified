@@ -251,3 +251,23 @@ Inputs for `scripts/rescore-budget.mjs` (rules: `docs/scoring-budget-kyc.md`). N
 - `transparency{ parts_priced, aml_priced, tiers_published, addons_listed }` (booleans).
 - `notes`: one line on how a fact was read.
 - Output: `category_scores.cheap-kyc{ score, grade, methodology: budget-kyc-1.0, cost_s, cost_m, breakdown[] }`, written by `rescore-budget.mjs --write` for eligible providers only.
+
+### KYB 1.0 keys (docs/scoring-kyb.md, added 2026-12-14)
+
+Same shape as other capabilities (`status`, `note`, `source`, `checked`). `status`: yes, add_on, partial, no, not_disclosed.
+
+| Key | Meaning |
+|---|---|
+| `kyb_markets` | Company checks with a named source in tracked markets; extra `markets[]` of `{market: US, GB, EU-27 or EU-n, source, via: direct, aggregator or partner}` |
+| `kyb_tin_match` | US taxpayer ID (EIN) matched with the IRS |
+| `kyb_registry_docs` | Official extracts or filed documents retrieved from the registry |
+| `kyb_coverage_list` | A published list of countries or registries the buyer can check |
+| `kyb_ubo_layers` | Ownership traced through corporate shareholders to people |
+| `kyb_control_persons` | Directors, officers or signatories returned or verified |
+| `kyb_bo_register` | Lookup in beneficial ownership or PSC registers |
+| `kyb_discrepancy` | Support for reporting a mismatch to the register |
+| `kyb_ubo_kyc` | Identity checks on owners and directors inside the KYB case |
+| `kyb_ownership_sanctions` | Ownership-based sanctions exposure (OFAC 50% rule and similar) |
+| `kyb_ownership_monitoring` | Alerts when directors or owners change |
+| `kyb_webhooks` | Webhooks for KYB results or monitoring events |
+| `kyb_applicant_flow` | Hosted or no-code onboarding form for business applicants |
