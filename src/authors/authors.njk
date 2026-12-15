@@ -15,7 +15,7 @@ ogType: profile
       <div class="mt-20"><div class="author-side__label">Areas of expertise</div><div class="pill-row mt-6">{% for e in who.expertise %}<span class="pill">{{ e }}</span>{% endfor %}</div></div>
       {%- endif %}
       {%- if who.certificates and who.certificates.length %}
-      <div class="mt-20"><h2 class="author-side__label">Courses completed</h2><ul class="author-certs">
+      <div class="mt-20"><h2 class="author-side__label">Course certificates</h2><ul class="author-certs">
         {%- for c in who.certificates %}<li><a href="{{ c.url }}" rel="nofollow noopener" target="_blank">{{ c.name }} <span aria-hidden="true">↗</span></a><span>{{ c.issuer }}. {{ c.kind }}, {{ c.date | displayDate }}.{% if c.ranked %} We rank this provider.{% endif %}</span></li>{% endfor %}
       </ul></div>
       {%- endif %}
