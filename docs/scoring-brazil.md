@@ -6,7 +6,7 @@ Applies to the ranking `/providers/brazil/`. H1 and title stay as they are (owne
 
 ## Why Brazil needs its own rubric
 
-The Brazil ranking sorts on the shared v3.1 score. In Brazil the deciding question is narrower: can the vendor check a CPF against Receita Federal data and tie the person to it, and does it cover the people that check misses. On v3.1 a provider can rank in Brazil with no documented CPF database check. The evidence pass of 15 Dec 2026 found 9 reviewed providers that meet the CPF rule below; the live ranking shows three of them (Sumsub, KYCAID, Trulioo).
+The Brazil ranking sorts on the shared v3.1 score. In Brazil the deciding question is narrower: can the vendor check a CPF against Receita Federal data and tie the person to it, and does it cover the people that check misses. On v3.1 a provider can rank in Brazil with no documented CPF database check. The evidence pass of 15 Dec 2026 found at least 13 reviewed providers that meet the CPF rule below; the live ranking shows three of them (Sumsub, KYCAID, Trulioo).
 
 The rule of 2026-11-05 applies: a separate score per category, the ranking sorts by it, the overall score on reviews is unchanged.
 
@@ -43,7 +43,7 @@ All must hold, each stored with a source and a date:
 
 Why not "names Receita Federal": that wording would remove vendors whose docs return the CPF status but label the source only as "Government". Naming the source stays a scored point in criterion 1.
 
-A provider that fails is left out, not scored low. Result on 15 Dec 2026: Didit, Sumsub, Veriff, Incode, KYCAID, Veridas, Jumio, Trulioo and SEON are in. IDnow (no source or returned fields) and GBG ("In Integration Pipeline") are out. idwall has no review.
+A provider that fails is left out, not scored low. Second pass, 15 Dec 2026: 13 providers scored in the dry run, AiPrise incomplete; the list and the reasons for leaving others out are in `reports/rescore-brazil-1.0-dry-run.md`.
 
 ## Criteria and scale (0 to 5)
 
@@ -58,7 +58,7 @@ A provider that fails is left out, not scored low. Result on 15 Dec 2026: Didit,
 - Face match against a government record (Datavalid or another official base) documented in the vendor's docs: 5; through a named partner on a product page: 4
 - Otherwise: iBeta ISO/IEC 30107-3 letter confirmed (Level 2 = 2, Level 3 = 2.5), plus Brazilian documents named (CNH, RG or CIN) 1, plus document authenticity checks documented (`capabilities.doc_forensics`) 0.5. Cap 4 without a government record.
 
-**3. Business customers, 15%**: CNPJ status check for Brazil documented 3; partners and administrators (QSA) returned for Brazil 2. Cap 5.
+**3. Business customers, 15%**: CNPJ status check for Brazil documented 3; partners or owners returned for Brazil 1; administrators returned 1 (split proposed 15 Dec 2026, was 2 for both together). Cap 5.
 
 **4. Brazilian lists, 10%**: Brazilian PEP data named (CGU list or stated domestic PEP coverage for Brazil) 3; Brazilian sanctions or restriction lists named (for example CGU's CEIS and CNEP) 2. Cap 5.
 
