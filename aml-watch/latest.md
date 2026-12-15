@@ -1,6 +1,6 @@
-# AML watch 2026-12-13
+# AML watch 2026-12-15
 
-50 of 61 pages read for 10 providers in the AML ranking.
+50 of 62 pages read for 10 providers in the AML ranking.
 
 ## Record claims the cited page no longer supports
 
@@ -59,5 +59,6 @@ Check these by hand (browser) or ask the owner for a screenshot.
 - Castellum.AI (castellum-ai-9c0545): fetch: HTTP 404; curl: curl: (22) The requested URL returned error: 404. https://www.castellum.ai/products/api
 - Castellum.AI (castellum-ai-abbf09): fetch: HTTP 404; curl: curl: (22) The requested URL returned error: 404. https://www.castellum.ai/products/bulk-data
 - Hawk AI (hawkai-1dc10e): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://hawk.ai/
+- Hawk AI (hawkai-ec8145): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://hawk.ai/solutions/fraud
 - Hawk AI (hawkai-f2c5ab): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://hawk.ai/our-products/customer-screening
 - Hawk AI (hawkai-c6d31b): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://hawk.ai/our-products/customer-risk-rating
