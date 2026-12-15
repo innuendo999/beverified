@@ -1,12 +1,12 @@
-# Brazil scoring methodology, Brazil 1.0 (proposal, revised 2026-12-14)
+# Brazil scoring methodology, Brazil 1.0 (rules approved 2026-12-15)
 
-Status: **proposal, not approved.** Weights and eligibility wait for the owner. Nothing is published on /methodology/ and no score is recalculated until the owner approves (same process as Singapore 1.0 and Travel Rule 1.0: criteria and weights published with a date first, then every provider re-scored at once with before and after).
+Status: **weights, eligibility and calibration approved by the owner (14 and 15 Dec 2026); not published.** Dry run: `reports/rescore-brazil-1.0-dry-run.md`. Nothing is published on /methodology/ and no score is written until the owner approves the final scores (same process as Singapore 1.0 and Travel Rule 1.0: criteria and weights published with a date first, then every provider re-scored at once with before and after).
 
 Applies to the ranking `/providers/brazil/`. H1 and title stay as they are (owner's).
 
 ## Why Brazil needs its own rubric
 
-The Brazil ranking sorts on the shared v3.1 score. In Brazil the deciding question is narrower: can the vendor check a CPF against Receita Federal data and tie the person to it, and does it cover the people that check misses. On v3.1 a provider can rank in Brazil with no documented CPF database check. The CPF guide data (PR #417, 14 Dec 2026) shows the gap: 8 reviewed providers document a CPF database check, and only one of them (KYCAID) is in the Brazil ranking.
+The Brazil ranking sorts on the shared v3.1 score. In Brazil the deciding question is narrower: can the vendor check a CPF against Receita Federal data and tie the person to it, and does it cover the people that check misses. On v3.1 a provider can rank in Brazil with no documented CPF database check. The evidence pass of 15 Dec 2026 found 9 reviewed providers that meet the CPF rule below; the live ranking shows three of them (Sumsub, KYCAID, Trulioo).
 
 The rule of 2026-11-05 applies: a separate score per category, the ranking sorts by it, the overall score on reviews is unchanged.
 
@@ -39,9 +39,11 @@ Not scored: vendor pass rates, conversion or fraud-catch figures; "approved by t
 
 All must hold, each stored with a source and a date:
 1. Published BeVerified review, scored on v3.1.
-2. A CPF check against Receita Federal data, directly or through a named partner such as Serpro, described in the vendor's own docs or on its own site (same rule type as Nigeria NIN/BVN and Singapore Singpass). Plain support for Brazilian documents is not enough.
+2. A live CPF check described in the vendor's own docs or on its own site that either names a government source (Receita Federal, Serpro or a "government database") or returns the CPF status. Plain support for Brazilian documents is not enough, and a check marked as planned or in integration does not count.
 
-A provider that fails is left out, not scored low. Today's list must be re-checked under this rule: the records of Sumsub (#1) and Trulioo (#3) hold no documented Brazilian CPF database check, and #4 idwall has no review.
+Why not "names Receita Federal": that wording would remove vendors whose docs return the CPF status but label the source only as "Government". Naming the source stays a scored point in criterion 1.
+
+A provider that fails is left out, not scored low. Result on 15 Dec 2026: Didit, Sumsub, Veriff, Incode, KYCAID, Veridas, Jumio, Trulioo and SEON are in. IDnow (no source or returned fields) and GBG ("In Integration Pipeline") are out. idwall has no review.
 
 ## Criteria and scale (0 to 5)
 
@@ -64,15 +66,20 @@ A provider that fails is left out, not scored low. Today's list must be re-check
 
 **6. Vendor oversight, 10%**: Brazilian entity or office 1.5; public sub-processor list 1; confirmed ISO/IEC 27001 or SOC 2 report 1.5; public status page 1.
 
-Score = weighted average on the 0 to 5 scale, one decimal; ties by the unrounded score, then name. Calibration (the Travel Rule and AML for Banks floor-3 rule) is an open question for the owner.
+**Calibration** (owner, 15 Dec 2026; same rule as AML for Banks 1.1 and Travel Rule 1.0): each criterion gets a top, the most points any eligible provider reached, never below 3 and never above 5. Criterion score = 1 + 4 x min(points, top) / top, not rounded. Tops are recomputed only at a full re-score of every provider.
+
+Score = weighted average of the criterion scores, one decimal; ties by the unrounded score, then name.
 
 ## Data
 
 Inputs in each record's `brazil{}` block with `source` and `checked`. `capabilities.db_verification.markets[]` (BR) already holds the CPF data source for 8 providers (checked 10 Dec 2026); the rest is a new data pass. Every fact is read on the live page or the primary PDF (rule of 14 Dec 2026), not from a summary.
 
+## Owner decisions
+
+- 14 Dec 2026: ICP without betting; weights 25/30/15/10/10/10.
+- 15 Dec 2026: eligibility as above, SEON included; calibration with the floor at 3 points; the first re-score does not wait for the CPFHub and idwall reviews.
+
 ## Open for the owner
 
-1. Weights as above? (revised 14 Dec 2026, 22:26: betting removed from the ICP)
-2. Eligibility: documented CPF check against Receita data, directly or through a named partner?
-3. Calibration: floor-3 rule like AML for Banks 1.1, or raw scale?
-4. Review CPFHub (queue, 4 March 2027) and idwall before or after the first re-score?
+1. Incidents: deduct counted incidents from this score, as Travel Rule 1.0 does? Today this would touch Sumsub (Feb 2026) and Veriff (Dec 2025).
+2. Final scores and the ranking order, after the open checks in the dry-run report are closed.
