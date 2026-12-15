@@ -23,9 +23,10 @@
       "matched": "takeover",
       "route": "news",
       "priority": 1,
-      "reason": "Ownership or brand change at a ranked provider: news item plus a check of the provider record.",
+      "reason": "vendor survey, not a new rule, enforcement action or provider event: Alloy's 2027 State of Fraud Report (Harris Poll, 500+ US fraud decision-makers), PR Newswire release of 14 Dec 2026. The collector matched 'takeover' in 'account takeover'; no ownership change at Alloy",
       "also": "record-check",
-      "first_seen": "2026-12-14"
+      "first_seen": "2026-12-14",
+      "status": "dropped"
     },
     {
       "id": "3ab4046d1d15ae0c",
@@ -49,9 +50,11 @@
       "matched": "acquires",
       "route": "news",
       "priority": 1,
-      "reason": "Ownership or brand change at a ranked provider: news item plus a check of the provider record.",
+      "reason": "funding roundup; its Chainalysis and Gen Labs item is covered by https://beverified.org/news/chainalysis-acquires-gen-labs/",
       "also": "record-check",
-      "first_seen": "2026-12-14"
+      "first_seen": "2026-12-14",
+      "status": "merged-with",
+      "merged-with": "a9879fbef1f034a7"
     },
     {
       "id": "0cc6fb69548cb497",
@@ -75,9 +78,11 @@
       "matched": "takeover",
       "route": "news",
       "priority": 1,
-      "reason": "Ownership or brand change at a ranked provider: news item plus a check of the provider record.",
+      "reason": "same Alloy survey as 37923fd38ee9c89a, dropped there",
       "also": "record-check",
-      "first_seen": "2026-12-14"
+      "first_seen": "2026-12-14",
+      "status": "merged-with",
+      "merged-with": "37923fd38ee9c89a"
     },
     {
       "id": "cb5c7402541d94e0",
@@ -101,9 +106,11 @@
       "matched": "acquisition",
       "route": "news",
       "priority": 1,
-      "reason": "Ownership or brand change at a ranked provider: news item plus a check of the provider record.",
+      "reason": "same story as 34ea039f529d7e48 (Equifax and Círculo de Crédito, Mexico, outside the US/UK/EU focus); release of 7 Dec 2026 mentions no identity verification or KYC product change",
       "also": "record-check",
-      "first_seen": "2026-12-14"
+      "first_seen": "2026-12-14",
+      "status": "merged-with",
+      "merged-with": "34ea039f529d7e48"
     },
     {
       "id": "02bed30aa8c35050",
@@ -127,8 +134,10 @@
       "matched": "eudi wallet",
       "route": "news",
       "priority": 1,
-      "reason": "Rule, standard or deadline that changes what KYC and AML buyers must do.",
-      "first_seen": "2026-12-14"
+      "reason": "covered by https://beverified.org/news/eu-digital-identity-wallet-deadline-december-2026/ (PR #388)",
+      "first_seen": "2026-12-14",
+      "status": "merged-with",
+      "merged-with": "bbfd41a8b2f15385"
     },
     {
       "id": "80fbada51b2e34ac",
@@ -152,8 +161,9 @@
       "matched": "exposed",
       "route": "incident",
       "priority": 1,
-      "reason": "Incident, lawsuit or regulatory action at a provider in our records: goes to /incidents/ with the vendor's response.",
-      "first_seen": "2026-12-14"
+      "reason": "not an incident at the provider: Chainalysis research post of 11 Dec 2026 on bitcoin leaving quantum-vulnerable addresses; no KYC or AML rule or provider event",
+      "first_seen": "2026-12-14",
+      "status": "dropped"
     },
     {
       "id": "411a038e36c2b1dd",
@@ -177,8 +187,10 @@
       "matched": "breach",
       "route": "incident",
       "priority": 1,
-      "reason": "Incident, lawsuit or regulatory action at a provider in our records: goes to /incidents/ with the vendor's response.",
-      "first_seen": "2026-12-14"
+      "reason": "same Chainalysis breach already in src/_data/incidents.yml (PR #126); Chainalysis notice re-checked 2026-12-15 (copy retrieved 14 Dec): latest dated update still 10 Nov 2026, no root cause or user count, nothing new to add",
+      "first_seen": "2026-12-14",
+      "status": "merged-with",
+      "merged-with": "2dbc64dbc73c8eff"
     },
     {
       "id": "3f10a6ca54afa0b0",
