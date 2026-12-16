@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
+import { hoistHeader, writeRecord } from "./lib/score-blocks.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const dir = path.join(root, "src/_data/providers");
@@ -173,7 +174,7 @@ if (isMain) {
       if (!x.el.ok) continue;
       const block = [`  ${KEY}:`, `    score: ${x.r.total.toFixed(1)}`, `    unrounded: ${x.r.raw}`, `    methodology: fraud-1.0`, `    scored: '${TODAY.toISOString().slice(0, 10)}'`, `    breakdown:`,
         ...x.r.parts.map((p) => `    - {key: ${p.key}, criterion: ${p.name}, weight: ${p.weight}, score: ${p.score}}`)].join("\n");
-      let t = x.text.replace(new RegExp(`\\n  ${KEY}:\\n(    .*\\n)+`), "\n");
+      let t = hoistHeader(x.text).replace(new RegExp(`\\n  ${KEY}:\\n(    .*\\n)+`), "\n");
       if (/^category_scores:/m.test(t)) {
         const tail = t.slice(t.search(/^category_scores:/m)).split("\n").slice(1);
         if (tail.some((l) => /^[^\s#]/.test(l))) throw new Error(`${x.s}: category_scores is not the last key`);
@@ -181,7 +182,7 @@ if (isMain) {
       } else t = t.replace(/\n*$/, "\n") + "category_scores:\n" + block + "\n";
       const check = yaml.load(t);
       if (check.category_scores?.[KEY]?.score !== x.r.total) throw new Error(`${x.s}: block not readable`);
-      fs.writeFileSync(x.file, t);
+      writeRecord(x.file, x.text, t, KEY);
     }
     console.log("wrote category_scores." + KEY);
   }

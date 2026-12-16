@@ -21,19 +21,19 @@ link:
   url: https://www.idenfy.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
+last_verified: '2026-12-16'
 updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'iDenfy is an identity verification provider for cost-conscious fintech, crypto and gaming teams that want in-house reviewers to double-check automated results and an option to pay only for approved checks. It publishes $1.35 per verification on Basic with a $135 monthly minimum, and approved-only billing costs $0.50 more per check. iDenfy gives no level or date for its iBeta liveness test, and we did not find it on iBeta''s list.'
 what_is:
-- 'iDenfy checks a person from a government ID and a selfie: AI reads and checks the document and the face, and in-house reviewers double-check the result; round-the-clock review is a paid add-on. In our trial dashboard in November 2026 each verification showed the document next to the data read from it, with MRZ validation, the list of checks that ran and a final result such as "approved, suspected" when the AML check flagged the person. The same dashboard sells AML screening, KYB, proof of address and age estimation as separate products with their own free trials, and keeps blocklists by selfie, by the face on the document and by document data.'
-- iDenfy (UAB "iDenfy") is an identity-verification company founded in 2017 and based in Kaunas, Lithuania, with offices in the United Kingdom and the USA. CEO Domantas Ciulde leads a team of 50+. It serves fintech, crypto, gaming and marketplace businesses, combining AI-driven document and biometric checks with in-house experts who double-check verifications. It says it supports onboarding in 200+ countries and territories, extracts data from government-issued documents and is used by 1,000+ businesses.
+- "iDenfy checks a person from a government ID and a selfie: AI reads and checks the document and the face, and in-house reviewers double-check the result; round-the-clock review is a paid add-on. In our trial dashboard in November 2026 each verification showed the document next to the data read from it, with MRZ validation, the list of checks that ran and a final result such as \"approved, suspected\" when the AML check flagged the person. The same dashboard sells AML screening, KYB, proof of address and age estimation as separate products with their own free trials, and keeps blocklists by selfie, by the face on the document and by document data."
+- "iDenfy (UAB \"iDenfy\") is an identity-verification company founded in 2017 and based in Kaunas, Lithuania, with offices in the United Kingdom and the USA. CEO Domantas Ciulde leads a team of 50+. It serves fintech, crypto, gaming and marketplace businesses, combining AI-driven document and biometric checks with in-house experts who double-check verifications. It says it supports onboarding in 200+ countries and territories, reads 16,000+ government-issued documents and is used by 1,000+ businesses."
 features:
-- AI document and biometric verification with liveness, double-checked by in-house reviewers (24/7 manual review is a paid add-on).
-- KYB with access to 180+ company registries in 120 countries, plus UBO verification.
-- Proxy detection, phone validation and verification, address checks and risk assessment.
-- AML screening and ongoing monitoring, plus transaction monitoring.
-- NFC-based document verification.
-- 'Approved-only billing add-on: rejected verifications are not charged.'
+- "AI document and biometric verification with liveness, double-checked by in-house reviewers (24/7 manual review is a paid add-on)."
+- "KYB with access to 180+ company registries in 120 countries, plus UBO verification."
+- "Proxy detection, phone validation and verification, address checks and risk assessment."
+- "AML screening with daily re-screening as an add-on, and a transaction monitoring product launched in December 2026 with templates, velocity rules and prefilled suspicious activity reports."
+- "NFC-based document verification."
+- "Approved-only billing add-on: rejected verifications are not charged."
 pricing:
   summary: iDenfy publishes two self-serve plans. Basic costs $1.35 per verification with a $135 monthly minimum, and Premium costs $1.30 per verification with a $325 monthly minimum. Paying only for approved verifications is an add-on at $0.50 per check, according to iDenfy's ROI calculator. Enterprise pricing is custom and volume-based; iDenfy says the price drops to $0.55 per verification. A 14-day free trial includes 10 free checks.
   plans:
@@ -210,9 +210,10 @@ capabilities:
     note: separate AML screening plans
     source: 21
   transaction_monitoring:
-    status: add_on
-    note: separate Transaction Monitoring product
+    status: 'add_on'
+    note: separate product launched Dec 2026; templates, velocity rules, rules in plain language
     source: 22
+    checked: '2026-12-16'
   nfc:
     status: add_on
     note: NFC add-on, enabled per client
@@ -293,13 +294,19 @@ capabilities:
     note: EU by default, specific jurisdictions on Enterprise
     source: 26
   ongoing_monitoring:
-    status: add_on
-    note: daily PEP and sanctions monitoring in AML plans
+    status: 'add_on'
+    trigger: daily
+    trigger_source: 21
+    note: re-screens onboarded users every day for a year; paid add-on
     source: 21
+    checked: '2026-12-16'
   case_management:
     status: 'yes'
-    note: verifications case management portal
-    source: 21
+    four_eyes: 'partial'
+    four_eyes_source: 22
+    note: verification portal; transaction alerts open at L1 and critical ones go to L2
+    source: 22
+    checked: '2026-12-16'
   doc_forensics:
     status: 'yes'
     note: 'security features, fonts and templates checked against 16,000+ document types'
@@ -538,8 +545,19 @@ capabilities:
     note: onboarding forms and no-code magic links sent to the company representative
     source: 47
     checked: '2026-12-16'
+  list_coverage:
+    status: 'yes'
+    lists: [ofac, eu, uk, un]
+    note: names OFAC, EU, UN and HMT/OFSI, seen in our trial account
+    source: 36
+    checked: '2026-12-16'
+  alert_reporting:
+    status: 'partial'
+    note: prefilled suspicious activity reports; no management reports described
+    source: 22
+    checked: '2026-12-16'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
     note: documentation.idenfy.com readable without login
@@ -580,8 +598,8 @@ coverage:
     note: countries and territories
     source: 3
   document_types:
-    value: 3500
-    note: active government issued documents, homepage figure
+    value: 16000
+    note: 16,000+ government-issued documents, homepage figure
     source: 3
   non_doc:
     status: 'yes'
@@ -608,6 +626,11 @@ certifications:
   what: Liveness / presentation attack detection
   status: vendor_stated
   source: 11
+- name: ETSI TS 119 461 and eIDAS remote identity proofing (EZU)
+  program: other
+  what: Declaration of conformity eIDAS250020 for remote ID proofing by video, valid to 26 Sep 2027
+  status: confirmed
+  source: 51
 - name: PCI DSS v4.0.1
   program: other
   what: Card capture and card image processing for Bank Card Verification, run in a separate environment
@@ -616,18 +639,18 @@ certifications:
 user_ratings:
 - platform: G2
   rating: 4.9
-  count: 243
-  checked: '2026-10'
+  count: 242
+  checked: '2026-12'
   url: https://www.g2.com/products/idenfy/reviews
 - platform: Trustpilot
-  rating: 4.1
-  count: 29
-  checked: '2026-10'
+  rating: 3.9
+  count: 30
+  checked: '2026-12'
   url: https://www.trustpilot.com/review/idenfy.com
 - platform: Capterra
   rating: 4.7
   count: 10
-  checked: '2026-10'
+  checked: '2026-12'
   url: https://www.capterra.com/p/230599/iDenfy/reviews/
 use_case_verdicts: []
 score_breakdown:
@@ -670,11 +693,11 @@ sources:
 - title: About iDenfy
   publisher: iDenfy
   url: https://www.idenfy.com/about-us/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: iDenfy homepage (products, coverage, certifications)
   publisher: iDenfy
   url: https://www.idenfy.com/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: ISO/IEC 27001:2022 certificate ISMS-1851/A for UAB iDenfy
   publisher: CERT International s.r.o.
   url: https://idenfy.com/wp-content/themes/idenfy/docs/iso-27001-certificate.pdf
@@ -734,7 +757,7 @@ sources:
 - title: 'Official information about iDenfy'
   publisher: iDenfy
   url: https://idenfy.com/ai-info-page/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'Perpetual KYB service'
   publisher: iDenfy
   url: https://idenfy.com/pkyb-service/
@@ -746,11 +769,11 @@ sources:
 - title: 'Pricing plans'
   publisher: iDenfy
   url: https://idenfy.com/pricing-plans/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'Transaction Monitoring Software'
   publisher: iDenfy
   url: https://idenfy.com/transaction-monitoring-software/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Liveness checks (iDenfy documentation)
   publisher: iDenfy
   url: https://documentation.idenfy.com/guides/dashboard/kyc/liveness-checks.md
@@ -859,6 +882,18 @@ sources:
   publisher: iDenfy
   url: https://documentation.idenfy.com/kyb/test-results
   accessed: '2026-12'
+- title: Security and compliance
+  publisher: iDenfy
+  url: https://idenfy.com/security/
+  accessed: '2026-12'
+- title: eIDAS declaration of conformity No. eIDAS250020 for UAB iDenfy
+  publisher: Electrotechnical Testing Institute (EZU)
+  url: https://idenfy.com/wp-content/themes/idenfy/docs/eidas-certificate.pdf
+  accessed: '2026-12'
+- title: iDenfy launches Transaction Monitoring software
+  publisher: iDenfy
+  url: https://idenfy.com/newsroom/idenfy-launches-transaction-monitoring-software/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -869,7 +904,10 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- "Price check 2026-12-16 (pricing page only): Basic 1.35 with a 135 monthly minimum, shown in EUR to EU visitors with a currency switch. The pricing page now lists add-ons itself: approved-only +0.50, 24/7 manual review +0.55, sanctions and PEPs +0.50, proof of address +1.00. Other facts not re-checked."
+- "Re-check 2026-12-16: two ISO/IEC 27001 certificates are still cited. The security page names CERT International (ISMS-1851/A, valid to 2 Jun 2029); the documentation names TUV Thuringen (No. 1512120135)."
+- "Declaration of conformity eIDAS250020 opened 2026-12-16 (EZU, Prague; ETSI TS 119 461 V1.1.1; valid to 26 Sep 2027). iDenfy's security page says it was also assessed to ISO/IEC 30107-3; the certificate itself does not mention that standard, so it is not counted as a liveness test."
+- "PCI DSS: the security page says Self-Assessment Questionnaire D, tested by Trausta UAB (a QSA), attestation dated 2026-09-10. Age estimation is called ISO/IEC 27566-1 compliant (7 Dec 2026) with no certifier named, so it is not listed as a certificate."
+- "Document count: the homepage now says 16000+, matching the AI info page (3,500+ in October)."
 - 'The /pricing/ URL (source 1) now shows only a quote form to our fetcher; plan figures come from the identity-verification-price page (source 8) and the billing docs (source 9). A second iDenfy pricing page variant (idenfy.com/?p=481) shows Enterprise at $0.90 per verification with a 6,000 checks per year minimum, falling to $0.55 from 12,000; not used because it conflicts with source 8.'
 - 'Pricing re-check 2 Nov 2026: the ROI calculator (source 10) no longer shows an AML screening add-on price (+$0.40 in Oct 2026); item removed. Approved-only (+$0.50) and 24/7 review ($0.35 to $0.55) still shown. Plan prices, minimums and trial unchanged.'
 - 'Add-on prices (approved-only, AML, 24/7 review) now appear only in the ROI calculator (source 10), which calls them estimates subject to change and lists 24/7 review at different prices in different sections. The billing docs say the pay-per-approved unit price is "slightly higher" without a figure. iDenfy''s AI info page describes pay-per-approved as the default model.'
@@ -951,6 +989,8 @@ screenshots_meta:
   note: "The verifications and the company are iDenfy's own samples, so these screens show how the product works, not how accurate it is. The AML check is a real check on our editor's name; the matched profiles belong to other people and are blurred."
   permission: own trial account; iDenfy not asked yet (owner to decide)
 changes:
+- date: '2026-12-16'
+  text: "Declaration of conformity for remote identity proofing (ETSI TS 119 461, valid to September 2027) and the new transaction monitoring product added; document count updated to iDenfy's current 16,000+."
 - date: '2026-11-30'
   text: PCI DSS v4.0.1 for the Bank Card Verification service added to certifications, as stated by iDenfy.
 - date: '2026-11-27'

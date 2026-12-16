@@ -28,7 +28,7 @@ link:
   url: https://www.veriff.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
+last_verified: '2026-12-16'
 updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Veriff is an identity verification provider for teams that want automated decisions backed by human review, with iBeta Level 2 liveness and a UK DIATF-certified service. Self-serve plans start at $0.80 per verification with a $49 monthly minimum. In November 2025 ID images of 8,583 Total Wireless customers were taken from Veriff''s systems; Veriff says a phished login of a customer employee was used.'
 what_is:
@@ -276,9 +276,12 @@ capabilities:
     note: paid add-on on Self-Serve plans
     source: 1
   adverse_media:
-    status: add_on
-    note: part of AML Screening product
+    status: 'add_on'
+    evidence: counted
+    evidence_source: 30
+    note: 8+ million adverse media profiles; AML add-on
     source: 30
+    checked: '2026-12-16'
   ongoing_monitoring:
     status: add_on
     note: re-screening after onboarding, AML Screening product
@@ -610,8 +613,14 @@ capabilities:
     note: the business adds data, owners and documents in its own onboarding flow
     source: 53
     checked: '2026-12-16'
+  list_coverage:
+    status: 'yes'
+    lists: [ofac, eu, uk, un]
+    note: names OFAC, UN, HMT, EU and DFAT
+    source: 30
+    checked: '2026-12-16'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
     note: API reference readable without login
@@ -715,18 +724,18 @@ certifications:
 user_ratings:
 - platform: G2
   rating: 4.5
-  count: 60
-  checked: '2026-10'
+  count: 64
+  checked: '2026-12'
   url: https://www.g2.com/products/veriff/reviews
 - platform: Trustpilot
   rating: 1.3
-  count: 239
-  checked: '2026-10'
+  count: 251
+  checked: '2026-12'
   url: https://www.trustpilot.com/review/veriff.com
 - platform: Capterra
   rating: 4.7
   count: 3
-  checked: '2026-10'
+  checked: '2026-12'
   url: https://www.capterra.com/p/197760/Veriff/reviews/
 - platform: Gartner Peer Insights
   rating: 4.3
@@ -778,11 +787,11 @@ sources:
 - title: Veriff homepage
   publisher: Veriff
   url: https://www.veriff.com/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: About Veriff
   publisher: Veriff
   url: https://www.veriff.com/about
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Veriff OÜ (registry code 12932944)
   publisher: Estonian e-Business Register
   url: https://ariregister.rik.ee/eng/company/12932944
@@ -798,7 +807,7 @@ sources:
 - title: Security and compliance
   publisher: Veriff
   url: https://veriff.com/security-and-compliance
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Register of digital verification services (search Veriff)
   publisher: GOV.UK, Office for Digital Identities and Attributes
   url: https://www.access-dvs-register.service.gov.uk/register?SearchText=Veriff
@@ -806,11 +815,11 @@ sources:
 - title: Liveness
   publisher: Veriff
   url: https://www.veriff.com/product/liveness
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Know your business
   publisher: Veriff
   url: https://www.veriff.com/product/know-your-business
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Veriff acquires Vespia (press release, 5 February 2026)
   publisher: Veriff
   url: https://www.veriff.com/pr-news/kyb-business-verification
@@ -818,7 +827,7 @@ sources:
 - title: KYB limited access program sign-up
   publisher: Veriff
   url: https://www.veriff.com/kyb-signup
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Estonian online authentication startup Veriff acquires BrowserID
   publisher: Tech.eu
   url: https://tech.eu/2019/01/23/estonian-online-authentication-startup-veriff-acquires-browserid/
@@ -834,15 +843,15 @@ sources:
 - title: Age estimation
   publisher: Veriff
   url: https://www.veriff.com/product/age-estimation
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Veriff reviews
   publisher: G2
   url: https://www.g2.com/products/veriff/reviews
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Veriff reviews
   publisher: Trustpilot
   url: https://www.trustpilot.com/review/veriff.com
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 4 insights from Veriff's co-founder (27 July 2023)
   publisher: Veriff
   url: https://www.veriff.com/podcasts/insights-veriffs-cofounder
@@ -882,11 +891,11 @@ sources:
 - title: 'Identity Verification'
   publisher: Veriff
   url: https://www.veriff.com/product/identity-verification
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'AML Screening'
   publisher: Veriff
   url: https://www.veriff.com/product/aml-screening
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'SDK guide'
   publisher: Veriff
   url: https://devdocs.veriff.com/docs/sdk-guide
@@ -993,7 +1002,8 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- "Price check 2026-12-16 (pricing page only): Essential $0.80 with $49, Plus $1.39 with $99, Premium $1.89 with $209 monthly minimum; PEP and sanctions +$0.64, ongoing monitoring +$0.09. Other facts not re-checked."
+- "Re-check 2026-12-16: prices, 230+ countries, 12,500+ documents, 50 languages and 300+ KYB jurisdictions unchanged. The security page now says the ISO/IEC 27001 certification extends to ISO/IEC 27017 and 27018 controls, still without a certification body or dates. The site says nothing about the November 2025 Total Wireless incident on the pages read."
+- "KYB on 2026-12-16: the KYB sign-up page still describes a Limited Access Program."
 - 'Pricing page re-checked 2026-10-22: the add-on block still shows "Total: $0.09 per verification" and the calculator shows $660.00 for 600 Essential verifications; neither reconciles with the listed per-unit prices. We show only the per-unit figures.'
 - 'Veriff pricing, KYB and sign-up pages show a "not available in your location" banner from our fetch location; prices are as displayed.'
 - 'ISO/IEC 27001, SOC 2 Type II and Cyber Essentials remain vendor-stated: the security page names no certification body or dates, and trust.veriff.com did not render its content.'
