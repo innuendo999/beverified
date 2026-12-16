@@ -11,7 +11,7 @@ logo:
   background: '#5E35D6'
   wordmark: /assets/img/wordmarks/incode.png
 tagline: Biometric identity verification platform built on a large proprietary identity dataset
-score: 3.9
+score: 4.0
 methodology: v3.1
 primary_category: identity-verification
 legacy_rank_claim: 'ranked #12 in Identity Verification'
@@ -510,19 +510,19 @@ certifications:
   source: 4
 - name: SOC 2 Type 2
   program: soc2
-  what: Security controls audit
+  what: Security controls audit by Sensiba for July 2025 to June 2026, per Incode; report on request
   status: vendor_stated
   source: 3
 - name: ISO/IEC 27001:2022
   program: iso27001
-  what: Information security
-  status: vendor_stated
-  source: 3
+  what: Information security (Sensiba, valid to Aug 2028)
+  status: confirmed
+  source: 49
 - name: ISO/IEC 42001:2023
   program: other
-  what: AI management system
-  status: vendor_stated
-  source: 3
+  what: AI management system (Sensiba, valid to Oct 2029)
+  status: confirmed
+  source: 50
 - name: FedRAMP Moderate (agency authorization in progress)
   program: other
   what: Incode Platform, Class C (Moderate), Agency Auth In Process since 25 Sep 2026 on the FedRAMP Marketplace; not yet an authorization
@@ -530,22 +530,22 @@ certifications:
   source: 35
 - name: Kantara IAL2 Trust Mark
   program: other
-  what: Identity assurance (NIST 800-63)
+  what: Incode Omni, approved in Nov 2025; the Kantara list showed "Awaiting Submission", not good standing, on 16 Dec 2026
   status: vendor_stated
-  source: 3
+  source: 51
 - name: Age Check Certification Scheme (ACCS)
   program: accs
   what: Age verification, announced Jun 2024; the ACCS registry pages for Incode list no current certificate
   status: vendor_stated
   source: 34
-- name: 'KJM approval (Germany)'
+- name: KJM approval (Germany)
   program: other
-  what: ID and selfie age check for gambling, announced 2022
-  status: vendor_stated
-  source: 19
+  what: Age verification, on the German regulator's public list (Incode, listed April 2022)
+  status: confirmed
+  source: 48
 - name: NIST FATE age estimation (NISTIR 8525)
   program: other
-  what: 'Age estimation results listed under the developer name Incode in the FATE AEV report, checked 10 Dec 2026'
+  what: Age estimation results listed under the developer name Incode in the FATE AEV report, checked 10 Dec 2026
   status: confirmed
   source: 43
 user_ratings:
@@ -564,7 +564,7 @@ score_breakdown:
 - criterion: "Fraud defense"
   weight: 25
   score: 5
-  note: "PAD Level 3 lab result, NFC"
+  note: "PAD Level 3 lab result, NIST listing, NFC"
   evidence: independent
 - criterion: "Pricing and total cost"
   weight: 20
@@ -588,9 +588,9 @@ score_breakdown:
   evidence: vendor
 - criterion: "Trust and track record"
   weight: 10
-  score: 3.5
-  note: "ISO 27001 or SOC 2 vendor-stated, data residency or on-premises, operating since 2015"
-  evidence: vendor
+  score: 4.5
+  note: "ISO 27001 or SOC 2 confirmed, data residency or on-premises, operating since 2015"
+  evidence: independent
 hands_on: null
 sources:
 - title: Incode Named a Leader in the 2026 Gartner Magic Quadrant for Identity Verification for the Third Consecutive Year
@@ -781,6 +781,22 @@ sources:
   publisher: Incode
   url: https://www.incode.com/use-cases/know-your-business
   accessed: '2026-12'
+- title: "Systems rated positively for closed user groups and age verification"
+  publisher: "KJM (Kommission für Jugendmedienschutz)"
+  url: https://www.kjm-online.de/themen/technischer-jugendmedienschutz/
+  accessed: '2026-12'
+- title: "ISO/IEC 27001 certificate, Incode trust center"
+  publisher: "Sensiba"
+  url: https://trust.incode.com/?itemUid=5c93ca3e-519a-4260-a50a-a9de78294538
+  accessed: '2026-12'
+- title: "ISO/IEC 42001 certificate, Incode trust center"
+  publisher: "Sensiba"
+  url: https://trust.incode.com/?itemUid=14594ab4-5ef0-41fb-a53c-aa408ff72971
+  accessed: '2026-12'
+- title: "International Trust Status List"
+  publisher: "Kantara Initiative"
+  url: https://kantarainitiative.org/trust-status-list/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -791,15 +807,16 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Kantara 2026-12-16: the register entry runs to 30 Nov 2028, but its status is Awaiting Submission after the November 2026 renewal date, so it stays vendor_stated until it returns to good standing."
+- "KJM list read in full in the browser on 16 Dec 2026 (17 pages)."
 - "Re-check 2026-12-16: homepage states 10B+ trust checks (7B+ in October) and iBeta PAD Level 3. TrustGraph was developed by Identiq, which Incode acquired in 2026. No prices."
-- SOC 2 Type 2, ISO/IEC 27001:2022, ISO/IEC 42001:2023 and Kantara IAL2 are listed on the trust centre only (source 3); no certificate opened, and the Kantara Trust Status List does not render. Trust centre re-checked from the owner's screenshot 2026-11-20: auditors named as Sensiba (SOC 2, ISO 27001, ISO 42001), A-LIGN, Zygma and iBeta QA; ISO/IEC 27001:2022 and the Kantara IAL2 Trust Mark documents show no lock (public download); no ACCS entry on the trust centre.
-- FedRAMP conflict resolved 2026-11-20: the FedRAMP Marketplace lists Incode Platform (FR2510341317) at Class C (Moderate), status Agency Auth In Process as of 25 Sep 2026 (source 35). This matches the trust centre's "FedRAMP Moderate" badge; the Nov 2025 release (source 12) describes the earlier Ready stage at the High baseline. Status confirmed (the in-process stage is on the register); matrices treat the "in progress" name as not held.
-- ACCS registry lists "Incode Technologies Inc" (source 15) but the entry shows no certified scope, standard or dates. Incode's July 2024 release says it covers facial age estimation and document-based age verification; not added as scope.
-- Gartner Magic Quadrant Leader placements (2024, 2025, 2026) rest on Incode's release and landing page (source 1; Gartner document dated 28 Jul 2026); the Gartner report itself is gated and was not opened.
-- Gartner Peer Insights counts differ by view (product page 55 ratings; vendor page 53 Identity Verification reviews, 57 all markets). Product page figure used.
-- Nov 2025 Bloomberg report (reprinted by Incode) of talks to raise $150M to $300M at up to $3B valuation; no closed round found, so the page keeps only the 2021 $1.25B figure (sources 8, 11).
-- 'Certification re-check 2026-11-20: the ACCS registry pages for Incode Technologies Inc (uncategorized and data-privacy) say no certification is listed. The ACCS entry moved from confirmed to vendor_stated, citing Incode''s June 2024 announcement.'
-- '2026-12-01: added capabilities liveness_mode (both, source 23) and liveness_offer (platform, source 42) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
+- "FedRAMP conflict resolved 2026-11-20: the FedRAMP Marketplace lists Incode Platform (FR2510341317) at Class C (Moderate), status Agency Auth In Process as of 25 Sep 2026 (source 35). This matches the trust centre's \"FedRAMP Moderate\" badge; the Nov 2025 release (source 12) describes the earlier Ready stage at the High baseline. Status confirmed (the in-process stage is on the register); matrices treat the \"in progress\" name as not held."
+- "ACCS registry lists \"Incode Technologies Inc\" (source 15) but the entry shows no certified scope, standard or dates. Incode's July 2024 release says it covers facial age estimation and document-based age verification; not added as scope."
+- "Gartner Magic Quadrant Leader placements (2024, 2025, 2026) rest on Incode's release and landing page (source 1; Gartner document dated 28 Jul 2026); the Gartner report itself is gated and was not opened."
+- "Gartner Peer Insights counts differ by view (product page 55 ratings; vendor page 53 Identity Verification reviews, 57 all markets). Product page figure used."
+- "Nov 2025 Bloomberg report (reprinted by Incode) of talks to raise $150M to $300M at up to $3B valuation; no closed round found, so the page keeps only the 2021 $1.25B figure (sources 8, 11)."
+- "Certification re-check 2026-11-20: the ACCS registry pages for Incode Technologies Inc (uncategorized and data-privacy) say no certification is listed. The ACCS entry moved from confirmed to vendor_stated, citing Incode's June 2024 announcement."
+- "2026-12-01: added capabilities liveness_mode (both, source 23) and liveness_offer (platform, source 42) from the vendor's own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged."
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
@@ -917,6 +934,88 @@ liveness:
     source: 41
     checked: '2026-12'
 category_scores:
+# IDV score: generated by scripts/rescore-idv.mjs, do not edit
+  identity-verification:
+    score: 4.2
+    grade: Great
+    methodology: idv-1.0
+    scored: '2026-12-16'
+    breakdown:
+    - criterion: "Fraud defense"
+      weight: 30
+      score: 5
+      note: "PAD Level 3 lab result, NIST listing"
+      evidence: independent
+    - criterion: "Coverage"
+      weight: 20
+      score: 5
+      note: "190 countries and territories, NFC, document fraud checks, a route without a document"
+      evidence: vendor
+    - criterion: "Pricing and total cost"
+      weight: 15
+      score: 2
+      note: "no published price, quoted by sales"
+      evidence: vendor
+    - criterion: "Integration and user flow"
+      weight: 15
+      score: 4
+      note: "public API docs, web, iOS and Android SDKs, no-code or hosted flow"
+      evidence: vendor
+    - criterion: "Compliance fit"
+      weight: 15
+      score: 3.5
+      note: "ISO 27001 or SOC 2 confirmed, data residency or on-premises"
+      evidence: independent
+    - criterion: "Platform breadth"
+      weight: 5
+      score: 5
+      note: "sanctions and PEP screening, proof of address, facial age estimation, re-verification"
+      evidence: vendor
+# end IDV score
+# iGaming KYC score: generated by scripts/rescore-igaming.mjs, do not edit
+  igaming-kyc:
+    score: 3.0
+    unrounded: 3.000
+    grade: Good
+    methodology: igaming-kyc-1.0
+    scored: '2026-12-16'
+    breakdown:
+    - criterion: "Player verification routes"
+      weight: 25
+      score: 4
+      note: "database routes in 2 tracked markets: BR, US (+1), document and liveness, PAD letter Level 3 (+1), NFC or eID route (+0.5), database first, document on a miss (+0.5)"
+      evidence: mixed
+    - criterion: "Bonus abuse and multi-accounting"
+      weight: 20
+      score: 3.5
+      note: "1:N face search (+1.5), device fingerprinting (+1)"
+      evidence: vendor
+    - criterion: "AML, source of funds and step-up"
+      weight: 20
+      score: 3
+      note: "sanctions and PEP screening (+0.5), ongoing monitoring (+0.5), risk-based step-up (+1)"
+      evidence: vendor
+    - criterion: "Self-exclusion connectors"
+      weight: 5
+      score: 1
+      note: "no documented register connector"
+      evidence: vendor
+    - criterion: "Integration and operations"
+      weight: 10
+      score: 1.5
+      note: "web, iOS and Android SDKs (+0.5)"
+      evidence: vendor
+    - criterion: "Pricing at volume"
+      weight: 10
+      score: 2
+      note: "no budget record; KYC pricing 2 capped at 2 (no published price, quoted by sales)"
+      evidence: vendor
+    - criterion: "Data protection"
+      weight: 10
+      score: 3
+      note: "ISO/IEC 27001 or SOC 2 Type 2 confirmed (+1.5), data residency choice (+0.5)"
+      evidence: mixed
+# end iGaming KYC score
 # KYA score: generated by scripts/rescore-kya.mjs, do not edit
   know-your-agent:
     score: 4.0
@@ -959,52 +1058,14 @@ category_scores:
       note: "v3.1 sub-score: ISO 27001 or SOC 2 vendor-stated, data residency or on-premises, operating since 2015"
       evidence: vendor
 # end KYA score
-# IDV score: generated by scripts/rescore-idv.mjs, do not edit
-  identity-verification:
-    score: 3.9
-    grade: Very Good
-    methodology: idv-1.0
-    scored: '2026-11-17'
-    breakdown:
-    - criterion: "Fraud defense"
-      weight: 30
-      score: 4.5
-      note: "PAD Level 3 lab result"
-      evidence: independent
-    - criterion: "Coverage"
-      weight: 20
-      score: 5
-      note: "190 countries and territories, NFC, document fraud checks, a route without a document"
-      evidence: vendor
-    - criterion: "Pricing and total cost"
-      weight: 15
-      score: 2
-      note: "no published price, quoted by sales"
-      evidence: vendor
-    - criterion: "Integration and user flow"
-      weight: 15
-      score: 4
-      note: "public API docs, web, iOS and Android SDKs, no-code or hosted flow"
-      evidence: vendor
-    - criterion: "Compliance fit"
-      weight: 15
-      score: 2.5
-      note: "ISO 27001 or SOC 2 vendor-stated, data residency or on-premises"
-      evidence: vendor
-    - criterion: "Platform breadth"
-      weight: 5
-      score: 5
-      note: "sanctions and PEP screening, proof of address, facial age estimation, re-verification"
-      evidence: vendor
-# end IDV score
 # Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
   liveness-detection:
     score: 3.7
     grade: Very Good
     methodology: liveness-1.1
-    scored: '2026-12-01'
+    scored: '2026-12-16'
     unrounded: 3.725
-    evidence_share: {independent: 42, vendor: 36, base: 22}
+    evidence_share: {independent: 44, vendor: 33, base: 23}
     rank_range: [2, 4]
     breakdown:
     - criterion: "Presentation attack defence"
@@ -1030,8 +1091,8 @@ category_scores:
     - criterion: "Biometric data and security"
       weight: 10
       score: 5
-      note: "Retention and deletion documented, region choice or on-premises, consent capture, ISO/IEC 27001 or SOC 2 vendor-stated"
-      parts: {independent: 0, vendor: 3.5, base: 1.5}
+      note: "Retention and deletion documented, region choice or on-premises, consent capture, ISO/IEC 27001 or SOC 2 confirmed"
+      parts: {independent: 0.91, vendor: 2.73, base: 1.36}
     - criterion: "Integration and reuse"
       weight: 5
       score: 3.5
@@ -1045,11 +1106,11 @@ category_scores:
 # end Liveness score
 # Age verification score: generated by scripts/rescore-age.mjs, do not edit
   age-verification:
-    score: 3.6
-    unrounded: 3.600
+    score: 3.7
+    unrounded: 3.675
     grade: Very Good
     methodology: age-verification-1.0
-    scored: '2026-12-10'
+    scored: '2026-12-16'
     breakdown:
     - criterion: "Accepted methods and fallback"
       weight: 20
@@ -1064,12 +1125,12 @@ category_scores:
     - criterion: "Independent assurance"
       weight: 25
       score: 3
-      note: "NIST FATE AEV results under its name (+1.5), KJM approval, vendor-stated (+0.25)"
+      note: "NIST FATE AEV results under its name (+1.5), KJM approval confirmed (+0.5)"
       evidence: mixed
     - criterion: "Privacy and data minimisation"
       weight: 15
-      score: 3
-      note: "over or under result only (+1), estimation on the device (+1)"
+      score: 3.5
+      note: "over or under result only (+1), estimation on the device (+1), ISO/IEC 27001 or SOC 2 confirmed (+0.5)"
       evidence: mixed
     - criterion: "Pricing at volume"
       weight: 5
@@ -1082,54 +1143,10 @@ category_scores:
       note: "no-code or hosted page (+1), web, iOS and Android SDKs (+0.5)"
       evidence: vendor
 # end Age verification score
-# iGaming KYC score: generated by scripts/rescore-igaming.mjs, do not edit
-  igaming-kyc:
-    score: 2.9
-    unrounded: 2.850
-    grade: Fair
-    methodology: igaming-kyc-1.0
-    scored: '2026-12-11'
-    breakdown:
-    - criterion: "Player verification routes"
-      weight: 25
-      score: 4
-      note: "database routes in 2 tracked markets: BR, US (+1), document and liveness, PAD letter Level 3 (+1), NFC or eID route (+0.5), database first, document on a miss (+0.5)"
-      evidence: mixed
-    - criterion: "Bonus abuse and multi-accounting"
-      weight: 20
-      score: 3.5
-      note: "1:N face search (+1.5), device fingerprinting (+1)"
-      evidence: vendor
-    - criterion: "AML, source of funds and step-up"
-      weight: 20
-      score: 3
-      note: "sanctions and PEP screening (+0.5), ongoing monitoring (+0.5), risk-based step-up (+1)"
-      evidence: vendor
-    - criterion: "Self-exclusion connectors"
-      weight: 5
-      score: 1
-      note: "no documented register connector"
-      evidence: vendor
-    - criterion: "Integration and operations"
-      weight: 10
-      score: 1.5
-      note: "web, iOS and Android SDKs (+0.5)"
-      evidence: vendor
-    - criterion: "Pricing at volume"
-      weight: 10
-      score: 2
-      note: "no budget record; KYC pricing 2 capped at 2 (no published price, quoted by sales)"
-      evidence: vendor
-    - criterion: "Data protection"
-      weight: 10
-      score: 1.5
-      note: "data residency choice (+0.5)"
-      evidence: vendor
-# end iGaming KYC score
 # KYB score: generated by scripts/rescore-kyb.mjs, do not edit
   kyb:
-    score: 2.2
-    unrounded: 2.188
+    score: 2.3
+    unrounded: 2.262
     grade: Fair
     methodology: kyb-1.0
     scored: '2026-12-16'
@@ -1160,6 +1177,6 @@ category_scores:
       note: "quote only"
     - criterion: "Security assurance"
       weight: 5
-      score: 2
-      note: "security certificate vendor-stated (+0.5), data residency choice (+0.5)"
+      score: 3.5
+      note: "ISO/IEC 27001 or SOC 2 Type 2 confirmed (+2), data residency choice (+0.5)"
 # end KYB score

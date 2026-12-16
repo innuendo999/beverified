@@ -13,7 +13,7 @@ logo:
   background: '#FFFFFF'
   wordmark: /assets/img/wordmarks/hyperverge.png
 tagline: Indian identity verification stack with Aadhaar, DigiLocker, CKYC and video KYC, and liveness tested by BixeLab at PAD Level 3
-score: 3.8
+score: 3.7
 methodology: v3.1
 primary_category: e-kyc
 categories:
@@ -23,8 +23,8 @@ categories:
 link:
   url: https://hyperverge.co
   type: none
-last_verified: '2026-12-09'
-updated: '2026-12-09'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'HyperVerge is an identity verification provider for Indian banks, NBFCs and fintechs that need Aadhaar, DigiLocker and CKYC checks and RBI video KYC, with liveness that passed BixeLab PAD Level 3 and injection tests in 2026. Prices are not published; it quotes after a free sandbox trial. Its 195+ country claim comes with no document count, and its SOC 2 is vendor-stated.'
 what_is:
 - 'HyperVerge started as a computer vision group at IIT Madras and was incubated there in 2014. It trades as HyperVerge Inc. in the US and HyperVerge Technologies Private Limited in India, and lists Palo Alto first among offices in the US, India, Vietnam, Singapore and Indonesia. HyperVerge says it is bootstrapped, has raised $1.1 million, and has processed more than 2 billion identity verifications for 500+ enterprises.'
@@ -77,9 +77,9 @@ pricing:
 integration:
   checked: '2026-12'
   docs_public:
-    status: 'yes'
-    note: REST API docs and SDK repositories public on GitHub; the current docs portal asks for a sign-in
-    source: 12
+    status: 'partial'
+    note: short iOS and Flutter SDK guides and older REST docs on GitHub; current API docs need a sign-in
+    source: 22
   sdk_web:
     status: 'yes'
     note: HyperKYC Web SDK; its guide sits behind the docs sign-in
@@ -103,6 +103,10 @@ integration:
   support_hours:
     status: not_disclosed
     note: no support hours published
+  webhooks:
+    status: 'yes'
+    note: webhook configuration listed on the pricing page
+    source: 3
 coverage:
   checked: '2026-12'
   countries:
@@ -289,8 +293,9 @@ capabilities:
     hours: null
     checked: '2026-12'
   proof_of_address:
-    status: not_disclosed
-    note: nothing found on the pages we checked
+    status: 'partial'
+    note: named as a use case; documents accepted are not listed
+    source: 3
     checked: '2026-12'
   reverification:
     status: not_disclosed
@@ -338,6 +343,16 @@ capabilities:
     status: both
     note: Face Authentication sold on its own; liveness also inside HyperKYC flows
     source: 2
+    checked: '2026-12'
+  device_intelligence:
+    status: 'partial'
+    note: IP and device footprint listed
+    source: 3
+    checked: '2026-12'
+  digital_footprint:
+    status: 'partial'
+    note: email and phone risk listed
+    source: 3
     checked: '2026-12'
 certifications:
 - name: ISO/IEC 30107-3 Level 3 (BixeLab)
@@ -403,8 +418,8 @@ score_breakdown:
   evidence: vendor
 - criterion: "Integration and time to launch"
   weight: 15
-  score: 5
-  note: "public API docs, self-serve sandbox or trial, no-code or hosted flow, web, iOS and Android SDKs"
+  score: 4
+  note: "self-serve sandbox or trial, no-code or hosted flow, web, iOS and Android SDKs"
   evidence: vendor
 - criterion: "Trust and track record"
   weight: 10
@@ -497,6 +512,10 @@ sources:
   publisher: HyperVerge
   url: https://documentation.hyperverge.co/
   accessed: '2026-12'
+- title: HyperVerge repositories
+  publisher: GitHub
+  url: https://github.com/orgs/hyperverge/repositories?type=all
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -507,6 +526,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Docs 2026-12-16: documentation.hyperverge.co redirects to a sign-in. The public GitHub API docs cover ID OCR, database checks and face match and were last updated in 2019 to 2021, so docs_public is partial."
 - 'link.type set to none: no commercial relationship with HyperVerge is recorded.'
 - 'PAD Level 3 and injection: both BixeLab letters opened on 9 Dec 2026 on bixelab.com, issued to HyperVerge Technologies Private Limited. PAD: HyperKYC SDK with HyperVerge FAS, Android v2.10.0 and iOS v1.6.1, tested September 2026, report 26_BXL027.3_TR_02 of 8 Oct 2026, BixeLab internal Level C tier, 150 attacks with APCER 0%, BPCER 4% per transaction and 0% per user. Injection: Android v2.12.1, iOS 1.6.1, Web v11.0.0, 1 Jul to 10 Sep 2026, report 12 Oct 2026, "Substantial" evaluation aligned with CEN/TS 18099 (not NVLAP-accredited), 630 transactions rejected, bona fide BPCER 1.33%.'
 - 'iBeta: the full list shows one HyperVerge entry, Level 1, 25 Jun 2021 (HyperVerge Onboard 2.1.6, HyperVerge Liveness 1.9.6). No Level 2 entry under HyperVerge; the Feb 2024 Level 2 announcement does not name the lab, so it stays vendor-stated.'
@@ -553,10 +573,10 @@ liveness:
 category_scores:
 # eKYC score: generated by scripts/rescore-ekyc.mjs, do not edit
   e-kyc:
-    score: 3.4
+    score: 3.3
     grade: Good
     methodology: ekyc-1.0
-    scored: '2026-12-09'
+    scored: '2026-12-16'
     breakdown:
     - criterion: "Accepted routes"
       weight: 25
@@ -580,8 +600,8 @@ category_scores:
       evidence: independent
     - criterion: "Integration and operations"
       weight: 10
-      score: 4.5
-      note: "self-serve sandbox or trial, public API docs, web, iOS and Android SDKs"
+      score: 3.5
+      note: "self-serve sandbox or trial, web, iOS and Android SDKs"
       evidence: vendor
     - criterion: "Pricing transparency"
       weight: 5
@@ -591,13 +611,13 @@ category_scores:
 # end eKYC score
 # Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
   liveness-detection:
-    score: 3.8
+    score: 3.7
     grade: Very Good
     methodology: liveness-1.1
-    scored: '2026-12-09'
-    unrounded: 3.775
-    evidence_share: {independent: 65, vendor: 13, base: 22}
-    rank_range: [2, 3]
+    scored: '2026-12-16'
+    unrounded: 3.725
+    evidence_share: {independent: 66, vendor: 11, base: 23}
+    rank_range: [2, 4]
     breakdown:
     - criterion: "Presentation attack defence"
       weight: 25
@@ -626,9 +646,9 @@ category_scores:
       parts: {independent: 0, vendor: 2, base: 1.5}
     - criterion: "Integration and reuse"
       weight: 5
-      score: 4.5
-      note: "Public API docs, web, iOS and Android SDKs, self-serve sandbox, 1:N face search"
-      parts: {independent: 0, vendor: 3.5, base: 1}
+      score: 3.5
+      note: "Web, iOS and Android SDKs, self-serve sandbox, 1:N face search"
+      parts: {independent: 0, vendor: 2.5, base: 1}
     - criterion: "Pricing transparency"
       weight: 5
       score: 2

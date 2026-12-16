@@ -22,9 +22,9 @@ link:
   url: https://verifymy.io
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-12-10'
-updated: '2026-12-10'   # last content edit; last_verified = last fact re-check
-verdict: 'VerifyMy is an age verification provider for platforms with age-gating duties, offering email-based age estimation next to mobile, card, facial and ID document checks, certified to ISO/IEC 27566-1. Prices are not published. It is not a general KYC or AML platform, and public user reviews are few.'
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+verdict: "VerifyMy is an age verification provider for platforms with age-gating duties, offering email-based age estimation next to mobile, card, facial and ID document checks, certified to ISO/IEC 27566-1. Prices are not published. It is not a general KYC or AML platform, and selfie images can be kept for up to 28 days."
 what_is:
 - 'VerifyMy is a safety-technology company that launched with age assurance in 2019. Its UK entity, Verifymy Limited, was incorporated in England and Wales on 14 June 2019 as KYC AVC UK Ltd and took its current name in June 2024; the registered office is in London. Founder and CEO Ryan Shaw built the original product, VerifyMyAge, as an age-verification tool for businesses selling age-restricted products and services.'
 - 'The company has since added identity verification, content moderation and consent management, and says it has verified more than 45 million users.'
@@ -85,7 +85,7 @@ pros:
 cons:
 - Narrow focus on age assurance and content moderation rather than full KYC or AML
 - No published pricing
-- Few public user reviews (9 ratings on Gartner Peer Insights and none on G2 as of October 2026)
+- Selfie and ID images can be kept for up to 28 days, while its product pages say no personal data is stored
 alternatives:
 - slug: shufti-pro
   name: Shufti Pro
@@ -166,8 +166,10 @@ capabilities:
     status: not_disclosed
     note: nothing found on vendor pages
   age_reusable:
-    status: not_disclosed
-    note: nothing found on vendor pages
+    status: 'yes'
+    note: returning users sign in to a VerifyMy account instead of repeating the check
+    source: 22
+    checked: '2026-12'
   identity_verification:
     status: 'yes'
     note: ID document and face scan, for age and creators
@@ -177,8 +179,10 @@ capabilities:
     note: complaints and case management, content moderation
     source: 1
   liveness:
-    status: not_disclosed
-    note: no liveness or anti-spoofing claim found
+    status: 'yes'
+    note: anti-spoofing checks during the selfie video; no lab letter found
+    source: 22
+    checked: '2026-12'
   injection_detection:
     status: not_disclosed
     note: nothing found on vendor pages
@@ -186,23 +190,25 @@ capabilities:
     status: not_disclosed
     note: nothing found on vendor pages
   data_residency:
-    status: not_disclosed
-    note: hosting region not stated
+    status: 'partial'
+    note: data stored in the EU; no choice of region described
+    source: 22
+    checked: '2026-12'
   age_database:
     status: 'yes'
     note: credit bureau check
     source: 19
     checked: '2026-12-10'
   age_step_up:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 19
-    checked: '2026-12-10'
+    status: 'partial'
+    note: another method is offered when the first gives no result
+    source: 24
+    checked: '2026-12'
   age_liveness:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 19
-    checked: '2026-12-10'
+    status: 'yes'
+    note: anti-spoofing checks during the selfie video; no lab letter found
+    source: 22
+    checked: '2026-12'
   age_challenge_age:
     status: 'not_disclosed'
     note: not stated on the vendor's age pages
@@ -215,24 +221,24 @@ capabilities:
     checked: '2026-12-10'
   age_image_retention:
     status: 'partial'
-    note: no personal data stored; no period stated
-    source: 19
-    checked: '2026-12-10'
+    note: selfie and ID images kept up to 28 days, face maps deleted right after the check
+    source: 23
+    checked: '2026-12'
   age_on_device:
     status: 'not_disclosed'
     note: not stated on the vendor's age pages
     source: 19
     checked: '2026-12-10'
   age_appeal:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 19
-    checked: '2026-12-10'
+    status: 'yes'
+    note: users can ask for a manual review of an automated decision
+    source: 22
+    checked: '2026-12'
   age_double_blind:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 19
-    checked: '2026-12-10'
+    status: 'yes'
+    note: double-blind check through a third-party app
+    source: 22
+    checked: '2026-12'
   age_price:
     status: 'not_disclosed'
     note: not stated on the vendor's age pages
@@ -296,14 +302,14 @@ certifications:
   source: 4
 - name: KJM approval (Germany)
   program: other
-  what: Youth media protection, facial age estimation (2022, per VerifyMy)
-  status: vendor_stated
-  source: 10
+  what: Age verification, on the German regulator's public list (facial age estimation, listed May 2022)
+  status: confirmed
+  source: 20
 user_ratings:
 - platform: Gartner Peer Insights
-  rating: 4.3
-  count: 9
-  checked: '2026-10'
+  rating: 4.6
+  count: 12
+  checked: '2026-12'
   url: https://www.gartner.com/reviews/product/verifymy
 use_case_verdicts: []
 score_breakdown: []
@@ -385,6 +391,26 @@ sources:
   publisher: Verifymy
   url: https://verifymy.io/age-assurance/
   accessed: '2026-12'
+- title: "Systems rated positively for closed user groups and age verification"
+  publisher: "KJM (Kommission für Jugendmedienschutz)"
+  url: https://www.kjm-online.de/themen/technischer-jugendmedienschutz/
+  accessed: '2026-12'
+- title: "Certificate ACCS/2026/004"
+  publisher: "ACCS"
+  url: https://accscheme.com/wp-content/uploads/Verifymy-ACCS-1-2025-ISO-27566-Certificate-Of-Conformity-issued-21.05.2026.pdf
+  accessed: '2026-12'
+- title: Public practice statement, ISO/IEC 27566
+  publisher: ACCS
+  url: https://accscheme.com/wp-content/uploads/Verifymy-Limited-Public-Practice-Statement-ISO-27566-19.08.2026.pdf
+  accessed: '2026-12'
+- title: Biometric privacy policy
+  publisher: VerifyMy
+  url: https://verifymy.io/age-verification-and-estimation/age-assurance-biometric-privacy-policy
+  accessed: '2026-12'
+- title: Facial age estimation
+  publisher: VerifyMy
+  url: https://verifymy.io/age-verification-and-estimation/facial-age-estimation
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -395,11 +421,12 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- 'KJM approval is vendor-stated (VerifyMy blog, 27 Jun 2022, facial age estimation, source 10; homepage, source 1). The KJM AVS database only loads page 1 of 10 in our fetch and a site search found no VerifyMy entry, so the listing is not confirmed.'
-- '45M+ users verified is a vendor figure (homepage, Dec 2026; 35M+ in Oct 2026) with no date or method.'
-- 'Offices (London, Lisbon, São Paulo) no longer on the about page on 10 Dec 2026; fact removed. Companies House: active, registered office London EC2A (10 Dec 2026).'
-- 'User ratings: Gartner Peer Insights 4.3 from 9 ratings; G2 shows no reviews; Trustpilot has one 1-star review (Dec 2025) on an unclaimed profile, not added. Review themes left empty because 9 ratings are too few to state themes.'
-- 'Funding not on the page: CB Insights lists USD 6.34M across 2 rounds (Sep 2023 angel, Jun 2022 grant); no primary source opened.'
+- "User ratings 2026-12-16: Gartner Peer Insights 4.6 from 12 ratings; Trustpilot has two one-star reviews on an unclaimed profile, not added."
+- "ISO/IEC 27001 is mentioned as 'compliant' on the privacy page without a certificate, so it is not listed."
+- "KJM list read in full in the browser on 16 Dec 2026 (17 pages)."
+- "45M+ users verified is a vendor figure (homepage, Dec 2026; 35M+ in Oct 2026) with no date or method."
+- "Offices (London, Lisbon, São Paulo) no longer on the about page on 10 Dec 2026; fact removed. Companies House: active, registered office London EC2A (10 Dec 2026)."
+- "Funding not on the page: CB Insights lists USD 6.34M across 2 rounds (Sep 2023 angel, Jun 2022 grant); no primary source opened."
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
@@ -408,34 +435,80 @@ legacy_reviewer:
 directory_categories:
 - Age Verification
 - Identity Verification
-# Age verification score: generated by scripts/rescore-age.mjs, do not edit
 category_scores:
-  age-verification:
-    score: 2.5
-    unrounded: 2.525
+# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
+  liveness-detection:
+    score: 1.8
     grade: Fair
+    methodology: liveness-1.1
+    scored: '2026-12-16'
+    unrounded: 1.775
+    evidence_share: {independent: 0, vendor: 10, base: 90}
+    rank_range: [36, 38]
+    breakdown:
+    - criterion: "Presentation attack defence"
+      weight: 25
+      score: 1.5
+      note: "No lab letter that counts"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Injection and deepfake defence"
+      weight: 25
+      score: 1.5
+      note: "No injection defence documented"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Genuine users"
+      weight: 20
+      score: 2
+      note: "No evidence on genuine users"
+      parts: {independent: 0, vendor: 0, base: 2}
+    - criterion: "Independent assurance"
+      weight: 10
+      score: 1.5
+      note: "No trust framework certification"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Biometric data and security"
+      weight: 10
+      score: 2.5
+      note: "Region choice or on-premises"
+      parts: {independent: 0, vendor: 1, base: 1.5}
+    - criterion: "Integration and reuse"
+      weight: 5
+      score: 2.5
+      note: "Public API docs, sandbox on request"
+      parts: {independent: 0, vendor: 1.5, base: 1}
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 2
+      note: "Price on request"
+      parts: {independent: 0, vendor: 0, base: 2}
+# end Liveness score
+# Age verification score: generated by scripts/rescore-age.mjs, do not edit
+  age-verification:
+    score: 3.1
+    unrounded: 3.050
+    grade: Good
     methodology: age-verification-1.0
     scored: '2026-12-16'
     breakdown:
     - criterion: "Accepted methods and fallback"
       weight: 20
-      score: 4
-      note: "6 methods (facial estimation +0.75, photo ID +0.75, mobile operator +0.75, credit card +0.75, email estimation +0.75, database or transactional data +0.75; capped at 3); none found"
+      score: 4.5
+      note: "6 methods (facial estimation +0.75, photo ID +0.75, mobile operator +0.75, credit card +0.75, email estimation +0.75, database or transactional data +0.75; capped at 3); reusable result (+0.5)"
       evidence: vendor
     - criterion: "Robustness against circumvention"
       weight: 25
-      score: 1
-      note: "none found"
+      score: 2
+      note: "liveness in age estimation (+1)"
       evidence: vendor
     - criterion: "Independent assurance"
       weight: 25
       score: 3.5
-      note: "age assurance certificate confirmed (+2), KJM approval, vendor-stated (+0.25)"
+      note: "age assurance certificate confirmed (+2), KJM approval confirmed (+0.5)"
       evidence: mixed
     - criterion: "Privacy and data minimisation"
       weight: 15
-      score: 2
-      note: "over or under result only (+1)"
+      score: 2.5
+      note: "over or under result only (+1), double-blind or zero-knowledge route (+0.5)"
       evidence: mixed
     - criterion: "Pricing at volume"
       weight: 5
@@ -444,7 +517,7 @@ category_scores:
       evidence: vendor
     - criterion: "Integration, appeals and audit evidence"
       weight: 10
-      score: 2
-      note: "no-code or hosted page (+1)"
+      score: 3
+      note: "no-code or hosted page (+1), appeal or human review (+1)"
       evidence: vendor
 # end Age verification score

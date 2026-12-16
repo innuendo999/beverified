@@ -74,7 +74,7 @@ notabene:
   certs_note: 'ISO/IEC 27001:2022 and SOC 2 Type II, Johanson Group named; no certificate number or public report: vendor-stated'
 
 cryptoswift:
-  pricing_level: {value: 4, note: 'Essentials EUR 600 and Professional EUR 1,200 a month with a minimum annual fee; the page says no setup fee, none found in the terms or FAQ', url: 'https://cryptoswift.eu/pricing/', checked: '2026-12-07'}
+  pricing_level: {value: 4, note: 'free receive-only plan; Essentials EUR 600 and Professional EUR 1,200 a month with a minimum annual fee; KYT versions priced', url: 'https://cryptoswift.eu/pricing/', checked: '2026-12-16'}
   checked: '2026-12-01'
   reach_fix: {own_list: yes, note: 'STRIP list of connected VASPs by name (301 connected, 116 verified on 2026-12-01)', url: 'https://cryptoswift.network/', not_available: [Ospree], not_available_note: 'Ospree''s own docs say CryptoSwift is "not yet available in Sandbox or Production" (2026-12-01)', not_available_url: 'https://www.ospree.io/docs/developers/travel-rule/interoperability/cryptoswift'}
   discovery: {value: yes, pts: 1, note: 'VASP directory and heuristic wallet attribution', url: 'https://cryptoswift.eu/product/'}
@@ -148,7 +148,7 @@ trp:
   security_page: {value: no}
 
 blockpass:
-  pricing_level: {value: 2, note: 'Travel Rule prices only (owner, 2026-12-07): KYC, AML and Unhosted Wallet KYC are priced, the Envoy Travel Rule service is not (was 3)', url: 'https://www.blockpass.org/pricing/', checked: '2026-12-07'}
+  pricing_level: {value: 4, note: 'Envoy USD 375 a month flat on a 12-month plan, 6-month minimum option, no per-message fee, sold without a KYC plan (was 2, unpriced)', url: 'https://www.blockpass.org/crypto-travel-hub/travel-rule-solution/', checked: '2026-12-16'}
   checked: '2026-12-01'
   discovery: {value: yes, pts: 1, note: 'TRISA GDS and Daybreak directories, manual entry', url: 'https://help.blockpass.org/hc/en-us/articles/45897192220049-Blockpass-Envoy-Travel-Rule-Solution-Guide'}
   vasp_dd: {value: no}
@@ -177,7 +177,7 @@ ospree:
   shw_detection: {value: declared, pts: 0.5, note: 'Ospree records self-hosting as the customer''s declaration about the wallet', url: 'https://www.ospree.io/docs/learn/self-hosted-wallet', checked: '2026-12-07'}
   country_rules: {value: yes, pts: 1, note: 're-check 2026-12-01: rule TransferThresholdByCountry with a default threshold per country and dashboard overrides', url: 'https://www.ospree.io/docs/developers/rule-engine'}
   missing_data_actions: {value: no, note: 're-check 2026-12-01: the rule engine documents only the country threshold rule (breach and a webhook); accept or reject is manual; no rule for missing data', url: 'https://www.ospree.io/docs/developers/rule-engine'}
-  audit_export: {value: no, note: 'user activity auditable; report export not described', url: 'https://www.ospree.io/blog/ospree-security-features'}
+  audit_export: {value: yes, pts: 1, note: 'plans page lists compliance activity reports and CSV and JSON export on every tier', url: 'https://www.ospree.io/plans', checked: '2026-12-16'}
   e2e_or_no_transit: {value: no, url: 'https://www.ospree.io/blog/ospree-security-features'}
   data_location_choice: {value: no, url: 'https://www.ospree.io/blog/ospree-security-features'}
   dpa_public: {value: gdpr_statement, pts: 0.5, url: 'https://www.ospree.io/legal/privacy'}
@@ -185,6 +185,8 @@ ospree:
   sandbox: {value: on_request, pts: 0.5, note: 'sandbox environment in the record; no docs page'}
   chains_listed: {value: api_only, note: 'tokens listed through an API endpoint'}
   security_page: {value: yes, pts: 1, url: 'https://www.ospree.io/blog/ospree-security-features'}
+  critical_response_hours: {value: 4, pts: 1, note: 'SLA of 25 Sep 2026: critical response 4 hours, 24/7 with paid Priority Support', url: 'https://www.ospree.io/legal/service-level-agreement', checked: '2026-12-16'}
+  uptime_sla: {value: '99.9%', url: 'https://www.ospree.io/legal/service-level-agreement', checked: '2026-12-16'}
 
 width:
   pricing_level: {value: 2, note: 'Travel Rule prices only (owner, 2026-12-07): Growth and Pro plans cover KYC, KYB and screening; the pricing page never mentions Travel Rule and the Travel Rule page has a demo button only (was 3)', url: 'https://www.width.com/pricing', checked: '2026-12-07'}
@@ -220,12 +222,13 @@ codevasp:
   api_docs_public: {value: yes, pts: 1, url: 'https://docs-en.codevasp.com/'}
   sandbox: {value: after_approval, pts: 0.5}
   security_page: {value: partial, note: 'security section on the homepage, no page'}
+  chains_listed: {value: yes, pts: 0.5, note: 'seven networks listed for wallet proofs', url: 'https://docs.codevasp.com/en/docs/unhosted-wallet/api-reference/01-Unhosted-Wallet-Introduction', checked: '2026-12-16'}
 
 ledgerbrain:
   pricing_level: {value: 3, note: 'Basic to Compliance plans priced; Travel Rule on the Enterprise plan only, custom price'}
   checked: '2026-12-01'
   eligibility_note: 'no Travel Rule protocol or network named; the Travel Rule page needs a sign-in. Owner to decide whether it passes eligibility'
-  eligible: {value: false, note: 'no public page shows that it sends and receives Travel Rule messages in IVMS101 (Travel Rule 1.0 eligibility; the Travel Rule page needs a sign-in)', checked: '2026-11-25'}
+  eligible: {value: false, note: 'API docs describe TRISA and TRP transfers through Envoy (read 16 Dec 2026), no operator confirms them; owner to decide on eligibility', checked: '2026-12-16'}
   discovery: {value: yes, pts: 1, note: 'counterparty directory (record)'}
   vasp_dd: {value: yes, pts: 1, note: 'institution screening and Know Your Entity due diligence (record)'}
   audit_export: {value: yes, pts: 1, note: 'audit history and PDF audit record (record)'}

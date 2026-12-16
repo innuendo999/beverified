@@ -13,7 +13,7 @@ logo:
   background: '#FFFFFF'
   wordmark: /assets/img/wordmarks/didit.png
 tagline: Self-serve KYC, AML and fraud checks with a public per-module price list and a free plan
-score: 4.6
+score: 4.7
 methodology: v3.1
 primary_category: cheap-kyc
 categories:
@@ -27,8 +27,8 @@ categories:
 link:
   url: https://didit.me
   type: none
-last_verified: '2026-11-17'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Didit ranks first in our Cheap KYC ranking, a self-serve provider for startups that want to start free and pay a public list price per check, with iBeta Level 2 liveness. A full KYC check costs $0.33, and the Free plan gives $10 of credit a month to work-email sign-ups. The company was founded in 2023, and our console priced AML screening at $0.27, not the published $0.20.'
 what_is:
 - Didit is a self-serve KYC provider that publishes a list price for every check. In our own sandbox account we picked the result of a test session before it started, used Didit's sample passport instead of a real ID, and replayed the session with a ready-made AML scenario. The workflow editor shows the list price of every step and adds them up per finished session, $0.65 for ID, liveness, face match, AML screening and device checks; the same screen priced AML screening at $0.27, above the $0.20 on the pricing page.
@@ -279,8 +279,10 @@ capabilities:
     note: passive and active liveness
     source: 2
   injection_detection:
-    status: not_disclosed
-    note: no injection attack test found
+    status: 'yes'
+    note: virtual camera, injected frame and emulator signals, switched on by the client; no lab test of injection named
+    source: 53
+    checked: '2026-12'
   video_ident:
     status: not_disclosed
     note: nothing found on vendor pages
@@ -330,9 +332,10 @@ capabilities:
     source: 49
     checked: '2026-12-16'
   kyb_monitoring:
-    status: not_disclosed
-    note: registry monitoring listed as coming soon
-    source: 2
+    status: 'no'
+    note: registry monitoring is listed as coming soon
+    source: 54
+    checked: '2026-12'
   proof_of_address:
     status: 'yes'
     note: priced per check
@@ -377,9 +380,10 @@ capabilities:
     source: 21
     checked: '2026-11-30'
   status_page:
-    status: 'not_disclosed'
-    note: no public status page found
-    checked: '2026-11-30'
+    status: 'yes'
+    note: status.didit.me, linked from every page
+    source: 1
+    checked: '2026-12'
   risk_scoring:
     status: 'yes'
     note: workflow branches on risk score and custom rules
@@ -642,6 +646,11 @@ capabilities:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages checked on 16 Dec 2026
     checked: '2026-12-16'
+  doc_forensics:
+    status: 'yes'
+    note: detects screen captures, printed copies and replaced portraits, with thresholds the client sets
+    source: 52
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -716,19 +725,24 @@ certifications:
   source: 12
 - name: SOC 2 Type 2
   program: soc2
-  what: Report issued Jul 2026, shared on request
+  what: Security controls report by Atom Assurances, per Didit; report under NDA
   status: vendor_stated
   source: 3
+- name: FSM youth protection seal (Germany)
+  program: other
+  what: Age verification, Didit-AVS; FSM is a recognised self-regulator, not the KJM
+  status: confirmed
+  source: 51
 user_ratings:
 - platform: G2
-  rating: 4.9
-  count: 18
-  checked: '2026-11'
+  rating: 4.5
+  count: 248
+  checked: '2026-12'
   url: https://www.g2.com/products/didit-identity-verification/reviews
 - platform: Capterra
-  rating: 5.0
-  count: 8
-  checked: '2026-11'
+  rating: 4.5
+  count: 223
+  checked: '2026-12'
   url: https://www.capterra.com/p/10023817/Didit/
 use_case_verdicts: []
 budget:
@@ -773,13 +787,13 @@ score_breakdown:
   evidence: vendor
 - criterion: "Platform breadth"
   weight: 15
-  score: 4
-  note: "6 of 8 modules: identity verification, KYB, sanctions screening, monitoring, reusable ID, age checks"
+  score: 5
+  note: "7 of 8 modules: identity verification, KYB, sanctions screening, monitoring, case management, reusable ID, age checks"
   evidence: vendor
 - criterion: "Integration and time to launch"
   weight: 15
   score: 5
-  note: "public API docs, self-serve sandbox or trial, no-code or hosted flow, web, iOS and Android SDKs"
+  note: "public API docs, self-serve sandbox or trial, no-code or hosted flow, published support hours, web, iOS and Android SDKs"
   evidence: vendor
 - criterion: "Trust and track record"
   weight: 10
@@ -988,6 +1002,22 @@ sources:
   publisher: Didit
   url: https://docs.didit.me/business-verification/company-data
   accessed: '2026-12'
+- title: "FSM seal for Didit-AVS"
+  publisher: "FSM"
+  url: https://didit.me/docs/didit-fsm-prufsiegel.pdf
+  accessed: '2026-12'
+- title: "ID verification warnings"
+  publisher: "Didit"
+  url: https://docs.didit.me/core-technology/id-verification/warnings-id-verification
+  accessed: '2026-12'
+- title: "Liveness"
+  publisher: "Didit"
+  url: https://didit.me/products/liveness/
+  accessed: '2026-12'
+- title: Docs index
+  publisher: Didit
+  url: https://docs.didit.me/llms.txt
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -997,6 +1027,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: prices unchanged. G2 moved from 4.9 (18) to 4.5 (248) in a month. The Capterra figure was read through a page reader, because the page showed a bot check in the browser."
 - 'New record, first review 2026-11-17. No commercial relationship recorded; link.type none.'
 - 'iBeta Level 2 re-checked 17 Nov 2026 (owner approved the fetch): letter signed by Ryan Borgstrom, iBeta Director of Biometrics, names Didit Identity''s Didit Biometric Authentication v3.0, Apple iPhone 17 on iOS 26.1, 9 Nov 2026, 300 attacks, IAPAR 0%. Published on Didit''s site (S3 link from its blog), so confirmed under our rule; not yet on iBeta''s public list on 17 Nov 2026 (list not re-checked). Fraud defense 3.5 to 4.5.'
 - 'Spain report opened 17 Nov 2026 (tesoro.es, Feb 2026): sandbox test under Ley 7/2020, supervised by CNMV, SEPBLAC took part, tests 1 Nov 2024 to 9 Jul 2025, 50 users plus attack tests (printed documents, deepfakes, masks). The claim that NFC plus liveness is as safe as in-person identification is Didit''s own, quoted in the report as the promoter''s view; the supervisors'' conclusions do not say it. Do not state it as a regulator finding. Fact added as a sandbox test only.'
@@ -1133,129 +1164,6 @@ liveness:
     source: 2
     checked: '2026-12'
 category_scores:
-# eKYC score: generated by scripts/rescore-ekyc.mjs, do not edit
-  e-kyc:
-    score: 4.1
-    grade: Great
-    methodology: ekyc-1.0
-    scored: '2026-11-30'
-    breakdown:
-    - criterion: "Accepted routes"
-      weight: 25
-      score: 4.5
-      note: "eID (5 schemes), three or more eID schemes, NFC, QES"
-      evidence: vendor
-    - criterion: "Assurance and oversight"
-      weight: 25
-      score: 2.5
-      note: "ISO 27001 or SOC 2 Type 2 confirmed, public subprocessor list and own or named face engine"
-      evidence: independent
-    - criterion: "CDD file and lifecycle"
-      weight: 20
-      score: 5
-      note: "sanctions and PEP screening, customer risk scoring, proof of address, ongoing monitoring or re-KYC, exportable audit trail"
-      evidence: vendor
-    - criterion: "Fraud defense"
-      weight: 15
-      score: 4
-      note: "PAD Level 2 lab result"
-      evidence: independent
-    - criterion: "Integration and operations"
-      weight: 10
-      score: 5
-      note: "self-serve sandbox or trial, public API docs, web, iOS and Android SDKs, data residency or on-premises"
-      evidence: vendor
-    - criterion: "Pricing transparency"
-      weight: 5
-      score: 5
-      note: "published, trial or free tier"
-      evidence: vendor
-# end eKYC score
-# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
-  liveness-detection:
-    score: 3.4
-    grade: Good
-    methodology: liveness-1.1
-    scored: '2026-12-01'
-    unrounded: 3.375
-    evidence_share: {independent: 36, vendor: 41, base: 23}
-    rank_range: [7, 10]
-    breakdown:
-    - criterion: "Presentation attack defence"
-      weight: 25
-      score: 4.5
-      note: "iBeta Level 2 (Nov 2026)"
-      parts: {independent: 4.5, vendor: 0, base: 0}
-    - criterion: "Injection and deepfake defence"
-      weight: 25
-      score: 2.5
-      note: "Virtual camera and session integrity checks described"
-      parts: {independent: 0, vendor: 2.5, base: 0}
-    - criterion: "Genuine users"
-      weight: 20
-      score: 2.5
-      note: "Web capture"
-      parts: {independent: 0, vendor: 0.5, base: 2}
-    - criterion: "Independent assurance"
-      weight: 10
-      score: 1.5
-      note: "No trust framework certification"
-      parts: {independent: 0, vendor: 0, base: 1.5}
-    - criterion: "Biometric data and security"
-      weight: 10
-      score: 5
-      note: "Retention and deletion documented, region choice or on-premises, ISO/IEC 27001 or SOC 2 confirmed"
-      parts: {independent: 1, vendor: 2.5, base: 1.5}
-    - criterion: "Integration and reuse"
-      weight: 5
-      score: 4.5
-      note: "Public API docs, web, iOS and Android SDKs, self-serve sandbox, 1:N face search"
-      parts: {independent: 0, vendor: 3.5, base: 1}
-    - criterion: "Pricing transparency"
-      weight: 5
-      score: 5
-      note: "Liveness priced as its own item"
-      parts: {independent: 0, vendor: 5, base: 0}
-# end Liveness score
-# Age verification score: generated by scripts/rescore-age.mjs, do not edit
-  age-verification:
-    score: 2.9
-    unrounded: 2.850
-    grade: Fair
-    methodology: age-verification-1.0
-    scored: '2026-12-10'
-    breakdown:
-    - criterion: "Accepted methods and fallback"
-      weight: 20
-      score: 3.5
-      note: "2 methods (facial estimation +0.75, photo ID +0.75; capped at 3); automatic step-up (+1)"
-      evidence: vendor
-    - criterion: "Robustness against circumvention"
-      weight: 25
-      score: 3.5
-      note: "liveness in age estimation (+1), challenge age or buffer (+1.5)"
-      evidence: vendor
-    - criterion: "Independent assurance"
-      weight: 25
-      score: 1
-      note: "none found"
-      evidence: mixed
-    - criterion: "Privacy and data minimisation"
-      weight: 15
-      score: 2.5
-      note: "deletion or retention stated (+1), ISO/IEC 27001 or SOC 2 confirmed (+0.5)"
-      evidence: mixed
-    - criterion: "Pricing at volume"
-      weight: 5
-      score: 5
-      note: "published age price USD 0.1 per check (any)"
-      evidence: vendor
-    - criterion: "Integration, appeals and audit evidence"
-      weight: 10
-      score: 4
-      note: "sandbox or free trial (+1), no-code or hosted page (+1), web, iOS and Android SDKs (+0.5), exportable audit trail (+0.5)"
-      evidence: vendor
-# end Age verification score
 # Budget score: generated by scripts/rescore-budget.mjs, do not edit
   cheap-kyc:
     score: 4.7
@@ -1305,13 +1213,138 @@ category_scores:
       note: "every part of the check priced, AML priced, add-on fees listed"
       evidence: vendor
 # end Budget score
+# Crypto KYC score: generated by scripts/rescore-crypto.mjs, do not edit
+  crypto:
+    score: 4.6
+    unrounded: 4.625
+    grade: Excellent
+    methodology: crypto-kyc-1.0
+    scored: '2026-12-16'
+    breakdown:
+    - criterion: "Fraud defence against account abuse"
+      weight: 30
+      score: 4.5
+      note: "IDV fraud defense 4 (PAD Level 2 lab result); account abuse 5 (1:N face search (+2), device or IP linking (+1), repeat document detection (+1))"
+      evidence: mixed
+    - criterion: "Location and sanctions controls"
+      weight: 15
+      score: 5
+      note: "sanctions and PEP with re-screening (+1), IP geolocation (+1), VPN, proxy or Tor detection (+1), document, residence and IP country check (+1)"
+      evidence: vendor
+    - criterion: "Crypto modules"
+      weight: 15
+      score: 4
+      note: "wallet screening (source not named) (+0.5), wallet ownership check by an EBA para 83 method (+1), KYT (source not named) (+0.5), Travel Rule (own) (+1)"
+      evidence: vendor
+    - criterion: "Data protection"
+      weight: 10
+      score: 5
+      note: "ISO/IEC 27001 or SOC 2 confirmed (+1.5), client-set retention and deletion (+1), data region choice (+0.5), public subprocessor list (+0.5), public security or trust page (+0.5)"
+      evidence: vendor
+    - criterion: "Risk, EDD and lifecycle"
+      weight: 10
+      score: 5
+      note: "risk scoring (+1), source of funds (+1), reverification (+1), case management (+1), audit trail (+1)"
+      evidence: vendor
+    - criterion: "Pricing at volume"
+      weight: 10
+      score: 5
+      note: "$0.33 a check at 1,000 (Free (pay as you go)), $0.33 at 10,000 (Free (pay as you go))"
+      evidence: vendor
+    - criterion: "KYB for institutional clients"
+      weight: 5
+      score: 4
+      note: "registry lookup (+1), UBO discovery (+1.5), company documents (+0.5)"
+      evidence: vendor
+    - criterion: "Integration and review"
+      weight: 5
+      score: 4.5
+      note: "sandbox or free trial (+1.5), public API docs (+1), web, iOS and Android SDKs (+1)"
+      evidence: vendor
+# end Crypto KYC score
+# eKYC score: generated by scripts/rescore-ekyc.mjs, do not edit
+  e-kyc:
+    score: 4.3
+    grade: Great
+    methodology: ekyc-1.0
+    scored: '2026-12-16'
+    breakdown:
+    - criterion: "Accepted routes"
+      weight: 25
+      score: 4.5
+      note: "eID (5 schemes), three or more eID schemes, NFC, QES"
+      evidence: vendor
+    - criterion: "Assurance and oversight"
+      weight: 25
+      score: 3
+      note: "ISO 27001 or SOC 2 Type 2 confirmed, public subprocessor list and own or named face engine, public status page"
+      evidence: independent
+    - criterion: "CDD file and lifecycle"
+      weight: 20
+      score: 5
+      note: "sanctions and PEP screening, customer risk scoring, proof of address, ongoing monitoring or re-KYC, exportable audit trail"
+      evidence: vendor
+    - criterion: "Fraud defense"
+      weight: 15
+      score: 4.5
+      note: "PAD Level 2 lab result, document fraud checks"
+      evidence: independent
+    - criterion: "Integration and operations"
+      weight: 10
+      score: 5
+      note: "self-serve sandbox or trial, public API docs, web, iOS and Android SDKs, data residency or on-premises"
+      evidence: vendor
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 5
+      note: "published, trial or free tier"
+      evidence: vendor
+# end eKYC score
+# IDV score: generated by scripts/rescore-idv.mjs, do not edit
+  identity-verification:
+    score: 4.5
+    grade: Excellent
+    methodology: idv-1.0
+    scored: '2026-12-16'
+    breakdown:
+    - criterion: "Fraud defense"
+      weight: 30
+      score: 4
+      note: "PAD Level 2 lab result"
+      evidence: independent
+    - criterion: "Coverage"
+      weight: 20
+      score: 5
+      note: "220 countries and territories, NFC, document fraud checks, a route without a document"
+      evidence: vendor
+    - criterion: "Pricing and total cost"
+      weight: 15
+      score: 5
+      note: "published, trial or free tier"
+      evidence: vendor
+    - criterion: "Integration and user flow"
+      weight: 15
+      score: 5
+      note: "public API docs, web, iOS and Android SDKs, self-serve sandbox or trial, no-code or hosted flow"
+      evidence: vendor
+    - criterion: "Compliance fit"
+      weight: 15
+      score: 3.5
+      note: "ISO 27001 or SOC 2 confirmed, data residency or on-premises"
+      evidence: independent
+    - criterion: "Platform breadth"
+      weight: 5
+      score: 5
+      note: "sanctions and PEP screening, proof of address, facial age estimation, re-verification"
+      evidence: vendor
+# end IDV score
 # iGaming KYC score: generated by scripts/rescore-igaming.mjs, do not edit
   igaming-kyc:
     score: 4.5
     unrounded: 4.500
     grade: Excellent
     methodology: igaming-kyc-1.0
-    scored: '2026-12-11'
+    scored: '2026-12-16'
     breakdown:
     - criterion: "Player verification routes"
       weight: 25
@@ -1349,55 +1382,91 @@ category_scores:
       note: "ISO/IEC 27001 or SOC 2 Type 2 confirmed (+1.5), retention controls (+1), data residency choice (+0.5), public subprocessor list (+0.5)"
       evidence: mixed
 # end iGaming KYC score
-# Crypto KYC score: generated by scripts/rescore-crypto.mjs, do not edit
-  crypto:
-    score: 4.6
-    unrounded: 4.600
-    grade: Excellent
-    methodology: crypto-kyc-1.0
+# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
+  liveness-detection:
+    score: 3.4
+    grade: Good
+    methodology: liveness-1.1
+    scored: '2026-12-16'
+    unrounded: 3.400
+    evidence_share: {independent: 36, vendor: 42, base: 22}
+    rank_range: [8, 11]
+    breakdown:
+    - criterion: "Presentation attack defence"
+      weight: 25
+      score: 4.5
+      note: "iBeta Level 2 (Nov 2026)"
+      parts: {independent: 4.5, vendor: 0, base: 0}
+    - criterion: "Injection and deepfake defence"
+      weight: 25
+      score: 2.5
+      note: "Virtual camera and session integrity checks described"
+      parts: {independent: 0, vendor: 2.5, base: 0}
+    - criterion: "Genuine users"
+      weight: 20
+      score: 2.5
+      note: "Web capture"
+      parts: {independent: 0, vendor: 0.5, base: 2}
+    - criterion: "Independent assurance"
+      weight: 10
+      score: 1.5
+      note: "No trust framework certification"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Biometric data and security"
+      weight: 10
+      score: 5
+      note: "Retention and deletion documented, region choice or on-premises, ISO/IEC 27001 or SOC 2 confirmed"
+      parts: {independent: 1, vendor: 2.5, base: 1.5}
+    - criterion: "Integration and reuse"
+      weight: 5
+      score: 5
+      note: "Public API docs, web, iOS and Android SDKs, self-serve sandbox, re-verification, 1:N face search"
+      parts: {independent: 0, vendor: 4, base: 1}
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 5
+      note: "Liveness priced as its own item"
+      parts: {independent: 0, vendor: 5, base: 0}
+# end Liveness score
+# Age verification score: generated by scripts/rescore-age.mjs, do not edit
+  age-verification:
+    score: 3.2
+    unrounded: 3.225
+    grade: Good
+    methodology: age-verification-1.0
     scored: '2026-12-16'
     breakdown:
-    - criterion: "Fraud defence against account abuse"
-      weight: 30
-      score: 4.5
-      note: "IDV fraud defense 4 (PAD Level 2 lab result); account abuse 5 (1:N face search (+2), device or IP linking (+1), repeat document detection (+1))"
-      evidence: mixed
-    - criterion: "Location and sanctions controls"
-      weight: 15
-      score: 5
-      note: "sanctions and PEP with re-screening (+1), IP geolocation (+1), VPN, proxy or Tor detection (+1), document, residence and IP country check (+1)"
-      evidence: vendor
-    - criterion: "Crypto modules"
-      weight: 15
-      score: 4
-      note: "wallet screening (source not named) (+0.5), wallet ownership check by an EBA para 83 method (+1), KYT (source not named) (+0.5), Travel Rule (own) (+1)"
-      evidence: vendor
-    - criterion: "Data protection"
-      weight: 10
-      score: 5
-      note: "ISO/IEC 27001 or SOC 2 confirmed (+1.5), client-set retention and deletion (+1), data region choice (+0.5), public subprocessor list (+0.5), public security or trust page (+0.5)"
-      evidence: vendor
-    - criterion: "Risk, EDD and lifecycle"
-      weight: 10
-      score: 5
-      note: "risk scoring (+1), source of funds (+1), reverification (+1), case management (+1), audit trail (+1)"
-      evidence: vendor
-    - criterion: "Pricing at volume"
-      weight: 10
-      score: 5
-      note: "$0.33 a check at 1,000 (Free (pay as you go)), $0.33 at 10,000 (Free (pay as you go))"
-      evidence: vendor
-    - criterion: "KYB for institutional clients"
-      weight: 5
+    - criterion: "Accepted methods and fallback"
+      weight: 20
       score: 3.5
-      note: "registry lookup (+1), UBO discovery (+1.5)"
+      note: "2 methods (facial estimation +0.75, photo ID +0.75; capped at 3); automatic step-up (+1)"
       evidence: vendor
-    - criterion: "Integration and review"
+    - criterion: "Robustness against circumvention"
+      weight: 25
+      score: 5
+      note: "liveness in age estimation (+1), injection or virtual camera detection (+1), challenge age or buffer (+1.5), document forensics (+0.5)"
+      evidence: vendor
+    - criterion: "Independent assurance"
+      weight: 25
+      score: 1
+      note: "none found"
+      evidence: mixed
+    - criterion: "Privacy and data minimisation"
+      weight: 15
+      score: 2.5
+      note: "deletion or retention stated (+1), ISO/IEC 27001 or SOC 2 confirmed (+0.5)"
+      evidence: mixed
+    - criterion: "Pricing at volume"
       weight: 5
-      score: 4.5
-      note: "sandbox or free trial (+1.5), public API docs (+1), web, iOS and Android SDKs (+1)"
+      score: 5
+      note: "published age price USD 0.1 per check (any)"
       evidence: vendor
-# end Crypto KYC score
+    - criterion: "Integration, appeals and audit evidence"
+      weight: 10
+      score: 4
+      note: "sandbox or free trial (+1), no-code or hosted page (+1), web, iOS and Android SDKs (+0.5), exportable audit trail (+0.5)"
+      evidence: vendor
+# end Age verification score
 # KYB score: generated by scripts/rescore-kyb.mjs, do not edit
   kyb:
     score: 3.9

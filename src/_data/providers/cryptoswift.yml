@@ -20,11 +20,11 @@ categories:
 link:
   url: https://cryptoswift.eu
   type: none
-last_verified: '2026-10-30'
-updated: '2026-12-07'   # last content edit; last_verified = last fact re-check
-verdict: 'CryptoSwift is our top Travel Rule pick, a hosted Travel Rule API for EU crypto firms that want prices on the website and its own STRIP network, with a confirmed link to CODE. Plans start at €600 a month on annual billing, with no setup fee. We found no TRUST or TRISA link, no counterparty is live on its TRP support yet, and the company was registered in 2023.'
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+verdict: "CryptoSwift is our top Travel Rule pick, a hosted Travel Rule API for EU crypto firms that want prices on the website and its own STRIP network, with a confirmed link to CODE. Receiving is free; plans that send start at €600 a month on annual billing. We found no TRUST or TRISA link, no counterparty is live on its TRP support yet, and the company was registered in 2023."
 what_is:
-- CryptoSwift is a hosted Travel Rule platform. A VASP sends transaction and originator and beneficiary data to one REST API, and CryptoSwift delivers it to the counterparty VASP, returns the delivery status and a risk result, and applies the customer's own rules to proceed, wait for more information, send the transfer to manual review or block it. Messages travel over STRIP, CryptoSwift's own open-source JSON messaging standard. Around the messaging sit a client dashboard, a rule engine, a Travel Rule risk score, a VASP directory with counterparty profiles, and wallet screening through KYT providers the customer already uses. An on-premises add-on called Outpost keeps personal data in the customer's own database while the cloud platform handles routing. Its network page counts 254 connected VASPs, meaning VASPs that already receive messages through CryptoSwift, some of them receive-only, and 115 verified members that have claimed their account. The homepage also claims 2,500+ reachable VASPs and 85+ jurisdictions. We could not check any of these figures.
+- CryptoSwift is a hosted Travel Rule platform. A VASP sends transaction and originator and beneficiary data to one REST API, and CryptoSwift delivers it to the counterparty VASP, returns the delivery status and a risk result, and applies the customer's own rules to proceed, wait for more information, send the transfer to manual review or block it. Messages travel over STRIP, CryptoSwift's own open-source JSON messaging standard. Around the messaging sit a client dashboard, a rule engine, a Travel Rule risk score, a VASP directory with counterparty profiles, and wallet screening through KYT providers the customer already uses. An on-premises add-on called Outpost keeps personal data in the customer's own database while the cloud platform handles routing. Its network page counts 302 connected VASPs, meaning VASPs that already receive messages through CryptoSwift, some of them receive-only, and 115 verified members that have claimed their account. The homepage also claims 2,500+ reachable VASPs and 85+ jurisdictions. We could not check any of these figures.
 - 'Before you buy, check how far CryptoSwift reaches outside its own network. CODE, the Korean Travel Rule network, lists CryptoSwift on its homepage among the networks it connects to. Ospree''s developer docs describe CryptoSwift as a route for Ospree customers, and on 17 November 2026 the two companies announced two-way message exchange. CryptoSwift says it has received transfers from the Notabene network since September 2025, and told us in November 2026 that the link works in one direction only: its customers cannot send to Notabene. Its network page says it handles TRP behind the scenes. CryptoSwift told us it has built TRP support but no counterparty is live on it yet, and OpenVASP''s TRP page does not list CryptoSwift. We found no TRUST or TRISA link. A counterparty outside the network can still get the data: CryptoSwift''s docs say you give the VASP''s name, email or other contact details and it delivers the message.'
 - The company is CryptoSwift OÜ of Tartu, Estonia (registry code 16668875). It says it was founded in 2022; the Estonian register shows the company registered on 3 February 2023. Indrek Ulst is CEO and founder and Uve Poom is COO and co-founder. In July 2025 it raised a €510,000 pre-seed round from Tenity, Startup Wise Guys, DEPO Ventures and angel investors. Blockpass, Global Ledger and Lexters have announced partnerships with it. Named customers include Januar, a Danish payment institution with a MiCA licence, Striga (now part of Lightspark), Change, CryptoVoucher and Instacoins.
 features:
@@ -36,7 +36,7 @@ features:
 - Free sandbox with separate credentials, a developer portal with interactive demos, and Outpost on the Enterprise plan for keeping personal data on your own premises.
 - A Partner API for compliance platforms that resell CryptoSwift under their own brand, and for Travel Rule networks that want to exchange messages with CryptoSwift customers.
 pricing:
-  summary: 'CryptoSwift publishes two of its three plans. Essentials costs €600 a month and Professional €1,200 a month, both billed annually and paid upfront, so the minimum is €7,200 or €14,400 a year. Quarterly billing costs €750 or €1,500 a month. Plans are sized in monthly credits (2,000, 6,000 and 20,000+). The developer docs price each action in credits: one for an outgoing Travel Rule transfer, a detected incoming transfer, a wallet check or a self-hosted wallet verification, two for a wallet verification with a risk score and five for an AML screening. KYT checks are quoted. CryptoSwift told us on 18 November 2026 that use above the allowance is billed, at the monthly fee divided by the number of included transactions per extra credit; its pricing page and docs do not say this yet. Enterprise is quoted. There is no setup fee and the integration sandbox is free.'
+  summary: "CryptoSwift publishes its plans. A free plan receives Travel Rule messages in production; sending is paid. Essentials costs €600 a month and Professional €1,200 a month, both billed annually and paid upfront, so the minimum is €7,200 or €14,400 a year. Quarterly billing costs €750 or €1,500 a month. Plans are sized in monthly credits (2,000, 6,000 and 20,000+). The developer docs price each action in credits: one for an outgoing Travel Rule transfer, a detected incoming transfer, a wallet check or a self-hosted wallet verification, two for a wallet verification with a risk score and five for an AML screening. Versions with full KYT reports cost €1,200 and €2,000 a month on annual billing. CryptoSwift told us on 18 November 2026 that use above the allowance is billed, at the monthly fee divided by the number of included transactions per extra credit; its pricing page and docs do not say this yet. Enterprise is quoted. There is no setup fee and the integration sandbox is free."
   plans:
   - tier: Essentials
     price: €600 / month, billed annually
@@ -64,34 +64,49 @@ pricing:
     value: €600 / month on annual billing paid upfront (minimum €7,200 a year); €750 / month on quarterly billing; 2,000 monthly credits
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: 2026-12
   - label: Professional
     value: €1,200 / month on annual billing paid upfront (minimum €14,400 a year); €1,500 / month on quarterly billing; 6,000 monthly credits
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: 2026-12
   - label: Enterprise
     value: Custom; 20,000+ monthly credits
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: 2026-12
   - label: Setup fee and sandbox
     value: No setup fee; free integration and testing sandbox
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: 2026-12
   - label: What a credit buys
     value: 1 credit per outgoing Travel Rule transfer, detected incoming transfer, Know Your Wallet check or self-hosted wallet verification; 2 for a wallet verification with risk score; 5 for an AML screening; KYT checks quoted; overage is not described in the docs
     kind: official
     source: 32
-    verified: '2026-11'
+    verified: 2026-11
+  - label: Free
+    value: €0; receive Travel Rule messages in production and test in the sandbox; sending is paid
+    kind: official
+    source: 2
+    verified: 2026-12
+  - label: Essentials with full KYT reports
+    value: €1,200 / month on annual billing, €1,500 on quarterly; 3,000 monthly credits
+    kind: official
+    source: 2
+    verified: 2026-12
+  - label: Professional with full KYT reports
+    value: €2,000 / month on annual billing, €2,250 on quarterly; 9,000 monthly credits
+    kind: official
+    source: 2
+    verified: 2026-12
 facts:
 - label: From
   value: €600 / month, billed annually (minimum €7,200 a year)
   source: 2
   evidence: vendor
 - label: Plans
-  value: Essentials, Professional, Enterprise
+  value: Free (receive only), Essentials, Professional, Enterprise
   source: 2
   evidence: vendor
 - label: Legal entity
@@ -115,20 +130,20 @@ facts:
   source: 16
   evidence: independent
 - label: Deployment
-  value: Hosted on Google Cloud; Outpost keeps personal data on your premises (Enterprise)
-  source: 4
+  value: Hosted on Google Cloud in the EU; Outpost keeps personal data and wallet evidence on your premises (Enterprise)
+  source: 37
   evidence: vendor
 - label: Networks and protocols
   value: Own STRIP network; listed by CODE as a connected network; two-way exchange with Ospree announced 17 Nov 2026, which Ospree's docs list as not yet available (7 Dec 2026); incoming-only Notabene transfers; TRP support built with no live counterparty yet, per CryptoSwift; no TRUST or TRISA link found
   source: 7
   evidence: independent
 - label: Network size
-  value: 254 connected VASPs and 115 verified members (network page); 2,500+ reachable VASPs and 85+ jurisdictions (homepage); vendor-stated
+  value: 302 connected VASPs and 117 verified members (network page, 16 Dec 2026); 2,500+ reachable VASPs and 85+ jurisdictions (homepage); vendor-stated
   source: 29
   evidence: vendor
 - label: Self-hosted wallet checks
-  value: Signature, micro-transfer (Satoshi test), photo or video proof, self-declaration
-  source: 5
+  value: Signature (also over XMTP and for smart contract wallets), micro-transfer (Satoshi test), photo or video proof, self-declaration
+  source: 37
   evidence: vendor
 - label: AML check providers
   value: Scorechain, AMLBot and Lukka, connected with your own key; seen in the sandbox settings, 27 Nov 2026
@@ -153,7 +168,7 @@ pros:
 cons:
 - No TRUST or TRISA link found, and no counterparty is live on its TRP support yet; reach beyond STRIP rests on CODE and incoming-only Notabene transfers
 - No SOC 2 report, and no support response times are published for any plan
-- A young, small company (registered 2023, €510,000 pre-seed), and KYT checks are priced only on request
+- A young, small company, registered in 2023 with a €510,000 pre-seed round
 alternatives:
 - slug: 21analytics
   name: 21 Analytics
@@ -185,9 +200,9 @@ user_reviews:
   - Larger firms that must keep customer data on their own premises need the Enterprise plan, which is the only one with Outpost.
 faq:
 - q: How much does CryptoSwift cost?
-  a: Essentials costs €600 a month and Professional €1,200 a month, billed annually and paid upfront, so the yearly minimum is €7,200 or €14,400. Quarterly billing costs €750 or €1,500 a month. Enterprise is quoted. Plans include 2,000, 6,000 or 20,000+ monthly credits. An outgoing transfer, a detected incoming transfer or a wallet verification uses one credit and an AML screening uses five. KYT checks are quoted. CryptoSwift told us that use above the allowance is billed, each extra credit at the monthly fee divided by the number of included transactions. Get that in your contract, since the pricing page does not state it.
+  a: Receiving Travel Rule messages is free. Essentials costs €600 a month and Professional €1,200 a month, billed annually and paid upfront, so the yearly minimum is €7,200 or €14,400. Quarterly billing costs €750 or €1,500 a month. Enterprise is quoted. Plans include 2,000, 6,000 or 20,000+ monthly credits. An outgoing transfer, a detected incoming transfer or a wallet verification uses one credit and an AML screening uses five. Versions with full KYT reports cost €1,200 and €2,000 a month on annual billing. CryptoSwift told us that use above the allowance is billed, each extra credit at the monthly fee divided by the number of included transactions. Get that in your contract, since the pricing page does not state it.
 - q: Which Travel Rule networks can CryptoSwift reach?
-  a: CryptoSwift reaches its own STRIP network, which it says has 254 connected VASPs. CODE lists CryptoSwift on its homepage as a connected network, and CryptoSwift and Ospree announced two-way exchange in November 2026, though Ospree's docs listed that route as not yet available on 7 Dec 2026. CryptoSwift can receive transfers from the Notabene network but cannot send to it. It told us it has built TRP support but no counterparty is live on it yet, and OpenVASP does not list it. We found no connection to TRUST, TRISA, GTR or VerifyVASP. For a VASP outside the network, you give its contact details and CryptoSwift sends the data there. Check your main counterparties before you commit.
+  a: CryptoSwift reaches its own STRIP network, which it says has 302 connected VASPs. CODE lists CryptoSwift on its homepage as a connected network, and CryptoSwift and Ospree announced two-way exchange in November 2026, though Ospree's docs listed that route as not yet available on 7 Dec 2026. CryptoSwift can receive transfers from the Notabene network but cannot send to it. It told us it has built TRP support but no counterparty is live on it yet, and OpenVASP does not list it. We found no connection to TRUST, TRISA, GTR or VerifyVASP. For a VASP outside the network, you give its contact details and CryptoSwift sends the data there. Check your main counterparties before you commit.
 - q: What is STRIP?
   a: STRIP is CryptoSwift's own open-source, JSON-based standard for exchanging Travel Rule data. Its repository is public on GitLab. Other networks, such as CODE, reach CryptoSwift customers through their own integrations with CryptoSwift.
 - q: How does CryptoSwift verify self-hosted wallets?
@@ -219,8 +234,8 @@ certifications:
 user_ratings:
 - platform: G2
   rating: 4.9
-  count: 5
-  checked: '2026-11'
+  count: 6
+  checked: '2026-12'
   url: https://www.g2.com/sellers/cryptoswift
 use_case_verdicts: []
 score_breakdown:
@@ -263,7 +278,7 @@ sources:
 - title: Pricing
   publisher: CryptoSwift
   url: https://cryptoswift.eu/pricing/
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: About
   publisher: CryptoSwift
   url: https://cryptoswift.eu/about/
@@ -371,7 +386,7 @@ sources:
 - title: CryptoSwift Network
   publisher: CryptoSwift
   url: https://cryptoswift.network/
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: CryptoSwift and Ospree announce network interoperability
   publisher: CryptoSwift
   url: https://cryptoswift.eu/cryptoswift-and-ospree-announce-network-interoperability/
@@ -401,6 +416,10 @@ sources:
   publisher: CryptoSwift
   url: https://dashboard-dev.cryptoswift.eu/
   accessed: '2026-11-27'
+- title: "Product updates"
+  publisher: "CryptoSwift"
+  url: https://cryptoswift.eu/crpytoswift-product-updates/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -411,6 +430,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: ISO certificate still on Accurate Global's register. The network page names TRP and TAP without a live counterparty, so both stay pending. Enterprise lists 24/7 SLA-backed support without published terms."
 - 'Record decisions: link.type none (suggested by 21 Analytics, a partner ranked in Travel Rule; no commercial relationship with CryptoSwift recorded, and the suggestion has no influence on the score). Categories travel-rule only: CryptoSwift integrates third-party KYT and its selfie step is a liveness check without ID matching, so it is not a crypto KYC provider. Logo: wordmark supplied by the editor on 30 Oct 2026 (CryptoSwift logo with white text); text recoloured to the site ink colour (#14141A) for the light background, icon colour unchanged. Wikidata id not found; kg_mid unknown.'
 - 'Networks: CODE homepage (codevasp.com/en, Oct 2026) lists CryptoSwift under "Interoperability" with CodeVASP, VerifyVASP, GTR, Sumsub, Sygna and Notabene, shows its logo, and carries a news item dated 23 Dec 2025 that CryptoSwift integrates with CodeVASP. Notabene: CryptoSwift product update of 10 Sep 2025 says incoming transactions from the Notabene network can be received after registering a webhook in a free Notabene account; no outgoing route to Notabene stated. Ospree docs (undated) describe CryptoSwift as an interoperability route for Ospree customers, no direct CryptoSwift integration needed. CryptoSwift FAQ text, as quoted on its product and partners pages, describes TRP, TRUST, TRISA, Sygna Bridge and VerifyVASP as protocols on the market but does not say CryptoSwift supports them. The ecosystem page (cryptoswift.eu/ecosystem/ redirects to cryptoswift.network) could not be opened: the fetch tool refused it and the browser pane blocks the domain. Re-check it when possible; it may list more networks.'
 - 'Network size, vendor figures differ by date: homepage 250+ connected and 2,500+ reachable VASPs, 85+ jurisdictions (Oct 2026); GetApp listing 2,000+ identified VASPs/CASPs; guide of Jan 2025 over 1,000 identified VASPs. Record uses the homepage figures, labelled vendor-stated.'
@@ -449,7 +469,7 @@ networks:
   source: 7
 - name: Ospree
   status: pending
-  note: Two-way exchange announced 17 Nov 2026; Ospree's docs say the CryptoSwift route is not yet available in Sandbox or Production (checked 7 Dec 2026)
+  note: Two-way exchange announced 17 Nov 2026; Ospree's docs say the CryptoSwift route is not yet available in Sandbox or Production (checked 16 Dec 2026)
   evidence: independent
   source: 8
 - name: Notabene
@@ -551,18 +571,22 @@ changes:
   text: 'ISO/IEC 27001:2022 certificate confirmed in the certification body''s register. TRP status, the one-way Notabene link and billing above the credit allowance updated from CryptoSwift''s answers.'
 - date: '2026-11-17'
   text: 'Networks, pricing and user ratings updated: Ospree route, TRP claim, delivery to VASPs outside the network, network figures, credit costs from the developer docs and G2 ratings.'
-# Travel Rule score: generated by scripts/rescore-travel-rule.mjs, do not edit
+product_history:
+- date: '2026-12-16'
+  text: Free plan that receives Travel Rule messages in production, and priced plans with KYT reports, seen on the pricing page.
+  source: 2
 category_scores:
+# Travel Rule score: generated by scripts/rescore-travel-rule.mjs, do not edit
   travel-rule:
-    score: 4.0
-    unrounded: 4.05
-    grade: Great
+    score: 3.8
+    unrounded: 3.82
+    grade: Very Good
     methodology: travel-rule-1.0
-    scored: '2026-12-07'
+    scored: '2026-12-16'
     breakdown:
     - criterion: "Counterparty reach"
       weight: 30
-      score: 4
+      score: 3.25
       note: "STRIP 0.5 (own network, public list); CODE 1 (confirmed); Ospree 0 (not available yet, per the provider's own docs or the other side); Notabene 0.25 (inbound only); Email 0.5 (no-tool fallback)"
     - criterion: "Counterparty identification and due diligence"
       weight: 15
@@ -591,5 +615,5 @@ category_scores:
     - criterion: "Pricing transparency"
       weight: 10
       score: 4
-      note: "Essentials EUR 600 and Professional EUR 1,200 a month with a minimum annual fee; the page says no setup fee, none found in the terms or FAQ"
+      note: "free receive-only plan; Essentials EUR 600 and Professional EUR 1,200 a month with a minimum annual fee; KYT versions priced"
 # end Travel Rule score

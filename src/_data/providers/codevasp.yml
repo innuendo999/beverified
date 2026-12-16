@@ -22,8 +22,8 @@ categories:
 link:
   url: https://www.codevasp.com
   type: none
-last_verified: '2026-11-24'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'CODE is a Travel Rule network for exchanges and custodians that trade with South Korean VASPs, set up in 2021 by Bithumb, Coinone and Korbit. Its Travel Rule price is not published; LEI issuance through CODE is free. It names no TRUST, TRISA or TRP route, and its ownership has shifted with its exchange shareholders.'
 what_is:
 - 'CODE (Connect Digital Exchanges), also sold as CodeVASP, is a Travel Rule network for virtual asset service providers. A VASP connects its backend to the CodeVASP gateway, looks up the receiving VASP from a list, a wallet address or a transaction ID, fetches that VASP''s public key, and sends the originator and beneficiary data encrypted end to end before or after the transfer. CODE says it stores no personal data. It vets each VASP before connecting it, using the GDF due diligence questionnaire, and offers free LEI issuance and signature checks for self-hosted wallets. Its developer docs and a sandbox are public.'
@@ -32,7 +32,7 @@ features:
 - VASP lookup by list, by wallet address and by transaction ID, so a receiving VASP can ask who sent a deposit.
 - Originator and beneficiary data encrypted end to end with the counterparty's public key; CODE says it stores no personal data.
 - Pre-transaction and post-transaction Travel Rule flows.
-- Links to other networks documented by CODE: VerifyVASP (domestic Korean transfers only), GTR and Sygna; Sumsub uses CODE as a bridge.
+- "Links to other networks documented by CODE: VerifyVASP (domestic Korean transfers only), GTR and Sygna; Sumsub uses CODE as a bridge."
 - Due diligence on each VASP before connection, based on the GDF virtual asset due diligence questionnaire.
 - Self-hosted wallet ownership checks with a blockchain signature.
 - Free LEI issuance for members, a status dashboard, public developer docs and a sandbox.
@@ -96,7 +96,7 @@ facts:
   source: 1
   evidence: vendor
 - label: Network
-  value: Own network; links to VerifyVASP (Korean domestic transfers only), GTR and Sygna documented by CODE; Sumsub uses CODE as a bridge; Notabene and CryptoSwift named on CODE's homepage only; no TRUST, TRISA or TRP route
+  value: Own network; links to VerifyVASP (Korean domestic transfers only), GTR and Sygna documented by CODE; Sumsub uses CODE as a bridge; CryptoSwift listed by both sides; Notabene named on CODE's homepage only; no TRUST, TRISA or TRP route
   source: 4
   evidence: vendor
 - label: VASP directory
@@ -104,8 +104,8 @@ facts:
   source: 6
   evidence: vendor
 - label: Self-hosted wallet checks
-  value: Ownership proof by blockchain signature
-  source: 3
+  value: Signature proof through a widget on seven networks (Ethereum, Arbitrum, Base, Kaia, Polygon, Solana, BNB Smart Chain); no Bitcoin listed
+  source: 17
   evidence: vendor
 - label: API and docs
   value: Public developer docs; portal credentials after registration is approved
@@ -117,6 +117,10 @@ facts:
   evidence: vendor
 - label: Certifications
   value: ISO/IEC 27001 and ISO 37301 (vendor-stated; no certificate published)
+  source: 1
+  evidence: vendor
+- label: Leadership
+  value: Hwang Daejin (CEO)
   source: 1
   evidence: vendor
 pros:
@@ -161,11 +165,11 @@ faq:
 - q: Who owns CODE?
   a: CODE was set up in September 2021 with a KRW 900 million joint investment by Bithumb, Coinone and Korbit, a third each. Bithumb sold its stake to Bithumb Holdings in July 2025, and Korbit's operator was renamed Digital X after joining Mirae Asset in 2026. CODE does not publish its current shareholders.
 - q: Which networks does CODE connect to?
-  a: CODE runs its own network and documents links to VerifyVASP, GTR and Sygna. Its docs say VerifyVASP members can only be reached for transfers within South Korea. Sumsub's docs say Sumsub uses CODE as a bridge. CODE's homepage also names Notabene and CryptoSwift, but we found no confirmation from them. It names no TRUST, TRISA or TRP route.
+  a: CODE runs its own network and documents links to VerifyVASP, GTR and Sygna. Its docs say VerifyVASP members can only be reached for transfers within South Korea. Sumsub's docs say Sumsub uses CODE as a bridge. CryptoSwift also lists CODE as a partner. CODE's homepage names Notabene too, but we found no confirmation from it. It names no TRUST, TRISA or TRP route.
 - q: How many VASPs use CODE?
   a: CODE's homepage says it connects 350+ VASPs in 60 jurisdictions. In May 2024 it said it served 83 entities in 35+ countries. Its alliance page lists members such as Bithumb, Coinone, Digital X, Crypto.com Korea, Bybit, Bitget and BingX.
 - q: How does CODE handle self-hosted wallets?
-  a: CODE offers unhosted wallet verification, in which the user proves ownership of the wallet with a blockchain signature. It does not publish which chains or wallets this works with.
+  a: 'CODE offers unhosted wallet verification, in which the user proves ownership of the wallet with a blockchain signature. Its docs list seven networks: Ethereum, Arbitrum, Base, Kaia, Polygon, Solana and BNB Smart Chain. Bitcoin is not on the list.'
 - q: What is the best alternative to CODE?
   a: VerifyVASP if your counterparties are mainly Upbit, other VerifyVASP members or Japanese VASPs on Sygna Bridge. Notabene for a hosted network with more reach outside Asia. 21 Analytics if many transfers go to TRUST members or you want to run the software yourself.
 segments: []
@@ -297,6 +301,14 @@ sources:
   url: https://sumsub.com/newsroom/sumsub-joins-industry-initiative-otl-to-establish-open-standards-for-on-chain-identity-and-compliance
   accessed: '2026-11'
   type: counterparty
+- title: "Unhosted wallet API introduction"
+  publisher: "CODE"
+  url: https://docs.codevasp.com/en/docs/unhosted-wallet/api-reference/01-Unhosted-Wallet-Introduction
+  accessed: '2026-12'
+- title: "CryptoSwift network"
+  publisher: "CryptoSwift"
+  url: https://cryptoswift.network/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -307,6 +319,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: the footer shows ISO 27001 and KCI marks with no number or certificate."
 - 'link.type none: no commercial relationship with CODE is recorded. Suggested by the owner (13 Nov 2026).'
 - 'Score: v3.0 Travel Rule rubric, sub-scores proposed by Claude from the evidence below; owner sets the final score (content plan rule). Weighted 3.4.'
 - 'Networks: CODE docs name VerifyVASP, GTR and Sygna and say VerifyVASP integration covers domestic Korean transactions only. Sumsub docs describe CODE as "a proprietary data exchange protocol" that Sumsub uses as a bridge (counterparty confirmation). Sumsub''s Oct 2026 release counts GTR, CODE and Sygna in its orchestration layer. CODE homepage also names Notabene and CryptoSwift; no confirmation from either found. GTR link from CODE''s own Medium post only.'
@@ -359,28 +372,28 @@ networks:
   evidence: vendor
   source: 1
 - name: CryptoSwift
-  status: claimed
-  note: Named on CODE's homepage; no CryptoSwift confirmation found
-  evidence: vendor
-  source: 1
+  status: live
+  note: Named on CODE's homepage, and CryptoSwift's network page lists CODE as a partner
+  evidence: independent
+  source: 18
 - name: Other networks
   status: not_found
   note: No TRUST, TRISA or TRP route named (Nov 2026)
   evidence: vendor
   source: 1
-# Travel Rule score: generated by scripts/rescore-travel-rule.mjs, do not edit
 category_scores:
+# Travel Rule score: generated by scripts/rescore-travel-rule.mjs, do not edit
   travel-rule:
     score: 3.6
-    unrounded: 3.55
+    unrounded: 3.61
     grade: Very Good
     methodology: travel-rule-1.0
-    scored: '2026-12-07'
+    scored: '2026-12-16'
     breakdown:
     - criterion: "Counterparty reach"
       weight: 30
       score: 5
-      note: "Own network 0.5 (own network, public list); Sumsub 1 (confirmed); GTR 0.5 (provider-stated); VerifyVASP 0.5 (provider-stated); Sygna Bridge 0.5 (provider-stated); Notabene 0 (provider-stated, over the 1.5 cap); CryptoSwift 0 (provider-stated, over the 1.5 cap)"
+      note: "Own network 0.5 (own network, public list); Sumsub 1 (confirmed); GTR 0.5 (provider-stated); VerifyVASP 0.5 (provider-stated); Sygna Bridge 0.5 (provider-stated); Notabene 0 (provider-stated, over the 1.5 cap); CryptoSwift 1 (confirmed)"
     - criterion: "Counterparty identification and due diligence"
       weight: 15
       score: 4.43
@@ -399,8 +412,8 @@ category_scores:
       note: "e2e_or_no_transit 1.5; data_location_choice 1"
     - criterion: "Integration and support"
       weight: 10
-      score: 2.71
-      note: "api_docs_public 1; sandbox 0.5"
+      score: 3.29
+      note: "api_docs_public 1; sandbox 0.5; chains_listed 0.5"
     - criterion: "Vendor security assurance"
       weight: 5
       score: 1.67
