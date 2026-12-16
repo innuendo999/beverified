@@ -22,8 +22,8 @@ link:
   url: https://veridas.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Veridas is an identity verification provider for teams in Spain, Latin America and Europe that want in-house facial and voice biometrics, with liveness that passed iBeta ISO 30107-3 testing. Pricing is quoted. It merged into Fourthline on 3 November 2026, so product and brand changes are likely.'
 what_is:
 - Veridas is an identity-verification and biometrics company founded in 2017 and headquartered in Tajonar, near Pamplona, in Navarra, Spain, created as a joint venture between BBVA and das-Nano. It develops its own facial and voice biometric technology alongside document verification, and says it serves more than 350 clients in 25 countries across banking, insurance, telecoms and public administration. Veridas merged with Fourthline on 3 November 2026. The combined company is led by Fourthline CEO Paul Stoddart, with Eduardo Azanza as president, and the companies say existing contracts, integrations and local support continue.
@@ -282,8 +282,13 @@ capabilities:
     status: 'no'
     note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
     checked: '2026-12-11'
+  deployment:
+    status: cloud_and_on_prem
+    note: cloud or on-premises
+    source: 38
+    checked: '2026-12-16'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
     note: docs.veridas.com readable without login
@@ -357,6 +362,16 @@ certifications:
   what: Identity proofing, hybrid manual and automated (DEKRA, 2026)
   status: confirmed
   source: 13
+- name: ISO/IEC 19989-3, Level High
+  program: other
+  what: Presentation attack detection, web and mobile (CLR Labs, Dec 2026); letter not published
+  status: vendor_stated
+  source: 37
+- name: ISO/IEC 30107-3, Level C (CLR Labs)
+  program: other
+  what: Presentation attack evaluation, 5,102 attacks (Dec 2026); letter not published
+  status: vendor_stated
+  source: 37
 - name: ISO/IEC 27001
   program: iso27001
   what: Information security
@@ -422,6 +437,9 @@ score_breakdown:
   evidence: vendor
 hands_on: null
 product_history:   # dated company and product events, newest first; each from sources[]
+- date: '2026-12-16'
+  text: 'Announced ISO/IEC 19989-3 Level High certification for presentation attack detection, tested by CLR Labs.'
+  source: 37
 - date: '2026-11-03'
   text: 'Completed its merger with Fourthline. Fourthline CEO Paul Stoddart leads the combined company, with Eduardo Azanza as president.'
   source: 28
@@ -441,11 +459,11 @@ sources:
 - title: About us
   publisher: Veridas
   url: https://veridas.com/en/about-us/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Veridas homepage
   publisher: Veridas
   url: https://veridas.com/en/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Pricing
   publisher: Veridas
   url: https://veridas.com/en/pricing/
@@ -537,7 +555,7 @@ sources:
 - title: 'Injection attack detection'
   publisher: Veridas
   url: https://veridas.com/en/injection-attack-detection/
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: 'ID Wallet (Nexus)'
   publisher: Veridas
   url: https://veridas.com/en/id-wallet/
@@ -582,6 +600,14 @@ sources:
   publisher: Veridas
   url: https://veridas.com/en/aamva-check-identity-verification-trusted-data/
   accessed: '2026-12'
+- title: Veridas delivers independently certified protection against advanced presentation attacks (16 Dec 2026)
+  publisher: Veridas
+  url: https://veridas.com/en/certified-protection-against-advanced-presentation-attacks/
+  accessed: '2026-12'
+- title: Identity verification platform
+  publisher: Veridas
+  url: https://veridas.com/en/identity-verification-platform/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -592,6 +618,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: Veridas says CLR Labs ran 5,102 attacks and all were blocked. The certificate and letter are not published, so both entries are vendor-stated. Document coverage differs between pages (500 documents, 7,000+ ID types; 190+ and 200+ countries)."
 - 'Fourthline merger agreed (announced 29 Jun / 16 Jul 2026), expected to close in H2 2026 subject to regulatory approvals. No completion notice on the Fourthline newsroom (source 10) as of 22 Oct 2026. Re-check after closing; name or brand may change. Keep consistent with the fourthline record.'
 - 'das-Nano as co-founder/shareholder: confirmed only in 2020 sources (source 4 and a BBVA release of 12 Nov 2020). 2026 releases name only BBVA. A Veridas-hosted ISO 27001 certificate (Bureau Veritas, expired 17 Mar 2024) is filed as "Grupo das-Nano", but the current das-Nano stake is not confirmed.'
 - 'NIST: the Business Wire release (Apr 2023) says 4th in FRVT 1:N; the NIST FRTE 1:N page (updated Oct 2026) was opened but the ranking tables did not load in our fetch, so vendor_stated.'

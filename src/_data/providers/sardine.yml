@@ -22,8 +22,8 @@ link:
   url: https://www.sardine.ai
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Sardine is an AML and fraud platform for financial institutions and larger platforms that want fraud scoring from device and behavior signals next to monitoring, screening and case management. Pricing is quoted. It is not a document-first identity verification platform and is not built for small teams.'
 what_is:
 - Sardine is a fraud-prevention and AML compliance platform founded in 2020 and based in San Francisco, led by co-founder and CEO Soups Ranjan. It combines device intelligence and behavior-biometric fraud scoring with KYC/KYB onboarding, transaction monitoring, sanctions screening and case management. In February 2025 it said more than 300 enterprises rely on it; named customers include FIS, GoDaddy and Intuit. A May 2026 Series C extension led by National Bank of Canada took total funding to $170 million.
@@ -75,11 +75,11 @@ facts:
   source: 6
   evidence: independent
 - label: Clients
-  value: 300+ enterprises (Feb 2025)
-  source: 5
+  value: 500+ enterprises, per its homepage
+  source: 16
   evidence: vendor
 pros:
-- Pre-transaction fraud detection using device and behavior signals
+- Checks payment parties, banks and instructions against sanctions lists before funds move
 - Backed by a16z, Visa, Experian, FIS, and Google Ventures
 - Fraud prevention, onboarding and AML compliance tooling in one platform
 cons:
@@ -144,9 +144,9 @@ capabilities:
     source: 12
   transaction_monitoring:
     status: 'yes'
-    note: AML transaction monitoring rules
-    source: 16
-    checked: '2026-12-14'
+    note: 500+ pre-built rules for AML scenarios
+    source: 20
+    checked: '2026-12-16'
   case_management:
     status: 'yes'
     note: alerts, entities and decisions in one view
@@ -173,8 +173,9 @@ capabilities:
     note: 'PEP data named, no tiers or RCA stated'
   fuzzy_matching:
     status: 'yes'
-    note: 'tunable weighted matching and thresholds'
+    note: weighted matching with tunable thresholds
     source: 12
+    checked: '2026-12-16'
   alert_explanation:
     status: 'yes'
     note: 'scores and reasons shown per alert'
@@ -327,8 +328,49 @@ capabilities:
     note: EIN and TIN verification through Middesk
     source: 15
     checked: '2026-12-14'
+  secondary_identifiers:
+    status: 'yes'
+    note: name, date of birth and country weighted in each match
+    source: 12
+    checked: '2026-12-16'
+  transfer_screening:
+    status: 'yes'
+    note: payment parties, banks and instructions checked before funds move
+    source: 12
+    checked: '2026-12-16'
+  list_coverage:
+    status: 'partial'
+    lists: [ofac, eu, un]
+    note: OFAC, EU and UN named; UK list not named
+    source: 12
+    checked: '2026-12-16'
+  transliteration:
+    status: 'partial'
+    note: transliterations resolved in onboarding checks; not stated for list matching
+    source: 22
+    checked: '2026-12-16'
+  whitelisting:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-12-16'
+  data_provenance:
+    status: 'not_disclosed'
+    note: trusted global sources, supplier not named
+    checked: '2026-12-16'
+  calibration_docs:
+    status: 'not_disclosed'
+    note: tunable matching described, no public documentation
+    checked: '2026-12-16'
+  alert_reporting:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-12-16'
+  model_validation:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-12-16'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'no'
     note: 'API docs given after contact or demo'
@@ -407,11 +449,11 @@ sources:
 - title: About Sardine
   publisher: Sardine
   url: https://www.sardine.ai/about
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Sardine homepage (products and customers)
   publisher: Sardine
   url: https://www.sardine.ai
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Sardine AML compliance
   publisher: Sardine
   url: https://www.sardine.ai/aml
@@ -451,7 +493,7 @@ sources:
 - title: 'Stop False Positives w/ AI-Powered Sanctions Screening'
   publisher: 'Sardine'
   url: https://www.sardine.ai/sanctions-screening
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'Transaction Monitoring (Sardine documentation)'
   publisher: 'Sardine'
   url: https://docs.sardine.ai/guides/public/risk/transaction-monitoring/transaction-monitoring
@@ -467,7 +509,7 @@ sources:
 - title: Sardine home page
   publisher: Sardine
   url: https://www.sardine.ai/
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Rules engine
   publisher: Sardine
   url: https://www.sardine.ai/rules-engine
@@ -480,6 +522,22 @@ sources:
   publisher: Sardine
   url: https://www.sardine.ai/bank-transactions
   accessed: '2026-11'
+- title: Transaction monitoring
+  publisher: Sardine
+  url: https://www.sardine.ai/transaction-monitoring
+  accessed: '2026-12'
+- title: Risk case management
+  publisher: Sardine
+  url: https://www.sardine.ai/risk-case-management
+  accessed: '2026-12'
+- title: KYC onboarding
+  publisher: Sardine
+  url: https://www.sardine.ai/kyc-onboarding
+  accessed: '2026-12'
+- title: KYB
+  publisher: Sardine
+  url: https://www.sardine.ai/kyb
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -490,6 +548,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: homepage says 500+ leading enterprises (300+ in a February 2025 release) and names Sardine a Leader in The Forrester Wave: Financial Crime Management Solutions, Q3 2026 (vendor-stated, report not opened). No prices on /pricing. Security and docs pages not re-opened."
 - Customer count stays at the 300+ enterprises from the February 2025 release. The About page now shows an animated "Enterprise customers" counter that reads as 450+ but is split across page elements, and no dated Sardine release or news report with a newer count was found on 2026-10-22.
 - SOC 2 is vendor-stated; the security page links to a trust centre (security.sardine.ai) that lists no frameworks, report type or auditor and gates documents behind a request.
 - User review themes are not visible on G2 (4.8 from 39 reviews; the Sardine homepage shows 4.9), and no Capterra or Gartner Peer Insights listing was found. Themes stay as general statements without frequency claims.
