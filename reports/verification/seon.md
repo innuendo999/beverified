@@ -128,3 +128,7 @@ v3.1 4.6 -> 4.8; Fraud 3.8 -> 4.3 (#1); iGaming 2.8 -> 3.7 (#2); AML 4.8 (#1); A
 - SEON would raise the calibration tops of AML for Banks 1.1, so the other nine scores move down by up to 0.1.
 - Before SEON takes a first place, the same keys need the same depth of check for the next providers in that ranking (Sardine and Hawk AI; ComplyAdvantage and Sumsub).
 - Country, EU and KYC rankings sort by the v3.1 score, which for SEON is an AML-family score, not an identity one.
+
+### Ranking pages in the same PR
+
+Scores and order unchanged. Corrected facts: Fraud Prevention card (scam detection con removed), iGaming card (two cons replaced), Fraud Prevention FAQ and payment section (SEON added to the providers that describe scam detection and graduated responses).
