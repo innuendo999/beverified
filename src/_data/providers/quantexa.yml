@@ -320,44 +320,34 @@ track_record:
 certifications:
 - name: ISO/IEC 27001:2022
   program: iso27001
-  what: Information security
-  status: vendor_stated
-  source: 3
+  what: Information security (BSI IS 679528, valid to May 2027)
+  status: confirmed
+  source: 20
 - name: ISO/IEC 27017:2015
   program: other
-  what: Cloud security controls
-  status: vendor_stated
-  source: 3
-- name: ISO 22301
-  program: other
-  what: Business continuity
-  status: vendor_stated
-  source: 3
+  what: Cloud security controls (BSI, valid to May 2027)
+  status: confirmed
+  source: 21
 - name: ISO 9001:2015
   program: other
-  what: Quality management
-  status: vendor_stated
-  source: 3
-- name: SOC 2
+  what: Quality management (BSI, valid to Aug 2029)
+  status: confirmed
+  source: 22
+- name: SOC 2 Type 1
   program: soc2
-  what: Security controls audit (Type 1 reports per Trust Center updates)
+  what: Security controls report by Coalfire, 2026, on request
   status: vendor_stated
   source: 3
 - name: Cyber Essentials Plus
   program: other
-  what: UK cyber security
-  status: vendor_stated
-  source: 3
-- name: IRAP
-  program: other
-  what: Australian government security assessment
-  status: vendor_stated
-  source: 3
+  what: UK scheme for corporate networks; excludes its cloud infrastructure (valid to Dec 2027)
+  status: confirmed
+  source: 23
 - name: NHS DSPT
   program: other
-  what: UK health data security
-  status: vendor_stated
-  source: 3
+  what: UK health data security self-assessment, published by the NHS for 2025-26
+  status: confirmed
+  source: 24
 user_ratings:
 - platform: Gartner Peer Insights
   rating: 4.4
@@ -444,6 +434,26 @@ sources:
   publisher: Quantexa
   url: https://www.quantexa.com/platform/agent-gateway/
   accessed: '2026-12'
+- title: "BSI client directory: ISO/IEC 27001 certificate IS 679528"
+  publisher: "BSI"
+  url: https://www.bsigroup.com/en-GB/products-and-services/assessment-and-certification/validation-and-verification/client-directory-certificate/IS%20679528/
+  accessed: '2026-12'
+- title: "BSI client directory: ISO/IEC 27017 certificate CLOUD 786260"
+  publisher: "BSI"
+  url: https://www.bsigroup.com/en-GB/products-and-services/assessment-and-certification/validation-and-verification/client-directory-certificate/CLOUD%20786260/
+  accessed: '2026-12'
+- title: "BSI client directory: ISO 9001 certificate FS 846383"
+  publisher: "BSI"
+  url: https://www.bsigroup.com/en-GB/products-and-services/assessment-and-certification/validation-and-verification/client-directory-certificate/FS%20846383/
+  accessed: '2026-12'
+- title: "Cyber Essentials Plus certificate of Quantexa Limited"
+  publisher: "IASME, BlockMark registry"
+  url: https://registry.blockmarktech.com/certificates/08a67d5d-8048-4703-9cc8-5cf7418cf035/
+  accessed: '2026-12'
+- title: "Data Security and Protection Toolkit: Quantexa"
+  publisher: "NHS England"
+  url: https://www.dsptoolkit.nhs.uk/OrganisationSearch/J8R5G
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -454,6 +464,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Certification check 2026-12-16: BSI, IASME and NHS registers opened. ISO 22301 and IRAP removed: the trust centre itself calls the first an alignment with a 2025 attestation, and says the second is not an official IRAP assessment."
 - "Re-check 2026-12-16: country figures differ between pages (60+ countries of deployment on the entity resolution page, 62 for one customer base, 100 in the older company text). Perpetual KYC is trigger-based; no list names or update times found. No prices."
 - G2 still shows no reviews for Quantexa (source 6, checked 2026-10-22), so the old review themes attributed to G2 and Capterra could not have come from G2; praise and criticize stay removed. Gartner Peer Insights rating added (source 12). No Capterra listing was checked.
 - Certifications are vendor-stated only (Trust Center, source 3); no certification-body register was opened. The Trust Center names BSI as the ISO certification body and says certificates will be uploaded once issued; the business continuity item is an external attestation said to reflect alignment with ISO 22301, not a certificate. SOC 2 reports listed are Type 1 (2025 and 2026); no Type 2 report is listed.
