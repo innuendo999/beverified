@@ -34,6 +34,8 @@ features:
 - Fraud signals, including application fraud, identity takeover and mule detection.
 - 'GBG Trust Network: a cross-industry consortium powered by more than 1,000 brands.'
 - 110+ identity, fraud and risk modules within GBG Go, including GBG Identity Score.
+- Re-verification of a returning customer by selfie, in GBG Go since July 2026.
+- US business check of name, address and taxpayer ID, in GBG Go since August 2026.
 pricing:
   summary: Pricing for GBG's identity and fraud products is not published; GBG quotes on request, based on volume and module selection. Its Loqate address products have published pay-as-you-go credit packs from £50, excluding VAT.
   plans:
@@ -94,7 +96,7 @@ pros:
 - 'Large data network: 110+ GBG Go modules across 195+ countries and a Trust Network of 1,000+ brands'
 - Location-intelligence layer via Loqate on top of identity data
 cons:
-- Data-centric approach, less focused on no-code UX
+- Its KYB pages count registries but name no company registry or country list
 - No published pricing for identity and fraud products
 - Broad product lineup spanning multiple acquisitions can be complex to navigate
 alternatives:
@@ -158,7 +160,7 @@ capabilities:
     source: 19
   transaction_monitoring:
     status: add_on
-    note: GBG Predator, separate AML transaction monitoring product
+    note: separate transaction monitoring product, mainly for fraud
     source: 21
   nfc:
     status: 'yes'
@@ -188,8 +190,10 @@ capabilities:
     note: background risk monitoring after onboarding
     source: 17
   kyb_documents:
-    status: not_disclosed
-    note: company documents not described
+    status: 'partial'
+    note: supporting company documents checked for authenticity and date on upload; no field extraction described
+    source: 44
+    checked: '2026-12'
   kyb_pricing:
     status: 'no'
     note: quote only
@@ -230,13 +234,15 @@ capabilities:
     hours: null
     checked: '2026-11'
   proof_of_address:
-    status: 'not_disclosed'
-    note: 'no proof-of-address document check found'
-    checked: '2026-11'
+    status: 'partial'
+    note: GBG Go collects utility bills and bank statements for review; no automatic check of the document described
+    source: 43
+    checked: '2026-12'
   reverification:
-    status: 'not_disclosed'
-    note: 'no re-verification of returning users found'
-    checked: '2026-11'
+    status: 'yes'
+    note: GBG Go module compares a returning person's live selfie with the stored image, with liveness and injection checks
+    source: 41
+    checked: '2026-12'
   kyb_website_check:
     status: not_disclosed
     note: "not found in public docs"
@@ -270,20 +276,21 @@ capabilities:
     checked: '2026-12-10'
     url: https://www.gbg.com/en/industry/gaming/
   db_verification:
-    status: 'partial'
-    note: identity data in 50 countries claimed; no market or source named on the KYC or gaming pages
-    source: 34
-    checked: '2026-12-10'
-    markets: []
+    status: 'yes'
+    note: UK credit bureaus and electoral register, German Schufa and US credit bureaus named in the GBG Go docs
+    source: 46
+    checked: '2026-12'
+    markets: [{market: GB, data_source: credit bureaus and electoral register}, {market: DE, data_source: Schufa}, {market: US, data_source: credit bureaus}]
   kyb_markets:
     status: 'not_disclosed'
     note: 600m+ company records and 200 beneficial ownership registries stated; no market named
     source: 35
     checked: '2026-12-11'
   kyb_tin_match:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: GBG Go checks a US business name, address and taxpayer ID; the IRS is not named
+    source: 42
+    checked: '2026-12'
   kyb_registry_docs:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
@@ -299,9 +306,9 @@ capabilities:
     checked: '2026-12-11'
   kyb_control_persons:
     status: 'yes'
-    note: director and UBO discovery
-    source: 36
-    checked: '2026-12-16'
+    note: directors, shareholders and owners traced; GBG Go also checks whether a person is a registered officer
+    source: 42
+    checked: '2026-12'
   kyb_bo_register:
     status: 'yes'
     note: 200 beneficial ownership registries (vendor statement)
@@ -326,9 +333,10 @@ capabilities:
     source: 36
     checked: '2026-12-11'
   kyb_webhooks:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: GBG Go sends a webhook when a journey completes, company checks included; nothing found for GBG Detected
+    source: 45
+    checked: '2026-12'
   kyb_applicant_flow:
     status: 'yes'
     note: no-code case management to build and brand business onboarding
@@ -336,13 +344,25 @@ capabilities:
     checked: '2026-12-14'
   audit_trail:
     status: 'partial'
-    note: audit trail named; export of a case is not described
-    source: 36
-    checked: '2026-12-16'
+    note: GBG Go exports a session with its audit logs as PDF; export of a GBG Detected company case is not described
+    source: 47
+    checked: '2026-12'
   risk_scoring:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages checked on 16 Dec 2026
-    checked: '2026-12-16'
+    status: 'yes'
+    note: each business case is scored against the customer's own rules
+    source: 35
+    checked: '2026-12'
+  status_page:
+    status: 'yes'
+    note: status page linked from the docs, with email updates
+    source: 24
+    checked: '2026-12'
+  list_coverage:
+    status: 'yes'
+    lists: [ofac, eu, uk, un]
+    note: UN, EU, OFAC and OFSI named
+    source: 19
+    checked: '2026-12'
 integration:
   checked: '2026-12'
   docs_public:
@@ -623,6 +643,46 @@ sources:
   publisher: "BSI"
   url: https://www.bsigroup.com/en-GB/products-and-services/assessment-and-certification/validation-and-verification/client-directory-certificate/IS%20552579/
   accessed: '2026-12'
+- title: "GBG Go release notes"
+  publisher: "GBG"
+  url: https://docs.go.gbgplc.com/docs/go-v2/release-note/release-note.md
+  accessed: '2026-12'
+- title: Biometrics Reverification
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/modules/biometrics/biometrics-reverification.md
+  accessed: '2026-12'
+- title: Business Insights
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/modules/others/business-insights.md
+  accessed: '2026-12'
+- title: Document Attachments
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/modules/documents/document-attachments.md
+  accessed: '2026-12'
+- title: KYB for law firms
+  publisher: GBG
+  url: https://www.gbg.com/en/law-firms-kyb/
+  accessed: '2026-12'
+- title: Webhook
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/modules/utilities/webhook.md
+  accessed: '2026-12'
+- title: Data Verification
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/modules/data/data-verification.md
+  accessed: '2026-12'
+- title: Export journey session
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/investigate/export-journey-session.md
+  accessed: '2026-12'
+- title: Manage data retention policies
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/settings/manage-data-retention-policies.md
+  accessed: '2026-12'
+- title: Consent Collection
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/modules/others/consent-collection.md
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -633,6 +693,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Deep pass 2026-12-16: sources 4, 11 and 15 were not opened; the others were read again."
 - "KJM list read in full in the browser on 16 Dec 2026 (17 pages)."
 - "Re-check 2026-12-16: gbg.com states 195 countries for documents and biometrics, 50 countries for data verification, 8,500+ IDs and 20,000+ business customers. GBG Go page lists ISO/IEC 27001:2022, PCI DSS v4.0.1 and FedRAMP Moderate. No prices for identity products. Investor news not read."
 - GBG Go page is still inconsistent (body 110+ modules, meta description 80+); the body figure is used (source 5).
@@ -649,6 +710,22 @@ legacy_reviewer:
 directory_categories:
 - Identity Verification
 - KYB
+liveness:
+  retention:
+    status: 'yes'
+    note: customer sets how long selfies and documents are kept, up to 10 years, then permanent deletion
+    source: 48
+    checked: '2026-12'
+  consent:
+    status: 'yes'
+    note: consent module asks the user and records acceptance; general personal data, not face data as such
+    source: 49
+    checked: '2026-12'
+  iad:
+    note: detects images inserted into the capture pipeline, per GBG docs; no lab letter
+    source: 22
+    checked: '2026-12'
+    step: 2.5
 category_scores:
 # IDV score: generated by scripts/rescore-idv.mjs, do not edit
   identity-verification:
