@@ -93,10 +93,6 @@ sources:
     publisher: "Zyphe"
     url: "https://www.zyphe.com/pricing"
     accessed: 2026-11
-  - title: "Vespia"
-    publisher: "Vespia"
-    url: "https://www.vespia.io"
-    accessed: 2026-11
   - title: "Pricing"
     publisher: "CryptoSwift"
     url: "https://cryptoswift.eu/pricing/"

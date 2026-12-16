@@ -95,3 +95,11 @@ Yes. Vespia was acquired and its standalone sales path is gone: pricing and sign
 - kyb_documents: not_disclosed -> yes, source 2 (vespia.io: "Access original documents" from commercial registers)
 - unchanged not_disclosed: video_ident (liveness task on camera only), reusable_id
 - Flag: vespia.io still says "Veriff is acquiring Vespia" (in progress), while the record FAQ says Vespia is now part of Veriff after a February 2026 acquisition. Not changed; owner to confirm.
+
+## Full re-check 2026-12-16 (Chrome): review replaced by a status page
+
+- Estonian e-Business Register: Vespia OÜ (16017942) Deleted, 10.06.2026. Creditinfo: merged into Veriff OÜ (12932944), effective 10.06.2026; former names KYC consulting OÜ (28.07.2020 to 08.03.2021) and KYB Platform OÜ (to 21.12.2021).
+- www.vespia.io and vespia.io open veriff.com (Business Verification); vespia.io/pricing opens veriff.com. The EUR 99 package, EUR 35 report and 7-day trial are no longer published.
+- Still up: vespia.io/developers (coverage table dated 27 Aug 2026); my.vespia.io/sign-up opens the sign-in form.
+- G2 5/5 (2). Capterra not read (bot check).
+- Removed: score 4.0, score breakdown, IDV and liveness category scores, capabilities, prices, pros and cons, KYC Pricing Index row.

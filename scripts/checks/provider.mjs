@@ -22,7 +22,7 @@ for (const s of slugs) {
   try { d = yaml.load(fs.readFileSync(file, "utf8")); } catch (e) { err(s, "YAML does not parse: " + e.message.split("\n")[0]); continue; }
   let old = null;
   try { old = yaml.load(execSync(`git -C "${root}" show HEAD:src/_data/providers/${s}.yml`, { stdio: ["ignore", "pipe", "ignore"] }).toString()); } catch {}
-  if (old) for (const k of ["slug", "name", "score", "author"]) if (JSON.stringify(old[k]) !== JSON.stringify(d[k])) err(s, `${k} must not change (${old[k]} → ${d[k]})`);
+  if (old) for (const k of ["slug", "name", ...(d.part_of ? [] : ["score"]), "author"]) if (JSON.stringify(old[k]) !== JSON.stringify(d[k])) err(s, `${k} must not change (${old[k]} → ${d[k]})`);
   const n = (d.sources || []).length;
   (d.sources || []).forEach((x, i) => { if (!x.url || !/^https?:\/\//.test(x.url) || !x.title || !x.accessed) err(s, `sources[${i}] incomplete`); });
   const ref = (where, v) => { if (v != null && (!Number.isInteger(v) || v < 1 || v > n)) err(s, `${where}.source ${v} is not a valid source number (1..${n})`); };
@@ -35,7 +35,10 @@ for (const s of slugs) {
     if (i && String(e.date) > String(d.product_history[i - 1].date)) err(s, `product_history[${i}] is out of order (newest first)`);
   });
   (d.pricing?.items || []).forEach((x, i) => { ref(`pricing.items[${i}]`, x.source); if (!["official", "third_party"].includes(x.kind)) err(s, `pricing.items[${i}].kind invalid`); });
-  if ((d.pros || []).length !== 3 || (d.cons || []).length !== 3) err(s, `pros/cons must be 3 and 3 (${(d.pros || []).length}/${(d.cons || []).length})`);
+  if (d.part_of) {
+    if (d.score != null || d.score_breakdown || d.category_scores || d.capabilities || (d.pricing?.items || []).length) err(s, "part_of: a product no longer sold carries no score, capabilities or prices");
+    if (!fs.existsSync(path.join(dir, `${d.part_of.slug}.yml`))) err(s, `part_of.slug ${d.part_of.slug} has no record`);
+  } else if ((d.pros || []).length !== 3 || (d.cons || []).length !== 3) err(s, `pros/cons must be 3 and 3 (${(d.pros || []).length}/${(d.cons || []).length})`);
   for (const [p, v] of walk(d, "", [])) {
     if (p.startsWith("legacy_") || p.startsWith("verification_notes")) continue;
     if (/[–—]/.test(v)) err(s, `dash in ${p}`);
