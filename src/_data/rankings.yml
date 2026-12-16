@@ -1310,6 +1310,27 @@ india:
 kyb:
   title: Best KYB Solution Providers in 2026
   providers:
+  - slug: shufti-pro
+    card_con: 3
+    name: Shufti Pro
+    award: Editor's Choice
+    tagline: KYB across 240+ live registries, tracing direct and indirect ownership layers
+      and flagging ownership, registry and director changes.
+    coverage: 240+ live registries
+    size: SMB to Enterprise
+    pros:
+    - 240+ live registries, per Shufti Pro, with direct and indirect ownership layers traced
+    - The entity, its directors and its UBOs are screened, with changes in ownership flagged and webhooks
+      on registry and director changes
+    - OCR on incorporation certificates and registers
+    cons:
+    - KYB is not priced separately; rates are quoted
+    - Setup fees, minimums and trial terms are not stated on the pricing page
+    - ISO 27001, SOC 2 Type II and PCI DSS are vendor-stated, with no certification body or
+      auditor named
+    legacy_price_shown: Custom pricing
+    price_from: false
+    segments: []
   - slug: sumsub
     card_con: 2
     name: Sumsub
@@ -1329,26 +1350,40 @@ kyb:
     legacy_price_shown: Custom pricing
     price_from: false
     segments: []
-  - slug: shufti-pro
-    card_con: 3
-    name: Shufti Pro
-    award: Editor's Choice
-    tagline: KYB across 240+ live registries, tracing direct and indirect ownership layers
-      and sending webhooks when registry or director details change.
-    coverage: 240+ live registries
-    size: SMB to Enterprise
+  - slug: aiprise
+    card_con: 1
+    name: AiPrise
+    tagline: Company checks against the register of each country, ownership traced to people, and alerts
+      when directors, shareholders or owners change.
+    coverage: 200+ countries (per AiPrise)
+    size: null
     pros:
-    - 240+ live registries, per Shufti Pro, with direct and indirect ownership layers traced
-    - The entity, its directors and its UBOs are screened, with webhooks on registry and director
-      changes
-    - OCR on incorporation certificates and registers
+    - Docs name the register for every US state, the UK and all 27 EU member states, with the data each
+      one returns
+    - Traces ownership through every holding layer and runs KYC and screening on each owner in the same case
+    - Scheduled registry checks flag changes in status, directors, shareholders and UBOs
     cons:
-    - KYB is not priced separately; rates are quoted
-    - Setup fees, minimums and trial terms are not stated on the pricing page
-    - ISO 27001, SOC 2 Type II and PCI DSS are vendor-stated, with no certification body or
-      auditor named
-    legacy_price_shown: Custom pricing
+    - No self-serve sandbox; AiPrise's team sets it up
+    - KYB prices are not on its own site; G2 shows a starting price only
+    - SOC 2 Type II is vendor-stated, with no report opened
     price_from: false
+    segments: []
+  - slug: zyphe
+    card_con: 2
+    price_from: false
+    name: Zyphe
+    tagline: Official company registers in all 50 US states and DC, the UK and all 27 EU member
+      states, with every covered jurisdiction listed.
+    coverage: 49 countries and territories plus all US states (per Zyphe docs)
+    size: Startup to Mid-market
+    pros:
+    - Every covered jurisdiction listed, with what each register returns
+    - Follows corporate shareholders through every available ownership tier
+    - Company, owners and directors screened in the KYB case
+    cons:
+    - EIN match with the IRS is a separate TIN Check product
+    - No alerts on ownership changes found
+    - SOC 2 and ISO 27001 still in progress, per Zyphe
     segments: []
   - slug: idenfy
     card_con: 3
@@ -1370,42 +1405,6 @@ kyb:
     legacy_price_shown: Custom pricing
     price_from: false
     segments: []
-  - slug: didit
-    name: Didit
-    tagline: Registry checks in every US state, the UK and all 27 EU member states, with per-country
-      KYB prices published in its docs.
-    coverage: All US states and DC, UK, EU-27 (per Didit docs)
-    size: Startup to Enterprise
-    pros:
-    - Registry coverage listed country by country, with every US state, the UK and all 27
-      EU member states
-    - Parent companies in the ownership chain, plus directors and officers verified in the
-      same session
-    - KYB registry checks priced per country and tier, from $2.00 a check
-    cons:
-    - Registry and shareholder monitoring listed as coming soon, not live in any country on
-      11 Dec 2026
-    - Company document collection still in staging
-    - No support for reporting register discrepancies found
-    price_item: KYB registry check
-    segments: []
-  - slug: zyphe
-    card_con: 2
-    price_from: false
-    name: Zyphe
-    tagline: Official company registers in all 50 US states and DC, the UK and all 27 EU member
-      states, with every covered jurisdiction listed.
-    coverage: 49 countries and territories plus all US states (per Zyphe docs)
-    size: Startup to Mid-market
-    pros:
-    - Every covered jurisdiction listed, with what each register returns
-    - Follows corporate shareholders through every available ownership tier
-    - Company, owners and directors screened in the KYB case
-    cons:
-    - EIN match with the IRS is a separate TIN Check product
-    - No alerts on ownership changes found
-    - SOC 2 and ISO 27001 still in progress, per Zyphe
-    segments: []
   - slug: persona
     card_con: 2
     name: Persona
@@ -1423,6 +1422,59 @@ kyb:
     - Flexibility means a steeper configuration curve
     - Less specialized AML data depth than dedicated screening vendors
     legacy_price_shown: Custom pricing
+    price_from: false
+    segments: []
+  - slug: didit
+    name: Didit
+    tagline: Registry checks in every US state, the UK and all 27 EU member states, with per-country
+      KYB prices published in its docs.
+    coverage: All US states and DC, UK, EU-27 (per Didit docs)
+    size: Startup to Enterprise
+    pros:
+    - Registry coverage listed country by country, with every US state, the UK and all 27
+      EU member states
+    - Parent companies in the ownership chain, plus directors and officers verified in the
+      same session
+    - KYB registry checks priced per country and tier, from $2.00 a check
+    cons:
+    - Registry and shareholder monitoring listed as coming soon, not live in any country on
+      11 Dec 2026
+    - No IRS match of the company name and EIN found
+    - No support for reporting register discrepancies found
+    price_item: KYB registry check
+    segments: []
+  - slug: smartsearch
+    name: SmartSearch
+    tagline: UK business checks on Companies House data, with group structure, persons with
+      significant control and alerts when new filings land.
+    coverage: UK (Companies House); international reports
+    size: SMB to Enterprise
+    pros:
+    - Persons with significant control and group structures from Companies House
+    - Ongoing UBO monitoring with alerts when new documents are filed
+    - Companies House filings and confirmation statements in the check, ready to download
+    cons:
+    - No registry source named outside the UK
+    - KYB prices are quoted, not published
+    - No webhooks for KYB results found in its public docs
+    legacy_price_shown: Custom pricing
+    price_from: false
+    segments: []
+  - slug: signzy
+    card_con: 1
+    name: Signzy
+    tagline: US company checks on Secretary of State records with EIN validation, ownership chains and
+      KYC on directors and shareholders in one flow.
+    coverage: 50 US states and 180+ countries (per Signzy)
+    size: Mid-market to Enterprise
+    pros:
+    - Secretary of State records for all 50 states, with the EIN checked against official records
+    - Ownership chains traced through holding companies
+    - Directors and shareholders go through KYC in the same flow
+    cons:
+    - No registry named outside the US
+    - KYB prices are quoted only
+    - ISO 27001, SOC 2 and PCI DSS are vendor-stated
     price_from: false
     segments: []
   - slug: middesk
@@ -1446,60 +1498,7 @@ kyb:
     legacy_price_shown: Custom pricing
     price_from: false
     segments: []
-  - slug: smartsearch
-    name: SmartSearch
-    tagline: UK business checks on Companies House data, with group structure, persons with
-      significant control and alerts when new filings land.
-    coverage: UK (Companies House); international reports
-    size: SMB to Enterprise
-    pros:
-    - Persons with significant control and group structures from Companies House
-    - Ongoing UBO monitoring with alerts when new documents are filed
-    - Company filings and confirmation statements read in the check
-    cons:
-    - No registry source named outside the UK
-    - KYB prices are quoted, not published
-    - No webhooks for KYB results found in its public docs
-    legacy_price_shown: Custom pricing
-    price_from: false
-    segments: []
-  - slug: trulioo
-    name: Trulioo
-    tagline: KYB with registry documents fetched in real time, UBO Discovery for ownership
-      chains and monitoring of status, directors and ownership.
-    coverage: 195 countries (per Trulioo)
-    size: Mid-market to Enterprise
-    pros:
-    - Shareholder documents, articles of association and financial filings requested from
-      the government registry in real time
-    - Monitoring tracks changes to business status, directors and officers and the ownership
-      hierarchy, with callbacks
-    - UBO Discovery reconstructs ownership chains, and owners are verified and screened as
-      individuals
-    cons:
-    - No registry named per market on its public pages
-    - KYB prices are quoted only
-    - ISO 27001 and SOC 2 Type 2 are vendor-stated
-    legacy_price_shown: Custom pricing
-    price_from: false
-    segments: []
-  - slug: complycube
-    card_con: 2
-    name: ComplyCube
-    tagline: Company search in official registers, each named on a coverage page, with directors and owners verified in the KYB flow.
-    coverage: 50+ jurisdictions (per ComplyCube docs)
-    size: SMB to Mid-market
-    pros:
-    - Coverage page names the registry for each country, including Companies House, US state registries and 22 EU member states
-    - Directors, shareholders and beneficial owners returned from official registers where available
-    - Directors, shareholders and UBOs go through identity checks in the KYB flow
-    cons:
-    - KYB is only on the quoted Growth plan, not on Starter or Core
-    - No alerts on registry or ownership changes found; monitoring covers AML screening
-    - No IRS TIN match or registry document retrieval found
-    legacy_price_shown: Custom pricing
-    price_from: false
-    segments: []
+
 
 liveness-detection:
   title: Best Liveness Detection Providers in 2026
