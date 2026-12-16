@@ -8,8 +8,7 @@ The owner asked to go through every provider dated October the same day and to a
 |---|---|
 | Full: product, pricing, security and docs pages | Napier, RelyComply, AMLRanger, TRP, KYC Hub, AML Watcher, Complead, Sanction Scanner, Verified, ComplyAdvantage |
 | Main pages: home, product pages found from the menu, pricing or contact, searched for the facts our scores use | KYC360, MemberCheck, HorusCheck, Sardine, Castellum.AI, Unit21, IDMERIT, Fourthline, Veridas, Paravision, Zyphe, VerifyVASP, 21 Analytics, Quantexa, NICE Actimize, Feedzai, Enigma, FullCircl, Strise, Signzy, SmartSearch, NameScan, Regula, GBG, Hawk AI, IDnow, Trulioo, Incode, Advance.AI |
-| Pricing page only, `last_verified` not moved | Veriff, KYCAID, AU10TIX, Shufti Pro, Persona, ComplyCube, iDenfy, Signicat |
-| Not re-checked | Onfido: entrust.com opened with a bot check at first, then showed only a short page |
+| Full, batch 5: home, product, security, AML or KYB, pricing pages, plus G2, Trustpilot, Capterra or Gartner ratings | Veriff, KYCAID, AU10TIX, Shufti Pro, Persona, ComplyCube, iDenfy, Signicat, Onfido (Entrust) |
 
 Certificates, registers, review sites and press were not re-opened for the second group. Each record's `verification_notes` says what was read.
 
@@ -24,32 +23,19 @@ Certificates, registers, review sites and press were not re-opened for the secon
 - Hawk AI: direct FinCEN filing with four-eyes approval, on-premises option, two new agents.
 - Veridas: announced ISO/IEC 19989-3 Level High on 16 December 2026. The certificate is not published, so it is vendor-stated.
 
-## Scores (dry run, nothing written)
+## Batch 5: what changed
 
-| Provider | v3.1 now | v3.1 dry run | AML now | AML dry run |
-|---|---|---|---|---|
-| ComplyAdvantage | 4.2 | 4.4 | 4.7 | 4.9 |
-| AML Watcher | 4.1 | 4.6 | not ranked | 4.7 |
-| KYC Hub | 3.6 | 4.3 | 2.4 | 4.5 |
-| Complead | 4.3 | 3.9 | not ranked | 4.3 |
-| Castellum.AI | 3.8 | 3.8 | 4.0 | 4.1 |
-| MemberCheck | 3.8 | 3.8 | not ranked | 3.9 |
-| KYC360 | 3.5 | 3.9 | 2.8 | 3.7 |
-| Hawk AI | 3.6 | 3.7 | 3.3 | 3.5 |
-| SmartSearch | 3.8 | 3.8 | 3.1 | 3.2 |
-| Strise | 3.6 | 3.9 | 2.9 | 3.1 |
-| Sardine | 3.8 | 3.8 | not ranked | 2.7 |
-| Sanction Scanner | 4.1 | 3.8 | not listed (owner) | |
-| IDnow | 3.2 | 3.4 | | |
-| IDMERIT | 2.5 | 2.7 | | |
-| Fourthline | 2.8 | 2.9 | | |
-| Veridas | 3.7 | 3.8 | | |
-| Regula | 3.6 | 3.7 | | |
-| Signzy | 2.6 | 2.7 | | |
+- Shufti Pro: the AML page now documents its screening in detail: OFAC, HMT/OFSI, EU, UN, DFAT and SECO named, data refreshed every 15 minutes, four PEP tiers, matching rules. ISO/IEC 27001 now names Insight Assurance as certifier. The site describes basic Cyber Essentials 3.2, not Plus.
+- iDenfy: declaration of conformity for remote identity proofing opened (EZU, ETSI TS 119 461, valid to 26 Sep 2027). 16,000+ documents, was 3,500+. Transaction monitoring launched 11 Dec 2026. Two different ISO/IEC 27001 certificates are still cited.
+- Signicat: 25,000+ customers in 45+ countries, was 21,000+. New CEO. Services were assessed by five certification bodies after eight acquisitions.
+- AU10TIX: airport and border-control roots now stated by the vendor. The fraud prevention total was removed from the features.
+- Onfido (Entrust): ETSI TS 119 461 version differs between the product page (v2.1.1) and the documentation (v1.1.1).
+- KYCAID: the screening page states daily monitoring but names no lists. Its liveness page explains injection attacks and says they need separate detection.
+- Veriff and Persona: no change in prices or coverage. Veriff's KYB sign-up still describes a limited access program.
+- ComplyCube: no change. The Capterra rating was not visible and keeps its October date.
 
-Not in this table: the other category scores (identity, eKYC, liveness, KYB, fraud, crypto, age, budget). They need their own dry runs before anything is written. IDnow, IDMERIT, Regula and Signzy move partly on data recorded before today.
+## Score writers
 
-## Next
+Eleven `rescore-*.mjs` writers could drop the shared `category_scores` key and orphan the other scores when one block was rewritten. `scripts/lib/score-blocks.mjs` now moves the key out of the generated block and refuses a write that changes another category. Tested by running every writer in a copy of the repository.
 
-1. Full pass for the eight pricing-only providers and Onfido.
-2. Dry runs of all category scores, then one approval for everything.
+Scores: dry runs only, nothing written. The table is with the owner for approval.

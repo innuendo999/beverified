@@ -1,0 +1,301 @@
+{
+ "shufti-pro": {
+  "sources": [
+   {
+    "title": "AML transaction monitoring",
+    "publisher": "Shufti",
+    "url": "https://shuftipro.com/transaction-monitoring/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "list_coverage": {
+    "status": "yes",
+    "lists": [
+     "ofac",
+     "eu",
+     "uk",
+     "un"
+    ],
+    "note": "names OFAC, HMT/OFSI, EU, UN, DFAT and SECO; 4,000+ watchlists",
+    "source": 21,
+    "checked": "2026-12-16"
+   },
+   "list_updates": {
+    "status": "yes",
+    "hours": 1,
+    "note": "sanctions, PEP and media data refreshed every 15 minutes",
+    "source": 21,
+    "checked": "2026-12-16"
+   },
+   "pep_tiers": {
+    "status": "yes",
+    "note": "four tiers, relatives and close associates",
+    "source": 21,
+    "checked": "2026-12-16"
+   },
+   "adverse_media": {
+    "status": "add_on",
+    "evidence": "counted",
+    "evidence_source": 21,
+    "note": "part of AML Screening suite; 50,000+ sources, 415+ categories",
+    "source": 21,
+    "checked": "2026-12-16"
+   },
+   "data_provenance": {
+    "status": "yes",
+    "note": "own AML data and in-house matching, per the vendor",
+    "source": 21,
+    "checked": "2026-12-16"
+   },
+   "fuzzy_matching": {
+    "status": "yes",
+    "note": "phonetic, name-order and suffix rules, adjustable without engineers",
+    "source": 21,
+    "checked": "2026-12-16"
+   },
+   "transliteration": {
+    "status": "yes",
+    "note": "native matching in 80+ languages",
+    "source": 21,
+    "checked": "2026-12-16"
+   },
+   "secondary_identifiers": {
+    "status": "yes",
+    "note": "date of birth, nationality, document number and entity type",
+    "source": 21,
+    "checked": "2026-12-16"
+   },
+   "alert_explanation": {
+    "status": "yes",
+    "note": "field-level match scores shown",
+    "source": 21,
+    "checked": "2026-12-16"
+   },
+   "whitelisting": {
+    "status": "partial",
+    "note": "resolved-alert profiles can be added; suppression on re-screening not spelled out",
+    "source": 21,
+    "checked": "2026-12-16"
+   },
+   "batch_screening": {
+    "status": "yes",
+    "note": "bulk CSV upload or API",
+    "source": 21,
+    "checked": "2026-12-16"
+   },
+   "ongoing_monitoring": {
+    "status": "yes",
+    "trigger": "list_change",
+    "trigger_source": 24,
+    "note": "re-screens existing customers within minutes of a list update",
+    "source": 24,
+    "checked": "2026-12-16"
+   },
+   "transaction_monitoring": {
+    "status": "add_on",
+    "note": "Enterprise plan; 700+ prebuilt rules, plain-language rule drafting",
+    "source": "@1",
+    "checked": "2026-12-16"
+   }
+  },
+  "integration": {
+   "webhooks": {
+    "status": "yes",
+    "note": "monitoring alerts by API, webhook or email",
+    "source": 21,
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "idenfy": {
+  "sources": [
+   {
+    "title": "Security and compliance",
+    "publisher": "iDenfy",
+    "url": "https://idenfy.com/security/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "eIDAS declaration of conformity No. eIDAS250020 for UAB iDenfy",
+    "publisher": "Electrotechnical Testing Institute (EZU)",
+    "url": "https://idenfy.com/wp-content/themes/idenfy/docs/eidas-certificate.pdf",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "iDenfy launches Transaction Monitoring software",
+    "publisher": "iDenfy",
+    "url": "https://idenfy.com/newsroom/idenfy-launches-transaction-monitoring-software/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "transaction_monitoring": {
+    "status": "add_on",
+    "note": "separate product launched Dec 2026; templates, velocity rules, rules in plain language",
+    "source": 22,
+    "checked": "2026-12-16"
+   },
+   "case_management": {
+    "status": "yes",
+    "four_eyes": "partial",
+    "four_eyes_source": 22,
+    "note": "verification portal; transaction alerts open at L1 and critical ones go to L2",
+    "source": 22,
+    "checked": "2026-12-16"
+   },
+   "ongoing_monitoring": {
+    "status": "add_on",
+    "trigger": "daily",
+    "trigger_source": 21,
+    "note": "re-screens onboarded users every day for a year; paid add-on",
+    "source": 21,
+    "checked": "2026-12-16"
+   },
+   "list_coverage": {
+    "status": "yes",
+    "lists": [
+     "ofac",
+     "eu",
+     "uk",
+     "un"
+    ],
+    "note": "names OFAC, EU, UN and HMT/OFSI, seen in our trial account",
+    "source": 36,
+    "checked": "2026-12-16"
+   },
+   "alert_reporting": {
+    "status": "partial",
+    "note": "prefilled suspicious activity reports; no management reports described",
+    "source": 22,
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "veriff": {
+  "sources": [],
+  "capabilities": {
+   "list_coverage": {
+    "status": "yes",
+    "lists": [
+     "ofac",
+     "eu",
+     "uk",
+     "un"
+    ],
+    "note": "names OFAC, UN, HMT, EU and DFAT",
+    "source": 30,
+    "checked": "2026-12-16"
+   },
+   "adverse_media": {
+    "status": "add_on",
+    "evidence": "counted",
+    "evidence_source": 30,
+    "note": "8+ million adverse media profiles; AML add-on",
+    "source": 30,
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "persona": {
+  "sources": [
+   {
+    "title": "Watchlist reports",
+    "publisher": "Persona",
+    "url": "https://withpersona.com/product/reports/watchlists",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "fuzzy_matching": {
+    "status": "yes",
+    "note": "you pick the lists and define what counts as a match",
+    "source": "@1",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "kycaid": {
+  "sources": [
+   {
+    "title": "Sanctions and PEP screening",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/sanctions-pep-screening/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Product update, November 2026",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/blog/kycaid-november-2026-product-update/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "ongoing_monitoring": {
+    "status": "add_on",
+    "trigger": "daily",
+    "trigger_source": "@1",
+    "note": "daily monitoring of AML databases with notifications, monthly add-on",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "injection_detection": {
+    "status": "not_disclosed",
+    "note": "the liveness page explains injection attacks but says they need separate detection",
+    "source": 24,
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "signicat": {
+  "sources": [
+   {
+    "title": "Signicat appoints new CEO and Chair",
+    "publisher": "Signicat",
+    "url": "https://www.signicat.com/press-releases/signicat-appoints-new-ceo-and-chairman",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Signicat consolidates its compliance framework with TÜV Austria",
+    "publisher": "Signicat",
+    "url": "https://www.signicat.com/press-releases/signicat-and-tüv-austria-collaboration",
+    "accessed": "2026-12"
+   }
+  ],
+  "integration": {
+   "no_code": {
+    "status": "yes",
+    "note": "visual editor for KYC and KYB flows",
+    "source": 18,
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "onfido": {
+  "sources": [],
+  "capabilities": {
+   "adverse_media": {
+    "status": "add_on",
+    "note": "in the AML variant of the watchlist report",
+    "source": 20,
+    "checked": "2026-12-16"
+   },
+   "data_provenance": {
+    "status": "yes",
+    "note": "ComplyAdvantage runs the newer Watchlist Mesh screening",
+    "source": 20,
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "au10tix": {
+  "sources": [
+   {
+    "title": "Entra identity verification",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/products/entra-identity-verification/",
+    "accessed": "2026-12"
+   }
+  ]
+ }
+}

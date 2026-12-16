@@ -29,8 +29,8 @@ link:
   url: https://www.entrust.com/products/identity-verification
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Onfido, now sold as Entrust Identity Verification, is an identity verification platform for enterprise teams that want developer SDKs, broad document coverage and the Workflow Studio no-code builder. Pricing is quoted by sales. Support responsiveness gets mixed reviews.'
 what_is:
 - Onfido is an AI-powered document and biometric identity-verification company founded in 2012, according to Entrust. Oxford University Innovation names its co-founders as Eamon Jubbawy, Ruhul Amin and Husayn Kassai, who started it as an Oxford startup. Its UK company, Onfido Ltd, was incorporated in December 2010 and is registered in London. Entrust completed its acquisition of Onfido in April 2024, when Onfido reported more than $140 million in annual revenue and over 1,200 customers. The product now sits in Entrust's identity-security portfolio as Entrust Identity Verification, described by Entrust as built on Onfido technology.
@@ -123,9 +123,9 @@ pros:
 - 'Near-global document coverage: more than 2,500 document types across 195 countries'
 - Liveness tested by iBeta to ISO/IEC 30107-3, with Level 2 letters for Onfido Liveness (2022)
 cons:
-- No published pricing; quoted via sales only
-- Enterprise focus can be pricier for mid-market teams than some competitors
-- Mixed reviews on support responsiveness
+- "No published pricing; quoted via sales only"
+- "Aimed at large contracts: Vendr buyer data puts the average at about $260,000 a year"
+- "Mixed reviews on support responsiveness"
 alternatives:
 - slug: jumio
   name: Jumio
@@ -199,9 +199,10 @@ capabilities:
     note: Watchlist reports, separate check
     source: 4
   adverse_media:
-    status: add_on
-    note: Watchlist AML report only
+    status: 'add_on'
+    note: in the AML variant of the watchlist report
     source: 20
+    checked: '2026-12-16'
   ongoing_monitoring:
     status: add_on
     note: Ongoing Monitoring on Watchlist reports, enabled per account
@@ -308,8 +309,13 @@ capabilities:
     source: 41
     checked: '2026-12-10'
     url: https://onfido.com/industries/gaming/
+  data_provenance:
+    status: 'yes'
+    note: ComplyAdvantage runs the newer Watchlist Mesh screening
+    source: 20
+    checked: '2026-12-16'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
     note: API reference readable without login
@@ -403,13 +409,13 @@ certifications:
 user_ratings:
 - platform: G2
   rating: 4.4
-  count: 157
-  checked: '2026-10'
+  count: 161
+  checked: '2026-12'
   url: https://www.g2.com/products/onfido/reviews
 - platform: Capterra
   rating: 4.5
   count: 31
-  checked: '2026-10'
+  checked: '2026-12'
   url: https://www.capterra.com/p/200047/Onfido/reviews/
 - platform: Gartner Peer Insights
   rating: 4.3
@@ -453,15 +459,15 @@ sources:
 - title: Entrust Identity Verification
   publisher: Entrust
   url: https://www.entrust.com/products/identity-verification
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Global ID verification, supported documents
   publisher: Entrust
   url: https://www.entrust.com/products/identity-verification/document-verification/supported-documents/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Document verification solutions
   publisher: Entrust
   url: https://www.entrust.com/products/identity-verification/document-verification
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Watchlist screening and monitoring solutions
   publisher: Entrust
   url: https://www.entrust.com/products/identity-verification/data-verification/watchlist
@@ -505,7 +511,7 @@ sources:
 - title: Entrust Identity Verification to support compliance
   publisher: Entrust
   url: https://www.entrust.com/products/identity-verification/compliance
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'Digital verification services register: Entrust IDV (Onfido Ltd)'
   publisher: GOV.UK
   url: https://www.access-dvs-register.service.gov.uk/register/service-details?serviceId=267
@@ -529,7 +535,7 @@ sources:
 - title: 'Watchlist reports (developer documentation)'
   publisher: Entrust
   url: https://documentation.identity.entrust.com/guide/watchlist-reports
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: API reference (regions, sandbox, support)
   publisher: Entrust
   url: https://documentation.identity.entrust.com/api/latest
@@ -573,11 +579,11 @@ sources:
 - title: eID Verification (developer guide)
   publisher: Entrust
   url: https://documentation.identity.entrust.com/guide/eid-verification/
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: ETSI certified IDV (developer guide)
   publisher: Entrust
   url: https://documentation.identity.entrust.com/guide/etsi-certified-idv/
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Onfido status
   publisher: Entrust
   url: https://status.onfido.com/
@@ -624,6 +630,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16 (entrust.com and its documentation): 2,500+ documents, 195 countries, no prices. ETSI version conflict: the product page says certified to ETSI TS 119 461 v2.1.1, the documentation says v1.1.1; no certificate opened. eID Verification is still described as planned. Watchlist Mesh screening runs on ComplyAdvantage."
 - onfido.com redirects to Entrust and link.url points to entrust.com. Owner to decide whether the outbound link type, logo or wordmark should change to Entrust.
 - Office locations beyond the London registered office (old page listed New York, Albuquerque, Lisbon, Singapore) not confirmed on any page opened; still omitted.
 - AWS Marketplace listing could not be opened (robots block); availability there still unconfirmed and not claimed.
