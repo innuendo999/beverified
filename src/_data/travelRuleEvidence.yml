@@ -127,7 +127,7 @@ verifyvasp:
   security_page: {value: no}
 
 trp:
-  pricing_level: {value: 4, note: 'EUR 2,000 initial deposit, EUR 100 monthly deduction, EUR 0.10 per Travel Rule message; a minimum monthly commitment applies; page read in the editor''s browser', url: 'https://www.travel-rule.com/pricing/', checked: '2026-12-07'}
+  pricing_level: {value: 4, note: 'EUR 2,000 initial deposit, EUR 100 monthly deduction, EUR 0.10 per Travel Rule message; a minimum monthly commitment applies; page read in the editor''s browser', url: 'https://www.travel-rule.com/pricing/', checked: '2026-12-16'}
   checked: '2026-12-01'
   note: 'travel-rule.com homepage could not be fetched on 2026-11-25; values from the docs and the record (homepage viewed by the editor 19 Oct 2026)'
   discovery: {value: yes, pts: 1, note: 'Registry API to discover and identify participants', url: 'https://docs.travel-rule.com/'}
@@ -139,12 +139,12 @@ trp:
   country_rules: {value: no}
   missing_data_detect: {value: no}
   missing_data_actions: {value: no}
-  audit_export: {value: no}
+  audit_export: {value: yes, pts: 1, note: 'Transfer Inbox with CSV export; every transfer, party, comment and AML check kept', url: 'https://docs.travel-rule.com/pages/dashboard', checked: '2026-12-16'}
   e2e_or_no_transit: {value: no, note: 'HTTPS between VASPs only', url: 'https://docs.travel-rule.com/'}
   data_location_choice: {value: no}
   dpa_public: {value: not_checked, note: 'homepage unreachable'}
   api_docs_public: {value: yes, pts: 1, url: 'https://docs.travel-rule.com/'}
-  sandbox: {value: no}
+  sandbox: {value: self_serve, pts: 1, note: 'test keys on the same host, one free transfer per project per day', url: 'https://docs.travel-rule.com/pages/sandbox', checked: '2026-12-16'}
   security_page: {value: no}
 
 blockpass:
