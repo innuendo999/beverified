@@ -32,7 +32,6 @@ const NOT_GA = {
   enigma: "returns officers from state filings, not beneficial owners, rule 3; owner: out",
   kycaid: "owners declared by the applicant, no registry-based UBO identification found, rule 3; owner: out (14 Dec 2026)",
   sardine: "UBO Screening screens owners the customer submits, registry and TIN only through Middesk in the US, rule 3; owner: out (14 Dec 2026)",
-  socure: "KYB is RiskOS orchestration of resold partner data (Middesk, Kyckr, Baselayer, Markaaz), out of the ICP per spec section 2; owner: out (14 Dec 2026)",
 };
 // Pending owner decision: shown in the report, still scored.
 const PENDING = {};

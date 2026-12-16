@@ -24,7 +24,7 @@ layout: v3.njk
     </div>
   </section>
 
-  {%- if entries.length and c.layout != "v2" and c.layout != "tr" %}
+  {%- if entries.length and c.layout != "v2" and c.layout != "tr" and c.layout != "full" %}
   <nav class="jump" aria-label="Jump to provider">
     {%- for e in entries %}<a href="#rank-{{ e.rank }}"><b>{{ e.rank | pad2 }}</b>{{ e.r.name }}</a>{% endfor %}
   </nav>
@@ -61,6 +61,9 @@ layout: v3.njk
   {%- if c.slug == "kyc" and costCalc %}{% include "v3/cost-calc-mini.njk" %}{% endif %}
   {%- endif %}
 
+  {%- if c.layout == "full" %}
+  {% include "v3/ranking-full.njk" %}
+  {%- else %}
   <div class="cat-main">
     {%- if entries.length and c.layout == "tr" %}
     {% include "v3/ranking-tr.njk" %}
@@ -196,4 +199,5 @@ layout: v3.njk
     </section>
     {%- endif %}
   </div>
+  {%- endif %}
 </main>

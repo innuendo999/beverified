@@ -10,12 +10,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
+import { listOf } from "../../src/_lib/ranking-full.js";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const MAX_WORDS = 60;
 const MAX_SENTENCES = 4;
 const dir = path.join(root, "src/_data/categories");
 const rankings = yaml.load(fs.readFileSync(path.join(root, "src/_data/rankings.yml"), "utf8"));
+const provDir = path.join(root, "src/_data/providers");
+const providers = Object.fromEntries(fs.readdirSync(provDir).filter((f) => f.endsWith(".yml")).map((f) => [f.slice(0, -4), yaml.load(fs.readFileSync(path.join(provDir, f), "utf8"))]));
 let issues = 0, notes = 0;
 const note = (s, m) => { notes++; console.log(`${s}: note, ${m}`); };
 const H1_STOP = new Set(["best", "top", "providers", "provider", "companies", "company", "solution", "solutions",
@@ -51,7 +54,10 @@ for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".yml"))) {
     if (!first.includes(list[0].name)) fail(slug, `first sentence does not name the #1 provider (${list[0].name})`);
     const m = q.match(/compared (\d+)\b/);
     if (!m) fail(slug, 'no closing "We compared N providers on ..." sentence');
-    else if (Number(m[1]) !== list.length) fail(slug, `says ${m[1]} providers, ranking has ${list.length}`);
+    else {
+      const n = listOf(c, rankings, providers).length; // layout: full lists every scored provider, not only rankings.yml
+      if (Number(m[1]) !== n) fail(slug, `says ${m[1]} providers, the page lists ${n}`);
+    }
   }
 }
 console.log(`quick answers: ${issues} issue(s), ${notes} note(s)`);

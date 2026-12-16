@@ -1,0 +1,130 @@
+{#- Ranking layout "full" (proposal 2026-12-16, first on KYB). The whole page body below the hero.
+    Each provider appears once in the ranking: 1 to 3 in the navy board, the rest in one table with a sticky header. Two
+    Sponsored slots: under the top 3 and after position 10. Then best pick by use case, other types of tool, the capability
+    columns where the top 10 differ, the explainer, FAQ and related rankings. No filters or sorting, and no commission line in the body: the disclosure is in the footer; sponsor cards
+    carry the Sponsored label only, the rank and score are in the sponsor's own row (owner, 2026-12-16).
+    Data: entries[].full, rankSponsor, listSponsor, otherTools, explainerParts (src/categories.11tydata.js,
+    src/_lib/ranking-full.js). -#}
+{%- macro visit(q, on) %}{% if on and q.link.url %}<a class="rg-btn rg-btn--go" href="{{ q.link.url }}" rel="{{ q.link | outRel }}" target="_blank">Visit website</a>{% if (q.link.type == "paid" or q.link.type == "affiliate") and q.link.label != false %} <span class="paid-note">Sponsored link</span>{% endif %}{% endif %}{% endmacro -%}
+{%- macro ad(sp) %}<aside class="rg-ad" aria-label="Sponsored">
+  <span class="rg-ad__label">Sponsored</span>
+  {% if sp.provider.logo.wordmark %}<img class="rg-logo" src="{{ sp.provider.logo.wordmark }}" alt="{{ sp.provider.name }}">{% else %}<b>{{ sp.provider.name }}</b>{% endif %}
+  <p>{{ sp.entry.tagline }}{% if sp.entry.tagline | last != "." %}.{% endif %}</p>
+  <span class="rg-ad__cta"><a class="rg-btn" href="/providers/{{ sp.slug }}/">{{ sp.provider.name }} review</a><a class="rg-btn rg-btn--go" href="{{ sp.provider.link.url }}" data-ad target="_blank">Visit website</a></span>
+</aside>{% endmacro -%}
+{%- set noun = c.list_noun or "providers" %}
+<div class="rg">
+  <section class="rg-board" aria-labelledby="top3-h">
+    <div class="rg-board__top"><h2 id="top3-h">Top 3 of {{ entries.length }} by {{ c.score_label or "score" }}</h2>{% if fullLines.top3 %}<p>{{ fullLines.top3 }}</p>{% endif %}</div>
+    <ol>
+    {%- for e in entries %}{% if e.rank <= 3 %}
+      <li id="rank-{{ e.rank }}">
+        <div class="rg-board__head">{% if e.q.logo.wordmark %}<img src="{{ e.q.logo.wordmark }}" alt=""><h3 class="visually-hidden">{{ e.r.name }}</h3>{% else %}<h3>{{ e.r.name }}</h3>{% endif %}<span class="rg-board__score" role="img" aria-label="{{ c.score_label or 'Score' }} {{ e.score | score1 }} out of 5">{{ e.score | score1 }}</span></div>
+        {%- if e.r.award %}<p class="rg-board__award">{{ e.r.award }}</p>{% endif %}
+        <p>{{ e.r.tagline }}</p>
+        <dl>
+          {%- if not fullLines.top3 %}<div><dt>Registries named</dt><dd>{{ e.full.registries }}</dd></div>{% endif %}
+          <div><dt>Owner change alerts</dt><dd>{{ e.full.alerts }}</dd></div>
+          {%- if not fullLines.top3 %}<div><dt>KYB price</dt><dd>{{ e.full.price }}</dd></div>{% endif %}
+          <div><dt>Weak point</dt><dd>{{ e.full.weak }}</dd></div>
+        </dl>
+        <p class="rg-board__go"><a class="rg-btn" href="/providers/{{ e.q.slug }}/">{{ e.r.name }} review</a> {{ visit(e.q, e.r.site_link) }}</p>
+      </li>
+    {%- endif %}{% endfor %}
+    </ol>
+  </section>
+  {%- if rankSponsor %}{{ ad(rankSponsor) }}{% endif %}
+
+  <section id="list" class="rg-list" aria-labelledby="list-h">
+    <h2 id="list-h">{{ c.list_heading or "More " + noun }}</h2>
+    <p class="rg-lede">A dot means the vendor names the registry it checks in that market; for the EU we show how many of the 27 countries. {{ fullLines.price }}</p>
+    <table>
+      <caption class="visually-hidden">{{ c.breadcrumb_label }}: positions 4 to {{ entries.length }}, with the registries each one names and its {{ c.score_label or "score" }}.</caption>
+      <thead><tr><th scope="col"><span class="visually-hidden">Rank</span></th><th scope="col">Provider</th><th scope="col">What it does</th><th scope="col" class="rg-m">US</th><th scope="col" class="rg-m">UK</th><th scope="col" class="rg-m">EU</th><th scope="col" class="rg-n">{{ c.score_label or "Score" }}</th><th scope="col"><span class="visually-hidden">Review</span></th></tr></thead>
+      <tbody>
+      {%- for e in entries %}{% if e.rank > 3 %}
+        <tr id="rank-{{ e.rank }}">
+          <td class="rg-rank">{{ e.rank }}</td>
+          <th scope="row" class="rg-name">{% if e.q.logo.wordmark %}<img class="rg-logo" src="{{ e.q.logo.wordmark }}" alt="{{ e.r.name }}" loading="lazy">{% else %}<b>{{ e.r.name }}</b>{% endif %}</th>
+          <td class="rg-what">{% if e.r.award %}<b>{{ e.r.award }}</b>{% endif %}<p>{{ e.r.tagline }}</p>{% if e.full.weak %}<p class="rg-weak">Weak point: {{ e.full.weak | lowerFirst }}</p>{% endif %}</td>
+          <td class="rg-m" data-label="US">{% if e.full.us %}<span class="rg-yes" role="img" aria-label="Registry named"></span>{% else %}<span class="rg-no" role="img" aria-label="None named"></span>{% endif %}</td>
+          <td class="rg-m" data-label="UK">{% if e.full.uk %}<span class="rg-yes" role="img" aria-label="Registry named"></span>{% else %}<span class="rg-no" role="img" aria-label="None named"></span>{% endif %}</td>
+          <td class="rg-m" data-label="EU">{% if e.full.eu %}<span aria-label="{{ e.full.eu }} of 27 countries">{{ e.full.eu }}</span>{% else %}<span class="rg-no" role="img" aria-label="None named"></span>{% endif %}</td>
+          <td class="rg-n"><strong>{{ e.score | score1 }}</strong></td>
+          <td class="rg-act"><a class="rg-btn rg-go" href="/providers/{{ e.q.slug }}/">{{ e.r.name }} review</a>{{ visit(e.q, e.r.site_link) }}</td>
+        </tr>
+        {%- if listSponsor and e.rank == 10 %}
+        <tr class="rg-adrow"><td colspan="8">{{ ad(listSponsor) }}</td></tr>
+        {%- endif %}
+      {%- endif %}{% endfor %}
+      </tbody>
+    </table>
+    <p class="rg-note">{{ c.score_note }} <a href="{{ site.v3.methodologyHref }}{{ c.methodology_anchor or "" }}">{{ c.methodology_label or site.v3.methodologyVersion }} methodology</a></p>
+  </section>
+
+  {%- if segmentPicks.length %}
+  <section class="rg-split" aria-labelledby="seg-h">
+    <h2 id="seg-h">{{ c.segments_heading or "Best pick by use case" }}</h2>
+    <dl class="rg-picks">
+    {%- for x in segmentPicks %}
+      <div><dt>{{ x.segment }}</dt><dd><a href="/providers/{{ x.q.slug }}/">{{ x.q.name }}</a><p>{{ x.reason }}</p></dd></div>
+    {%- endfor %}
+    </dl>
+  </section>
+  {%- endif %}
+
+  {%- if otherTools.length %}
+  <section class="rg-split" aria-labelledby="other-h">
+    <div><h2 id="other-h">{{ c.other_tools_heading or "Other types of tool" }}</h2><p>{{ c.other_tools_lede }}</p></div>
+    <div class="rg-other">
+    {%- for g in otherTools %}
+      <h3>{{ g.name }}</h3><p>{{ g.text }}</p>
+      <ul>{% for x in g['items'] %}<li><div><b>{{ x.q.name }}</b><p>{{ x.q.tagline }}</p></div><span class="rg-other__go"><a class="rg-btn" href="/providers/{{ x.q.slug }}/">{{ x.q.name }} review</a>{{ visit(x.q, x.site) }}</span><strong role="img" aria-label="Review score {{ x.q.score | score1 }} out of 5">{{ x.q.score | score1 }}</strong></li>{% endfor %}</ul>
+    {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if matrix and c.capability_table != false %}
+  <section aria-labelledby="cap-h">
+    <h2 id="cap-h">{{ c.matrix_heading or "Capabilities compared" }}</h2>
+    {%- if c.matrix_note %}<p class="rg-lede">{{ c.matrix_note }}</p>{% endif %}
+    {%- set matrixCaption = c.breadcrumb_label + ": capabilities of the top 10 providers, with sources." %}
+    {%- include "v3/cap-matrix.njk" %}
+  </section>
+  {%- endif %}
+
+  {%- for p in explainerParts %}
+  <section class="rg-split rg-text" aria-labelledby="{{ p.id }}">
+    <h2 id="{{ p.id }}">{{ p.title | safe }}</h2>
+    <div class="legacy-prose">{{ p.html | cleanHtml | safe }}</div>
+  </section>
+  {%- endfor %}
+
+  {%- if c.faq and c.faq.length %}
+  <section class="rg-split" aria-labelledby="faq-h">
+    <h2 id="faq-h">FAQ</h2>
+    <div class="faq">{% for f in c.faq %}<details{% if loop.first %} open{% endif %}><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>{% endfor %}</div>
+  </section>
+  {%- endif %}
+
+  {%- set reading = collections.articles | articlesAbout("categories", c.slug, 3) %}
+  {%- if reading.length %}
+  <section aria-labelledby="rd-h">
+    <h2 id="rd-h">Guides and news</h2>
+    <div class="grid-3">{% for a in reading %}{% include "v3/post-card.njk" %}{% endfor %}</div>
+  </section>
+  {%- endif %}
+
+  {%- if related.length %}
+  <nav class="rg-split rg-rel" aria-labelledby="rel-h">
+    <h2 id="rel-h">Related rankings</h2>
+    <ul>
+    {%- for r in related %}
+      <li><a href="{{ r.url }}"><span class="rg-rel__n">{{ r.name }}</span><span class="rg-rel__l" aria-hidden="true">{% for t in r.top %}{% if t.wordmark %}<img src="{{ t.wordmark }}" alt="" loading="lazy">{% else %}<b>{{ t.name }}</b>{% endif %}{% endfor %}</span></a></li>
+    {%- endfor %}
+      <li><a href="/providers/"><span class="rg-rel__n">All providers, A to Z</span></a></li>
+    </ul>
+  </nav>
+  {%- endif %}
+</div>

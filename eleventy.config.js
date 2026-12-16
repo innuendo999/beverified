@@ -1,3 +1,4 @@
+import { listedCount } from "./src/_lib/ranking-full.js";
 import { rowsToCsv, annexCsv } from "./src/_lib/recap-travel-rule.js";
 import { grade } from "./src/_lib/grade.js";
 import { createHash } from "node:crypto";
@@ -178,6 +179,8 @@ export default function (eleventyConfig) {
   // MRZ-style decorative line for ranking pages (owner request 2026-11-23): full text, padded with "<" to 88 characters.
   eleventyConfig.addFilter("mrzLine", (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9<]+/g, "<").replace(/<{3,}/g, "<<").padEnd(88, "<").slice(0, 88));
   eleventyConfig.addFilter("slice3names", (entries) => (entries || []).slice(0, 3).map((e) => e.r?.name || "").join("<<"));
+  eleventyConfig.addFilter("listedCount", listedCount);
+  eleventyConfig.addFilter("lowerFirst", (s) => String(s || "").replace(/^[A-Z](?=[a-z])/, (m) => m.toLowerCase()));
   eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
   // Travel Rule ranking reach check (src/_includes/v3/ranking-tr.njk): what each listed provider reaches, from entries[].tr.
   eleventyConfig.addFilter("trReachData", (entries) => (entries || []).filter((e) => e.q && e.tr)

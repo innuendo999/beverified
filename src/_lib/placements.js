@@ -11,7 +11,7 @@
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 // Entries with a surface have their own rules; entries without one are homepage use-case slots.
-const SURFACES = new Set(["review", "hero", "ranking", "finder", "menu-reviews", "menu-blog"]);
+const SURFACES = new Set(["review", "hero", "ranking", "ranking-list", "finder", "menu-reviews", "menu-blog"]);
 const iso = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v ?? ""));
 
 export function placementIssues(placements, { rankings, providers, useCases }) {
@@ -206,6 +206,45 @@ export function rankingSponsor(placements, ctx, category, today = new Date().toI
         provider: ctx.providers[e.slug], menu: e.menu === true };
     }
     return { slug: e.slug, rank: rank + 1, entry: ctx.rankings[category].providers[rank], provider: ctx.providers[e.slug], menu: e.menu === true };
+  }
+  return null;
+}
+
+// ---- Inside a full list (layout: full, proposal 2026-12-16) ----
+// One labelled sponsor card after position 10. Entry: { surface: ranking-list, category, slug, tagline?, start, end }.
+// Only on rankings with layout: full. The sponsor is scored in that ranking, outside its top 3, and keeps its own row at its
+// real rank; the card repeats that rank and score. It never shares the page with itself in the slot under the top 3.
+export function rankingListPlacementIssues(placements, { rankings, providers, categories }) {
+  const issues = [];
+  const seen = {};
+  const under = (placements || []).filter((e) => e?.surface === "ranking");
+  (placements || []).forEach((e, i) => {
+    if (e?.surface !== "ranking-list") return;
+    const id = `placements[${i}] ranking-list/${e?.category ?? "?"}/${e?.slug ?? "?"}`;
+    const start = iso(e?.start), end = iso(e?.end);
+    const p = providers?.[e?.slug];
+    if (!p || p.status !== "published" || p.score == null) issues.push(`${id}: no published review with a score`);
+    if (!p?.link?.url) issues.push(`${id}: provider record has no link.url`);
+    const c = Object.values(categories || {}).find((x) => x.slug === e?.category);
+    if (!rankings?.[e?.category] || c?.layout !== "full") issues.push(`${id}: category is not a ranking with the full list`);
+    const pos = scoredPosition(providers, e?.category, e?.slug);
+    if (pos < 0) issues.push(`${id}: sponsor has no score in ${e?.category}`);
+    else if (inRanking(rankings, e.category, e.slug) >= 0 && inRanking(rankings, e.category, e.slug) < 3) issues.push(`${id}: sponsor is already in the top 3 of ${e.category}`);
+    if (!ISO.test(start) || !ISO.test(end)) issues.push(`${id}: start and end must be YYYY-MM-DD`);
+    else if (start > end) issues.push(`${id}: start is after end`);
+    for (const o of seen[e?.category] || []) if (start <= o.end && o.start <= end) issues.push(`${id}: overlaps ${o.id}`);
+    if (under.some((o) => o.category === e.category && o.slug === e.slug && start <= iso(o.end) && iso(o.start) <= end)) issues.push(`${id}: sponsor already has the slot under the top 3`);
+    (seen[e?.category] ||= []).push({ id, start, end });
+  });
+  return issues;
+}
+
+export function rankingListSponsor(placements, ctx, category, today = new Date().toISOString().slice(0, 10)) {
+  for (const e of placements || []) {
+    if (e?.surface !== "ranking-list" || e.category !== category || rankingListPlacementIssues([e], ctx).length) continue;
+    if ((placements || []).some((o) => o?.surface === "ranking" && o.category === category && o.slug === e.slug && iso(o.start) <= today && iso(o.end) >= today)) continue;
+    if (iso(e.start) > today || iso(e.end) < today) continue;
+    return { slug: e.slug, tagline: e.tagline || null, provider: ctx.providers[e.slug] };
   }
   return null;
 }
