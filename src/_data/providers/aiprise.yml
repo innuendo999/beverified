@@ -4,13 +4,13 @@ alternate_names: []
 status: published
 seo:
   title: 'AiPrise Review 2026: Pricing, Features & Alternatives | BeVerified'
-  description: 'AiPrise review: unified KYC/KYB API covering 200+ countries, with AI agents and a Compliance Co-pilot. Features, pricing, pros & cons, alternatives.'
+  description: 'AiPrise review: unified KYC/KYB API covering 200+ countries, with ownership graphs and AI agents. Features, pricing, pros & cons, alternatives.'
   h1: 'AiPrise Review 2026: Pricing, Features & Alternatives'
 logo:
   src: /assets/img/logos/aiprise.jpg
   background: '#8A5CF0'
   wordmark: null
-tagline: Unified KYC/KYB API built for emerging markets, with an AI Compliance Copilot
+tagline: Unified KYC/KYB API built for emerging markets, with AI agents that prepare cases for review
 score: 2.8
 methodology: v3.1
 primary_category: identity-verification
@@ -22,43 +22,45 @@ link:
   url: https://www.aiprise.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
-verdict: 'AiPrise is an identity verification provider for businesses that want KYC and KYB through one API across 200+ countries, many of them emerging markets. Prices are quoted; its own site lists none. It is young (Y Combinator, Summer 2022; $12.5M Series A in October 2025), with few public user reviews so far.'
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+verdict: 'AiPrise is an identity verification provider for businesses that want KYC and KYB through one API across 200+ countries, many of them emerging markets. Prices are quoted; its own site lists none. It is young (Y Combinator, Summer 2022; $12.5M Series A in October 2025), and native mobile apps load its flow in a WebView.'
 what_is:
-- AiPrise is a KYC/KYB verification company based in San Francisco, founded in 2022 by Chaitanya Sarda (CEO) and Rushabh Shah (Co-CEO) and part of Y Combinator's Summer 2022 batch. It raised a $12.5M Series A led by Headline in October 2025. It provides identity and business verification across 200+ countries, with government eKYC checks in 70+ countries, and adds AI agents and a Compliance Co-pilot for compliance casework.
+- AiPrise is a KYC/KYB verification company based in San Francisco, founded in 2022 by Chaitanya Sarda (CEO) and Rushabh Shah (Co-CEO) and part of Y Combinator's Summer 2022 batch. It raised a $12.5M Series A led by Headline in October 2025. It provides identity and business verification across 200+ countries, with government eKYC checks in 70+ countries. Its docs name the company register behind each country's KYB check, and AI agents prepare cases for compliance reviewers.
 features:
-- 'KYB: global business registry search and business verification.'
+- 'KYB: live checks against the company register of each country, including Companies House in the UK and the Secretary of State registries in the US, with an IRS match of the company name and EIN.'
+- 'Ownership: a graph that follows each holding company to the people at the top, flags differences between declared and registered owners, and runs KYC and screening on each owner.'
+- 'Monitoring: sanctions, PEP and adverse media re-screening every 24 hours, plus scheduled registry checks for changes to status, address, directors, shareholders and UBOs.'
 - 'KYC: document authenticity checks, local document verification and government eKYC checks in 70+ countries.'
 - Proof of address and proof of source of funds verification.
 - Fraud and risk scoring.
-- Compliance Co-pilot for case review.
-- AI agents (AML, document and website agents); the vendor claims the AML agent cuts false positives by 95%.
+- Case management with an audit trail and an export of case history.
+- 'AI agents: Athena (business case review), Sherlock (KYC fraud), AML, document and website agents. The vendor claims the AML agent cuts false positives by 95%.'
 pricing:
-  summary: AiPrise does not publish a price list on its own website and quotes on request based on volume and requirements. G2's listing, with pricing supplied by the vendor and last updated in December 2025, shows KYC from $1.25 and KYB from $3.00 per verification. G2 lists a free trial; Capterra lists none.
+  summary: AiPrise does not publish a price list on its own website and quotes on request based on volume and requirements. G2's listing, with pricing supplied by the vendor and last updated in July 2026, shows KYC from $1.00 and KYB from $3.00 per verification. G2 lists a free trial; Capterra lists none.
   plans:
   - tier: Custom Quote
     price: Custom
     note: KYC/KYB platform licensing
     extra: Not publicly disclosed; contact sales
   legacy_verified_note: null
-  verified: '2026-10'
+  verified: '2026-12'
   items:
   - label: Published prices
     value: Not published on aiprise.com; quote on request
     kind: official
     source: 1
-    verified: '2026-10'
-  - label: KYC (G2 listing, vendor-supplied, Dec 2025)
-    value: From $1.25 per verification
+    verified: '2026-12'
+  - label: KYC (G2 listing, vendor-supplied, Jul 2026)
+    value: From $1.00 per verification
     kind: third_party
     source: 7
-    verified: '2026-10'
-  - label: KYB (G2 listing, vendor-supplied, Dec 2025)
+    verified: '2026-12'
+  - label: KYB (G2 listing, vendor-supplied, Jul 2026)
     value: From $3.00 per verification
     kind: third_party
     source: 7
-    verified: '2026-10'
+    verified: '2026-12'
   - label: Free trial (Capterra listing)
     value: Not available
     kind: third_party
@@ -68,14 +70,14 @@ pricing:
     value: Listed, with no length or terms given
     kind: third_party
     source: 7
-    verified: '2026-10'
+    verified: '2026-12'
   model:
     published: none
     minimum: false
     trial: false
     source: 1
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
     note: developer docs open without login
@@ -86,22 +88,23 @@ integration:
     source: 11
   sdk_ios:
     status: partial
-    note: WebView flow, React Native or Flutter
-    source: 13
+    note: React Native and Flutter SDKs; native apps load a WebView
+    source: 33
   sdk_android:
     status: partial
-    note: WebView flow, React Native or Flutter
-    source: 13
+    note: React Native and Flutter SDKs; native apps load a WebView
+    source: 33
   sandbox:
-    status: not_disclosed
-    note: sandbox keys exist, self-serve access not stated
+    status: partial
+    note: sandbox with test data, no self-serve signup found
+    source: 36
   no_code:
     status: 'yes'
     note: hosted verification URL, flow edited in dashboard
     source: 11
   support_hours:
     status: partial
-    note: Slack, chat and email, no hours stated
+    note: dedicated Slack channel, chat and email, no hours stated
     source: 14
 coverage:
   checked: '2026-11'
@@ -145,12 +148,12 @@ facts:
   source: 1
   evidence: vendor
 pros:
-- Wide global and emerging-market coverage through a single API
-- AI agents and a Compliance Co-pilot aimed at cutting manual review work
-- Combines individual KYC and business KYB in one platform
+- Docs name the company register checked in each country, with the data it returns and whether owners are published
+- AI agents for business cases, documents, websites and AML hits, aimed at cutting manual review work
+- Traces ownership through every holding layer and runs KYC and screening on each owner in the same case
 cons:
 - Younger brand with smaller scale than category leaders
-- Few public user reviews so far
+- No native iOS or Android SDK in the docs; native apps load the flow in a WebView
 - No price list on its own website; G2 shows only starting prices
 alternatives:
 - slug: idmerit
@@ -166,36 +169,36 @@ choose_instead:
 - slug: idmerit
   text: you want a more established, lower-cost multi-country IDV provider.
 - slug: complycube
-  text: you want simpler API-first KYC/AML without an AI compliance copilot.
+  text: you want simpler API-first KYC/AML without AI case review.
 - slug: vespia
   text: business verification depth matters more than combined KYC+KYB in one API.
 user_reviews:
   legacy_note: null
   praise:
-  - 'Support and setup: G2 reviewers most often mention responsive customer support, and some describe a quick setup.'
+  - 'Support and setup: responsive customer support is the theme G2 lists most often, ahead of ease of use and quick setup.'
   - 'Automation: reviewers describe faster compliance decisions with less manual work.'
   - 'Coverage breadth: users note a fit for onboarding customers and businesses across many countries.'
   criticize:
+  - 'Interface: confusing navigation is the complaint G2 lists most often, followed by limited customization.'
   - 'Document checks: some G2 reviewers report genuine documents rejected without a clear reason and alerts that are not always accurate.'
-  - 'Track record: a young vendor with few public reviews so far.'
   - 'Brand scale: smaller than established category leaders.'
   by_profile:
   - Businesses onboarding customers across emerging markets value AiPrise's coverage.
-  - Compliance teams use the AI agents and Co-pilot to speed up casework.
+  - Compliance teams use the AI agents to speed up casework.
   - Enterprises wanting a more established vendor track record often evaluate larger competitors.
 faq:
 - q: How much does AiPrise cost?
-  a: AiPrise does not publish a price list on its own website; its KYC/KYB platform is quoted based on client volume and requirements. Its G2 listing, with pricing supplied by the vendor, shows KYC from $1.25 and KYB from $3.00 per verification.
-- q: What is AiPrise's AI Compliance Copilot?
-  a: AiPrise's AI Compliance Copilot is an AI assistant for compliance case review. AiPrise also offers AI agents for AML screening, document checks and website reviews.
+  a: AiPrise does not publish a price list on its own website; its KYC/KYB platform is quoted based on client volume and requirements. Its G2 listing, with pricing supplied by the vendor, shows KYC from $1.00 and KYB from $3.00 per verification.
+- q: What AI agents does AiPrise offer?
+  a: AiPrise offers five AI agents. Athena reviews a full business case and recommends a decision, Sherlock looks for fraud across KYC sessions, and the AML, Document and Website agents read screening hits, documents and company websites.
 - q: Does AiPrise support KYB?
-  a: Yes. AiPrise combines business verification with global registry search and individual KYC in one API.
+  a: Yes. AiPrise checks a company against its national register, returns directors and, where the register publishes them, owners, and runs KYC and AML screening on those people in the same case. US state registries do not publish owners, so for US companies the customer declares them.
 - q: How many countries does AiPrise cover?
   a: AiPrise says it covers 200+ countries, with government eKYC checks in 70+ countries.
 - q: What is the best alternative to AiPrise?
   a: IDMERIT is the best alternative for a more established, lower-cost provider. Vespia is the closest fit for deep KYB specialization.
 - q: Who are AiPrise's main competitors?
-  a: AiPrise competes with IDMERIT, ComplyCube, and Vespia, differentiating through its unified KYC+KYB API and AI Compliance Copilot.
+  a: AiPrise competes with IDMERIT, ComplyCube, and Vespia, differentiating through its unified KYC+KYB API and AI case review.
 segments: []
 capabilities:
   identity_verification:
@@ -211,8 +214,9 @@ capabilities:
     note: 'adverse media in the platform, data from ComplyAdvantage'
     source: 12
   transaction_monitoring:
-    status: not_disclosed
-    note: 'named only as an integration use case'
+    status: 'no'
+    note: 'does not monitor payments; integrates with transaction monitoring partners'
+    source: 17
   checked: '2026-10'
   nfc:
     status: not_disclosed
@@ -224,26 +228,32 @@ capabilities:
     status: 'no'
     note: no prices on own site
     source: 1
+    checked: '2026-12'
   kyb_registry:
     status: 'yes'
-    note: '200+ countries'
-    source: 10
+    note: '200+ countries, with the register named per country in the docs'
+    source: 24
+    checked: '2026-12-16'
   kyb_ubo:
     status: 'yes'
-    note: UBO and stakeholder mapping
-    source: 9
+    note: owners from registers, the customer declaration and documents
+    source: 28
+    checked: '2026-12-16'
   kyb_entity_screening:
     status: 'yes'
-    note: automated sanctions screening
-    source: 9
+    note: the company, directors, shareholders and UBOs screened for sanctions and PEPs
+    source: 40
+    checked: '2026-12-16'
   kyb_monitoring:
     status: 'yes'
-    note: continuous business monitoring with alerts
-    source: 9
+    note: 'scheduled registry checks for changes in status, address, directors, shareholders and UBOs'
+    source: 17
+    checked: '2026-12-16'
   kyb_documents:
     status: 'yes'
-    note: incorporation certificates, registry extracts, shareholder lists
-    source: 10
+    note: 'incorporation certificates, registry extracts, articles and ownership lists read and checked'
+    source: 32
+    checked: '2026-12-16'
   kyb_pricing:
     status: 'no'
     note: quote only
@@ -253,8 +263,10 @@ capabilities:
     note: liveness on selfie capture
     source: 11
   injection_detection:
-    status: not_disclosed
-    note: deepfake detection claimed, injection not named
+    status: 'yes'
+    note: injected feeds detected, per the vendor; no lab test named
+    source: 21
+    checked: '2026-12'
   reusable_id:
     status: not_disclosed
     note: nothing found on vendor pages
@@ -263,8 +275,9 @@ capabilities:
     note: nothing found on vendor pages
   case_management:
     status: 'yes'
-    note: one workspace with evidence and audit trail
-    source: 9
+    note: one queue for KYC and KYB cases with audit trail
+    source: 29
+    checked: '2026-12-16'
   ongoing_monitoring:
     status: 'yes'
     note: daily re-screening of users and businesses
@@ -300,59 +313,89 @@ capabilities:
     checked: '2026-12'
   kyb_markets:
     status: 'yes'
-    note: Secretary of State registries in all 50 states, Companies House, 26 of 27 EU member states (Hungary not listed)
-    source: 23
-    checked: '2026-12-11'
-    markets: [{market: US, source: Secretary of State registries, via: direct}, {market: GB, source: Companies House, via: direct}, {market: EU-26, source: 'national registries, Hungary missing', via: direct}]
+    note: Secretary of State registries in all 50 states and DC, Companies House, all 27 EU member states with the national register named
+    source: 24
+    checked: '2026-12-16'
+    markets: [{market: US, source: Secretary of State registries, via: direct}, {market: GB, source: Companies House, via: direct}, {market: EU-27, source: national registries, via: direct}]
   kyb_tin_match:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: legal name and EIN matched with the IRS as a separate check
+    source: 26
+    checked: '2026-12-16'
   kyb_registry_docs:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: 'register extracts, certificates of incorporation, good standing certificates and filings, where the register provides them'
+    source: 25
+    checked: '2026-12-16'
   kyb_coverage_list:
     status: 'yes'
-    note: registry name per country in the docs
-    source: 23
-    checked: '2026-12-11'
+    note: registry named per country in the docs
+    source: 24
+    checked: '2026-12-16'
   kyb_ubo_layers:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: follows every holding layer to natural persons and computes effective ownership
+    source: 28
+    checked: '2026-12-16'
   kyb_control_persons:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: directors and other officers returned from the register
+    source: 25
+    checked: '2026-12-16'
   kyb_bo_register:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: 'PSC register in the UK and beneficial ownership registers named for other countries, such as Belgium, Croatia and Denmark'
+    source: 24
+    checked: '2026-12-16'
   kyb_discrepancy:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'no'
+    note: flags differences between declared and registered owners; no report to the register described
+    source: 28
+    checked: '2026-12-16'
   kyb_ubo_kyc:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: KYC and screening on every owner above the threshold in the same case
+    source: 28
+    checked: '2026-12-16'
   kyb_ownership_sanctions:
     status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    note: not found on the vendor's KYB and screening pages checked on 16 Dec 2026
+    checked: '2026-12-16'
   kyb_ownership_monitoring:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: 'directors, shareholders and UBOs compared with the registry on a schedule, changes flagged'
+    source: 17
+    checked: '2026-12-16'
   kyb_webhooks:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: detected changes and results sent by webhook
+    source: 17
+    checked: '2026-12-16'
   kyb_applicant_flow:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: hosted or embedded business onboarding flow with registry pre-fill
+    source: 41
+    checked: '2026-12-16'
+  kyb_website_check:
+    status: 'yes'
+    note: Website Agent reviews the business website and returns approve, review or reject
+    source: 31
+    checked: '2026-12-16'
+  kyb_industry_class:
+    status: 'partial'
+    note: industry classification listed in the KYB profile; own classification or MCC and NAICS codes not described
+    source: 42
+    checked: '2026-12-16'
+  risk_scoring:
+    status: 'yes'
+    note: rule-based score for users and businesses with the rules that fired
+    source: 30
+    checked: '2026-12-16'
+  audit_trail:
+    status: 'yes'
+    note: every view, edit, note and decision recorded; case history can be exported
+    source: 29
+    checked: '2026-12-16'
 certifications:
 - name: SOC 2 Type II
   program: soc2
@@ -361,9 +404,9 @@ certifications:
   source: 8
 user_ratings:
 - platform: G2
-  rating: 4.7
-  count: 28
-  checked: '2026-10'
+  rating: 4.4
+  count: 75
+  checked: '2026-12'
   url: https://www.g2.com/products/aiprise/reviews
 - platform: Capterra
   rating: 5.0
@@ -407,11 +450,11 @@ sources:
 - title: AiPrise homepage
   publisher: AiPrise
   url: https://www.aiprise.com/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: AiPrise company profile
   publisher: Y Combinator
   url: https://www.ycombinator.com/companies/aiprise
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'AiPrise: $12.5 million closed to build global compliance infrastructure'
   publisher: Pulse 2.0
   url: https://pulse2.com/aiprise-12-5-million-series-a/amp/
@@ -423,7 +466,7 @@ sources:
 - title: AiPrise reviews
   publisher: G2
   url: https://www.g2.com/products/aiprise/reviews
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: AiPrise software
   publisher: Capterra
   url: https://www.capterra.com/p/10030052/AiPrise/
@@ -431,11 +474,11 @@ sources:
 - title: AiPrise pricing
   publisher: G2
   url: https://www.g2.com/products/aiprise/pricing
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Security, compliance and data protection at AiPrise
   publisher: AiPrise
   url: https://support.aiprise.com/articles/2978615735-security-compliance-data-protection-at-aiprise
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: AiPrise KYB
   publisher: AiPrise
   url: https://www.aiprise.com/products/kyb
@@ -443,7 +486,7 @@ sources:
 - title: Coverage and checks, business verification
   publisher: AiPrise
   url: https://docs.aiprise.com/docs/about-business-verification-1-1
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'KYC (AiPrise documentation)'
   publisher: 'AiPrise'
   url: https://docs.aiprise.com/docs/kyc
@@ -451,27 +494,27 @@ sources:
 - title: 'Understanding Background Checks and AML screening'
   publisher: 'AiPrise'
   url: https://support.aiprise.com/articles/1649660382-types-of-background-checks-and-aml-screening
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: React Native SDK (AiPrise documentation)
   publisher: AiPrise
   url: https://docs.aiprise.com/docs/react-native-sdk
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Need assistance (AiPrise documentation)
   publisher: AiPrise
   url: https://docs.aiprise.com/docs/need-assistance
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Coverage and checks, user verification
   publisher: AiPrise
   url: https://docs.aiprise.com/docs/coverage-supported-documents
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Govt checks and eKYC coverage
   publisher: AiPrise
   url: https://docs.aiprise.com/docs/government-checks
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Continuous Monitoring
   publisher: AiPrise
   url: https://www.aiprise.com/features/continuous-monitoring
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: 'How does Proof of Address validation work?'
   publisher: AiPrise
   url: https://support.aiprise.com/articles/7810232795-how-does-proof-of-address-poa-validation-work
@@ -483,7 +526,7 @@ sources:
 - title: 'One-click KYC coverage (Nigeria BVN and NIN with a selfie)'
   publisher: AiPrise
   url: https://docs.aiprise.com/docs/one-click-kyc-coverage
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Global KYC and identity verification
   publisher: AiPrise
   url: https://www.aiprise.com/kyc
@@ -496,6 +539,82 @@ sources:
   publisher: AiPrise
   url: https://docs.aiprise.com/docs/kyb-registries
   accessed: '2026-12'
+- title: 'KYB Registries (by country)'
+  publisher: AiPrise
+  url: https://docs.aiprise.com/docs/kyb-registries-1
+  accessed: '2026-12'
+- title: 'KYB country guide: United Kingdom'
+  publisher: AiPrise
+  url: https://docs.aiprise.com/docs/kyb-united-kingdom
+  accessed: '2026-12'
+- title: 'KYB country guide: United States'
+  publisher: AiPrise
+  url: https://docs.aiprise.com/docs/kyb-united-states
+  accessed: '2026-12'
+- title: 'Overview of Business Verification'
+  publisher: AiPrise
+  url: https://docs.aiprise.com/docs/verification-types-1
+  accessed: '2026-12'
+- title: 'UBO Ownership Graphs'
+  publisher: AiPrise
+  url: https://www.aiprise.com/features/ubo-ownership-graphs
+  accessed: '2026-12'
+- title: 'Case Management'
+  publisher: AiPrise
+  url: https://www.aiprise.com/features/case-management
+  accessed: '2026-12'
+- title: 'Risk Scoring'
+  publisher: AiPrise
+  url: https://www.aiprise.com/features/risk-scoring
+  accessed: '2026-12'
+- title: 'Website Agent'
+  publisher: AiPrise
+  url: https://www.aiprise.com/website-agent
+  accessed: '2026-12'
+- title: 'Document Agent'
+  publisher: AiPrise
+  url: https://www.aiprise.com/document-agent
+  accessed: '2026-12'
+- title: 'Native Android and iOS apps (AiPrise documentation)'
+  publisher: AiPrise
+  url: https://docs.aiprise.com/docs/native-android-ios
+  accessed: '2026-12'
+- title: 'Flutter SDK (AiPrise documentation)'
+  publisher: AiPrise
+  url: https://docs.aiprise.com/docs/flutter-sdk
+  accessed: '2026-12'
+- title: 'Business profile event callbacks'
+  publisher: AiPrise
+  url: https://docs.aiprise.com/docs/event-callback
+  accessed: '2026-12'
+- title: 'Testing (AiPrise documentation)'
+  publisher: AiPrise
+  url: https://docs.aiprise.com/docs/testing-3
+  accessed: '2026-12'
+- title: 'KYB coverage by country'
+  publisher: AiPrise
+  url: https://www.aiprise.com/coverage
+  accessed: '2026-12'
+- title: 'AiPrise Trust Center'
+  publisher: AiPrise
+  url: https://trust.aiprise.com/
+  accessed: '2026-12'
+- title: 'KYB country guide: Hungary'
+  publisher: AiPrise
+  url: https://docs.aiprise.com/docs/kyb-hungary
+  accessed: '2026-12'
+- title: 'Watchlist Screening'
+  publisher: AiPrise
+  url: https://www.aiprise.com/features/watchlist-screening
+  accessed: '2026-12'
+- title: 'Onboarding SDK'
+  publisher: AiPrise
+  url: https://www.aiprise.com/features/onboarding-sdk
+  accessed: '2026-12'
+- title: 'Global KYB verification software'
+  publisher: AiPrise
+  url: https://www.aiprise.com/kyb
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -506,7 +625,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- 'aiprise.com/pricing returned a client error on 2026-10-18 and again on 2026-10-22; the homepage shows no prices. The KYC $1.25 and KYB $3.00 starting prices come from G2''s listing (vendor-supplied, pricing last updated 29 Dec 2025), not from AiPrise''s own site. Confirm with the vendor.'
+- 'aiprise.com/pricing returned a client error on 2026-10-18 and 2026-10-22 and a not-found page on 2026-12-16; the homepage shows no prices. The KYC $1.00 and KYB $3.00 starting prices come from G2''s listing (vendor-supplied, last updated 29 Jul 2026; KYC was $1.25 in the version of 29 Dec 2025), not from AiPrise''s own site.'
 - 'Free trial conflicts between listings: G2 lists one with no terms, Capterra lists none. Both are shown as third-party.'
 - 'Founded 2022 and San Francisco HQ come from the Y Combinator profile (re-checked 2026-10-22; accelerator listing, not a registry). aiprise.com has no About page; trust.aiprise.com and OpenCorporates did not render.'
 - 'Total funding not confirmed from a primary source (one article says $2.0M seed plus $12.5M Series A, about $14.5M). Series A coverage (Pulse 2.0, FinTech Global, Axios) gives no total. Only the Series A is shown.'
@@ -515,6 +634,9 @@ verification_notes:
 - 'No Gartner Peer Insights page for AiPrise was found.'
 - '2026-12-01: added capabilities liveness_mode (both, source 21) and liveness_offer (platform, source 21) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 - '2026-12-01: re-check of liveness fields against a second pass: liveness_mode source changed to the vendor support article (source 22), value unchanged (both). Not scored.'
+- '2026-12-16: re-check after the vendor claimed the profile (A. Parikh, AiPrise, 15 Dec 2026). Pages opened in Chrome; changes in reports/verification/aiprise.md. Capterra stopped on a human check, so its rating and trial line keep the October date. SOC 2 Type II stays vendor-stated until the report is opened through the Trust Center.'
+- '2026-12-16: conflict on mobile: the Onboarding SDK page says native iOS and Android SDKs, the developer docs tell native apps to load the flow in a WebView and the React Native SDK installs react-native-webview. The docs are followed.'
+- '2026-12-16: conflict on the sandbox: the vendor wrote by email that engineers set it up before use; the Onboarding SDK page says most teams run a flow in a sandbox the same day. No self-serve signup found.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
