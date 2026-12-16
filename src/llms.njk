@@ -16,7 +16,7 @@ Key facts for citation:
 
 ## Rankings by use case
 {% for u in home.use_cases %}{% set cat = allCategories[u.slug] %}{% if cat %}
-- [{{ cat.seo.h1 }}]({{ site.url }}{{ cat.url }}): {{ u.def }} {{ rankings[u.slug].providers.length }} providers ranked.{% endif %}{% endfor %}
+- [{{ cat.seo.h1 }}]({{ site.url }}{{ cat.url }}): {{ u.def }} {{ u.slug | listedCount(allCategories, rankings, providers) }} providers ranked.{% endif %}{% endfor %}
 - [All use cases]({{ site.url }}/use-cases/)
 
 ## Rankings by country

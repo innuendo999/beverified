@@ -298,6 +298,22 @@ export function igamingChips(q) {
   return out.slice(0, 5);
 }
 
+// KYB ranking (KYB 1.0, docs/scoring-kyb.md). Registries count only where the vendor names them (kyb_markets[]).
+const kybEu = (q) => Math.max(0, ...(q?.capabilities?.kyb_markets?.markets || []).map((m) => +((/^EU-(\d+)$/.exec(m.market) || [])[1] || 0)));
+const kybMarket = (q, m) => (q?.capabilities?.kyb_markets?.markets || []).some((x) => x.market === m && x.via === "direct"); // a partner's registry (Socure) gets no mark
+const kybMarkets = (q) => [kybMarket(q, "US") && "US", kybMarket(q, "GB") && "UK", kybEu(q) && (kybEu(q) === 27 ? "all 27 EU countries" : `${kybEu(q)} EU countries`)].filter(Boolean);
+// Registries named, owner change alerts and the published KYB price, for the rows of the full list.
+export function kybFacts(q) {
+  const c = q?.capabilities || {}, p = c.kyb_pricing, o = c.kyb_ownership_monitoring?.status;
+  const amount = p?.status === "yes" && (String(p.note).match(/[$€£][\d.,]*\d/) || [])[0];
+  return {
+    us: kybMarket(q, "US"), uk: kybMarket(q, "GB"), eu: kybEu(q),
+    registries: kybMarkets(q).join(", ") || "None named in the US, UK or EU",
+    alerts: o === "yes" ? "Yes" : o === "partial" ? "Partly" : "None found",
+    price: amount ? `From ${amount} a check` : p?.status === "partial" ? "Partly published" : "Not published",
+  };
+}
+
 export function v2Evidence(c, q, fit) {
   if (c.evidence === "igaming") return { ...igamingTop3(q), chips: igamingChips(q) };
   if (c.evidence === "age") return { ...ageTop3(q), chips: ageChips(q), tools: ageTools(q) };

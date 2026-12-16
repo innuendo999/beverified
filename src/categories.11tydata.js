@@ -4,11 +4,15 @@
 import { buildMatrix } from "./_lib/capabilities.js";
 import { termForCapability } from "./_lib/glossary.js";
 import { calcProvider } from "./_lib/budget.js";
-import { v2Evidence } from "./_lib/ranking-evidence.js";
-import { rankingSponsor } from "./_lib/placements.js";
+import { v2Evidence, kybFacts } from "./_lib/ranking-evidence.js";
+import { listOf, listedCount, weakPoint, sharedByTop3, priceLine, explainerSections, otherTools } from "./_lib/ranking-full.js";
+import { rankingSponsor, rankingListSponsor } from "./_lib/placements.js";
 import { amlGrid } from "./_lib/aml-grid.js";
 import { amlBanksFit } from "./_lib/aml-banks-fit.js";
 import { trEntry, trPicker } from "./_lib/ranking-tr.js";
+
+// layout: full is layout v2 with the whole list, filters and a second sponsor slot.
+const isV2 = (c) => c.layout === "v2" || c.layout === "full";
 
 export default {
   pagination: { data: "categories", size: 1, alias: "c", resolve: "values", addAllPagesToCollections: true },
@@ -23,7 +27,7 @@ export default {
     // record (pricing.items[] entry named by the ranking's price_item, else facts[] "From"), dated by
     // pricing.verified, so the table, the card and the review show the same figure. Other categories
     // still show legacy_price_shown until they are switched over one by one.
-    entries: (d) => (d.rankings[d.c.slug]?.providers || []).map((r, i) => {
+    entries: (d) => listOf(d.c, d.rankings, d.providers).map((r, i) => {
       const q = r.slug ? d.providers[r.slug] || null : null;
       let price = r.legacy_price_shown || null, priceVerified = null;
       // price_from: false on a ranking entry = no price shown (the record's "From" is for another product, e.g. on the Fraud ranking).
@@ -49,32 +53,50 @@ export default {
       const costS = cs?.cost_s ?? null, costM = cs?.cost_m ?? null;
       // Layout v2 (category file layout: v2): evidence for the top 3 table and the chips on each list row.
       // Price chip shows the listed text as it is ("From" is already part of it where it applies).
-      const v2 = d.c.layout === "v2" && q ? { ...v2Evidence(d.c, q, d.travelRuleFit), price: price || null } : null;
+      const v2 = isV2(d.c) && q ? { ...(d.c.layout === "v2" ? v2Evidence(d.c, q, d.travelRuleFit) : {}), price: price || null } : null;
+      // Full list: what the buyer checks first (registries named, owner alerts, KYB price) and one weak point per row.
+      const full = d.c.layout === "full" && q ? { ...kybFacts(q), weak: weakPoint(d.c, q, r, !/^None/.test(kybFacts(q).registries)) } : null;
       // AML for Banks: "For banks" facts the vendor states (category file fit_line: aml-banks).
       const fit = d.c.fit_line === "aml-banks" && q ? amlBanksFit(q, d.amlBanksEvidence?.[q.slug]) : null;
       // Travel Rule layout (layout: tr): networks, deployment and criterion scores from the record.
       const tr = d.c.layout === "tr" && q ? trEntry(d.c, q, d.travelRuleFit) : null;
-      return { rank: i + 1, r, q, price, priceVerified, score, costS, costM, v2, fit, tr };
+      return { rank: i + 1, r, q, price, priceVerified, score, costS, costM, v2, fit, tr, full };
     }),
     // Layout v2: month of the oldest price check among the top 3 (pricing.verified), for the top 3 caption.
     top3Checked: (d) => {
-      if (d.c.layout !== "v2" && d.c.layout !== "tr") return null;
+      if (!isV2(d.c) && d.c.layout !== "tr") return null;
       const ym = (d.rankings[d.c.slug]?.providers || []).slice(0, 3)
         .map((r) => String(d.providers[r.slug]?.pricing?.verified || "").slice(0, 7)).filter((x) => /^\d{4}-\d{2}$/.test(x)).sort()[0];
       return ym ? new Date(`${ym}-01T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : null;
     },
     // Layout v2: the commission disclosure shows only when the list carries an affiliate or paid link (owner, 2026-11-17).
-    hasPaidLink: (d) => (d.rankings[d.c.slug]?.providers || []).some((r) => r.site_link && ["affiliate", "paid"].includes(d.providers[r.slug]?.link?.type)),
+    hasPaidLink: (d) => [...listOf(d.c, d.rankings, d.providers), ...otherTools(d.c, d.providers).flatMap((g) => g.items.map((x) => ({ slug: x.q.slug, site_link: x.site })))].some((r) => r.site_link && ["affiliate", "paid"].includes(d.providers[r.slug]?.link?.type)),
     // Layout v2: one sponsor slot under the top 3 (placements.yml surface: ranking), with its real rank and the
     // score this page ranks on. Never changes the order of the list.
     rankSponsor: (d) => {
-      if (d.c.layout !== "v2" && d.c.layout !== "tr") return null;
+      if (!isV2(d.c) && d.c.layout !== "tr") return null;
       const s = rankingSponsor(d.placements, { rankings: d.rankings, providers: d.providers }, d.c.slug);
       if (!s) return null;
       const q = s.provider;
       const score = d.c.score_source === "category" ? q.category_scores?.[d.c.slug]?.score ?? null : q.score;
+      // Full list: the sponsor has its own row, so the card repeats that row's rank.
+      if (d.c.layout === "full") {
+        const row = (d.entries || []).find((e) => e.q?.slug === s.slug);
+        return row ? { ...s, score, rank: row.rank, outside: false, entry: s.entry || { tagline: row.r.tagline } } : null;
+      }
       return { ...s, score };
     },
+    // Full list: the sponsor card after position 10, with the rank and score of its own row.
+    listSponsor: (d) => {
+      if (d.c.layout !== "full") return null;
+      const s = rankingListSponsor(d.placements, { rankings: d.rankings, providers: d.providers, categories: d.categories }, d.c.slug);
+      const row = s && (d.entries || []).find((e) => e.q?.slug === s.slug);
+      return row ? { ...s, rank: row.rank, score: row.score, entry: { tagline: s.tagline || row.r.tagline } } : null;
+    },
+    fullLines: (d) => (d.c.layout === "full" ? { top3: sharedByTop3(d.entries), price: priceLine(d.entries) } : null),
+    // Full list: the explainer as sections, each H2 beside its text.
+    explainerParts: (d) => (d.c.layout === "full" ? explainerSections(d.c.explainer_html) : []),
+    otherTools: (d) => otherTools(d.c, d.providers),
     // Ranking tools (category file ranking_tools: liveness; owner approved the canvas "BeVerified Liveness: evidence coverage
     // and buyer fit filter (mockup)", 2026-12-01): fit filter counts over the listed providers, and the shortlist data.
     rankingTools: (d) => {
@@ -131,11 +153,15 @@ export default {
       .filter((x) => x.segment && x.q),
     related: (d) => (d.c.adjacent || []).map((slug) => {
       const cat = Object.values(d.categories).find((x) => x.slug === slug);
-      return cat ? { slug, url: cat.url, name: cat.breadcrumb_label, count: (d.rankings[slug]?.providers || []).length } : null;
+      return cat ? { slug, url: cat.url, name: cat.breadcrumb_label,
+        // First three of that ranking for the full-list layout; providers kept out of promo spots (site.json v3.promoHide) are skipped.
+        top: (d.rankings[slug]?.providers || []).filter((r) => r.slug && d.providers[r.slug] && !(d.site.v3.promoHide || []).includes(r.slug)).slice(0, 3)
+          .map((r) => ({ name: r.name, wordmark: d.providers[r.slug].logo?.wordmark || null })),
+        count: listedCount(slug, d.categories, d.rankings, d.providers) } : null;
     }).filter(Boolean),
     jsonld: (d) => {
       const c = d.c, url = d.site.url + c.url;
-      const list = d.rankings[c.slug]?.providers || [];
+      const list = listOf(c, d.rankings, d.providers);
       const graph = [
         { "@type": "CollectionPage", "@id": `${url}#webpage`, url, name: c.seo?.h1,
           ...(c.updated || c.last_verified ? { dateModified: [c.updated, c.last_verified].filter(Boolean).sort().pop() } : {}) },
