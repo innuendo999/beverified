@@ -238,10 +238,10 @@ export function livenessTools(c, q) {
 }
 
 // Age verification ranking (proposal 2026-12-10, docs/scoring-age-verification.md). Methods from the age_* keys, green only
-// for an age assurance certificate or KJM assessment we opened. Fit flags for the fit filter; no shortlist yet.
+// for an age assurance certificate or KJM assessment we opened. The fit filter went with the full list (16 Dec 2026).
 const AGE_METHODS = [["age_facial_estimation", "Face estimation"], ["age_document", "Photo ID"], ["age_open_banking", "Open banking"],
-  ["age_mobile_operator", "Mobile operator"], ["age_credit_card", "Credit card"], ["age_digital_id", "Digital ID"], ["age_email_estimation", "Email estimation"]];
-const AGE_NO_FACE = ["age_open_banking", "age_mobile_operator", "age_credit_card", "age_email_estimation"];
+  ["age_mobile_operator", "Mobile operator"], ["age_credit_card", "Credit card"], ["age_digital_id", "Digital ID"], ["age_email_estimation", "Email estimation"], ["age_database", "Database check"]];
+const AGE_NO_FACE = ["age_open_banking", "age_mobile_operator", "age_credit_card", "age_email_estimation", "age_database"];
 const AGE_CERT = /27566|ACCS|PAS ?1296/;
 const ageMethods = (q) => AGE_METHODS.filter(([k]) => q?.capabilities?.[k]?.status === "yes").map(([, l]) => l);
 const ageCert = (q) => {
@@ -251,7 +251,7 @@ const ageCert = (q) => {
 export function ageTop3(q) {
   const m = ageMethods(q), cert = ageCert(q);
   return { cols: [
-    { label: "Age checks offered", icon: "id-card", ok: "", text: m.length ? `${m.length} of 7: ${m.join(", ")}` : "None stated" },
+    { label: "Age checks offered", icon: "id-card", ok: "", text: m.length ? `${m.length} of 8: ${m.join(", ")}` : "None stated" },
     { label: "Age assurance certificate", icon: "certificate", ok: cert === "confirmed" ? "Confirmed" : "", text: cert === "vendor" ? "Vendor-stated only" : cert ? "" : "None found" },
   ] };
 }
@@ -263,11 +263,6 @@ export function ageChips(q) {
   if (certs(q).some((c) => /KJM/.test(c.name))) out.push({ label: kjmOk ? "KJM approval (Germany)" : "KJM approval (vendor-stated)", ok: kjmOk, icon: "shield-check" });
   for (const l of ageMethods(q)) out.push({ label: l, ok: false });
   return out.slice(0, 5);
-}
-export function ageTools(q) {
-  const c = q?.capabilities || {}, yes = (k) => c[k]?.status === "yes";
-  // Device and over/under filters wait for age_on_device and age_signal_only (Age Verification 1.0 data pass).
-  return { fit: { noface: AGE_NO_FACE.some((k) => yes(k)), reuse: yes("age_reusable") } };
 }
 
 // iGaming KYC ranking (docs/scoring-igaming-kyc.md). Database routes count only markets with a named source that holds
@@ -314,9 +309,66 @@ export function kybFacts(q) {
   };
 }
 
+// ---- Full list (layout: full). What each category shows beside the score: up to three narrow columns (a mark or a
+// count) and the facts of the top 3 board. Every value comes from the record; a mark means the vendor describes it on its
+// own pages, or for a certificate that we confirmed it. The sentence above the list explains the columns.
+const mark = (label, on, yes = "Yes", no = "Not found") => ({ label, kind: "mark", on: !!on, aria: on ? yes : no });
+const count = (label, n, of) => ({ label, kind: "count", on: n > 0, value: n, aria: n ? `${n} of ${of}` : "None found" });
+const fact = (col) => ({ label: col.label, value: [col.ok, col.text].filter(Boolean).join(", ") });
+const named = (f) => (f?.value && f.value !== "not stated" && f.url ? f.value : null);
+const FULL = {
+  kyb: {
+    lede: "A dot means the vendor names the registry it checks in that market; for the EU we show how many of the 27 countries.",
+    facts: (q) => {
+      const k = kybFacts(q), reg = (label, on) => mark(label, on, "Registry named", "None named");
+      return { ...k, cols: [reg("US", k.us), reg("UK", k.uk), { label: "EU", kind: "count", on: !!k.eu, value: k.eu, aria: k.eu ? `${k.eu} of 27 countries` : "None named" }],
+        top: [{ label: "Registries named", value: k.registries, shared: true }, { label: "Owner change alerts", value: k.alerts }, { label: "KYB price", value: k.price, shared: true }] };
+    },
+  },
+  fraud: {
+    lede: "Types shows how many of six kinds of fraud the vendor covers: scams, account takeover, card and payment, check, onboarding and mules. A dot means it describes scam detection, or fraud checks on instant payments.",
+    facts: (q) => ({ cols: [count("Types", list(q, FRAUD_TYPES).length, 6), mark("Scams", on(q?.capabilities?.fraud_scam), "Described", "Not described"), mark("Instant", on(q?.capabilities?.instant_payments), "Described", "Not described")],
+      top: fraudTop3(q).cols.slice(0, 2).map(fact) }),
+  },
+  age: {
+    lede: "Checks shows how many of eight age check methods the vendor offers. The other columns show an age assurance certificate we confirmed, and a check that needs no face scan or ID photo.",
+    facts: (q) => ({ cols: [count("Checks", ageMethods(q).length, 8), mark("Certificate", ageCert(q) === "confirmed", "Confirmed", "None confirmed"), mark("No face", AGE_NO_FACE.some((k) => q?.capabilities?.[k]?.status === "yes"), "Offered", "Not found")],
+      top: ageTop3(q).cols.map(fact) }),
+  },
+  igaming: {
+    lede: "Markets shows how many of six gambling markets have a database check with a named source: Great Britain, the US, Germany, the Netherlands, Ontario and Brazil. A dot means the vendor searches each new face against earlier players, or links accounts by device.",
+    facts: (q) => ({ cols: [count("Markets", igMarkets(q).length, 6), mark("Face", q?.capabilities?.face_search?.status === "yes", "Face search offered"), mark("Device", q?.capabilities?.device_intelligence?.status === "yes", "Device linking offered")],
+      top: igamingTop3(q).cols.map(fact) }),
+  },
+  crypto: {
+    lede: "A dot means the vendor names the data behind its wallet screening, has its own Travel Rule product, or detects VPN, proxy or Tor use.",
+    facts: (q) => {
+      const c = q?.capabilities || {}, src = c.wallet_screening?.status === "yes" && c.wallet_screening.data_source;
+      const data = src && src !== "not_named" ? src.replace(/ \(.*\)$/, "") : "";
+      return { cols: [mark("Wallet data", data, "Source named", "Source not named"), mark("Travel Rule", c.travel_rule?.status === "yes", "Own product", "None found"), mark("VPN", c.vpn_detection?.status === "yes", "Detected", "Not found")],
+        top: [{ label: "Wallet screening data", value: src === "own (government sanctioned-address lists)" ? "Government sanctions lists only" : data || "Source not named" }, { label: "Travel Rule", value: c.travel_rule?.status === "yes" ? "Own product" : "None found" }] };
+    },
+  },
+  "aml-banks": {
+    lede: "A dot means the vendor names the core banking systems it connects to, says where it files suspicious activity reports (SARs), or offers on-premises deployment.",
+    facts: (q, ev) => {
+      const f = ev?.fit || {}, cores = named(f.core_systems), files = named(f.filing_channel), runs = f.deployment?.value && f.deployment.value !== "not stated" ? f.deployment.value : null;
+      const txt = (v) => (Array.isArray(v) ? v.join(", ") : String(v).replace(/ \(.*\)$/, "")), up = (s) => s[0].toUpperCase() + s.slice(1);
+      return { cols: [mark("Cores", cores, "Core systems named", "Not stated"), mark("SARs", files, "Filing route named", "Not stated"), mark("On-prem", /on-prem/i.test(txt(runs || "")), "Offered", "Not stated")],
+        top: [{ label: "Core systems named", value: cores ? txt(cores) : "Not stated" }, { label: "Runs", value: runs ? up(txt(runs)) : "Not stated" }] };
+    },
+  },
+};
+export function fullFacts(c, q, ctx) {
+  const e = FULL[c.evidence];
+  if (!e) throw new Error(`${c.slug}: layout full needs facts for evidence "${c.evidence}" in src/_lib/ranking-evidence.js`);
+  return e.facts(q, ctx);
+}
+export const fullLede = (c) => FULL[c.evidence]?.lede || "";
+
 export function v2Evidence(c, q, fit) {
   if (c.evidence === "igaming") return { ...igamingTop3(q), chips: igamingChips(q) };
-  if (c.evidence === "age") return { ...ageTop3(q), chips: ageChips(q), tools: ageTools(q) };
+  if (c.evidence === "age") return { ...ageTop3(q), chips: ageChips(q) };
   if (c.evidence === "liveness") return { ...livenessTop3(q), chips: livenessChips(q), tools: livenessTools(c, q) };
   if (c.evidence === "aml") return { ...amlTop3(q), chips: amlChips(q) };
   if (c.evidence === "fraud") return { ...fraudTop3(q), chips: fraudChips(q) };

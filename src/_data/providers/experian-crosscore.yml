@@ -554,14 +554,15 @@ directory_categories:
 category_scores:
   fraud-prevention:
     score: 2.8
+    unrounded: 2.75
     methodology: fraud-1.0
-    scored: '2026-12-14'
+    scored: '2026-12-16'
     breakdown:
-    - {key: coverage, score: 3.5}
-    - {key: signals, score: 4.5}
-    - {key: decisioning, score: 2}
-    - {key: investigations, score: 1}
-    - {key: fit, score: 1}
-    - {key: integration, score: 2.5}
-    - {key: trust, score: 3.5}
-    - {key: pricing, score: 2}
+    - {key: coverage, criterion: Fraud coverage, weight: 25, score: 3.5}
+    - {key: signals, criterion: Signals, weight: 15, score: 4.5}
+    - {key: decisioning, criterion: Decisioning and control, weight: 15, score: 2}
+    - {key: investigations, criterion: Investigations, weight: 10, score: 1}
+    - {key: fit, criterion: Bank and fintech fit, weight: 10, score: 1}
+    - {key: integration, criterion: Integration and openness, weight: 10, score: 2.5}
+    - {key: trust, criterion: Trust, weight: 10, score: 3.5}
+    - {key: pricing, criterion: Pricing transparency, weight: 5, score: 2}

@@ -8,7 +8,7 @@ export const CAP_LABELS = {
   soc2: "SOC 2", iso_27001: "ISO 27001", trust_framework: "Government trust framework",
   age_document: "ID document", age_facial_estimation: "Facial age estimation", age_email_estimation: "Email age estimation",
   age_mobile_operator: "Mobile operator", age_credit_card: "Credit card", age_open_banking: "Open banking",
-  age_digital_id: "Digital ID or wallet", age_reusable: "Reusable age result", age_certification: "Age assurance certification",
+  age_digital_id: "Digital ID or wallet", age_database: "Database check", age_reusable: "Reusable age result", age_certification: "Age assurance certification",
   kyb_registry: "Company registry checks", kyb_ubo: "UBO discovery", kyb_entity_screening: "Business and officer screening",
   kyb_monitoring: "Ongoing business monitoring", kyb_documents: "Company document checks", kyb_pricing: "Published KYB pricing",
   kyb_website_check: "Merchant website check", kyb_industry_class: "Industry classification (MCC or NAICS)",
