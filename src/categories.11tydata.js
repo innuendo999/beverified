@@ -4,7 +4,7 @@
 import { buildMatrix } from "./_lib/capabilities.js";
 import { termForCapability } from "./_lib/glossary.js";
 import { calcProvider } from "./_lib/budget.js";
-import { v2Evidence, kybFacts } from "./_lib/ranking-evidence.js";
+import { v2Evidence, fullFacts, fullLede } from "./_lib/ranking-evidence.js";
 import { listOf, listedCount, weakPoint, sharedByTop3, priceLine, explainerSections, otherTools } from "./_lib/ranking-full.js";
 import { rankingSponsor, rankingListSponsor } from "./_lib/placements.js";
 import { amlGrid } from "./_lib/aml-grid.js";
@@ -54,8 +54,10 @@ export default {
       // Layout v2 (category file layout: v2): evidence for the top 3 table and the chips on each list row.
       // Price chip shows the listed text as it is ("From" is already part of it where it applies).
       const v2 = isV2(d.c) && q ? { ...(d.c.layout === "v2" ? v2Evidence(d.c, q, d.travelRuleFit) : {}), price: price || null } : null;
-      // Full list: what the buyer checks first (registries named, owner alerts, KYB price) and one weak point per row.
-      const full = d.c.layout === "full" && q ? { ...kybFacts(q), weak: weakPoint(d.c, q, r, !/^None/.test(kybFacts(q).registries)) } : null;
+      // Full list: what the buyer checks first (columns and top 3 facts per category) and one weak point per row.
+      const full = d.c.layout === "full" && q ? { ...fullFacts(d.c, q, d.amlBanksEvidence?.[q.slug]), weak: weakPoint(d.c, q, r, d.site.v3[d.c.rubric]) } : null;
+      // Starting price on the row, only where the vendor publishes a figure. KYB says it in one sentence instead.
+      if (full && d.c.evidence !== "kyb") full.price = /\d/.test(price || "") ? price : null;
       // AML for Banks: "For banks" facts the vendor states (category file fit_line: aml-banks).
       const fit = d.c.fit_line === "aml-banks" && q ? amlBanksFit(q, d.amlBanksEvidence?.[q.slug]) : null;
       // Travel Rule layout (layout: tr): networks, deployment and criterion scores from the record.
@@ -93,20 +95,13 @@ export default {
       const row = s && (d.entries || []).find((e) => e.q?.slug === s.slug);
       return row ? { ...s, rank: row.rank, score: row.score, entry: { tagline: s.tagline || row.r.tagline } } : null;
     },
-    fullLines: (d) => (d.c.layout === "full" ? { top3: sharedByTop3(d.entries), price: priceLine(d.entries) } : null),
+    fullLines: (d) => (d.c.layout === "full" ? { top3: sharedByTop3(d.entries), lede: [fullLede(d.c), priceLine(d.c, d.entries)].filter(Boolean).join(" ") } : null),
     // Full list: the explainer as sections, each H2 beside its text.
-    explainerParts: (d) => (d.c.layout === "full" ? explainerSections(d.c.explainer_html) : []),
+    explainerParts: (d) => (d.c.layout === "full" ? explainerSections(d.explainerBlocks) : []),
     otherTools: (d) => otherTools(d.c, d.providers),
     // Ranking tools (category file ranking_tools: liveness; owner approved the canvas "BeVerified Liveness: evidence coverage
     // and buyer fit filter (mockup)", 2026-12-01): fit filter counts over the listed providers, and the shortlist data.
     rankingTools: (d) => {
-      // Age verification (proposal 2026-12-10): fit filter only, no shortlist; same rule for showing a filter.
-      if (d.c.ranking_tools === "age") {
-        const listed = (d.entries || []).filter((e) => e.v2?.tools);
-        return { filters: [["noface", "No face scan or ID photo"], ["reuse", "Reusable age result"]]
-          .map(([key, label]) => ({ key, label, listed: listed.filter((e) => e.v2.tools.fit[key]).length }))
-          .filter((f) => f.listed > 0 && f.listed <= listed.length - 2), compare: null };
-      }
       if (d.c.ranking_tools !== "liveness") return null;
       const listed = (d.entries || []).filter((e) => e.v2?.tools);
       return {
@@ -135,7 +130,7 @@ export default {
     // and, for certificate columns, from its certifications[].
     matrix: (d) => buildMatrix(
       d.c.capability_columns,
-      (d.rankings[d.c.slug]?.providers || []).map((r) => (r.slug ? d.providers[r.slug] : null)),
+      listOf(d.c, d.rankings, d.providers).map((r) => (r.slug ? d.providers[r.slug] : null)),
       termForCapability(d.glossaryTerms),
       d.logoTiles,
     ),
@@ -143,7 +138,7 @@ export default {
     // capability table built from the ranked providers' records between two prose parts (Fraud Prevention, 2026-12-14).
     explainerBlocks: (d) => (d.c.explainer_html || []).map((h) => (typeof h === "string" ? { html: h } : {
       html: h.html || "", after: h.after_html || "", caption: h.matrix_caption || "",
-      matrix: buildMatrix(h.matrix_columns, (d.rankings[d.c.slug]?.providers || []).map((r) => (r.slug ? d.providers[r.slug] : null)), termForCapability(d.glossaryTerms), d.logoTiles),
+      matrix: buildMatrix(h.matrix_columns, listOf(d.c, d.rankings, d.providers).map((r) => (r.slug ? d.providers[r.slug] : null)), termForCapability(d.glossaryTerms), d.logoTiles),
     })),
     // Rank and the score this page ranks on, for the first column of the capabilities table.
     matrixRank: (d) => Object.fromEntries((d.entries || []).filter((e) => e.q).map((e) => [e.q.slug, { rank: e.rank, score: e.score }])),

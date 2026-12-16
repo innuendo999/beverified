@@ -178,8 +178,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     }
   }
   const ranked = rows.filter((x) => x.el.ok && x.complete)
-    .sort((a, b) => b.r.raw - a.r.raw || robOf(b) - robOf(a) || (a.oldRank || 99) - (b.oldRank || 99) || a.d.name.localeCompare(b.d.name))
-    .slice(0, 10);
+    .sort((a, b) => b.r.raw - a.r.raw || robOf(b) - robOf(a) || (a.oldRank || 99) - (b.oldRank || 99) || a.d.name.localeCompare(b.d.name)); // every eligible provider, not only the top 10 (full-list page, owner, 16 Dec 2026)
   ranked.forEach((x, i) => (x.newRank = i + 1));
   const head = ["slug", "name", "eligible", "data_complete", "old_rank", "new_rank", "overall_score", "age_score", "age_unrounded", "age_grade", ...RUBRIC.map((r) => r[0]), "not_eligible_because", "notes"];
   const out = [head];
@@ -193,7 +192,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     fs.writeFileSync(path.join(root, "reports/rescore-age-1.0.csv"), csv);
     console.log("rank  provider            overall  age          was  " + RUBRIC.map(([k]) => k).join(" "));
     for (const x of ranked) console.log(`${String(x.newRank).padStart(4)}  ${x.d.name.padEnd(18)} ${String(x.d.score).padStart(7)}  ${x.r.total.toFixed(1)} (${x.r.raw.toFixed(3)})  #${x.oldRank || "-"}  ${x.r.rows.map((r) => r.score).join(" ")}`);
-    const rest = rows.filter((x) => !ranked.includes(x)).map((x) => `${x.d.slug} (${x.complete ? x.el.why.join("; ") || "below top 10" : "age data missing"})`);
+    const rest = rows.filter((x) => !ranked.includes(x)).map((x) => `${x.d.slug} (${x.complete ? x.el.why.join("; ") || "not eligible" : "age data missing"})`);
     console.log(`\nnot ranked (${rest.length}): ${rest.join(", ")}`);
     console.log("report: reports/rescore-age-1.0.csv");
   }
