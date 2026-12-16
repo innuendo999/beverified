@@ -12,7 +12,7 @@ updated: 2026-12-16
 author: andrii-klymenko
 takeaways:
   - "Change Healthcare (2024) is the largest case by official count, with about 192.7 million people. Equifax (2017) is second, with about 147 million and a settlement of up to $700 million."
-  - "IDScan.net, an ID verification company, was breached in 2026. It reported 13 million people affected, while a dark web service claimed scans of more than 153 million driver's licences."
+  - "IDScan.net, an ID verification company, was breached in 2026. Its breach report in Texas lists 13 million people affected, while a dark web service claimed scans of more than 153 million driver's licences."
   - "US courts have sentenced four people who helped North Korean workers get jobs under stolen identities, to between 60 and 108 months in prison."
   - "Australia's privacy regulator is still in court over the 2022 breaches at Medibank (9.7 million people) and Optus (about 9.5 million)."
   - "Coinbase booked a loss of $345 million for 2025 after bribed support staff leaked the data of 69,461 users, ID images included."
@@ -82,9 +82,13 @@ sources:
     publisher: "Krebs on Security"
     url: "https://krebsonsecurity.com/2026/09/fbi-probes-service-selling-153m-drivers-licenses/"
     accessed: 2026-12
-  - title: "Consumer Protection: Data Security Breaches"
-    publisher: "Oregon Department of Justice"
-    url: "https://justice.oregon.gov/consumer/DataBreach/"
+  - title: "Privacy Commissioner of Canada launches investigation into a data breach involving stolen identification details"
+    publisher: "Office of the Privacy Commissioner of Canada"
+    url: "https://www.priv.gc.ca/en/opc-news/news-and-announcements/2026/nr-c_260921/"
+    accessed: 2026-12
+  - title: "IDScan Breach Filing: 13M People Affected After 153M-Record Dark Web Claim"
+    publisher: "eSecurity Planet"
+    url: "https://www.esecurityplanet.com/news/news-idscan-data-breach-13-million-people/"
     accessed: 2026-12
   - title: "Bipartisan lawmakers press ID verification companies on Nexus breach"
     publisher: "CyberScoop"
@@ -194,7 +198,9 @@ Quebec police say a man named Juan Pablo Serrano bought the customer lists and u
 
 IDScan.net checks IDs for car rental companies, shops and cannabis dispensaries. Its [notice](https://idscan.net/notification-data-security-incident/) says an intruder had access to part of its cloud between 4 April and 2 September 2026, limited to its VeriScan platform. The data could include names, dates of birth and the numbers of driver's licences, passports and other IDs.
 
-The breach came to light when [Brian Krebs reported](https://krebsonsecurity.com/2026/09/fbi-probes-service-selling-153m-drivers-licenses/) on Nexus, a dark web service that claimed scans of more than 153 million US and Canadian licences. Krebs found his own licence there, with infrared and ultraviolet images. Nexus went offline within hours of his story, and the FBI opened an investigation. IDScan.net reported 13 million people affected to the [Oregon Department of Justice](https://justice.oregon.gov/consumer/DataBreach/). It has not confirmed the 153 million figure, and says it knows of no misuse of the data.
+The breach came to light when [Brian Krebs reported](https://krebsonsecurity.com/2026/09/fbi-probes-service-selling-153m-drivers-licenses/) on Nexus, a dark web service that claimed scans of more than 153 million US and Canadian licences. Krebs found his own licence there, with infrared and ultraviolet images. Nexus went offline within hours of his story, and the FBI opened an investigation. [Canada's privacy commissioner](https://www.priv.gc.ca/en/opc-news/news-and-announcements/2026/nr-c_260921/) opened another on 21 September.
+
+The company's notice gives no number of victims. Its breach report to the Texas Attorney General puts the total at 13 million people, [according to eSecurity Planet](https://www.esecurityplanet.com/news/news-idscan-data-breach-13-million-people/). IDScan.net has not confirmed the 153 million figure, and says it knows of no misuse of the data.
 
 In late November six members of Congress [wrote to five ID verification companies](https://cyberscoop.com/bipartisan-lawmakers-press-id-verification-companies-on-nexus-breach/): IDScan.net, Persona, CLEAR, Intellicheck and ID.me. The letters ask how each firm stores and shares ID data. They do not accuse the other four of a breach.
 
