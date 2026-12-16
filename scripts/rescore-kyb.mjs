@@ -26,8 +26,8 @@ const sum = (list) => {
 // Not generally available on the check date (rule 2), with the reason shown in the report.
 // Left out by owner decision, 13 Dec 2026 (docs/scoring-kyb.md section 12).
 const NOT_GA = {
-  veriff: "KYB still in early access (veriff.com/kyb-signup, 13 Dec 2026); owner: out",
-  vespia: "KYB now sold as Veriff KYB, still in early access; owner: out",
+  veriff: "KYB sign-up still a Limited Access Program (veriff.com/kyb-signup, 16 Dec 2026), although the Enterprise plan table says Available; owner: out",
+  vespia: "merged into Veriff OÜ on 10 Jun 2026, no longer sold; owner: out",
   kychub: "registry verification only as an Enterprise add-on, rule 2; owner: out",
   enigma: "returns officers from state filings, not beneficial owners, rule 3; owner: out",
   kycaid: "owners declared by the applicant, no registry-based UBO identification found, rule 3; owner: out (14 Dec 2026)",

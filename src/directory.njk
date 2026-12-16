@@ -23,10 +23,11 @@ layout: v3.njk
         <span class="dir__name">{% if r.p and r.p.logo.wordmark %}<img src="{{ r.p.logo.wordmark }}" alt="{{ r.name }}" loading="lazy">{% else %}{{ r.name }}{% endif %}</span>
         {%- if r.p and r.p.score != null %}
         <span class="dir__score" role="img" aria-label="{{ r.p.score | score1 }} out of 5"><b>{{ r.p.score | score1 }}</b> <small>/ 5</small></span>
+        {%- elif r.p and r.p.part_of %}<span class="dir__score"><span class="pill c-body">Part of {{ allProviders[r.p.part_of.slug].name }}</span></span>
         {%- else %}<span class="dir__score"><span class="pill c-body">Review coming</span></span>{% endif %}
         <span class="dir__desc">{{ r.p.best_for if (r.p and r.p.best_for) else r.desc }}</span>
         <span class="dir__cats">{% for c in r.cats %}<span class="evidence evidence--sm">{{ c }}</span>{% endfor %}</span>
-        <span class="dir__go">{% if r.p %}<a class="btn btn--secondary btn--sm" href="/providers/{{ r.p.slug }}/">Read review</a>{% endif %}</span>
+        <span class="dir__go">{% if r.p %}<a class="btn btn--secondary btn--sm" href="/providers/{{ r.p.slug }}/">{{ "See status" if r.p.part_of else "Read review" }}</a>{% endif %}</span>
       </li>
       {%- endfor %}
     </ul>

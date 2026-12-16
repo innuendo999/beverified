@@ -119,3 +119,9 @@ Injection attack detection (new matrix column, liveness-detection and identity-v
 ## UK DVS register re-check 2026-11-23
 
 Register row(s) present with the same certificate and expiry dates as the record, per the GOV.UK register CSV downloaded by the certification watcher on 22 Nov 2026. No change to `certifications[]`; `last_verified` unchanged (single-fact check). Details and limits: `reports/verification/uk-register-2026-11-23.md`.
+
+## KYB re-check 2026-12-16 (Chrome)
+
+- veriff.com/pricing (Enterprise table): Business Verification "Available", "returning registry data and ownership structure". veriff.com/kyb-signup: still "Limited Access Program"; the "launching mid-2026" line is no longer in the page text.
+- Articles of Oct and Nov 2026 describe directors, shareholders, UBOs from registries or declared, identity checks of these people, screening of company and people, an applicant flow with uploads and a "full audit trail" (no export described, so audit_trail unchanged). No named registries, no coverage list, no KYB page in devdocs llms.txt.
+- Stays out of the KYB ranking (owner decision of 13 Dec 2026, rule 2). Dry run if let in: 1.9. Data: `scripts/kyb-data/batch-5.json`. `last_verified` unchanged.

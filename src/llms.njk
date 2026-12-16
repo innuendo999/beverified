@@ -31,7 +31,7 @@ Key facts for citation:
 
 ## Provider reviews
 {% for p in (allProviders | byName) %}
-- [{{ p.name }} review]({{ site.url }}/providers/{{ p.slug }}/): {{ p.tagline }}. Score {{ p.score | score1 }}/5{% if p.last_verified %}, last verified {{ p.last_verified }}{% endif %}.{% endfor %}
+- [{{ p.name }}{% if not p.part_of %} review{% endif %}]({{ site.url }}/providers/{{ p.slug }}/): {{ p.tagline }}.{% if p.score != null %} Score {{ p.score | score1 }}/5{% else %} Not scored{% endif %}{% if p.last_verified %}, last verified {{ p.last_verified }}{% endif %}.{% endfor %}
 - [All providers A to Z]({{ site.url }}/providers/)
 
 ## Guides
