@@ -1,0 +1,3 @@
+{#- Latest updates for /publications/identity-theft-cases/. Data: identityTheftView.updates. Sources are linked in the case sections (one link per URL on the site). No blank lines inside the markup. -#}
+{%- set it = identityTheftView -%}
+<figure class="art-fig cc-tl"><ol>{% for u in it.updates %}<li class="cc-tl__item cc-tl__item--eu is-done"><time datetime="{{ u.iso }}">{{ u.label }}</time><a class="cc-tl__tag" href="#{{ u.anchor }}">{{ u.case }}</a><p>{{ u.text }}</p></li>{% endfor %}</ol><figcaption>Sources are linked in each case's section; checked {{ it.checkedLabel }}.</figcaption></figure>
