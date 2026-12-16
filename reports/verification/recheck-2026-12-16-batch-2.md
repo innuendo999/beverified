@@ -18,7 +18,7 @@ Complead, AML Watcher, Verified, Sanction Scanner and KYC Hub. Read in the owner
 - Verified: sanctions lists named (EU, UN, OFAC, UK), daily updates, four-eyes approval, CEO since January 2026, SverigeID not supported yet. Stays on v3.0.
 - Complead and Sanction Scanner: on-premises and US region for Complead, the trial starts after a one-to-one session (so the sandbox counts as partial, not self-serve).
 
-## Scores (owner approved 16 Dec 2026, written)
+## Scores (approved by the owner on 16 Dec 2026, held until every provider is re-checked)
 
 | Provider | v3.1 | AML 1.0 | Why |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Complead, AML Watcher, Verified, Sanction Scanner and KYC Hub. Read in the owner
 | Complead | 4.3 to 3.9 | new, 4.3 (4.275, #5 after Sumsub 4.300) | Price gone, sandbox not self-serve |
 | Sanction Scanner | 4.1 to 3.8 | not listed | One company with Complead |
 
-Complead KYB 1.0: 3.0 to 2.9. Awards unchanged.
+Complead KYB 1.0: 3.0 to 2.9. Awards unchanged. A ready version with the new order and cards is on branch `recheck/scores-pending`.
 
 ## ComplyAdvantage (re-read the same day)
 
