@@ -4,8 +4,11 @@
 // Payment plays no part in the order: a paid "Visit website" button is opt-in per provider (`site_links` in the category
 // file for positions 11 and up, `site_link` in rankings.yml for the top 10) and sits on the provider's own row.
 
+import { kybFacts } from "./ranking-evidence.js";
+
 const cs = (q, key) => q?.category_scores?.[key];
 const r3 = (x) => Math.round((x ?? 0) * 1000);
+const exact = (q, key) => r3(cs(q, key)?.unrounded ?? cs(q, key)?.score); // unrounded where the scorer stores it
 const OWNERSHIP = "Ownership and people";
 const crit = (q, key, name) => cs(q, key)?.breakdown?.find((b) => b.criterion === name)?.score ?? 0;
 
@@ -15,10 +18,10 @@ export function restOfRanking(c, rankings, providers) {
   const listed = new Set(top.map((r) => r.slug));
   const all = Object.entries(providers).map(([slug, q]) => [slug, q]).filter(([, q]) => q.status === "published" && cs(q, c.slug)?.score != null);
   const rest = all.filter(([slug]) => !listed.has(slug)).sort(([, a], [, b]) =>
-    r3(cs(b, c.slug).unrounded) - r3(cs(a, c.slug).unrounded) || crit(b, c.slug, OWNERSHIP) - crit(a, c.slug, OWNERSHIP) || a.name.localeCompare(b.name));
+    exact(b, c.slug) - exact(a, c.slug) || crit(b, c.slug, OWNERSHIP) - crit(a, c.slug, OWNERSHIP) || a.name.localeCompare(b.name));
   // The edited top must be the real top: nobody below it may score higher, or the build stops.
-  const floor = Math.min(...top.map((r) => r3(cs(providers[r.slug], c.slug)?.unrounded)));
-  if (rest.length && r3(cs(rest[0][1], c.slug).unrounded) > floor)
+  const floor = Math.min(...top.map((r) => exact(providers[r.slug], c.slug)));
+  if (rest.length && exact(rest[0][1], c.slug) > floor)
     throw new Error(`${c.slug}: ${rest[0][0]} scores higher than the last provider in rankings.yml; update the edited list`);
   // Eleventy first runs computed data on placeholder values, where the list is empty: check only a real list.
   if (rest.length) for (const s of c.site_links || []) if (!rest.some(([slug]) => slug === s)) throw new Error(`${c.slug}: site_links names ${s}, which is not listed below the edited top`);
@@ -37,19 +40,20 @@ export function listedCount(key, categories, rankings, providers) {
 }
 
 // The weak point on each row. Edited top 10: an entry of cons[] in rankings.yml (the first, or the one named by card_con,
-// counted from 1). Below it: the lowest criterion of the category score among those that weigh 10% or more (a tie goes to
+// counted from 1; card_con: 0 = use the lowest criterion as below). Below it: the lowest criterion of the category score among those that weigh 10% or more (a tie goes to
 // the heavier weight), because the review's own cons are about the whole product.
-export function weakPoint(c, q, r, registriesNamed) {
-  if (!r.from_review) {
+export function weakPoint(c, q, r, rubric) {
+  if (!r.from_review && r.card_con !== 0) {
     const con = r.cons?.[(r.card_con || 1) - 1];
     if (!con) throw new Error(`${c.slug}: ${r.slug} needs a con for its row`);
     return con;
   }
-  const lo = (cs(q, c.slug)?.breakdown || []).filter((x) => x.weight >= 10).sort((x, y) => x.score - y.score || y.weight - x.weight)[0];
+  const rows = cs(q, c.slug)?.breakdown || [], rub = (key) => (rubric || []).find((x) => x?.key === key); // Fraud stores keys only
+  const lo = rows.map((x) => (x.criterion ? x : { ...x, criterion: rub(x.key)?.name, weight: rub(x.key)?.weight })).filter((x) => x.weight >= 10).sort((x, y) => x.score - y.score || y.weight - x.weight)[0];
   if (!lo) return null;
   // Registry verification with no US, UK or EU registry named: the empty marks on the row already say it.
-  if (lo.criterion === "Registry verification" && !registriesNamed) return null;
-  return `${lo.criterion}, scored ${lo.score} out of 5`;
+  if (lo.criterion === "Registry verification" && /^None/.test(kybFacts(q).registries)) return null;
+  return `${lo.criterion}, scored ${Math.round(lo.score * 10) / 10} out of 5`;
 }
 
 // What the top 3 share, said once above them instead of three times inside them. Built from the records.
@@ -62,7 +66,8 @@ export function sharedByTop3(entries) {
 }
 
 // Who publishes a KYB price, as one sentence: most vendors do not, so a column would repeat "not published".
-export function priceLine(entries) {
+export function priceLine(c, entries) {
+  if (c.evidence !== "kyb") return (entries || []).some((e) => e.full?.price) ? "The starting price is shown where the vendor publishes one." : "";
   const list = (entries || []).filter((e) => e.full), names = (xs) => xs.map((e) => e.r.name).join(xs.length === 2 ? " and " : ", ");
   const full = list.filter((e) => /^From/.test(e.full.price)), part = list.filter((e) => e.full.price === "Partly published");
   const a = full.map((e) => `${e.r.name} publishes a KYB price, ${e.full.price.toLowerCase()}.`).join(" ");
@@ -70,12 +75,17 @@ export function priceLine(entries) {
 }
 
 // Explainer HTML split at its H2s, so the page can set each heading beside its text.
+// A capability table inside a block (matrix_columns) stays with the last section of that block.
 export function explainerSections(blocks) {
-  const html = (blocks || []).map((h) => (typeof h === "string" ? h : h.html || "")).join("\n");
-  return html.split(/(?=<h2[ >])/).map((part) => {
-    const m = /^<h2(?: id="([^"]+)")?>([\s\S]*?)<\/h2>/.exec(part);
-    return m ? { id: m[1] || m[2].toLowerCase().replace(/[^a-z0-9]+/g, "-"), title: m[2], html: part.slice(m[0].length) } : null;
-  }).filter(Boolean);
+  return (blocks || []).flatMap((b) => {
+    const parts = (b.html || "").split(/(?=<h2[ >])/).map((part) => {
+      const m = /^\s*<h2(?: id="([^"]+)")?>([\s\S]*?)<\/h2>/.exec(part);
+      if (!m && part.replace(/<[^>]+>/g, "").trim()) throw new Error(`explainer text before its first h2 would be lost: ${part.slice(0, 80)}`);
+      return m ? { id: m[1] || m[2].toLowerCase().replace(/[^a-z0-9]+/g, "-"), title: m[2], html: part.slice(m[0].length) } : null;
+    }).filter(Boolean);
+    if (b.matrix && parts.length) Object.assign(parts[parts.length - 1], { matrix: b.matrix, caption: b.caption, after: b.after });
+    return parts;
+  });
 }
 
 // "Other types of tool": reviewed vendors of a kind the rubric does not score (category file `other_tools`).

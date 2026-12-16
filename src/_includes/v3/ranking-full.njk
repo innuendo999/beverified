@@ -19,13 +19,13 @@
     <ol>
     {%- for e in entries %}{% if e.rank <= 3 %}
       <li id="rank-{{ e.rank }}">
-        <div class="rg-board__head">{% if e.q.logo.wordmark %}<img src="{{ e.q.logo.wordmark }}" alt=""><h3 class="visually-hidden">{{ e.r.name }}</h3>{% else %}<h3>{{ e.r.name }}</h3>{% endif %}<span class="rg-board__score" role="img" aria-label="{{ c.score_label or 'Score' }} {{ e.score | score1 }} out of 5">{{ e.score | score1 }}</span></div>
+        <div class="rg-board__head">{% if e.q.logo.wordmark %}<img{% if e.q.logo.wordmark_solid %} class="is-solid"{% endif %} src="{{ e.q.logo.wordmark }}" alt=""><h3 class="visually-hidden">{{ e.r.name }}</h3>{% else %}<h3>{{ e.r.name }}</h3>{% endif %}<span class="rg-board__score" role="img" aria-label="{{ c.score_label or 'Score' }} {{ e.score | score1 }} out of 5">{{ e.score | score1 }}</span></div>
         {%- if e.r.award %}<p class="rg-board__award">{{ e.r.award }}</p>{% endif %}
-        <p>{{ e.r.tagline }}</p>
+        <p class="rg-board__what">{{ e.r.tagline }}</p>
         <dl>
-          {%- if not fullLines.top3 %}<div><dt>Registries named</dt><dd>{{ e.full.registries }}</dd></div>{% endif %}
-          <div><dt>Owner change alerts</dt><dd>{{ e.full.alerts }}</dd></div>
-          {%- if not fullLines.top3 %}<div><dt>KYB price</dt><dd>{{ e.full.price }}</dd></div>{% endif %}
+          {%- for f in e.full.top %}{% if not (f.shared and fullLines.top3) %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endif %}
+          {% endfor %}
+          {%- if c.evidence != "kyb" %}<div><dt>Starting price</dt><dd>{{ e.full.price or "Not published" }}</dd></div>{% endif %}
           <div><dt>Weak point</dt><dd>{{ e.full.weak }}</dd></div>
         </dl>
         <p class="rg-board__go"><a class="rg-btn" href="/providers/{{ e.q.slug }}/">{{ e.r.name }} review</a> {{ visit(e.q, e.r.site_link) }}</p>
@@ -37,19 +37,19 @@
 
   <section id="list" class="rg-list" aria-labelledby="list-h">
     <h2 id="list-h">{{ c.list_heading or "More " + noun }}</h2>
-    <p class="rg-lede">A dot means the vendor names the registry it checks in that market; for the EU we show how many of the 27 countries. {{ fullLines.price }}</p>
-    <table>
-      <caption class="visually-hidden">{{ c.breadcrumb_label }}: positions 4 to {{ entries.length }}, with the registries each one names and its {{ c.score_label or "score" }}.</caption>
-      <thead><tr><th scope="col"><span class="visually-hidden">Rank</span></th><th scope="col">Provider</th><th scope="col">What it does</th><th scope="col" class="rg-m">US</th><th scope="col" class="rg-m">UK</th><th scope="col" class="rg-m">EU</th><th scope="col" class="rg-n">{{ c.score_label or "Score" }}</th><th scope="col"><span class="visually-hidden">Review</span></th></tr></thead>
+    <p class="rg-lede">{{ fullLines.lede }}</p>
+    <table{% if c.evidence != "kyb" %} class="rg-cols"{% endif %}>
+      <caption class="visually-hidden">{{ c.breadcrumb_label }}: positions 4 to {{ entries.length }}, with {% if c.evidence == "kyb" %}the registries each one names{% else %}what each one covers{% endif %} and its {{ c.score_label or "score" }}.</caption>
+      <thead><tr><th scope="col"><span class="visually-hidden">Rank</span></th><th scope="col">Provider</th><th scope="col">What it does</th>{% for x in entries[0].full.cols %}<th scope="col" class="rg-m">{{ x.label }}</th>{% endfor %}<th scope="col" class="rg-n">{% if c.evidence == "kyb" %}{{ c.score_label }}{% else %}Score{% endif %}</th><th scope="col"><span class="visually-hidden">Review</span></th></tr></thead>
       <tbody>
       {%- for e in entries %}{% if e.rank > 3 %}
         <tr id="rank-{{ e.rank }}">
           <td class="rg-rank">{{ e.rank }}</td>
           <th scope="row" class="rg-name">{% if e.q.logo.wordmark %}<img class="rg-logo" src="{{ e.q.logo.wordmark }}" alt="{{ e.r.name }}" loading="lazy">{% else %}<b>{{ e.r.name }}</b>{% endif %}</th>
-          <td class="rg-what">{% if e.r.award %}<b>{{ e.r.award }}</b>{% endif %}<p>{{ e.r.tagline }}</p>{% if e.full.weak %}<p class="rg-weak">Weak point: {{ e.full.weak | lowerFirst }}</p>{% endif %}</td>
-          <td class="rg-m" data-label="US">{% if e.full.us %}<span class="rg-yes" role="img" aria-label="Registry named"></span>{% else %}<span class="rg-no" role="img" aria-label="None named"></span>{% endif %}</td>
-          <td class="rg-m" data-label="UK">{% if e.full.uk %}<span class="rg-yes" role="img" aria-label="Registry named"></span>{% else %}<span class="rg-no" role="img" aria-label="None named"></span>{% endif %}</td>
-          <td class="rg-m" data-label="EU">{% if e.full.eu %}<span aria-label="{{ e.full.eu }} of 27 countries">{{ e.full.eu }}</span>{% else %}<span class="rg-no" role="img" aria-label="None named"></span>{% endif %}</td>
+          <td class="rg-what">{% if e.r.award %}<b>{{ e.r.award }}</b>{% endif %}<p>{{ e.r.tagline }}</p>{% if e.full.weak %}<p class="rg-weak">Weak point: {{ e.full.weak | lowerFirst }}</p>{% endif %}{% if c.evidence != "kyb" and e.full.price %}<p class="rg-weak">Price: {{ e.full.price | lowerFirst }}</p>{% endif %}</td>
+          {%- for x in e.full.cols %}
+          <td class="rg-m" data-label="{{ x.label }}">{% if x.kind == "count" and x.on %}<span aria-label="{{ x.aria }}">{{ x.value }}</span>{% else %}<span class="{{ 'rg-yes' if x.on else 'rg-no' }}" role="img" aria-label="{{ x.aria }}"></span>{% endif %}</td>
+          {%- endfor %}
           <td class="rg-n"><strong>{{ e.score | score1 }}</strong></td>
           <td class="rg-act"><a class="rg-btn rg-go" href="/providers/{{ e.q.slug }}/">{{ e.r.name }} review</a>{{ visit(e.q, e.r.site_link) }}</td>
         </tr>
@@ -59,7 +59,7 @@
       {%- endif %}{% endfor %}
       </tbody>
     </table>
-    <p class="rg-note">{{ c.score_note }} <a href="{{ site.v3.methodologyHref }}{{ c.methodology_anchor or "" }}">{{ c.methodology_label or site.v3.methodologyVersion }} methodology</a></p>
+    <p class="rg-note">{{ c.score_note }} <a href="{{ site.v3.methodologyHref }}{{ c.methodology_anchor or "" }}">{{ c.methodology_label or site.v3.methodologyVersion }} methodology</a>{% if c.evidence == "age" %} Certificates and lab letters are in the <a href="/kyc-certification-tracker/">KYC Certification Tracker</a>.{% endif %}</p>
   </section>
 
   {%- if segmentPicks.length %}
@@ -89,7 +89,7 @@
   <section aria-labelledby="cap-h">
     <h2 id="cap-h">{{ c.matrix_heading or "Capabilities compared" }}</h2>
     {%- if c.matrix_note %}<p class="rg-lede">{{ c.matrix_note }}</p>{% endif %}
-    {%- set matrixCaption = c.breadcrumb_label + ": capabilities of the top 10 providers, with sources." %}
+    {%- set matrixCaption = c.breadcrumb_label + ": capabilities of each ranked provider, with sources." %}
     {%- include "v3/cap-matrix.njk" %}
   </section>
   {%- endif %}
@@ -97,7 +97,8 @@
   {%- for p in explainerParts %}
   <section class="rg-split rg-text" aria-labelledby="{{ p.id }}">
     <h2 id="{{ p.id }}">{{ p.title | safe }}</h2>
-    <div class="legacy-prose">{{ p.html | cleanHtml | safe }}</div>
+    <div class="legacy-prose">{{ p.html | cleanHtml | safe }}
+      {%- if p.matrix %}<div class="rg-matrix">{% set matrix = p.matrix %}{% set matrixCaption = p.caption %}{% include "v3/cap-matrix.njk" %}</div>{{ p.after | cleanHtml | safe }}{% endif %}</div>
   </section>
   {%- endfor %}
 
