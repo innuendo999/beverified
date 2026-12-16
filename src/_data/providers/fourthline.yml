@@ -22,8 +22,8 @@ link:
   url: https://www.fourthline.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Fourthline is an identity verification platform for regulated European financial firms such as Revolut, N26 and Bitpanda, combining identity checks, AML screening, monitoring and re-KYC. Pricing is quoted. Its merger with Veridas closed on 3 November 2026 and the platforms will be integrated in phases, so products and contracts may change.'
 what_is:
 - Fourthline is a KYC and AML compliance company founded in 2017 and headquartered in Amsterdam, with an office in Barcelona. It was co-founded by Krik Gunning and Chris van Straeten; Paul Stoddart became CEO in 2026. It provides a modular platform combining identity verification, AML screening and monitoring, re-KYC and fraud detection for banks, fintechs and insurers, and says it is locally compliant in 30+ jurisdictions and supports 3,500+ document types. Clients named in 2026 include Revolut, N26, Trade Republic, Qonto, Scalable Capital, Raisin, Rabobank and Bitpanda.
@@ -55,7 +55,7 @@ pricing:
     trial: false
     source: 2
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
     note: developer docs open without login
@@ -73,8 +73,10 @@ integration:
     note: Mobile SDK for Android
     source: 16
   sandbox:
-    status: not_disclosed
-    note: sandbox exists, credentials via delivery manager
+    status: 'partial'
+    note: free trial of AML screening, by sign-up; terms not stated
+    source: 28
+    checked: '2026-12-16'
   no_code:
     status: partial
     note: Web SDK flow by QR or SMS link
@@ -238,9 +240,10 @@ capabilities:
     status: not_disclosed
     note: nothing found on vendor pages
   data_residency:
-    status: 'no'
-    note: all production data on AWS in Ireland
-    source: 17
+    status: 'partial'
+    note: customer data in European AWS data centres, no region choice stated
+    source: 29
+    checked: '2026-12-16'
   case_management:
     status: 'yes'
     note: Case Review Portal
@@ -386,11 +389,11 @@ sources:
 - title: About Fourthline
   publisher: Fourthline
   url: https://www.fourthline.com/about-us
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Fourthline homepage
   publisher: Fourthline
   url: https://www.fourthline.com/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Fourthline to merge with Veridas to create global ID verification platform
   publisher: FinTech Futures
   url: https://www.fintechfutures.com/m-a/fourthline-to-merge-with-veridas
@@ -438,7 +441,7 @@ sources:
 - title: 'Identity Verification Built for Conversion'
   publisher: Fourthline
   url: https://www.fourthline.com/document-and-biometric-verification
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Web SDK (Fourthline documentation)
   publisher: Fourthline
   url: https://docs.fourthline.com/docs/web-sdk
@@ -458,7 +461,7 @@ sources:
 - title: Fourthline and Veridas complete merger (3 Nov 2026)
   publisher: Fourthline
   url: https://www.fourthline.com/news/fourthline-and-veridas-complete-merger
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Biometrics (Fourthline documentation)
   publisher: Fourthline
   url: https://docs.fourthline.com/docs/biometrics
@@ -491,6 +494,14 @@ sources:
   publisher: Fourthline
   url: https://status.fourthline.com/
   accessed: '2026-11'
+- title: AML screening and monitoring
+  publisher: Fourthline
+  url: https://www.fourthline.com/aml-screening-and-monitoring
+  accessed: '2026-12'
+- title: Trust at Fourthline
+  publisher: Fourthline
+  url: https://www.fourthline.com/trust-at-fourthline
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -501,7 +512,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- Veridas merger signed 16 Jul 2026, expected to close in H2 2026 subject to regulatory approvals. As of 22 Oct 2026 neither the Fourthline newsroom (latest item 13 Oct 2026) nor press coverage reports completion, a combined brand name, post-merger leadership or ownership split. Re-check after closing; name, brand and ownership fact may change.
+- "Re-check 2026-12-16: the merger page puts projected combined revenue above EUR 50 million for 2026 and coverage at 50+ countries. No new brand name. Riverty AML partnership extended on 10 December 2026. The AML page claims up to 95% and up to 85% automatic false positive rule-out on the same page; not used."
 - 'KYB (re-checked 2026-10-25): the homepage navigation lists Identity Verification, Digital Proof of Address, Qualified Electronic Signature, Investigations & CDD Reporting, AML Screening & Monitoring, Re-KYC & Remediation, Anti-Financial Crime and Case Review Portal, with no KYB or business verification product; the docs describe clients as natural persons. kyb removed from categories and KYB from directory_categories on 2026-10-25. Only historical mention found: a 13 Jan 2021 Fourthline news item on 2020 growth (fourthline.com/news/fourthline-celebrates-record-growth-2020) says Bol.com verified 20,000+ resellers through "Fourthline''s KYC for Business solution". Not used in copy; no current product page found.'
 - ISO/IEC 27001:2022 (EY CertifyPoint 2021-039), iBeta ISO 30107-3 Level 1/2 and ISAE 3000 remain vendor-stated. The certificate was not opened, and iBeta's confirmation-letter page could not be fetched (robots block), so no lab letter was seen.
 - eIDAS QTSP status: Fourthline's 24 Aug 2026 release says Fourthline Trust Services AB is on the EU Trusted List under PTS supervision. The EU trusted list browser and the PTS list could not be read with our tools; status stays vendor_stated.

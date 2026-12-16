@@ -1,0 +1,973 @@
+{
+ "kychub": {
+  "sources": [
+   {
+    "title": "Sanctions screening",
+    "publisher": "KYC Hub",
+    "url": "https://www.kychub.com/sanctions-screening",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "PEP screening",
+    "publisher": "KYC Hub",
+    "url": "https://www.kychub.com/pep-screening",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Adverse media screening",
+    "publisher": "KYC Hub",
+    "url": "https://www.kychub.com/adverse-media-screening",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Customer risk rating",
+    "publisher": "KYC Hub",
+    "url": "https://www.kychub.com/customer-risk-rating",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Security",
+    "publisher": "KYC Hub",
+    "url": "https://www.kychub.com/security",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Transaction monitoring software",
+    "publisher": "KYC Hub",
+    "url": "https://www.kychub.com/transaction-monitoring-software",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "SAR and STR filing",
+    "publisher": "KYC Hub",
+    "url": "https://www.kychub.com/str-sar-filing",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Integrations",
+    "publisher": "KYC Hub",
+    "url": "https://www.kychub.com/integrations",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "sanctions_pep": {
+    "status": "yes",
+    "note": "all plans; 4,000+ watchlists",
+    "source": 2,
+    "checked": "2026-12-16"
+   },
+   "adverse_media": {
+    "status": "add_on",
+    "note": "Growth plan and above; 100k+ sources, 65 risk categories",
+    "source": "@3",
+    "evidence": "taxonomy",
+    "evidence_source": "@3",
+    "checked": "2026-12-16"
+   },
+   "transaction_monitoring": {
+    "status": "add_on",
+    "note": "Growth plan and above, no-code rules",
+    "source": 2,
+    "checked": "2026-12-16"
+   },
+   "case_management": {
+    "status": "yes",
+    "note": "maker-checker and MLRO sign-off before a case closes or files",
+    "source": 7,
+    "four_eyes": "yes",
+    "four_eyes_source": 7,
+    "checked": "2026-12-16"
+   },
+   "deployment": {
+    "status": "cloud_and_on_prem",
+    "note": "SaaS, private cloud, hybrid or on-premises",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "published_pricing": {
+    "status": "no",
+    "note": "three quoted tiers",
+    "source": 2,
+    "checked": "2026-12-16"
+   },
+   "ongoing_monitoring": {
+    "status": "yes",
+    "note": "whole customer base screened again when a list changes",
+    "source": 9,
+    "trigger": "list_change",
+    "trigger_source": 9,
+    "checked": "2026-12-16"
+   },
+   "list_updates": {
+    "status": "yes",
+    "note": "sanctions lists and watchlists refreshed within 15 minutes",
+    "source": 9,
+    "hours": 1,
+    "checked": "2026-12-16"
+   },
+   "pep_tiers": {
+    "status": "yes",
+    "note": "four PEP levels, relatives and close associates",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "fuzzy_matching": {
+    "status": "yes",
+    "note": "thresholds by list, country, segment and product",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "alert_explanation": {
+    "status": "yes",
+    "note": "score and match logic shown on each hit",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "audit_trail": {
+    "status": "yes",
+    "note": "logs decisions, list version and past threshold settings",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "risk_scoring": {
+    "status": "add_on",
+    "note": "Growth plan and above; 300+ risk factors, simulation before launch",
+    "source": "@4",
+    "checked": "2026-12-16"
+   },
+   "batch_screening": {
+    "status": "yes",
+    "note": "counterparty file upload and overnight batch",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "data_residency": {
+    "status": "add_on",
+    "note": "EU, UK, US, APAC or MENA; Enterprise tier",
+    "source": "@5",
+    "checked": "2026-12-16"
+   },
+   "list_coverage": {
+    "status": "yes",
+    "note": "names OFAC, UN, EU and UK HMT",
+    "source": 9,
+    "lists": [
+     "ofac",
+     "eu",
+     "uk",
+     "un"
+    ],
+    "checked": "2026-12-16"
+   },
+   "data_provenance": {
+    "status": "yes",
+    "note": "own data team; no third-party feed, per the vendor",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "transliteration": {
+    "status": "yes",
+    "note": "both directions, 50+ languages",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "secondary_identifiers": {
+    "status": "yes",
+    "note": "date of birth, nationality, aliases and employers on media matches",
+    "source": "@3",
+    "checked": "2026-12-16"
+   },
+   "whitelisting": {
+    "status": "yes",
+    "note": "known-resolved matches suppressed at subject level",
+    "source": "@3",
+    "checked": "2026-12-16"
+   },
+   "calibration_docs": {
+    "status": "not_disclosed",
+    "note": "threshold sandbox described; no public documentation of the settings",
+    "checked": "2026-12-16"
+   },
+   "alert_reporting": {
+    "status": "yes",
+    "note": "closure-rate, case-aging and SLA reports",
+    "source": 7,
+    "checked": "2026-12-16"
+   },
+   "model_validation": {
+    "status": "partial",
+    "note": "methodology comparison exported for model validation sign-off, risk rating only",
+    "source": "@4",
+    "checked": "2026-12-16"
+   },
+   "transfer_screening": {
+    "status": "yes",
+    "note": "payments held or released before they settle",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "every director and officer listed with the owners",
+    "source": 8,
+    "checked": "2026-12-16"
+   },
+   "kyb_applicant_flow": {
+    "status": "yes",
+    "note": "form adapts to entity and country; fields filled from the registry",
+    "source": 8,
+    "checked": "2026-12-16"
+   }
+  },
+  "integration": {
+   "docs_public": {
+    "status": "yes",
+    "note": "API reference opens without login",
+    "source": 10,
+    "checked": "2026-12-16"
+   },
+   "sdk_web": {
+    "status": "yes",
+    "note": "web SDK listed",
+    "source": "@8",
+    "checked": "2026-12-16"
+   },
+   "sdk_ios": {
+    "status": "yes",
+    "note": "iOS SDK listed",
+    "source": "@8",
+    "checked": "2026-12-16"
+   },
+   "sdk_android": {
+    "status": "yes",
+    "note": "Android SDK listed",
+    "source": "@8",
+    "checked": "2026-12-16"
+   },
+   "sandbox": {
+    "status": "partial",
+    "note": "sandbox for clients from day one; no self-serve trial",
+    "source": 1,
+    "checked": "2026-12-16"
+   },
+   "no_code": {
+    "status": "yes",
+    "note": "no-code workflow builder",
+    "source": 5,
+    "checked": "2026-12-16"
+   },
+   "support_hours": {
+    "status": "yes",
+    "note": "24-hour support portal, dedicated success manager",
+    "source": "@5",
+    "checked": "2026-12-16"
+   },
+   "webhooks": {
+    "status": "yes",
+    "note": "APIs, SDKs and webhooks",
+    "source": 1,
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "amlwatcher": {
+  "sources": [
+   {
+    "title": "Payment screening",
+    "publisher": "AML Watcher",
+    "url": "https://amlwatcher.com/payment-screening/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Ongoing monitoring",
+    "publisher": "AML Watcher",
+    "url": "https://amlwatcher.com/ongoing-monitoring/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Adverse media screening",
+    "publisher": "AML Watcher",
+    "url": "https://amlwatcher.com/adverse-media-screening/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Custom whitelisting and blacklisting",
+    "publisher": "AML Watcher",
+    "url": "https://amlwatcher.com/custom-whitelisting-blacklisting/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Transaction monitoring",
+    "publisher": "AML Watcher",
+    "url": "https://amlwatcher.com/transaction-monitoring/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Agentic AML",
+    "publisher": "AML Watcher",
+    "url": "https://amlwatcher.com/agentic-aml/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "sanctions_pep": {
+    "status": "yes",
+    "note": "all plans, with ongoing monitoring",
+    "source": 2,
+    "checked": "2026-12-16"
+   },
+   "adverse_media": {
+    "status": "yes",
+    "note": "all plans; 50,000+ sources, 400+ risk categories",
+    "source": 2,
+    "evidence": "counted",
+    "evidence_source": "@3",
+    "checked": "2026-12-16"
+   },
+   "transaction_monitoring": {
+    "status": "add_on",
+    "note": "separate product, 150+ typologies",
+    "source": "@5",
+    "checked": "2026-12-16"
+   },
+   "published_pricing": {
+    "status": "yes",
+    "note": "Basic and Premium published, Enterprise quoted",
+    "source": 2,
+    "checked": "2026-12-16"
+   },
+   "ongoing_monitoring": {
+    "status": "yes",
+    "note": "automated daily monitoring, all plans",
+    "source": "@2",
+    "trigger": "daily",
+    "trigger_source": "@2",
+    "checked": "2026-12-16"
+   },
+   "list_updates": {
+    "status": "yes",
+    "note": "sanctions updated every 15 minutes",
+    "source": 9,
+    "hours": 1,
+    "checked": "2026-12-16"
+   },
+   "pep_tiers": {
+    "status": "yes",
+    "note": "four PEP levels; relatives and associates from Premium",
+    "source": 42,
+    "checked": "2026-12-16"
+   },
+   "risk_scoring": {
+    "status": "add_on",
+    "note": "customizable risk engine, Premium and above",
+    "source": 2,
+    "checked": "2026-12-16"
+   },
+   "batch_screening": {
+    "status": "add_on",
+    "note": "bulk screening from Premium",
+    "source": 2,
+    "checked": "2026-12-16"
+   },
+   "list_coverage": {
+    "status": "yes",
+    "note": "OFAC, UN, EU and UK HMT named in the page description only",
+    "source": 9,
+    "lists": [
+     "ofac",
+     "eu",
+     "uk",
+     "un"
+    ],
+    "checked": "2026-12-16"
+   },
+   "data_provenance": {
+    "status": "yes",
+    "note": "own database, no external supplier named",
+    "source": 21,
+    "checked": "2026-12-16"
+   },
+   "transliteration": {
+    "status": "yes",
+    "note": "80+ languages, including Latin, Arabic and Chinese scripts",
+    "source": "@3",
+    "checked": "2026-12-16"
+   },
+   "secondary_identifiers": {
+    "status": "yes",
+    "note": "date of birth, country and ID number filters in the API",
+    "source": 41,
+    "checked": "2026-12-16"
+   },
+   "whitelisting": {
+    "status": "add_on",
+    "note": "up to 5 lists on Premium, unlimited on Enterprise",
+    "source": 2,
+    "checked": "2026-12-16"
+   },
+   "calibration_docs": {
+    "status": "yes",
+    "note": "API docs explain the match score setting",
+    "source": 41,
+    "checked": "2026-12-16"
+   },
+   "alert_reporting": {
+    "status": "not_disclosed",
+    "note": "detailed reports mentioned; no alert or update-time reports described",
+    "checked": "2026-12-16"
+   },
+   "model_validation": {
+    "status": "not_disclosed",
+    "note": "not described",
+    "checked": "2026-12-16"
+   },
+   "transfer_screening": {
+    "status": "yes",
+    "note": "names, banks, addresses and LEIs on each payment; plan not stated",
+    "source": "@1",
+    "checked": "2026-12-16"
+   }
+  },
+  "integration": {
+   "docs_public": {
+    "status": "yes",
+    "note": "public REST API docs and change log",
+    "source": 17,
+    "checked": "2026-12-16"
+   },
+   "webhooks": {
+    "status": "yes",
+    "note": "webhook for changes found by ongoing monitoring",
+    "source": 41,
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "complead": {
+  "sources": [
+   {
+    "title": "API documentation",
+    "publisher": "Complead",
+    "url": "https://docs.complead.ai/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Screen by name (API guide)",
+    "publisher": "Complead",
+    "url": "https://docs.complead.ai/screen-by-name/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Ongoing monitoring (API guide)",
+    "publisher": "Complead",
+    "url": "https://docs.complead.ai/ongoing-monitoring/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Batch upload (API guide)",
+    "publisher": "Complead",
+    "url": "https://docs.complead.ai/batch-upload/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "ComplyAdvantage vs Complead",
+    "publisher": "Complead",
+    "url": "https://complead.ai/compare/complead-vs-complyadvantage",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "sanctions_pep": {
+    "status": "yes",
+    "note": "3,500+ lists, with ongoing monitoring",
+    "source": 5,
+    "checked": "2026-12-16"
+   },
+   "adverse_media": {
+    "status": "yes",
+    "note": "separate module, 30+ languages",
+    "source": 6,
+    "checked": "2026-12-16"
+   },
+   "transaction_monitoring": {
+    "status": "yes",
+    "note": "no-code rules, back-tested over 30, 60 or 90 days",
+    "source": 4,
+    "checked": "2026-12-16"
+   },
+   "case_management": {
+    "status": "yes",
+    "note": "review and payment release rights kept apart",
+    "source": 11,
+    "four_eyes": "partial",
+    "four_eyes_source": 11,
+    "checked": "2026-12-16"
+   },
+   "deployment": {
+    "status": "cloud_and_on_prem",
+    "note": "SaaS, private cloud, single tenant or on-premises",
+    "source": 15,
+    "checked": "2026-12-16"
+   },
+   "published_pricing": {
+    "status": "no",
+    "note": "custom quote, no public price list",
+    "source": "@5",
+    "checked": "2026-12-16"
+   },
+   "ongoing_monitoring": {
+    "status": "yes",
+    "note": "scheduled from daily to yearly; lists refreshed every 15 minutes",
+    "source": "@3",
+    "trigger": "daily",
+    "trigger_source": "@3",
+    "checked": "2026-12-16"
+   },
+   "list_updates": {
+    "status": "yes",
+    "note": "lists refreshed every 15 minutes",
+    "source": 5,
+    "hours": 1,
+    "checked": "2026-12-16"
+   },
+   "fuzzy_matching": {
+    "status": "yes",
+    "note": "match rate from 50 to 100, set per search or profile",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "batch_screening": {
+    "status": "yes",
+    "note": "file upload or up to 1,000 searches by API",
+    "source": "@4",
+    "checked": "2026-12-16"
+   },
+   "data_residency": {
+    "status": "yes",
+    "note": "EU, UK, US or Türkiye region",
+    "source": 15,
+    "checked": "2026-12-16"
+   },
+   "list_coverage": {
+    "status": "yes",
+    "note": "OFAC, EU, UN and UK lists named",
+    "source": 5,
+    "lists": [
+     "ofac",
+     "eu",
+     "uk",
+     "un"
+    ],
+    "checked": "2026-12-16"
+   },
+   "data_provenance": {
+    "status": "yes",
+    "note": "own data or the customer's licensed provider",
+    "source": 4,
+    "checked": "2026-12-16"
+   },
+   "transliteration": {
+    "status": "yes",
+    "note": "Latin, Cyrillic, Arabic, Greek and Chinese",
+    "source": 5,
+    "checked": "2026-12-16"
+   },
+   "secondary_identifiers": {
+    "status": "yes",
+    "note": "birth date, nationality, gender, ID and passport number",
+    "source": 5,
+    "checked": "2026-12-16"
+   },
+   "whitelisting": {
+    "status": "yes",
+    "note": "cleared names stay cleared until the record changes",
+    "source": 5,
+    "checked": "2026-12-16"
+   },
+   "calibration_docs": {
+    "status": "yes",
+    "note": "public docs on match rate and search profiles",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "alert_reporting": {
+    "status": "partial",
+    "note": "reports and dashboards; no alert or match statistics described",
+    "source": 15,
+    "checked": "2026-12-16"
+   },
+   "model_validation": {
+    "status": "not_disclosed",
+    "note": "not described for screening",
+    "checked": "2026-12-16"
+   },
+   "transfer_screening": {
+    "status": "yes",
+    "note": "SWIFT MT and ISO 20022 payments before release",
+    "source": 11,
+    "checked": "2026-12-16"
+   }
+  },
+  "integration": {
+   "docs_public": {
+    "status": "yes",
+    "note": "screening, transactions, KYB and cases",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "sandbox": {
+    "status": "partial",
+    "note": "7-day trial with test data, after a 1:1 session",
+    "source": 14,
+    "checked": "2026-12-16"
+   },
+   "webhooks": {
+    "status": "yes",
+    "note": "signed webhooks for alerts and case status",
+    "source": 14,
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "sanction-scanner": {
+  "sources": [
+   {
+    "title": "Transaction screening",
+    "publisher": "Sanction Scanner",
+    "url": "https://sanctionscanner.com/transaction-screening",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Customer risk assessment",
+    "publisher": "Sanction Scanner",
+    "url": "https://sanctionscanner.com/customer-risk-assessment",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "API documentation",
+    "publisher": "Complead",
+    "url": "https://docs.complead.ai/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Screen by name (API guide)",
+    "publisher": "Complead",
+    "url": "https://docs.complead.ai/screen-by-name/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Ongoing monitoring (API guide)",
+    "publisher": "Complead",
+    "url": "https://docs.complead.ai/ongoing-monitoring/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Batch upload (API guide)",
+    "publisher": "Complead",
+    "url": "https://docs.complead.ai/batch-upload/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Client Screening and Ongoing Monitoring",
+    "publisher": "Complead",
+    "url": "https://complead.ai/products/client-screening-and-ongoing-monitoring",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Integrations",
+    "publisher": "Complead",
+    "url": "https://complead.ai/integrations",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "sanctions_pep": {
+    "status": "yes",
+    "note": "3,000+ sanctions, PEP and watchlists",
+    "source": 17,
+    "checked": "2026-12-16"
+   },
+   "adverse_media": {
+    "status": "yes",
+    "note": "screened with sanctions and PEP data",
+    "source": 17,
+    "checked": "2026-12-16"
+   },
+   "transaction_monitoring": {
+    "status": "add_on",
+    "note": "part of the Fusion platform; plan not stated",
+    "source": 8,
+    "checked": "2026-12-16"
+   },
+   "published_pricing": {
+    "status": "no",
+    "note": "pricing page removed, quote only",
+    "source": 1,
+    "checked": "2026-12-16"
+   },
+   "ongoing_monitoring": {
+    "status": "yes",
+    "note": "automated daily re-screening",
+    "source": 17,
+    "trigger": "daily",
+    "trigger_source": 17,
+    "checked": "2026-12-16"
+   },
+   "list_updates": {
+    "status": "yes",
+    "note": "lists updated every 15 minutes",
+    "source": 17,
+    "hours": 1,
+    "checked": "2026-12-16"
+   },
+   "pep_tiers": {
+    "status": "yes",
+    "note": "four PEP tiers, relatives and associates",
+    "source": "@7",
+    "checked": "2026-12-16"
+   },
+   "fuzzy_matching": {
+    "status": "yes",
+    "note": "match rate from 50 to 100, set per search or profile",
+    "source": "@4",
+    "checked": "2026-12-16"
+   },
+   "risk_scoring": {
+    "status": "yes",
+    "note": "no-code risk rules and scores",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "batch_screening": {
+    "status": "yes",
+    "note": "file upload or up to 1,000 searches by API",
+    "source": "@6",
+    "checked": "2026-12-16"
+   },
+   "list_coverage": {
+    "status": "yes",
+    "note": "OFAC, UN, EU and HM Treasury named",
+    "source": 17,
+    "lists": [
+     "ofac",
+     "eu",
+     "uk",
+     "un"
+    ],
+    "checked": "2026-12-16"
+   },
+   "data_provenance": {
+    "status": "not_disclosed",
+    "note": "data collected by Sanction Scanner; team or supplier not named",
+    "checked": "2026-12-16"
+   },
+   "transliteration": {
+    "status": "yes",
+    "note": "names in any alphabet",
+    "source": 17,
+    "checked": "2026-12-16"
+   },
+   "secondary_identifiers": {
+    "status": "yes",
+    "note": "birth year and country filters, ID and passport number search",
+    "source": "@4",
+    "checked": "2026-12-16"
+   },
+   "whitelisting": {
+    "status": "yes",
+    "note": "local whitelist and blacklist",
+    "source": 17,
+    "checked": "2026-12-16"
+   },
+   "calibration_docs": {
+    "status": "yes",
+    "note": "public docs on match rate and search profiles",
+    "source": "@4",
+    "checked": "2026-12-16"
+   },
+   "alert_reporting": {
+    "status": "partial",
+    "note": "dashboard and reports; no alert or match statistics described",
+    "source": 8,
+    "checked": "2026-12-16"
+   },
+   "model_validation": {
+    "status": "not_disclosed",
+    "note": "not described",
+    "checked": "2026-12-16"
+   },
+   "transfer_screening": {
+    "status": "yes",
+    "note": "sender and receiver checked before the payment is made",
+    "source": "@1",
+    "checked": "2026-12-16"
+   }
+  },
+  "integration": {
+   "docs_public": {
+    "status": "yes",
+    "note": "docs.complead.ai, open without login",
+    "source": "@3",
+    "checked": "2026-12-16"
+   },
+   "sandbox": {
+    "status": "partial",
+    "note": "7-day Complead trial after a 1:1 session",
+    "source": "@8",
+    "checked": "2026-12-16"
+   },
+   "webhooks": {
+    "status": "yes",
+    "note": "two-way webhooks",
+    "source": 17,
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "verified": {
+  "sources": [
+   {
+    "title": "Real-time PEP and sanctions screening",
+    "publisher": "Verified",
+    "url": "https://www.verified.io/insights/real-time-pep-and-sanctions-screening-2026",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "SverigeID is live: what Sweden's new state eID means for onboarding",
+    "publisher": "Verified",
+    "url": "https://www.verified.io/insights/sverigeid-is-live-what-swedens-new-state-eid-means-for-onboarding",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Verified expands leadership team with two key hires",
+    "publisher": "Verified",
+    "url": "https://www.verified.io/insights/verified-expands-leadership-team-with-two-key-hires",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "sanctions_pep": {
+    "status": "yes",
+    "note": "EU, UN, OFAC and UK lists, PEPs with relatives",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "adverse_media": {
+    "status": "yes",
+    "note": "screened daily with PEP and sanctions",
+    "source": 14,
+    "checked": "2026-12-16"
+   },
+   "ongoing_monitoring": {
+    "status": "yes",
+    "note": "every customer screened daily",
+    "source": 14,
+    "trigger": "daily",
+    "trigger_source": 14,
+    "checked": "2026-12-16"
+   },
+   "list_updates": {
+    "status": "yes",
+    "note": "PEP and sanctions lists updated daily",
+    "source": "@1",
+    "hours": 24,
+    "checked": "2026-12-16"
+   },
+   "list_coverage": {
+    "status": "yes",
+    "note": "EU, UN, OFAC and UK lists named",
+    "source": "@1",
+    "lists": [
+     "ofac",
+     "eu",
+     "uk",
+     "un"
+    ],
+    "checked": "2026-12-16"
+   },
+   "pep_tiers": {
+    "status": "yes",
+    "note": "PEP data with relatives and associates",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "case_management": {
+    "status": "yes",
+    "note": "hits assigned to a reviewer, four-eyes approval",
+    "source": 14,
+    "four_eyes": "yes",
+    "four_eyes_source": 14,
+    "checked": "2026-12-16"
+   },
+   "audit_trail": {
+    "status": "yes",
+    "note": "every check, review and decision logged",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "risk_scoring": {
+    "status": "yes",
+    "note": "point-based or weighted risk matrix, reassessed on changes",
+    "source": 14,
+    "checked": "2026-12-16"
+   },
+   "data_provenance": {
+    "status": "partial",
+    "note": "company data from Nordic registers and Dow Jones",
+    "source": 14,
+    "checked": "2026-12-16"
+   },
+   "kyb_registry": {
+    "status": "yes",
+    "note": "Bolagsverket and Brønnøysund registers named",
+    "source": 14,
+    "checked": "2026-12-16"
+   },
+   "kyb_ubo": {
+    "status": "yes",
+    "note": "owners identified from official registers",
+    "source": 14,
+    "checked": "2026-12-16"
+   },
+   "kyb_entity_screening": {
+    "status": "yes",
+    "note": "customers and their owners screened",
+    "source": 14,
+    "checked": "2026-12-16"
+   },
+   "kyb_monitoring": {
+    "status": "yes",
+    "note": "alerts when owners or board members change",
+    "source": 14,
+    "checked": "2026-12-16"
+   },
+   "published_pricing": {
+    "status": "no",
+    "note": "demo request, no prices",
+    "source": 14,
+    "checked": "2026-12-16"
+   }
+  },
+  "integration": {
+   "docs_public": {
+    "status": "yes",
+    "note": "eight API references linked publicly",
+    "source": 26,
+    "checked": "2026-12-16"
+   },
+   "no_code": {
+    "status": "yes",
+    "note": "form and flow builder with branch logic",
+    "source": 14,
+    "checked": "2026-12-16"
+   },
+   "webhooks": {
+    "status": "yes",
+    "note": "real-time notifications from the AML API",
+    "source": 26,
+    "checked": "2026-12-16"
+   }
+  }
+ }
+}

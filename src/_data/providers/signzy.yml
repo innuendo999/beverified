@@ -23,8 +23,8 @@ link:
   url: https://signzy.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Signzy is an eKYC provider for Indian banks and financial firms that need Aadhaar checks, CKYC and RBI-compliant V-CIP video KYC in a no-code journey builder. Pricing is pay as you go by API and quoted. Outside India it needs more configuration, and a cyberattack at Signzy was reported in December 2024.'
 what_is:
 - 'Signzy is a no-code KYC/KYB/AML platform founded in 2015 in Bengaluru, India, by Ankit Ratan (CEO), Arpit Ratan and Ankur Pandey. It has raised more than $37 million from investors including Gaja Capital, Vertex Ventures, Arkam Ventures, Kalaari and Mastercard. It says more than 1,800 financial institutions and technology companies use it, and it lists offices in India, the US and the UAE. In 2020 Mastercard partnered with Signzy for a global rollout of its video-KYC solution. In July 2024 the Reserve Bank of India selected Signzy''s unassisted video-KYC solution for the test phase of the fifth cohort of its regulatory sandbox.'
@@ -199,8 +199,10 @@ capabilities:
     status: not_disclosed
     note: nothing found on vendor pages
   data_residency:
-    status: not_disclosed
-    note: nothing found on vendor pages
+    status: 'yes'
+    note: regional data residence, EU and Canada among the regions named
+    source: 1
+    checked: '2026-12-16'
   doc_forensics:
     status: 'yes'
     note: 'advanced forgery detection on ID documents'
@@ -333,7 +335,7 @@ capabilities:
     note: not found on the vendor's KYB pages checked on 16 Dec 2026
     checked: '2026-12-16'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
     note: API docs open without login
@@ -440,11 +442,11 @@ sources:
 - title: About Signzy
   publisher: Signzy
   url: https://www.signzy.com/about-us
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Signzy homepage (products)
   publisher: Signzy
   url: https://www.signzy.com/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Signzy video KYC
   publisher: Signzy
   url: https://www.signzy.com/video-kyc
@@ -508,7 +510,7 @@ sources:
 - title: 'ID Verification'
   publisher: 'Signzy'
   url: https://www.signzy.com/use-cases/identity-verification
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'AML Screening and Compliance'
   publisher: 'Signzy'
   url: https://www.signzy.com/fraud-prevention/aml-screening
@@ -579,6 +581,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: home and about pages state ISO 27001, SOC 2 Type II and PCI DSS. Country counts differ between pages (120+, 150+). Injection detection appears in a video title of 11 December 2026 only, so it is not counted. No prices."
 - 'Customer count differs by page: the about page says more than 1,800 financial institutions and technology companies (used in what_is); the homepage says 500+ global companies and 1B+ users verified. Neither is dated.'
 - 'ISO 27001, SOC 2 Type II and PCI DSS remain vendor-stated. No certificate, auditor or register entry found. Signzy docs (updated Feb 2024) cite ISO/IEC 27001:2013; the homepage says ISO 27001 and SOC 2 but not PCI DSS.'
 - 'Funding kept at more than $37 million (Inc42, Feb 2024). No round after the 2022 Series B was found in reputable press; tracker totals (about $38M) were not used.'

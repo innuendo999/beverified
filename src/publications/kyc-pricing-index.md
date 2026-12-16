@@ -67,12 +67,12 @@ sources:
     accessed: 2026-11
   - title: "Pricing"
     publisher: "ComplyAdvantage"
-    url: "https://complyadvantage.com/pricing/"
-    accessed: 2026-11
-  - title: "Pricing"
-    publisher: "Sanction Scanner"
-    url: "https://sanctionscanner.com/pricing"
-    accessed: 2026-11
+    url: "https://complyadvantage.com/starter-plan/"
+    accessed: 2026-12
+  - title: "Pricing and plans"
+    publisher: "AML Watcher"
+    url: "https://amlwatcher.com/pricing/"
+    accessed: 2026-12
   - title: "Pricing"
     publisher: "SEON"
     url: "https://seon.io/pricing/"
@@ -134,7 +134,7 @@ The vendor publishes a unit price and a floor. Sumsub, Veriff and iDenfy all pub
 
 ### Flat plan fee with an allowance
 
-A monthly fee buys a set number of checks, monitored entities or credits. ComplyAdvantage, Sanction Scanner and SEON price their entry plans this way. ComplyCube is a hybrid: the monthly fee converts into credits you spend at its per-check rates.
+A monthly fee buys a set number of checks, monitored entities or credits. ComplyAdvantage, AML Watcher and SEON price their entry plans this way. ComplyCube is a hybrid: the monthly fee converts into credits you spend at its per-check rates.
 
 ### Credits
 

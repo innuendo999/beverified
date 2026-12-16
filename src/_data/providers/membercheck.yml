@@ -22,9 +22,9 @@ link:
   url: https://membercheck.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
-verdict: 'MemberCheck is an AML screening service for sales-led compliance programs that need PEP and sanctions checks against 1,000+ watchlists, enhanced due diligence and ongoing monitoring. Pricing is quoted; transaction monitoring has a 30-day trial with 500 test credits. It publishes no hosting region, a data-residency question for some EU clients.'
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+verdict: 'MemberCheck is an AML screening service for sales-led compliance programs that need PEP and sanctions checks against 1,000+ watchlists, enhanced due diligence and ongoing monitoring. Pricing is quoted; transaction monitoring has a 30-day trial with 500 test credits. Transaction monitoring runs on a separate platform with its own login.'
 what_is:
 - MemberCheck is an AML/CTF screening company established in 2008. It says it operates under Neurocom Group, founded in 1992, which also runs NameScan and GPayments, and its site now presents it as a Nexiant brand. Nexiant AI Pty Ltd is registered in Chatswood, New South Wales, Australia. MemberCheck screens against 1,000+ PEP and sanctions watchlists in 195 countries plus adverse media from thousands of monitored sources, and says it serves 13,000+ customers in accounting, casinos and betting, financial services, legal, real estate and crypto exchanges.
 features:
@@ -86,11 +86,11 @@ facts:
   evidence: vendor
 pros:
 - Broad screening coverage, with 1,000+ PEP and sanctions watchlists and adverse media
-- API integration for building a custom front-end
+- Data stays in a region you pick at the start: Australia, Germany, Indonesia or the Gulf
 - Ongoing monitoring with daily database updates, plus ID verification with selfie matching and liveness
 cons:
-- Australian-based group with no published hosting region, a data-residency question for some EU clients
-- Smaller brand than enterprise AML platforms, and no published pricing
+- No published pricing; the pricing page now leads to a demo form
+- Sanctions data is refreshed every 24 hours, slower than AML vendors that state minutes
 - Transaction monitoring runs on a separate platform with its own login, apart from the screening app
 alternatives:
 - slug: namescan
@@ -143,16 +143,20 @@ capabilities:
     source: 1
   adverse_media:
     status: 'yes'
-    note: negative-news screening
-    source: 1
+    note: thousands of news sources, checked daily for monitored names
+    source: 16
+    checked: '2026-12-16'
   transaction_monitoring:
     status: add_on
     note: separate platform from screening app
     source: 8
   case_management:
-    status: add_on
-    note: in the transaction monitoring platform
+    status: 'add_on'
+    four_eyes: 'partial'
+    four_eyes_source: 8
+    note: in the transaction monitoring platform, optional closure review
     source: 8
+    checked: '2026-12-16'
   identity_verification:
     status: 'yes'
     note: document, selfie and liveness
@@ -187,12 +191,17 @@ capabilities:
     note: company level monitoring not described
   ongoing_monitoring:
     status: 'yes'
-    note: monitoring list rescreened daily
+    trigger: daily
+    trigger_source: 11
+    note: monitoring list re-screened daily
     source: 11
+    checked: '2026-12-16'
   list_updates:
     status: 'yes'
-    note: OFAC, UN, EU and HMT named, 24-hour refresh cycle
+    hours: 24
+    note: 1,000+ sources refreshed every 24 hours
     source: 11
+    checked: '2026-12-16'
   pep_tiers:
     status: 'yes'
     note: FATF PEP categories, relatives and close associates
@@ -211,16 +220,18 @@ capabilities:
     source: 1
   risk_scoring:
     status: 'yes'
-    note: AML risk assessment; AI risk score in transaction monitoring
-    source: 1
+    note: configurable questionnaire for customers and companies
+    source: 17
+    checked: '2026-12-16'
   batch_screening:
     status: 'yes'
     note: CSV or XML batch file upload
     source: 11
   data_residency:
     status: 'yes'
-    note: regional instances for Oceania, Europe, Southeast Asia, GCC
-    source: 1
+    note: Australia, Germany, Indonesia or the Gulf, fixed per account
+    source: 14
+    checked: '2026-12-16'
   kyb_markets:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
@@ -283,12 +294,56 @@ capabilities:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages checked on 16 Dec 2026
     checked: '2026-12-16'
+  whitelisting:
+    status: 'yes'
+    note: names cleared as a false match can be whitelisted
+    source: 15
+    checked: '2026-12-16'
+  transliteration:
+    status: 'yes'
+    note: phonetic and fuzzy matching covers transliteration
+    source: 11
+    checked: '2026-12-16'
+  secondary_identifiers:
+    status: 'yes'
+    note: date of birth, gender, nationality and ID number
+    source: 11
+    checked: '2026-12-16'
+  list_coverage:
+    status: 'yes'
+    lists: [ofac, eu, uk, un]
+    note: OFAC, UN, EU and HMT named
+    source: 11
+    checked: '2026-12-16'
+  data_provenance:
+    status: 'not_disclosed'
+    note: data source not stated
+    checked: '2026-12-16'
+  calibration_docs:
+    status: 'partial'
+    note: settings described publicly; the guide sits in the user help centre
+    source: 11
+    checked: '2026-12-16'
+  alert_reporting:
+    status: 'partial'
+    note: due diligence and activity reports; no alert statistics described
+    source: 11
+    checked: '2026-12-16'
+  model_validation:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-12-16'
+  transfer_screening:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-12-16'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
-    note: API reference at api.membercheck.com readable without login
-    source: 12
+    note: API reference per region, readable without login
+    source: 14
+    checked: '2026-12-16'
   sdk_web:
     status: not_disclosed
     note: no SDKs listed
@@ -299,15 +354,22 @@ integration:
     status: not_disclosed
     note: no SDKs listed
   sandbox:
-    status: partial
-    note: self-serve trial for transaction monitoring; screening sandbox on request
-    source: 8
+    status: 'partial'
+    note: demo environment with its own key for customers; self-serve trial for transaction monitoring only
+    source: 14
+    checked: '2026-12-16'
   no_code:
     status: not_disclosed
     note: web dashboard, no workflow builder or hosted link described
   support_hours:
-    status: not_disclosed
-    note: no support hours published
+    status: 'not_disclosed'
+    note: support email only, no hours
+    checked: '2026-12-16'
+  webhooks:
+    status: 'yes'
+    note: callbacks when a monitored record changes
+    source: 14
+    checked: '2026-12-16'
 track_record:
   ownership:
     status: stable
@@ -372,15 +434,15 @@ sources:
 - title: MemberCheck homepage
   publisher: MemberCheck
   url: https://membercheck.com
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: About us
   publisher: MemberCheck
   url: https://membercheck.com/about-us/
-  accessed: '2026-10'
-- title: Pricing (demo request)
+  accessed: '2026-12'
+- title: Contact and demo request
   publisher: MemberCheck
-  url: https://membercheck.com/pricing/
-  accessed: '2026-10'
+  url: https://membercheck.com/contact-us/
+  accessed: '2026-12'
 - title: Sub-processors
   publisher: MemberCheck
   url: https://membercheck.com/sub-processors/
@@ -400,11 +462,11 @@ sources:
 - title: Transaction monitoring
   publisher: MemberCheck
   url: https://membercheck.com/transaction-monitoring/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: ID verification
   publisher: MemberCheck
   url: https://membercheck.com/id-verification/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: MemberCheck reviews
   publisher: Capterra
   url: https://www.capterra.com/p/154148/MemberCheck/reviews/
@@ -412,7 +474,7 @@ sources:
 - title: PEP and sanctions screening
   publisher: MemberCheck
   url: https://membercheck.com/pep-sanction-screening/
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: MemberCheck API v3 reference
   publisher: MemberCheck
   url: https://api.membercheck.com/docs/index.html
@@ -420,7 +482,23 @@ sources:
 - title: Know Your Business
   publisher: MemberCheck
   url: https://membercheck.com/knowyourbusiness/
-  accessed: '2026-11'
+  accessed: '2026-12'
+- title: API integration
+  publisher: MemberCheck
+  url: https://membercheck.com/api-integration/
+  accessed: '2026-12'
+- title: FAQ
+  publisher: MemberCheck
+  url: https://membercheck.com/faq/
+  accessed: '2026-12'
+- title: Adverse media check
+  publisher: MemberCheck
+  url: https://membercheck.com/adverse-media-check/
+  accessed: '2026-12'
+- title: AML risk assessment
+  publisher: MemberCheck
+  url: https://membercheck.com/product/aml-risk-assessment/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -431,6 +509,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: /pricing/ redirects to the contact form. The API page names four regions (Australia, Germany, Indonesia, Gulf), which corrects the earlier con about an unpublished hosting region. ID documents are recognised from 240+ countries and territories; official data checks cover 60+ countries. KYB covers 130+ countries and states."
 - 'Ownership: about page says MemberCheck operates under Neurocom Group (est. 1992), which also includes NameScan, GPayments and Creative Digital Technology; the header logo says "a Nexiant brand". nexiant.ai (footer: Nexiant AI PTY LTD) lists MemberCheck, NameScan, GPayments and FraudShield as solutions but does not mention Neurocom. Legal relationship between Neurocom and Nexiant AI Pty Ltd (ABN active from 15 Dec 2023) still not confirmed.'
 - 'HQ: MemberCheck pages give no address. Chatswood is taken from the Nexiant AI Pty Ltd ABR record (NSW 2067, rechecked 2026-10) and the shared Railway St address on NameScan and Nexiant G2 pages.'
 - 'ISO/IEC 27001:2022 and ISO/IEC 27701:2019 are vendor-stated on the MemberCheck about page and nexiant.ai; no certificate, certification body or register entry found.'

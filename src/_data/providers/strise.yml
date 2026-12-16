@@ -22,8 +22,8 @@ link:
   url: https://strise.ai
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Strise is an AML platform for Nordic banks and insurers that want AI to automate routine compliance work, built on a knowledge graph of companies, owners, sanctions and adverse media. Pricing is usage-based and quoted. It is a smaller company ($10.8M Series A in 2023) whose customers are mostly Nordic.'
 what_is:
 - Strise is an AML compliance company founded in 2016 in Norway by Marit Rødevand, Patrick Skjennum and Sigve Søråsen, and launched commercially in 2019. Strise AS is registered in Oslo. It automates KYB and KYC onboarding, screening, ongoing monitoring, UBO discovery and risk scoring, and uses a knowledge graph of corporate data to cut manual compliance work. Customers named on its site include Nordea, Storebrand, SpareBank 1, Vipps MobilePay, BDO and British Land.
@@ -147,9 +147,12 @@ capabilities:
     note: not offered; syncs with your TMS
     source: 6
   case_management:
-    status: not_disclosed
-    note: results go to your case system
-    source: 6
+    status: 'partial'
+    four_eyes: 'yes'
+    four_eyes_source: 22
+    note: four-eyes review with reviewer comment and verdict; hits can also go to your case system
+    source: 22
+    checked: '2026-12-16'
   identity_verification:
     status: 'yes'
     note: document and liveness checks
@@ -337,7 +340,7 @@ capabilities:
     note: not found on the vendor's KYB pages checked on 16 Dec 2026
     checked: '2026-12-16'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
     note: GraphQL schema reference open without login
@@ -363,9 +366,9 @@ integration:
     note: support email, no hours stated
   webhooks:
     status: 'partial'
-    note: outbound webhooks in alpha, access on request
-    source: 18
-    checked: '2026-11-23'
+    note: webhooks for form status; alert webhooks not described
+    source: 22
+    checked: '2026-12-16'
 track_record:
   ownership:
     status: stable
@@ -425,7 +428,7 @@ sources:
 - title: Strise homepage
   publisher: Strise
   url: https://strise.ai
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Strise raises 10M Series A
   publisher: Silicon Canals
   url: https://siliconcanals.com/strise-raises-10m/
@@ -445,7 +448,7 @@ sources:
 - title: Screening and alert triage
   publisher: Strise
   url: https://strise.ai/product/screening-and-alert-triage
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: ID verification
   publisher: Strise
   url: https://strise.ai/product/id-verification
@@ -469,15 +472,15 @@ sources:
 - title: KYB onboarding
   publisher: Strise
   url: https://strise.ai/product/kyb-onboarding
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: UBO discovery
   publisher: Strise
   url: https://strise.ai/product/ubo-discovery
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Ongoing due diligence
   publisher: Strise
   url: https://strise.ai/product/ongoing-due-diligence
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Strise Connect API
   publisher: Strise
   url: https://docs.strise.ai/api/strise-connect-api/
@@ -506,6 +509,14 @@ sources:
   publisher: Strise
   url: https://docs.strise.ai/product-overview/
   accessed: '2026-12'
+- title: Changelog
+  publisher: Strise
+  url: https://strise.ai/changelog
+  accessed: '2026-12'
+- title: FAQ
+  publisher: Strise
+  url: https://strise.ai/faq
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -516,6 +527,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: registry data from 250+ jurisdictions and a claim that 70% of Nordic tier-1 banks use Strise, both vendor-stated. The screening page says lists update in real time; the due diligence page says sanctions and PEP checks run daily overnight."
 - 'Founded 2016 and the founders come from Silicon Canals (source 2), not a vendor page. The Brønnøysund page shows no date; registry announcements (source 11) show the company, formerly MITO.AI AS, with a first financial period from 12.12.2016 and articles dated 06.01.2017.'
 - 'ISO/IEC 27001:2022 (Prescient Security badge) and SOC 2 Type 2 (Prescient Assurance badge) are vendor-stated on the homepage and docs (sources 1, 9); trust.strise.ai did not show a certificate or report publicly.'
 - 'Funding: CB Insights lists the May 2023 Series A as the latest round (source 10); no later round found as of 2026-10-22.'
