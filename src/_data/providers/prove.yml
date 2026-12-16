@@ -21,8 +21,8 @@ categories:
 link:
   url: https://www.prove.com
   type: none
-last_verified: '2026-11-24'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Prove is an identity verification provider for US banks, fintechs and marketplaces that want to verify customers through their phone number with few extra steps. Prices are quoted by sales; the developer sandbox is free. It runs no document, selfie or liveness checks today, so those need a second vendor.'
 what_is:
 - Prove Identity is a New York company founded in 2008 as Payfone. It renamed itself Prove in July 2020, when it announced a $100 million investment and bought the mobile authentication business of Early Warning Services. In January 2025 it acquired Portabl, a reusable digital ID start-up. Its homepage says more than 2,000 companies use it, including 19 of the 20 top banks.
@@ -222,8 +222,10 @@ capabilities:
     status: not_disclosed
     note: nothing found on vendor pages
   ongoing_monitoring:
-    status: not_disclosed
-    note: nothing found on vendor pages
+    status: 'yes'
+    note: ongoing monitoring with daily PEP profile update checks
+    source: 7
+    checked: '2026-12'
   transaction_monitoring:
     status: not_disclosed
     note: nothing found on vendor pages
@@ -256,6 +258,18 @@ capabilities:
     source: 23
     checked: '2026-12-10'
     markets: []
+  list_coverage:
+    status: 'yes'
+    lists: [ofac, eu, uk, un]
+    note: OFAC SDN, UN, EU and HMT named among 1,000+ lists
+    source: 7
+    checked: '2026-12'
+  list_updates:
+    status: 'yes'
+    hours: 0.25
+    note: sanctions lists updated every 15 minutes, per Prove
+    source: 7
+    checked: '2026-12'
 certifications: []
 kya:
   checked: '2026-11-24'

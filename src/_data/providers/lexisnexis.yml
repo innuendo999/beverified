@@ -26,10 +26,10 @@ link:
   type: none
 last_verified: '2026-12-16'
 updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
-verdict: 'LexisNexis Risk Solutions is an identity verification provider for large banks and gambling operators that want US and UK identity data, ThreatMetrix device intelligence and document checks under one enterprise contract. Prices are not published. Its product docs sit behind a customer login, and a December 2024 breach exposed Social Security and driver''s licence numbers of 364,333 people.'
+verdict: "LexisNexis Risk Solutions is an identity verification provider for large banks and gambling operators that want US and UK identity data, ThreatMetrix device intelligence and document checks under one enterprise contract. Prices are not published. Public API docs cover only its RiskNarrative platform, and a December 2024 breach exposed Social Security and driver's licence numbers of 364,333 people."
 what_is:
-- 'LexisNexis Risk Solutions is the data and analytics business of RELX, headquartered in Alpharetta, Georgia. It grew out of the Risk & Information Analytics Group inside LexisNexis and ChoicePoint, which it absorbed in 2009; RELX bought ThreatMetrix in 2018. Mike Walsh became chief executive on 1 July 2026, replacing Mark Kelsey. The company says it has more than 11,000 employees and serves customers in over 180 countries.'
-- 'For identity checks it sells InstantID (US identity data), Instant Verify International, ThreatMetrix device and digital identity intelligence, Emailage email risk, BehavioSec behavioural biometrics, IDVerse document and selfie checks (bought in February 2025), Bridger and WorldCompliance sanctions screening, and the RiskNarrative orchestration platform.'
+- LexisNexis Risk Solutions is the data and analytics business of RELX, headquartered in Alpharetta, Georgia. It grew out of the Risk & Information Analytics Group inside LexisNexis and ChoicePoint, which it absorbed in 2009; RELX bought ThreatMetrix in 2018. Mike Walsh became chief executive on 1 July 2026, replacing Mark Kelsey. The company says it has more than 11,000 employees and serves customers in more than 190 countries and territories.
+- For identity checks it sells InstantID (US identity data), Instant Verify International, ThreatMetrix device and digital identity intelligence, Emailage email risk, BehavioSec behavioural biometrics, IDVerse document and selfie checks (bought in February 2025), Bridger and WorldCompliance sanctions screening, and the RiskNarrative orchestration platform.
 features:
 - 'InstantID checks US name, address, date of birth and SSN against credit bureau identity activity and government records, and runs watchlist checks.'
 - 'UK identity checks against the Electoral Register and other public sources; Instant Verify International covers 35+ countries with national databases, credit header files, electoral rolls and property records.'
@@ -83,9 +83,9 @@ pros:
 - 'ThreatMetrix device intelligence and the Digital Identity Network to link accounts and spot multi-accounting, used by bet365'
 - 'One vendor for identity data, document checks, sanctions screening, transaction monitoring and gambling affordability checks'
 cons:
-- 'No published prices; everything is quoted under enterprise contracts'
-- 'Product documentation sits behind a customer login, and no self-serve sandbox was found'
-- 'A December 2024 breach of its GitHub account exposed Social Security and driver''s licence numbers of 364,333 people'
+- No published prices; everything is quoted under enterprise contracts
+- Only RiskNarrative has public API docs; we found none for InstantID, ThreatMetrix or IDVerse, and no self-serve sandbox
+- A December 2024 breach of its GitHub account exposed Social Security and driver's licence numbers of 364,333 people
 alternatives:
 - slug: socure
   name: Socure
@@ -135,8 +135,9 @@ capabilities:
     source: 4
   injection_detection:
     status: 'yes'
-    note: document liveness by video capture stops injected or manipulated images (vendor)
-    source: 5
+    note: IDVerse flags deepfakes and injection attacks, per LexisNexis; no lab letter found
+    source: 25
+    checked: '2026-12'
   nfc:
     status: not_disclosed
     note: no chip reading found
@@ -151,8 +152,10 @@ capabilities:
     note: watchlist checks in InstantID; Bridger and WorldCompliance screening
     source: 3
   adverse_media:
-    status: not_disclosed
-    note: not checked
+    status: 'yes'
+    note: in WorldCompliance Data and RiskNarrative screening
+    source: 24
+    checked: '2026-12'
   ongoing_monitoring:
     status: 'yes'
     note: continuous monitoring of player transactions for fraud and money laundering (gaming page)
@@ -177,9 +180,10 @@ capabilities:
     status: not_disclosed
     note: not found
   data_residency:
-    status: 'no'
-    note: RiskNarrative stores data in the UK and EEA; the customer cannot choose the location
-    source: 7
+    status: 'partial'
+    note: customers can control the location for IDVerse, not for RiskNarrative or ThreatMetrix
+    source: 26
+    checked: '2026-12'
   doc_forensics:
     status: 'yes'
     note: IDVerse document authentication
@@ -249,9 +253,10 @@ capabilities:
     note: risk-based onboarding described, but no database-first, document-on-a-miss flow documented in public
     checked: '2026-12-11'
   eid:
-    status: 'no'
-    note: no eID route found
-    checked: '2026-12-11'
+    status: 'partial'
+    note: national eIDs and mobile driver's licences named for IDVerse, schemes not listed
+    source: 25
+    checked: '2026-12'
   retention_controls:
     status: not_disclosed
     note: not found
@@ -318,9 +323,9 @@ capabilities:
 integration:
   checked: '2026-12-11'
   docs_public:
-    status: 'no'
-    note: product help and source guides need a customer login or a sales contact
-    source: 9
+    status: 'partial'
+    note: RiskNarrative API docs are public; none found for InstantID, ThreatMetrix or IDVerse
+    source: 22
   sdk_web:
     status: not_disclosed
     note: not checked in public docs
@@ -331,15 +336,17 @@ integration:
     status: not_disclosed
     note: not checked in public docs
   sandbox:
-    status: 'no'
-    note: no self-serve sandbox found
+    status: 'partial'
+    note: test environment for customers, not self-serve
+    source: 23
   no_code:
     status: 'yes'
     note: RiskNarrative no-code configuration
     source: 7
   support_hours:
-    status: not_disclosed
-    note: not found
+    status: 'yes'
+    note: 24/7 support for RiskNarrative and IDVerse, per their G-Cloud listings
+    source: 23
   pam_connectors:
     status: 'no'
     names: []
@@ -367,9 +374,9 @@ track_record:
 certifications:
 - name: ISO/IEC 27001
   program: iso27001
-  what: Information security, RiskNarrative (Alcumus ISOQAR, per G-Cloud listing)
+  what: Information security (ISOQAR, per its G-Cloud listing; ThreatMetrix and Emailage not covered)
   status: vendor_stated
-  source: 7
+  source: 23
 - name: iBeta ISO/IEC 30107-3 PAD Level 2 (OCR Labs, now IDVerse)
   program: ibeta_pad
   level: 2
@@ -505,6 +512,26 @@ sources:
   publisher: "Kantara Initiative"
   url: https://kantarainitiative.org/trust-status-list/
   accessed: '2026-12'
+- title: "RiskNarrative Developer Portal"
+  publisher: "LexisNexis Risk Solutions"
+  url: https://api.trunarrative.com/
+  accessed: '2026-12'
+- title: "G-Cloud 15 listing, RiskNarrative"
+  publisher: "Digital Marketplace"
+  url: https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/732869090239277
+  accessed: '2026-12'
+- title: WorldCompliance Data
+  publisher: LexisNexis Risk Solutions
+  url: https://lexisnexisrisk.com/en-us/business-services/products/worldcompliance-data
+  accessed: '2026-12'
+- title: IDVerse
+  publisher: LexisNexis Risk Solutions
+  url: https://lexisnexisrisk.com/en-us/business-services/products/idverse
+  accessed: '2026-12'
+- title: G-Cloud 15 listing, IDVerse
+  publisher: Digital Marketplace
+  url: https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/277590790145027
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -513,6 +540,8 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "IDVerse price list, 2026-12-16: a UK public sector price list is on the Digital Marketplace, but its footer says Confidential. No figures are used; ask the owner before linking it."
+- "A February 2026 breach claim concerns LexisNexis Legal & Professional, not Risk Solutions, and is not counted."
 - "Kantara trust status list read in the browser on 16 Dec 2026."
 - 'New review, written 2026-12-11 from public sources (owner''s Chrome and web search). Score computed by scripts/rescore.mjs (v3.1); owner to confirm before merge.'
 - 'Logo and wordmark from files the owner sent on 2026-12-11; logo tile cut from the symbol.'

@@ -22,21 +22,21 @@ categories:
 link:
   url: https://plaid.com
   type: none
-last_verified: '2026-12-11'
-updated: '2026-12-11'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Plaid is an identity verification provider for US and Canadian fintech and gaming apps that want KYC, sanctions screening and bank linking in one onboarding flow. Unit prices are not published; they show only in the Plaid Dashboard or come from sales. Its selfie liveness has no published lab letter, and only companies based in the US, Canada or the UK can integrate it.'
 what_is:
-- 'Plaid is a US open finance company founded in 2013 by Zach Perret and William Hockey and based in San Francisco. It started by connecting bank accounts to financial apps and later added identity and fraud products; Identity Verification came from its 2021 purchase of Cognito. In April 2025 a $575 million round valued Plaid at $6.1 billion.'
-- 'Plaid Identity Verification (IDV) combines data source checks, document checks, selfie checks and risk signals in one configurable flow, and connects to Plaid Monitor for sanctions and PEP screening.'
+- Plaid is a US open finance company founded in 2013 by Zach Perret and William Hockey and based in San Francisco. It started by connecting bank accounts to financial apps and later added identity and fraud products; Identity Verification came from its 2021 purchase of Cognito. A tender offer in February 2026 valued Plaid at $8 billion, up from $6.1 billion in April 2025.
+- Plaid Identity Verification (IDV) combines data source checks, document checks, selfie checks and risk signals in one configurable flow, and connects to Plaid Monitor for sanctions and PEP screening.
 features:
-- 'Data Source Verification checks name, address, date of birth, phone and ID number (such as the SSN) against voter, driver registration, property and credit bureau records, in 40 countries.'
-- 'Documentary Verification supports 16,000+ ID document types, as a fallback when the data check fails or as a step-up, with an optional AAMVA check of US driver''s licences.'
-- 'Selfie Check with liveness, on-demand liveness re-checks later, and an automatic age check when selfie and document checks run together.'
+- Data Source Verification checks name, address, date of birth, phone and ID number (such as the SSN) against voter, driver registration, property and credit bureau records, in 40 countries.
+- Documentary Verification supports 16,000+ ID document types, as a fallback when the data check fails or as a step-up, with an optional AAMVA check of US driver's licences.
+- Selfie Check with liveness, on-demand liveness re-checks later, and an automatic age check when selfie and document checks run together.
 - 'Risk checks on every session: email, phone, device (VPN, proxy, many accounts per device), network, behaviour and facial duplicates across earlier sessions; a Trust Index Score for US users can skip the document step for low-risk users.'
-- 'Monitor screens against OFAC, PEP and global sanctions lists, with ongoing monitoring, case management and an audit trail.'
-- 'A no-code editor for verification flows, SDKs for web, iOS, Android, React Native and Flutter, and a free Sandbox.'
+- Monitor screens against OFAC, PEP and global sanctions lists, rescans customers daily, and has case management and an audit trail.
+- A no-code editor for verification flows, SDKs for web, iOS, Android, React Native and Flutter, and a free Sandbox.
 pricing:
-  summary: 'Plaid does not publish unit prices for Identity Verification or Monitor. Both are available on Pay-as-you-go ($0 a month, no commitment), Growth (annual) and Custom plans; the rates show in the Plaid Dashboard or come from sales. Each verification attempt carries a base fee, with separate fees for data source, selfie and document checks. Businesses based in the EU or UK can use Custom plans only. A free Trial with live data is open to new US and Canadian teams created from 15 April 2026.'
+  summary: "Plaid does not publish unit prices for Identity Verification or Monitor. Both are available on Pay-as-you-go ($0 a month, no commitment), Growth (annual) and Custom plans; the rates show in the Plaid Dashboard or come from sales. Each verification attempt carries a base fee, with separate fees for data source, selfie and document checks. Businesses based in the EU or UK can use Custom plans only. The free Trial covers bank data products, not Identity Verification or Monitor, which can be tested in the free Sandbox."
   plans:
   - tier: Pay-as-you-go
     price: $0 a month plus unit rates
@@ -88,8 +88,8 @@ facts:
   source: 9
   evidence: independent
 - label: Valuation
-  value: $6.1B (April 2025 round, $575M)
-  source: 9
+  value: $8B (tender offer, February 2026)
+  source: 15
   evidence: independent
 - label: Regions
   value: End users in all but six countries; data source checks in 40 countries; integrating company must be based in the US, Canada or the UK
@@ -154,9 +154,10 @@ capabilities:
     note: Selfie Check with liveness, on-demand re-checks; no lab letter found
     source: 4
   injection_detection:
-    status: not_disclosed
-    note: deepfake and synthetic video detection named in a blog post; injection attacks not described in the docs
-    source: 10
+    status: 'partial'
+    note: flags ID images from virtual camera software or edited by AI; nothing described for the selfie
+    source: 16
+    checked: '2026-12'
   nfc:
     status: not_disclosed
     note: no chip reading found in the docs
@@ -183,8 +184,9 @@ capabilities:
     note: no AML transaction monitoring product found
   case_management:
     status: 'yes'
-    note: Monitor case management with assignments and roles
-    source: 6
+    note: in Monitor, and in the Identity Verification dashboard since December 2026
+    source: 17
+    checked: '2026-12'
   audit_trail:
     status: 'yes'
     note: Monitor keeps an audit trail, always on
@@ -277,13 +279,24 @@ capabilities:
     note: no eID route found
     checked: '2026-12-11'
   retention_controls:
-    status: not_disclosed
-    note: not found in the IDV docs
-    checked: '2026-12-11'
+    status: 'yes'
+    note: rolling redaction on request and redaction in the Dashboard
+    source: 4
+    checked: '2026-12'
   subprocessors:
     status: not_disclosed
     note: not checked
     checked: '2026-12-11'
+  kyb_entity_screening:
+    status: 'yes'
+    note: Monitor screens businesses as well as people; no company registry check
+    source: 18
+    checked: '2026-12'
+  rule_testing:
+    status: 'yes'
+    note: previews pass rates for draft rules over 30 days of US sessions
+    source: 19
+    checked: '2026-12'
 integration:
   checked: '2026-12-11'
   docs_public:
@@ -304,8 +317,8 @@ integration:
     source: 11
   sandbox:
     status: 'yes'
-    note: free Sandbox; free Trial with live data for new US and Canadian teams
-    source: 12
+    note: free Sandbox; the free Trial does not cover Identity Verification or Monitor
+    source: 4
   no_code:
     status: 'yes'
     note: no-code editor for verification flows
@@ -443,6 +456,26 @@ sources:
 - title: Plaid to pay $58M after collecting too much data (mentions the Cognito purchase)
   publisher: PYMNTS
   url: https://www.pymnts.com/?p=1229153
+  accessed: '2026-12'
+- title: "Plaid completes tender offer at $8B valuation (26 February 2026)"
+  publisher: "Crunchbase News"
+  url: https://news.crunchbase.com/fintech/plaid-completes-tender-offer-8b-valuation
+  accessed: '2026-12'
+- title: Product updates, July 2026
+  publisher: Plaid
+  url: https://plaid.com/blog/product-updates-july-2026/
+  accessed: '2026-12'
+- title: Docs changelog
+  publisher: Plaid
+  url: https://plaid.com/docs/changelog/
+  accessed: '2026-12'
+- title: Monitor docs
+  publisher: Plaid
+  url: https://plaid.com/docs/monitor/
+  accessed: '2026-12'
+- title: Identity Verification feature updates
+  publisher: Plaid
+  url: https://plaid.com/blog/plaid-identity-verification-feature-updates/
   accessed: '2026-12'
 entity:
   wikidata: null

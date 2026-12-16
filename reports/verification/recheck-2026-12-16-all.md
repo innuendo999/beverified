@@ -39,3 +39,18 @@ Certificates, registers, review sites and press were not re-opened for the secon
 Eleven `rescore-*.mjs` writers could drop the shared `category_scores` key and orphan the other scores when one block was rewritten. `scripts/lib/score-blocks.mjs` now moves the key out of the generated block and refuses a write that changes another category. Tested by running every writer in a copy of the repository.
 
 Scores: dry runs only, nothing written. The table is with the owner for approval.
+
+## Second pass, 16 Dec 2026 (certificates, registers and the remaining providers)
+
+Registers read in the browser: Kantara trust status list and the KJM list (17 pages); BSI client directory and public trust centres for single certificates.
+
+- Kantara IAL2 in good standing: AU10TIX, Onfido (Entrust), Jumio, LexisNexis, Persona, Socure. Incode shows "Awaiting Submission" and stays vendor-stated.
+- KJM list: AU10TIX, ComplyCube, GBG, IDnow, Incode, Jumio, Ondato, Onfido, Persona, SEON, Shufti Pro, Sumsub, Trulioo, Veriff, VerifyMy, Yoti.
+- ISO/IEC 27001 now confirmed: GBG, Trulioo, SmartSearch, ADVANCE.AI (BSI), Regula, Incode, Quantexa, Veridas.
+- Removed: Socure "NIST PAD Level 2", Quantexa ISO 22301 and IRAP (no source names them today).
+- Yoti removed its public price page; prices are now "not published".
+- Sumsub: ongoing AML monitoring on Compliance costs $0.08 per check on top of the plan, seen on the live page.
+- Middesk covers 65+ countries; Plaid was valued at $8B in February 2026; LexisNexis has public docs for RiskNarrative.
+- HyperVerge: current API docs need a sign-in, so public docs are now "partial".
+
+Scores are not rewritten in this commit. The dry run waits for the owner's decision.
