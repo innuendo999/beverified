@@ -172,7 +172,7 @@ if (isMain) {
     for (const x of rows) {
       if (!x.el.ok) continue;
       const block = [`  ${KEY}:`, `    score: ${x.r.total.toFixed(1)}`, `    unrounded: ${x.r.raw}`, `    methodology: fraud-1.0`, `    scored: '${TODAY.toISOString().slice(0, 10)}'`, `    breakdown:`,
-        ...x.r.parts.map((p) => `    - {key: ${p.key}, score: ${p.score}}`)].join("\n");
+        ...x.r.parts.map((p) => `    - {key: ${p.key}, criterion: ${p.name}, weight: ${p.weight}, score: ${p.score}}`)].join("\n");
       let t = x.text.replace(new RegExp(`\\n  ${KEY}:\\n(    .*\\n)+`), "\n");
       if (/^category_scores:/m.test(t)) {
         const tail = t.slice(t.search(/^category_scores:/m)).split("\n").slice(1);

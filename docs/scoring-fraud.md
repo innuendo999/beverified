@@ -43,7 +43,7 @@ All must hold, each stored with a source and a date:
 1. The provider has a published BeVerified review, scored on v3.1 or re-scored under this rubric (Quantexa, still on v3.0, may be ranked once its fraud data is filled).
 2. It sells a fraud product for financial institutions or fintechs, described on its own site: at least one of transaction or payment fraud scoring, account takeover detection, scam detection, or onboarding/application fraud detection (`capabilities.fraud_transaction`, `fraud_ato`, `fraud_scam`, `fraud_onboarding` = `yes` or `add_on`). AML transaction monitoring alone does not qualify.
 3. The product is generally available.
-4. Top 10 only.
+4. Every provider that passes is listed (owner, 16 Dec 2026; before: top 10 only). The edited top 10 stays in `rankings.yml`; positions 11 and up come from `category_scores`.
 
 A provider that fails a rule is left out, not scored low, and the page's "Not in this ranking, and why" block names the reason.
 

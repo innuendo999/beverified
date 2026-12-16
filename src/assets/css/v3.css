@@ -4188,6 +4188,10 @@ a.trk-card__award:hover { text-decoration: underline; }
 .rg-board p { margin: 0; font-size: 15px; line-height: 1.55; }
 .rg-board__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
 .rg-board__head img { height: 30px; width: auto; max-width: 150px; object-fit: contain; filter: brightness(0) invert(1); }
+.rg-board__head img.is-solid { filter: none; border-radius: 6px; }
+.rg-board__what { grid-row: 3; }
+.rg-board dl { grid-row: 4; }
+.rg-board .rg-board__go { grid-row: 5; align-self: start; }
 .rg-board__head h3 { color: #fff; font-size: 22px; margin: 0; }
 .rg-board__score { color: #fff; font-size: 46px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .rg-board li:first-child .rg-board__score { font-size: 72px; }
@@ -4225,6 +4229,7 @@ a.trk-card__award:hover { text-decoration: underline; }
 .rg-yes { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
 .rg-no { width: 10px; height: 1.5px; background: var(--line-hover); }
 .rg-list .rg-m { text-align: center; padding-right: 0; }
+@media (min-width: 821px) { .rg-cols .rg-m { min-width: 62px; padding-left: 6px; padding-right: 6px; white-space: nowrap; } }
 .rg-list .rg-n { width: 84px; text-align: right; padding-right: 0; white-space: nowrap; }
 .rg-n strong { display: block; font-size: 22px; line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .rg-list tbody .rg-act { width: 204px; padding: 12px 0 12px 28px; }
@@ -4306,8 +4311,9 @@ a.trk-card__award:hover { text-decoration: underline; }
   .rg-act a.rg-btn + a.rg-btn { margin-top: 0; }
   .rg-list .rg-what { grid-area: 2 / 1 / auto / -1; }
   .rg-list tbody .rg-m { grid-row: 3; width: auto; font-size: 14px; color: var(--body); font-weight: 400; display: inline-flex; align-items: center; gap: 6px; }
-  .rg-m::before { content: attr(data-label); }
-  .rg-list .rg-m[data-label="US"] { grid-column: 1 / 3; }
+  .rg-m::before { content: attr(data-label); white-space: nowrap; }
+  .rg-list .rg-what + .rg-m { grid-column: 1 / 3; }
+  .rg-cols .rg-what + .rg-m + .rg-m + .rg-m { grid-column: 4 / -1; justify-self: start; }
   .rg-list .rg-adrow { display: block; }
   .rg-picks div { grid-template-columns: minmax(0, 1fr); }
   .rg-other li { grid-template-columns: minmax(0, 1fr) 44px; }

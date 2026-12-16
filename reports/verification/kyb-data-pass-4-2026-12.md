@@ -11,8 +11,8 @@ Scope: all 25 providers with a KYB score. Reason: AiPrise sent links on 16 Dec t
 | 5 | idenfy | 3 | 3.9 | 4 |
 | 6 | persona | 6 | 3.6 | 4 |
 | 7 | didit | 4 | 3.8 | 3.9 |
-| 8 | smartsearch | 8 | 2.9 | 3.2 |
-| 9 | signzy | 11 | 2.8 | 3 |
+| 8 | signzy | 11 | 2.8 | 3.3 |
+| 9 | smartsearch | 8 | 2.9 | 3.2 |
 | 10 | middesk | 7 | 3 | 3 |
 | 11 | complead | 19 | 2.2 | 3 |
 | 12 | trulioo | 9 | 2.9 | 3 |
@@ -39,6 +39,7 @@ Scope: all 25 providers with a KYB score. Reason: AiPrise sent links on 16 Dec t
 - Risk score must cover the business: Shufti Pro describes a score per user only.
 - Industry codes passed through from the registry = `partial`. iDenfy had `yes` and Shufti Pro and AiPrise did not for the same thing; now all read the same way. This puts Zyphe above iDenfy.
 - Trulioo flags sanctioned owners through structures but does not describe adding up stakes: `partial`. Complead describes it, with the OFAC 50% rule: `yes`, vendor-stated.
+- Signzy names every Secretary of State it reads, like Middesk; its record said `yes` without the market list, so the US point was missing. Added; Signzy is #8.
 - Middesk and Complead tie at 3.025 with the same ownership score; Middesk keeps #10 by the old-order rule in docs/scoring-kyb.md.
 
 ## Other
