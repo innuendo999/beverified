@@ -1,11 +1,15 @@
 # Price watch 2026-12-16
 
-32 of 38 pricing pages read.
+33 of 39 pricing pages read.
 
 ## Record figures not found on the page
 
 Each line is a price in our record that the vendor page no longer shows. Open the page, confirm, then fix the record in a PR (pricing.items, budget{} if used, verification note).
 
+- **AML Watcher** (amlwatcher), "Basic plan": record says "From $95 per month, 100 monitored entities"; not on the page: $95. https://amlwatcher.com/pricing/
+- **AML Watcher** (amlwatcher), "Basic plan, yearly billing": record says "From $950 per year"; not on the page: $950. https://amlwatcher.com/pricing/
+- **AML Watcher** (amlwatcher), "Premium plan": record says "From $450 per month, 100 monitored entities"; not on the page: $450. https://amlwatcher.com/pricing/
+- **AML Watcher** (amlwatcher), "Premium plan, yearly billing": record says "From $4,500 per year"; not on the page: $4500. https://amlwatcher.com/pricing/
 - **Didit** (didit), "Checks without a document": record says "Priced per country, from $0.05 to $4.30 per lookup"; not on the page: $4.3. https://didit.me/pricing
 - **Didit** (didit), "AML screening, in our console": record says "$0.27 per screening (list price shown in the workflow editor, 27 Nov 2026; the pricing page lists $0.20)"; not on the page: $0.27, $0.2. https://business.didit.me/
 - **Didit** (didit), "KYC and AML workflow, in our console": record says "$0.65 per completed session at list price (ID verification $0.15, liveness $0.15, face match $0.05, AML screening $0.27, device and IP $0.03), seen 27 Nov 2026"; not on the page: $0.65, $0.15, $0.05, $0.27, $0.03. https://business.didit.me/
@@ -27,13 +31,14 @@ Each line is a price in our record that the vendor page no longer shows. Open th
 
 Figures added to or removed from a page since the previous read. Often a new plan or a price change; sometimes a banner or currency switch.
 
-- GBG: added £500000; removed none. https://www.loqate.com/en-gb/pricing/
+- ComplyAdvantage: added $119, $197, $239, $281, $323, $353, $383, $164, $199, $234, $269, $294, $319, $179, $296, $359, $422, $485, $530, $575, $149, $246, $299, $351, $404, $441, $479; removed none. https://complyadvantage.com/starter-plan/
+- GBG: added none; removed £500000. https://www.loqate.com/en-gb/pricing/
 
 ## Pages we could not read
 
 Check these by hand (browser) or ask the owner for a screenshot.
 
-- complead: fetch: HTTP 404; curl: curl: (22) The requested URL returned error: 404. https://sanctionscanner.com/pricing
+- amlranger: no money figures in the page text (rendered by script?). https://amlranger.ai/pricing
 - ledgerbrain-f66a49: no money figures in the page text (rendered by script?). https://api.ledgercore.io/api/v1/x402/catalog
 - persona: fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://withpersona.com/pricing
 - shufti-pro-cd6c10: no money figures in the page text (rendered by script?). https://backoffice.shuftipro.com/
