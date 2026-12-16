@@ -64,7 +64,7 @@ aml/banks:
     size: null
     pros:
     - Built-in sandbox lets teams test monitoring rules before deploying them live
-    - Trusted by 150+ institutions, per Napier, including Banco do Brasil and Australia Post
+    - Screens payments before settlement across SWIFT MT, ISO 20022, SEPA Instant, Fedwire and NACHA/ACH
     - AI fuzzy name matching in more than 20 languages, including simplified Chinese and Arabic, helps cut false positives
     cons:
     - Does not perform identity verification, so it needs a separate IDV vendor alongside it
@@ -218,6 +218,23 @@ aml:
     legacy_price_shown: Quote only
     legacy_rating_shown: null
     segments: []
+  - slug: relycomply
+    name: RelyComply
+    award: null
+    tagline: One customer record for KYC, KYB, screening, transaction monitoring and goAML reporting, built for South African firms.
+    coverage: South Africa and UK
+    size: null
+    pros:
+    - Two or three people can be required to approve a match before a case closes
+    - Rule and threshold changes can be simulated on past data before they reach the live queue
+    - Screens customers against OFAC, UN, EU and South African FIC lists, and payments before release
+    cons:
+    - Customer data was removed in a September 2026 cyber incident, and the forensic review could not say which records
+    - No published pricing
+    - UK sanctions list is not named on its customer screening page, and no list update time is stated
+    segments: []
+    legacy_price_shown: Quote only
+    legacy_rating_shown: null
   - slug: hawkai
     name: Hawk AI
     award: Best for Explainable AI Monitoring
@@ -235,6 +252,23 @@ aml:
     legacy_price_shown: Quote only
     legacy_rating_shown: null
     segments: []
+  - slug: napier
+    name: Napier
+    award: Best for On-Premises Deployment
+    tagline: AI-native transaction monitoring and sanctions screening for financial institutions.
+    coverage: Global (offices in Europe, Middle East, APAC and US)
+    size: null
+    pros:
+    - Built-in sandbox lets teams test monitoring rules before deploying them live
+    - Screens payments before settlement across SWIFT MT, ISO 20022, SEPA Instant, Fedwire and NACHA/ACH
+    - AI fuzzy name matching in more than 20 languages, including simplified Chinese and Arabic, helps cut false positives
+    cons:
+    - Does not perform identity verification, so it needs a separate IDV vendor alongside it
+    - No published pricing
+    - Enterprise-only focus, less suited to early-stage fintechs
+    legacy_price_shown: Quote only
+    legacy_rating_shown: null
+    segments: []
   - slug: smartsearch
     name: SmartSearch
     award: Best for UK Regulated Professions
@@ -249,23 +283,6 @@ aml:
     - UK-centric; international checks exist but the product and client base centre on the UK
     - No published pricing
     - Built around data-based AML checks; document and facial checks come through SmartDoc rather than a document-first IDV flow
-    legacy_price_shown: Quote only
-    legacy_rating_shown: null
-    segments: []
-  - slug: napier
-    name: Napier
-    award: Best for On-Premises Deployment
-    tagline: AI-native transaction monitoring and sanctions screening for financial institutions.
-    coverage: Global (offices in Europe, Middle East, APAC and US)
-    size: null
-    pros:
-    - Built-in sandbox lets teams test monitoring rules before deploying them live
-    - Trusted by 150+ institutions, per Napier, including Banco do Brasil and Australia Post
-    - AI fuzzy name matching in more than 20 languages, including simplified Chinese and Arabic, helps cut false positives
-    cons:
-    - Does not perform identity verification, so it needs a separate IDV vendor alongside it
-    - No published pricing
-    - Enterprise-only focus, less suited to early-stage fintechs
     legacy_price_shown: Quote only
     legacy_rating_shown: null
     segments: []
@@ -1925,6 +1942,23 @@ travel-rule:
     legacy_price_shown: On request
     legacy_rating_shown: null
     segments: []
+  - slug: trp
+    name: TRP
+    award: Best Published Travel Rule Pricing
+    tagline: Hosted Travel Rule API with published per-message pricing, a sandbox and an email route for self-hosted wallets.
+    coverage: Global (vendor-stated)
+    size: Small to mid-sized VASPs
+    pros:
+    - Published prices for every message type, from a €2,000 deposit that becomes your balance
+    - Public API docs with a sandbox and a free VASP directory search
+    - Wallet control by Satoshi Test or signed message on Bitcoin, Ethereum and TRON
+    cons:
+    - No certifications stated; the site names Compligate LTD, the docs refer to a Kycaid contract
+    - The website names TRISA, GTR and VerifyVASP, but the docs describe only Travel Address and email routes
+    - Short track record, no named customers, minimum monthly commitment not disclosed
+    legacy_price_shown: €2,000 deposit + per message
+    legacy_rating_shown: null
+    segments: []
   - slug: ospree
     name: Ospree
     award: Best for Built-In Wallet Screening
@@ -1957,23 +1991,6 @@ travel-rule:
     - No TRUST, GTR, CODE or Sygna route found; TRISA and TRP links are vendor-stated
     - Self-hosted wallets checked by signature only, on five EVM networks
     legacy_price_shown: Envoy Travel Rule add-on on request
-    legacy_rating_shown: null
-    segments: []
-  - slug: trp
-    name: TRP
-    award: Best Published Travel Rule Pricing
-    tagline: Hosted Travel Rule API with published per-message pricing, its own VASP registry and an email fallback for self-hosted wallets.
-    coverage: Global (vendor-stated)
-    size: Small to mid-sized VASPs
-    pros:
-    - Published pricing, from a €2,000 deposit that becomes your message balance
-    - Public API docs covering IVMS101, Travel Addresses, a VASP registry and signed callbacks
-    - Self-hosted wallet checks by email self-attestation or Satoshi Test on BTC, ETH and TRON
-    cons:
-    - No legal entity named and no certifications stated; docs name only the KYCAID TRP Team
-    - Called interoperable, but no connection to TRISA, TRUST, GTR or Sygna is documented
-    - Domain registered in 2025, shares its name with the open Travel Rule Protocol of the OpenVASP Association, minimum commitment not disclosed
-    legacy_price_shown: €2,000 deposit + per message
     legacy_rating_shown: null
     segments: []
 age-verification:
@@ -2379,17 +2396,17 @@ south-africa:
   - slug: relycomply
     name: RelyComply
     award: Best South African-Built Platform
-    tagline: KYC, KYB and AML platform with offices in Johannesburg and Cape Town and goAML reporting built in.
+    tagline: KYC, KYB and AML platform built in South Africa, with CIPC registry checks and goAML reporting.
     coverage: South Africa and UK
     size: null
     pros:
-    - Offices in Johannesburg and Cape Town, plus London
-    - KYC, KYB, transaction monitoring, case management and goAML reporting in one platform
-    - Named clients include Standard Bank and SnapScan
+    - Checks businesses against CIPC and traces owners through companies and trusts
+    - KYC, KYB, screening, transaction monitoring, case management and goAML reporting on one customer record
+    - Named clients include Standard Bank, iKhokha and SnapScan
     cons:
-    - Disclosed a September 2026 cyber incident affecting systems that hold customer data; forensic review still ongoing at the latest update found (22 Sep 2026)
+    - Customer data was removed in a September 2026 cyber incident, and the forensic review could not say which records
     - No published pricing
-    - Smaller, younger company than established category players
+    - API reference is not public
     legacy_price_shown: Custom pricing
     legacy_rating_shown: null
     segments: []
