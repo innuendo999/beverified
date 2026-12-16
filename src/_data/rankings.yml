@@ -511,21 +511,6 @@ australia:
     - Young company, founded in 2023
     - AML screening priced at $0.27 in our console, above the $0.20 on the pricing page
     segments: []
-  - slug: persona
-    name: Persona
-    award: Best for Custom Workflows
-    tagline: Configurable verification workflows, with DVS and other Australian databases through its partnership with Data Zoo.
-    coverage: Global, 200+ countries and territories
-    size: Mid-market to Enterprise
-    pros:
-    - Supports the DVS and other Australian databases through Data Zoo, per Persona (September 2026)
-    - Highly customizable, reusable workflow templates
-    - Selfie Liveness 2.0 tested by iBeta to ISO/IEC 30107-3 Level 2
-    cons:
-    - DVS access runs through a partner, Data Zoo, not a direct gateway
-    - Only the entry plan has a published price, and it carries a 12-month minimum term
-    - Flexibility means a steeper configuration curve
-    segments: []
   - slug: jumio
     name: Jumio
     award: null
@@ -540,6 +525,21 @@ australia:
     - DVS access runs through a partner, National Crime Check, not a direct gateway
     - Pricing is available only through sales, with no published rate card
     - Heavier integration lift for teams without dedicated developer resources
+    segments: []
+  - slug: persona
+    name: Persona
+    award: Best for Custom Workflows
+    tagline: Configurable verification workflows, with DVS and other Australian databases through its partnership with Data Zoo.
+    coverage: Global, 200+ countries and territories
+    size: Mid-market to Enterprise
+    pros:
+    - Supports the DVS and other Australian databases through Data Zoo, per Persona (September 2026)
+    - Highly customizable, reusable workflow templates
+    - Selfie Liveness 2.0 tested by iBeta to ISO/IEC 30107-3 Level 2
+    cons:
+    - DVS access runs through a partner, Data Zoo, not a direct gateway
+    - Only the entry plan has a published price, and it carries a 12-month minimum term
+    - Flexibility means a steeper configuration curve
     segments: []
   - slug: onfido
     name: Onfido (Entrust)
@@ -1233,6 +1233,22 @@ identity-verification:
     legacy_price_shown: From $1.35/verification
     legacy_rating_shown: 4.8
     segments: []
+  - slug: didit
+    name: Didit
+    award: null
+    price_item: Full KYC check
+    tagline: "Document, selfie and database checks in one API, sold per module on a public price list."
+    coverage: "Global, 220+ countries and territories"
+    size: "Startup to Enterprise"
+    pros:
+    - "$0.33 per full KYC check on a public price list, with no monthly minimum"
+    - "Document checks flag screen captures, printed copies and replaced portraits"
+    - "Liveness confirmed by iBeta at ISO/IEC 30107-3 Level 2, and an ISO/IEC 27001 certificate from Bureau Veritas is published"
+    cons:
+    - "No lab test found for its injection attack signals"
+    - "Our console priced AML screening at $0.27, above the $0.20 on the public pricing page"
+    - "Founded in 2023, a shorter track record than most providers here"
+    segments: []
   - slug: veriff
     name: Veriff
     award: Best for AI Plus Human Review
@@ -1263,7 +1279,7 @@ identity-verification:
     cons:
     - Flexibility means a steeper configuration curve
     - Only the Essential plan is priced (from $250 a month), with a 12-month minimum term
-    - SOC 2 Type II, ISO/IEC 27001 and Kantara listings are vendor-stated only
+    - SOC 2 Type II and ISO/IEC 27001 are vendor-stated only
     legacy_price_shown: From $250/mo
     legacy_rating_shown: 4.6
     segments: []
@@ -1280,9 +1296,26 @@ identity-verification:
     cons:
     - No published pricing; licensing is quoted by volume and deployment scope
     - Enterprise-oriented, so pricier for smaller teams
-    - SOC 2 Type 2, ISO/IEC 27001 and Kantara IAL2 are listed only on its trust centre
+    - SOC 2 Type 2 is vendor-stated, and its Kantara IAL2 entry was awaiting a renewal submission in December 2026
     legacy_price_shown: Custom pricing
     legacy_rating_shown: 4.7
+    segments: []
+  - slug: jumio
+    name: Jumio
+    award: Best for High-Volume Enterprise
+    tagline: Enterprise platform with more than 1 billion transactions processed, adding orchestration, risk scoring and Jumio Watch monitoring after onboarding.
+    coverage: Global, 200+ countries and territories
+    size: Mid-market to Enterprise
+    pros:
+    - 5,000+ ID types across 200 countries and territories
+    - Liveness tested by iBeta to ISO/IEC 30107-3 Level 2 (September 2025)
+    - selfie.DONE reusable biometric credentials for returning users
+    cons:
+    - Pricing only via sales quote; Vendr buyer data puts the median annual contract at $55,850
+    - SOC 2 Type 2, ISO/IEC 27001 and PCI DSS are vendor-stated only
+    - Heavier integration lift for teams without dedicated developers
+    legacy_price_shown: Custom pricing
+    legacy_rating_shown: 4.5
     segments: []
   - slug: idenfy
     name: iDenfy
@@ -1318,23 +1351,6 @@ identity-verification:
     legacy_price_shown: "Identity checks quoted"
     legacy_rating_shown: null
     segments: []
-  - slug: jumio
-    name: Jumio
-    award: Best for High-Volume Enterprise
-    tagline: Enterprise platform with more than 1 billion transactions processed, adding orchestration, risk scoring and Jumio Watch monitoring after onboarding.
-    coverage: Global, 200+ countries and territories
-    size: Mid-market to Enterprise
-    pros:
-    - 5,000+ ID types across 200 countries and territories
-    - Liveness tested by iBeta to ISO/IEC 30107-3 Level 2 (September 2025)
-    - selfie.DONE reusable biometric credentials for returning users
-    cons:
-    - Pricing only via sales quote; Vendr buyer data puts the median annual contract at $55,850
-    - SOC 2 Type 2, ISO/IEC 27001 and PCI DSS are vendor-stated only
-    - Heavier integration lift for teams without dedicated developers
-    legacy_price_shown: Custom pricing
-    legacy_rating_shown: 4.5
-    segments: []
   - slug: onfido
     name: Onfido
     award: Best for Developer SDKs
@@ -1351,23 +1367,6 @@ identity-verification:
     - Mixed reviews on support responsiveness
     legacy_price_shown: Custom pricing
     legacy_rating_shown: 4.5
-    segments: []
-  - slug: complycube
-    name: ComplyCube
-    award: Best for Self-Serve Plans
-    tagline: API-first KYC and AML platform on the UK DVS register, with self-serve plans from $99 a month.
-    coverage: Global
-    size: SMB to Mid-market
-    pros:
-    - ComplyCube Platform is on the DVS register with Right to Work, Right to Rent and DBS (Kantara, Mar 2026 to Mar 2029)
-    - Published per-check prices and self-serve plans from $99 a month, credited against checks
-    - API-first design with web and mobile SDKs
-    cons:
-    - No iBeta liveness letter found under its name
-    - Growth and Enterprise tiers, and checks such as NFC and video liveness, are quote-only
-    - The lower Core per-check prices need the $299 monthly plan
-    legacy_price_shown: From $99/mo (Starter)
-    legacy_rating_shown: null
     segments: []
 
 india:
@@ -1642,28 +1641,22 @@ kyb:
     legacy_price_shown: Custom pricing
     price_from: false
     segments: []
-  - slug: middesk
-    card_con: 2
-    name: Middesk
-    award: Best for US KYB with Monitoring
-    tagline: US business verification across every Secretary of State, with IRS TIN matching,
-      owner checks, OFAC screening and change alerts by webhook.
-    coverage: US (50 states and DC); 65+ countries
-    size: null
-    pros:
-    - Searches every US Secretary of State (50 states and DC) and matches the TIN with the
-      IRS in one verification
-    - Pulls formation documents from government sources and sends webhooks when registrations,
-      watchlist results, bankruptcies or TINs change
-    - Website analysis and NAICS, SIC and MCC codes for merchant onboarding
-    cons:
-    - No published pricing; plans are quoted by sales
-    - International verification is new, with no published list of its 65+ countries
-    - KYC on owners runs through Socure as a separate module
-    legacy_price_shown: Custom pricing
+  - slug: trulioo
+    name: Trulioo
+    award: null
     price_from: false
+    tagline: "Company checks with ownership traced across borders, KYC on the owners, and alerts when status, directors or ownership change."
+    coverage: "195 countries (per Trulioo)"
+    size: "Mid-market to Enterprise"
+    pros:
+    - "Alerts on business status, directors, officers and the ownership hierarchy, sent to a callback URL"
+    - "Ownership reconstructed across cross-border chains, with owners verified and screened as individuals"
+    - "ISO/IEC 27001 certificate confirmed in the BSI directory, valid to November 2027"
+    cons:
+    - "No country registry is named in its public pages, only counts of countries and companies"
+    - "KYB prices are quoted, not published"
+    - "No self-serve sandbox found; testing starts with a demo"
     segments: []
-
 
 liveness-detection:
   title: Best Liveness Detection Providers in 2026
@@ -1697,7 +1690,7 @@ liveness-detection:
     cons:
     - No published pricing; licensing is quoted by volume and deployment scope
     - Enterprise-oriented, so pricier for smaller teams
-    - SOC 2 Type 2, ISO/IEC 27001 and Kantara IAL2 are listed only on its trust centre
+    - SOC 2 Type 2 is vendor-stated, and its Kantara IAL2 entry was awaiting a renewal submission in December 2026
     legacy_rating_shown: null
     segments: []
   - slug: shufti-pro
@@ -1732,6 +1725,22 @@ liveness-detection:
     - Some G2 reviewers report verification glitches and call the service expensive
     legacy_rating_shown: 4.6
     segments: []
+  - slug: veridas
+    name: Veridas
+    award: Best for Face and Voice Biometrics
+    tagline: In-house face and voice biometrics, with passive liveness tested by iBeta to Level 2 and voice liveness to Level 1.
+    coverage: 25 countries, strongest in Spain and Latin America
+    size: Mid-market to Enterprise
+    pros:
+    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 2, and voice liveness to Level 1
+    - eIDAS identity-proofing certificate (ETSI TS 119 461) issued by DEKRA
+    - Named a Visionary in Gartner's Magic Quadrant for Identity Verification in 2025 and 2026
+    cons:
+    - No prices on its own site; the AWS Marketplace price needs a 12-month contract
+    - SOC 2 Type II is shown as a one-page certificate, and the report itself is not published
+    - Merged into Fourthline in November 2026, with the platforms to be integrated in phases, so product and brand changes are likely
+    legacy_rating_shown: null
+    segments: []
   - slug: sumsub
     name: Sumsub
     award: Best All-in-One Platform
@@ -1760,7 +1769,7 @@ liveness-detection:
     - Liveness confirmed by iBeta at ISO/IEC 30107-3 Level 2, and an ISO/IEC 27001 certificate from Bureau Veritas is published
     - 1:N face search against your own users and blocklist runs with each liveness check
     cons:
-    - No injection attack test found; its controls are described only on its blog
+    - No lab test found for its injection attack signals, which the client has to switch on
     - Level 2, while Incode, Shufti Pro, Sumsub and Yoti hold iBeta Level 3 letters
     - Founded in 2023, a shorter track record than most providers here
     legacy_rating_shown: null
@@ -1815,22 +1824,7 @@ liveness-detection:
     - No published prices
     legacy_rating_shown: null
     segments: []
-  - slug: veridas
-    name: Veridas
-    award: Best for Face and Voice Biometrics
-    tagline: In-house face and voice biometrics, with passive liveness tested by iBeta to Level 2 and voice liveness to Level 1.
-    coverage: 25 countries, strongest in Spain and Latin America
-    size: Mid-market to Enterprise
-    pros:
-    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 2, and voice liveness to Level 1
-    - eIDAS identity-proofing certificate (ETSI TS 119 461) issued by DEKRA
-    - Named a Visionary in Gartner's Magic Quadrant for Identity Verification in 2025 and 2026
-    cons:
-    - No prices on its own site; the AWS Marketplace price needs a 12-month contract
-    - No SOC 2 Type II statement found, and its only public ISO 27001 certificate copy expired in March 2024
-    - Merged into Fourthline in November 2026, with the platforms to be integrated in phases, so product and brand changes are likely
-    legacy_rating_shown: null
-    segments: []
+
 mexico:
   title: Best KYC & AML Providers for Mexico in 2026
   providers:
@@ -2079,23 +2073,6 @@ travel-rule:
     legacy_price_shown: On request
     legacy_rating_shown: null
     segments: []
-  - slug: trp
-    name: TRP
-    award: Best Published Travel Rule Pricing
-    tagline: Hosted Travel Rule API with published per-message pricing, a sandbox and an email route for self-hosted wallets.
-    coverage: Global (vendor-stated)
-    size: Small to mid-sized VASPs
-    pros:
-    - Published prices for every message type, from a €2,000 deposit that becomes your balance
-    - Public API docs with a sandbox and a free VASP directory search
-    - Wallet control by Satoshi Test or signed message on Bitcoin, Ethereum and TRON
-    cons:
-    - No certifications stated; the site names Compligate LTD, the docs refer to a Kycaid contract
-    - The website names TRISA, GTR and VerifyVASP, but the docs describe only Travel Address and email routes
-    - Short track record, no named customers, minimum monthly commitment not disclosed
-    legacy_price_shown: €2,000 deposit + per message
-    legacy_rating_shown: null
-    segments: []
   - slug: ospree
     name: Ospree
     award: Best for Built-In Wallet Screening
@@ -2111,6 +2088,23 @@ travel-rule:
     - No ISO/IEC 27001 or SOC 2 claim; only the self-assessed UK Cyber Essentials certificate
     - Self-hosted wallets verified by signature only; no TRUST, GTR, Sygna or CODE route yet
     legacy_price_shown: On request
+    legacy_rating_shown: null
+    segments: []
+  - slug: trp
+    name: TRP
+    award: Best Published Travel Rule Pricing
+    tagline: Hosted Travel Rule API with published per-message pricing, a sandbox and an email route for self-hosted wallets.
+    coverage: Global (vendor-stated)
+    size: Small to mid-sized VASPs
+    pros:
+    - Published prices for every message type, from a €2,000 deposit that becomes your balance
+    - Public API docs with a sandbox and a free VASP directory search
+    - Wallet control by Satoshi Test or signed message on Bitcoin, Ethereum and TRON
+    cons:
+    - No certifications stated; the site names Compligate LTD, the docs refer to a Kycaid contract
+    - The website names TRISA, GTR and VerifyVASP, but the docs describe only Travel Address and email routes
+    - Short track record, no named customers, minimum monthly commitment not disclosed
+    legacy_price_shown: €2,000 deposit + per message
     legacy_rating_shown: null
     segments: []
   - slug: blockpass
@@ -2130,6 +2124,7 @@ travel-rule:
     legacy_price_shown: From $375 / month (Envoy)
     legacy_rating_shown: null
     segments: []
+
 age-verification:
   title: Best Age Verification Providers in 2026
   providers:
@@ -2219,6 +2214,22 @@ age-verification:
     legacy_price_shown: $1.35/verification
     legacy_rating_shown: null
     segments: []
+  - slug: didit
+    name: Didit
+    award: null
+    tagline: Selfie age estimation for $0.10 a check on every plan, with liveness included and an ID check for borderline ages.
+    coverage: Global, 220+ countries
+    size: null
+    pros:
+    - $0.10 per age estimation on every plan, with liveness included
+    - The client sets a borderline band; users inside it show an ID, charged at $0.15 a document
+    - iBeta ISO/IEC 30107-3 Level 1 and Level 2 liveness letters, confirmed
+    cons:
+    - No age assurance certificate or NIST age estimation results under its name
+    - 'Only two age check methods: selfie estimation and ID documents'
+    - Founded in 2023, a shorter track record than most ranked providers
+    segments: []
+  # 16 Dec 2026, full rescore: Veriff 2.65 passed Socure 2.525 (retention terms recorded 11 to 14 Dec). Positions 11 and up come from the records.
   - slug: persona
     name: Persona
     award: Most age check methods
@@ -2236,6 +2247,21 @@ age-verification:
     legacy_price_shown: From $250/mo
     legacy_rating_shown: null
     segments: []
+  - slug: socure
+    name: Socure
+    award: null
+    tagline: "Checks email, phone and identity data first, then asks for a selfie or an ID only when the result calls for it."
+    coverage: "Global; strongest on US identity data"
+    size: null
+    pros:
+    - "Email, phone and data checks run before any selfie or document"
+    - "Returns only an age threshold flag, per Socure"
+    - "Checks the selfie for deepfakes, virtual cameras and borrowed faces"
+    cons:
+    - "No age assurance certificate, NIST age estimation result or KJM listing found"
+    - "No price published for its age checks"
+    - "Does not describe a buffer above the legal age"
+    segments: []
   - slug: sumsub
     name: Sumsub
     award: Best All-in-One Platform
@@ -2245,7 +2271,7 @@ age-verification:
     size: SMB to Enterprise
     pros:
     - Offers document, selfie age estimation and non-document database checks from one account
-    - Lists KJM approval for the German market on its age verification page
+    - On the German KJM list of age verification systems
     - Publishes per-verification pricing
     cons:
     - Its 99.8% age estimation accuracy figure is a vendor claim, not an independent test
@@ -2271,37 +2297,7 @@ age-verification:
     legacy_price_shown: From €0.50/check
     legacy_rating_shown: null
     segments: []
-  - slug: didit
-    name: Didit
-    award: null
-    tagline: Selfie age estimation for $0.10 a check on every plan, with liveness included and an ID check for borderline ages.
-    coverage: Global, 220+ countries
-    size: null
-    pros:
-    - $0.10 per age estimation on every plan, with liveness included
-    - The client sets a borderline band; users inside it show an ID, charged at $0.15 a document
-    - iBeta ISO/IEC 30107-3 Level 1 and Level 2 liveness letters, confirmed
-    cons:
-    - No age assurance certificate or NIST age estimation results under its name
-    - 'Only two age check methods: selfie estimation and ID documents'
-    - Founded in 2023, a shorter track record than most ranked providers
-    segments: []
-  # 16 Dec 2026, full rescore: Veriff 2.65 passed Socure 2.525 (retention terms recorded 11 to 14 Dec). Positions 11 and up come from the records.
-  - slug: veriff
-    name: Veriff
-    award: null
-    tagline: Selfie age estimation and ID checks in one flow, with an age threshold you set by product or market.
-    coverage: Global
-    size: null
-    pros:
-    - Estimates age from a selfie, with no document
-    - Age threshold can be set by product, market or region
-    - Publishes prices per verification and runs a sandbox
-    cons:
-    - 'Only two age check methods: selfie estimation and ID documents'
-    - No confirmed age assurance certificate, and its German KJM approval is vendor-stated
-    - ID images and dates of birth of 8,583 Total Wireless customers were taken from its systems in November 2025
-    segments: []
+
 nigeria:
   title: Best KYC & AML Providers for Nigeria in 2026
   # Scored providers: a NIN or BVN check against a government database documented by the vendor (owner, 2026-11-17).
@@ -2734,7 +2730,7 @@ kyc:
     cons:
     - No published pricing; licensing is quoted by volume and deployment scope
     - Screening is a separate Watchlist module, and we found no transaction monitoring on its pages
-    - SOC 2 Type 2, ISO/IEC 27001 and Kantara IAL2 are listed only on its trust centre
+    - SOC 2 Type 2 is vendor-stated, and its Kantara IAL2 entry was awaiting a renewal submission in December 2026
     legacy_price_shown: Custom pricing
   - slug: veridas
     name: Veridas
@@ -2877,21 +2873,6 @@ uk:
     - The iBeta letters date from 2019 and 2020 and cover older IDLive Face versions
     - No country or document count published
     segments: []
-  - slug: onfido
-    name: Onfido
-    award: Best for Developer SDKs
-    tagline: Entrust IDV is on the DVS register for identity, Right to Work, Right to Rent and DBS checks, with broad document coverage.
-    coverage: Global, 195 countries
-    size: null
-    pros:
-    - Entrust IDV is on the DVS register with Right to Work, Right to Rent and DBS (Kantara, Mar 2026 to Mar 2029)
-    - Strong developer SDKs and API tooling
-    - More than 2,500 document types across 195 countries
-    cons:
-    - No published pricing; quoted via Entrust sales
-    - AML/watchlist screening is a separate module
-    - Mixed reviews on support responsiveness
-    segments: []
   - slug: iproov
     name: iProov
     award: Best for Face Verification
@@ -2906,6 +2887,21 @@ uk:
     - The register entry lists no supplementary codes, so check Right to Work or DBS use with iProov
     - Document checks and AML screening need another vendor
     - No published pricing; quoted on request
+    segments: []
+  - slug: onfido
+    name: Onfido
+    award: Best for Developer SDKs
+    tagline: Entrust IDV is on the DVS register for identity, Right to Work, Right to Rent and DBS checks, with broad document coverage.
+    coverage: Global, 195 countries
+    size: null
+    pros:
+    - Entrust IDV is on the DVS register with Right to Work, Right to Rent and DBS (Kantara, Mar 2026 to Mar 2029)
+    - Strong developer SDKs and API tooling
+    - More than 2,500 document types across 195 countries
+    cons:
+    - No published pricing; quoted via Entrust sales
+    - AML/watchlist screening is a separate module
+    - Mixed reviews on support responsiveness
     segments: []
   - slug: signicat
     name: Signicat
@@ -2966,6 +2962,7 @@ uk:
     - Document, selfie and liveness checks come from partners, so their lab results are not Experian's own
     - No public API documentation or self-serve sandbox
     segments: []
+
 know-your-agent:
   title: Best Know Your Agent (KYA) Providers in 2026
   providers:
@@ -3256,7 +3253,7 @@ eu:
     cons:
     - Merged into Fourthline in November 2026, with the platforms to be integrated in phases, so product and brand changes are likely
     - No prices on its own site; the AWS Marketplace price needs a 12-month contract
-    - No SOC 2 Type II statement found, and its only public ISO 27001 certificate copy expired in March 2024
+    - SOC 2 Type II is shown as a one-page certificate, and the report itself is not published
     segments: []
 
 fraud-prevention:
@@ -3501,6 +3498,20 @@ igaming-kyc:
     - Unit prices are not published; they show in the Dashboard or come from sales
     - No liveness lab letter found on iBeta's list
     segments: []
+  - slug: incode
+    name: Incode
+    tagline: Face duplicate detection and device signals, data checks first and a document only when needed.
+    coverage: null
+    size: null
+    pros:
+    - Face-based duplicate detection and device signals across accounts
+    - Starts with a data check and asks for a document only when needed
+    - Liveness confirmed by iBeta at ISO/IEC 30107-3 Level 3
+    cons:
+    - Database checks only in Brazil and the US
+    - No published pricing
+    - No source of funds collection or PAM connector found
+    segments: []
   - slug: kycaid
     name: KYCAID
     tagline: Pay-per-check KYC with face duplicate checks, source of funds checks and Brazilian CPF lookups.
@@ -3515,19 +3526,20 @@ igaming-kyc:
     - No device fingerprinting found
     - Ongoing monitoring is a €100 monthly add-on
     segments: []
-  - slug: incode
-    name: Incode
-    tagline: Face duplicate detection and device signals, data checks first and a document only when needed.
+  - slug: veridas
+    name: Veridas
+    card_con: 2
+    tagline: Own biometrics with a deduplication check, Receita Federal checks in Brazil and AAMVA checks in the US.
     coverage: null
     size: null
     pros:
-    - Face-based duplicate detection and device signals across accounts
-    - Starts with a data check and asks for a document only when needed
-    - Liveness confirmed by iBeta at ISO/IEC 30107-3 Level 3
+    - Deduplication check in its iGaming flow
+    - Receita Federal checks in Brazil and DMV checks through AAMVA in the US
+    - Liveness confirmed by iBeta at ISO/IEC 30107-3 Level 2
     cons:
-    - Database checks only in Brazil and the US
-    - No published pricing
-    - No source of funds collection or PAM connector found
+    - No price on its own site; its AWS Marketplace listing is $1.37 a verification on a 12-month contract
+    - No device fingerprinting or VPN detection found
+    - Merged into Fourthline in November 2026, so product and brand changes are likely
     segments: []
   - slug: socure
     name: Socure
@@ -3556,21 +3568,6 @@ igaming-kyc:
     - No published prices or self-serve sandbox, and public docs for RiskNarrative only
     - No face search across earlier players found
     - A December 2024 breach exposed Social Security and driver's licence numbers of 364,333 people
-    segments: []
-  - slug: veridas
-    name: Veridas
-    card_con: 2
-    tagline: Own biometrics with a deduplication check, Receita Federal checks in Brazil and AAMVA checks in the US.
-    coverage: null
-    size: null
-    pros:
-    - Deduplication check in its iGaming flow
-    - Receita Federal checks in Brazil and DMV checks through AAMVA in the US
-    - Liveness confirmed by iBeta at ISO/IEC 30107-3 Level 2
-    cons:
-    - No price on its own site; its AWS Marketplace listing is $1.37 a verification on a 12-month contract
-    - No device fingerprinting or VPN detection found
-    - Merged into Fourthline in November 2026, so product and brand changes are likely
     segments: []
   - slug: signicat
     name: Signicat

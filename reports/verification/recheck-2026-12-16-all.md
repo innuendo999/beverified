@@ -53,4 +53,4 @@ Registers read in the browser: Kantara trust status list and the KJM list (17 pa
 - Middesk covers 65+ countries; Plaid was valued at $8B in February 2026; LexisNexis has public docs for RiskNarrative.
 - HyperVerge: current API docs need a sign-in, so public docs are now "partial".
 
-Scores are not rewritten in this commit. The dry run waits for the owner's decision.
+The owner approved the new scores at 18:46 on 16 Dec 2026; they are written in the same pull request. WIDTH stays in the Travel Rule ranking (owner).
