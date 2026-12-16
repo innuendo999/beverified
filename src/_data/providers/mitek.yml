@@ -22,8 +22,8 @@ categories:
 link:
   url: https://www.miteksystems.com
   type: none
-last_verified: '2026-12-14'
-updated: '2026-12-14'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Mitek is an identity verification and fraud provider for banks that want document, selfie and liveness checks from the same vendor that runs their mobile check deposit. Its IDLive Face liveness holds iBeta Level 1 and 2 letters from 2019 and 2020, and its MiVIP platform is on the UK DVS register. Prices are quoted by sales; its only public figure is a $80,000 a year contract on AWS Marketplace.'
 what_is:
 - 'Mitek Systems was founded in 1986 and is based in San Diego, California, and trades on NASDAQ as MITK. It launched Mobile Deposit, its smartphone check deposit app, in 2008, and it says it serves 7,000+ organizations and has verified 1.3 billion+ identities. In fiscal 2026 (to 30 September) it reported revenue of $200.6 million, and its fraud and identity business is now the larger part of that revenue. Edward West has been CEO since 2024.'
@@ -221,8 +221,9 @@ capabilities:
     source: 10
   video_ident:
     status: 'yes'
-    note: unassisted video verification for SEPBLAC onboarding in Spain
-    source: 15
+    note: assisted or unassisted video
+    source: 22
+    checked: '2026-12'
   sanctions_pep:
     status: 'yes'
     note: sanctions and PEP screening in MiVIP
@@ -232,9 +233,10 @@ capabilities:
     note: adverse media screening in MiVIP
     source: 3
   ongoing_monitoring:
-    status: partial
-    note: re-verification of customers for ongoing KYC; no ongoing AML re-screening described
-    source: 3
+    status: 'yes'
+    note: monitoring portal scans for new matches
+    source: 20
+    checked: '2026-12'
   transaction_monitoring:
     status: not_disclosed
     note: not offered on the pages we checked
@@ -286,8 +288,9 @@ capabilities:
     hours: null
     checked: '2026-12'
   proof_of_address:
-    status: not_disclosed
-    note: nothing found on the pages we checked
+    status: 'yes'
+    note: address documents compared with the application data
+    source: 19
     checked: '2026-12'
   reverification:
     status: 'yes'
@@ -437,6 +440,21 @@ capabilities:
     status: quote
     note: quote only
     checked: '2026-12'
+  db_verification:
+    status: 'partial'
+    note: database checks offered, countries and sources not named
+    source: 19
+    checked: '2026-12'
+  age_document:
+    status: 'yes'
+    note: age read from an ID document
+    source: 21
+    checked: '2026-12'
+  gambling_offer:
+    status: 'yes'
+    note: page for iGaming and gambling operators
+    source: 23
+    checked: '2026-12'
 certifications:
 - name: ISO/IEC 30107-3 Level 2 (iBeta)
   program: ibeta_pad
@@ -457,9 +475,9 @@ certifications:
   source: 7
 - name: ISO/IEC 27001
   program: iso27001
-  what: Information security (MSECB named by Mitek; certificate not opened)
+  what: Information security (MSECB, per Mitek; no number published)
   status: vendor_stated
-  source: 3
+  source: 18
 - name: SOC 2
   program: soc2
   what: Security controls report (type not stated)
@@ -568,6 +586,30 @@ sources:
   publisher: Mitek Systems
   url: https://www.miteksystems.com/en-gb/press-releases/mitek-reports-record-fiscal-2026-revenue-of-over-200-million-fraud-and-identity-revenue-grows-22
   accessed: '2026-12'
+- title: "About"
+  publisher: "Mitek"
+  url: https://www.miteksystems.com/en-gb/about
+  accessed: '2026-12'
+- title: Customer onboarding
+  publisher: Mitek
+  url: https://www.miteksystems.com/en-gb/use-cases/customer-onboarding
+  accessed: '2026-12'
+- title: Compliance
+  publisher: Mitek
+  url: https://www.miteksystems.com/en-gb/use-cases/compliance
+  accessed: '2026-12'
+- title: Age verification
+  publisher: Mitek
+  url: https://www.miteksystems.com/en-gb/use-cases/age-verification
+  accessed: '2026-12'
+- title: Video verification
+  publisher: Mitek
+  url: https://www.miteksystems.com/en-gb/use-cases/video-verification
+  accessed: '2026-12'
+- title: Identity verification for iGaming
+  publisher: Mitek
+  url: https://www.miteksystems.com/en-gb/industry/identity-verification-for-igaming-gambling
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -578,6 +620,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "KJM lists ICAR, a company Mitek acquired; the entry predates MiVIP and is not recorded."
 - 'link.type set to none: no commercial relationship with Mitek is recorded.'
 - 'iBeta letters opened 14 Dec 2026: Level 1, 31 Dec 2019, ID R&D IDLive Face 1.9.0, Galaxy S8 Plus and iPhone 6S Plus, 675 attacks per device, 0% attack success; Level 2, 30 Sep 2020, IDLive Face 1.16.0, same devices, 1,500 attacks (750 per device), 0% attack success. Both signed by Gail Audette, iBeta. The IDLive Face page cites the 1,500-attack Level 2 test.'
 - 'iBeta: our cert-watch snapshot of iBeta''s list (13 Dec 2026) and the list page (read 14 Dec 2026) show two entries under ID R&D, IDLive Face 1.9.0 Level 1 (31 Dec 2019) and IDLive Face 1.16.0 Level 2 (30 Sep 2020), and none under Mitek. ID R&D is a Mitek company since 2021 (Mitek about page). Letters not reopened today; levels, versions and dates from the list.'

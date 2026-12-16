@@ -21,9 +21,9 @@ categories:
 link:
   url: https://www.iproov.com
   type: none
-last_verified: '2026-11-24'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
-verdict: 'iProov is a liveness provider for banks, governments and large platforms that need strong face verification inside an identity flow they already run; its Dynamic Liveness holds a FIDO certificate and iProov ID is on the UK DVS register. Prices are quoted. It sells no document checks or AML screening, and its iBeta letters date from 2020.'
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+verdict: "iProov is a liveness provider for banks, governments and large platforms that need strong face verification inside an identity flow they already run; its Dynamic Liveness holds a FIDO certificate and iProov ID is on the UK DVS register. Prices are quoted. Document checks run through partners, it has no AML screening, and its iBeta letters date from 2020."
 what_is:
 - iProov is a London biometrics company founded in 2011 by its CEO, Andrew Bud, and is privately owned. In January 2022 it raised $70 million from Sumeru Partners. Its about page names UBS, ING, Rabobank, the UK NHS login and government programmes in Singapore and Australia among its users.
 - iProov sells face verification for remote onboarding, authentication, account recovery and workforce access. Dynamic Liveness checks a user against the photo on their ID or an earlier enrolment, using a sequence of screen colours to show the face is real and present; Express Liveness is a passive version. iProov runs its own Security Operations Center (iSOC) that monitors attacks and updates its defences.
@@ -83,9 +83,9 @@ integration:
     note: Android SDK
     source: 13
   sandbox:
-    status: partial
-    note: API credentials by registering on the iProov Portal; free use not stated
-    source: 13
+    status: 'yes'
+    note: free trial of 250 transactions over four weeks, per its UK public sector listing
+    source: 10
   no_code:
     status: not_disclosed
     note: no hosted or no-code flow found
@@ -133,15 +133,15 @@ facts:
   source: 6
   evidence: independent
 - label: Certifications
-  value: SOC 2 Type II, ISO/IEC 27001, CSA STAR Level 2 (vendor-stated)
-  source: 3
-  evidence: vendor
+  value: CSA STAR Level 2 (registry); SOC 2 Type II and ISO/IEC 27001 (vendor-stated)
+  source: 17
+  evidence: independent
 pros:
 - FIDO Face Verification certificate (July 2024, valid to January 2028) and iBeta Level 2 letters for its liveness
-- iProov ID is on the UK DVS register, and its users include the UK NHS login and large banks such as UBS and ING
+- iProov ID is on the UK DVS register, and in November 2026 it won a GOV.UK One Login contract worth up to £45 million
 - Its injection attack test at CEN/TS 18099 High (Ingenium Level 4, February 2026) is one of the few named injection results, per iProov
 cons:
-- 'A liveness and face verification specialist: document checks, AML screening and case management need other vendors'
+- 'A liveness and face verification specialist: reading ID documents runs through partners such as Signicat, and it has no AML screening or case management'
 - No published prices; G-Cloud public sector listings are the only figures
 - Its iBeta letters date from 2020, and the injection test report is not published
 alternatives:
@@ -202,8 +202,10 @@ capabilities:
     source: 5
     checked: '2026-11'
   nfc:
-    status: not_disclosed
-    note: nothing found on vendor pages
+    status: 'partial'
+    note: chip reading offered in remote onboarding
+    source: 18
+    checked: '2026-12'
   reusable_id:
     status: 'yes'
     note: iProov ID on the UK DVS register
@@ -275,9 +277,14 @@ certifications:
   source: 3
 - name: ISO/IEC 27001:2022
   program: iso27001
-  what: Information security
+  what: Information security (Certification Europe, per its G-Cloud listing)
   status: vendor_stated
-  source: 3
+  source: 10
+- name: CSA STAR Level 2
+  program: other
+  what: Cloud security, on the Cloud Security Alliance's registry
+  status: confirmed
+  source: 17
 user_ratings: []
 use_case_verdicts: []
 score_breakdown:
@@ -352,7 +359,7 @@ sources:
 - title: 'iProov Remote Onboarding (G-Cloud listing)'
   publisher: GOV.UK Digital Marketplace
   url: https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/309820052994111
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: iProov G-Cloud 14 pricing document
   publisher: GOV.UK Digital Marketplace
   url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/704371/548413327321593-pricing-document-2025-12-05-0920.pdf
@@ -376,6 +383,18 @@ sources:
 - title: Liveness Detection Solutions
   publisher: iProov
   url: https://www.iproov.com/liveness-detection
+  accessed: '2026-12'
+- title: "CSA STAR registry: iProov"
+  publisher: "Cloud Security Alliance"
+  url: https://cloudsecurityalliance.org/star/registry/iproov-limited/services/biometric-authentication-services
+  accessed: '2026-12'
+- title: "Biometric remote onboarding"
+  publisher: "iProov"
+  url: https://www.iproov.com/biometric-remote-onboarding-solution
+  accessed: '2026-12'
+- title: "GOV.UK One Login contract"
+  publisher: "iProov"
+  url: https://www.iproov.com/press/gov-uk-one-login-contract-45-million
   accessed: '2026-12'
 entity:
   wikidata: null

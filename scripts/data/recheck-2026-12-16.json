@@ -1,0 +1,478 @@
+{
+ "jumio": {
+  "sources": [
+   {
+    "title": "Support",
+    "publisher": "Jumio",
+    "url": "https://www.jumio.com/contact/support/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Age verification",
+    "publisher": "Jumio",
+    "url": "https://www.jumio.com/use-case/age-verification/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Features",
+    "publisher": "Jumio",
+    "url": "https://www.jumio.com/features/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Trust center",
+    "publisher": "Jumio",
+    "url": "https://trust.jumio.com/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AML screening",
+    "publisher": "Jumio",
+    "url": "https://www.jumio.com/products/screening/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_step_up": {
+    "status": "yes",
+    "note": "estimates age from the selfie, then asks for an ID check when the person looks to be in a younger range",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "manual_review": {
+    "status": "partial",
+    "note": "human review described, no hours or turnaround published",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "trust_page": {
+    "status": "yes",
+    "note": "public trust centre",
+    "source": "@4",
+    "checked": "2026-12"
+   },
+   "list_coverage": {
+    "status": "yes",
+    "note": "OFAC, HMT and UN named, with other watchlists",
+    "source": "@5",
+    "checked": "2026-12",
+    "lists": [
+     "ofac",
+     "uk",
+     "un"
+    ]
+   },
+   "case_management": {
+    "status": "yes",
+    "note": "case management and an audit trail named on the AML screening page",
+    "source": "@5",
+    "checked": "2026-12"
+   }
+  },
+  "integration": {
+   "support_hours": {
+    "status": "yes",
+    "note": "support centres open 24 hours a day, all year; Standard plan tickets answered within eight hours",
+    "source": "@1"
+   }
+  }
+ },
+ "didit": {
+  "sources": [
+   {
+    "title": "ID verification warnings",
+    "publisher": "Didit",
+    "url": "https://docs.didit.me/core-technology/id-verification/warnings-id-verification",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Liveness",
+    "publisher": "Didit",
+    "url": "https://didit.me/products/liveness/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Homepage",
+    "publisher": "Didit",
+    "url": "https://didit.me/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Docs index",
+    "publisher": "Didit",
+    "url": "https://docs.didit.me/llms.txt",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "doc_forensics": {
+    "status": "yes",
+    "note": "detects screen captures, printed copies and replaced portraits, with thresholds the client sets",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "injection_detection": {
+    "status": "yes",
+    "note": "virtual camera, injected frame and emulator signals, switched on by the client; no lab test of injection named",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "status_page": {
+    "status": "yes",
+    "note": "status.didit.me, linked from every page",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "kyb_monitoring": {
+    "status": "no",
+    "note": "registry monitoring is listed as coming soon",
+    "source": "@4",
+    "checked": "2026-12"
+   }
+  }
+ },
+ "socure": {
+  "sources": [
+   {
+    "title": "Trust center",
+    "publisher": "Socure",
+    "url": "https://trust.socure.com/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Business onboarding",
+    "publisher": "Socure",
+    "url": "https://www.socure.com/use-cases/business-onboarding",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Age assurance",
+    "publisher": "Socure",
+    "url": "https://www.socure.com/use-cases/age-assurance",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "subprocessors": {
+    "status": "yes",
+    "note": "public list on the trust centre: Amazon, Google Cloud and Snowflake",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "trust_page": {
+    "status": "yes",
+    "note": "public trust centre",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "kyb_monitoring": {
+    "status": "yes",
+    "note": "Secretary of State monitoring of status, officers and address",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "partial",
+    "note": "ownership changes named, no detail on how",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "age_signal_only": {
+    "status": "yes",
+    "note": "returns only an age threshold flag",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "age_image_retention": {
+    "status": "yes",
+    "note": "deletes what it checked when the check is done",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "age_challenge_age": {
+    "status": "partial",
+    "note": "thresholds and escalation set by the client; no buffer age described",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "age_liveness": {
+    "status": "yes",
+    "note": "checks for deepfakes, virtual cameras and borrowed faces with the selfie",
+    "source": "@3",
+    "checked": "2026-12"
+   }
+  }
+ },
+ "yoti": {
+  "sources": [
+   {
+    "title": "Identity verification",
+    "publisher": "Yoti",
+    "url": "https://www.yoti.com/business/identity-verification/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYC and AML",
+    "publisher": "Yoti",
+    "url": "https://www.yoti.com/kyc-and-aml/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Yoti homepage",
+    "publisher": "Yoti",
+    "url": "https://www.yoti.com/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "G-Cloud listing",
+    "publisher": "Digital Marketplace",
+    "url": "https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/615462452489660",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "injection_detection": {
+    "status": "yes",
+    "note": "SICAP checks that the image comes from a live camera; no injection lab result named",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "adverse_media": {
+    "status": "yes",
+    "note": "part of AML screening",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "ongoing_monitoring": {
+    "status": "yes",
+    "note": "automated 24/7 monitoring of screened people, per Yoti",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "proof_of_address": {
+    "status": "yes",
+    "note": "checked against credit reference agencies or read from a utility bill",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "status_page": {
+    "status": "yes",
+    "note": "status.yoti.com, linked in the footer",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "data_residency": {
+    "status": "yes",
+    "note": "UK or EEA, chosen by the customer, per its G-Cloud listing",
+    "source": "@4",
+    "checked": "2026-12"
+   },
+   "published_pricing": {
+    "status": "no",
+    "note": "public price page removed in December 2026",
+    "source": "@3",
+    "checked": "2026-12"
+   }
+  },
+  "integration": {
+   "support_hours": {
+    "status": "yes",
+    "note": "email and ticket support in business hours, longer cover by contract, per its G-Cloud listing",
+    "source": "@4"
+   }
+  }
+ },
+ "ondato": {
+  "sources": [
+   {
+    "title": "Transaction monitoring",
+    "publisher": "Ondato",
+    "url": "https://ondato.com/transaction-monitoring-solutions/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Business verification",
+    "publisher": "Ondato",
+    "url": "https://ondato.com/business-verification-services/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Identity verification pricing",
+    "publisher": "Ondato",
+    "url": "https://ondato.com/identity-verification-pricing/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AML software",
+    "publisher": "Ondato",
+    "url": "https://ondato.com/aml-software/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "transaction_monitoring": {
+    "status": "partial",
+    "note": "through partner providers, not its own engine",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "device_intelligence": {
+    "status": "add_on",
+    "note": "network and device fingerprinting as a paid extra",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "face_search": {
+    "status": "add_on",
+    "note": "stoplist of known faces as a paid extra",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "doc_reuse": {
+    "status": "yes",
+    "note": "duplicate check included",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "proof_of_address": {
+    "status": "add_on",
+    "note": "€0.60 to €0.30 per verification",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "batch_screening": {
+    "status": "yes",
+    "note": "customer lists can be uploaded and screened",
+    "source": "@4",
+    "checked": "2026-12"
+   },
+   "manual_review": {
+    "status": "yes",
+    "note": "KYC specialists review cases with inconsistencies, included in every account",
+    "source": "@3",
+    "checked": "2026-12"
+   }
+  }
+ },
+ "facetec": {
+  "sources": [
+   {
+    "title": "FaceTec homepage",
+    "publisher": "FaceTec",
+    "url": "https://www.facetec.com/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "doc_forensics": {
+    "status": "partial",
+    "note": "tampering check on the ID document named, method not described",
+    "source": "@1",
+    "checked": "2026-12"
+   }
+  }
+ },
+ "iproov": {
+  "sources": [
+   {
+    "title": "Biometric remote onboarding",
+    "publisher": "iProov",
+    "url": "https://www.iproov.com/biometric-remote-onboarding-solution",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "G-Cloud listing",
+    "publisher": "Digital Marketplace",
+    "url": "https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/309820052994111",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "nfc": {
+    "status": "partial",
+    "note": "chip reading offered in remote onboarding",
+    "source": "@1",
+    "checked": "2026-12"
+   }
+  },
+  "integration": {
+   "sandbox": {
+    "status": "yes",
+    "note": "free trial of 250 transactions over four weeks, per its UK public sector listing",
+    "source": "@2"
+   }
+  }
+ },
+ "mitek": {
+  "sources": [
+   {
+    "title": "Customer onboarding",
+    "publisher": "Mitek",
+    "url": "https://www.miteksystems.com/en-gb/use-cases/customer-onboarding",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Compliance",
+    "publisher": "Mitek",
+    "url": "https://www.miteksystems.com/en-gb/use-cases/compliance",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Age verification",
+    "publisher": "Mitek",
+    "url": "https://www.miteksystems.com/en-gb/use-cases/age-verification",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Video verification",
+    "publisher": "Mitek",
+    "url": "https://www.miteksystems.com/en-gb/use-cases/video-verification",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Identity verification for iGaming",
+    "publisher": "Mitek",
+    "url": "https://www.miteksystems.com/en-gb/industry/identity-verification-for-igaming-gambling",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "proof_of_address": {
+    "status": "yes",
+    "note": "address documents compared with the application data",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "db_verification": {
+    "status": "partial",
+    "note": "database checks offered, countries and sources not named",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "ongoing_monitoring": {
+    "status": "yes",
+    "note": "monitoring portal scans for new matches",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "age_document": {
+    "status": "yes",
+    "note": "age read from an ID document",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "video_ident": {
+    "status": "yes",
+    "note": "assisted or unassisted video",
+    "source": "@4",
+    "checked": "2026-12"
+   },
+   "gambling_offer": {
+    "status": "yes",
+    "note": "page for iGaming and gambling operators",
+    "source": "@5",
+    "checked": "2026-12"
+   }
+  }
+ }
+}

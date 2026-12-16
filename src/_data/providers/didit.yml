@@ -27,8 +27,8 @@ categories:
 link:
   url: https://didit.me
   type: none
-last_verified: '2026-11-17'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Didit ranks first in our Cheap KYC ranking, a self-serve provider for startups that want to start free and pay a public list price per check, with iBeta Level 2 liveness. A full KYC check costs $0.33, and the Free plan gives $10 of credit a month to work-email sign-ups. The company was founded in 2023, and our console priced AML screening at $0.27, not the published $0.20.'
 what_is:
 - Didit is a self-serve KYC provider that publishes a list price for every check. In our own sandbox account we picked the result of a test session before it started, used Didit's sample passport instead of a real ID, and replayed the session with a ready-made AML scenario. The workflow editor shows the list price of every step and adds them up per finished session, $0.65 for ID, liveness, face match, AML screening and device checks; the same screen priced AML screening at $0.27, above the $0.20 on the pricing page.
@@ -279,8 +279,10 @@ capabilities:
     note: passive and active liveness
     source: 2
   injection_detection:
-    status: not_disclosed
-    note: no injection attack test found
+    status: 'yes'
+    note: virtual camera, injected frame and emulator signals, switched on by the client; no lab test of injection named
+    source: 53
+    checked: '2026-12'
   video_ident:
     status: not_disclosed
     note: nothing found on vendor pages
@@ -330,9 +332,10 @@ capabilities:
     source: 49
     checked: '2026-12-16'
   kyb_monitoring:
-    status: not_disclosed
-    note: registry monitoring listed as coming soon
-    source: 2
+    status: 'no'
+    note: registry monitoring is listed as coming soon
+    source: 54
+    checked: '2026-12'
   proof_of_address:
     status: 'yes'
     note: priced per check
@@ -377,9 +380,10 @@ capabilities:
     source: 21
     checked: '2026-11-30'
   status_page:
-    status: 'not_disclosed'
-    note: no public status page found
-    checked: '2026-11-30'
+    status: 'yes'
+    note: status.didit.me, linked from every page
+    source: 1
+    checked: '2026-12'
   risk_scoring:
     status: 'yes'
     note: workflow branches on risk score and custom rules
@@ -642,6 +646,11 @@ capabilities:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages checked on 16 Dec 2026
     checked: '2026-12-16'
+  doc_forensics:
+    status: 'yes'
+    note: detects screen captures, printed copies and replaced portraits, with thresholds the client sets
+    source: 52
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -716,19 +725,24 @@ certifications:
   source: 12
 - name: SOC 2 Type 2
   program: soc2
-  what: Report issued Jul 2026, shared on request
+  what: Security controls report by Atom Assurances, per Didit; report under NDA
   status: vendor_stated
   source: 3
+- name: FSM youth protection seal (Germany)
+  program: other
+  what: Age verification, Didit-AVS; FSM is a recognised self-regulator, not the KJM
+  status: confirmed
+  source: 51
 user_ratings:
 - platform: G2
-  rating: 4.9
-  count: 18
-  checked: '2026-11'
+  rating: 4.5
+  count: 248
+  checked: '2026-12'
   url: https://www.g2.com/products/didit-identity-verification/reviews
 - platform: Capterra
-  rating: 5.0
-  count: 8
-  checked: '2026-11'
+  rating: 4.5
+  count: 223
+  checked: '2026-12'
   url: https://www.capterra.com/p/10023817/Didit/
 use_case_verdicts: []
 budget:
@@ -988,6 +1002,22 @@ sources:
   publisher: Didit
   url: https://docs.didit.me/business-verification/company-data
   accessed: '2026-12'
+- title: "FSM seal for Didit-AVS"
+  publisher: "FSM"
+  url: https://didit.me/docs/didit-fsm-prufsiegel.pdf
+  accessed: '2026-12'
+- title: "ID verification warnings"
+  publisher: "Didit"
+  url: https://docs.didit.me/core-technology/id-verification/warnings-id-verification
+  accessed: '2026-12'
+- title: "Liveness"
+  publisher: "Didit"
+  url: https://didit.me/products/liveness/
+  accessed: '2026-12'
+- title: Docs index
+  publisher: Didit
+  url: https://docs.didit.me/llms.txt
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -997,6 +1027,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: prices unchanged. G2 moved from 4.9 (18) to 4.5 (248) in a month. The Capterra figure was read through a page reader, because the page showed a bot check in the browser."
 - 'New record, first review 2026-11-17. No commercial relationship recorded; link.type none.'
 - 'iBeta Level 2 re-checked 17 Nov 2026 (owner approved the fetch): letter signed by Ryan Borgstrom, iBeta Director of Biometrics, names Didit Identity''s Didit Biometric Authentication v3.0, Apple iPhone 17 on iOS 26.1, 9 Nov 2026, 300 attacks, IAPAR 0%. Published on Didit''s site (S3 link from its blog), so confirmed under our rule; not yet on iBeta''s public list on 17 Nov 2026 (list not re-checked). Fraud defense 3.5 to 4.5.'
 - 'Spain report opened 17 Nov 2026 (tesoro.es, Feb 2026): sandbox test under Ley 7/2020, supervised by CNMV, SEPBLAC took part, tests 1 Nov 2024 to 9 Jul 2025, 50 users plus attack tests (printed documents, deepfakes, masks). The claim that NFC plus liveness is as safe as in-person identification is Didit''s own, quoted in the report as the promoter''s view; the supervisors'' conclusions do not say it. Do not state it as a regulator finding. Fact added as a sandbox test only.'

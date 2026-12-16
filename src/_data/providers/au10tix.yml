@@ -469,15 +469,17 @@ certifications:
   source: 2
 - name: ISO/IEC 30107-3 PAD Levels 1 and 2 (iBeta)
   program: ibeta_pad
-  level: [1, 2]
+  level:
+  - 1
+  - 2
   what: Liveness, presentation attack detection
   status: vendor_stated
   source: 2
 - name: Kantara IAL2
   program: other
-  what: NIST SP 800-63A identity assurance
-  status: vendor_stated
-  source: 2
+  what: AU10TIX IDV Service, identity proofing component at IAL2, good standing, approved to Jul 2027
+  status: confirmed
+  source: 26
 - name: TX-RAMP Level 2
   program: other
   what: Texas public-sector cloud security
@@ -485,9 +487,9 @@ certifications:
   source: 2
 - name: KJM approval (Germany)
   program: other
-  what: Age verification, positive evaluation by Germany's KJM, per AU10TIX
-  status: vendor_stated
-  source: 2
+  what: Age verification, on the German regulator's public list (AU10TIX Age Verification, listed September 2023)
+  status: confirmed
+  source: 25
 user_ratings:
 - platform: G2
   rating: 4.5
@@ -629,6 +631,14 @@ sources:
   publisher: AU10TIX
   url: https://www.au10tix.com/products/entra-identity-verification/
   accessed: '2026-12'
+- title: "Systems rated positively for closed user groups and age verification"
+  publisher: "KJM (Kommission für Jugendmedienschutz)"
+  url: https://www.kjm-online.de/themen/technischer-jugendmedienschutz/
+  accessed: '2026-12'
+- title: "International Trust Status List"
+  publisher: "Kantara Initiative"
+  url: https://kantarainitiative.org/trust-status-list/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -639,6 +649,8 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Kantara trust status list read in the browser on 16 Dec 2026."
+- "KJM list read in full in the browser on 16 Dec 2026 (17 pages)."
 - "Re-check 2026-12-16: plans, $500 minimum and the trust centre list unchanged; certificates still without numbers or dates. The AML page shows list and PEP counters that render empty without scripts, so no counts were recorded; it names no sanctions lists."
 - "Airport and border-control roots are now stated by the vendor on its Entra page (source 24). The fraud prevention total (over $33 billion) was removed from the features: it is a vendor figure no buyer can check."
 - 'Founding: vendor boilerplate says founded in 2002 in the Netherlands (source 4). A 2022 CTech report (Algemeiner) says founded in 2010, HQ Hod Hasharon, and names Ron and Gil Atzmon as holders of a 70% stake, not as founders. Founders, HQ and headcount stay off the page.'

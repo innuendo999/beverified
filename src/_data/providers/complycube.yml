@@ -226,7 +226,7 @@ alternatives:
 choose_instead:
 - slug: yoti
   need: Confirmed liveness and age checks
-  text: you need liveness with an iBeta Level 3 letter, four services on the UK DVS register and an ISO/IEC 27001 certificate you can open, or age checks from £0.15.
+  text: you need liveness with an iBeta Level 3 letter, four services on the UK DVS register and an ISO/IEC 27001 certificate you can open, or facial age estimation with results published by NIST.
 - slug: veriff
   need: Certificates you can check
   text: you want a UK DIATF service plus iBeta liveness and FIDO face and document certification, with self-serve plans from $0.80 per verification and a $49 monthly minimum.
@@ -571,6 +571,11 @@ certifications:
   what: Age assurance
   status: vendor_stated
   source: 2
+- name: KJM approval (Germany)
+  program: other
+  what: Age verification, on the German regulator's public list (ComplyCube, listed March 2026)
+  status: confirmed
+  source: 41
 user_ratings:
 - platform: G2
   rating: 5.0
@@ -776,6 +781,10 @@ sources:
   publisher: ComplyCube
   url: https://docs.complycube.com/documentation/llms.txt
   accessed: '2026-12'
+- title: "Systems rated positively for closed user groups and age verification"
+  publisher: "KJM (Kommission für Jugendmedienschutz)"
+  url: https://www.kjm-online.de/themen/technischer-jugendmedienschutz/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -786,6 +795,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "KJM list read in full in the browser on 16 Dec 2026 (17 pages)."
 - "Re-check 2026-12-16: plan prices, 14-day trial with 50 checks and certificates unchanged; the liveness certificate still names no lab. ACCS 4:2020 is described with zero non-conformities and no certificate number. Document counts differ: 13,000+ in the document guide, 14,000 on the KYB page. The Capterra rating was not visible, so it keeps its October date."
 - Founding year still not stated by the vendor (About page gives none). The operating company Teemo Technology Ltd was incorporated on 8 Jan 2020 (Companies House) and the old page said 2016; Founded fact stays removed.
 - London address on the DSIT register and Companies House is Crown House, 27 Old Gloucester Street, a registered-office address; actual office footprint not confirmed.

@@ -648,9 +648,9 @@ certifications:
   source: 32
 - name: KJM approval (Germany)
   program: other
-  what: Age verification, announced August 2026
-  status: vendor_stated
-  source: 33
+  what: Age verification, on the German regulator's public list (SEON, listed May 2026)
+  status: confirmed
+  source: 63
 - name: PCI DSS SAQ A-EP
   program: other
   what: Payment card data security
@@ -965,6 +965,10 @@ sources:
   publisher: iBeta
   url: https://www.ibeta.com/wp-content/uploads/2026/11/261104-SEON-PAD-Level-1-Confirmation-Letter.pdf
   accessed: '2026-12'
+- title: "Systems rated positively for closed user groups and age verification"
+  publisher: "KJM (Kommission für Jugendmedienschutz)"
+  url: https://www.kjm-online.de/themen/technischer-jugendmedienschutz/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -975,9 +979,9 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "KJM list read in full in the browser on 16 Dec 2026 (17 pages)."
 - 'ISO/IEC 27001 and 27017 (A-LIGN, certificate ISMS-SE-110724, valid to 2 May 2029) and SOC 2 Type 2 (A-LIGN, 1 Aug 2025 to 31 Jul 2026) are named in the Trust Center FAQ; the files are behind an access request and were not opened, so they stay vendor_stated (16 Dec 2026).'
 - 'ETSI TS 119 461: the QSCert register (opened 16 Dec 2026) lists valid "eIDAS: 03" certificates for SEON Technologies Kft., Budapest, scope identity proofing component. The register does not print the ETSI number; SEON names ETSI TS 119 461 v2.1.1 and QSCert in its docs and Trust Center. Confirmed on the same basis as IDnow (owner, 30 Nov 2026).'
-- 'KJM: SEON is not in the KJM database on kjm-online.de (16 Dec 2026), so the approval stays vendor_stated.'
 - 'iBeta PAD Level 1 letter of 4 Nov 2026 opened on 16 Dec 2026: names SEON Technologies US Inc., SEON Face Live v0.0.1, web capture on Galaxy S23 and iPhone 15 Pro. SEON''s own pages read that day do not mention it. No Level 2 letter on the iBeta list.'
 - 'Docs conflict: the AML API FAQ says monitoring runs monthly without notifications; the integration guide, settings page and API reference give on-change and daily schedules with email or webhook alerts. The newer pages are used. The same FAQ is the only source for daily list updates and 20+ scripts.'
 - 'Docs conflict: the sandbox page says sandbox calls are not billed, the billing FAQ says they are. Sandbox stays partial (trial on request).'

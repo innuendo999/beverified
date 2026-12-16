@@ -21,8 +21,8 @@ categories:
 link:
   url: https://www.facetec.com
   type: none
-last_verified: '2026-11-25'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'FaceTec is a liveness and face matching provider for teams that can host it themselves, so no user data goes to FaceTec; its 3D Liveness holds iBeta and BixeLab lab letters. Prices are not published, and there is a monthly minimum. You host, scale and update the servers yourself, and it makes no ISO/IEC 27001 or SOC 2 claim.'
 what_is:
 - FaceTec, Inc. is a US biometrics software company. Its press releases are datelined Summerlin, Nevada, and a third-party software listing gives 2013 as its founding year. FaceTec says its software runs over 3.7 billion 3D Liveness checks a year.
@@ -48,17 +48,17 @@ pricing:
     value: Not published; quoted on request
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: 2026-11
   - label: Minimum
-    value: Minimum monthly commitment, amount not published
+    value: Monthly minimum that varies by industry and location, amount not published
     kind: official
-    source: 2
-    verified: '2026-11'
+    source: 17
+    verified: 2026-12
   - label: Photo ID scans
     value: Included at no charge for customers and partners
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: 2026-11
   model:
     published: none
     minimum: true
@@ -112,9 +112,9 @@ facts:
 - label: From
   value: Not publicly disclosed
 - label: Founded
-  value: 2013 (third-party software listing; not stated on FaceTec's site)
-  source: 14
-  evidence: independent
+  value: '2013'
+  source: 17
+  evidence: vendor
 - label: HQ
   value: Summerlin, Nevada, US (press release dateline)
   source: 10
@@ -248,6 +248,11 @@ capabilities:
     note: device and server SDKs for the buyer's own flow; no KYC case management
     source: 1
     checked: '2026-12'
+  doc_forensics:
+    status: 'partial'
+    note: tampering check on the ID document named, method not described
+    source: 17
+    checked: '2026-12'
 certifications:
 - name: ISO/IEC 30107-3 Level 2 (iBeta)
   program: ibeta_pad
@@ -376,6 +381,10 @@ sources:
   publisher: FaceTec
   url: https://dev.facetec.com/api-guide
   accessed: '2026-12-01'
+- title: "FaceTec homepage"
+  publisher: "FaceTec"
+  url: https://www.facetec.com/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null

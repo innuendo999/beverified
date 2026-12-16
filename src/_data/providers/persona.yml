@@ -632,11 +632,11 @@ certifications:
   what: Information security
   status: vendor_stated
   source: 2
-- name: Kantara (NIST SP 800-63)
+- name: Kantara IAL2 (NIST SP 800-63-3)
   program: other
-  what: US identity assurance
-  status: vendor_stated
-  source: 2
+  what: Persona, identity proofing component at IAL2, good standing, approved to Nov 2028
+  status: confirmed
+  source: 64
 - name: HIPAA
   program: other
   what: US health data
@@ -644,9 +644,9 @@ certifications:
   source: 2
 - name: KJM
   program: other
-  what: Age verification (Germany)
-  status: vendor_stated
-  source: 2
+  what: Age verification, on the German regulator's public list (Persona, listed October 2024)
+  status: confirmed
+  source: 63
 user_ratings:
 - platform: G2
   rating: 4.2
@@ -940,6 +940,14 @@ sources:
   publisher: Persona
   url: https://withpersona.com/product/reports/watchlists
   accessed: '2026-12'
+- title: "Systems rated positively for closed user groups and age verification"
+  publisher: "KJM (Kommission für Jugendmedienschutz)"
+  url: https://www.kjm-online.de/themen/technischer-jugendmedienschutz/
+  accessed: '2026-12'
+- title: "International Trust Status List"
+  publisher: "Kantara Initiative"
+  url: https://kantarainitiative.org/trust-status-list/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -950,15 +958,17 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Kantara trust status list read in the browser on 16 Dec 2026."
+- "KJM list read in full in the browser on 16 Dec 2026 (17 pages)."
 - "Re-check 2026-12-16: security page still lists SOC 2 Type II, ISO 27001, Kantara, HIPAA, KJM and iBeta marks without certificates; US and EU data residency stated. The homepage calls Persona a Leader in the 2026 Gartner Magic Quadrant for Identity Verification (vendor-stated, report not opened). KYB page: registries in 150+ countries."
-- Kantara Trust Status List (kantarainitiative.org/trust-status-list/) still does not render; Kantara (NIST SP 800-63) stays vendor_stated (source 2). No Persona or Kantara announcement found.
-- 'ACCS certificate removed from certifications on 13 Nov 2026: the ACCS registry entry (source 14, opened 13 Nov 2026, page last modified 30 Jun 2026) still lists ACCS 1:2020 Level 2 for Persona Selfie Age Estimation dashboard v2.2.1 with validity to 12/11/2026 and shows no renewal, extension or ISO/IEC 27566-1 certificate. Certificate PDF filename gives issue date 13.11.24. Not counted as confirmed after its end date; re-add if the registry shows a renewal. The age certification column in the age-verification matrix now falls back to KJM (vendor-stated).'
-- Pricing page meta description mentions a "free Starter plan" that is not among the listed plans (source 1); not added to the page.
-- Gartner Peer Insights counts differ by view (product page 73 ratings and 74 reviews; vendor page 71 reviews; Persona homepage cites 70 as of 7 Jul 2026). Product page figure used.
-- Editorial awareness only, not on the page: per Wikipedia (source 9), Feb 2026 coverage (Malwarebytes, PC Gamer, Techdirt, Fortune) of exposed code on a Persona FedRAMP instance, and Discord ending its age-verification trial with Persona. Primary articles not opened.
-- '2026-12-01: added capabilities liveness_mode (active, source 49) and liveness_offer (platform, source 50) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
-- '2026-12-01: re-check of liveness fields against a second pass: liveness_mode both (was active), source 50. Not scored.'
-- 'Singapore (checked 8 Dec 2026): blog of 6 Jul 2026 (updated 13 Jul) says Persona registered a Singapore entity, completed CorpPass provisioning and secured GovTech approval to operate as a Singpass aggregator, and is accepting early access requests. Approval is vendor-stated: Singpass publishes no aggregator list. No client named. Score and last_verified unchanged.'
+- "Kantara Trust Status List (kantarainitiative.org/trust-status-list/) still does not render; Kantara (NIST SP 800-63) stays vendor_stated (source 2). No Persona or Kantara announcement found."
+- "ACCS certificate removed from certifications on 13 Nov 2026: the ACCS registry entry (source 14, opened 13 Nov 2026, page last modified 30 Jun 2026) still lists ACCS 1:2020 Level 2 for Persona Selfie Age Estimation dashboard v2.2.1 with validity to 12/11/2026 and shows no renewal, extension or ISO/IEC 27566-1 certificate. Certificate PDF filename gives issue date 13.11.24. Not counted as confirmed after its end date; re-add if the registry shows a renewal. The age certification column in the age-verification matrix now falls back to KJM (vendor-stated)."
+- "Pricing page meta description mentions a \"free Starter plan\" that is not among the listed plans (source 1); not added to the page."
+- "Gartner Peer Insights counts differ by view (product page 73 ratings and 74 reviews; vendor page 71 reviews; Persona homepage cites 70 as of 7 Jul 2026). Product page figure used."
+- "Editorial awareness only, not on the page: per Wikipedia (source 9), Feb 2026 coverage (Malwarebytes, PC Gamer, Techdirt, Fortune) of exposed code on a Persona FedRAMP instance, and Discord ending its age-verification trial with Persona. Primary articles not opened."
+- "2026-12-01: added capabilities liveness_mode (active, source 49) and liveness_offer (platform, source 50) from the vendor's own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged."
+- "2026-12-01: re-check of liveness fields against a second pass: liveness_mode both (was active), source 50. Not scored."
+- "Singapore (checked 8 Dec 2026): blog of 6 Jul 2026 (updated 13 Jul) says Persona registered a Singapore entity, completed CorpPass provisioning and secured GovTech approval to operate as a Singpass aggregator, and is accepting early access requests. Approval is vendor-stated: Singpass publishes no aggregator list. No client named. Score and last_verified unchanged."
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:

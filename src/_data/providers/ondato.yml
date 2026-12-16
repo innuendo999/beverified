@@ -23,8 +23,8 @@ categories:
 link:
   url: https://ondato.com
   type: none
-last_verified: '2026-11-25'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Ondato is an identity verification provider for EU and UK businesses that want ID checks, KYB, AML screening and age checks from one vendor with prices on the page. Identity verification costs €0.50 to €1.40, but the range does not say which volume gets which price. Its liveness comes from an unnamed third party, and in July 2024 a client''s data leaked from a database Ondato ran as processor.'
 what_is:
 - Ondato is a KYC and AML software company founded in 2018 by Liudas Kanapienis (CEO) and Andrej Vistorskij (Chief Product Officer). Its headquarters are in London and its R&D centre is in Vilnius, Lithuania. Ondato says it has 100+ employees and has onboarded more than 40 million users.
@@ -32,8 +32,8 @@ what_is:
 features:
 - Identity verification with 10,000+ document types from 192 countries, active liveness and face matching.
 - NFC-based identity verification and video identification with an agent.
-- Manual review by Ondato's own KYC specialists as a paid feature.
-- AML screening for sanctions, PEP and adverse media with a daily-updated database, plus ongoing AML monitoring.
+- Review by Ondato's KYC specialists when the system finds inconsistencies, included in every account.
+- AML screening for sanctions, PEP and adverse media with sanctions data refreshed every three hours according to Ondato, plus ongoing AML monitoring.
 - Know Your Business onboarding, age verification with document-free and reusable options, and Smart-ID and Mobile-ID e-signatures.
 - Web SDK, mobile SDKs, REST API and a no-code setup, with an unlimited sandbox.
 pricing:
@@ -50,47 +50,47 @@ pricing:
     value: €1.40 to €0.50 per verification, by volume
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: 2026-12
   - label: AML screening
     value: €0.45 to €0.04 per check
     kind: official
     source: 2
-    verified: '2026-12'
+    verified: 2026-12
   - label: AML monitoring
     value: €0.32 to €0.04 per user per month
     kind: official
     source: 2
-    verified: '2026-12'
+    verified: 2026-12
   - label: Proof of address
     value: €0.60 to €0.30 per verification
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: 2026-12
   - label: Video identification
     value: €0.90 to €0.15 per minute
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: 2026-12
   - label: Biometric authentication
     value: €0.20 to €0.10 per check
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: 2026-12
   - label: Age verification
     value: From €0.01
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: 2026-11
   - label: Know Your Business
-    value: From €600
+    value: From €600 per month
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: 2026-12
   - label: Lost and stolen document check
     value: €0.32 to €0.22 per check
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: 2026-12
   index:
     product: Identity verification
     price: [Identity verification, AML screening]
@@ -175,9 +175,9 @@ facts:
   source: 8
   evidence: vendor
 - label: Certifications
-  value: ISO/IEC 27001:2022, eIDAS identity proofing, KJM age verification, IEEE 2089.1 age estimation (vendor-stated); NIST FATE age estimation listing (ondato-001)
+  value: eIDAS identity proofing (QSCert register), KJM list, ACCS 1:2025 and IEEE 2089.1 confirmed; ISO/IEC 27001:2022 vendor-stated; NIST FATE age estimation listing (ondato-001)
   source: 8
-  evidence: vendor
+  evidence: independent
 pros:
 - Published per-verification prices from €0.50 and a price for each add-on, charged only for completed verifications
 - 10,000+ document types from 192 countries, with NFC and video identification
@@ -185,7 +185,7 @@ pros:
 cons:
 - No liveness lab letter in Ondato's own name; its liveness comes from an unnamed third party
 - The price range does not say which volume gets which price, and plan fees or minimums are not published
-- Certificates such as ISO/IEC 27001 and eIDAS are shown without a certifier or certificate number
+- Its ISO/IEC 27001 certificate is named without a certifier or number, so we could not confirm it
 alternatives:
 - slug: idenfy
   name: iDenfy
@@ -483,6 +483,41 @@ capabilities:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages checked on 16 Dec 2026
     checked: '2026-12-16'
+  transaction_monitoring:
+    status: 'partial'
+    note: through partner providers, not its own engine
+    source: 28
+    checked: '2026-12'
+  device_intelligence:
+    status: 'add_on'
+    note: network and device fingerprinting as a paid extra
+    source: 2
+    checked: '2026-12'
+  face_search:
+    status: 'add_on'
+    note: stoplist of known faces as a paid extra
+    source: 2
+    checked: '2026-12'
+  doc_reuse:
+    status: 'yes'
+    note: duplicate check included
+    source: 2
+    checked: '2026-12'
+  proof_of_address:
+    status: 'add_on'
+    note: €0.60 to €0.30 per verification
+    source: 2
+    checked: '2026-12'
+  batch_screening:
+    status: 'yes'
+    note: customer lists can be uploaded and screened
+    source: 27
+    checked: '2026-12'
+  manual_review:
+    status: 'yes'
+    note: KYC specialists review cases with inconsistencies, included in every account
+    source: 2
+    checked: '2026-12'
 certifications:
 - name: ISO/IEC 27001:2022
   program: iso27001
@@ -496,28 +531,30 @@ certifications:
   source: 18
 - name: KJM age verification
   program: other
-  what: German youth media protection approval
-  status: vendor_stated
-  source: 8
+  what: Age verification, on the German regulator's public list (listed March and May 2022)
+  status: confirmed
+  source: 26
 - name: IEEE 2089.1
   program: other
-  what: 'IEEE 2089.1-2024 Standard for Online Age Verification, category Age Estimation, two active certificates valid until 11 Feb 2028 and 8 Apr 2028 (ACCS public registry, checked 10 Dec 2026)'
+  what: IEEE 2089.1-2024 Standard for Online Age Verification, category Age Estimation, two active certificates valid until 11 Feb 2028 and 8 Apr 2028 (ACCS public registry, checked 10 Dec 2026)
   status: confirmed
   source: 21
 - name: ACCS 1:2025 age assurance
   program: accs
-  what: 'ACCS 1:2025 Technical Requirements for Age Assurance Systems, category Age Assurance, active, valid until 9 Sep 2029 (ACCS public registry, checked 10 Dec 2026)'
+  what: ACCS 1:2025 Technical Requirements for Age Assurance Systems, category Age Assurance, active, valid until 9 Sep 2029 (ACCS public registry, checked 10 Dec 2026)
   status: confirmed
   source: 21
 - name: ISO/IEC 30107-3 Level 1 and 2 (supplier's letters)
   program: pad_other
-  level: [1, 2]
+  level:
+  - 1
+  - 2
   what: Liveness of an unnamed third-party supplier; no iBeta entry for Ondato
   status: vendor_stated
   source: 8
 - name: NIST FATE age estimation (NISTIR 8525)
   program: other
-  what: 'Age estimation benchmark listing, algorithm ondato-001 (submitted 7 Mar 2025)'
+  what: Age estimation benchmark listing, algorithm ondato-001 (submitted 7 Mar 2025)
   status: confirmed
   source: 15
 user_ratings: []
@@ -562,7 +599,7 @@ sources:
 - title: Identity verification pricing
   publisher: Ondato
   url: https://ondato.com/identity-verification-pricing/
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: General questions (FAQ)
   publisher: Ondato
   url: https://ondato.com/faq/
@@ -655,6 +692,18 @@ sources:
   publisher: Ondato
   url: https://ondato.com/know-your-business-pricing/
   accessed: '2026-12'
+- title: "Systems rated positively for closed user groups and age verification"
+  publisher: "KJM (Kommission für Jugendmedienschutz)"
+  url: https://www.kjm-online.de/themen/technischer-jugendmedienschutz/
+  accessed: '2026-12'
+- title: "AML software"
+  publisher: "Ondato"
+  url: https://ondato.com/aml-software/
+  accessed: '2026-12'
+- title: Transaction monitoring
+  publisher: Ondato
+  url: https://ondato.com/transaction-monitoring-solutions/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -663,6 +712,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "KJM list read in full in the browser on 16 Dec 2026 (17 pages)."
 - 'link.type set to none: no commercial relationship with Ondato is recorded.'
 - 'iBeta: the full list on iBeta''s page has no Ondato entry (checked 25 Nov 2026). Ondato''s security page shows "iBeta ISO 30107-3 Level-1 and Level-2 certifications" for third-party facial technology it does not name; per the IDV 1.0 rule a letter held by a supplier stays vendor-stated, so liveness has no lab letter.'
 - 'Ondato''s supplier wording ("NIST Level 1 & 2 PAD testing", "$100,000 Spoof Bounty Program") resembles FaceTec''s, but Ondato does not name it, so no supplier is stated.'
