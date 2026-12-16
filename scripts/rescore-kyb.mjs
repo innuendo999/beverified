@@ -9,7 +9,7 @@ import { grade } from "./rescore.mjs";
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const args = process.argv.slice(2);
 const batchPath = args.includes("--batch") ? args[args.indexOf("--batch") + 1] : null;
-const TODAY = "2026-12-14";
+const TODAY = "2026-12-16";
 const INCIDENTS = yaml.load(fs.readFileSync(path.join(root, "src/_data/incidents.yml"), "utf8")).items || [];
 
 const clamp = (x) => Math.max(1, Math.min(5, x));
@@ -26,8 +26,8 @@ const sum = (list) => {
 // Not generally available on the check date (rule 2), with the reason shown in the report.
 // Left out by owner decision, 13 Dec 2026 (docs/scoring-kyb.md section 12).
 const NOT_GA = {
-  veriff: "KYB still in early access (veriff.com/kyb-signup, 13 Dec 2026); owner: out",
-  vespia: "KYB now sold as Veriff KYB, still in early access; owner: out",
+  veriff: "KYB sign-up still a Limited Access Program (veriff.com/kyb-signup, 16 Dec 2026), although the Enterprise plan table says Available; owner: out",
+  vespia: "merged into Veriff OÜ on 10 Jun 2026, no longer sold; owner: out",
   kychub: "registry verification only as an Enterprise add-on, rule 2; owner: out",
   enigma: "returns officers from state filings, not beneficial owners, rule 3; owner: out",
   kycaid: "owners declared by the applicant, no registry-based UBO identification found, rule 3; owner: out (14 Dec 2026)",
@@ -179,10 +179,12 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".yml"))) {
   const [ok, reason] = eligible(d);
   rows.push({ file: path.join(dir, f), text: fs.readFileSync(path.join(dir, f), "utf8"), slug, name: d.name, ok, reason, batched: !!over || !!cap(d, "kyb_markets"), ...(ok ? score(d) : {}) });
 }
-// Ties: unrounded score (to 3 decimals, so float noise cannot decide), then the ownership criterion.
+// Ties: unrounded score (to 3 decimals, so float noise cannot decide), then the ownership criterion, then the old order in rankings.yml.
 const r3 = (x) => Math.round(x * 1000);
+const oldOrder = (yaml.load(fs.readFileSync(path.join(root, "src/_data/rankings.yml"), "utf8")).kyb?.providers || []).map((r) => r.slug);
+const oldPos = (r) => { const i = oldOrder.indexOf(r.slug); return i < 0 ? 999 : i; };
 const ranked = rows.filter((r) => r.ok).sort((a, b) => r3(b.unrounded) - r3(a.unrounded)
-  || b.breakdown[1].score - a.breakdown[1].score);
+  || b.breakdown[1].score - a.breakdown[1].score || oldPos(a) - oldPos(b));
 const out = ranked.map((r, i) => [i + 1, r.slug, r.score, r.unrounded.toFixed(3), r.batched ? "data pass" : "old keys only", ...r.breakdown.map((b) => b.score)].join(","));
 const head = ["rank", "slug", "kyb_score", "unrounded", "data", ...RUBRIC.map(([k]) => k)].join(",");
 fs.mkdirSync(path.join(root, "reports"), { recursive: true });

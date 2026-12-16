@@ -2,17 +2,17 @@
 title: "Merchant Onboarding for PSPs: KYB, MATCH and Website Checks"
 seoTitle: "Merchant Onboarding for PSPs: KYB and MATCH Checks | BeVerified"
 seoDescription: "What card schemes and AML rules ask a PSP to check before a merchant goes live, and which KYB vendors document website, MCC and MATCH checks."
-lede: "A PSP onboarding a merchant has to verify the business and its owners, check Mastercard MATCH and Visa VMSS, confirm the merchant category code and review the website. Standard KYB covers the first part, and none of the providers in our KYB ranking documents a MATCH or VMSS check."
+lede: "A PSP onboarding a merchant has to verify the business and its owners, check Mastercard MATCH and Visa VMSS, confirm the merchant category code and review the website. Standard KYB covers the first part, and we found no MATCH or VMSS check at the providers in our KYB top 10 that we checked for one."
 section: guide
 cover_label: "Onboarding merchants"
 cover_motif: columns
-updated: 2026-11-23
+updated: 2026-12-16
 author: andrii-klymenko
 takeaways:
   - "Mastercard acquirers must use MATCH Pro, and Visa's payment facilitator guide says payment facilitators must query VMSS for each prospective seller."
   - "Mastercard tells acquirers to check that a merchant's category code matches what it sells and to review merchant websites periodically after onboarding."
   - "Visa's acquirer monitoring program (VAMP) measures fraud and disputes per acquirer from June 2025, and the excessive merchant threshold dropped to 150 basis points in the US, EU, Canada and Asia Pacific on 1 April 2026."
-  - "Among the providers in our KYB ranking, Persona is the only one whose own documentation describes both a website check and MCC classification, as of 23 November 2026."
+  - "In our KYB top 10, only Persona and Middesk describe both a website check and MCC classification in their own documentation, as of 16 December 2026."
 topics: [Merchant Onboarding, Business Verification, Payments, Card Schemes]
 provider_slugs: [persona, idenfy, enigma, signicat, gbg, trulioo]
 ranking_keys: [kyb, aml]
@@ -76,7 +76,7 @@ sources:
 {%- set kyb = [] -%}
 {%- for e in rankings.kyb.providers -%}{%- if e.slug and allProviders[e.slug] -%}{%- set _x = kyb.push({ slug: e.slug, p: allProviders[e.slug] }) -%}{%- endif -%}{%- endfor -%}
 {%- set kybSorted = kyb | sort(false, false, "p.name") -%}
-{%- set stLabel = { "yes": "Yes", "add_on": "Add-on or partner", "no": "No", "not_disclosed": "Not found" } -%}
+{%- set stLabel = { "yes": "Yes", "add_on": "Add-on or partner", "no": "No", "not_disclosed": "Not found", "partial": "Partly" } -%}
 {%- set matchList = [] -%}{%- set webList = [] -%}
 {%- for r in kyb -%}{%- set c = r.p.capabilities or {} -%}
 {%- if c.kyb_match_vmss and c.kyb_match_vmss.status in ["yes", "add_on"] -%}{%- set _m = matchList.push(r.slug) -%}{%- endif -%}
@@ -124,10 +124,10 @@ Visa's payment facilitator guide already said the acquirer is responsible for th
 
 ## What ranked KYB providers document for PSPs
 
-We checked the public documentation of the {{ kyb | length }} providers in our KYB ranking on 23 November 2026, looking for the checks above that go beyond standard KYB. Everything in the table is vendor-stated. "Not found" means we found nothing in public documentation, not that the feature does not exist. Providers are listed A to Z, because this is not a ranking.
+We first checked public documentation for the checks above that go beyond standard KYB on 23 November 2026. The table shows the {{ kyb | length }} providers at the top of our KYB ranking, with website and industry entries updated on 16 December 2026. Everything in the table is vendor-stated. "Not found" means we found nothing in public documentation, not that the feature does not exist. Providers are listed A to Z, because this is not a ranking.
 
 <table>
-<caption>Merchant onboarding checks documented by the {{ kyb | length }} providers in our KYB ranking, checked 23 November 2026</caption>
+<caption>Merchant onboarding checks documented by the top {{ kyb | length }} providers in our KYB ranking, updated 16 December 2026</caption>
 <thead><tr><th scope="col">Provider</th><th scope="col">Company registries</th><th scope="col">Website check</th><th scope="col">Industry or MCC classification</th><th scope="col">MATCH or VMSS</th></tr></thead>
 <tbody>
 {%- for r in kybSorted %}{%- set c = r.p.capabilities or {} %}
@@ -139,9 +139,9 @@ We checked the public documentation of the {{ kyb | length }} providers in our K
 </tbody>
 </table>
 
-{% if matchList.length == 0 %}None of the {{ kyb | length }} providers documents a MATCH or VMSS check.{% else %}{{ matchList.length }} of the {{ kyb | length }} providers document a MATCH or VMSS check.{% endif %} That fits how the schemes describe the lists: Mastercard describes MATCH Pro as a system for its acquirers and their authorised users, and Visa's VMSS is a tool for Visa acquirers. In practice the search usually stays with the acquirer, the payment facilitator or a specialist merchant-risk vendor.
+{% if matchList.length == 0 %}We found no MATCH or VMSS check at any of the providers we checked for one; the rest are marked "Not checked".{% else %}{{ matchList.length }} of the {{ kyb | length }} providers document a MATCH or VMSS check.{% endif %} That fits how the schemes describe the lists: Mastercard describes MATCH Pro as a system for its acquirers and their authorised users, and Visa's VMSS is a tool for Visa acquirers. In practice the search usually stays with the acquirer, the payment facilitator or a specialist merchant-risk vendor.
 
-{{ webList.length }} of the {{ kyb | length }} document some form of website check. [Persona](/providers/persona/) describes a website verification with 14 checks and a separate report that classifies a business by NAICS or MCC from its website. [iDenfy](/providers/idenfy/) has a website audit in its KYB product and lets clients block activity codes at onboarding, though it does not name MCC. [Signicat](/providers/signicat/) adds website and digital footprint analysis through its partner TrueBiz. [Enigma](/providers/enigma/), which covers US businesses only, flags high-risk activity from keywords in names and website addresses but says it does not read site content; it is also the only one in the list selling US card revenue data (processing volume, ticket size) for underwriting.
+{{ webList.length }} of the {{ kyb | length }} document some form of website check. [Persona](/providers/persona/) describes a website verification with 14 checks and a separate report that classifies a business by NAICS or MCC from its website. [Middesk](/providers/middesk/) reviews the merchant's website and returns NAICS, SIC and MCC codes. [AiPrise](/providers/aiprise/) has a Website Agent that returns approve, review or reject, and [Signzy](/providers/signzy/) lists business website verification in its KYB suite. [iDenfy](/providers/idenfy/) has a website audit in its KYB product and lets clients block activity codes at onboarding, though it does not name MCC. Outside the top 10, [Signicat](/providers/signicat/) adds website and digital footprint analysis through its partner TrueBiz. [Enigma](/providers/enigma/), which covers US businesses only, flags high-risk activity from keywords in names and website addresses but says it does not read site content; it also sells US card revenue data (processing volume, ticket size) for underwriting.
 
 The rest document standard KYB: company registries, beneficial owners, screening and monitoring. [GBG](/providers/gbg/) and [Trulioo](/providers/trulioo/) both market that to payment companies. If your KYB vendor is one of them, plan for the terminated-list search, the MCC check and website monitoring to come from somewhere else.
 

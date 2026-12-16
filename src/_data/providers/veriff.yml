@@ -29,18 +29,18 @@ link:
   type: null
   legacy_rel: nofollow sponsored
 last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Veriff is an identity verification provider for teams that want automated decisions backed by human review, with iBeta Level 2 liveness and a UK DIATF-certified service. Self-serve plans start at $0.80 per verification with a $49 monthly minimum. In November 2025 ID images of 8,583 Total Wireless customers were taken from Veriff''s systems; Veriff says a phished login of a customer employee was used.'
 what_is:
 - 'Veriff checks a person from a photo of a government ID and a selfie. On the Essential plan the decision is fully automated; Plus adds review by Veriff''s verification specialists, and Premium uses hybrid review with the most settings. Teams work in Veriff Station, a web dashboard where each session shows the decision, the reason for a decline and the data read from the document. In our trial account in November 2026 you could choose which documents to accept country by country, block faces you suspect of fraud with FaceBlock, and the prices matched the published ones.'
 - 'Veriff is an identity-verification company based in Tallinn, Estonia. Veriff OÜ was entered in the Estonian business register on 20 October 2015. Kaarel Kotkas founded the company and is its CEO; Veriff also names Janer Gorohhov as a co-founder. Veriff acquired device-intelligence company BrowserID in January 2019, opened a New York office in November 2019, and raised a $100 million Series C at a reported $1.5 billion valuation in early 2022.'
-- 'Veriff says it supports 12,500+ government-issued ID documents from 230+ countries and territories and serves 3,000+ businesses. In February 2026 it announced the acquisition of Estonian KYB provider Vespia, and it now offers business verification through a limited access program.'
+- 'Veriff says it supports 12,500+ government-issued ID documents from 230+ countries and territories and serves 3,000+ businesses. In February 2026 it announced the acquisition of Estonian KYB provider Vespia, which merged into Veriff OÜ in June. Veriff now lists Business Verification on its Enterprise plan, while its KYB sign-up page still describes a limited access program.'
 features:
 - Document verification and biometric face match; Veriff lists 12,500+ supported ID documents.
 - Passive liveness detection with deepfake and injected-media detection, tested by iBeta to ISO/IEC 30107-3 Level 1 and Level 2.
 - AML screening (PEP, sanctions and adverse media), database verification, and proof-of-address checks.
 - Age validation, plus selfie-based age estimation without an ID document.
-- Business verification (KYB) from 300+ jurisdictions, offered through a limited access program after the Vespia acquisition.
+- Business Verification (KYB) with registry data from 300+ jurisdictions, showing directors, shareholders and beneficial owners where the source provides them.
 - Fraud tools that cross-link risky identities, documents and devices, building on its 2019 BrowserID acquisition.
 - Hosted verification page, SDKs and webhooks.
 pricing:
@@ -261,7 +261,7 @@ faq:
 - q: Who founded Veriff?
   a: Kaarel Kotkas founded Veriff in 2015 and is its CEO; Veriff also names Janer Gorohhov as a co-founder. Veriff OÜ was registered in Estonia in October 2015, with its legal address in Tallinn.
 - q: Does Veriff offer KYB?
-  a: Yes. Veriff announced the acquisition of KYB provider Vespia in February 2026. Its business verification product draws on register data from 300+ jurisdictions and is offered through a limited access program.
+  a: Yes. Business Verification draws on registry data from 300+ jurisdictions and shows directors, shareholders and beneficial owners where the source provides them. Veriff lists it as available on the Enterprise plan, but its KYB sign-up page still describes a limited access program, so confirm access before you plan around it. Price is on request.
 - q: "What are the best alternatives to Veriff?"
   a: "The best Veriff alternatives depend on the gap you need to fill. Sumsub adds KYB with UBO checks and case management on one platform, iDenfy lets you pay only for approved checks, and ComplyCube includes sanctions and PEP screening on its cheapest plan. Persona suits teams that build their own flows, Incode adds live agent video calls, and Onfido suits enterprises that want Entrust's developer SDKs."
 segments: []
@@ -325,25 +325,33 @@ capabilities:
     note: no age token found
   kyb_registry:
     status: 'yes'
-    note: over 300 jurisdictions, limited access
-    source: 11
+    note: over 300 jurisdictions; listed on Enterprise, sign-up still a limited access program
+    source: 1
+    checked: '2026-12-16'
   kyb_ubo:
-    status: not_disclosed
-    note: no UBO feature named
+    status: 'yes'
+    note: owners from registries where available, otherwise declared by the business
+    source: 53
+    checked: '2026-12-16'
   kyb_entity_screening:
-    status: add_on
-    note: separate AML Screening product
-    source: 11
+    status: 'add_on'
+    note: companies and people screened in the KYB case; AML Screening is a separate product
+    source: 54
+    checked: '2026-12-16'
   kyb_monitoring:
-    status: not_disclosed
-    note: nothing found on KYB pages
+    status: 'not_disclosed'
+    note: no registry change alerts described, only advice to re-check on a schedule
+    checked: '2026-12-16'
   kyb_documents:
-    status: not_disclosed
-    note: nothing found on KYB pages
+    status: 'partial'
+    note: the business uploads documents; reading them is not described
+    source: 53
+    checked: '2026-12-16'
   kyb_pricing:
     status: 'no'
-    note: quote only, limited access program
-    source: 13
+    note: quoted on request
+    source: 1
+    checked: '2026-12-16'
   liveness:
     status: 'yes'
     note: passive liveness, iBeta Level 1 and 2
@@ -567,21 +575,24 @@ capabilities:
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
     checked: '2026-12-11'
   kyb_control_persons:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: directors shown where the source provides them
+    source: 54
+    checked: '2026-12-16'
   kyb_bo_register:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: beneficial ownership data from registries where available
+    source: 53
+    checked: '2026-12-16'
   kyb_discrepancy:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
     checked: '2026-12-11'
   kyb_ubo_kyc:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'add_on'
+    note: directors and owners verified with Veriff identity verification, a separate product
+    source: 54
+    checked: '2026-12-16'
   kyb_ownership_sanctions:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
@@ -595,9 +606,10 @@ capabilities:
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
     checked: '2026-12-11'
   kyb_applicant_flow:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: the business adds data, owners and documents in its own onboarding flow
+    source: 53
+    checked: '2026-12-16'
 integration:
   checked: '2026-11'
   docs_public:
@@ -963,6 +975,14 @@ sources:
   publisher: Veriff
   url: https://devdocs.veriff.com/apidocs/v1sessionsid-3
   accessed: '2026-12'
+- title: How to verify a business is legitimate
+  publisher: Veriff
+  url: https://www.veriff.com/identity-verification/how-to-verify-a-business
+  accessed: '2026-12'
+- title: The honest truth about KYB
+  publisher: Veriff
+  url: https://www.veriff.com/identity-verification/kyb-business-verification-explained
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -976,7 +996,7 @@ verification_notes:
 - 'Pricing page re-checked 2026-10-22: the add-on block still shows "Total: $0.09 per verification" and the calculator shows $660.00 for 600 Essential verifications; neither reconciles with the listed per-unit prices. We show only the per-unit figures.'
 - 'Veriff pricing, KYB and sign-up pages show a "not available in your location" banner from our fetch location; prices are as displayed.'
 - 'ISO/IEC 27001, SOC 2 Type II and Cyber Essentials remain vendor-stated: the security page names no certification body or dates, and trust.veriff.com did not render its content.'
-- 'KYB is still a limited access program (sign-up page says the full KYB service is "launching mid-2026"); general availability not confirmed as of 2026-10-22.'
+- 'KYB status on 16 Dec 2026: veriff.com/pricing lists Business Verification as Available on Enterprise; veriff.com/kyb-signup still says Limited Access Program; no KYB page in devdocs llms.txt. Only KYB facts were re-checked that day, last_verified unchanged.'
 - 'FIDO register entries list an expiry (DocAuth 1 Oct 2029, Face Verification 13 Nov 2029) but no issue date. DocAuth covers the Full Auto IDV product only, not hybrid review. The direct DocAuth products page did not load; both entries were read on the Face Verification products page.'
 - 'Homepage also lists CCPA/CPRA and GDPR compliance; these are compliance statements, not certificates, and are not listed.'
 - 'Certification re-check 2026-11-20: FIDO certified products page lists Veriff Face Verification Level 2 (expires 13 Nov 2029) and DocAuth (expires 1 Oct 2029), both tested by Ingenium; UK DVS entry matches the register (14 Jan 2026 to 14 Jan 2029).'

@@ -92,3 +92,43 @@ Added (key: status, source):
 Not disclosed: pep_tiers (API shows a PEP match flag only), batch_screening. Trust centre (trust.seon.io) not re-read. nfc not added: IDV page not re-opened this pass.
 
 Rescore: 4.5 -> 4.6 (scored weight 100%). Score flag: none.
+
+## Follow-up 2026-12-16 (edits sent by SEON, full re-check)
+
+Trigger: email from Dan Ring (SEON), 15 Dec 2026, with tracked edits by Sherri Johnson. SEON's product pages, documentation, Trust Center and status page, the QSCert register, the iBeta letter, the KJM database, AWS Marketplace and G2 were opened in Chrome on 16 Dec 2026.
+
+### Changed
+
+- iBeta ISO/IEC 30107-3 PAD Level 1: none -> confirmed (letter of 4 Nov 2026, SEON Face Live v0.0.1, 1,800 attacks, APCER 0%).
+- ETSI TS 119 461: none -> confirmed (QSCert register, SEON Technologies Kft., valid; standard number named by SEON).
+- KJM approval and PCI DSS SAQ A-EP added as vendor-stated. SEON is not in the KJM database.
+- ISO/IEC 27001, 27017 and SOC 2 Type 2: A-LIGN and dates now named by SEON; files behind a request, so still vendor-stated.
+- eID no -> yes (60+ schemes, 35+ countries as stated; EUDI Wallet and Singpass only in sandbox).
+- Coverage added: 200+ countries, 10,000+ document types.
+- Found where the 11 Dec pass said "not found": re-verification, source of funds, retention controls, subprocessors, database first with a document fallback.
+- Database markets: BR -> BR, GB, DE, CA.
+- Scam detection partial -> yes, payment interventions partial -> yes, alert prioritisation partial -> yes (behavioural biometrics page, session monitoring docs, transaction monitoring page; not read in the 14 Dec fraud pass).
+- AML: daily list updates, four core lists, PEP and RCA, transliteration, calibration guide, alert reporting, payment screening, batch upload, on-change monitoring.
+- Premium price: "not published" -> no price on seon.io, $2,999 a month on SEON's AWS Marketplace listing (private offer only).
+- G2 4.6 from 394 -> 397 reviews.
+
+### Not taken from the vendor's edits
+
+- "expensive", "sophisticated" and "proprietary": promotional wording. The signal count is attributed to SEON.
+- Less weight on the Starter plan: it is the only price on seon.io.
+- ComplyAdvantage "without robust" signals: no source.
+
+### Dry runs (nothing written to category_scores, score or rankings.yml)
+
+v3.1 4.6 -> 4.8; Fraud 3.8 -> 4.3 (#1); iGaming 2.8 -> 3.7 (#2); AML 4.8 (#1); AML for Banks 4.6 (#1); eKYC 4.0 (#5); IDV 3.9 (#9); Liveness 3.2 (#11); Crypto KYC 3.1 (#6); Singapore 2.6 (#4); Know Your Agent 2.2 (#5).
+
+### Score flag
+
+- AML #1 (4.8 against 4.7) rests on one line of an FAQ that is partly out of date (daily list updates). Without it SEON scores about 4.6, below ComplyAdvantage.
+- SEON would raise the calibration tops of AML for Banks 1.1, so the other nine scores move down by up to 0.1.
+- Before SEON takes a first place, the same keys need the same depth of check for the next providers in that ranking (Sardine and Hawk AI; ComplyAdvantage and Sumsub).
+- Country, EU and KYC rankings sort by the v3.1 score, which for SEON is an AML-family score, not an identity one.
+
+### Ranking pages in the same PR
+
+Scores and order unchanged. Corrected facts: Fraud Prevention card (scam detection con removed), iGaming card (two cons replaced), Fraud Prevention FAQ and payment section (SEON added to the providers that describe scam detection and graduated responses).

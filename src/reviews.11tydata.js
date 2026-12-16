@@ -221,7 +221,10 @@ export default {
       const graph = [
         {
           "@type": "WebPage", "@id": `${url}#webpage`, url, name: p.seo?.h1 || p.name,
-          about: { "@id": `${url}#software` },
+          about: p.part_of
+            // Not sold any more: the page is about the former company, not about an app
+            ? { "@type": "Organization", name: p.name, parentOrganization: { "@type": "Organization", name: d.providers[p.part_of.slug].name, url: d.providers[p.part_of.slug].link?.url }, ...(p.entity?.same_as?.length ? { sameAs: p.entity.same_as } : {}) }
+            : { "@id": `${url}#software` },
           ...(p.updated || p.last_verified ? { dateModified: [p.updated, p.last_verified].filter(Boolean).sort().pop() } : {}),
         },
         {
@@ -256,6 +259,7 @@ export default {
           } : {}),
         },
       ];
+      if (p.part_of) graph.splice(graph.findIndex((x) => x["@type"] === "SoftwareApplication"), 1);
       if (p.faq?.length) {
         graph.push({
           "@type": "FAQPage",

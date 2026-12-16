@@ -1,0 +1,961 @@
+{
+ "sumsub": {
+  "sources": [
+   {
+    "title": "User verification webhooks",
+    "publisher": "Sumsub",
+    "url": "https://docs.sumsub.com/docs/user-verification-webhooks",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Full KYB regulations",
+    "publisher": "Sumsub",
+    "url": "https://docs.sumsub.com/docs/full-kyb-regulations",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_webhooks": {
+    "status": "yes",
+    "note": "review, on-hold and beneficiary events sent by webhook for company applicants",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_registry_docs": {
+    "status": "yes",
+    "note": "uploads printouts or corporate documents extracted from the state corporate registry, if available",
+    "source": "@2",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "shufti-pro": {
+  "sources": [
+   {
+    "title": "UBO verification",
+    "publisher": "Shufti",
+    "url": "https://shuftipro.com/ubo-verification/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "User risk assessment",
+    "publisher": "Shufti",
+    "url": "https://shuftipro.com/user-risk-assessment/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_ownership_monitoring": {
+    "status": "yes",
+    "note": "ownership and risk changes flagged for review in the company case",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "audit_trail": {
+    "status": "yes",
+    "note": "source evidence, ownership logic and decision history kept per company and exported",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "risk_scoring": {
+    "status": "partial",
+    "note": "risk score per user; a score for the business is not described",
+    "source": "@2",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "idenfy": {
+  "sources": [
+   {
+    "title": "KYB API coverage by country",
+    "publisher": "iDenfy",
+    "url": "https://documentation.idenfy.com/kyb/coverage",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYB service",
+    "publisher": "iDenfy",
+    "url": "https://idenfy.com/kyb-v2/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "registry reports return company officials, where the registry publishes them",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_applicant_flow": {
+    "status": "yes",
+    "note": "onboarding forms and no-code magic links sent to the company representative",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "kyb_industry_class": {
+    "status": "partial",
+    "note": "SIC code as the registry returns it; no classification of its own",
+    "checked": "2026-12-16",
+    "merge": true
+   }
+  }
+ },
+ "didit": {
+  "sources": [
+   {
+    "title": "KYB Documents API",
+    "publisher": "Didit",
+    "url": "https://docs.didit.me/business-verification/documents",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Company data",
+    "publisher": "Didit",
+    "url": "https://docs.didit.me/business-verification/company-data",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_documents": {
+    "status": "yes",
+    "note": "corporate documents read and cross-checked with the registry, $0.20 per step",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_industry_class": {
+    "status": "partial",
+    "note": "SIC or NACE codes as the registry returns them; no classification of its own",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_registry": {
+    "merge": true,
+    "note": "EU, UK, US by state and major Latin American registries"
+   },
+   "published_pricing": {
+    "merge": true,
+    "note": "list price per module; KYB per country and tier"
+   }
+  }
+ },
+ "zyphe": {
+  "sources": [
+   {
+    "title": "Country coverage",
+    "publisher": "Zyphe",
+    "url": "https://docs.zyphe.com/docs/guides/kyb/country-coverage",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Reviewing KYB cases",
+    "publisher": "Zyphe",
+    "url": "https://docs.zyphe.com/docs/guides/kyb/reviewing-cases",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Set up a KYB flow",
+    "publisher": "Zyphe",
+    "url": "https://docs.zyphe.com/docs/guides/kyb/set-up-a-kyb-flow",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_bo_register": {
+    "status": "yes",
+    "note": "owners reported by beneficial ownership registers, marked per country",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "risk_scoring": {
+    "status": "yes",
+    "note": "risk rating from the company score, screening and each person",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "audit_trail": {
+    "status": "yes",
+    "note": "case timeline with an audit log, exported in CSV or JSON",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "kyb_applicant_flow": {
+    "status": "yes",
+    "note": "hosted KYB flow set up without code",
+    "source": "@3",
+    "checked": "2026-12-16"
+   },
+   "kyb_industry_class": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "persona": {
+  "sources": [
+   {
+    "title": "Intelligent UBO verification",
+    "publisher": "Persona",
+    "url": "https://withpersona.com/blog/making-kyb-feel-like-kyc-with-intelligent-ubo-verification/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Know Your Business",
+    "publisher": "Persona",
+    "url": "https://withpersona.com/solutions/know-your-business/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_ubo_layers": {
+    "status": "yes",
+    "note": "ownership tree in the case view with the source of each node",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_registry_docs": {
+    "status": "yes",
+    "note": "corporate document retrieval listed among the KYB products",
+    "source": "@2",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "middesk": {
+  "sources": [
+   {
+    "title": "Assess business risk",
+    "publisher": "Middesk",
+    "url": "https://docs.middesk.com/business-risk",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "risk_scoring": {
+    "status": "add_on",
+    "note": "scored risk assessment of the business, ordered as a separate product",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "audit_trail": {
+    "status": "not_disclosed",
+    "note": "a Timeline API lists changes; export of a case is not described",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "smartsearch": {
+  "sources": [
+   {
+    "title": "Companies House data",
+    "publisher": "SmartSearch",
+    "url": "https://www.smartsearch.com/resources/glossary/companies-house-data",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Know Your Business checks",
+    "publisher": "SmartSearch",
+    "url": "https://www.smartsearch.com/solutions/know-your-business-checks",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "directors and other officers from Companies House",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "kyb_registry_docs": {
+    "status": "yes",
+    "note": "Companies House filings available to download",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_industry_class": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "trulioo": {
+  "sources": [
+   {
+    "title": "Business Risk Horizon",
+    "publisher": "Trulioo",
+    "url": "https://www.trulioo.com/company/newsroom/press-releases/explainable-business-risk-scoring",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Business and UBO verification",
+    "publisher": "Trulioo",
+    "url": "https://www.trulioo.com/products/kyb-business-verification",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "risk_scoring": {
+    "status": "yes",
+    "note": "Business Risk Horizon, launched in October 2026, scores a business and explains the score",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_ownership_sanctions": {
+    "status": "partial",
+    "note": "flags sanctioned owners through corporate structures; adding up sanctioned stakes is not described",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "audit_trail": {
+    "status": "partial",
+    "note": "audit trails named; export of a case is not described",
+    "source": "@2",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "complycube": {
+  "sources": [
+   {
+    "title": "Documentation index",
+    "publisher": "ComplyCube",
+    "url": "https://docs.complycube.com/documentation/llms.txt",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_applicant_flow": {
+    "status": "yes",
+    "note": "KYB onboarding workflows with customer questionnaires",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_industry_class": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "signzy": {
+  "sources": [
+   {
+    "title": "Business database check",
+    "publisher": "Signzy",
+    "url": "https://www.signzy.com/business-verification/database-check",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Secretary of State business search",
+    "publisher": "Signzy",
+    "url": "https://www.signzy.com/kyb-secretary-of-state",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "listed officers and directors in the business check",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "yes",
+    "note": "business website verification in the KYB suite",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "kyb_industry_class": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_markets": {
+    "merge": true,
+    "markets": [
+     {
+      "market": "US",
+      "source": "Secretary of State records",
+      "via": "direct"
+     }
+    ],
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "signicat": {
+  "sources": [
+   {
+    "title": "Ongoing Monitoring",
+    "publisher": "Signicat",
+    "url": "https://developer.signicat.com/docs/ongoing-monitoring/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_monitoring": {
+    "status": "add_on",
+    "note": "Ongoing Monitoring product tracks legal status, name and address of organisations",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "add_on",
+    "note": "Ongoing Monitoring product tracks owners, shareholdings and roles",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_webhooks": {
+    "status": "add_on",
+    "note": "change events sent by webhook in the Ongoing Monitoring product",
+    "source": "@1",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "gbg": {
+  "sources": [
+   {
+    "title": "KYB APIs, company checks and UBO discovery",
+    "publisher": "GBG",
+    "url": "https://www.gbg.com/en/glossary/which-kyb-apis-automate-company-checks-and-ubo-discovery-without-manual-document-chasing/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "director and UBO discovery",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "audit_trail": {
+    "status": "partial",
+    "note": "audit trail named; export of a case is not described",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "risk_scoring": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "ondato": {
+  "sources": [
+   {
+    "title": "Business verification services",
+    "publisher": "Ondato",
+    "url": "https://ondato.com/business-verification-services/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYB pricing",
+    "publisher": "Ondato",
+    "url": "https://ondato.com/know-your-business-pricing/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "company representatives and officers from the registry",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_entity_screening": {
+    "status": "yes",
+    "note": "companies and individuals screened for sanctions, PEP and adverse media",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_documents": {
+    "status": "add_on",
+    "note": "document data extraction, an additional module",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "audit_trail": {
+    "status": "partial",
+    "note": "audit trails named; export of a case is not described",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_industry_class": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "strise": {
+  "sources": [
+   {
+    "title": "Data sources",
+    "publisher": "Strise",
+    "url": "https://docs.strise.ai/data/data-sources/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Monitoring Module",
+    "publisher": "Strise",
+    "url": "https://docs.strise.ai/product-overview/monitoring-module/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Product overview",
+    "publisher": "Strise",
+    "url": "https://docs.strise.ai/product-overview/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Webhooks",
+    "publisher": "Strise",
+    "url": "https://docs.strise.ai/api/webhooks/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_markets": {
+    "status": "partial",
+    "note": "UK through Creditsafe; official registers named for Denmark and Finland, other countries through data vendors",
+    "source": "@1",
+    "checked": "2026-12-16",
+    "markets": [
+     {
+      "market": "GB",
+      "source": "Creditsafe",
+      "via": "aggregator"
+     }
+    ]
+   },
+   "kyb_coverage_list": {
+    "status": "yes",
+    "note": "data source named per data point for five countries, other countries through Sayari",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "board members, CEO, other roles and signatory rights",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_bo_register": {
+    "status": "yes",
+    "note": "beneficial owner registers in Norway, Denmark and others, PSC in the UK",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_monitoring": {
+    "status": "add_on",
+    "note": "register changes alerted in the Monitoring Module, sold separately",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "add_on",
+    "note": "changes in roles, owners and beneficial owners alerted in the Monitoring Module",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "kyb_ubo_kyc": {
+    "status": "add_on",
+    "note": "identity verification of role holders and beneficial owners in the IDV Module",
+    "source": "@3",
+    "checked": "2026-12-16"
+   },
+   "kyb_applicant_flow": {
+    "status": "add_on",
+    "note": "customer forms in the Forms Module",
+    "source": "@3",
+    "checked": "2026-12-16"
+   },
+   "kyb_webhooks": {
+    "status": "beta",
+    "note": "webhooks in beta, turned on per team",
+    "source": "@4",
+    "checked": "2026-12-16"
+   },
+   "kyb_industry_class": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "complead": {
+  "sources": [
+   {
+    "title": "KYB and UBO verification",
+    "publisher": "Complead",
+    "url": "https://complead.ai/products/kyb-ubo-verification",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_ubo_layers": {
+    "status": "yes",
+    "note": "chain followed until natural persons, no fixed depth limit",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "directorships and signing authority shown next to ownership",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_ownership_sanctions": {
+    "status": "yes",
+    "note": "sanctioned holdings added up through every layer and tested per regime, including the OFAC 50% rule",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "yes",
+    "note": "shareholding and director changes monitored and alerted",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_webhooks": {
+    "status": "yes",
+    "note": "ownership alerts sent to a webhook",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_registry_docs": {
+    "status": "yes",
+    "note": "accounts and statutory filings with the source document attached",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_industry_class": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "advance-ai": {
+  "sources": [
+   {
+    "title": "About KYB and product solution",
+    "publisher": "ADVANCE.AI",
+    "url": "https://advanguard-docs.advance.ai/docs/about-business-verification-kyb",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Webhooks",
+    "publisher": "ADVANCE.AI",
+    "url": "https://advanguard-docs.advance.ai/docs/webhooks-1",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYB profile management",
+    "publisher": "ADVANCE.AI",
+    "url": "https://advanguard-docs.advance.ai/docs/kyb-profile-management",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Case Management",
+    "publisher": "ADVANCE.AI",
+    "url": "https://advanguard-docs.advance.ai/docs/case-management",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_ubo_layers": {
+    "status": "yes",
+    "note": "ownership penetration and a company structure graph in the KYB application",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "KYC on directors and officers",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_applicant_flow": {
+    "status": "yes",
+    "note": "application form sent by link, with an optional questionnaire",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_webhooks": {
+    "status": "yes",
+    "note": "application events sent by webhook",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "risk_scoring": {
+    "status": "add_on",
+    "note": "scorecard with a risk level and score, an additional service",
+    "source": "@3",
+    "checked": "2026-12-16"
+   },
+   "audit_trail": {
+    "status": "partial",
+    "note": "activity log of case decisions; export is not described",
+    "source": "@4",
+    "checked": "2026-12-16"
+   },
+   "kyb_industry_class": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "au10tix": {
+  "sources": [
+   {
+    "title": "Business verification",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/solutions/business-verification/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "risk_scoring": {
+    "status": "yes",
+    "note": "detailed scoring next to the check results",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_industry_class": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "audit_trail": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "incode": {
+  "sources": [
+   {
+    "title": "Know Your Business",
+    "publisher": "Incode",
+    "url": "https://www.incode.com/use-cases/know-your-business/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_tin_match": {
+    "status": "yes",
+    "note": "EIN or TIN checked against IRS-registered data",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "directors checked against registry data",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "yes",
+    "note": "changes in ownership, registration and sanctions monitored after onboarding",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_industry_class": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "namescan": {
+  "sources": [
+   {
+    "title": "Know Your Business",
+    "publisher": "NameScan",
+    "url": "https://namescan.io/knowyourbusiness",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "directors listed with UBOs and shareholders",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_registry_docs": {
+    "status": "yes",
+    "note": "formation documents, special resolutions and financials from the registry",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "kyb_entity_screening": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_industry_class": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_monitoring": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_documents": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "socure": {
+  "sources": [],
+  "capabilities": {
+   "kyb_industry_class": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "fullcircl": {
+  "sources": [],
+  "capabilities": {
+   "risk_scoring": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_industry_class": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "audit_trail": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "membercheck": {
+  "sources": [],
+  "capabilities": {
+   "kyb_industry_class": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "horuscheck": {
+  "sources": [],
+  "capabilities": {
+   "kyb_entity_screening": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_industry_class": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_website_check": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_monitoring": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   },
+   "kyb_documents": {
+    "status": "not_disclosed",
+    "note": "not found on the vendor's KYB pages checked on 16 Dec 2026",
+    "checked": "2026-12-16"
+   }
+  }
+ }
+}

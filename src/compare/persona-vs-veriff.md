@@ -8,12 +8,12 @@ compare: [veriff, persona]
 cover_label: "Veriff vs Persona"
 cover_motif: pair
 published: 2026-11-16
-updated: 2026-11-16
+updated: 2026-12-16
 author: andrii-klymenko
 takeaways:
   - "Veriff publishes per-verification prices from $0.80 with monthly minimums from $49 and a 15-day free trial; Persona publishes only its Essential plan, from $250 a month on a 12-month term."
   - "Both liveness checks hold an iBeta ISO/IEC 30107-3 Level 2 letter, and both are certified under the UK digital identity trust framework."
-  - "Persona offers KYB with UBO verification and lets you choose US or EU data centres; Veriff's KYB is in a limited access program and names no UBO feature."
+  - "Persona offers KYB with UBO verification and lets you choose US or EU data centres; Veriff's KYB shows owners where registries provide them, is sold on the Enterprise plan and still has a limited access sign-up."
   - "Veriff lists 12,500+ ID documents from 230+ countries and territories; Persona lists 200+ countries and territories and gives no document count."
   - "Our tracker records a 2025 breach at Veriff that affected 8,583 Total Wireless customers; Persona's only entry is frontend code found on a public server, with no personal data reported, and it is not counted in its score."
 topics: [Veriff, Persona, Identity Verification, Comparisons]
@@ -25,7 +25,7 @@ faq:
   - q: "Which has the stronger liveness check, Veriff or Persona?"
     a: "On independent lab results they are level: both hold an iBeta ISO/IEC 30107-3 Level 2 letter. Veriff also holds FIDO certification for face verification and document authenticity. Lab tests cover presentation attacks only, so test deepfake and injection attacks in a proof of concept."
   - q: "Does Veriff offer KYB like Persona?"
-    a: "Veriff lists company registry checks in more than 300 jurisdictions, but in a limited access program with quote-only pricing, and we found no UBO feature. Persona offers KYB with registry checks in 150+ countries, UBO verification and business monitoring from its Growth plan."
+    a: "Veriff lists company registry checks in more than 300 jurisdictions, with directors, shareholders and beneficial owners where the registry provides them. It is quoted on the Enterprise plan, and its sign-up page still describes a limited access program (16 December 2026). Persona offers KYB with registry checks in 150+ countries, UBO verification and business monitoring from its Growth plan."
   - q: "Are Veriff and Persona certified in the UK?"
     a: "Yes. Both appear on the UK register of digital verification services, certified by Kantara for Right to Work and Right to Rent checks."
 sources_inline: generated   # source links are rendered in the generated comparison tables
@@ -92,7 +92,7 @@ Veriff charges a monthly minimum plus a fee per verification on each self-serve 
 
 ## What each platform covers
 
-The widest gap is outside identity checks. Persona has KYB with UBO verification and business monitoring, reusable identity for returning users, case management and a choice of US or EU data centres. Veriff's KYB sits in a limited access program, and we found no reusable ID product or data region choice. On age checks, Veriff offers the ID document and facial estimation; Persona adds email-based estimation, mobile operator and credit card checks, digital ID claims and a reusable age record.
+The widest gap is outside identity checks. Persona has KYB with UBO verification and business monitoring, reusable identity for returning users, case management and a choice of US or EU data centres. Veriff's KYB shows owners where registries provide them, but we found no ongoing registry monitoring, and its sign-up page still describes a limited access program. We also found no reusable ID product or data region choice. On age checks, Veriff offers the ID document and facial estimation; Persona adds email-based estimation, mobile operator and credit card checks, digital ID claims and a reusable age record.
 
 {% set block = "caps" %}{% include "v3/compare-block.njk" %}
 
