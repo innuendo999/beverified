@@ -340,6 +340,15 @@ const FULL = {
     facts: (q) => ({ cols: [count("Markets", igMarkets(q).length, 6), mark("Face", q?.capabilities?.face_search?.status === "yes", "Face search offered"), mark("Device", q?.capabilities?.device_intelligence?.status === "yes", "Device linking offered")],
       top: igamingTop3(q).cols.map(fact) }),
   },
+  crypto: {
+    lede: "A dot means the vendor names the data behind its wallet screening, has its own Travel Rule product, or detects VPN, proxy or Tor use.",
+    facts: (q) => {
+      const c = q?.capabilities || {}, src = c.wallet_screening?.status === "yes" && c.wallet_screening.data_source;
+      const data = src && src !== "not_named" ? src.replace(/ \(.*\)$/, "") : "";
+      return { cols: [mark("Wallet data", data, "Source named", "Source not named"), mark("Travel Rule", c.travel_rule?.status === "yes", "Own product", "None found"), mark("VPN", c.vpn_detection?.status === "yes", "Detected", "Not found")],
+        top: [{ label: "Wallet screening data", value: src === "own (government sanctioned-address lists)" ? "Government sanctions lists only" : data || "Source not named" }, { label: "Travel Rule", value: c.travel_rule?.status === "yes" ? "Own product" : "None found" }] };
+    },
+  },
   "aml-banks": {
     lede: "A dot means the vendor names the core banking systems it connects to, says where it files suspicious activity reports (SARs), or offers on-premises deployment.",
     facts: (q, ev) => {
