@@ -1,147 +1,261 @@
 ---
 title: "Biggest Identity Theft Cases of the Last Decade"
 seoTitle: "Biggest Identity Theft Cases of the Last Decade | BeVerified"
-seoDescription: "Equifax, Facebook, Optus, Medibank, National Public Data, Coinbase and the North Korean laptop farms: the facts from regulators and courts, and lessons for KYC."
-lede: "The largest identity theft cases since 2017 started with stolen or scraped personal data and ended with fines, lawsuits and prison sentences. Here is what happened in each one, based on regulator, court and company records, and what each case means for identity checks."
+seoDescription: "The biggest identity theft cases since 2016, from Change Healthcare and Equifax to Matthew Keirans: people affected, sentences, fines and current status."
+lede: "The largest case on this list is the 2024 breach at Change Healthcare, with about 192.7 million people affected. The harshest one has a single victim: William Woods was jailed while Matthew Keirans lived under his name, and Keirans got 12 years for it. Below are the main cases, where each one stands today, and which identity check it got past."
 section: publications
+article_style: accent
 cover_label: "Identity theft"
 cover_motif: breach
 published: 2025-07-30
-updated: 2026-10-18
+updated: 2026-12-16
 author: andrii-klymenko
 takeaways:
-  - "The 2017 Equifax breach exposed names, birth dates and Social Security numbers of about 147 million US consumers and led to a settlement of up to $700 million."
-  - "Ireland's Data Protection Commission fined Meta €265 million in November 2022 over the Facebook data scraping that surfaced in 2021."
-  - "Australia's privacy regulator has sued both Medibank (9.7 million people) and Optus (about 9.5 million people) in the Federal Court over their 2022 breaches."
-  - "Coinbase said in May 2025 that bribed support staff leaked data, including ID document images, of 69,461 users, with an estimated cost of $180 million to $400 million."
-  - "An Arizona woman was sentenced in July 2025 to 102 months for running a laptop farm that used 68 stolen US identities to place North Korean IT workers."
-topics: [Identity Theft, Data Breach, Synthetic Identity, Fraud Prevention]
+  - "Change Healthcare (2024) is the largest case by official count, with about 192.7 million people. Equifax (2017) is second, with about 147 million and a settlement of up to $700 million."
+  - "IDScan.net, an ID verification company, was breached in 2026. Its breach report in Texas lists 13 million people affected, while a dark web service claimed scans of more than 153 million driver's licences."
+  - "US courts have sentenced four people who helped North Korean workers get jobs under stolen identities, to between 60 and 108 months in prison."
+  - "Australia's privacy regulator is still in court over the 2022 breaches at Medibank (9.7 million people) and Optus (about 9.5 million)."
+  - "Coinbase booked a loss of $345 million for 2025 after bribed support staff leaked the data of 69,461 users, ID images included."
+topics: [Identity Theft, Data Breach, Document Fraud, Fraud Prevention]
 provider_slugs: [seon]
-ranking_keys: [identity-verification, aml]
+ranking_keys: [identity-verification, liveness-detection, fraud-prevention]
+mention_orgs:
+  - name: "U.S. Department of Justice"
+    url: "https://www.justice.gov/"
+  - name: "Federal Trade Commission"
+    url: "https://www.ftc.gov/"
+  - name: "Office of the Australian Information Commissioner"
+    url: "https://www.oaic.gov.au/"
+  - name: "Office of the Privacy Commissioner of Canada"
+    url: "https://www.priv.gc.ca/"
+  - name: "Data Protection Commission (Ireland)"
+    url: "https://www.dataprotection.ie/"
 faq:
   - q: "What is the biggest identity theft case in history?"
-    a: "By people affected with core identifiers exposed, the 2017 Equifax breach is among the largest: about 147 million US consumers had names, birth dates and Social Security numbers stolen. The National Public Data leak in 2024 involved more records by the hacker's claim, but the company's Maine breach notice reported 1.3 million people."
-  - q: "How much did Equifax pay for the 2017 breach?"
-    a: "Under the July 2019 settlement with the CFPB, the FTC and the states, Equifax agreed to pay up to $700 million, including up to $425 million for consumer relief and a $100 million civil penalty to the CFPB."
-  - q: "Was the LinkedIn 700 million record leak a breach?"
-    a: "LinkedIn said it was not a data breach and that no private member data was exposed. The dataset was scraped from public profiles and other sources and offered for sale in June 2021."
+    a: "By official count, the biggest case on our list is the 2024 breach at Change Healthcare, with about 192.7 million people affected. Equifax comes second, with about 147 million US consumers in 2017. Sellers have claimed more in other cases, such as 2.9 billion records from National Public Data, but that company's own notice reported 1.3 million people."
+  - q: "What are some famous cases of identity theft?"
+    a: "Matthew Keirans, who lived as William Woods for about 30 years, and the North Korean laptop farm cases are the best-known recent prosecutions. Among data breaches, the names to know are Change Healthcare, Equifax, National Public Data, Optus, Medibank, Coinbase and IDScan.net."
+  - q: "What are the most recent identity theft cases?"
+    a: "The 2026 case that matters most for identity checks is the breach at IDScan.net, an ID verification company, where an intruder had access from April to September. In court, two US men were sentenced in April 2026 to 108 and 92 months for a North Korean IT worker scheme that used the identities of more than 80 Americans."
+  - q: "How many identity theft cases are reported each year?"
+    a: "In the United States, consumers filed nearly 1.4 million identity theft reports with the FTC's Consumer Sentinel Network in 2025. These are reports by consumers, so they are not a count of proven cases."
   - q: "What do these cases mean for KYC teams?"
-    a: "Personal details such as name, date of birth and ID numbers are widely available to criminals, so a check that only matches those details proves little. Document authentication, liveness and device or behaviour signals carry more weight."
+    a: "Names, dates of birth and ID numbers are easy for criminals to buy, so a check that only matches those details proves little. A live face compared with an original document, a chip read and device signals are harder to fake."
 sources:
-  - title: "CFPB, FTC and States Announce Settlement with Equifax Over 2017 Data Breach"
-    publisher: "Consumer Financial Protection Bureau"
-    url: "https://www.consumerfinance.gov/about-us/newsroom/cfpb-ftc-states-announce-settlement-with-equifax-over-2017-data-breach"
-    accessed: 2026-10
-  - title: "Attorney General William P. Barr Announces Indictment of Four Members of China's Military for Hacking into Equifax"
-    publisher: "U.S. Department of Justice"
-    url: "https://www.justice.gov/opa/speech/attorney-general-william-p-barr-announces-indictment-four-members-china-s-military"
-    accessed: 2026-10
-  - title: "The Facts on News Reports About Facebook Data"
-    publisher: "Meta"
-    url: "https://about.fb.com/news/2021/04/facts-on-news-reports-about-facebook-data/"
-    accessed: 2026-10
-  - title: "Data Protection Commission announces decision in Facebook \"Data Scraping\" Inquiry"
-    publisher: "Data Protection Commission (Ireland)"
-    url: "https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-in-facebook-data-scraping-inquiry"
-    accessed: 2026-10
-  - title: "Second colossal LinkedIn \"breach\" in 3 months, almost all users affected"
-    publisher: "Malwarebytes"
-    url: "https://www.malwarebytes.com/blog/news/2021/06/second-colossal-linkedin-breach-in-3-months-almost-all-users-affected"
-    accessed: 2026-10
-  - title: "Australian Information Commissioner takes civil penalty action against Optus"
-    publisher: "Office of the Australian Information Commissioner"
-    url: "https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-optus"
-    accessed: 2026-10
-  - title: "OAIC takes civil penalty action against Medibank"
-    publisher: "Office of the Australian Information Commissioner"
-    url: "https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-medibank"
-    accessed: 2026-10
-  - title: "National Public Data files for bankruptcy after massive breach"
-    publisher: "The Record by Recorded Future News"
-    url: "https://therecord.media/national-public-data-bankruptcy-cyberattack"
-    accessed: 2026-10
-  - title: "Coinbase confirms insiders handed over data of 70K users"
-    publisher: "The Register"
-    url: "https://www.theregister.com/2025/05/21/coinbase_confirms_insider_breach_affects/"
-    accessed: 2026-10
-  - title: "One down, more to come: Coinbase CEO after Hyderabad police arrest ex-customer service agent"
-    publisher: "The Week"
-    url: "https://www.theweek.in/news/biz-tech/2025/12/27/crypto-coinbase-ceo-hyderabad-police-arrest-ex-customer-service-agent.amp.html"
-    accessed: 2026-10
+  - title: "Protecting Older Consumers 2025-2026 (October 2026)"
+    publisher: "Federal Trade Commission"
+    url: "https://www.ftc.gov/system/files/ftc_gov/pdf/2026-older-adults-report-10192026.pdf"
+    accessed: 2026-12
+  - title: "Former Hospital Administrator Sentenced to 12 Years in Federal Prison in Identity Theft Scheme that Spanned Three Decades"
+    publisher: "U.S. Attorney's Office, Northern District of Iowa"
+    url: "https://www.justice.gov/usao-ndia/pr/former-hospital-administrator-sentenced-12-years-federal-prison-identity-theft-scheme"
+    accessed: 2026-12
+  - title: "Wisconsin man stole coworker's identity for 30 years, sent victim to mental hospital before DNA exonerated him: court ruling"
+    publisher: "CBS News and AP"
+    url: "https://www.cbsnews.com/minnesota/news/matthew-keirans-coworker-identity-theft-sentence-william-woods-wisconsin/"
+    accessed: 2026-12
   - title: "Arizona Woman Sentenced for $17M Information Technology Worker Fraud Scheme"
     publisher: "U.S. Department of Justice"
     url: "https://www.justice.gov/opa/pr/arizona-woman-sentenced-17m-information-technology-worker-fraud-scheme-generated-revenue"
-    accessed: 2026-10
-  - title: "Justice Department Announces Coordinated, Nationwide Actions to Combat North Korean Remote Information Technology Workers"
+    accessed: 2026-12
+  - title: "Ukrainian National Sentenced in 'Laptop Farm' Scheme"
+    publisher: "U.S. Attorney's Office, District of Columbia"
+    url: "https://www.justice.gov/usao-dc/pr/ukrainian-national-sentenced-laptop-farm-scheme-generated-income-north-korean-it-workers"
+    accessed: 2026-12
+  - title: "Two U.S. Nationals Sentenced for Facilitating Fraudulent Remote Information Technology Worker Scheme"
     publisher: "U.S. Department of Justice"
-    url: "https://www.justice.gov/opa/pr/justice-department-announces-coordinated-nationwide-actions-combat-north-korean-remote"
-    accessed: 2026-10
+    url: "https://www.justice.gov/opa/pr/two-us-nationals-sentenced-facilitating-fraudulent-remote-information-technology-worker"
+    accessed: 2026-12
+  - title: "Combination of weaknesses led to massive data breach at Desjardins"
+    publisher: "Office of the Privacy Commissioner of Canada"
+    url: "https://www.priv.gc.ca/en/opc-news/news-and-announcements/2020/nr-c_201214/"
+    accessed: 2026-12
+  - title: "Fugitive wanted in connection with Desjardins data breach arrested in Spain"
+    publisher: "Radio-Canada / CBC"
+    url: "https://ici.radio-canada.ca/rci/en/news/2218456/fugitive-wanted-in-connection-with-desjardins-data-breach-arrested-in-spain"
+    accessed: 2026-12
+  - title: "Notification of Data Security Incident"
+    publisher: "IDScan.net"
+    url: "https://idscan.net/notification-data-security-incident/"
+    accessed: 2026-12
+  - title: "FBI Probes Service Selling 153M+ Drivers Licenses"
+    publisher: "Krebs on Security"
+    url: "https://krebsonsecurity.com/2026/09/fbi-probes-service-selling-153m-drivers-licenses/"
+    accessed: 2026-12
+  - title: "Privacy Commissioner of Canada launches investigation into a data breach involving stolen identification details"
+    publisher: "Office of the Privacy Commissioner of Canada"
+    url: "https://www.priv.gc.ca/en/opc-news/news-and-announcements/2026/nr-c_260921/"
+    accessed: 2026-12
+  - title: "IDScan Breach Filing: 13M People Affected After 153M-Record Dark Web Claim"
+    publisher: "eSecurity Planet"
+    url: "https://www.esecurityplanet.com/news/news-idscan-data-breach-13-million-people/"
+    accessed: 2026-12
+  - title: "Bipartisan lawmakers press ID verification companies on Nexus breach"
+    publisher: "CyberScoop"
+    url: "https://cyberscoop.com/bipartisan-lawmakers-press-id-verification-companies-on-nexus-breach/"
+    accessed: 2026-12
+  - title: "Coinbase confirms insiders handed over data of 70K users"
+    publisher: "The Register"
+    url: "https://www.theregister.com/2025/05/21/coinbase_confirms_insider_breach_affects/"
+    accessed: 2026-12
+  - title: "Coinbase Global, Inc. Form 10-K for 2025"
+    publisher: "U.S. Securities and Exchange Commission"
+    url: "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm"
+    accessed: 2026-12
+  - title: "Coinbase CEO announces first arrest in India over insider data breach"
+    publisher: "The Block"
+    url: "https://www.theblock.co/post/383790/coinbase-ceo-announces-first-arrest-in-india-over-insider-data-breach-more-still-to-come"
+    accessed: 2026-12
+  - title: "Change Healthcare Cybersecurity Incident Frequently Asked Questions"
+    publisher: "U.S. Department of Health and Human Services"
+    url: "https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html"
+    accessed: 2026-12
+  - title: "Nebraska AG's Lawsuit Against Change Healthcare Survives Motion to Dismiss"
+    publisher: "The HIPAA Journal"
+    url: "https://www.hipaajournal.com/change-healthcare-responding-to-cyberattack/"
+    accessed: 2026-12
+  - title: "National Public Data files for bankruptcy, citing fallout from cyberattack"
+    publisher: "The Record from Recorded Future News"
+    url: "https://therecord.media/national-public-data-bankruptcy-cyberattack"
+    accessed: 2026-12
+  - title: "National Public Data US bankruptcy court proceedings dismissed"
+    publisher: "MLex"
+    url: "https://www.mlex.com/mlex/articles/2259819"
+    accessed: 2026-12
+  - title: "Australian Information Commissioner takes civil penalty action against Optus"
+    publisher: "Office of the Australian Information Commissioner"
+    url: "https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-optus"
+    accessed: 2026-12
+  - title: "OAIC takes civil penalty action against Medibank"
+    publisher: "Office of the Australian Information Commissioner"
+    url: "https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-medibank"
+    accessed: 2026-12
+  - title: "Medibank class action, Australian privacy regulator's case may face separate trials"
+    publisher: "MLex"
+    url: "https://www.mlex.com/mlex/data-privacy-security/articles/2533118/medibank-class-action-australian-privacy-regulator-s-case-may-face-separate-trials"
+    accessed: 2026-12
+  - title: "The Facts on News Reports About Facebook Data"
+    publisher: "Meta"
+    url: "https://about.fb.com/news/2021/04/facts-on-news-reports-about-facebook-data/"
+    accessed: 2026-12
+  - title: "Data Protection Commission announces decision in Facebook \"Data Scraping\" Inquiry"
+    publisher: "Data Protection Commission (Ireland)"
+    url: "https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-in-facebook-data-scraping-inquiry"
+    accessed: 2026-12
+  - title: "Second colossal LinkedIn \"breach\" in 3 months, almost all users affected"
+    publisher: "Malwarebytes"
+    url: "https://www.malwarebytes.com/blog/news/2021/06/second-colossal-linkedin-breach-in-3-months-almost-all-users-affected"
+    accessed: 2026-12
+  - title: "CFPB, FTC and States Announce Settlement with Equifax Over 2017 Data Breach"
+    publisher: "Consumer Financial Protection Bureau"
+    url: "https://www.consumerfinance.gov/about-us/newsroom/cfpb-ftc-states-announce-settlement-with-equifax-over-2017-data-breach"
+    accessed: 2026-12
+  - title: "Attorney General William P. Barr Announces Indictment of Four Members of China's Military for Hacking into Equifax"
+    publisher: "U.S. Department of Justice"
+    url: "https://www.justice.gov/opa/speech/attorney-general-william-p-barr-announces-indictment-four-members-china-s-military"
+    accessed: 2026-12
 ---
 
-Identity theft at scale rarely starts with a forged passport. It starts with a database: credit files, scraped profiles, an exposed customer table, a bribed support agent. The stolen details then feed account takeovers, loan fraud, SIM swaps, phishing and synthetic identities for years afterwards. We picked the cases below because they were large, because they changed how regulators or courts treat the companies involved, and because each one has a public record we could check. Every figure comes from a regulator, a court filing, a company statement or a major news report linked in the text.
+{%- set it = identityTheftView -%}
 
-## Equifax, 2017: the credit bureau breach
+US consumers filed nearly 1.4 million identity theft reports with the [FTC's Consumer Sentinel Network](https://www.ftc.gov/system/files/ftc_gov/pdf/2026-older-adults-report-10192026.pdf) in 2025. We picked cases from the last decade that exposed the identifiers of millions of people, or that led to a prosecution or a regulator's action that matters for identity checks. The list is a selection, so some large breaches are not on it. Each figure comes from a court, a regulator, the company itself or a named news report.
 
-The settlement announced in July 2019 by the [CFPB, the FTC and the states](https://www.consumerfinance.gov/about-us/newsroom/cfpb-ftc-states-announce-settlement-with-equifax-over-2017-data-breach) covered about 147 million US consumers whose names, addresses, Social Security numbers and dates of birth were exposed. Equifax agreed to pay up to $700 million, including up to $425 million for consumer relief and a $100 million civil penalty to the CFPB.
+## Where each case stands
 
-In February 2020 a federal grand jury in Atlanta returned a nine-count indictment against four members of China's People's Liberation Army. The [Justice Department said](https://www.justice.gov/opa/speech/attorney-general-william-p-barr-announces-indictment-four-members-china-s-military) the hackers got in through a vulnerability in Equifax's online dispute resolution portal and took personal data on nearly 150 million Americans, plus driver's licence numbers for at least 10 million.
+{% include "figures/itc-table.njk" %}
 
-What it means for verification: once a full set of identifiers for half a country's adults is in criminal hands, knowledge-based checks ("confirm your SSN and date of birth") stop proving much. Anyone can answer them.
+## Latest updates
 
-## Facebook, 2021: 533 million scraped profiles
+{% include "figures/itc-updates.njk" %}
 
-In April 2021 a dataset covering more than 530 million Facebook users circulated online. [Meta said](https://about.fb.com/news/2021/04/facts-on-news-reports-about-facebook-data/) the data was scraped before September 2019 by abusing its contact importer feature, and did not include financial information, health data or passwords. What it did include, phone numbers tied to names, is exactly what SIM-swap and phishing crews need.
+## Criminal identity theft cases
 
-Ireland's [Data Protection Commission fined Meta €265 million](https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-in-facebook-data-scraping-inquiry) in November 2022. The decision found breaches of GDPR Article 25 (data protection by design and by default) for the period from May 2018 to September 2019, and covered the Facebook Search, Messenger Contact Importer and Instagram Contact Importer tools.
+### Matthew Keirans: 30 years as someone else
 
-## LinkedIn, 2021: 700 million records that were "not a breach"
+Matthew Keirans lived as William Woods, a former coworker from a hot dog cart in Albuquerque, from the late 1980s until 2023. He used the name for jobs, bank accounts and, according to the [US Attorney's Office in Iowa](https://www.justice.gov/usao-ndia/pr/former-hospital-administrator-sentenced-12-years-federal-prison-identity-theft-scheme), nine loans worth more than $250,000.
 
-Two months later a seller claimed to have data on 700 million LinkedIn users. The records included names, email addresses, phone numbers, physical addresses, geolocation and professional background, according to [Malwarebytes' report](https://www.malwarebytes.com/blog/news/2021/06/second-colossal-linkedin-breach-in-3-months-almost-all-users-affected). LinkedIn's response: "This was not a LinkedIn data breach and our investigation has determined that no private LinkedIn member data was exposed."
+In 2019 the real Woods walked into a bank in Los Angeles with his own Social Security card and a genuine California ID, and asked to close accounts he had not opened. He could not answer the security questions. Keirans, reached by phone, faxed over false documents. Police arrested Woods. He spent 428 days in jail and 147 days in a mental hospital, and a court ordered him to use only the name Matthew Keirans.
 
-The company is technically right, and that is the lesson. Aggregated public data is enough to build a convincing profile of a real person, or a plausible fake one. A KYC flow that checks whether a name, employer and email "look consistent" will pass such profiles.
+A detective settled it with a DNA test in 2023. Keirans was sentenced to 12 years in January 2025, and an appeals court [upheld the sentence](https://www.cbsnews.com/minnesota/news/matthew-keirans-coworker-identity-theft-sentence-william-woods-wisconsin/) in April 2026.
 
-## Optus and Medibank, 2022: Australia's double hit
+### North Korean laptop farms
 
-Two Australian breaches in late 2022 exposed government ID numbers and health records for a large share of the population.
+North Korean IT workers used stolen American identities to get remote jobs in the United States. Helpers kept the company laptops in US homes, so that the workers seemed to be in the country. Four of those helpers have been sentenced:
 
-At Optus, the regulator alleges that about 9.5 million current, former and prospective customers were affected. The data included names, dates of birth, addresses and contact details, plus passport numbers, driver's licence numbers, Medicare card numbers and birth and marriage certificate information. Some of it was later released on the dark web. In August 2025 the [Australian Information Commissioner filed civil penalty proceedings](https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-optus) against Optus in the Federal Court, alleging one contravention of the Privacy Act for each affected person. The maximum penalty is A$2.22 million per contravention; the court will decide whether any penalty applies and how much. Our 2025 article cited "up to 10 million" affected, based on early reporting; the regulator's figure is the one we now use.
+- Christina Chapman of Arizona, 102 months in July 2025. Her scheme used [68 stolen identities, defrauded 309 US businesses](https://www.justice.gov/opa/pr/arizona-woman-sentenced-17m-information-technology-worker-fraud-scheme-generated-revenue) and brought in more than $17 million.
+- Oleksandr Didenko of Kyiv, 60 months in February 2026. He ran a site where overseas workers could buy or rent identities, and [managed as many as 871 of them](https://www.justice.gov/usao-dc/pr/ukrainian-national-sentenced-laptop-farm-scheme-generated-income-north-korean-it-workers).
+- Kejia Wang and Zhenxing Wang of New Jersey, 108 and 92 months in April 2026. Their scheme used the identities of [more than 80 Americans at more than 100 companies](https://www.justice.gov/opa/pr/two-us-nationals-sentenced-facilitating-fraudulent-remote-information-technology-worker).
 
-Medibank, a health insurer, notified the regulator of its own breach on 25 October 2022. The [OAIC began proceedings in June 2024](https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-medibank), alleging that Medibank failed to take reasonable steps to protect the personal and sensitive health information of 9.7 million Australians. That data was also published on the dark web.
+### Desjardins: an insider and a fugitive
 
-For identity teams the Optus case matters more than its size suggests: passport and licence numbers are the details used in database-backed ID checks. When those numbers leak, a "document number matches the government record" result no longer proves the applicant holds the document. Reading the chip in an [NFC passport](/publications/nfc-enabled-passports-what-compliance-teams-need-to-know/) or authenticating the physical document is a stronger test.
+An employee of Desjardins, a Canadian financial group, copied customer data for at least 26 months before police told the company about it. The [Privacy Commissioner of Canada](https://www.priv.gc.ca/en/opc-news/news-and-announcements/2020/nr-c_201214/) found that the data of nearly 9.7 million Canadians was compromised. Staff had been copying it from restricted databases to a shared drive, where people without clearance could open it.
 
-## National Public Data, 2024: a data broker goes bankrupt
+Quebec police say a man named Juan Pablo Serrano bought the customer lists and used them for fraud. He was [arrested in Spain in November 2025](https://ici.radio-canada.ca/rci/en/news/2218456/fugitive-wanted-in-connection-with-desjardins-data-breach-arrested-in-spain) and faces extradition to Canada. The charges have not been tried, and we found no report of his return as of {{ it.checkedLabel }}.
 
-National Public Data sold background-check data. In 2024 a hacker using the name USDoD claimed 2.9 billion records from it, and researcher Troy Hunt estimated around 899 million unique Social Security numbers in the set, though it contains many duplicates. The company's own breach notice in Maine reported 1.3 million people affected. The exposed fields were names, Social Security numbers, phone numbers, addresses and dates of birth.
+## Data breaches behind identity theft
 
-Its parent, Jerico Pictures, filed for Chapter 11 in the US Bankruptcy Court for the Southern District of Florida on 2 October 2024, telling the court that "this data breach caused a massive exposure of this data", [according to The Record](https://therecord.media/national-public-data-bankruptcy-cyberattack). Several class actions had been filed against it.
+### IDScan.net, 2026
 
-The gap between "1.3 million" and "2.9 billion" is worth noticing. Breach headlines often repeat the attacker's number. The official notice can be very different, and the honest answer is often that no one knows the true count.
+IDScan.net checks IDs for car rental companies, shops and cannabis dispensaries. Its [notice](https://idscan.net/notification-data-security-incident/) says an intruder had access to part of its cloud between 4 April and 2 September 2026, limited to its VeriScan platform. The data could include names, dates of birth and the numbers of driver's licences, passports and other IDs.
 
-## Coinbase, 2025: insiders sell customer data
+The breach came to light when [Brian Krebs reported](https://krebsonsecurity.com/2026/09/fbi-probes-service-selling-153m-drivers-licenses/) on Nexus, a dark web service that claimed scans of more than 153 million US and Canadian licences. Krebs found his own licence there, with infrared and ultraviolet images. Nexus went offline within hours of his story, and the FBI opened an investigation. [Canada's privacy commissioner](https://www.priv.gc.ca/en/opc-news/news-and-announcements/2026/nr-c_260921/) opened another on 21 September.
 
-In May 2025 Coinbase disclosed that criminals had paid overseas customer support contractors to pass them customer data. The company refused a $20 million extortion demand. Its Maine notification listed 69,461 affected users, and the exposed data included images of passports and driving licences, [The Register reported](https://www.theregister.com/2025/05/21/coinbase_confirms_insider_breach_affects/). Coinbase's SEC filing estimated the cost at $180 million to $400 million. In December 2025, [Hyderabad police arrested a former customer service agent](https://www.theweek.in/news/biz-tech/2025/12/27/crypto-coinbase-ceo-hyderabad-police-arrest-ex-customer-service-agent.amp.html).
+The company's notice gives no number of victims. Its breach report to the Texas Attorney General puts the total at 13 million people, [according to eSecurity Planet](https://www.esecurityplanet.com/news/news-idscan-data-breach-13-million-people/). IDScan.net has not confirmed the 153 million figure, and says it knows of no misuse of the data.
 
-This one is uncomfortable for our industry. The ID images were collected for KYC, and the leak came from people with legitimate access. Data minimisation, access logging and retention limits on KYC images are part of fraud prevention, not just privacy compliance.
+In late November six members of Congress [wrote to five ID verification companies](https://cyberscoop.com/bipartisan-lawmakers-press-id-verification-companies-on-nexus-breach/): IDScan.net, Persona, CLEAR, Intellicheck and ID.me. The letters ask how each firm stores and shares ID data. They do not accuse the other four of a breach.
 
-## The North Korean laptop farms, 2024 to 2025
+We think this is the case KYC buyers should study first. The leaked scans were collected to prove identity, and they can now help someone fake it.
 
-This is the most literal identity theft case on the list. North Korean IT workers used stolen US identities to get remote jobs, with US-based facilitators hosting company laptops at home so the workers appeared to be in the country.
+### Coinbase, 2025
 
-In July 2025 Christina Chapman of Arizona was sentenced in federal court in Washington, DC to 102 months in prison. The [Justice Department said](https://www.justice.gov/opa/pr/arizona-woman-sentenced-17m-information-technology-worker-fraud-scheme-generated-revenue) her scheme used 68 identities stolen from US victims, defrauded 309 US businesses and generated more than $17 million in illicit revenue, much of it reported to the IRS and the Social Security Administration under the stolen names.
+Criminals bribed overseas support staff at Coinbase to hand over customer data, then demanded $20 million, which the company refused to pay. Coinbase [notified 69,461 users](https://www.theregister.com/2025/05/21/coinbase_confirms_insider_breach_affects/). The data included images of passports and driving licences, which Coinbase had collected for KYC.
 
-Earlier, on 30 June 2025, the department announced [coordinated actions in 16 states](https://www.justice.gov/opa/pr/justice-department-announces-coordinated-nationwide-actions-combat-north-korean-remote) against similar schemes, including searches of 29 known or suspected laptop farms. One Massachusetts case alone involved more than 80 compromised US identities and jobs at more than 100 US companies. Those allegations remain unproven until tried.
+Coinbase first estimated the cost at $180 million to $400 million. Its [annual report for 2025](https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm) shows a loss of $345 million from the incident, net of recoveries. Police in Hyderabad [arrested a former support agent](https://www.theblock.co/post/383790/coinbase-ceo-announces-first-arrest-in-india-over-insider-data-breach-more-still-to-come) in December 2025.
 
-These schemes beat HR onboarding, not bank KYC, but the failure mode is the same: a real person's identifiers paired with someone else's face. A selfie match against a document, with [liveness detection](/providers/liveness-detection/), is the control designed for that gap.
+### Change Healthcare, 2024
 
-## What compliance teams should take from these cases
+Change Healthcare processes medical claims for US providers and insurers. Ransomware hit it in February 2024, and on 31 July 2025 the company told the [US health department](https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html) that about 192.7 million people were affected. The stolen data [included](https://www.hipaajournal.com/change-healthcare-responding-to-cyberattack/) names, dates of birth, Social Security numbers and medical information, though not every type for every person.
 
-Across the cases, the pattern is the same. Identifiers leak in bulk, they get reused for years, and the controls that rely on "the details match" weaken each time.
+The department opened an investigation, and Nebraska sued the company. We found no penalty or settlement as of {{ it.checkedLabel }}.
 
-- Treat static personal data as public. Name, date of birth, address, SSN or ID number can be bought. Matching them is a starting point, not proof.
-- Authenticate the document and the person. Document forensics or chip reads, plus face match and liveness, are covered in our [identity verification rankings](/providers/identity-verification/).
-- Add signals the fraudster cannot copy from a breach. Device, IP, email and phone history catch reused or synthetic identities before the document step. [SEON](/providers/seon/) is one provider built around that kind of digital footprint data, and our [OSINT for fraud prevention](/publications/how-to-use-osint-for-fraud-prevention/) guide covers the manual side.
-- Protect what you collect. Coinbase shows that a KYC archive is itself a target.
-- Keep screening after onboarding. Accounts opened with stolen identities often show up later through transaction patterns, which is where [AML monitoring tools](/providers/aml/) come in.
+### National Public Data, 2024
 
-We explain how we weigh these capabilities when we score vendors on our [methodology](/methodology/) page.
+National Public Data sold background checks. In April 2024 a hacker known as USDoD offered what he said were 2.9 billion of its records. Researcher Troy Hunt estimated that the file held about 899 million unique Social Security numbers, likely of both living and dead people. The company's own notice [reported 1.3 million people](https://therecord.media/national-public-data-bankruptcy-cyberattack).
+
+Its owner, Jerico Pictures, filed for bankruptcy in October 2024, and the case was [dismissed the same month](https://www.mlex.com/mlex/articles/2259819).
+
+### Optus and Medibank, 2022
+
+Two Australian breaches a few weeks apart exposed ID numbers and health records. At Optus, the [regulator alleges](https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-optus) that about 9.5 million people were affected, and the company held their passport, driver's licence and Medicare numbers. At the health insurer Medibank the figure is [9.7 million](https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-medibank).
+
+Both cases are in the Federal Court, which can impose up to A$2.22 million for each contravention. The regulator counts one contravention per person against Optus, but the court decides whether there is a penalty and how large. Medibank also faces a class action, and in October 2026 the judge said the two cases [may be tried separately](https://www.mlex.com/mlex/data-privacy-security/articles/2533118/medibank-class-action-australian-privacy-regulator-s-case-may-face-separate-trials). We found no penalty ruling in either case as of {{ it.checkedLabel }}.
+
+### Facebook and LinkedIn, 2021
+
+In both cases the data was scraped from profiles, without a break-in. The Facebook set covered more than 530 million users and, [according to Meta](https://about.fb.com/news/2021/04/facts-on-news-reports-about-facebook-data/), came from abuse of its contact importer before September 2019. It tied phone numbers to names, which is useful for SIM swaps and phishing. Ireland's regulator [fined Meta €265 million](https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-in-facebook-data-scraping-inquiry) in November 2022.
+
+Two months after the Facebook leak, a seller offered 700 million LinkedIn records. LinkedIn [said](https://www.malwarebytes.com/blog/news/2021/06/second-colossal-linkedin-breach-in-3-months-almost-all-users-affected) it was not a breach and that no private member data was exposed.
+
+### Equifax, 2017
+
+Equifax lost the names, dates of birth and Social Security numbers of about 147 million US consumers. The [2019 settlement](https://www.consumerfinance.gov/about-us/newsroom/cfpb-ftc-states-announce-settlement-with-equifax-over-2017-data-breach) with the CFPB, the FTC and the states was worth up to $700 million, including up to $425 million for consumers and a $100 million penalty to the CFPB.
+
+In February 2020 the US [charged four members of China's military](https://www.justice.gov/opa/speech/attorney-general-william-p-barr-announces-indictment-four-members-china-s-military) with the hack, which went through a flaw in the Equifax dispute website.
+
+## Official counts and sellers' claims
+
+The numbers in headlines often come from the person selling the data. In two of these cases the seller's figure is many times larger than the one the company reported, and we found no independent count for either.
+
+{% include "figures/itc-counts.njk" %}
+
+## Which check would have stopped it
+
+In most of these cases the stolen details were correct, so a check that only compared details would have passed. The harder thing to steal is a live face that matches an original document.
+
+{% include "figures/itc-checks.njk" %}
+
+Three things follow for a compliance team:
+
+- Treat a name, date of birth and ID number as public. Matching them is where a check starts. Our [identity verification ranking](/providers/identity-verification/) shows which providers add document forensics, chip reads and tested liveness.
+- Look for reuse. The same device, phone or email behind several applicants shows up before any document does. [SEON](/providers/seon/) and the other tools in our [fraud prevention ranking](/providers/fraud-prevention/) work on those signals, and the [OSINT guide](/publications/how-to-use-osint-for-fraud-prevention/) covers the manual side.
+- Ask your provider how long it keeps ID scans, who can open them and whether you can set the deletion date. Our [incident tracker](/incidents/) lists breaches at KYC and AML vendors, and the guide to [synthetic identities and deepfakes](/guide/synthetic-identity-and-deepfake-fraud/) covers what criminals do with the data next.
