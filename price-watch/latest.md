@@ -1,4 +1,4 @@
-# Price watch 2026-12-14
+# Price watch 2026-12-16
 
 32 of 38 pricing pages read.
 
@@ -27,7 +27,7 @@ Each line is a price in our record that the vendor page no longer shows. Open th
 
 Figures added to or removed from a page since the previous read. Often a new plan or a price change; sometimes a banner or currency switch.
 
-- GBG: added none; removed £500000. https://www.loqate.com/en-gb/pricing/
+- GBG: added £500000; removed none. https://www.loqate.com/en-gb/pricing/
 
 ## Pages we could not read
 
