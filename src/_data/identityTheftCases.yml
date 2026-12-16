@@ -1,0 +1,220 @@
+# Identity theft cases. Feeds /publications/identity-theft-cases/ (status table, updates, count chart, checks table, inline values).
+# Owner, 2026-12-16: evergreen article, facts kept here and re-checked monthly.
+# Entry rule: from the last decade, identifiers of millions of people exposed, or a prosecution or regulator action that
+# matters for identity checks. A selection, not a full register. A new case replaces a weaker one; keep 12 rows at most.
+# Rules: every case has a source and a `checked` month (YYYY-MM). Change `checked` only after opening the source again.
+# kind: prosecuted | breach. open: true = the outcome can still change, so it is re-read every month.
+# people_n: official count (regulator, court or company notice), used by the chart; leave out when there is none.
+# claim: what the seller claimed, never shown as the count.
+# Checked by scripts/checks/identity-theft.mjs (in npm run check).
+review_days: 45
+checked: 2026-12-16
+
+cases:
+  - id: keirans
+    name: "Matthew Keirans"
+    year: "1988 to 2023"
+    kind: prosecuted
+    anchor: "matthew-keirans-30-years-as-someone-else"
+    people: "1"
+    taken: "A coworker's whole identity"
+    outcome: "12 years in prison; appeal rejected in April 2026"
+    status: Sentenced
+    tone: done
+    open: false
+    source: https://www.justice.gov/usao-ndia/pr/former-hospital-administrator-sentenced-12-years-federal-prison-identity-theft-scheme
+    checked: 2026-12
+  - id: laptop-farms
+    name: "North Korean laptop farms"
+    year: "sentenced 2025 to 2026"
+    kind: prosecuted
+    anchor: "north-korean-laptop-farms"
+    people: "68 and 80+ in two US cases"
+    taken: "US identities used to get remote jobs"
+    outcome: "Sentences of 60 to 108 months for four facilitators"
+    status: Sentenced
+    tone: done
+    open: false
+    source: https://www.justice.gov/opa/pr/two-us-nationals-sentenced-facilitating-fraudulent-remote-information-technology-worker
+    checked: 2026-12
+  - id: desjardins
+    name: "Desjardins"
+    year: "2017 to 2019"
+    kind: prosecuted
+    anchor: "desjardins-an-insider-and-a-fugitive"
+    people: "Nearly 9.7 million"
+    people_n: 9700000
+    taken: "Customer records copied by an employee"
+    outcome: "Suspected buyer arrested in Spain in November 2025"
+    status: Awaiting extradition
+    tone: open
+    open: true
+    source: https://ici.radio-canada.ca/rci/en/news/2218456/fugitive-wanted-in-connection-with-desjardins-data-breach-arrested-in-spain
+    checked: 2026-12
+  - id: idscan
+    name: "IDScan.net"
+    year: "2026"
+    kind: breach
+    anchor: "idscan-net-2026"
+    people: "13 million reported"
+    people_n: 13000000
+    claim: "seller claimed 153 million licences"
+    taken: "Names, dates of birth, ID numbers; licence scans were offered for sale"
+    outcome: "FBI investigation; questions from Congress"
+    status: Under investigation
+    tone: open
+    open: true
+    source: https://idscan.net/notification-data-security-incident/
+    checked: 2026-12
+  - id: coinbase
+    name: "Coinbase"
+    year: "2025"
+    kind: breach
+    anchor: "coinbase-2025"
+    people: "69,461"
+    people_n: 69461
+    taken: "Contact data, partial SSNs, ID images"
+    outcome: "One arrest in India; $345 million loss booked for 2025"
+    status: Arrest made
+    tone: open
+    open: true
+    source: https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm
+    checked: 2026-12
+  - id: change-healthcare
+    name: "Change Healthcare"
+    year: "2024"
+    kind: breach
+    anchor: "change-healthcare-2024"
+    people: "About 192.7 million"
+    people_n: 192700000
+    taken: "Names, SSNs, dates of birth, medical data"
+    outcome: "Federal investigation; lawsuit by the state of Nebraska"
+    status: Under investigation
+    tone: open
+    open: true
+    source: https://www.hipaajournal.com/change-healthcare-responding-to-cyberattack/
+    checked: 2026-12
+  - id: npd
+    name: "National Public Data"
+    year: "2024"
+    kind: breach
+    anchor: "national-public-data-2024"
+    people: "1.3 million reported"
+    people_n: 1300000
+    claim: "seller claimed 2.9 billion records"
+    taken: "Names, SSNs, addresses, dates of birth"
+    outcome: "Owner filed for bankruptcy; the case was dismissed"
+    status: Bankruptcy dismissed
+    tone: done
+    open: false
+    source: https://therecord.media/national-public-data-bankruptcy-cyberattack
+    checked: 2026-12
+  - id: optus
+    name: "Optus"
+    year: "2022"
+    kind: breach
+    anchor: "optus-and-medibank-2022"
+    people: "About 9.5 million"
+    people_n: 9500000
+    taken: "Passport, licence and Medicare numbers"
+    outcome: "Sued by Australia's privacy regulator in August 2025"
+    status: In court
+    tone: open
+    open: true
+    source: https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-optus
+    checked: 2026-12
+  - id: medibank
+    name: "Medibank"
+    year: "2022"
+    kind: breach
+    anchor: "optus-and-medibank-2022"
+    people: "9.7 million"
+    people_n: 9700000
+    taken: "Personal and health information"
+    outcome: "Sued by the regulator in June 2024; class action running alongside"
+    status: In court
+    tone: open
+    open: true
+    source: https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-medibank
+    checked: 2026-12
+  - id: facebook
+    name: "Facebook"
+    year: "2021"
+    kind: breach
+    anchor: "facebook-and-linkedin-2021"
+    people: "More than 530 million profiles"
+    taken: "Phone numbers tied to names (scraped)"
+    outcome: "€265 million GDPR fine for Meta"
+    status: Fined
+    tone: done
+    open: false
+    source: https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-in-facebook-data-scraping-inquiry
+    checked: 2026-12
+  - id: linkedin
+    name: "LinkedIn"
+    year: "2021"
+    kind: breach
+    anchor: "facebook-and-linkedin-2021"
+    people: "700 million records claimed"
+    taken: "Public profile data (scraped)"
+    outcome: "LinkedIn says it was not a breach"
+    status: Disputed
+    tone: done
+    open: false
+    source: https://www.malwarebytes.com/blog/news/2021/06/second-colossal-linkedin-breach-in-3-months-almost-all-users-affected
+    checked: 2026-12
+  - id: equifax
+    name: "Equifax"
+    year: "2017"
+    kind: breach
+    anchor: "equifax-2017"
+    people: "About 147 million"
+    people_n: 147000000
+    taken: "Names, SSNs, dates of birth"
+    outcome: "Settlement of up to $700 million"
+    status: Settled
+    tone: done
+    open: false
+    source: https://www.consumerfinance.gov/about-us/newsroom/cfpb-ftc-states-announce-settlement-with-equifax-over-2017-data-breach
+    checked: 2026-12
+
+# Newest first. Add an item when a status changes; drop items older than about 12 months.
+updates:
+  - { date: 2026-12-01, label: "Late November 2026", case: "IDScan.net", id: idscan, text: "Six members of Congress ask five ID verification companies how they store and share ID data.", source: "https://cyberscoop.com/bipartisan-lawmakers-press-id-verification-companies-on-nexus-breach/" }
+  - { date: 2026-10-02, case: "Medibank", id: medibank, text: "The Federal Court judge says the class action and the regulator's case may be tried separately.", source: "https://www.mlex.com/mlex/data-privacy-security/articles/2533118/medibank-class-action-australian-privacy-regulator-s-case-may-face-separate-trials" }
+  - { date: 2026-09-29, case: "IDScan.net", id: idscan, text: "The company says an intruder had access to part of its cloud from 4 April to 2 September 2026.", source: "https://idscan.net/notification-data-security-incident/" }
+  - { date: 2026-04-23, case: "Keirans", id: keirans, text: "A US appeals court upholds the 12-year sentence.", source: "https://www.cbsnews.com/minnesota/news/matthew-keirans-coworker-identity-theft-sentence-william-woods-wisconsin/" }
+  - { date: 2026-04-15, case: "Laptop farms", id: laptop-farms, text: "Kejia Wang gets 108 months and Zhenxing Wang 92 months in the Massachusetts case.", source: "https://www.justice.gov/opa/pr/two-us-nationals-sentenced-facilitating-fraudulent-remote-information-technology-worker" }
+  - { date: 2026-02-19, case: "Laptop farms", id: laptop-farms, text: "Oleksandr Didenko gets 60 months for selling stolen identities to North Korean workers.", source: "https://www.justice.gov/usao-dc/pr/ukrainian-national-sentenced-laptop-farm-scheme-generated-income-north-korean-it-workers" }
+  - { date: 2026-01-06, case: "Desjardins", id: desjardins, text: "Quebec police announce the arrest in Spain of a man wanted since June 2024.", source: "https://ici.radio-canada.ca/rci/en/news/2218456/fugitive-wanted-in-connection-with-desjardins-data-breach-arrested-in-spain" }
+
+# "Which check would have stopped it": our reading of the facts above, labelled as such on the page.
+checks:
+  - case: "Keirans"
+    relied: "Security questions, and documents sent by fax"
+    beaten: "The thief knew the answers; the real person did not"
+    better: "Compare the live face with the photo on an original document"
+    link: { text: "Document verification", url: "/glossary/document-verification/" }
+  - case: "Laptop farms"
+    relied: "A real US name and SSN, and a US address for the laptop"
+    beaten: "A stolen identity, with someone else's home as the address"
+    better: "ID document plus a live selfie at hiring, and device and location checks after it"
+    link: { text: "Liveness detection", url: "/providers/liveness-detection/" }
+  - case: "IDScan.net"
+    relied: "A picture of the licence"
+    beaten: "Scans on sale included infrared and ultraviolet images"
+    better: "Liveness with face match, or a chip read where the document has a chip; delete scans once the check is done"
+    link: { text: "NFC chip verification", url: "/glossary/nfc-chip-verification/" }
+  - case: "Change Healthcare, Equifax, National Public Data, Optus"
+    relied: "Matching a name, date of birth and ID number"
+    beaten: "Those details are in the leaked files"
+    better: "Use the match as one signal and ask for proof that the applicant holds the document"
+    link: { text: "Database verification", url: "/glossary/database-verification/" }
+  - case: "Coinbase, Desjardins"
+    relied: "Trust in staff and contractors with access"
+    beaten: "Insiders copied the data"
+    better: "Mask ID images, log every view, set a deletion date"
+    link: null
+
+# Strings the front matter repeats; the check fails when one of them is missing from the article file.
+front_matter: ["192.7 million", "147 million", "13 million", "153 million", "9.7 million", "9.5 million", "69,461", "$345 million", "108 months", "12 years", "$700 million"]
