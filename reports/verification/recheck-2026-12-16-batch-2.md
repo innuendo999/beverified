@@ -1,6 +1,6 @@
 # Re-check of the oldest records, batch 2: 2026-12-16
 
-Complead, AML Watcher, Verified, Sanction Scanner and KYC Hub. Read in the owner's Chrome on the vendors' live pages, plus Companies House and G2. Data batch: `scripts/aml-data/recheck-2026-12-16-b2.json`. Scores below are dry runs, not applied.
+Complead, AML Watcher, Verified, Sanction Scanner and KYC Hub. Read in the owner's Chrome on the vendors' live pages, plus Companies House and G2. Data batch: `scripts/aml-data/recheck-2026-12-16-b2.json`.
 
 ## Wrong on the live site until now
 
@@ -18,22 +18,30 @@ Complead, AML Watcher, Verified, Sanction Scanner and KYC Hub. Read in the owner
 - Verified: sanctions lists named (EU, UN, OFAC, UK), daily updates, four-eyes approval, CEO since January 2026, SverigeID not supported yet. Stays on v3.0.
 - Complead and Sanction Scanner: on-premises and US region for Complead, the trial starts after a one-to-one session (so the sandbox counts as partial, not self-serve).
 
-## Scores (dry run, waiting for the owner)
+## Scores (owner approved 16 Dec 2026, written)
 
-| Provider | v3.1 now | v3.1 new | AML 1.0 now | AML 1.0 new | Why |
-|---|---|---|---|---|---|
-| AML Watcher | 4.1 | 4.6 | not ranked | 4.7 (4.700) | Prices published with a trial |
-| KYC Hub | 3.6 | 4.3 | 2.4 (#11) | 4.5 (4.475) | Documents far more; all vendor-stated |
-| Complead | 4.3 | 3.9 | not ranked | 4.3 (4.275) | Price gone, sandbox not self-serve |
-| Sanction Scanner | 4.1 | 3.8 | not ranked | 4.2 (4.150) | Price gone |
+| Provider | v3.1 | AML 1.0 | Why |
+|---|---|---|---|
+| ComplyAdvantage | 4.2, dry run 4.4 not applied | 4.7 to 4.9 (#1) | Re-read first: approval steps, non-Latin matching, 3-day trial |
+| AML Watcher | 4.1 to 4.6 | new, 4.7 (#2) | Prices published with a trial |
+| KYC Hub | 3.6 to 4.3 | 2.4 to 4.5 (#11 to #3) | Documents far more; all vendor-stated |
+| Complead | 4.3 to 3.9 | new, 4.3 (4.275, #5 after Sumsub 4.300) | Price gone, sandbox not self-serve |
+| Sanction Scanner | 4.1 to 3.8 | not listed | One company with Complead |
 
-ComplyAdvantage, the current AML #1, is 4.675 on October data. Complead's KYB score would go from 3.0 to 2.9.
+Complead KYB 1.0: 3.0 to 2.9. Awards unchanged.
 
-## For the owner
+## ComplyAdvantage (re-read the same day)
 
-1. AML Watcher would pass ComplyAdvantage by 0.025 before rounding. ComplyAdvantage was last read on 2026-10-22, so it should be re-read before #1 changes.
-2. Complead and Sanction Scanner are one company and one screening engine. Listing both would give one vendor two places.
-3. ISO certificates of Complead and Sanction Scanner carry `status: confirmed`, and the reviews say "confirmed with the issuer". The PDFs were opened, but they do not name the issuing body, so nothing was confirmed with an issuer.
-4. AML Watcher names the UK list only in its sanctions page description. With three lists credited instead of four the sub-score stays 5.
+- The $99 Starter price holds for yearly billing only; month to month it is $119. Agentic starts at $149 or $179. Every tier is priced on the Starter plan page.
+- 3-day free trial with a card. Overage is 1.5 times the per-unit rate. The AI agents guide said no separate Agentic price was shown; corrected.
+- G2 4.3 (107) to 4.4 (111).
+
+## Decisions and open points
+
+1. Owner: list only Complead in AML, not Sanction Scanner.
+2. Owner: ISO certificate status of Complead and Sanction Scanner stays `confirmed`.
+3. Open: ComplyAdvantage overall 4.2 to 4.4 and Fraud 3.1 to 3.2 (dry runs).
+4. Open: with the new data RelyComply and Verified pass the KYB entry rules on a dry run (1.9 each), on old keys only. Not added.
+5. `rescore-kyb.mjs --write` now takes slugs and keeps the `category_scores:` header when another block follows.
 
 Not re-opened: Capterra, Trustpilot, Gartner, CB Insights, Mastercard, Foreks, Dünya, Paradergi, Chartis. They keep their October date in `sources[]`.

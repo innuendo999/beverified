@@ -67,8 +67,8 @@ sources:
     accessed: 2026-11
   - title: "Pricing"
     publisher: "ComplyAdvantage"
-    url: "https://complyadvantage.com/pricing/"
-    accessed: 2026-11
+    url: "https://complyadvantage.com/starter-plan/"
+    accessed: 2026-12
   - title: "Pricing and plans"
     publisher: "AML Watcher"
     url: "https://amlwatcher.com/pricing/"
