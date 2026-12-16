@@ -120,7 +120,7 @@ Trigger: email from Dan Ring (SEON), 15 Dec 2026, with tracked edits by Sherri J
 
 ### Dry runs (nothing written to category_scores, score or rankings.yml)
 
-v3.1 4.6 -> 4.8; Fraud 3.8 -> 4.3 (#1); iGaming 2.7 -> 3.7 (#2); AML 4.8 (#1); AML for Banks 4.6 (#1); eKYC 4.0 (#5); IDV 3.9 (#9); Liveness 3.2 (#11); Crypto KYC 3.1 (#6); Singapore 2.6 (#4); Know Your Agent 2.2 (#5).
+v3.1 4.6 -> 4.8; Fraud 3.8 -> 4.3 (#1); iGaming 2.8 -> 3.7 (#2); AML 4.8 (#1); AML for Banks 4.6 (#1); eKYC 4.0 (#5); IDV 3.9 (#9); Liveness 3.2 (#11); Crypto KYC 3.1 (#6); Singapore 2.6 (#4); Know Your Agent 2.2 (#5).
 
 ### Score flag
 
