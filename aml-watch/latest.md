@@ -1,45 +1,72 @@
 # AML watch 2026-12-16
 
-50 of 62 pages read for 10 providers in the AML ranking.
+135 of 152 pages read for 17 providers in the AML ranking.
 
 ## Record claims the cited page no longer supports
 
 The record cites this page for the field, but the list or term is no longer on it. Open the page, confirm, then fix the record in a PR.
 
+- **ComplyAdvantage** (complyadvantage) `capabilities.case_management.four_eyes`: term for four_eyes not found. https://complyadvantage.com/mesh/aml-customer-screening/
+- **SEON** (seon) `capabilities.whitelisting`: term for whitelisting not found. https://docs.seon.io/knowledge-base/data-enrichment/configure-screening-and-monitoring-settings
+- **SEON** (seon) `capabilities.list_updates`: no stated update time found on the page. https://docs.seon.io/faq/aml-api
+- **SEON** (seon) `capabilities.alert_reporting`: term for alert_reporting not found. https://docs.seon.io/whatsnew/advanced-tools-for-risk-based-aml-compliance
+- **AML Watcher** (amlwatcher) `capabilities.list_coverage`: lists not found: ofac, uk, un. https://amlwatcher.com/sanctions-screening/
+- **AML Watcher** (amlwatcher) `capabilities.fuzzy_matching`: term for fuzzy_matching not found. https://amlwatcher.com/pep-screening/
+- **AML Watcher** (amlwatcher) `capabilities.secondary_identifiers`: term for secondary_identifiers not found. https://amlwatcher.com/pep-screening/
+- **AML Watcher** (amlwatcher) `capabilities.calibration_docs`: term for calibration_docs not found. https://amlwatcher.com/pep-screening/
+- **AML Watcher** (amlwatcher) `integration.webhooks`: term for webhooks not found. https://amlwatcher.com/pep-screening/
+- **AML Watcher** (amlwatcher) `capabilities.data_provenance`: term for data_provenance not found. https://amlwatcher.com/press-release/aml-watcher-announces-availability-of-its-proprietary-databases-over-mcp-server/
+- **KYC Hub** (kychub) `capabilities.whitelisting`: term for whitelisting not found. https://www.kychub.com/adverse-media-screening
+- **KYC Hub** (kychub) `capabilities.alert_reporting`: term for alert_reporting not found. https://www.kychub.com/compliance-case-management
+- **KYC Hub** (kychub) `capabilities.data_provenance`: term for data_provenance not found. https://www.kychub.com/sanctions-screening
+- **KYC Hub** (kychub) `capabilities.transfer_screening`: term for transfer_screening not found. https://www.kychub.com/sanctions-screening
+- **Shufti Pro** (shufti-pro) `capabilities.fuzzy_matching`: term for fuzzy_matching not found. https://shuftipro.com/aml-screening/
+- **Shufti Pro** (shufti-pro) `capabilities.whitelisting`: term for whitelisting not found. https://shuftipro.com/aml-screening/
 - **Sumsub** (sumsub) `capabilities.alert_reporting`: term for alert_reporting not found. https://sumsub.com/case-management
 - **Sumsub** (sumsub) `capabilities.list_updates`: no stated update time found on the page. https://docs.sumsub.com/docs/data-sources-and-refreshment-times
+- **Complead** (complead) `capabilities.whitelisting`: term for whitelisting not found. https://complead.ai/products/client-screening-and-ongoing-monitoring
+- **Complead** (complead) `capabilities.case_management.four_eyes`: term for four_eyes not found. https://complead.ai/products/payment-screening
+- **Complead** (complead) `capabilities.alert_reporting`: term for alert_reporting not found. https://complead.ai/trust
 - **Castellum.AI** (castellum-ai) `capabilities.fuzzy_matching`: term for fuzzy_matching not found. https://www.castellum.ai/products/sanctions-and-peps-screening
 - **Castellum.AI** (castellum-ai) `capabilities.secondary_identifiers`: term for secondary_identifiers not found. https://www.castellum.ai/products/sanctions-and-peps-screening
+- **Castellum.AI** (castellum-ai) `capabilities.whitelisting`: term for whitelisting not found. https://www.castellum.ai/real-time-monitoring
+- **Castellum.AI** (castellum-ai) `integration.webhooks`: term for webhooks not found. https://www.castellum.ai/real-time-monitoring
+- **RelyComply** (relycomply) `capabilities.case_management.four_eyes`: term for four_eyes not found. https://relycomply.com/case-management/
+- **RelyComply** (relycomply) `capabilities.alert_reporting`: term for alert_reporting not found. https://relycomply.com/kyc-customer-screening/
+- **RelyComply** (relycomply) `capabilities.model_validation`: term for model_validation not found. https://relycomply.com/custom-configuration/
+- **MemberCheck** (membercheck) `capabilities.case_management.four_eyes`: term for four_eyes not found. https://membercheck.com/transaction-monitoring/
+- **MemberCheck** (membercheck) `capabilities.list_updates`: no stated update time found on the page. https://membercheck.com/pep-sanction-screening/
+- **MemberCheck** (membercheck) `capabilities.alert_reporting`: term for alert_reporting not found. https://membercheck.com/pep-sanction-screening/
+- **KYC360** (kyc360) `capabilities.whitelisting`: term for whitelisting not found. https://kyc360.com/solutions/aml-kyc-screening
+- **KYC360** (kyc360) `capabilities.alert_reporting`: term for alert_reporting not found. https://kyc360.com/solutions/aml-kyc-screening
+- **Napier** (napier) `capabilities.alert_reporting`: term for alert_reporting not found. https://www.napier.ai/client-screening
+- **Napier** (napier) `capabilities.model_validation`: term for model_validation not found. https://www.napier.ai/client-screening
 - **SmartSearch** (smartsearch) `capabilities.case_management.four_eyes`: term for four_eyes not found. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
 - **SmartSearch** (smartsearch) `capabilities.transfer_screening`: term for transfer_screening not found. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
 - **SmartSearch** (smartsearch) `capabilities.alert_reporting`: term for alert_reporting not found. https://www.smartsearch.com/solutions/configurability-and-automation
-- **Napier** (napier) `capabilities.alert_reporting`: term for alert_reporting not found. https://www.napier.ai/client-screening
-- **Napier** (napier) `capabilities.model_validation`: term for model_validation not found. https://www.napier.ai/client-screening
 - **Strise** (strise) `capabilities.fuzzy_matching`: term for fuzzy_matching not found. https://strise.ai/product/screening-and-alert-triage
 - **KYCAID** (kycaid) `capabilities.transfer_screening`: term for transfer_screening not found. https://docs.kycaid.com/risks-check/crypto
 - **KYCAID** (kycaid) `integration.webhooks`: term for webhooks not found. https://docs.kycaid.com/callbacks/verification-status-changed
-- **KYC360** (kyc360) `capabilities.fuzzy_matching`: term for fuzzy_matching not found. https://kyc360.com/solutions/aml-kyc-screening
-- **KYC360** (kyc360) `capabilities.whitelisting`: term for whitelisting not found. https://kyc360.com/solutions/aml-kyc-screening
-- **KYC360** (kyc360) `capabilities.alert_reporting`: term for alert_reporting not found. https://kyc360.com/solutions/aml-kyc-screening
-- **KYC Hub** (kychub) `capabilities.alert_reporting`: term for alert_reporting not found. https://www.kychub.com/compliance-case-management
-- **KYC Hub** (kychub) `capabilities.transfer_screening`: term for transfer_screening not found. https://www.kychub.com/aml-screening
-- **KYC Hub** (kychub) `integration.webhooks`: term for webhooks not found. https://www.kychub.com/ops-flow
 
 ## Candidates: terms found where the record says not disclosed
 
 A term is not a point. Read the passage on the page; change the record only if it states the feature plainly.
 
-- **Hawk AI** (hawkai) `capabilities.data_provenance`: "Services. Get support Similar products Payment Screening By ComplyAdvantage Payment Screening by ComplyAdvantage is an intelligent, rea"
-- **Hawk AI** (hawkai) `capabilities.transliteration`: "choosing how Hawk treats extra tokens, phonetic variations, transliteration, and other naming differences. Proven results In an"
-- **Hawk AI** (hawkai) `capabilities.calibration_docs`: "es disposition steps for your team to review. You configure fuzzy matching and list logic yourself, self-serve, and test chan"
-- **SmartSearch** (smartsearch) `capabilities.secondary_identifiers`: "your customer by simply entering in their name, address and date of birth. Taking just a few seconds to complete, our robust system a"
-- **SmartSearch** (smartsearch) `capabilities.calibration_docs`: "are rescreened every night for changes in status. Advanced fuzzy matching accounts for aliases, misspellings, transliteratio"
-- **Napier** (napier) `capabilities.calibration_docs`: "e layers. Multi-configuration screening lets your team tune thresholds and rules per customer risk profile first, cutting out the"
-- **Strise** (strise) `capabilities.calibration_docs`: "be treated. Set risk weights, escalation rules, and review thresholds once, then the same policy applies consistently across eve"
-- **Strise** (strise) `capabilities.case_management.four_eyes`: "for review Each time an assessment is sent to reviewers for four-eyes sign-off, including a resubmission after changes were reque"
-- **KYCAID** (kycaid) `capabilities.transliteration`: "ag inside <head> : < script src = "https://forms.kycaid.com/scripts/iframe-resizer.min.js" ></ script > Initialise the resizer."
-- **KYC Hub** (kychub) `capabilities.transliteration`: "xt action. FP Resolver Proposes clears for name mismatches, transliterations and weak matches against your SOP, for an analyst t"
 - **KYC Hub** (kychub) `capabilities.calibration_docs`: "nd adverse media in 100+ languages. You can configure match thresholds, fuzzy logic and rescreen cadences per segment. Alerts rou"
+- **Shufti Pro** (shufti-pro) `capabilities.calibration_docs`: "ust name similarity. CONFIGURABLE NAME-MATCHING ENGINE Fine-tune matching with phonetic, diacritic, transliteration, name-order, a"
+- **Shufti Pro** (shufti-pro) `capabilities.model_validation`: "nitoring solution with implementation, integration and rule-tuning services. Your compliance team retains ownership of monitoring poli"
+- **Shufti Pro** (shufti-pro) `capabilities.transfer_screening`: "fraud risk during the verification process. --> --> Crypto Wallet Screening Screen crypto wallet addresses and associated entities agai"
+- **RelyComply** (relycomply) `capabilities.calibration_docs`: "character differences. Clear or escalate Matches below your threshold are recorded and cleared. Those above it open a case. Inves"
+- **MemberCheck** (membercheck) `capabilities.data_provenance`: "Rules, alerts, cases, dashboards, APIs and workflows. Your own data Start with a sample feed or upload your own transactions. C"
+- **KYC360** (kyc360) `capabilities.transliteration`: "uage name matching Yes Select name aliases held in multiple scripts (for example Cyrillic and Japanese) from flagged Dow Jones"
+- **Napier** (napier) `capabilities.calibration_docs`: "e layers. Multi-configuration screening lets your team tune thresholds and rules per customer risk profile first, cutting out the"
+- **SmartSearch** (smartsearch) `capabilities.calibration_docs`: "are rescreened every night for changes in status. Advanced fuzzy matching accounts for aliases, misspellings, transliteratio"
+- **Strise** (strise) `capabilities.calibration_docs`: "be treated. Set risk weights, escalation rules, and review thresholds once, then the same policy applies consistently across eve"
+- **KYCAID** (kycaid) `capabilities.transliteration`: "ses. Indicators of PEP Data Name: Including other names and transliterations Date of Birth: When available Role: Clearly specify"
+- **Sardine** (sardine) `capabilities.whitelisting`: "cument Verification","pages":[]},{"group":"Blocklist \u0026 Allowlist","pages":[]},{"group":"Custom List","pages":[]},{"group":"F"
+- **Sardine** (sardine) `capabilities.calibration_docs`: "ions risk faster with real-time AI screening & configurable thresholds --- **Quick links:** [Human page](https://www.sardine.ai/s"
+- **Sardine** (sardine) `capabilities.model_validation`: "creates a clear audit trail for internal quality assurance, model validation, and regulatory examinations. Sardine provides explainable"
+- **Sardine** (sardine) `integration.webhooks`: ""pages":[{"group":"API Test Data","pages":[]}]}]},{"group":"Webhooks","pages":[]},{"group":"CDN Integrations","pages":[]}]},{"ta"
 
 ## Changes since the last run
 
@@ -50,7 +77,9 @@ None (or first run).
 
 Check these by hand (browser) or ask the owner for a screenshot.
 
-- ComplyAdvantage (complyadvantage-766450): fetch: HTTP 404; curl: curl: (22) The requested URL returned error: 404. https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/441197968824603
+- SEON (seon-4b8b03): fetch: HTTP 404; curl: curl: (22) The requested URL returned error: 404. https://seon.io/products/aml-screening-platform
+- AML Watcher (amlwatcher-5077a0): page text under 500 characters (rendered by script?). https://doc.amlwatcher.com/docs/introduction
+- KYC Hub (kychub-fdef0f): page text under 500 characters (rendered by script?). https://dashboard.kychub.com/v3/api-docs/
 - Castellum.AI (castellum-ai-f71daf): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://support.castellum.ai/hc/en-us/articles/32906410850580-Will-we-get-a-notice-if-the-screened-party-generates-an-alert
 - Castellum.AI (castellum-ai-5175b9): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://support.castellum.ai/hc/en-us/articles/37891509248788-Delta-Screening-vs-Real-Time-Monitoring
 - Castellum.AI (castellum-ai-a9ce30): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://support.castellum.ai/hc/en-us/articles/4414202083476-Using-Batch-Screen
@@ -59,6 +88,9 @@ Check these by hand (browser) or ask the owner for a screenshot.
 - Castellum.AI (castellum-ai-9c0545): fetch: HTTP 404; curl: curl: (22) The requested URL returned error: 404. https://www.castellum.ai/products/api
 - Castellum.AI (castellum-ai-abbf09): fetch: HTTP 404; curl: curl: (22) The requested URL returned error: 404. https://www.castellum.ai/products/bulk-data
 - Hawk AI (hawkai-1dc10e): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://hawk.ai/
-- Hawk AI (hawkai-ec8145): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://hawk.ai/solutions/fraud
+- Hawk AI (hawkai-47791f): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://hawk.ai/solutions/aml/transaction-monitoring
 - Hawk AI (hawkai-f2c5ab): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://hawk.ai/our-products/customer-screening
 - Hawk AI (hawkai-c6d31b): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://hawk.ai/our-products/customer-risk-rating
+- Hawk AI (hawkai-6507d8): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://hawk.ai/solutions/screening/customer-screening
+- Hawk AI (hawkai-d50f13): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://hawk.ai/solutions/aml/risk-exposure-agent
+- Hawk AI (hawkai-df3148): fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://hawk.ai/solutions/screening/payment-screening
