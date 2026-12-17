@@ -35,7 +35,9 @@ const NOT_GA = {
   socure: "KYB is RiskOS orchestration of resold partner data (Middesk, Kyckr, Baselayer, Markaaz), out of the ICP per spec section 2; owner: out (14 Dec 2026)",
 };
 // Pending owner decision: shown in the report, still scored.
-const PENDING = {};
+const PENDING = {
+  infobelpro: "company data vendor (spec sections 2 and 12 item 3 leave data vendors unscored), though it meets rules 2 and 3; owner to decide (15 Dec 2026)",
+};
 
 export const RUBRIC = [
   ["registry", "Registry verification", 25],
