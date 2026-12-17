@@ -53,7 +53,7 @@ As v3.1, IDV 1.0 and Budget KYC 1.0:
 - Sub-score 1 to 5, in steps of 0.5, from the guide below (round half up). The same data gives the same sub-score.
 - Each sub-score lists its evidence level (Independent, Vendor-stated, Hands-on). Almost all fraud evidence is Vendor-stated; the review says so.
 - A feature we can't find in the vendor's public material earns no points, and the criterion's weight does not move to other criteria, so keeping documentation private never lifts a score (same rule as AML 1.0 and AML for Banks 1.0). Pages behind a login or a contact form don't count.
-- Fraud score = weighted average, rounded to 0.1. Ties on the rounded score: higher unrounded score first, then name (owner, 14 Dec 2026). Stored in `category_scores.fraud-prevention`, never replaces the overall score.
+- Fraud score = weighted average, rounded to 0.1. Ties on the rounded score: higher unrounded score first, then name (owner, 14 Dec 2026). Stored in `category_scores.fraud-prevention`. For providers with `primary_category: fraud-prevention` it is also the overall score (owner, 2026-12-17); for everyone else it never replaces it.
 - User ratings stay outside. Payment, affiliate, paid-link or sponsored status never enters any criterion.
 - Values are read from the record (`capabilities{}`, `integration{}`, `certifications[]`, `pricing`, `incidents.yml`), never retyped. `yes` and `add_on` both count.
 
