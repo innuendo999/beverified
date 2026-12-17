@@ -20,11 +20,11 @@ categories:
 link:
   url: https://cryptoswift.eu
   type: none
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
 verdict: "CryptoSwift is our top Travel Rule pick, a hosted Travel Rule API for EU crypto firms that want prices on the website and its own STRIP network, with a confirmed link to CODE. Receiving is free; plans that send start at €600 a month on annual billing. We found no TRUST or TRISA link, no counterparty is live on its TRP support yet, and the company was registered in 2023."
 what_is:
-- CryptoSwift is a hosted Travel Rule platform. A VASP sends transaction and originator and beneficiary data to one REST API, and CryptoSwift delivers it to the counterparty VASP, returns the delivery status and a risk result, and applies the customer's own rules to proceed, wait for more information, send the transfer to manual review or block it. Messages travel over STRIP, CryptoSwift's own open-source JSON messaging standard. Around the messaging sit a client dashboard, a rule engine, a Travel Rule risk score, a VASP directory with counterparty profiles, and wallet screening through KYT providers the customer already uses. An on-premises add-on called Outpost keeps personal data in the customer's own database while the cloud platform handles routing. Its network page counts 302 connected VASPs, meaning VASPs that already receive messages through CryptoSwift, some of them receive-only, and 115 verified members that have claimed their account. The homepage also claims 2,500+ reachable VASPs and 85+ jurisdictions. We could not check any of these figures.
+- CryptoSwift is a hosted Travel Rule platform. A VASP sends transaction and originator and beneficiary data to one REST API, and CryptoSwift delivers it to the counterparty VASP, returns the delivery status and a risk result, and applies the customer's own rules to proceed, wait for more information, send the transfer to manual review or block it. Messages travel over STRIP, CryptoSwift's own open-source JSON messaging standard. Around the messaging sit a client dashboard, a rule engine, a Travel Rule risk score, a VASP directory with counterparty profiles, and wallet screening through KYT providers the customer already uses. An on-premises add-on called Outpost keeps personal data in the customer's own database while the cloud platform handles routing. Its network page counts 302 connected VASPs, meaning VASPs that already receive messages through CryptoSwift, some of them receive-only, and 117 verified members that have claimed their account. The homepage also claims 2,500+ reachable VASPs and 85+ jurisdictions. We could not check any of these figures.
 - 'Before you buy, check how far CryptoSwift reaches outside its own network. CODE, the Korean Travel Rule network, lists CryptoSwift on its homepage among the networks it connects to. Ospree''s developer docs describe CryptoSwift as a route for Ospree customers, and on 17 November 2026 the two companies announced two-way message exchange. CryptoSwift says it has received transfers from the Notabene network since September 2025, and told us in November 2026 that the link works in one direction only: its customers cannot send to Notabene. Its network page says it handles TRP behind the scenes. CryptoSwift told us it has built TRP support but no counterparty is live on it yet, and OpenVASP''s TRP page does not list CryptoSwift. We found no TRUST or TRISA link. A counterparty outside the network can still get the data: CryptoSwift''s docs say you give the VASP''s name, email or other contact details and it delivers the message.'
 - The company is CryptoSwift OÜ of Tartu, Estonia (registry code 16668875). It says it was founded in 2022; the Estonian register shows the company registered on 3 February 2023. Indrek Ulst is CEO and founder and Uve Poom is COO and co-founder. In July 2025 it raised a €510,000 pre-seed round from Tenity, Startup Wise Guys, DEPO Ventures and angel investors. Blockpass, Global Ledger and Lexters have announced partnerships with it. Named customers include Januar, a Danish payment institution with a MiCA licence, Striga (now part of Lightspark), Change, CryptoVoucher and Instacoins.
 features:
@@ -35,6 +35,7 @@ features:
 - A claim feature for incoming transfers that arrive without Travel Rule data, where CryptoSwift tries to identify the sending VASP and requests the missing information.
 - Free sandbox with separate credentials, a developer portal with interactive demos, and Outpost on the Enterprise plan for keeping personal data on your own premises.
 - A Partner API for compliance platforms that resell CryptoSwift under their own brand, and for Travel Rule networks that want to exchange messages with CryptoSwift customers.
+- ID document and liveness checks through Ondato inside the wallet verification step, and an MCP server for AI tools, both announced in December 2026.
 pricing:
   summary: "CryptoSwift publishes its plans. A free plan receives Travel Rule messages in production; sending is paid. Essentials costs €600 a month and Professional €1,200 a month, both billed annually and paid upfront, so the minimum is €7,200 or €14,400 a year. Quarterly billing costs €750 or €1,500 a month. Plans are sized in monthly credits (2,000, 6,000 and 20,000+). The developer docs price each action in credits: one for an outgoing Travel Rule transfer, a detected incoming transfer, a wallet check or a self-hosted wallet verification, two for a wallet verification with a risk score and five for an AML screening. Versions with full KYT reports cost €1,200 and €2,000 a month on annual billing. CryptoSwift told us on 18 November 2026 that use above the allowance is billed, at the monthly fee divided by the number of included transactions per extra credit; its pricing page and docs do not say this yet. Enterprise is quoted. There is no setup fee and the integration sandbox is free."
   plans:
@@ -81,10 +82,10 @@ pricing:
     source: 2
     verified: 2026-12
   - label: What a credit buys
-    value: 1 credit per outgoing Travel Rule transfer, detected incoming transfer, Know Your Wallet check or self-hosted wallet verification; 2 for a wallet verification with risk score; 5 for an AML screening; KYT checks quoted; overage is not described in the docs
+    value: 1 credit per outgoing Travel Rule transfer, detected incoming transfer, Know Your Wallet check or self-hosted wallet verification; 2 for a wallet verification with risk score or a full KYT report; 5 for an AML screening; use above the allowance is not described in the docs
     kind: official
     source: 32
-    verified: 2026-11
+    verified: 2026-12
   - label: Free
     value: €0; receive Travel Rule messages in production and test in the sandbox; sending is paid
     kind: official
@@ -161,13 +162,17 @@ facts:
   value: ISO/IEC 27001:2022, certificate 273AGIC080104 from Accurate Global, valid until 8 July 2029 (listed in the certification body's register); no SOC 2 claim found
   source: 35
   evidence: independent
+- label: Risk score
+  value: From Scorechain and AMLBot data; verified VASPs in its own network always get the lowest risk score
+  source: 39
+  evidence: vendor
 pros:
 - Prices on the website, from €600 a month on annual billing, with a published credit table, no setup fee and a free sandbox
 - Four self-hosted wallet checks, including signatures that CryptoSwift says work with 600+ wallet apps
 - A rule engine and risk score that can approve, hold, escalate or block each transfer automatically
 cons:
 - No TRUST or TRISA link found, and no counterparty is live on its TRP support yet; reach beyond STRIP rests on CODE and incoming-only Notabene transfers
-- No SOC 2 report, and no support response times are published for any plan
+- No SOC 2 report, and the plans page gives no support response times
 - A young, small company, registered in 2023 with a €510,000 pre-seed round
 alternatives:
 - slug: 21analytics
@@ -206,7 +211,7 @@ faq:
 - q: What is STRIP?
   a: STRIP is CryptoSwift's own open-source, JSON-based standard for exchanging Travel Rule data. Its repository is public on GitLab. Other networks, such as CODE, reach CryptoSwift customers through their own integrations with CryptoSwift.
 - q: How does CryptoSwift verify self-hosted wallets?
-  a: CryptoSwift offers four methods to verify self-hosted wallets. The customer signs a message with the wallet's private key, sends a small test transfer, uploads a photo or video as proof, or declares ownership. CryptoSwift says signatures work with 600+ wallet apps on EVM networks, Bitcoin, Solana and Tron. Since September 2026 you can also ask for a guided selfie or source-of-funds documents. The selfie step does not match the face to an ID document.
+  a: CryptoSwift offers four methods to verify self-hosted wallets. The customer signs a message with the wallet's private key, sends a small test transfer, uploads a photo or video as proof, or declares ownership. CryptoSwift says signatures work with 600+ wallet apps on EVM networks, Bitcoin, Solana and Tron. Since September 2026 you can also ask for a guided selfie or source-of-funds documents. The selfie step does not match the face to an ID document; since December 2026 that check is available through Ondato.
 - q: Is CryptoSwift SaaS or self-hosted?
   a: CryptoSwift is a hosted service on Google Cloud. On the Enterprise plan, an extension called Outpost runs in your own infrastructure so personal data stays in your database, while the cloud platform still handles messaging and routing.
 - q: Is CryptoSwift ISO 27001 certified?
@@ -274,7 +279,7 @@ sources:
 - title: CryptoSwift homepage
   publisher: CryptoSwift
   url: https://cryptoswift.eu/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Pricing
   publisher: CryptoSwift
   url: https://cryptoswift.eu/pricing/
@@ -282,11 +287,11 @@ sources:
 - title: About
   publisher: CryptoSwift
   url: https://cryptoswift.eu/about/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Travel Rule compliance platform and API
   publisher: CryptoSwift
   url: https://cryptoswift.eu/product/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Self-hosted wallet verification
   publisher: CryptoSwift
   url: https://cryptoswift.eu/self-hosted-wallet-verification/
@@ -294,15 +299,15 @@ sources:
 - title: Partners
   publisher: CryptoSwift
   url: https://cryptoswift.eu/partners/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: CODE homepage, interoperability
   publisher: CODE (CodeVASP)
   url: https://www.codevasp.com/en
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Travel Rule interoperability, CryptoSwift
   publisher: Ospree
   url: https://docs.ospree.io/developers/travel-rule/interoperability/cryptoswift
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'What''s new in CryptoSwift: September product updates'
   publisher: CryptoSwift
   url: https://cryptoswift.eu/crypto-travel-rule-platform-updates-and-new-features/
@@ -318,15 +323,15 @@ sources:
 - title: Terms and conditions
   publisher: CryptoSwift
   url: https://cryptoswift.eu/terms-conditions/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Privacy policy
   publisher: CryptoSwift
   url: https://cryptoswift.eu/privacy-policy/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'Case study: how Januar and CryptoSwift help CASPs process stablecoins'
   publisher: CryptoSwift
   url: https://cryptoswift.eu/case-study-how-januar-and-cryptoswift-help-casps-process-stablecoins/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'Case study: fast-track Travel Rule integration with Striga'
   publisher: CryptoSwift
   url: https://cryptoswift.eu/case-study-fast-track-travel-rule-integration-with-striga/
@@ -394,15 +399,15 @@ sources:
 - title: Frequently asked questions
   publisher: CryptoSwift docs
   url: https://docs.cryptoswift.eu/en/docs/resources/faq
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Credit usage
   publisher: CryptoSwift docs
   url: https://docs.cryptoswift.eu/docs/resources/credit-usage
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: CryptoSwift Partner API
   publisher: CryptoSwift docs
   url: https://docs.cryptoswift.eu/en/partners
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Travel Rule Protocol (TRP)
   publisher: OpenVASP Association
   url: https://www.openvasp.org/trp
@@ -420,6 +425,26 @@ sources:
   publisher: "CryptoSwift"
   url: https://cryptoswift.eu/crpytoswift-product-updates/
   accessed: '2026-12'
+- title: "Supported blockchains"
+  publisher: "CryptoSwift docs"
+  url: https://docs.cryptoswift.eu/docs/integration-guides/self-hosted-wallet-verification/supported-blockchains
+  accessed: '2026-12'
+- title: "Travel Rule Risk Score"
+  publisher: "CryptoSwift docs"
+  url: https://docs.cryptoswift.eu/docs/workflows/travel-rule-risk-score
+  accessed: '2026-12'
+- title: "MCP server and developer portal overview"
+  publisher: "CryptoSwift docs"
+  url: https://docs.cryptoswift.eu/llms.txt
+  accessed: '2026-12'
+- title: "CryptoSwift Graduates 2026 Mastercard Lighthouse FINITIV Program as the Overall Winner"
+  publisher: "CryptoSwift"
+  url: https://cryptoswift.eu/cryptoswift-wins-mastercard-lighthouse-2026-fall-programme/
+  accessed: '2026-12'
+- title: "Compliance documentation"
+  publisher: "CryptoSwift docs"
+  url: https://docs.cryptoswift.eu/docs/workflows/data-privacy-record-keeping/retention-audit-evidence
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -430,7 +455,11 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- "Re-check 2026-12-16: ISO certificate still on Accurate Global's register. The network page names TRP and TAP without a live counterparty, so both stay pending. Enterprise lists 24/7 SLA-backed support without published terms."
+- 'Deep pass 2026-12-17: 12 site pages, 20 developer docs pages, terms, the network page and Ospree''s docs read in the browser. Ospree''s docs still say the CryptoSwift route is not available in Sandbox or Production, while CryptoSwift''s December update calls Ospree a supported network partner; the route stays pending.'
+- The docs offer a compliance package (ZIP) with a service level agreement and a retention policy. It was not downloaded, so neither is counted.
+- CryptoSwift's network page lists BeVerified among 29 ecosystem partners (Compliance research). The owner was told on 2026-12-17. It has no effect on the score.
+- 'Pricing page: 2,500+ ''identified'' VASPs; homepage: 2,500+ ''reachable'' VASPs. Screened transfer works out at EUR 0.30 (Essentials) and EUR 0.20 (Professional) on annual billing. Failed webhook deliveries are not retried, per the docs.'
+- 'Re-check 2026-12-16: ISO certificate still on Accurate Global''s register. The network page names TRP and TAP without a live counterparty, so both stay pending. Enterprise lists 24/7 SLA-backed support without published terms.'
 - 'Record decisions: link.type none (suggested by 21 Analytics, a partner ranked in Travel Rule; no commercial relationship with CryptoSwift recorded, and the suggestion has no influence on the score). Categories travel-rule only: CryptoSwift integrates third-party KYT and its selfie step is a liveness check without ID matching, so it is not a crypto KYC provider. Logo: wordmark supplied by the editor on 30 Oct 2026 (CryptoSwift logo with white text); text recoloured to the site ink colour (#14141A) for the light background, icon colour unchanged. Wikidata id not found; kg_mid unknown.'
 - 'Networks: CODE homepage (codevasp.com/en, Oct 2026) lists CryptoSwift under "Interoperability" with CodeVASP, VerifyVASP, GTR, Sumsub, Sygna and Notabene, shows its logo, and carries a news item dated 23 Dec 2025 that CryptoSwift integrates with CodeVASP. Notabene: CryptoSwift product update of 10 Sep 2025 says incoming transactions from the Notabene network can be received after registering a webhook in a free Notabene account; no outgoing route to Notabene stated. Ospree docs (undated) describe CryptoSwift as an interoperability route for Ospree customers, no direct CryptoSwift integration needed. CryptoSwift FAQ text, as quoted on its product and partners pages, describes TRP, TRUST, TRISA, Sygna Bridge and VerifyVASP as protocols on the market but does not say CryptoSwift supports them. The ecosystem page (cryptoswift.eu/ecosystem/ redirects to cryptoswift.network) could not be opened: the fetch tool refused it and the browser pane blocks the domain. Re-check it when possible; it may list more networks.'
 - 'Network size, vendor figures differ by date: homepage 250+ connected and 2,500+ reachable VASPs, 85+ jurisdictions (Oct 2026); GetApp listing 2,000+ identified VASPs/CASPs; guide of Jan 2025 over 1,000 identified VASPs. Record uses the homepage figures, labelled vendor-stated.'
@@ -442,7 +471,7 @@ verification_notes:
 - 'STRIP: GitLab topic page shows the project CryptoSwift / STRIP with 1 star, last updated 14 Oct 2025; the repository itself was not opened. Developer docs (docs.cryptoswift.eu, api.cryptoswift.eu) were not opened: the fetch tool refused them. Sandbox, webhooks and REST are from the product and pricing pages.'
 - 'User ratings: GetApp UK and Software Advice AU show 0 reviews (a star graphic is shown with no reviews behind it). No G2, Capterra or SourceForge reviews found. user_ratings left empty.'
 - 'Vendor claims checked and not used: "lightest integration effort on the market" (tech.eu quote, not measurable); payment logos (Mastercard Identity Check, VISA Secure, Swedbank) are checkout badges, not partners or customers.'
-- 'No enforcement action, breach disclosure, litigation or acquisition involving CryptoSwift found in searches to 30 Oct 2026.'
+- No enforcement action, breach disclosure, litigation or acquisition involving CryptoSwift found in searches to 30 Oct 2026.
 - 'Update 17 Nov 2026 (partial re-check, last_verified unchanged): cryptoswift.network and docs.cryptoswift.eu are now readable by WebFetch (cryptoswift.eu/ecosystem/ 302s to cryptoswift.network; dev.cryptoswift.eu 302s to docs.cryptoswift.eu). Network page: "We handle CODE, TAP, IVMS101, TRP and other protocols and data standards behind the scenes", no status; 254 connected VASPs (Send & Receive and Receive only), 115 verified members (claimed account and onboarding), 28 partners, 2,500+ exchange profiles, 10,000+ other entity profiles; Travel Rule partners named: CodeVASP, Ospree. OpenVASP TRP page (17 Nov) names 21 Analytics, Blockchain Intelligence Group and Ospree, not CryptoSwift, so TRP is vendor-stated. TAP not defined on the page; not used. Ospree: CryptoSwift post 17 Nov 2026 (Uve Poom) announces mutual message exchange, no go-live date; Ospree docs page (undated) says no direct CryptoSwift integration is needed. CODE homepage still lists CryptoSwift (17 Nov). Docs FAQ: counterparty need not be on CryptoSwift, delivery from VASP name, email or contact details; a compliance package with audit evidence is offered for due diligence, no certificate named. Credit usage page: outgoing transfer 1, incoming detection 1 (only while enabled), KYW 1, self-hosted wallet verification 1, with risk score 2, AML screening 5, KYT on request; overage not described. Partner API: reseller (white-label) track and a network track; no external network named. Pricing page unchanged (17 Nov). Blog: no certification, funding or pricing news since Sep 2026. G2 seller page checked by the editor in a browser (screenshot, 17 Nov 2026): 5 reviews, average 4.9, product "Travel Rule & Crypto Compliance Hub", newest review 12 Nov 2026, the three visible reviews dated 12 Nov, 5 Nov and 15 Oct 2026 and all organic; no criticism in the visible reviews, so criticize stays empty. G2 is blocked for WebFetch and in the browser pane. User ratings are not part of the score. Score and score_breakdown values unchanged pending the Travel Rule methodology.'
 - 'Update 18 Nov 2026 (answers from CryptoSwift by email to the editor, 18 Nov 2026; partial re-check, last_verified unchanged). ISO/IEC 27001: certificate copy shared by CryptoSwift (CryptoSwift OÜ, Rukki 28 Tartu, ISO/IEC 27001:2022, SoA v1.0 of 18 May 2026, decision and issue 9 Jul 2026, expiry 8 Jul 2029, surveillance 8 Jul 2027 and 8 Jul 2028, no. 273AGIC080104); the same record is returned by the public register query on accurateiso.com (editor screenshot and WebFetch, 18 Nov 2026). Accurate Global states accreditation by United Accreditation Foundation (accurateiso.com/accreditation); IAF lists UAF as an IAF MLA signatory, with ISO/IEC 27001 in its MLA scope since IAF resolution 2022-16. Status vendor_stated to confirmed. IAF CertSearch not checked. TRP: CryptoSwift says support is added but no counterparty is live; network status claimed to pending. Notabene: incoming only, confirmed by CryptoSwift. Overage: CryptoSwift says extra use is billed at monthly fee divided by included transactions per credit; not on the pricing page or the credit usage page (checked 18 Nov 2026), so stated in copy as told to us, not as a pricing item. Screenshots: CryptoSwift allows publication of sandbox screenshots and offered demo-environment screenshots with dummy data; none received yet. Score and score_breakdown unchanged; the Compliance sub-score (3.8) was set while ISO was vendor-stated and is left to the editor.'
 application_category: Travel Rule Compliance Software
@@ -565,16 +594,21 @@ screenshots_meta:
   note: "The transfers are test transfers between our sandbox account and CryptoSwift's demo bank, so these screens show how the product works, not how it performs with live counterparties. The VASP directory and the widget show CryptoSwift's own sandbox data."
   permission: own sandbox account; CryptoSwift not asked yet (owner to decide)
 changes:
+- date: '2026-12-17'
+  text: Supported blockchains, the risk score rule for network members, credit cost of full KYT reports, and ID checks through Ondato added.
 - date: '2026-11-27'
-  text: 'Screenshots from our own sandbox account added, with AML providers, the Notabene webhook and rule decisions seen there.'
+  text: Screenshots from our own sandbox account added, with AML providers, the Notabene webhook and rule decisions seen there.
 - date: '2026-11-18'
-  text: 'ISO/IEC 27001:2022 certificate confirmed in the certification body''s register. TRP status, the one-way Notabene link and billing above the credit allowance updated from CryptoSwift''s answers.'
+  text: ISO/IEC 27001:2022 certificate confirmed in the certification body's register. TRP status, the one-way Notabene link and billing above the credit allowance updated from CryptoSwift's answers.
 - date: '2026-11-17'
   text: 'Networks, pricing and user ratings updated: Ospree route, TRP claim, delivery to VASPs outside the network, network figures, credit costs from the developer docs and G2 ratings.'
 product_history:
 - date: '2026-12-16'
   text: Free plan that receives Travel Rule messages in production, and priced plans with KYT reports, seen on the pricing page.
   source: 2
+- date: '2026-11-18'
+  text: Won the Mastercard Lighthouse FINITIV programme for autumn 2026.
+  source: 41
 category_scores:
 # Travel Rule score: generated by scripts/rescore-travel-rule.mjs, do not edit
   travel-rule:

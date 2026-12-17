@@ -1,0 +1,322 @@
+{
+ "verified": {
+  "sources": [
+   {
+    "title": "Screening in the AML Portal",
+    "publisher": "Verified",
+    "url": "https://support.verified.eu/guide/screening-in-the-aml-portal",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Data availability and sources in the AML Portal",
+    "publisher": "Verified",
+    "url": "https://support.verified.eu/guide/data-availability-and-sources-in-the-aml-portal",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Company information monitoring",
+    "publisher": "Verified",
+    "url": "https://support.verified.eu/guide/company-information-monitoring",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AML Portal release notes",
+    "publisher": "Verified",
+    "url": "https://support.verified.eu/guide/aml-release-notes",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Environments",
+    "publisher": "Verified (Assently)",
+    "url": "https://developer.assently.com/docs/environments",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "CoreID client API and configuration",
+    "publisher": "Verified (Assently)",
+    "url": "https://developer.assently.com/docs/client-api-and-configuration",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Trust center: reliability",
+    "publisher": "Verified",
+    "url": "https://www.verified.io/trust-center-reliability",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Service availability and maintenance",
+    "publisher": "Verified",
+    "url": "https://support.verified.eu/guide/service-availability-and-maintenance",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "How does screening work",
+    "publisher": "Verified",
+    "url": "https://support.verified.eu/guide/how-does-screening-work",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Aspia chooses Verified for AML/KYC and client onboarding",
+    "publisher": "Verified",
+    "url": "https://www.verified.io/insights/aspia-chooses-verified",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Adverse media screening",
+    "publisher": "Verified",
+    "url": "https://support.verified.eu/guide/adverse-media-screening",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "identity_verification": {
+    "status": "partial",
+    "note": "eID, or passport chip read in a separate app; no selfie check described",
+    "checked": "2026-12",
+    "source": 22
+   },
+   "adverse_media": {
+    "status": "add_on",
+    "note": "paid per transaction and off by default; top 10 articles shown",
+    "checked": "2026-12",
+    "source": "@11"
+   },
+   "fuzzy_matching": {
+    "status": "partial",
+    "note": "phonetic and letter-distance matching; the score threshold is changed by Verified, not by you",
+    "checked": "2026-12",
+    "source": "@1"
+   },
+   "transliteration": {
+    "status": "yes",
+    "note": "non-Latin names converted to Latin script before matching",
+    "checked": "2026-12",
+    "source": "@1"
+   },
+   "secondary_identifiers": {
+    "status": "yes",
+    "note": "date of birth narrows and scores matches",
+    "checked": "2026-12",
+    "source": "@1"
+   },
+   "whitelisting": {
+    "status": "partial",
+    "note": "hits can be marked as false positives; cleared alerts stay on the overview card",
+    "checked": "2026-12",
+    "source": "@1"
+   },
+   "calibration_docs": {
+    "status": "yes",
+    "note": "help article explains match scores and thresholds",
+    "checked": "2026-12",
+    "source": "@1"
+   },
+   "alert_explanation": {
+    "status": "partial",
+    "note": "each hit says which name and birth date parts match",
+    "checked": "2026-12",
+    "source": "@1"
+   },
+   "alert_reporting": {
+    "status": "not_disclosed",
+    "note": "CSV export of projects; no alert or update-time reports described",
+    "checked": "2026-12"
+   },
+   "model_validation": {
+    "status": "not_disclosed",
+    "note": "not described",
+    "checked": "2026-12"
+   },
+   "transfer_screening": {
+    "status": "not_disclosed",
+    "note": "nothing found on vendor pages",
+    "checked": "2026-12"
+   },
+   "batch_screening": {
+    "status": "partial",
+    "note": "mass upload creates customer projects, which are then screened",
+    "checked": "2026-12",
+    "source": "@4"
+   },
+   "data_provenance": {
+    "status": "yes",
+    "note": "Dow Jones for PEP and sanctions, Valu8 and Nordic registers for companies",
+    "checked": "2026-12",
+    "source": "@2"
+   },
+   "pep_tiers": {
+    "status": "yes",
+    "note": "relatives, associates and special interest persons; former PEPs drop out after 18 months",
+    "checked": "2026-12",
+    "source": "@1"
+   },
+   "list_coverage": {
+    "status": "yes",
+    "lists": [
+     "ofac",
+     "eu",
+     "uk",
+     "un"
+    ],
+    "note": "four lists named in an article; the help centre names EU, UN, the Finnish freeze list and Dow Jones global data",
+    "source": 28,
+    "checked": "2026-12"
+   },
+   "kyb_registry": {
+    "status": "yes",
+    "note": "company registers of Sweden, Finland, Norway and Denmark",
+    "checked": "2026-12",
+    "source": "@2"
+   },
+   "kyb_ubo": {
+    "status": "partial",
+    "note": "Swedish beneficial owner register and a Norwegian ownership map; not available for Denmark",
+    "checked": "2026-12",
+    "source": "@2"
+   },
+   "kyb_monitoring": {
+    "status": "add_on",
+    "note": "paid, off by default; Norwegian beneficial owners are not monitored",
+    "checked": "2026-12",
+    "source": "@3"
+   },
+   "data_residency": {
+    "status": "partial",
+    "note": "hosted on AWS in Stockholm, with failover in the EEA; no choice of region",
+    "checked": "2026-12",
+    "source": "@7"
+   }
+  },
+  "integration": {
+   "sdk_web": {
+    "status": "partial",
+    "note": "JavaScript library for eID login (CoreID) only",
+    "checked": "2026-12",
+    "source": "@6"
+   },
+   "sandbox": {
+    "status": "partial",
+    "note": "test environment for the Assently e-sign and eID APIs; none described for AML",
+    "checked": "2026-12",
+    "source": "@5"
+   },
+   "support_hours": {
+    "status": "partial",
+    "note": "normal service hours, per the terms; hours not given",
+    "checked": "2026-12",
+    "source": "@8"
+   }
+  }
+ },
+ "verifymy": {
+  "sources": [
+   {
+    "title": "Age assurance privacy and security",
+    "publisher": "VerifyMy",
+    "url": "https://verifymy.io/age-assurance/age-assurance-privacy-and-security/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Facial age estimation",
+    "publisher": "VerifyMy",
+    "url": "https://verifymy.io/age-assurance/facial-age-estimation/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Age assurance developer documentation",
+    "publisher": "VerifyMy",
+    "url": "https://verifymy.io/developer-documentation/age-verification-estimation/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Mobile phone number age checks",
+    "publisher": "VerifyMy",
+    "url": "https://verifymy.io/age-assurance/mobile-phone/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Filing history, company 12050874",
+    "publisher": "Companies House",
+    "url": "https://find-and-update.company-information.service.gov.uk/company/12050874/filing-history",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "age_on_device": {
+    "status": "no",
+    "note": "the face scan is sent to a VerifyMy server",
+    "checked": "2026-12",
+    "source": "@1"
+   },
+   "age_challenge_age": {
+    "status": "not_disclosed",
+    "note": "an FAQ heading on a conservative threshold has no published answer",
+    "checked": "2026-12",
+    "source": "@2"
+   },
+   "age_mobile_operator": {
+    "status": "yes",
+    "note": "one-time code, then the operator confirms 18+; marked as a UK method",
+    "checked": "2026-12",
+    "source": "@4"
+   }
+  },
+  "integration": {
+   "sandbox": {
+    "status": "partial",
+    "note": "separate sandbox; API keys come from an onboarding manager",
+    "checked": "2026-12",
+    "source": "@3"
+   }
+  }
+ },
+ "amlwatcher": {
+  "sources": [
+   {
+    "title": "Blockchain Intelligence",
+    "publisher": "AML Watcher",
+    "url": "https://amlwatcher.com/blockchain-intelligence/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Product updates",
+    "publisher": "AML Watcher",
+    "url": "https://amlwatcher.com/product-updates/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Rate limiting",
+    "publisher": "AML Watcher",
+    "url": "https://doc.amlwatcher.com/docs/rate-limiting/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "ongoing_monitoring": {
+    "status": "yes",
+    "trigger": "list_change",
+    "trigger_source": 8,
+    "note": "monitored cases are screened again when the database is updated; all plans",
+    "source": 8,
+    "checked": "2026-12"
+   },
+   "data_residency": {
+    "status": "yes",
+    "note": "main data centres in Germany; in-country hosting or on-premises on request",
+    "checked": "2026-12",
+    "source": 8
+   },
+   "alert_reporting": {
+    "status": "not_disclosed",
+    "note": "PDF report per search; no alert or list-update reports described",
+    "checked": "2026-12"
+   },
+   "audit_trail": {
+    "status": "yes",
+    "note": "who decided what and when, from case assignment on",
+    "checked": "2026-12",
+    "source": 8
+   }
+  }
+ }
+}

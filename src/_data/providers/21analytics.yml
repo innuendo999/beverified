@@ -24,8 +24,8 @@ link:
   rel: noopener   # owner, 2026-11-10: followed link (review page and travel-rule listing)
   button: primary   # owner, 2026-11-10: full "Visit site" button on the review
   sticky: true      # owner, 2026-11-11: sticky "Visit site" bar at the bottom of the review
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
 verdict: '21 Analytics is self-hosted Travel Rule software for regulated VASPs, brokers and banks that must keep Travel Rule data on their own servers; it is the only interoperability partner on Coinbase''s TRUST page. Its pricing page shows tiers but no prices, and G2 and Capterra list a CHF 900 monthly Starter. You run and patch the software yourself, and we found no SOC 2 report.'
 what_is:
 - 21 Analytics sells 21 Travel Rule, software that VASPs install in their own data centre or cloud account to exchange originator and beneficiary data with other VASPs under FATF Recommendation 16 and the EU Transfer of Funds Regulation. It ships as containers with a PostgreSQL database and talks to counterparties over TRP and TRUST. VASPs without a Travel Rule solution get encrypted email. A Compliance Dashboard and a GraphQL API handle review and integration, and an AOPP portal collects proofs that a customer controls a self-hosted wallet. 21 Analytics says it cannot access customer data, logs or configuration in a deployment. Support works by screen sharing or log upload. Its other products are 21 Virtual Counter and 21 Sunrise, for requesting data from VASPs that have no Travel Rule tool.
@@ -35,7 +35,7 @@ features:
 - Native TRP messaging with IVMS101 data, TRISA counterparties reachable through the TRP and TRISA bridge, and encrypted email for VASPs that have no Travel Rule solution.
 - Four self-hosted wallet proofs (AOPP, signed messages, Satoshi tests and screenshot or video proofs). 21 Analytics says one-click proofs work with 540+ wallets, including Trezor, Ledger, Jade and TRONLink, some through direct integrations rather than the AOPP standard.
 - Self-hosted deployment on Podman or Kubernetes and OpenShift via Helm charts, with images from a licensed private registry and no telemetry, per 21 Analytics.
-- Compliance Dashboard with counterparty VASP management, business rules that can be written in plain language with AI, audit logs and exports.
+- Compliance Dashboard with counterparty VASP management and exports. Rules can be written in plain language with AI, and your technical team reviews and deploys the code. Audit logs come with the Enterprise tier.
 - Native wallet risk scores from Chainalysis, Crystal, Global Ledger, Beosin and Merkle Science, plus a GraphQL API and an integration client SDK.
 pricing:
   summary: 21 Analytics' pricing page lists Essentials and Enterprise tiers with a flat fee whatever the volume, unlimited VASP-to-VASP transactions and users, and no onboarding fee on Essentials, but it shows no prices. Vendor-supplied listings on G2 and Capterra give CHF 900 a month for a Starter plan that Capterra says is sold only through the Microsoft Azure Marketplace and capped at 5,000 VASP-to-VASP transactions a month. Essentials and Enterprise are quoted.
@@ -135,7 +135,7 @@ facts:
   source: 46
   evidence: vendor
 - label: TRUST access
-  value: Listed as TRUST's only interoperability partner on the TRUST page (Oct 2026)
+  value: Listed as TRUST's only interoperability partner on the TRUST page (Dec 2026)
   source: 5
   evidence: independent
 - label: Networks and protocols
@@ -150,6 +150,14 @@ facts:
   value: ISO/IEC 27001:2022, InterCert certificate IC-IS-2604284, issued 24 Apr 2026, valid to 23 Apr 2027 pending surveillance audit; no SOC 2 claim found
   source: 40
   evidence: independent
+- label: Updates
+  value: Planned releases each April and October; critical security patches within 24 hours of discovery
+  source: 50
+  evidence: vendor
+- label: Audit logs
+  value: Enterprise tier only, with Excel export
+  source: 48
+  evidence: vendor
 pros:
 - Built-in TRUST connectivity, and TRUST's own page lists 21 Analytics as its only interoperability partner
 - Runs in your own infrastructure, so 21 Analytics does not host or see customer data; it also says the software sends no telemetry
@@ -157,7 +165,7 @@ pros:
 cons:
 - The pricing page shows no prices; the CHF 900 monthly Starter figure comes only from G2 and Capterra
 - We found no SOC 2 report, and security reports beyond the ISO/IEC 27001 certificate need an access request or NDA
-- You install, patch and back up the software yourself
+- You install, patch and back up the software yourself, and audit logs need the Enterprise tier
 alternatives:
 - slug: notabene
   name: Notabene
@@ -189,7 +197,7 @@ faq:
 - q: How much does 21 Analytics cost?
   a: The pricing page lists Essentials and Enterprise tiers with a flat fee, unlimited transactions and users, and no onboarding fee on Essentials, but it shows no prices. G2 and Capterra list a Starter plan at CHF 900 a month, which Capterra says is sold only through the Microsoft Azure Marketplace with up to 5,000 VASP-to-VASP transactions a month. Get a written quote for Essentials or Enterprise.
 - q: Is 21 Analytics really the only Travel Rule solution with TRUST access?
-  a: As of October 2026, TRUST's own page names 21 Analytics as its only interoperability partner and says TRUST members can use it to connect to other protocols. Notabene says it cannot connect to TRUST directly, and we found no TRUST link for Sumsub, VerifyVASP, Sygna, TRISA or Veriscope. TRUSThub, TRUST's own tool, does let VASPs outside the network exchange data with members, so "only" holds for built-in vendor access, not for reaching TRUST members at all. "Strongest network" is 21 Analytics' own claim and we could not measure it.
+  a: As of December 2026, TRUST's own page names 21 Analytics as its only interoperability partner and says TRUST members can use it to connect to other protocols. Notabene says it cannot connect to TRUST directly, and we found no TRUST link for Sumsub, VerifyVASP, Sygna, TRISA or Veriscope. TRUSThub, TRUST's own tool, does let VASPs outside the network exchange data with members, so "only" holds for built-in vendor access, not for reaching TRUST members at all. "Strongest network" is 21 Analytics' own claim and we could not measure it.
 - q: Do I need to be a TRUST member to use the TRUST connection?
   a: Yes. 21 Analytics says the connection works after your firm passes TRUST's due diligence, and TRUST says every member must meet its anti-money laundering, security and privacy requirements first. TRUST splits running costs between members and offers a free option for smaller VASPs. 21 Analytics says some firms may get free TRUST support through its product.
 - q: Which Travel Rule protocols does 21 Analytics support?
@@ -265,12 +273,12 @@ sources:
 - title: Company
   publisher: 21 Analytics
   url: https://www.21analytics.co/company/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Travel Rule Universal Solution Technology (TRUST)
   publisher: Coinbase
   type: counterparty
   url: https://www.coinbase.com/travelrule
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: TRUST accelerates Travel Rule network adoption with tech partner 21 Analytics
   publisher: 21 Analytics
   url: https://www.21analytics.co/blog/trust-accelerates-travel-rule-network-adoption-with-tech-partner-21-analytics/
@@ -330,15 +338,15 @@ sources:
 - title: Self-hosted wallet verification
   publisher: 21 Analytics
   url: https://www.21analytics.co/self-hosted-wallet-verification/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Products overview
   publisher: 21 Analytics
   url: https://www.21analytics.co/products-overview/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Data security
   publisher: 21 Analytics
   url: https://www.21analytics.co/data-security/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Travel Rule regulations
   publisher: 21 Analytics
   url: https://www.21analytics.co/travel-rule-regulations/
@@ -346,7 +354,7 @@ sources:
 - title: Success stories
   publisher: 21 Analytics
   url: https://www.21analytics.co/success-stories/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Successes of 2025
   publisher: 21 Analytics
   url: https://www.21analytics.co/blog/successes-of-2025-21-analytics/
@@ -434,10 +442,26 @@ sources:
 - title: Introduction, including sandbox access (version 8.4.0)
   publisher: 21 Analytics
   url: https://docs.21analytics.ch/8.4.0/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Travel Rule Protocol (TRP)
   publisher: OpenVASP Association
   url: https://www.openvasp.org/trp
+  accessed: '2026-12'
+- title: "Audit Logs"
+  publisher: "21 Analytics docs"
+  url: https://docs.21analytics.ch/8.4.0/gui/audit_logs.html
+  accessed: '2026-12'
+- title: "21 Travel Rule 8.4.0 release notes"
+  publisher: "21 Analytics"
+  url: https://www.21analytics.co/release-notes/8-4-0/
+  accessed: '2026-12'
+- title: "Release Communication and Lifecycle Plan"
+  publisher: "21 Analytics docs"
+  url: https://docs.21analytics.ch/8.4.0/release_lifecycle.html
+  accessed: '2026-12'
+- title: "Travel Rule automation"
+  publisher: "21 Analytics"
+  url: https://www.21analytics.co/travel-rule-automation/
   accessed: '2026-12'
 entity:
   wikidata: null
@@ -449,7 +473,9 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- "Re-check 2026-12-16: the pricing page still lists Essentials and Enterprise without prices. Latest release is 8.4.0 (7 October 2026)."
+- 'Deep pass 2026-12-17: 20 site pages, the 8.4.0 docs (15 pages and a search of the full print version) and Coinbase''s TRUST page read in the browser. The docs describe no rule for missing Travel Rule data and no country thresholds, so those Travel Rule 1.0 fields stay at zero.'
+- '8.4.0 (7 October 2026): wallet proofs on Optimism, Arbitrum, Base, Avalanche and Gnosis, Phantom for Solana, signed container images, role permissions in the API on Enterprise.'
+- 'Re-check 2026-12-16: the pricing page still lists Essentials and Enterprise without prices. Latest release is 8.4.0 (7 October 2026).'
 - 'Record decisions: link.type none (21 Analytics asked to be listed; no commercial relationship recorded). Categories travel-rule only: no customer KYC or wallet screening of its own (it integrates third-party risk scores). Wikidata id not found; kg_mid unknown; LinkedIn not opened.'
 - 'Follow-up 22 Oct 2026, confirmed and kept: Coinbase TRUST page still lists 21 Analytics as the only named Interoperability Partner (the two other items in that section are icon-font glyphs with no name, alt text or link, read as carousel controls) and still says members may use TRUST via 21 Analytics to connect to other protocols; TRUSThub open to any VASP. Notabene still says Coinbase does not let external vendors connect directly and relays TRUST transfers by webhook for customers that are members. Sumsub FAQ still lists Sumsub protocol, GTR, TRP, CODE and Sygna Bridge, no TRUST. Release notes: 8.1.0 (30 Mar 2026) first mentions TRUST, newest 8.4.0 (7 Oct 2026), earliest 0.1.0 (13 Aug 2020). Pricing page unchanged (Essentials and Enterprise, no prices, flat fee regardless of volume, no onboarding fees on Essentials, support within 3 business days vs 24 hours). G2 still CHF 900 per month Starter (vendor-provided), Capterra UK still CHF 900 flat rate, Azure Marketplace only, 5,000 VASP-to-VASP transactions a month. AML Incubator release (21 Oct 2025): software deployed at the client or through AML Incubator, Canadian consultancy, no cloud host named. Case studies still Tangany, Xerof, Relai. Regulations page still 30 jurisdictions. Company page unchanged: founded 2020, Gospodinov CEO, Betschart COO, Spicher CTO, memberships OpenVASP, Bitcoin Association Switzerland, Crypto Valley Association, CryptoUK. TRP and TRISA bridge post (undated) still says the bridge works out of the box. TRUST partnership release dated 28 May 2026 (Laura Hildebrandt, Coinbase); eligible firms may join TRUST free of charge, per the release.'
 - 'Still open, ISO/IEC 27001: certificate IC-IS-2604284 seen by the editor on 20 Oct 2026 (InterCert; issued 24 Apr 2026; surveillance to 23 Apr 2027; recertification 23 Apr 2029; InterCert accredited by SCC, file 8070). Registration number not checked in a register: InterCert lookup and the Compliance Centre render by script, IAF CertSearch needs a login. Scytale case study says the certification was renewed, so an earlier certificate was probably with another body; not stated in the record. Other Compliance Centre reports (DORA and NIS2 readiness, ICT risk statement, SBOM, container vulnerability report, ISO 20243 and ISO 27034 verification) are behind Request Access or NDA; "aligned" and "ready" claims are not certifications. No SOC 2 claim found.'
@@ -461,7 +487,7 @@ verification_notes:
 - 'Vendor claims checked and not used: "strongest network" (not on the TRUST page now, not measurable); homepage "6 of the top 6 firms in Kaiko''s Q3 2026 Exchange Ranking" vs TRUST page FAQ "8 of the top 10" (inconsistent, Kaiko not opened); "the only Travel Rule solution that guarantees GDPR-compliance"; "prices can''t be matched"; "#1 Choice for Banks"; products page "support every Travel Rule protocol in the market" (docs show TRUST, TRP, TRISA via the bridge and email only). Crypto Briefing (28 May 2026) gives over 195 TRUST VASPs; not stated in the record. Homepage logo wall (Vontobel, Luzerner Kantonalbank, NiceHash and others) unlabelled; not used as customers.'
 - 'Support note rewritten 4 Nov 2026 after 21 Analytics asked why it scores 3.8 for support and Notabene 4.1: score unchanged. The difference rests on published response terms (Notabene: 24/7 P1 cover with a 30-minute response and 24-hour standard support on weekdays; 21 Analytics: 3 business days on Essentials, 24 hours on Enterprise, no 24/7 critical-incident cover). Removed from the note: the SourceForge review count (user ratings are shown separately and are not part of the score, per the methodology evidence section) and screen sharing or log upload as a negative (a consequence of the self-hosted design, which 21 Analytics cannot change without remote access).'
 - 'Feedback from 21 Analytics by email, 20 Oct 2026 (moved here from directory_categories, where it had been filed by mistake and would have shown as a directory label): ISO certificate in the Compliance Centre; SourceForge is their review platform; Sygna now part of VerifyVASP; sandbox on request (now in the 8.4.0 docs); Trezor and other wallets supported through direct integrations; a price list was shared privately and is not used in the record. Planned network bridges not recorded because 21 Analytics said they are not public yet.'
-- 'No enforcement action, breach disclosure, litigation or acquisition involving 21 Analytics found in searches to 22 Oct 2026.'
+- No enforcement action, breach disclosure, litigation or acquisition involving 21 Analytics found in searches to 22 Oct 2026.
 application_category: Travel Rule Compliance Software
 author: andrii-klymenko
 directory_categories:
@@ -565,7 +591,9 @@ pricing_calc:   # V5 pricing calculator. Every figure is read from pricing.items
   - tier: Enterprise
     includes: [Pricing model, Enterprise, { item: 'Platform support, both tiers', label: Platform support }]
     source: 21 Analytics' pricing page
-changes:   # "What changed" on the review, newest first
+changes:
+- date: '2026-12-17'
+  text: Audit logs marked as Enterprise only, release and patch schedule added, TRUST partner entry checked again.
 - date: '2026-11-10'
   text: 'Pricing re-checked: 72-hour platform support SLA added.'
 - date: '2026-10-22'

@@ -95,7 +95,7 @@ cryptoswift:
   dpa_public: {value: gdpr_statement, pts: 0.5, url: 'https://cryptoswift.eu/privacy-policy/'}
   api_docs_public: {value: yes, pts: 1, url: 'https://docs.cryptoswift.eu/en/docs/resources/faq'}
   sandbox: {value: self_serve, pts: 1, url: 'https://docs.cryptoswift.eu/en/docs/resources/faq'}
-  chains_listed: {value: no, note: '"Blockchain Agnostic", no list'}
+  chains_listed: {value: yes, pts: 0.5, note: 'docs page names the chains per wallet check: EVM networks, Bitcoin, Solana, TRON and TON, plus a list endpoint', url: 'https://docs.cryptoswift.eu/docs/integration-guides/self-hosted-wallet-verification/supported-blockchains', checked: '2026-12-17'}
   critical_response_hours: {value: no}
   uptime_sla: {value: no, note: '"99.9% uptime" badge without SLA terms', url: 'https://cryptoswift.eu/product/'}
   security_page: {value: no}
@@ -114,14 +114,14 @@ verifyvasp:
   country_rules: {value: yes, pts: 1, note: 'per-member trigger rules by jurisdiction (record)', url: 'https://www.verifyvasp.com/en/products/travel-rule'}
   missing_data_detect: {value: no}
   missing_data_actions: {value: no}
-  audit_export: {value: no}
+  audit_export: {value: yes, pts: 1, note: 'verification results can be listed and read back through the API by status, period, asset and counterparty; records sit in your own database', url: 'https://docs.verifyvasp.com/reference/travelrule-enclave-list-verification-result', checked: '2026-12-17'}
   e2e_or_no_transit: {value: yes, pts: 1.5, note: 'only the beneficiary VASP can decrypt; central infrastructure stores no PII', url: 'https://www.verifyvasp.com/en/company/faq'}
   data_location_choice: {value: yes, pts: 1, note: 'region-specific nodes', url: 'https://www.verifyvasp.com/en/company/faq'}
-  retention_controls: {value: no}
+  retention_controls: {value: documented, pts: 0.5, note: 'setting for automatic deletion of old verification records after a chosen number of days', url: 'https://docs.verifyvasp.com/reference/travelrule-maintenance', checked: '2026-12-17'}
   dpa_public: {value: dpa_with_members, pts: 0.5, note: 'all members sign DPAs', url: 'https://www.verifyvasp.com/en/company/faq'}
-  api_docs_public: {value: yes, pts: 1, note: 'Sygna Bridge developer center; VerifyVASP docs page has no API detail', url: 'https://developers.sygna.io/'}
+  api_docs_public: {value: yes, pts: 1, note: 'API reference and change log public; Sygna Bridge developer center too', url: 'https://docs.verifyvasp.com/reference/welcome', checked: '2026-12-17'}
   sandbox: {value: on_request, pts: 0.5, note: 'team assists with sandbox testing', url: 'https://www.verifyvasp.com/en/company/faq'}
-  chains_listed: {value: examples_only, note: 'reference list maintained, examples only'}
+  chains_listed: {value: yes, pts: 0.5, note: 'table of network names accepted by the API', url: 'https://docs.verifyvasp.com/reference/network-standard', checked: '2026-12-17'}
   critical_response_hours: {value: no}
   uptime_sla: {value: no, url: 'https://www.sygna.io/bridge/'}
   security_page: {value: no}
