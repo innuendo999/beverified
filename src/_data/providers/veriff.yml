@@ -483,9 +483,9 @@ capabilities:
     source: 27
     checked: '2026-12'
   age_image_retention:
-    status: 'partial'
-    note: Age Assurance says no biometric templates are stored for the selfie estimate; no deletion time given
-    source: 60
+    status: 'no'
+    note: 'Enterprise default for age estimation: 90 days, then 3 years in archive; periods can be changed by contract'
+    source: 45
     checked: '2026-12'
   age_on_device:
     status: 'no'
@@ -1245,8 +1245,8 @@ liveness:
     step: 2.5
   retention:
     status: 'yes'
-    note: 'self-serve help page: biometric data 6 months, then 6 months in archive; the data retention policy in the record says otherwise, see changes'
-    source: 64
+    note: 'Enterprise: 90 days, then 3 years in archive; self-serve: 6 months plus 6 months in archive'
+    source: 45
     checked: '2026-12'
   face_search:
     status: 'yes'

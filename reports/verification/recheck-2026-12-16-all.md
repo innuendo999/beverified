@@ -62,4 +62,15 @@ FullCircl, GBG, Zyphe, Enigma, Signzy, NameScan, NICE Actimize, Paravision: Octo
 - Corrected: FullCircl only captures company documents and does not analyse them; Enigma has no webhooks and no ownership shares; NameScan is run by Member Check Pty Limited.
 - Paravision: NIST FRTE 1:1 ranks read in the browser on 17 Dec, unchanged.
 - Not opened: Signzy sources 6, 8, 10, 12; GBG sources 4, 11, 15; NICE Actimize on Business Wire, Fintech Futures and Capterra Ireland; the ABR register for NameScan; PitchBook, Dealroom, Preqin and Capterra for Zyphe. Several PDFs and Signzy pages were read through a page reader, partly from stored copies.
-- Scores are not rewritten yet; they wait for the owner.
+- Scores of this pass: see the end of the report.
+
+## Deep pass, second group, 17 Dec 2026 (records with the most empty fields)
+
+HorusCheck, KYCAID, AMLRanger, AU10TIX, Experian CrossCore, Veriff. Unknown fields after the pass are far fewer; what stays empty was searched for and not found.
+
+- **New incident:** AU10TIX confirmed unauthorised access to identity verification data (found 25 Nov 2026, update of 5 Dec 2026). Read in the browser with the Security.NL report on Saxo. Added to the tracker as `au10tix-2026-11`, counted under the 24-month rule. FXCM reported a similar exposure without naming its provider and is not linked.
+- KYCAID (paid link partner): its main claims were read again in the browser by the editor's session. PEP tiers and case management were set back to "not disclosed". The old con on a smaller watchlist database had no source and was replaced.
+- Experian: scope is CrossCore and what Experian says runs through it. The KYB API, Transaction Forensics and Ascend Fraud Sandbox are not counted.
+- AMLRanger: one screening uses one credit; unused credits expire.
+- Not read: Capterra pages with a bot check; a few Experian PDFs came from stored copies.
+- Scores are a dry run and wait for the owner.
