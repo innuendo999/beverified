@@ -46,7 +46,7 @@
         <tr id="rank-{{ e.rank }}">
           <td class="rg-rank">{{ e.rank }}</td>
           <th scope="row" class="rg-name">{% if e.q.logo.wordmark %}<img class="rg-logo" src="{{ e.q.logo.wordmark }}" alt="{{ e.r.name }}" loading="lazy">{% else %}<b>{{ e.r.name }}</b>{% endif %}</th>
-          <td class="rg-what">{% if e.r.award %}<b>{{ e.r.award }}</b>{% endif %}<p>{{ e.r.tagline }}</p>{% if e.full.weak %}<p class="rg-weak">Weak point: {{ e.full.weak | lowerFirst }}</p>{% endif %}{% if c.evidence != "kyb" and e.full.price %}<p class="rg-weak">Price: {{ e.full.price | lowerFirst }}</p>{% endif %}</td>
+          <td class="rg-what">{% if e.r.award %}<b>{{ e.r.award }}</b>{% endif %}<p>{{ e.r.tagline }}</p>{% if e.full.weak %}<p class="rg-weak">Weak point: {{ e.full.weak | lowerFirst }}</p>{% endif %}{% if c.evidence != "kyb" and e.full.price %}<p class="rg-weak">Starting price: {{ e.full.price | lowerFirst }}</p>{% endif %}</td>
           {%- for x in e.full.cols %}
           <td class="rg-m" data-label="{{ x.label }}">{% if x.kind == "count" and x.on %}<span aria-label="{{ x.aria }}">{{ x.value }}</span>{% else %}<span class="{{ 'rg-yes' if x.on else 'rg-no' }}" role="img" aria-label="{{ x.aria }}"></span>{% endif %}</td>
           {%- endfor %}
@@ -61,6 +61,10 @@
     </table>
     <p class="rg-note">{{ c.score_note }} <a href="{{ site.v3.methodologyHref }}{{ c.methodology_anchor or "" }}">{{ c.methodology_label or site.v3.methodologyVersion }} methodology</a>{% if c.evidence == "age" %} Certificates and lab letters are in the <a href="/kyc-certification-tracker/">KYC Certification Tracker</a>.{% endif %}</p>
   </section>
+
+  {%- if c.slug == "kyc" and costCalc %}
+  {% include "v3/cost-calc-mini.njk" %}
+  {%- endif %}
 
   {%- if segmentPicks.length %}
   <section class="rg-split" aria-labelledby="seg-h">
