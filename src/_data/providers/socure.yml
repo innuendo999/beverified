@@ -22,7 +22,7 @@ link:
   type: null
   legacy_rel: nofollow sponsored
 last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
 verdict: 'Socure is an identity verification provider for US consumer onboarding, checking a person''s details, phone and email against identity data before asking for a document. Self-serve plans cost $0.80 to $1.30 per evaluation, with $1,000 of free credits a month. Its liveness claim has no published iBeta letter, and KYB relies on partner data.'
 what_is:
 - 'Socure is a US identity verification and fraud prevention company founded in 2012 and based in Incline Village, Nevada. Co-founder Johnny Ayers is chief executive. Its platform, RiskOS, grew out of the 2024 purchase of Effectiv and combines Socure''s own models (KYC, fraud and synthetic identity scores, document verification) with partner data in one workflow engine. Socure also bought Berbix in 2023 and the agentic investigations startup Fravity in August 2026, when a round led by Summit Partners valued it at $5.2 billion. In October 2026 Socure said it had more than 6,000 customers and serves customers in 190+ countries.'
@@ -563,9 +563,10 @@ capabilities:
     note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
     checked: '2026-12-11'
   audit_trail:
-    status: 'no'
-    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: audit reports of user activity in CSV, case history in a PDF case report
+    source: 45
+    checked: '2026-12-17'
   financial_risk:
     status: 'no'
     note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
@@ -958,6 +959,14 @@ sources:
   publisher: Socure
   url: https://www.socure.com/use-cases/business-onboarding
   accessed: '2026-12'
+- title: Generate compliance reports
+  publisher: Socure
+  url: https://help.socure.com/riskos/docs/generate-report
+  accessed: '2026-12'
+- title: Case download options
+  publisher: Socure
+  url: https://help.socure.com/riskos/docs/case-download-options
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -966,6 +975,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "17 Dec 2026, read in the browser: audit_trail changed from no to yes. RiskOS has Audit reports as CSV (user ID, time stamp, IP address, action) and a case report in PDF with the case history. Scores not recalculated; last_verified unchanged."
 - "Re-check 2026-12-16: the document verification page no longer mentions NIST PAD or ISO/IEC 30107-3, so that entry was removed. A March 2026 notice to Socure staff about its benefits administrator Navia concerns employee data only and is not counted. The plans and prices were read again; con 3 was not re-read."
 - "Kantara trust status list read in the browser on 16 Dec 2026."
 - 'New review, written 2026-11-09 from public sources. Score computed by scripts/rescore.mjs (v3.1); owner to confirm before merge.'
