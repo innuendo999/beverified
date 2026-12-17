@@ -160,7 +160,7 @@ Sanctions, PEP and adverse media screening is often a separate line. Our [screen
 
 ### Manual review
 
-Automated decisions are the cheapest. When a person checks the cases the software cannot decide, the price goes up: iDenfy's ROI calculator lists 24/7 manual review at {{ pricingIndex.price("idenfy", "24/7 manual review add-on (ROI calculator)") | replace(", by plan", "") }}, depending on the plan, and Veriff adds human review from its Plus plan.
+Automated decisions are the cheapest. When a person checks the cases the software cannot decide, the price goes up: iDenfy lists 24/7 manual review at {{ pricingIndex.price("idenfy", "24/7 manual review add-on") }}, and Veriff adds human review from its Plus plan.
 
 ### Volume
 
@@ -168,7 +168,7 @@ List prices are for small and mid-size buyers. iDenfy says its rate drops to {{ 
 
 ### Billing rules
 
-Read what counts as a billable check. Persona and Sumsub bill per successful verification, Enigma charges {{ pricingIndex.price("enigma", "KYB searches with no match") | replace(" (billed per match, not per search)", "") }} for a KYB search that returns no match, and iDenfy sells approved-only billing as an add-on at {{ pricingIndex.price("idenfy", "Approved-only billing add-on (ROI calculator)") }}. Two vendors with the same unit price can send very different invoices if one charges for abandoned or rejected sessions.
+Read what counts as a billable check. Persona and Sumsub bill per successful verification, Enigma charges {{ pricingIndex.price("enigma", "KYB searches with no match") | replace(" (billed per match, not per search)", "") }} for a KYB search that returns no match, and iDenfy sells approved-only billing as an add-on at {{ pricingIndex.price("idenfy", "Approved-only billing add-on") }}. Two vendors with the same unit price can send very different invoices if one charges for abandoned or rejected sessions.
 
 ## Published prices by provider
 

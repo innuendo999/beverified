@@ -8,7 +8,9 @@ import { kybFacts } from "./ranking-evidence.js";
 
 const cs = (q, key) => q?.category_scores?.[key];
 const r3 = (x) => Math.round((x ?? 0) * 1000);
-const exact = (q, key) => r3(cs(q, key)?.unrounded ?? cs(q, key)?.score); // unrounded where the scorer stores it
+// Unrounded where the scorer stores it, else worked out from the breakdown (missing criteria share out their weight).
+const worked = (b) => { const k = (b || []).filter((x) => x?.score != null && x.weight); const w = k.reduce((a, x) => a + x.weight, 0); return w ? k.reduce((a, x) => a + x.score * x.weight, 0) / w : null; };
+const exact = (q, key) => r3(cs(q, key)?.unrounded ?? worked(cs(q, key)?.breakdown) ?? cs(q, key)?.score);
 const OWNERSHIP = "Ownership and people";
 const crit = (q, key, name) => cs(q, key)?.breakdown?.find((b) => b.criterion === name)?.score ?? 0;
 
@@ -54,13 +56,14 @@ export function listedCount(key, categories, rankings, providers) {
 // counted from 1; card_con: 0 = use the lowest criterion as below). Below it: the lowest criterion of the category score among those that weigh 10% or more (a tie goes to
 // the heavier weight), because the review's own cons are about the whole product.
 export function weakPoint(c, q, r, rubric) {
-  if (!r.from_review && r.card_con !== 0) {
+  // weak_from: review (Identity Verification, 2026-12-17): the category is the product the review is about, so its first con fits.
+  if ((!r.from_review || c.weak_from === "review") && r.card_con !== 0) {
     const con = r.cons?.[(r.card_con || 1) - 1];
     if (!con) throw new Error(`${c.slug}: ${r.slug} needs a con for its row`);
     return con;
   }
   const rows = cs(q, c.slug)?.breakdown || [], rub = (key) => (rubric || []).find((x) => x?.key === key); // Fraud stores keys only
-  const lo = rows.map((x) => (x.criterion ? x : { ...x, criterion: rub(x.key)?.name, weight: rub(x.key)?.weight })).filter((x) => x.weight >= 10).sort((x, y) => x.score - y.score || y.weight - x.weight)[0];
+  const lo = rows.map((x) => (x.criterion ? x : { ...x, criterion: rub(x.key)?.name, weight: rub(x.key)?.weight })).filter((x) => x.weight >= 10 && x.score != null).sort((x, y) => x.score - y.score || y.weight - x.weight)[0];
   if (!lo) return null;
   // Registry verification with no US, UK or EU registry named: the empty marks on the row already say it.
   if (lo.criterion === "Registry verification" && /^None/.test(kybFacts(q).registries)) return null;
@@ -78,6 +81,7 @@ export function sharedByTop3(entries) {
 
 // Who publishes a KYB price, as one sentence: most vendors do not, so a column would repeat "not published".
 export function priceLine(c, entries) {
+  if (c.evidence === "budget") return "";
   if (c.evidence !== "kyb") return (entries || []).some((e) => e.full?.price) ? "The starting price is shown where the vendor publishes one." : "";
   const list = (entries || []).filter((e) => e.full), names = (xs) => xs.map((e) => e.r.name).join(xs.length === 2 ? " and " : ", ");
   const full = list.filter((e) => /^From/.test(e.full.price)), part = list.filter((e) => e.full.price === "Partly published");
