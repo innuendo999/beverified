@@ -47,3 +47,12 @@ API and bulk prices, self-serve API sandbox sign-up, webhooks or change alerts, 
 ## Subdomains checked after the first pass
 
 search, get, improve, partners and bizsearch.infobelpro.com. The apps show older totals (250M to 350M companies, against 377M on the main site), and the main Company Search page does not link to Search.app. Ask InfobelPRO whether Search.app and Get.app are still sold: 0.3 of the overall score rests on them.
+
+## Check before release, 17 Dec 2026
+
+- No reply from InfobelPRO yet (questions sent 15 Dec).
+- Re-read in Chrome: Search.app prices unchanged; 16 pages of the main site and the API docs mention no webhooks or alerts, and the main site names no ISO 27001, SOC 2, SLA or uptime. Scores stay 3.1 and 2.4.
+- New: the sandbox describes itself without a key (stargate-sandbox.infobelpro.com/sandbox): demo data only, keys issued by sales. Beneficial owners are rows of type Person with a percentage of voting shares.
+- New: G2 read in full. 4.9 from 5 reviews, the dates seen run from January to April 2025, before the change of owner and the Stargate API. Review themes added to the record; prices there read "Contact us".
+- The two API docs pictures were captured again at 2.5 times the size. No newer dashboard pictures exist on the site, Search.app, G2 or YouTube (YouTube tutorials show the old partner tools).
+- Added to the KYB ranking by score, with a "Visit website" button on its own row (owner, 16 Dec 2026).

@@ -34,9 +34,7 @@ const NOT_GA = {
   sardine: "UBO Screening screens owners the customer submits, registry and TIN only through Middesk in the US, rule 3; owner: out (14 Dec 2026)",
 };
 // Pending owner decision: shown in the report, still scored.
-const PENDING = {
-  infobelpro: "company data vendor (spec sections 2 and 12 item 3 leave data vendors unscored), though it meets rules 2 and 3; owner to decide (15 Dec 2026)",
-};
+const PENDING = {};
 
 export const RUBRIC = [
   ["registry", "Registry verification", 25],

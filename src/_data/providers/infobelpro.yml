@@ -25,7 +25,7 @@ link:
   rel: noopener   # paid review order BV-INF-2612-001 (15 Dec 2026): followed link, same form as 21 Analytics
   button: primary
 last_verified: '2026-12-15'
-updated: '2026-12-15'   # last content edit; last_verified = last fact re-check
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
 verdict: 'InfobelPRO is a KYB data source for product and compliance teams that want registry-sourced company, group and tax ID records across 200+ markets from one API or file. API and file licences are quoted, while its web apps show prices: company lookup costs €19.99 a month. It is not a full KYB platform: company records are rebuilt monthly, beneficial owners cover Europe only, and there is no sanctions screening.'
 what_is:
 - 'InfobelPRO is the business data brand of Infobel SA, a Brussels company that says it put one of the first telephone directories online in 1995. Datasharp, a holding company founded by Antoine Bruyns and Didier Baclin and backed by Strada Partners, bought Infobel in May 2025. Bruyns is now chief executive and Baclin chief technology officer. The group also owns Techsalerator and Woosmap.'
@@ -33,7 +33,7 @@ what_is:
 features:
 - 'Company lookup by name, registration number or VAT number, with status, address, legal form and industry codes.'
 - 'Corporate group tree for any record, from branch to global ultimate parent, in one call for groups of up to 500 members.'
-- 'Shareholders, directors and register-declared beneficial owners as separate API sections, for European companies.'
+- 'Shareholders, directors and register-declared beneficial owners as separate API sections, for European companies; the beneficial owner is a person with a percentage of voting shares.'
 - 'VAT and tax ID checks in 75 countries, with an optional live query to the tax authority; without it the API returns a cached status.'
 - 'Filed accounts, 22 ratios and filed PDF documents for European companies.'
 - 'Bulk files in CSV, JSONL, Parquet or Excel, by download, S3, Google Cloud Storage, Cloudflare R2 or SFTP.'
@@ -55,7 +55,7 @@ pricing:
   - tier: API and bulk licence
     price: Custom
     note: Priced by use, datasets, markets and number of records; single-country licences available
-    extra: Contact sales; sample of your own data before the quote
+    extra: Contact sales; an API lookup that finds no record costs nothing
   legacy_verified_note: null
   verified: '2026-12'
   items:
@@ -112,7 +112,7 @@ integration:
     note: no mobile SDK found
   sandbox:
     status: 'yes'
-    note: free Search.app account with 100 results; the API sandbox needs a key from InfobelPRO
+    note: free Search.app account with 100 results; the API sandbox needs a key issued by sales and returns demo data
     source: 19
   no_code:
     status: not_disclosed
@@ -200,12 +200,16 @@ choose_instead:
   need: Company, owner and screening checks together
   text: you want company checks, owner verification, AML screening and ongoing monitoring handled in one platform.
 - slug: didit
-  need: An API price before a sales call
+  need: A published price for each registry check
   text: you want registry checks priced per country and tier in public documentation, with a self-serve account.
 user_reviews:
   legacy_note: null
-  praise: []
-  criticize: []
+  praise:
+  - 'Complete data: G2 reviewers say records are detailed and rarely miss what they need.'
+  - 'A stable API: one G2 reviewer says it has worked without issues since it was connected.'
+  criticize:
+  - 'Cost: one G2 reviewer calls it expensive for a small business.'
+  - 'Setup time: one G2 reviewer needed a month to connect the API, mostly on their own side.'
   by_profile:
   - Software companies that build company data into their own product are the use InfobelPRO says it is built for.
   - Compliance teams that already run screening and case management can add it as the company data source.
@@ -214,7 +218,9 @@ faq:
 - q: How much does InfobelPRO cost?
   a: 'Search.app, the InfobelPRO web tool for looking up companies, costs €19.99 a month or €199.99 a year, and a free account gives 100 results. Get.app prices Excel exports on screen: our Malta selection came to €0.10 per company for name and address plus €0.05 for each extra field, before VAT. API and bulk licences are quoted.'
 - q: Does InfobelPRO provide beneficial ownership (UBO) data?
-  a: 'Yes, for European companies. The InfobelPRO API has a section that returns the beneficial owners a register declares. Its credit risk page says 35 European countries, while the API reference lists 24 markets for the dataset that holds them, and Poland returns no beneficial owners. Outside Europe, InfobelPRO shows the ultimate parent company, not the people behind it.'
+  a: 'Yes, for European companies. The InfobelPRO API has a section that returns the beneficial owners a register declares. Its credit risk page says 35 European countries, while the API reference lists 24 markets for the dataset that holds them, and Poland returns no beneficial owners. Each one is a person with a percentage of voting shares. Outside Europe, InfobelPRO shows the ultimate parent company, not the people behind it.'
+- q: Does InfobelPRO have an API sandbox?
+  a: 'Yes, but the key comes from its sales team. The sandbox returns invented demo companies, including one with two beneficial owners, and no real company data, so it shows the format of the answers and not the quality of the data. To judge the data, ask for a sample of your own companies or try the free Search.app account.'
 - q: Does InfobelPRO check company registries in real time?
   a: 'Not for company records. InfobelPRO says the records behind its API are rebuilt every month from registry data. VAT checks are different: a live query to the tax authority can be requested, and without it the API returns a cached status.'
 - q: Can InfobelPRO show an auditor where a record came from?
@@ -238,7 +244,7 @@ capabilities:
     source: 1
   kyb_ubo:
     status: 'yes'
-    note: owners the register declares, European companies only
+    note: people the register declares as owners, with voting shares, European companies only
     source: 6
   kyb_entity_screening:
     status: 'no'
@@ -533,6 +539,14 @@ sources:
   publisher: InfobelPRO
   url: https://www.infobelpro.com/use-cases/vat-verification
   accessed: '2026-12'
+- title: Stargate sandbox description (demo data, keys issued by sales)
+  publisher: InfobelPRO
+  url: https://stargate-sandbox.infobelpro.com/sandbox
+  accessed: '2026-12'
+- title: InfobelPRO reviews
+  publisher: G2
+  url: https://www.g2.com/products/infobelpro/reviews
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -560,6 +574,9 @@ verification_notes:
 - 'Terms, both sites: cancelling an order needs written consent and costs 50 percent of the order value; complaints within 8 days. Search.app subscriptions renew automatically unless cancelled before renewal. Main site terms give Chaussee de Saint-Job 506 as the registered office, the Crossroads Bank gives Avenue Louise 231 since 15 Dec 2025.'
 - 'Money20/20 study: 119 of 1,478 UK companies with owner records changed a controlling owner, October 2024 to May 2026 (vendor data).'
 - 'Old page /b2b-data/global-ubo-database (beneficial owners in Europe and North America) now redirects to /b2b-data; not used. YouTube tutorials of the partner platforms date from 2020 to 2022; not used.'
+- 'Second check, 17 Dec 2026, in Chrome: Search.app prices unchanged; 16 pages of the main site have no mention of webhooks, alerts, ISO 27001, SOC 2, an SLA or uptime; API docs have no mention of webhooks, alerts or monitoring. No reply yet to the questions of 15 Dec. Sandbox: /sandbox says keys are issued by sales and all answers are fixture data; a call without a key returns 401, so nothing was tested. /sandbox/status says a declared beneficial owner has ownerType Person and its percentage in votingShares.'
+- 'G2, 17 Dec 2026: 4.9 from 5 reviews, the dates seen run from January to April 2025, before the Datasharp purchase and the Stargate API. Pricing there is provided by InfobelPRO and reads Contact us for the data licence and the subscription. Its media are the data dictionary and API docs, no dashboard.'
+- 'Improve home page shows a picture of the older search tool, with older branding than Search.app; not used, small and outdated.'
 - 'Logo: monogram tile and wordmark from the vendor archive of 15 Dec 2026, POS RGB versions.'
 screenshots:
 - file: /assets/img/screens/infobelpro/search-results.webp
@@ -587,14 +604,14 @@ screenshots:
   alt: InfobelPRO Get.app with Malta and national ID selected, showing 74,190 records and a price for each data field
   long: "Our Malta selection on 15 December 2026, without an account. NAL is name and address."
 - file: /assets/img/screens/infobelpro/group-tree.webp
-  width: 554
-  height: 450
+  width: 1378
+  height: 1170
   caption: Group levels in the API
   alt: InfobelPRO API documentation diagram of a corporate group from branch to direct parent, domestic ultimate and global ultimate
   long: "Each record names its direct parent, its top company in the country and its global parent. Company names are invented by InfobelPRO."
 - file: /assets/img/screens/infobelpro/ownership-sections.webp
-  width: 554
-  height: 294
+  width: 1362
+  height: 570
   caption: Ownership sections in the API
   alt: InfobelPRO API documentation table describing the shareholders, ubo, directors and holdings sections
   long: "Shareholders, beneficial owners and directors are separate requests. The text also says Poland returns no beneficial owners."
@@ -609,3 +626,41 @@ application_category: Business Verification Software
 author: andrii-klymenko
 directory_categories:
 - KYB
+# KYB score: generated by scripts/rescore-kyb.mjs, do not edit
+category_scores:
+  kyb:
+    score: 2.4
+    unrounded: 2.375
+    grade: Fair
+    methodology: kyb-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Registry verification"
+      weight: 25
+      score: 3.5
+      note: "markets: GB direct (+1), EU-11 direct (+0.5) (+1.5), official extracts retrieved (+0.5), published coverage list (+0.5)"
+    - criterion: "Ownership and people"
+      weight: 25
+      score: 2.5
+      note: "multi-layer ownership (+1), control persons (+0.5)"
+    - criterion: "Screening and risk"
+      weight: 15
+      score: 1.5
+      note: "industry classification (+0.5)"
+    - criterion: "Ongoing monitoring"
+      weight: 15
+      score: 1
+      note: "none found"
+    - criterion: "Integration and case handling"
+      weight: 10
+      score: 3
+      note: "company document parsing (+1), self-serve sandbox (+1)"
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 3
+      note: "price for one product or market only"
+    - criterion: "Security assurance"
+      weight: 5
+      score: 1
+      note: "none found"
+# end KYB score
