@@ -73,4 +73,4 @@ HorusCheck, KYCAID, AMLRanger, AU10TIX, Experian CrossCore, Veriff. Unknown fiel
 - Experian: scope is CrossCore and what Experian says runs through it. The KYB API, Transaction Forensics and Ascend Fraud Sandbox are not counted.
 - AMLRanger: one screening uses one credit; unused credits expire.
 - Not read: Capterra pages with a bot check; a few Experian PDFs came from stored copies.
-- Scores are a dry run and wait for the owner.
+- Scores of both groups were approved by the owner on 17 Dec 2026 at 12:16 and are written in the same pull request. Paravision waits for a liveness rescore after 28 Dec 2026, when its iBeta letter passes 36 months.

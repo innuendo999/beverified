@@ -55,6 +55,24 @@ aml/banks:
     legacy_price_shown: Not published
     legacy_rating_shown: null
     segments: []
+  - slug: nice-actimize
+    name: NICE Actimize
+    award: Best End-to-End Financial-Crime Suite
+    card_con: 3
+    tagline: Broad financial-crime suite covering transaction monitoring, screening, entity risk and regulatory reporting.
+    coverage: Global
+    size: null
+    pros:
+    - Long track record with large banks; over 1,000 organizations in 70+ countries use it, per the vendor
+    - Real-time or batch sanctions screening for parties and payments (WL-X)
+    - STAR suspicious activity reporting and CTR processing automation
+    cons:
+    - Resource-intensive deployment
+    - Can be more than smaller organizations need
+    - Ownership in flux while NICE explores a sale of the unit
+    legacy_price_shown: Custom pricing
+    legacy_rating_shown: 4.6
+    segments: []
   - slug: abrigo
     name: Abrigo
     award: null
@@ -108,24 +126,6 @@ aml/banks:
     - Transaction-monitoring/AML focus, not document-first identity verification
     legacy_price_shown: Custom pricing
     legacy_rating_shown: null
-    segments: []
-  - slug: nice-actimize
-    name: NICE Actimize
-    award: Best End-to-End Financial-Crime Suite
-    card_con: 3
-    tagline: Broad financial-crime suite covering transaction monitoring, screening, entity risk and regulatory reporting.
-    coverage: Global
-    size: null
-    pros:
-    - Long track record with large banks; over 1,000 organizations in 70+ countries use it, per the vendor
-    - Real-time or batch sanctions screening for parties and payments (WL-X)
-    - STAR suspicious activity reporting and CTR processing automation
-    cons:
-    - Resource-intensive deployment
-    - Can be more than smaller organizations need
-    - Ownership in flux while NICE explores a sale of the unit
-    legacy_price_shown: Custom pricing
-    legacy_rating_shown: 4.6
     segments: []
   - slug: verafin
     name: Nasdaq Verafin
@@ -356,6 +356,22 @@ aml:
     legacy_price_shown: "Quote only"
     legacy_rating_shown: null
     segments: []
+  - slug: kycaid
+    name: KYCAID
+    award: Best for No-Minimum Screening
+    tagline: Pay-per-check sanctions, PEP and adverse-media screening with public API docs and no monthly minimum.
+    coverage: Global
+    size: null
+    pros:
+    - PEP and sanctions screening costs €0.10 a check, with no subscription or monthly minimum
+    - "Names the OFAC, EU, UK and UN lists, and its public API docs explain the match score"
+    - €50 credit on registration, no card needed
+    cons:
+    - "Does not score customer risk; KYCAID says that decision stays with the client"
+    - Ongoing monitoring is a flat €100 a month add-on
+    - "No case management with assignment or notes described"
+    legacy_price_shown: €0.10/check
+    segments: []
   - slug: kyc360
     name: KYC360
     award: Best for Pay-per-Search Screening
@@ -440,22 +456,6 @@ aml:
     - No published rate card; usage-based pricing is quoted on request
     legacy_price_shown: Quote only
     legacy_rating_shown: null
-    segments: []
-  - slug: kycaid
-    name: KYCAID
-    award: Best for No-Minimum Screening
-    tagline: Pay-per-check sanctions, PEP and adverse-media screening with public API docs and no monthly minimum.
-    coverage: Global
-    size: null
-    pros:
-    - PEP and sanctions screening costs €0.10 a check, with no subscription or monthly minimum
-    - Public API docs explain the match threshold and the weight of each field
-    - €50 credit on registration, no card needed
-    cons:
-    - Public docs do not name its sanctions lists, update times or data provider
-    - Ongoing monitoring is a flat €100 a month add-on
-    - No audit trail or case management described
-    legacy_price_shown: €0.10/check
     segments: []
   - slug: sardine
     name: Sardine
@@ -970,6 +970,21 @@ crypto:
     - No Travel Rule route or self-hosted wallet check found
     - VPN detection not documented beyond a mention of network spoofing
     segments: []
+  - slug: kycaid
+    name: KYCAID
+    award: null
+    tagline: Configurable KYC flows with VPN blocking, face duplicate matching and crypto address checks.
+    coverage: Global, 240+ countries and territories
+    size: SMB to Mid-market
+    pros:
+    - Blocks VPN, proxy and Tor and checks IP country against document country
+    - Face duplicate matching and a source of funds check
+    - A setting deletes applicant data after the check is completed
+    cons:
+    - Its crypto address and transaction checks name no data provider
+    - "Travel Rule is sold as a separate platform, and no self-hosted wallet check was found"
+    - No iBeta liveness letter found under KYCAID
+    segments: []
   - slug: seon
     name: SEON
     award: null
@@ -984,21 +999,6 @@ crypto:
     - "Wallet checks cover sanctioned addresses, and the data source is not named"
     - "No Travel Rule route or self-hosted wallet check found"
     - "AML screening is on the quoted Premium plan"
-    segments: []
-  - slug: kycaid
-    name: KYCAID
-    award: null
-    tagline: Configurable KYC flows with VPN blocking, face duplicate matching and crypto address checks.
-    coverage: Global, 240+ countries and territories
-    size: SMB to Mid-market
-    pros:
-    - Blocks VPN, proxy and Tor and checks IP country against document country
-    - Face duplicate matching and a source of funds check
-    - A setting deletes applicant data after the check is completed
-    cons:
-    - Its crypto address and transaction checks name no data provider
-    - No Travel Rule route or self-hosted wallet check found
-    - No iBeta liveness letter found under KYCAID
     segments: []
   - slug: socure
     name: Socure
@@ -1178,22 +1178,22 @@ e-kyc:
     legacy_price_shown: Custom pricing
     legacy_rating_shown: 4.5
     segments: []
-  - slug: fourthline
-    name: Fourthline
-    award: Best for European Neobanks
-    tagline: Automated onboarding with NFC chip reading, eID, AML screening and re-KYC, used by Revolut, N26, Trade Republic and Qonto.
-    coverage: Europe, 30+ jurisdictions
-    size: Mid-market to Enterprise
+  - slug: veriff
+    name: Veriff
+    award: Best for UK Right to Work Checks
+    tagline: Certified under the UK DIATF for Right to Work and Right to Rent checks, with NFC chip reading enabled on request.
+    coverage: Global, 230+ countries and territories
+    size: SMB to Enterprise
     pros:
-    - Mobile SDKs read passport and eID chips by NFC
-    - Fourthline Trust Services AB on the Swedish trusted list for qualified e-signature certificates since Aug 2026
-    - Locally compliant in 30+ jurisdictions, with 3,500+ document types, per Fourthline
+    - UK DIATF certified (gamma 0.4) as an identity service, valid to Jan 2029
+    - SDK reads document chips by NFC, enabled on request
+    - Published self-serve plans from a $49 monthly minimum plus $0.80 per verification
     cons:
     - No live-agent video identification found
-    - iBeta liveness levels and ISO/IEC 27001 are vendor-stated only
-    - Merged with Veridas in Nov 2026, so the product and brand may change
-    legacy_price_shown: Custom pricing
-    legacy_rating_shown: 4.5
+    - PEP and sanctions screening costs $0.64 extra per verification
+    - End users on Trustpilot report selfie capture failures and unexplained rejections
+    legacy_price_shown: From $0.80/verification ($49/mo min)
+    legacy_rating_shown: 4.6
     segments: []
 
 identity-verification:
@@ -1676,6 +1676,22 @@ liveness-detection:
     - No ISO/IEC 27001 or SOC 2 claim, and no published support hours
     legacy_rating_shown: null
     segments: []
+  - slug: veriff
+    name: Veriff
+    award: Best for FIDO-Certified Face Matching
+    tagline: Passive liveness with deepfake and injected-media detection, tested by iBeta to Level 2.
+    coverage: Global, 230+ countries and territories
+    size: null
+    pros:
+    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 1 and Level 2
+    - FIDO Face Verification certification at Level 2 for its Full Auto IDV product
+    - Hosted verification page, SDKs and webhooks
+    cons:
+    - Per-verification fees sit on top of a monthly minimum
+    - End users on Trustpilot report selfie capture failures
+    - Some G2 reviewers report verification glitches and call the service expensive
+    legacy_rating_shown: 4.6
+    segments: []
   - slug: incode
     name: Incode
     award: Best for Enterprise Biometrics
@@ -1707,22 +1723,6 @@ liveness-detection:
     - Enterprise pricing above the Essentials tier is quote-only
     - Setup fees, minimums and trial terms are not stated on the pricing page
     legacy_rating_shown: null
-    segments: []
-  - slug: veriff
-    name: Veriff
-    award: Best for FIDO-Certified Face Matching
-    tagline: Passive liveness with deepfake and injected-media detection, tested by iBeta to Level 2.
-    coverage: Global, 230+ countries and territories
-    size: null
-    pros:
-    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 1 and Level 2
-    - FIDO Face Verification certification at Level 2 for its Full Auto IDV product
-    - Hosted verification page, SDKs and webhooks
-    cons:
-    - Per-verification fees sit on top of a monthly minimum
-    - End users on Trustpilot report selfie capture failures
-    - Some G2 reviewers report verification glitches and call the service expensive
-    legacy_rating_shown: 4.6
     segments: []
   - slug: veridas
     name: Veridas
@@ -2230,6 +2230,38 @@ age-verification:
     legacy_price_shown: $1.35/verification
     legacy_rating_shown: null
     segments: []
+  - slug: veriff
+    name: Veriff
+    award: null
+    tagline: "Database check first, then a selfie estimate, then an ID document, in one flow with a threshold you set."
+    coverage: "Global"
+    size: null
+    pros:
+    - "Starts with a database check in the US, UK and Brazil, then steps up to a selfie and an ID document"
+    - "Age Validation returns pass or fail instead of the date of birth"
+    - "On the German KJM list of age verification systems"
+    cons:
+    - "No confirmed age assurance certificate"
+    - "By default, Enterprise age estimation data is kept 90 days and then 3 years in archive"
+    - "ID images and dates of birth of 8,583 Total Wireless customers were taken from its systems in November 2025"
+    segments: []
+  - slug: kycaid
+    name: KYCAID
+    award: null
+    tagline: Selfie age estimation with liveness that sends users near your threshold to a document or government database check.
+    coverage: Global
+    size: SMB to Mid-market
+    pros:
+    - Facial age estimation with passive or active liveness, without a document or a name
+    - Government database age checks in nine countries, including Brazil, Mexico, India and the US
+    - Published entry price of €0.75 per verification
+    cons:
+    - Names no age assurance certification or regulator approval
+    - "Retention periods are set by the client and run up to 5 years for biometric data, per its terms"
+    - No published accuracy figures for its age estimation
+    legacy_price_shown: From €0.50/check
+    legacy_rating_shown: null
+    segments: []
   - slug: didit
     name: Didit
     award: null
@@ -2294,23 +2326,6 @@ age-verification:
     - A full KYC platform can be more than a simple age gate needs
     - Email and phone based age checks are not listed on its age verification page
     legacy_price_shown: From $1.35/verification
-    legacy_rating_shown: null
-    segments: []
-  - slug: kycaid
-    name: KYCAID
-    award: null
-    tagline: Selfie age estimation with liveness that sends users near your threshold to a document or government database check.
-    coverage: Global
-    size: SMB to Mid-market
-    pros:
-    - Facial age estimation with passive or active liveness, without a document or a name
-    - Government database age checks in nine countries, including Brazil, Mexico, India and the US
-    - Published entry price of €0.75 per verification
-    cons:
-    - Names no age assurance certification or regulator approval
-    - Its age page does not say what the client receives or how long images are kept
-    - No published accuracy figures for its age estimation
-    legacy_price_shown: From €0.50/check
     legacy_rating_shown: null
     segments: []
 
@@ -2685,7 +2700,7 @@ kyc:
     - AML database screening, adverse media and transaction monitoring checks on all plans, billed per check
     - Customisable verification flows from one dashboard, with multiple workspaces in one account
     cons:
-    - No SOC 2 report yet (KYCAID expects one in early 2027) and no published ISO/IEC 30107-3 liveness test
+    - "No SOC 2 report published and no ISO/IEC 30107-3 liveness test"
     - Ongoing monitoring is a €100 monthly add-on on top of per-check prices
     - Native mobile SDKs are provided on request, not in the public docs
     legacy_price_shown: From €0.50/check
@@ -3303,6 +3318,19 @@ fraud-prevention:
     - Prices are quoted only
     - No deployment or hosting region details published
     segments: []
+  - slug: nice-actimize
+    name: NICE Actimize
+    tagline: Enterprise fraud management for large banks, on premises or as SaaS, covering cards, checks, scams, mules and new accounts.
+    price_from: false
+    pros:
+    - Covers all six fraud types we track, including check and deposit fraud
+    - "Strategies can be simulated before they go live, and each score shows the signals behind it"
+    - Automated SAR filing and AI help in investigations
+    cons:
+    - NICE is running a sale process for the unit
+    - "Device intelligence comes only from marketplace partners"
+    - No public documentation, and prices are quoted only
+    segments: []
   - slug: hawkai
     name: Hawk AI
     tagline: Real-time fraud models for scams, mules, account takeover and checks, with payment holds and rule backtesting.
@@ -3356,18 +3384,18 @@ fraud-prevention:
     - Fraud prevention is only in the top Custom (Enterprise) plan
     - Disclosed a security incident in February 2026
     segments: []
-  - slug: nice-actimize
-    name: NICE Actimize
-    tagline: Enterprise fraud management for large banks, on premises or as SaaS, covering cards, checks, scams, mules and new accounts.
+  - slug: experian-crosscore
+    name: Experian CrossCore
+    tagline: Orchestration of Experian identity data, device and NeuroID behavioural signals and partner document checks for banks and lenders.
     price_from: false
     pros:
-    - Covers all six fraud types we track, including check and deposit fraud
-    - Strategies can be simulated before they go live
-    - Automated SAR filing and AI help in investigations
+    - NeuroID behavioural analytics flag bots, account takeover and customers acting under coercion
+    - Precise ID scores identity theft, first-party and synthetic identity fraud at account opening (US)
+    - One API and workflow manager call Experian, partner and in-house services
     cons:
-    - NICE is running a sale process for the unit
-    - No device intelligence or decision explanations described
-    - No public documentation, and prices are quoted only
+    - No card, payment or check fraud scoring described
+    - "Public API specs and a sandbox cover only its UK identity, age and bank account checks"
+    - "No rule testing before go-live described, and the investigation tool comes with Hunter in the UK"
     segments: []
   - slug: socure
     name: Socure
@@ -3395,19 +3423,6 @@ fraud-prevention:
     - Rules can be tried only in a sandbox; no backtesting or shadow mode described
     - Its fraud product is priced by quote; published prices cover screening only
     segments: []
-  - slug: experian-crosscore
-    name: Experian CrossCore
-    tagline: Orchestration of Experian identity data, device and NeuroID behavioural signals and partner document checks for banks and lenders.
-    price_from: false
-    pros:
-    - NeuroID behavioural analytics flag bots, account takeover and customers acting under coercion
-    - Precise ID scores identity theft, first-party and synthetic identity fraud at account opening (US)
-    - One API and workflow manager call Experian, partner and in-house services
-    cons:
-    - No card, payment or check fraud scoring described
-    - No public API documentation or self-serve sandbox
-    - No alert queue, rule testing before go-live or reason codes described
-    segments: []
 
 igaming-kyc:
   title: Best KYC Providers for Online Gambling in 2026
@@ -3426,6 +3441,21 @@ igaming-kyc:
     - No PAM connector and no self-exclusion register connector found
     - No review of hard cases by Didit staff described
     - Founded in 2023, a shorter track record than most providers on this list
+    segments: []
+  - slug: veriff
+    name: Veriff
+    award: Best Database Coverage
+    tagline: Database checks with a named source in all six markets we track, from $0.80 a verification.
+    coverage: null
+    size: null
+    pros:
+    - Database checks in GB, the US, Germany, the Netherlands, Canada and Brazil
+    - "Flags a person, document or device already used in the account, plus a face blocklist"
+    - Liveness confirmed by iBeta at ISO/IEC 30107-3 Level 2
+    cons:
+    - "Duplicate checks run within one integration; across operators it flags only known fraudsters"
+    - AML screening and ongoing monitoring are paid add-ons
+    - ID images and dates of birth of 8,583 Total Wireless customers were taken from its systems in November 2025
     segments: []
   - slug: seon
     name: SEON
@@ -3456,20 +3486,19 @@ igaming-kyc:
     - $1.35 a check on the Basic plan at 1,000 and 10,000 checks a month
     - An attacker in a support system went unnoticed for 18 months, reported in Feb 2026
     segments: []
-  - slug: veriff
-    name: Veriff
-    award: Best Database Coverage
-    tagline: Database checks with a named source in all six markets we track, from $0.80 a verification.
+  - slug: kycaid
+    name: KYCAID
+    tagline: Pay-per-check KYC with face duplicate checks, source of funds checks and Brazilian CPF lookups.
     coverage: null
     size: null
     pros:
-    - Database checks in GB, the US, Germany, the Netherlands, Canada and Brazil
-    - Device and network fingerprinting with VPN warnings
-    - Liveness confirmed by iBeta at ISO/IEC 30107-3 Level 2
+    - "Flags repeat faces and repeat documents across applicants"
+    - Source of funds checks can be added to the flow
+    - Pay-per-check prices with no monthly minimum
     cons:
-    - A face blocklist, but no 1:N face search across all your players described
-    - AML screening and ongoing monitoring are paid add-ons
-    - ID images and dates of birth of 8,583 Total Wireless customers were taken from its systems in November 2025
+    - Database checks with a named source only in Brazil
+    - "Blocks reuse of a device but describes no wider device risk signals"
+    - Ongoing monitoring is a €100 monthly add-on
     segments: []
   - slug: idenfy
     name: iDenfy
@@ -3527,20 +3556,6 @@ igaming-kyc:
     - Database checks only in Brazil and the US
     - No published pricing
     - No source of funds collection or PAM connector found
-    segments: []
-  - slug: kycaid
-    name: KYCAID
-    tagline: Pay-per-check KYC with face duplicate checks, source of funds checks and Brazilian CPF lookups.
-    coverage: null
-    size: null
-    pros:
-    - Duplicate account attempts flagged by face matching
-    - Source of funds checks can be added to the flow
-    - Pay-per-check prices with no monthly minimum
-    cons:
-    - Database checks with a named source only in Brazil
-    - No device fingerprinting found
-    - Ongoing monitoring is a €100 monthly add-on
     segments: []
   - slug: veridas
     name: Veridas
