@@ -1,6 +1,6 @@
-# AML watch 2026-12-16
+# AML watch 2026-12-17
 
-135 of 152 pages read for 17 providers in the AML ranking.
+149 of 166 pages read for 18 providers in the AML ranking.
 
 ## Record claims the cited page no longer supports
 
@@ -34,9 +34,14 @@ The record cites this page for the field, but the list or term is no longer on i
 - **RelyComply** (relycomply) `capabilities.case_management.four_eyes`: term for four_eyes not found. https://relycomply.com/case-management/
 - **RelyComply** (relycomply) `capabilities.alert_reporting`: term for alert_reporting not found. https://relycomply.com/kyc-customer-screening/
 - **RelyComply** (relycomply) `capabilities.model_validation`: term for model_validation not found. https://relycomply.com/custom-configuration/
-- **MemberCheck** (membercheck) `capabilities.case_management.four_eyes`: term for four_eyes not found. https://membercheck.com/transaction-monitoring/
 - **MemberCheck** (membercheck) `capabilities.list_updates`: no stated update time found on the page. https://membercheck.com/pep-sanction-screening/
 - **MemberCheck** (membercheck) `capabilities.alert_reporting`: term for alert_reporting not found. https://membercheck.com/pep-sanction-screening/
+- **KYCAID** (kycaid) `capabilities.data_provenance`: term for data_provenance not found. https://docs-v1.kycaid.com/
+- **KYCAID** (kycaid) `integration.webhooks`: term for webhooks not found. https://docs-v1.kycaid.com/
+- **KYCAID** (kycaid) `capabilities.alert_reporting`: term for alert_reporting not found. https://kycaid.com/kycaid-hub/verification-results/reports/
+- **KYCAID** (kycaid) `capabilities.transfer_screening`: term for transfer_screening not found. https://docs.kycaid.com/risks-check/crypto
+- **Verified** (verified) `capabilities.list_coverage`: lists not found: uk. https://www.verified.io/insights/real-time-pep-and-sanctions-screening-2026
+- **Verified** (verified) `capabilities.whitelisting`: term for whitelisting not found. https://support.verified.eu/guide/screening-in-the-aml-portal
 - **KYC360** (kyc360) `capabilities.whitelisting`: term for whitelisting not found. https://kyc360.com/solutions/aml-kyc-screening
 - **KYC360** (kyc360) `capabilities.alert_reporting`: term for alert_reporting not found. https://kyc360.com/solutions/aml-kyc-screening
 - **Napier** (napier) `capabilities.alert_reporting`: term for alert_reporting not found. https://www.napier.ai/client-screening
@@ -45,8 +50,6 @@ The record cites this page for the field, but the list or term is no longer on i
 - **SmartSearch** (smartsearch) `capabilities.transfer_screening`: term for transfer_screening not found. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
 - **SmartSearch** (smartsearch) `capabilities.alert_reporting`: term for alert_reporting not found. https://www.smartsearch.com/solutions/configurability-and-automation
 - **Strise** (strise) `capabilities.fuzzy_matching`: term for fuzzy_matching not found. https://strise.ai/product/screening-and-alert-triage
-- **KYCAID** (kycaid) `capabilities.transfer_screening`: term for transfer_screening not found. https://docs.kycaid.com/risks-check/crypto
-- **KYCAID** (kycaid) `integration.webhooks`: term for webhooks not found. https://docs.kycaid.com/callbacks/verification-status-changed
 
 ## Candidates: terms found where the record says not disclosed
 
@@ -57,12 +60,13 @@ A term is not a point. Read the passage on the page; change the record only if i
 - **Shufti Pro** (shufti-pro) `capabilities.model_validation`: "nitoring solution with implementation, integration and rule-tuning services. Your compliance team retains ownership of monitoring poli"
 - **Shufti Pro** (shufti-pro) `capabilities.transfer_screening`: "fraud risk during the verification process. --> --> Crypto Wallet Screening Screen crypto wallet addresses and associated entities agai"
 - **RelyComply** (relycomply) `capabilities.calibration_docs`: "character differences. Clear or escalate Matches below your threshold are recorded and cleared. Those above it open a case. Inves"
-- **MemberCheck** (membercheck) `capabilities.data_provenance`: "Rules, alerts, cases, dashboards, APIs and workflows. Your own data Start with a sample feed or upload your own transactions. C"
+- **MemberCheck** (membercheck) `capabilities.data_provenance`: "ed. Full product access Rules, cases, APIs, dashboards Your own data Sample feed or your own Customisation Default and custom ru"
+- **KYCAID** (kycaid) `capabilities.whitelisting`: "rification</a> Notes Please contact to customer support for whitelist your domain and get personal WEB_SDK_KEY . The URL paramete"
+- **KYCAID** (kycaid) `capabilities.model_validation`: "teps. The system is specifically trained to recognise these test files. Environments Test When you upload a test document using a"
 - **KYC360** (kyc360) `capabilities.transliteration`: "uage name matching Yes Select name aliases held in multiple scripts (for example Cyrillic and Japanese) from flagged Dow Jones"
 - **Napier** (napier) `capabilities.calibration_docs`: "e layers. Multi-configuration screening lets your team tune thresholds and rules per customer risk profile first, cutting out the"
 - **SmartSearch** (smartsearch) `capabilities.calibration_docs`: "are rescreened every night for changes in status. Advanced fuzzy matching accounts for aliases, misspellings, transliteratio"
 - **Strise** (strise) `capabilities.calibration_docs`: "be treated. Set risk weights, escalation rules, and review thresholds once, then the same policy applies consistently across eve"
-- **KYCAID** (kycaid) `capabilities.transliteration`: "ses. Indicators of PEP Data Name: Including other names and transliterations Date of Birth: When available Role: Clearly specify"
 - **Sardine** (sardine) `capabilities.whitelisting`: "cument Verification","pages":[]},{"group":"Blocklist \u0026 Allowlist","pages":[]},{"group":"Custom List","pages":[]},{"group":"F"
 - **Sardine** (sardine) `capabilities.calibration_docs`: "ions risk faster with real-time AI screening & configurable thresholds --- **Quick links:** [Human page](https://www.sardine.ai/s"
 - **Sardine** (sardine) `capabilities.model_validation`: "creates a clear audit trail for internal quality assurance, model validation, and regulatory examinations. Sardine provides explainable"
@@ -70,8 +74,9 @@ A term is not a point. Read the passage on the page; change the record only if i
 
 ## Changes since the last run
 
-None (or first run).
+Lists, terms or stated update times added (+) or removed (-) on a page since the previous read.
 
+- MemberCheck (membercheck-58c1e6): terms +four_eyes +ongoing_trigger. https://membercheck.com/transaction-monitoring/
 
 ## Pages we could not read
 
