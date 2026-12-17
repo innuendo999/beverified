@@ -11,7 +11,7 @@ logo:
   background: '#8A5CF0'
   wordmark: null
 tagline: Fully automated identity verification rooted in airport and border-security forensics
-score: 3.3
+score: 3.4
 methodology: v3.1
 primary_category: identity-verification
 legacy_rank_claim: 'ranked #10 in Identity Verification'
@@ -22,9 +22,9 @@ link:
   url: https://www.au10tix.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
-verdict: 'AU10TIX is an identity verification platform for teams with steady volume that want document forensics plus a consortium of 60+ companies to catch serial and coordinated fraud. Entry plans carry a $500 monthly minimum, and per-check prices are quoted. In June 2024 it was reported that admin credentials to a logging platform had been exposed for over a year.'
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
+verdict: "AU10TIX is an identity verification platform for teams with steady volume that want document forensics plus a consortium of 60+ companies to catch serial and coordinated fraud. Entry plans carry a $500 monthly minimum, and per-check prices are quoted. In December 2026 AU10TIX confirmed that an attacker had accessed identity verification data of several customers."
 what_is:
 - AU10TIX is an identity-verification company founded in 2002, according to the company. It is majority owned by ICTS International N.V., with TPG and Oak HC/FT among its preferred shareholders. AU10TIX lists offices in London, New York and Singapore and R&D centres in Israel and Eastern Europe. Its roots are in airport and border-security document forensics. It runs automated onboarding and cross-references data across a consortium of 60+ companies to detect serial, cross-platform fraud patterns.
 features:
@@ -106,12 +106,17 @@ integration:
     status: not_disclosed
     note: no trial or sandbox on pricing page
   no_code:
-    status: partial
-    note: low-code WebApp and setup wizard
-    source: 16
+    status: 'yes'
+    note: no-code workflow designer and a hosted white-label web app
+    source: 34
   support_hours:
-    status: not_disclosed
-    note: account manager on Enterprise, no hours
+    status: 'partial'
+    note: three phone numbers and a form; 24/7 help claimed for implementation, no general hours or SLA
+    source: 37
+  webhooks:
+    status: 'yes'
+    note: webhooks with direct integration
+    source: 36
 coverage:
   checked: '2026-11'
   countries:
@@ -154,14 +159,18 @@ facts:
   value: $80M in 2019 preferred shares ($60M TPG, $20M Oak HC/FT)
   source: 5
   evidence: independent
+- label: HQ
+  value: The Netherlands, per AU10TIX
+  source: 28
+  evidence: vendor
 pros:
 - "Automated verification with UK DIATF certification for right to work, right to rent and DBS checks"
 - "Consortium-based detection of serial fraud and deepfake attacks"
 - "180+ forgery tests and a case management dashboard are included from the entry plan"
 cons:
-- "$500 monthly minimum on entry plans rules out very low volumes"
-- "Per-check prices are not published"
-- "Deepfake and injection detection, proof of address and AML screening start only on the Enhanced plan, and KYB on Enterprise"
+- $500 monthly minimum on entry plans rules out very low volumes
+- Confirmed an incident in November 2026 in which an attacker accessed identity verification data of several customers
+- Deepfake and injection detection, proof of address and AML screening start only on the Enhanced plan, and KYB on Enterprise
 alternatives:
 - slug: incode
   name: Incode
@@ -196,6 +205,8 @@ faq:
   a: The Basic KYC and Enhanced KYC plans each have a $500 monthly minimum. Enterprise pricing is quoted, and per-check prices are not published.
 - q: How fast is AU10TIX verification?
   a: AU10TIX does not publish a standard verification time. A customer case study on its site says ID document checks moved from hours or days to within 10 seconds.
+- q: Has AU10TIX had a data breach?
+  a: Yes. AU10TIX says it found unauthorised access to identity verification data on 25 November 2026. The attacker started from one customer's verification links, then used a platform vulnerability to reach data of a limited number of other customers. AU10TIX says it fixed the flaw within hours and has not published how many people are affected. Separately, in June 2024 admin credentials to a logging platform were reported exposed.
 - q: What is AU10TIX's fraud consortium?
   a: AU10TIX cross-references data across a consortium of more than 60 companies to detect serial, cross-platform fraud and deepfake attack patterns that individual vendors might miss.
 - q: Who owns AU10TIX?
@@ -217,8 +228,9 @@ capabilities:
     source: 12
   adverse_media:
     status: 'yes'
-    note: in AML Screening product
-    source: 12
+    note: 30,000 news sources and 60+ risk topics, per AU10TIX
+    source: 14
+    checked: '2026-12'
   transaction_monitoring:
     status: add_on
     note: listed in Compliance Suite, vendor-stated
@@ -249,21 +261,24 @@ capabilities:
     note: Reusable Digital ID, Enterprise plan
     source: 1
   data_residency:
-    status: partial
-    note: flexible residency claimed, no detail
-    source: 17
+    status: 'yes'
+    note: EU, US and APAC deployments on Azure, agreed per contract
+    source: 28
+    checked: '2026-12'
   case_management:
     status: 'yes'
     note: included from Basic KYC plan
     source: 1
   ongoing_monitoring:
     status: 'yes'
-    note: periodic AML re-screening by risk profile
+    note: periodic re-screening at a frequency set by customer risk; alerts by API
     source: 12
+    checked: '2026-12'
   kyb_registry:
     status: 'yes'
-    note: '200+ jurisdictions, government databases'
+    note: 200+ registries, per AU10TIX; South Africa (CIPC) and Japan (NTA, METI) named
     source: 19
+    checked: '2026-12'
   kyb_ubo:
     status: 'yes'
     note: UBO verification
@@ -286,19 +301,20 @@ capabilities:
     source: 20
     checked: '2026-11'
   manual_review:
-    status: 'not_disclosed'
-    note: 'manual review described only on a partner page; nothing found on au10tix.com'
-    hours: null
-    checked: '2026-11'
+    status: 'add_on'
+    note: on the Enhanced plan; 95% of cases resolved in under 5 minutes by expert reviewers, per AU10TIX
+    source: 17
+    checked: '2026-12'
   proof_of_address:
     status: 'yes'
     note: 'proof of residence and address validation'
     source: 20
     checked: '2026-11'
   reverification:
-    status: 'not_disclosed'
-    note: 'no re-verification of returning users found'
-    checked: '2026-11'
+    status: 'yes'
+    note: selfie to selfie match and step-up checks; Entra step-up is in public preview
+    source: 11
+    checked: '2026-12'
   liveness_mode:
     status: passive
     note: vendor lists passive liveness, no user disruption
@@ -315,30 +331,30 @@ capabilities:
     source: 22
     checked: '2026-12-10'
   age_step_up:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 22
-    checked: '2026-12-10'
+    status: 'yes'
+    note: users near the limit move from a selfie to an ID document check
+    source: 34
+    checked: '2026-12'
   age_liveness:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
+    status: 'yes'
+    note: liveness check in the online age flow
     source: 22
-    checked: '2026-12-10'
+    checked: '2026-12'
   age_challenge_age:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 22
-    checked: '2026-12-10'
+    status: 'partial'
+    note: challenge age used in a customer deployment; no page says the buyer can set it
+    source: 33
+    checked: '2026-12'
   age_signal_only:
     status: 'not_disclosed'
     note: not stated on the vendor's age pages
     source: 22
     checked: '2026-12-10'
   age_image_retention:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 22
-    checked: '2026-12-10'
+    status: 'partial'
+    note: the age estimation blog says no personal data is stored; the privacy notice keeps ID-based age check data for 3 years
+    source: 33
+    checked: '2026-12'
   age_on_device:
     status: 'not_disclosed'
     note: not stated on the vendor's age pages
@@ -360,10 +376,10 @@ capabilities:
     source: 22
     checked: '2026-12-10'
   age_facial_estimation:
-    status: 'not_disclosed'
-    note: the age verification page lists no methods
-    source: 22
-    checked: '2026-12-10'
+    status: 'add_on'
+    note: selfie age estimation, Enterprise plan
+    source: 33
+    checked: '2026-12'
   gambling_offer:
     status: 'yes'
     note: gaming page
@@ -371,10 +387,10 @@ capabilities:
     checked: '2026-12-10'
     url: https://www.au10tix.com/industries/gaming/
   db_verification:
-    status: 'no'
-    note: no database route found
-    checked: '2026-12-10'
-    markets: []
+    status: 'partial'
+    note: names and addresses checked against government, credit and commercial sources; sources not named by country
+    source: 31
+    checked: '2026-12'
   kyb_markets:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
@@ -396,9 +412,10 @@ capabilities:
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
     checked: '2026-12-13'
   kyb_control_persons:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
-    checked: '2026-12-13'
+    status: 'partial'
+    note: director names returned for South Africa (CIPC); other countries not stated
+    source: 35
+    checked: '2026-12'
   kyb_bo_register:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
@@ -422,9 +439,10 @@ capabilities:
     source: 19
     checked: '2026-12-13'
   kyb_webhooks:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
-    checked: '2026-12-13'
+    status: 'partial'
+    note: webhooks with direct integration; KYB events not named
+    source: 36
+    checked: '2026-12'
   kyb_applicant_flow:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
@@ -443,9 +461,36 @@ capabilities:
     note: not found on the vendor's KYB pages checked on 16 Dec 2026
     checked: '2026-12-16'
   audit_trail:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages checked on 16 Dec 2026
-    checked: '2026-12-16'
+    status: 'yes'
+    note: reason codes and an audit trail for each decision, per AU10TIX
+    source: 29
+    checked: '2026-12'
+  deployment:
+    status: cloud
+    note: hosted in Microsoft Azure
+    source: 30
+    checked: '2026-12'
+  list_coverage:
+    status: 'partial'
+    lists: [ofac, uk, un]
+    note: OFAC, UK (HMT) and UN lists named; EU list not named
+    source: 32
+    checked: '2026-12'
+  pep_tiers:
+    status: 'yes'
+    note: public office holders and close associates
+    source: 12
+    checked: '2026-12'
+  batch_screening:
+    status: 'yes'
+    note: batches screened at scheduled intervals
+    source: 12
+    checked: '2026-12'
+  eid:
+    status: 'partial'
+    note: digital ID schemes in 20+ countries claimed, none named
+    source: 34
+    checked: '2026-12'
 certifications:
 - name: UK DIATF certified identity service
   program: uk_dvs
@@ -521,17 +566,17 @@ score_breakdown:
 - criterion: "Platform breadth"
   weight: 15
   score: 5
-  note: "7 of 8 modules: identity verification, KYB, sanctions screening, monitoring, case management, video ident, reusable ID"
+  note: "8 of 8 modules: identity verification, KYB, sanctions screening, monitoring, case management, video ident, reusable ID, age checks"
   evidence: vendor
 - criterion: "Integration and time to launch"
   weight: 15
-  score: 2
-  note: "web, iOS and Android SDKs"
+  score: 3
+  note: "no-code or hosted flow, web, iOS and Android SDKs"
   evidence: vendor
 - criterion: "Trust and track record"
   weight: 10
-  score: 4.5
-  note: "ISO 27001 or SOC 2 vendor-stated, trust framework confirmed, operating since 2002"
+  score: 4
+  note: "ISO 27001 or SOC 2 vendor-stated, trust framework confirmed, data residency or on-premises, operating since 2002, incident 2026-12-05"
   evidence: vendor
 hands_on: null
 sources:
@@ -639,6 +684,50 @@ sources:
   publisher: "Kantara Initiative"
   url: https://kantarainitiative.org/trust-status-list/
   accessed: '2026-12'
+- title: "Security incident update, 5 December 2026"
+  publisher: "AU10TIX"
+  url: https://www.au10tix.com/blog/security-incident-update/
+  accessed: '2026-12'
+- title: "Data security and privacy"
+  publisher: "AU10TIX"
+  url: https://www.au10tix.com/data-security-and-privacy/
+  accessed: '2026-12'
+- title: AU10TIX vs Sumsub
+  publisher: AU10TIX
+  url: https://www.au10tix.com/au10tix-vs-sumsub/
+  accessed: '2026-12'
+- title: Legal Compliance & Security
+  publisher: AU10TIX
+  url: https://www.au10tix.com/security-compliance/
+  accessed: '2026-12'
+- title: 8 Best Address Verification Software Solutions in 2026 (14 Dec 2026)
+  publisher: AU10TIX
+  url: https://www.au10tix.com/blog/best-address-verification-software-solutions/
+  accessed: '2026-12'
+- title: Watchlist Screening
+  publisher: AU10TIX
+  url: https://www.au10tix.com/solutions/watchlist-screening/
+  accessed: '2026-12'
+- title: Age Estimation vs. Age Verification (30 Nov 2026)
+  publisher: AU10TIX
+  url: https://www.au10tix.com/blog/age-estimation-vs-age-verification/
+  accessed: '2026-12'
+- title: Workflow Orchestrator
+  publisher: AU10TIX
+  url: https://www.au10tix.com/solutions/workflow-orchestrator/
+  accessed: '2026-12'
+- title: KYC & AML Compliance for South Africa
+  publisher: AU10TIX
+  url: https://www.au10tix.com/kyc-compliance/kyc-aml-compliance-for-south-africa/
+  accessed: '2026-12'
+- title: Identity Verification by AU10TIX Deployment Guide (16 Nov 2026)
+  publisher: AU10TIX
+  url: https://www.au10tix.com/blog/identity-verification-by-au10tix-deployment-guide/
+  accessed: '2026-12'
+- title: Platform
+  publisher: AU10TIX
+  url: https://www.au10tix.com/products/platform/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -649,6 +738,8 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Incident 2026-11, read in the browser on 2026-12-17: AU10TIX's own update and Security.NL on Saxo. FXCM reported a similar exposure from 19 Oct to 25 Nov 2026 without naming its provider, so it is not linked to AU10TIX here. The 2025 statement of no customer data exposure concerns the June 2024 event only."
+- "One AU10TIX page still cites the withdrawn ISO/IEC 27001:2013."
 - "Kantara trust status list read in the browser on 16 Dec 2026."
 - "KJM list read in full in the browser on 16 Dec 2026 (17 pages)."
 - "Re-check 2026-12-16: plans, $500 minimum and the trust centre list unchanged; certificates still without numbers or dates. The AML page shows list and PEP counters that render empty without scripts, so no counts were recorded; it names no sanctions lists."
@@ -670,13 +761,24 @@ legacy_reviewer:
 directory_categories:
 - Identity Verification
 - Liveness Detection
+liveness:
+  retention:
+    status: 'yes'
+    note: retention set by the customer, then deletion; biometric data policy published
+    source: 24
+    checked: '2026-12'
+  consent:
+    status: 'yes'
+    note: voice and video consent tools in the suite
+    source: 13
+    checked: '2026-12'
 category_scores:
 # IDV score: generated by scripts/rescore-idv.mjs, do not edit
   identity-verification:
-    score: 3.1
+    score: 3.3
     grade: Good
     methodology: idv-1.0
-    scored: '2026-12-16'
+    scored: '2026-12-17'
     breakdown:
     - criterion: "Fraud defense"
       weight: 30
@@ -695,29 +797,29 @@ category_scores:
       evidence: vendor
     - criterion: "Integration and user flow"
       weight: 15
-      score: 2
-      note: "web, iOS and Android SDKs"
+      score: 3
+      note: "web, iOS and Android SDKs, no-code or hosted flow, human review offered, hours not published"
       evidence: vendor
     - criterion: "Compliance fit"
       weight: 15
-      score: 4
-      note: "ISO 27001 or SOC 2 vendor-stated, confirmed on a register: UK DIATF, Kantara IAL2"
+      score: 3.5
+      note: "ISO 27001 or SOC 2 vendor-stated, confirmed on a register: UK DIATF, Kantara IAL2, data residency or on-premises, incident 2026-12-05"
       evidence: independent
     - criterion: "Platform breadth"
       weight: 5
-      score: 3
-      note: "sanctions and PEP screening, proof of address"
+      score: 5
+      note: "sanctions and PEP screening, proof of address, facial age estimation, re-verification"
       evidence: vendor
 # end IDV score
 # Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
   liveness-detection:
-    score: 2.3
+    score: 2.5
     grade: Fair
     methodology: liveness-1.1
-    scored: '2026-12-16'
-    unrounded: 2.250
-    evidence_share: {independent: 13, vendor: 20, base: 67}
-    rank_range: [23, 26]
+    scored: '2026-12-17'
+    unrounded: 2.475
+    evidence_share: {independent: 12, vendor: 28, base: 60}
+    rank_range: [22, 25]
     breakdown:
     - criterion: "Presentation attack defence"
       weight: 25
@@ -731,9 +833,9 @@ category_scores:
       parts: {independent: 0, vendor: 0, base: 1.5}
     - criterion: "Genuine users"
       weight: 20
-      score: 2.5
-      note: "Web capture"
-      parts: {independent: 0, vendor: 0.5, base: 2}
+      score: 3
+      note: "Web capture, human review fallback"
+      parts: {independent: 0, vendor: 1, base: 2}
     - criterion: "Independent assurance"
       weight: 10
       score: 4.5
@@ -741,14 +843,14 @@ category_scores:
       parts: {independent: 3, vendor: 0, base: 1.5}
     - criterion: "Biometric data and security"
       weight: 10
-      score: 3
-      note: "Region choice or on-premises, ISO/IEC 27001 or SOC 2 vendor-stated"
-      parts: {independent: 0, vendor: 1.5, base: 1.5}
+      score: 4
+      note: "Retention and deletion documented, region choice or on-premises, consent capture, ISO/IEC 27001 or SOC 2 vendor-stated, incident 2026-12-05"
+      parts: {independent: 0, vendor: 2.8, base: 1.2}
     - criterion: "Integration and reuse"
       weight: 5
-      score: 2
-      note: "Web, iOS and Android SDKs"
-      parts: {independent: 0, vendor: 1, base: 1}
+      score: 2.5
+      note: "Web, iOS and Android SDKs, re-verification"
+      parts: {independent: 0, vendor: 1.5, base: 1}
     - criterion: "Pricing transparency"
       weight: 5
       score: 3
@@ -758,7 +860,7 @@ category_scores:
 # KYB score: generated by scripts/rescore-kyb.mjs, do not edit
   kyb:
     score: 2.0
-    unrounded: 1.963
+    unrounded: 2.038
     grade: Fair
     methodology: kyb-1.0
     scored: '2026-12-16'
@@ -781,14 +883,14 @@ category_scores:
       note: "registry change alerts (+0.75), ongoing re-screening (+1)"
     - criterion: "Integration and case handling"
       weight: 10
-      score: 2.5
-      note: "company document parsing (+1), web, iOS and Android SDKs (+0.5)"
+      score: 3.5
+      note: "company document parsing (+1), case management with audit trail (+1), web, iOS and Android SDKs (+0.5)"
     - criterion: "Pricing transparency"
       weight: 5
       score: 2
       note: "quote only"
     - criterion: "Security assurance"
       weight: 5
-      score: 1.5
-      note: "security certificate vendor-stated (+0.5)"
+      score: 1
+      note: "security certificate vendor-stated (+0.5), data residency choice (+0.5); counted incident in 24 months (-1)"
 # end KYB score

@@ -13,7 +13,7 @@ logo:
   background: '#FFFFFF'
   wordmark: /assets/img/wordmarks/experian-crosscore.png
 tagline: Experian's fraud and identity orchestration platform for banks and lenders, built around its own credit and identity data
-score: 2.7
+score: 3.2
 methodology: v3.1
 primary_category: fraud-prevention
 categories:
@@ -22,19 +22,21 @@ categories:
 link:
   url: https://www.experian.com/business/products/crosscore
   type: none
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
-verdict: 'Experian CrossCore is a fraud and identity orchestration platform for banks and lenders that want Experian''s data checks, device and behaviour signals and partner document checks behind one API. Prices are quoted by sales; Experian also publishes a price list for UK public sector buyers. Document and liveness checks come from partners such as Mitek, IDVerse and Incode, and the API documentation is not public.'
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
+verdict: "Experian CrossCore is a fraud and identity orchestration platform for banks and lenders that want Experian's data checks, device and behaviour signals and partner document checks behind one API. Prices are quoted by sales; Experian also publishes a price list for UK public sector buyers. Document and liveness checks come from partners such as Mitek, IDVerse and Incode, and public API specs cover only its UK checks."
 what_is:
-- 'Experian launched CrossCore in June 2016 as a platform that connects Experian services, third-party fraud tools and a client''s own systems through one API, and released a cloud version with a self-service workflow manager in May 2020. Experian plc is listed on the London Stock Exchange (EXPN) and runs its North American business from Costa Mesa, California, and its UK business from Nottingham. In the US, CrossCore is offered on the Experian Ascend Platform.'
-- 'CrossCore orchestrates Precise ID (US identity checks and fraud scores at account opening against Experian''s credit data), FraudNet (device intelligence and covert risk assessment), NeuroID behavioural analytics (bought in August 2024) and partner services for document verification, selfie match, email and phone risk. In the UK, Experian''s Identity Connect service, which is on the UK DVS register, is delivered through the CrossCore API.'
+- Experian launched CrossCore in June 2016 as a platform that connects Experian services, third-party fraud tools and a client's own systems through one API, and released a cloud version with a self-service workflow manager in May 2020. Experian plc is listed on the London Stock Exchange (EXPN) and runs its North American business from Costa Mesa, California, and its UK business from Nottingham. In the US, CrossCore is offered on the Experian Ascend Platform.
+- CrossCore orchestrates Precise ID (US identity checks and fraud scores at account opening against Experian's credit data), FraudNet (device intelligence and covert risk assessment), NeuroID behavioural analytics (bought in August 2024) and partner services for document verification, selfie match, email and phone risk. In the UK, Experian's Identity Connect service, which is on the UK DVS register, is delivered through the CrossCore API. In the UK, Hunter (application fraud matching with an investigation tool) and the Mule Score for new accounts also run through CrossCore. Experian sells its KYB API, Transaction Forensics and Ascend Fraud Sandbox separately, so we do not count them here.
 features:
-- 'One JSON API and a self-service workflow manager that call Experian, partner and client services in sequence or dynamically, with a dashboard of results and case details.'
-- 'Precise ID checks name, address, date of birth, SSN and phone against Experian data, with scores for identity theft, first-party fraud and synthetic identities (US).'
-- 'NeuroID reads how data is typed and entered to flag bots, account takeover and users acting under coercion, at onboarding, login and transactions.'
-- 'FraudNet device intelligence recognises returning devices and assesses risk covertly.'
+- One JSON API and a self-service workflow manager that call Experian, partner and client services in sequence or dynamically, with a dashboard of results and case details.
+- Precise ID checks name, address, date of birth, SSN and phone against Experian data, with scores for identity theft, first-party fraud and synthetic identities (US).
+- NeuroID reads how data is typed and entered to flag bots, account takeover and users acting under coercion, at onboarding, login and transactions.
+- FraudNet device intelligence recognises returning devices and assesses risk covertly.
 - 'Step-up checks in the same flow: one-time passcode, knowledge-based questions, or a document and selfie capture through CrossCore Doc Capture.'
 - 'Document and biometric checks from partners: Mitek and IDVerse in Experian''s UK document verification service, and Incode, announced in August 2025 for the North American document verification suite.'
+- Hunter matches applications against shared UK fraud data and sends suspicious ones to an investigation tool, with an AI assistant.
+- Checks of bank account ownership and payee name (Verification of Payee) in the UK service.
 pricing:
   summary: Experian does not publish CrossCore prices on its own site and quotes through sales. For UK public sector buyers it publishes a pricing document for CrossCore Document Verification (Mitek and IDverse) on the government's G-Cloud 15 marketplace; those prices apply to that framework, not to commercial contracts.
   plans:
@@ -63,29 +65,32 @@ pricing:
 integration:
   checked: '2026-12'
   docs_public:
-    status: 'no'
-    note: CrossCore on Experian's developer portal shows "Contact Us" and no public API docs
-    source: 14
+    status: 'partial'
+    note: 'UK: KYC, KYB, age, bank account and payee check APIs have specs readable without login; US CrossCore and Precise ID docs are not on the portal'
+    source: 31
   sdk_web:
-    status: not_disclosed
-    note: no SDK documentation published; Doc Capture is a hosted flow
+    status: 'partial'
+    note: UK document capture supports mobile web; no public SDK guide
+    source: 10
   sdk_ios:
-    status: not_disclosed
-    note: no SDK documentation published
+    status: 'partial'
+    note: UK document capture runs on iOS through Mitek MiSnap; no public SDK guide
+    source: 10
   sdk_android:
-    status: not_disclosed
-    note: no SDK documentation published
+    status: 'partial'
+    note: UK document capture runs on Android through Mitek MiSnap; no public SDK guide
+    source: 10
   sandbox:
     status: 'partial'
-    note: test environment for customers of the UK document verification service, not self-serve
-    source: 10
+    note: 'UK: developer portal sandbox with a free account serves example responses; full CrossCore test environment is for customers'
+    source: 32
   no_code:
     status: 'yes'
     note: self-service workflow manager; hosted Doc Capture flow
     source: 1
   support_hours:
-    status: 'partial'
-    note: UK service weekdays 09:00 to 17:00, longer cover for major incidents in enhanced packages
+    status: 'yes'
+    note: 'UK document service: email, ticket and phone, weekdays 09:00 to 17:00, 24/7 for major incidents in enhanced packages, 6-hour restore target for priority 1'
     source: 10
 coverage:
   checked: '2026-12'
@@ -136,7 +141,7 @@ pros:
 cons:
 - No prices on Experian's site; the only published price list is for UK public sector buyers of its document checks, not for commercial contracts
 - Document, selfie and liveness checks come from partners, so their lab results are not Experian's own
-- No public API documentation, SDK guides or self-serve sandbox; access goes through Experian sales
+- Public API specs and a sandbox cover only its UK identity, age and bank account checks; CrossCore itself and the US services have none
 alternatives:
 - slug: socure
   name: Socure
@@ -190,8 +195,10 @@ capabilities:
     note: liveness only through partners (Incode, IDVerse, Mitek)
     source: 11
   injection_detection:
-    status: not_disclosed
-    note: not described for CrossCore
+    status: 'partial'
+    note: NeuroID flags emulators and app hooking on the device; no check of injected camera video described
+    source: 7
+    checked: '2026-12'
   nfc:
     status: 'partial'
     note: NFC chip reading in mobile apps, in the UK document verification service
@@ -201,22 +208,28 @@ capabilities:
     status: not_disclosed
     note: not described
   sanctions_pep:
-    status: partial
-    note: PEP and mortality screening inside UK Identity Connect; no sanctions screening described for CrossCore
-    source: 12
+    status: 'yes'
+    note: 'UK: PEP, sanctions and enforcement check in CrossCore Identity Services for KYC, also as its own API call'
+    source: 22
+    checked: '2026-12'
   adverse_media:
-    status: not_disclosed
-    note: not described
+    status: 'add_on'
+    note: Hunter lists adverse media next to AML, PEPs and sanctions, per Experian
+    source: 23
+    checked: '2026-12'
   ongoing_monitoring:
-    status: not_disclosed
-    note: not described
+    status: 'partial'
+    note: Hunter offers open account monitoring and in-life re-matching for fraud; repeat AML screening is sold in the KYC360-based Financial Crime Compliance product
+    source: 23
+    checked: '2026-12'
   transaction_monitoring:
     status: not_disclosed
     note: not described for CrossCore
   case_management:
-    status: partial
-    note: results, recommendations and case details in one view; no alert queue or case workflow described
-    source: 1
+    status: 'add_on'
+    note: 'Hunter, delivered through the CrossCore API: flagged applications go to an investigation tool with prioritised work'
+    source: 25
+    checked: '2026-12'
   published_pricing:
     status: 'no'
     note: quote only
@@ -263,12 +276,14 @@ capabilities:
     hours: null
     checked: '2026-12'
   proof_of_address:
-    status: not_disclosed
-    note: nothing found on the pages we checked
+    status: 'yes'
+    note: 'UK: address matched to bureau and other data in the KYC API; proof-of-address documents can be captured, checks on them not described'
+    source: 10
     checked: '2026-12'
   reverification:
-    status: not_disclosed
-    note: not described
+    status: 'partial'
+    note: UK document and selfie check can be used at any stage of the customer lifecycle; no returning-user flow described
+    source: 10
     checked: '2026-12'
   subprocessors:
     status: not_disclosed
@@ -280,8 +295,9 @@ capabilities:
     source: 10
     checked: '2026-12'
   status_page:
-    status: not_disclosed
-    note: no public status page found
+    status: 'partial'
+    note: Experian says it keeps a public or client-specific status page; no public address given
+    source: 10
     checked: '2026-12'
   risk_scoring:
     status: 'yes'
@@ -289,8 +305,9 @@ capabilities:
     source: 5
     checked: '2026-12'
   audit_trail:
-    status: not_disclosed
-    note: not described
+    status: 'yes'
+    note: 'UK: KYC API response carries audit logs per decision; document service gives users activity audit data with retention they set'
+    source: 10
     checked: '2026-12'
   fraud_transaction:
     status: partial
@@ -304,7 +321,7 @@ capabilities:
     checked: '2026-12'
   fraud_scam:
     status: 'yes'
-    note: NeuroID remote-access and call-in-progress signals for users acting under coercion
+    note: NeuroID coercion signals (US)
     source: 7
     checked: '2026-12'
   fraud_check:
@@ -317,8 +334,9 @@ capabilities:
     source: 5
     checked: '2026-12'
   fraud_mule:
-    status: not_disclosed
-    note: not described
+    status: 'yes'
+    note: 'UK: Mule Score at account opening through CrossCore, and batch checks of existing accounts'
+    source: 24
     checked: '2026-12'
   behavioral_biometrics:
     status: 'yes'
@@ -327,18 +345,18 @@ capabilities:
     checked: '2026-12'
   device_intelligence:
     status: 'yes'
-    note: FraudNet device intelligence and device familiarity; NeuroID detects bots by framework (Puppeteer, Stealth) and behaviour
-    source: 6
+    note: FraudNet and NeuroID in the US; Behavioural Biometrics & Device Intelligence through CrossCore in the UK; flags emulators, jailbroken apps and app hooking
+    source: 7
     checked: '2026-12'
   graph_analytics:
     status: 'yes'
-    note: Precise ID identity graph of how identity elements are linked and reused
-    source: 5
+    note: Precise ID identity graph (US); Hunter draws links between matched applications to show fraud rings
+    source: 19
     checked: '2026-12'
   fraud_consortium:
-    status: partial
-    note: Precise ID uses cross-lender credit inquiry data; no fraud consortium named
-    source: 5
+    status: 'yes'
+    note: 'UK: shared Hunter data and device consortium; Experian announced on 4 Nov 2026 that it is taking ownership of National Hunter'
+    source: 19
     checked: '2026-12'
   realtime_decisioning:
     status: 'yes'
@@ -360,29 +378,33 @@ capabilities:
     source: 5
     checked: '2026-12'
   explainability:
-    status: not_disclosed
-    note: reason codes not described
+    status: 'yes'
+    note: UK KYC API returns decision reasons and rule texts; Transaction Forensics gives a reason with each decision
+    source: 20
     checked: '2026-12'
   ai_investigation:
-    status: not_disclosed
-    note: not described
+    status: 'add_on'
+    note: 'Experian Assistant inside Hunter: plain-language questions, risk level, justification and next steps'
+    source: 25
     checked: '2026-12'
   regulatory_filing:
     status: not_disclosed
     note: not described
     checked: '2026-12'
   alert_prioritisation:
-    status: not_disclosed
-    note: not described
+    status: 'add_on'
+    note: Hunter scores high-risk cases and ranks them for investigation
+    source: 23
     checked: '2026-12'
   payee_verification:
-    status: partial
-    note: Experian sells UK bank account verification as a separate API; not described inside CrossCore
-    source: 14
+    status: 'yes'
+    note: 'UK: bank account ownership checks and International Payment Verification (Verification of Payee), both through CrossCore'
+    source: 26
     checked: '2026-12'
   instant_payments:
-    status: not_disclosed
-    note: no real-time payment rail named
+    status: 'partial'
+    note: Verification of Payee covers instant euro transfers; no scoring on a named instant rail described
+    source: 27
     checked: '2026-12'
   custom_models:
     status: 'yes'
@@ -395,12 +417,34 @@ capabilities:
     source: 1
     checked: '2026-12'
   named_fi_customers:
-    status: not_disclosed
-    note: Precise ID cites 9 of the top 10 US banks without names
+    status: 'yes'
+    note: PCF Bank names Hunter in an Experian UK case study
+    source: 28
     checked: '2026-12'
   fraud_pricing:
     status: quote
     note: quote only
+    checked: '2026-12'
+  vpn_detection:
+    status: 'yes'
+    note: NeuroID flags VPN masking and TOR sessions
+    source: 7
+    checked: '2026-12'
+  digital_footprint:
+    status: 'yes'
+    note: 'US: AtData email age, activity and domain risk; Experian bought AtData in February 2026'
+    source: 29
+    checked: '2026-12'
+  db_verification:
+    status: 'yes'
+    note: UK electoral roll, bureau records and Citizen Card; US credit and demographic data in Precise ID
+    source: 30
+    checked: '2026-12'
+    markets: [{market: GB, data_source: 'electoral roll, credit bureau records, Citizen Card'}, {market: US, data_source: credit bureau inquiry and demographic data}]
+  age_database:
+    status: 'yes'
+    note: 'UK: Age Threshold Verification through CrossCore'
+    source: 30
     checked: '2026-12'
 certifications:
 - name: UK DIATF (DVS register)
@@ -443,13 +487,13 @@ score_breakdown:
   evidence: null
 - criterion: "Platform breadth"
   weight: 15
-  score: 3
-  note: "3 of 8 modules: identity verification, sanctions screening, case management"
+  score: 4
+  note: "5 of 8 modules: identity verification, sanctions screening, monitoring, case management, age checks"
   evidence: vendor
 - criterion: "Integration and time to launch"
   weight: 15
-  score: 2
-  note: "no-code or hosted flow"
+  score: 3
+  note: "no-code or hosted flow, published support hours"
   evidence: vendor
 - criterion: "Trust and track record"
   weight: 10
@@ -520,7 +564,7 @@ sources:
   accessed: '2026-12'
 - title: CrossCore (UK)
   publisher: Experian UK
-  url: https://www.experian.co.uk/business/identity-fraud/fraud-management/crosscore/
+  url: https://www.experian.co.uk/business-products/crosscore/
   accessed: '2026-12'
 - title: Pricing document, CrossCore Document Verification (Mitek and IDverse), G-Cloud 15 (Jan 2026)
   publisher: Experian Limited via UK Digital Marketplace
@@ -529,6 +573,62 @@ sources:
 - title: CrossCore Doc Capture product sheet (07/22)
   publisher: Experian
   url: https://www.experian.com/content/dam/marketing/na/business/product-sheets/CrossCore-Doc-Capture-Product-Sheet.pdf
+  accessed: '2026-12'
+- title: "Hunter"
+  publisher: "Experian UK"
+  url: https://www.experian.co.uk/business-landing/hunter
+  accessed: '2026-12'
+- title: "UK KYC (Consumer) API"
+  publisher: "Experian"
+  url: https://developer.experian.com/products/uk/uk-kyc-consumer
+  accessed: '2026-12'
+- title: "National Hunter announcement, 4 November 2026"
+  publisher: "Experian UK"
+  url: https://www.experian.co.uk/blogs/latest-thinking/fraud-prevention/experian-advances-national-hunter-data-sharing-consortium/
+  accessed: '2026-12'
+- title: KYC (Consumer) OpenAPI 3.0 spec
+  publisher: Experian
+  url: https://developer.experian.com/system/files/2025-07/kyc_20250629_sandbox_swagger_0.yaml
+  accessed: '2026-12'
+- title: Experian Hunter
+  publisher: Experian
+  url: https://www.experian.com/business/products/hunter
+  accessed: '2026-12'
+- title: Experian Mule Analytics
+  publisher: Experian
+  url: https://www.experian.co.uk/business-products/experian-mule-analytics/
+  accessed: '2026-12'
+- title: Hunter
+  publisher: Experian
+  url: https://www.experian.co.uk/business-products/hunter/
+  accessed: '2026-12'
+- title: International Payment Verification
+  publisher: Experian
+  url: https://developer.experian.com/products/uk/international-payment-verification
+  accessed: '2026-12'
+- title: Verification of Payee guide
+  publisher: Experian
+  url: https://www.experian.co.uk/blogs/latest-thinking/guide/verification-of-payee/
+  accessed: '2026-12'
+- title: 'Case study: PCF Bank'
+  publisher: Experian
+  url: https://www.experian.co.uk/blogs/latest-thinking/fraud-prevention/pcf-bank/
+  accessed: '2026-12'
+- title: AtData
+  publisher: Experian
+  url: https://www.experian.com/business/products/atdata
+  accessed: '2026-12'
+- title: Age Threshold Verification
+  publisher: Experian
+  url: https://developer.experian.com/products/uk/age-threshold-verification
+  accessed: '2026-12'
+- title: KYC (Consumer) OpenAPI 3.0 spec
+  publisher: Experian
+  url: https://developer.experian.com/products/uk/uk-kyc-consumer/kyc-consumer-openapi-30-spec
+  accessed: '2026-12'
+- title: Get Started
+  publisher: Experian
+  url: https://developer.experian.com/get-started
   accessed: '2026-12'
 entity:
   wikidata: null
@@ -539,6 +639,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Deep pass 2026-12-17: scope is CrossCore and what Experian says runs through it (Hunter, Mule Score, UK KYC, age, bank account and payee checks). The KYB API, Transaction Forensics and Ascend Fraud Sandbox are separate products and are not counted."
 - 'link.type set to none: no commercial relationship with Experian is recorded. link.url points to the CrossCore product page.'
 - 'Scope: this review covers CrossCore, the orchestration platform, and the Experian services it runs (Precise ID, FraudNet, NeuroID, Doc Capture, UK Identity Connect). Other Experian products are out of scope. KYC360, also owned by Experian, has its own review.'
 - 'Developer portal: read in the owner''s Chrome on 14 Dec 2026. CrossCore Identity & Fraud is listed with "Contact Us" and "API Info" only, no "API Docs"; WebFetch is blocked by robots on developer.experian.com.'
@@ -558,25 +659,25 @@ directory_categories:
 - Identity Verification
 category_scores:
   fraud-prevention:
-    score: 2.8
-    unrounded: 2.75
+    score: 3.6
+    unrounded: 3.55
     methodology: fraud-1.0
-    scored: '2026-12-16'
+    scored: '2026-12-17'
     breakdown:
-    - {key: coverage, criterion: Fraud coverage, weight: 25, score: 3.5}
-    - {key: signals, criterion: Signals, weight: 15, score: 4.5}
-    - {key: decisioning, criterion: Decisioning and control, weight: 15, score: 2}
-    - {key: investigations, criterion: Investigations, weight: 10, score: 1}
-    - {key: fit, criterion: Bank and fintech fit, weight: 10, score: 1}
+    - {key: coverage, criterion: Fraud coverage, weight: 25, score: 4}
+    - {key: signals, criterion: Signals, weight: 15, score: 5}
+    - {key: decisioning, criterion: Decisioning and control, weight: 15, score: 3}
+    - {key: investigations, criterion: Investigations, weight: 10, score: 4}
+    - {key: fit, criterion: Bank and fintech fit, weight: 10, score: 2.5}
     - {key: integration, criterion: Integration and openness, weight: 10, score: 2.5}
     - {key: trust, criterion: Trust, weight: 10, score: 3.5}
     - {key: pricing, criterion: Pricing transparency, weight: 5, score: 2}
 # IDV score: generated by scripts/rescore-idv.mjs, do not edit
   identity-verification:
-    score: 2.9
-    grade: Fair
+    score: 3.0
+    grade: Good
     methodology: idv-1.0
-    scored: '2026-12-16'
+    scored: '2026-12-17'
     breakdown:
     - criterion: "Fraud defense"
       weight: 30
@@ -605,7 +706,7 @@ category_scores:
       evidence: independent
     - criterion: "Platform breadth"
       weight: 5
-      score: 2
-      note: "sanctions and PEP screening"
+      score: 4
+      note: "sanctions and PEP screening, proof of address, re-verification"
       evidence: vendor
 # end IDV score

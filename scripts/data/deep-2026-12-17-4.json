@@ -1,0 +1,1220 @@
+{
+ "horuscheck": {
+  "sources": [
+   {
+    "title": "Banks",
+    "publisher": "HorusCheck",
+    "url": "https://horuscheck.io/industries/banks",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Insurtech",
+    "publisher": "HorusCheck",
+    "url": "https://horuscheck.io/industries/insurtech",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Top 7 KYC Tools for Insurance Companies",
+    "publisher": "HorusCheck",
+    "url": "https://horuscheck.io/news/best-kyc-tools-insurance-companies",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Homepage (FAQ: What does AML screening cover?)",
+    "publisher": "HorusCheck",
+    "url": "https://horuscheck.io/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Healthcare",
+    "publisher": "HorusCheck",
+    "url": "https://horuscheck.io/industries/healthcare",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Compliance Solutions",
+    "publisher": "HorusCheck",
+    "url": "https://horuscheck.io/solutions",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Gaming and betting (FAQ: How does age verification work?)",
+    "publisher": "HorusCheck",
+    "url": "https://horuscheck.io/industries/gaming-betting",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Real estate (FAQ: luxury transactions)",
+    "publisher": "HorusCheck",
+    "url": "https://horuscheck.io/industries/real-estate",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "list_coverage": {
+    "status": "yes",
+    "note": "OFAC, EU and UN lists named on the banks page; the UK list is not named",
+    "source": "@1",
+    "checked": "2026-12",
+    "lists": [
+     "ofac",
+     "eu",
+     "un"
+    ]
+   },
+   "liveness_mode": {
+    "status": "passive",
+    "note": "insurtech page names passive liveness; one-shot and 3D liveness elsewhere, no user action described",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "manual_review": {
+    "status": "partial",
+    "note": "manual review where a case needs it, per HorusCheck; who reviews and how fast is not stated",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "doc_forensics": {
+    "status": "partial",
+    "note": "template, security feature and tamper checks appear only in a company blog post",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "reverification": {
+    "status": "partial",
+    "note": "re-check of a claimant at claim stage, described only in a company blog post",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "kyb_entity_screening": {
+    "status": "yes",
+    "note": "businesses screened against sanctions lists, watchlists and PEP databases, per HorusCheck",
+    "source": "@4",
+    "checked": "2026-12"
+   },
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "legal representatives verified with owners and registries, per HorusCheck",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "kyb_documents": {
+    "status": "partial",
+    "note": "legal documents of companies verified; field extraction not described",
+    "source": "@5",
+    "checked": "2026-12"
+   },
+   "kyb_ubo_layers": {
+    "status": "partial",
+    "note": "ownership structure analysis and UBO tracing claimed; depth and method not described",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "age_document": {
+    "status": "yes",
+    "note": "age checked against the ID document for gaming sites",
+    "source": "@7",
+    "checked": "2026-12"
+   },
+   "gambling_offer": {
+    "status": "yes",
+    "note": "gaming and betting industry page",
+    "source": "@7",
+    "checked": "2026-12"
+   },
+   "geo_ip": {
+    "status": "yes",
+    "note": "IP location checks and location blocking listed for gaming sites",
+    "source": "@7",
+    "checked": "2026-12"
+   },
+   "source_of_funds": {
+    "status": "partial",
+    "note": "source of funds checks named for property deals, no detail",
+    "source": "@8",
+    "checked": "2026-12"
+   }
+  },
+  "integration": {
+   "sdk_web": {
+    "status": "yes",
+    "note": "SDK for web claimed; no SDK documentation is public",
+    "source": "@6"
+   },
+   "sdk_ios": {
+    "status": "partial",
+    "note": "mobile SDK claimed; iOS not named and no documentation is public",
+    "source": "@6"
+   },
+   "sdk_android": {
+    "status": "partial",
+    "note": "mobile SDK claimed; Android not named and no documentation is public",
+    "source": "@6"
+   }
+  }
+ },
+ "kycaid": {
+  "sources": [
+   {
+    "title": "Sanctions Screening Is More Than an OFAC Check",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/blog/sanctions-screening-lists-beyond-ofac",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYCAID Documentation (v1), Databases",
+    "publisher": "KYCAID",
+    "url": "https://docs-v1.kycaid.com/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Blacklist databases",
+    "publisher": "KYCAID",
+    "url": "https://docs.kycaid.com/risks-check/blacklist-databases",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Adverse Media Check",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/adverse-media-check/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AML Sanctions and PEP Screening",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/sanctions-pep-screening/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Automated KYB Verification",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/kyb/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Form integration",
+    "publisher": "KYCAID",
+    "url": "https://docs.kycaid.com/guides/form-integration",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Verification completed",
+    "publisher": "KYCAID",
+    "url": "https://docs.kycaid.com/callbacks/verification-completed",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "The UBO Challenge",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/blog/the-ubo-challenge-automating-complex-kyc-requirements-for-corporates-and-institutional-clients",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYCAID Product Update: September 2026",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/blog/kycaid-com-blog-product-update-september-2026",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Verifications",
+    "publisher": "KYCAID",
+    "url": "https://docs.kycaid.com/objects/verifications",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Reports, KYCAID Hub",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/kycaid-hub/verification-results/reports/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "CDD, SDD and EDD",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/blog/cdd-sdd-edd-differences-requirements-and-review-frequency",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Privacy Policy",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/privacy-policy/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Passive and Active Liveness Check API",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/liveness-check/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Ukraine (API docs)",
+    "publisher": "KYCAID",
+    "url": "https://docs.kycaid.com/non-doc/ukraine",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "QES",
+    "publisher": "KYCAID",
+    "url": "https://docs.kycaid.com/risks-check/qes",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Decline reasons",
+    "publisher": "KYCAID",
+    "url": "https://docs.kycaid.com/decline-reasons",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYCAID vs Sumsub",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/compare/kycaid-vs-sumsub/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Data Protection Policy",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/data-protection-policy/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Terms and Conditions (DPA, section 8)",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/terms-and-conditions/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Duplicate Detection",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/duplicates/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "How to Choose a KYC Provider for iGaming",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/blog/how-to-choose-an-igaming-kyc-provider-rfp-checklist-and-20-questions/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "USA eIDV (API docs)",
+    "publisher": "KYCAID",
+    "url": "https://docs.kycaid.com/non-doc/usa",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Age Verification Service Online",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/age-verification/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Pricing and Plans",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/pricing/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Source of Funds and Wealth Verification",
+    "publisher": "KYCAID",
+    "url": "https://kycaid.com/source-of-funds-check/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Test documents",
+    "publisher": "KYCAID",
+    "url": "https://docs.kycaid.com/guides/test-documents",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "list_coverage": {
+    "status": "yes",
+    "note": "OFAC, EU, UN and UK lists named by KYCAID",
+    "source": "@1",
+    "checked": "2026-12",
+    "lists": [
+     "ofac",
+     "eu",
+     "uk",
+     "un"
+    ]
+   },
+   "data_provenance": {
+    "status": "yes",
+    "note": "API docs name OpenSanctions and OCCRP data next to direct list feeds; PEP page cites government websites",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "transliteration": {
+    "status": "yes",
+    "note": "matching covers alternative names and transliterations; records hold original script and Latin names",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "alert_explanation": {
+    "status": "yes",
+    "note": "name score and total score returned; docs give the company score formula, and transaction results show each rule with value and limit",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "adverse_media": {
+    "status": "yes",
+    "note": "named news sources such as BBC, CNN and Financial Times; relevance and sentiment score per article",
+    "source": "@4",
+    "checked": "2026-12"
+   },
+   "pep_tiers": {
+    "status": "partial",
+    "note": "PEP status kept 20 years for national and intergovernmental posts, 5 years for others; no tiers or relatives data described",
+    "source": "@5",
+    "checked": "2026-12"
+   },
+   "kyb_entity_screening": {
+    "status": "yes",
+    "note": "companies screened against sanctions databases by API since November 2026; owners and representatives screened in the company check",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "authorised person identified by ID document and screened",
+    "source": "@6",
+    "checked": "2026-12"
+   },
+   "kyb_ubo_kyc": {
+    "status": "yes",
+    "note": "owner ID document checked and screened inside the company check; no face check described",
+    "source": "@6",
+    "checked": "2026-12"
+   },
+   "kyb_applicant_flow": {
+    "status": "yes",
+    "note": "hosted form supports business applicants",
+    "source": "@7",
+    "checked": "2026-12"
+   },
+   "kyb_webhooks": {
+    "status": "yes",
+    "note": "verification completed callback also sent for company checks",
+    "source": "@8",
+    "checked": "2026-12"
+   },
+   "kyb_ubo_layers": {
+    "status": "partial",
+    "note": "a blog post claims registry tracing through parent companies; the product page and API docs take owners as declared by the applicant",
+    "source": "@9",
+    "checked": "2026-12"
+   },
+   "audit_trail": {
+    "status": "yes",
+    "note": "events log on each verification, consent records with date and version, PDF report per verification",
+    "source": "@10",
+    "checked": "2026-12"
+   },
+   "case_management": {
+    "status": "partial",
+    "note": "reviewer can approve or decline with reasons and filter cases in the dashboard; no assignment or second approval described",
+    "source": "@11",
+    "checked": "2026-12"
+   },
+   "alert_reporting": {
+    "status": "partial",
+    "note": "monitoring report can be created and downloaded; contents not described",
+    "source": "@12",
+    "checked": "2026-12"
+   },
+   "risk_scoring": {
+    "status": "no",
+    "note": "KYCAID says it does not score customer risk; flows can route a high-risk profile to extra steps",
+    "source": "@13",
+    "checked": "2026-12"
+   },
+   "data_residency": {
+    "status": "partial",
+    "note": "stored in the EU on Google Cloud, Belgium named; no choice of region described",
+    "source": "@14",
+    "checked": "2026-12"
+   },
+   "reverification": {
+    "status": "yes",
+    "note": "returning user matched by selfie at login, recovery or a sensitive action; EUR 0.05 a check",
+    "source": "@15",
+    "checked": "2026-12"
+   },
+   "injection_detection": {
+    "status": "partial",
+    "note": "one line claims each liveness check looks for injected streams; its own FAQ says injection needs separate detection",
+    "source": "@15",
+    "checked": "2026-12"
+   },
+   "eid": {
+    "status": "yes",
+    "note": "Ukraine: Diia app and bank BankID; India: DigiLocker",
+    "source": "@16",
+    "checked": "2026-12"
+   },
+   "qes": {
+    "status": "partial",
+    "note": "Ukraine only: PrivatBank SmartID or Diia.Signature, under Ukrainian law, not eIDAS",
+    "source": "@17",
+    "checked": "2026-12"
+   },
+   "doc_reuse": {
+    "status": "yes",
+    "note": "repeat document across applicants declined as a duplicate",
+    "source": "@18",
+    "checked": "2026-12"
+   },
+   "location_mismatch": {
+    "status": "yes",
+    "note": "decline reason when document country and IP address do not match",
+    "source": "@18",
+    "checked": "2026-12"
+   },
+   "wallet_risk_profile": {
+    "status": "yes",
+    "note": "risk score with shares by source, such as mixer, sanctions, scam and dark market",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "travel_rule": {
+    "status": "partial",
+    "note": "sold as a separate platform of a sister company; networks not named",
+    "source": "@19",
+    "checked": "2026-12"
+   },
+   "trust_page": {
+    "status": "partial",
+    "note": "data protection policy describes security measures; no security or trust page with certificates",
+    "source": "@20",
+    "checked": "2026-12"
+   },
+   "subprocessors": {
+    "status": "no",
+    "note": "register of sub-processors is shown only inside the customer dashboard",
+    "source": "@21",
+    "checked": "2026-12"
+   },
+   "device_intelligence": {
+    "status": "partial",
+    "note": "blocks a second applicant on a device used before; no wider device risk data described",
+    "source": "@22",
+    "checked": "2026-12"
+   },
+   "digital_footprint": {
+    "status": "partial",
+    "note": "privacy policy describes phone and email risk scoring on client request; no product page or price",
+    "source": "@14",
+    "checked": "2026-12"
+   },
+   "financial_risk": {
+    "status": "no",
+    "note": "KYCAID says it does not offer affordability or credit reference checks",
+    "source": "@23",
+    "checked": "2026-12"
+   },
+   "db_verification": {
+    "status": "yes",
+    "note": "ID number or data match in Brazil, USA, Mexico, Peru, India, Nigeria, South Africa, Kazakhstan, Ukraine and Turkey",
+    "source": "@24",
+    "checked": "2026-12",
+    "markets": [
+     {
+      "market": "BR",
+      "data_source": "Receita Federal CPF"
+     }
+    ]
+   },
+   "age_signal_only": {
+    "status": "yes",
+    "note": "client can choose to receive only pass or fail",
+    "source": "@25",
+    "checked": "2026-12"
+   },
+   "age_appeal": {
+    "status": "yes",
+    "note": "a user who does not pass is reviewed by a compliance manager",
+    "source": "@25",
+    "checked": "2026-12"
+   },
+   "age_price": {
+    "status": "yes",
+    "note": "age estimation is listed inside the liveness check at EUR 0.25, no minimum",
+    "source": "@26",
+    "checked": "2026-12"
+   },
+   "manual_review": {
+    "status": "yes",
+    "note": "KYCAID staff review undecided cases; 15 minute SLA stated for source of funds documents, 24 hour maximum for company checks",
+    "source": "@27",
+    "checked": "2026-12"
+   }
+  },
+  "integration": {
+   "webhooks": {
+    "status": "yes",
+    "note": "callback when monitoring finds a person in a sanctions, PEP or wanted list, or an expired document",
+    "source": "@2"
+   },
+   "support_hours": {
+    "status": "yes",
+    "note": "24/7 chat support for every customer and a 15 minute SLA, per KYCAID",
+    "source": "@19"
+   },
+   "sandbox": {
+    "status": "yes",
+    "note": "test API key and test forms that open on a zero balance, sample documents; welcome credit for live checks",
+    "source": "@28"
+   }
+  },
+  "liveness": {
+   "retention": {
+    "status": "yes",
+    "note": "client sets the period; biometric data deleted within 1 year (Texas), 3 years (Illinois) or 5 years at most (others)",
+    "source": "@21",
+    "checked": "2026-12"
+   },
+   "consent": {
+    "status": "yes",
+    "note": "consent captured before the camera opens and stored with date and document version",
+    "source": "@25",
+    "checked": "2026-12"
+   },
+   "face_search": {
+    "status": "yes",
+    "note": "1:N face search priced at EUR 0.05 a check",
+    "source": "@26",
+    "checked": "2026-12"
+   }
+  }
+ },
+ "amlranger": {
+  "sources": [
+   {
+    "title": "Simplified Due Diligence | AML Ranger",
+    "publisher": "AMLRanger",
+    "url": "https://amlranger.ai/simplified-due-diligence",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Terms of Service | AML Rangers (v1.1, effective December 2025)",
+    "publisher": "AMLRanger",
+    "url": "https://amlranger.ai/terms",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "PEP Screening Software | AML Ranger",
+    "publisher": "AMLRanger",
+    "url": "https://amlranger.ai/pep-screening",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Sanctions Screening Software | AML Ranger",
+    "publisher": "AMLRanger",
+    "url": "https://amlranger.ai/sanctions-screening",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "deployment": {
+    "status": "cloud",
+    "note": "runs online as a hosted service; no on-premises option described",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "data_residency": {
+    "status": "partial",
+    "note": "data processed and kept in the EU; no region choice",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "risk_scoring": {
+    "status": "partial",
+    "note": "a risk level per report; no customer risk score that updates over time",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "pep_tiers": {
+    "status": "yes",
+    "note": "close associates and family members, per Ondato",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "list_coverage": {
+    "status": "yes",
+    "note": "OFAC, UN, EU and UK lists named",
+    "source": "@4",
+    "checked": "2026-12",
+    "lists": [
+     "ofac",
+     "eu",
+     "uk",
+     "un"
+    ]
+   },
+   "audit_trail": {
+    "status": "partial",
+    "note": "results kept while the account is active and can be deleted by the user; no decision log described",
+    "source": "@2",
+    "checked": "2026-12"
+   }
+  },
+  "integration": {
+   "support_hours": {
+    "status": "partial",
+    "note": "support by email, reply aimed at within one business day; no uptime commitment",
+    "source": "@2"
+   }
+  }
+ },
+ "au10tix": {
+  "sources": [
+   {
+    "title": "AU10TIX vs Veriff",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/au10tix-vs-veriff/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AU10TIX Video Verification",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/solutions/video/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AU10TIX vs Sumsub",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/au10tix-vs-sumsub/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Data Security and Privacy at AU10TIX",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/data-security-and-privacy/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Legal Compliance & Security",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/security-compliance/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "8 Best Address Verification Software Solutions in 2026 (14 Dec 2026)",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/blog/best-address-verification-software-solutions/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Watchlist Screening",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/solutions/watchlist-screening/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AML screening software",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/solutions/aml-screening/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Compliance Suite",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/solutions/compliance-suite/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Age Estimation vs. Age Verification (30 Nov 2026)",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/blog/age-estimation-vs-age-verification/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Workflow Orchestrator",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/solutions/workflow-orchestrator/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Age Verification",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/solutions/age-verification/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Business Verification",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/solutions/business-verification/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYC & AML Compliance for South Africa",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/kyc-compliance/kyc-aml-compliance-for-south-africa/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Identity Verification by AU10TIX Deployment Guide (16 Nov 2026)",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/blog/identity-verification-by-au10tix-deployment-guide/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Platform",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/products/platform/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Entra Identity Verification",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/products/entra-identity-verification/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Identity Verification Suite",
+    "publisher": "AU10TIX",
+    "url": "https://www.au10tix.com/products/identity-verification-suite/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "manual_review": {
+    "status": "add_on",
+    "note": "on the Enhanced plan; 95% of cases resolved in under 5 minutes by expert reviewers, per AU10TIX",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "reverification": {
+    "status": "yes",
+    "note": "selfie to selfie match and step-up checks; Entra step-up is in public preview",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "audit_trail": {
+    "status": "yes",
+    "note": "reason codes and an audit trail for each decision, per AU10TIX",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "data_residency": {
+    "status": "yes",
+    "note": "EU, US and APAC deployments on Azure, agreed per contract",
+    "source": "@4",
+    "checked": "2026-12"
+   },
+   "deployment": {
+    "status": "cloud",
+    "note": "hosted in Microsoft Azure",
+    "source": "@5",
+    "checked": "2026-12"
+   },
+   "db_verification": {
+    "status": "partial",
+    "note": "names and addresses checked against government, credit and commercial sources; sources not named by country",
+    "source": "@6",
+    "checked": "2026-12"
+   },
+   "list_coverage": {
+    "status": "partial",
+    "note": "OFAC, UK (HMT) and UN lists named; EU list not named",
+    "source": "@7",
+    "checked": "2026-12",
+    "lists": [
+     "ofac",
+     "uk",
+     "un"
+    ]
+   },
+   "pep_tiers": {
+    "status": "yes",
+    "note": "public office holders and close associates",
+    "source": "@8",
+    "checked": "2026-12"
+   },
+   "adverse_media": {
+    "status": "yes",
+    "note": "30,000 news sources and 60+ risk topics, per AU10TIX",
+    "source": "@9",
+    "checked": "2026-12"
+   },
+   "ongoing_monitoring": {
+    "status": "yes",
+    "note": "periodic re-screening at a frequency set by customer risk; alerts by API",
+    "source": "@8",
+    "checked": "2026-12"
+   },
+   "batch_screening": {
+    "status": "yes",
+    "note": "batches screened at scheduled intervals",
+    "source": "@8",
+    "checked": "2026-12"
+   },
+   "age_facial_estimation": {
+    "status": "add_on",
+    "note": "selfie age estimation, Enterprise plan",
+    "source": "@10",
+    "checked": "2026-12"
+   },
+   "age_step_up": {
+    "status": "yes",
+    "note": "users near the limit move from a selfie to an ID document check",
+    "source": "@11",
+    "checked": "2026-12"
+   },
+   "age_liveness": {
+    "status": "yes",
+    "note": "liveness check in the online age flow",
+    "source": "@12",
+    "checked": "2026-12"
+   },
+   "age_challenge_age": {
+    "status": "partial",
+    "note": "challenge age used in a customer deployment; no page says the buyer can set it",
+    "source": "@10",
+    "checked": "2026-12"
+   },
+   "age_image_retention": {
+    "status": "partial",
+    "note": "the age estimation blog says no personal data is stored; the privacy notice keeps ID-based age check data for 3 years",
+    "source": "@10",
+    "checked": "2026-12"
+   },
+   "kyb_registry": {
+    "status": "yes",
+    "note": "200+ registries, per AU10TIX; South Africa (CIPC) and Japan (NTA, METI) named",
+    "source": "@13",
+    "checked": "2026-12"
+   },
+   "kyb_control_persons": {
+    "status": "partial",
+    "note": "director names returned for South Africa (CIPC); other countries not stated",
+    "source": "@14",
+    "checked": "2026-12"
+   },
+   "kyb_webhooks": {
+    "status": "partial",
+    "note": "webhooks with direct integration; KYB events not named",
+    "source": "@15",
+    "checked": "2026-12"
+   },
+   "eid": {
+    "status": "partial",
+    "note": "digital ID schemes in 20+ countries claimed, none named",
+    "source": "@11",
+    "checked": "2026-12"
+   }
+  },
+  "integration": {
+   "webhooks": {
+    "status": "yes",
+    "note": "webhooks with direct integration",
+    "source": "@15"
+   },
+   "no_code": {
+    "status": "yes",
+    "note": "no-code workflow designer and a hosted white-label web app",
+    "source": "@11"
+   },
+   "support_hours": {
+    "status": "partial",
+    "note": "three phone numbers and a form; 24/7 help claimed for implementation, no general hours or SLA",
+    "source": "@16"
+   }
+  },
+  "liveness": {
+   "retention": {
+    "status": "yes",
+    "note": "retention set by the customer, then deletion; biometric data policy published",
+    "source": "@17",
+    "checked": "2026-12"
+   },
+   "consent": {
+    "status": "yes",
+    "note": "voice and video consent tools in the suite",
+    "source": "@18",
+    "checked": "2026-12"
+   }
+  }
+ },
+ "experian-crosscore": {
+  "sources": [
+   {
+    "title": "KYC (Consumer) OpenAPI 3.0 spec",
+    "publisher": "Experian",
+    "url": "https://developer.experian.com/system/files/2025-07/kyc_20250629_sandbox_swagger_0.yaml",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Experian Hunter",
+    "publisher": "Experian",
+    "url": "https://www.experian.com/business/products/hunter",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AI-Powered Transaction Forensics",
+    "publisher": "Experian",
+    "url": "https://www.experian.com/business/products/neuroid",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Experian Mule Analytics",
+    "publisher": "Experian",
+    "url": "https://www.experian.co.uk/business-products/experian-mule-analytics/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Hunter (UK landing page)",
+    "publisher": "Experian",
+    "url": "https://www.experian.co.uk/business-landing/hunter",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Hunter",
+    "publisher": "Experian",
+    "url": "https://www.experian.co.uk/business-products/hunter/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "UK KYC - Consumer",
+    "publisher": "Experian",
+    "url": "https://developer.experian.com/products/uk/uk-kyc-consumer",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Experian Document Verification, G-Cloud 15",
+    "publisher": "Experian",
+    "url": "https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/886193241632038",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "International Payment Verification",
+    "publisher": "Experian",
+    "url": "https://developer.experian.com/products/uk/international-payment-verification",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Verification of Payee guide",
+    "publisher": "Experian",
+    "url": "https://www.experian.co.uk/blogs/latest-thinking/guide/verification-of-payee/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Case study: PCF Bank",
+    "publisher": "Experian",
+    "url": "https://www.experian.co.uk/blogs/latest-thinking/fraud-prevention/pcf-bank/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AtData",
+    "publisher": "Experian",
+    "url": "https://www.experian.com/business/products/atdata",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Age Threshold Verification",
+    "publisher": "Experian",
+    "url": "https://developer.experian.com/products/uk/age-threshold-verification",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYC (Consumer) OpenAPI 3.0 spec",
+    "publisher": "Experian",
+    "url": "https://developer.experian.com/products/uk/uk-kyc-consumer/kyc-consumer-openapi-30-spec",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Get Started",
+    "publisher": "Experian",
+    "url": "https://developer.experian.com/get-started",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "sanctions_pep": {
+    "status": "yes",
+    "note": "UK: PEP, sanctions and enforcement check in CrossCore Identity Services for KYC, also as its own API call",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "adverse_media": {
+    "status": "add_on",
+    "note": "Hunter lists adverse media next to AML, PEPs and sanctions, per Experian",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "ongoing_monitoring": {
+    "status": "partial",
+    "note": "Hunter offers open account monitoring and in-life re-matching for fraud; repeat AML screening is sold in the KYC360-based Financial Crime Compliance product",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "fraud_scam": {
+    "status": "yes",
+    "note": "NeuroID coercion signals (US)",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "fraud_mule": {
+    "status": "yes",
+    "note": "UK: Mule Score at account opening through CrossCore, and batch checks of existing accounts",
+    "source": "@4",
+    "checked": "2026-12"
+   },
+   "fraud_consortium": {
+    "status": "yes",
+    "note": "UK: shared Hunter data and device consortium; Experian announced on 4 Nov 2026 that it is taking ownership of National Hunter",
+    "source": "@5",
+    "checked": "2026-12"
+   },
+   "case_management": {
+    "status": "add_on",
+    "note": "Hunter, delivered through the CrossCore API: flagged applications go to an investigation tool with prioritised work",
+    "source": "@6",
+    "checked": "2026-12"
+   },
+   "ai_investigation": {
+    "status": "add_on",
+    "note": "Experian Assistant inside Hunter: plain-language questions, risk level, justification and next steps",
+    "source": "@6",
+    "checked": "2026-12"
+   },
+   "alert_prioritisation": {
+    "status": "add_on",
+    "note": "Hunter scores high-risk cases and ranks them for investigation",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "explainability": {
+    "status": "yes",
+    "note": "UK KYC API returns decision reasons and rule texts; Transaction Forensics gives a reason with each decision",
+    "source": "@7",
+    "checked": "2026-12"
+   },
+   "audit_trail": {
+    "status": "yes",
+    "note": "UK: KYC API response carries audit logs per decision; document service gives users activity audit data with retention they set",
+    "source": "@8",
+    "checked": "2026-12"
+   },
+   "payee_verification": {
+    "status": "yes",
+    "note": "UK: bank account ownership checks and International Payment Verification (Verification of Payee), both through CrossCore",
+    "source": "@9",
+    "checked": "2026-12"
+   },
+   "instant_payments": {
+    "status": "partial",
+    "note": "Verification of Payee covers instant euro transfers; no scoring on a named instant rail described",
+    "source": "@10",
+    "checked": "2026-12"
+   },
+   "named_fi_customers": {
+    "status": "yes",
+    "note": "PCF Bank names Hunter in an Experian UK case study",
+    "source": "@11",
+    "checked": "2026-12"
+   },
+   "graph_analytics": {
+    "status": "yes",
+    "note": "Precise ID identity graph (US); Hunter draws links between matched applications to show fraud rings",
+    "source": "@5",
+    "checked": "2026-12"
+   },
+   "device_intelligence": {
+    "status": "yes",
+    "note": "FraudNet and NeuroID in the US; Behavioural Biometrics & Device Intelligence through CrossCore in the UK; flags emulators, jailbroken apps and app hooking",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "vpn_detection": {
+    "status": "yes",
+    "note": "NeuroID flags VPN masking and TOR sessions",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "digital_footprint": {
+    "status": "yes",
+    "note": "US: AtData email age, activity and domain risk; Experian bought AtData in February 2026",
+    "source": "@12",
+    "checked": "2026-12"
+   },
+   "injection_detection": {
+    "status": "partial",
+    "note": "NeuroID flags emulators and app hooking on the device; no check of injected camera video described",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "proof_of_address": {
+    "status": "yes",
+    "note": "UK: address matched to bureau and other data in the KYC API; proof-of-address documents can be captured, checks on them not described",
+    "source": "@8",
+    "checked": "2026-12"
+   },
+   "reverification": {
+    "status": "partial",
+    "note": "UK document and selfie check can be used at any stage of the customer lifecycle; no returning-user flow described",
+    "source": "@8",
+    "checked": "2026-12"
+   },
+   "status_page": {
+    "status": "partial",
+    "note": "Experian says it keeps a public or client-specific status page; no public address given",
+    "source": "@8",
+    "checked": "2026-12"
+   },
+   "db_verification": {
+    "status": "yes",
+    "note": "UK electoral roll, bureau records and Citizen Card; US credit and demographic data in Precise ID",
+    "source": "@13",
+    "checked": "2026-12",
+    "markets": [
+     {
+      "market": "GB",
+      "data_source": "electoral roll, credit bureau records, Citizen Card"
+     },
+     {
+      "market": "US",
+      "data_source": "credit bureau inquiry and demographic data"
+     }
+    ]
+   },
+   "age_database": {
+    "status": "yes",
+    "note": "UK: Age Threshold Verification through CrossCore",
+    "source": "@13",
+    "checked": "2026-12"
+   }
+  },
+  "integration": {
+   "docs_public": {
+    "status": "partial",
+    "note": "UK: KYC, KYB, age, bank account and payee check APIs have specs readable without login; US CrossCore and Precise ID docs are not on the portal",
+    "source": "@14"
+   },
+   "sandbox": {
+    "status": "partial",
+    "note": "UK: developer portal sandbox with a free account serves example responses; full CrossCore test environment is for customers",
+    "source": "@15"
+   },
+   "sdk_ios": {
+    "status": "partial",
+    "note": "UK document capture runs on iOS through Mitek MiSnap; no public SDK guide",
+    "source": "@8"
+   },
+   "sdk_android": {
+    "status": "partial",
+    "note": "UK document capture runs on Android through Mitek MiSnap; no public SDK guide",
+    "source": "@8"
+   },
+   "sdk_web": {
+    "status": "partial",
+    "note": "UK document capture supports mobile web; no public SDK guide",
+    "source": "@8"
+   },
+   "support_hours": {
+    "status": "yes",
+    "note": "UK document service: email, ticket and phone, weekdays 09:00 to 17:00, 24/7 for major incidents in enhanced packages, 6-hour restore target for priority 1",
+    "source": "@8"
+   }
+  }
+ }
+}

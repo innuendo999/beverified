@@ -18,7 +18,7 @@
 # timeline: [{when, what}] dated steps taken from `occurred`, `since` and the sources; no step without a source
 # customer_actions: steps the vendor itself asked customers to take (shown as "If you use {vendor}"); empty = none published
 # appeal: {received, outcome: pending | upheld | partly_upheld | rejected, decided, note}  a vendor appeal and its result
-checked: '2026-11-05'
+checked: '2026-12-17'
 items:
 - id: verifyvasp-2026-12
   slug: verifyvasp
@@ -58,6 +58,36 @@ items:
   - title: 送金相手や他社の利用者の氏名・住所も外部サービスから流出──暗号資産コイントレードの情報漏えい
     publisher: NADA NEWS via Yahoo! News Japan
     url: https://news.yahoo.co.jp/articles/d79aa9079560a0b50682bb9f7c2addff76d61f76
+    accessed: '2026-12'
+- id: au10tix-2026-11
+  slug: au10tix
+  vendor: AU10TIX
+  date: '2026-12-05'
+  occurred: 'Identified Nov 25, 2026; vendor update Dec 5, 2026; when the access began is not disclosed'
+  type: breach
+  sensitivity: high
+  status: contained
+  counted: true
+  confirmed_by: AU10TIX; Saxo names AU10TIX in its notice to customers
+  timeline:
+  - {when: 'Nov 25, 2026', what: AU10TIX identifies unauthorised access and fixes the vulnerability within hours}
+  - {when: 'Dec 5, 2026', what: AU10TIX updates its public statement after an outside forensic investigation}
+  - {when: 'Dec 12, 2026', what: 'Press reports that Saxo is warning customers that copies of their ID documents were taken'}
+  customer_actions: []
+  title: Attacker reached identity verification data of several AU10TIX customers
+  summary: AU10TIX says an attacker used legitimate verification links issued through one customer account, then exploited a vulnerability in its platform to access identity verification data relating to a limited number of other customer organisations. Security.NL reports that the bank and broker Saxo warned customers that copies of their identity documents were stolen at AU10TIX.
+  data: [ID document images (Saxo), Names and dates of birth (Saxo), National ID and document numbers (Saxo), Photos and signatures (Saxo)]
+  scale: Not published. AU10TIX speaks of a limited number of customer organisations and Saxo of a limited number of customers
+  response: AU10TIX says it fixed the vulnerability within hours, that an independent firm completed a forensic report and validated the fix, that it added access controls and monitoring, and that it reported the incident to the authorities it must notify. It is contacting affected customers directly.
+  since: We found no regulator decision as of 17 December 2026.
+  sources:
+  - title: Security Incident Update
+    publisher: AU10TIX
+    url: https://www.au10tix.com/blog/security-incident-update/
+    accessed: '2026-12'
+  - title: Saxo waarschuwt voor datalek met identiteitsbewijzen van klanten
+    publisher: Security.NL
+    url: https://www.security.nl/posting/965570/Saxo+waarschuwt+voor+datalek+met+identiteitsbewijzen+van+klanten
     accessed: '2026-12'
 - id: abrigo-2026-10
   slug: abrigo

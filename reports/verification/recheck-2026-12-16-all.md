@@ -54,3 +54,23 @@ Registers read in the browser: Kantara trust status list and the KJM list (17 pa
 - HyperVerge: current API docs need a sign-in, so public docs are now "partial".
 
 The owner approved the new scores at 18:46 on 16 Dec 2026; they are written in the same pull request. WIDTH stays in the Travel Rule ranking (owner).
+
+## Deep pass, 16 and 17 Dec 2026 (eight records with the oldest sources)
+
+FullCircl, GBG, Zyphe, Enigma, Signzy, NameScan, NICE Actimize, Paravision: October sources opened again, empty fields filled from docs, help pages and brochures. Data batches: `scripts/data/deep-2026-12-1*.json`.
+
+- Corrected: FullCircl only captures company documents and does not analyse them; Enigma has no webhooks and no ownership shares; NameScan is run by Member Check Pty Limited.
+- Paravision: NIST FRTE 1:1 ranks read in the browser on 17 Dec, unchanged.
+- Not opened: Signzy sources 6, 8, 10, 12; GBG sources 4, 11, 15; NICE Actimize on Business Wire, Fintech Futures and Capterra Ireland; the ABR register for NameScan; PitchBook, Dealroom, Preqin and Capterra for Zyphe. Several PDFs and Signzy pages were read through a page reader, partly from stored copies.
+- Scores of this pass: see the end of the report.
+
+## Deep pass, second group, 17 Dec 2026 (records with the most empty fields)
+
+HorusCheck, KYCAID, AMLRanger, AU10TIX, Experian CrossCore, Veriff. Unknown fields after the pass are far fewer; what stays empty was searched for and not found.
+
+- **New incident:** AU10TIX confirmed unauthorised access to identity verification data (found 25 Nov 2026, update of 5 Dec 2026). Read in the browser with the Security.NL report on Saxo. Added to the tracker as `au10tix-2026-11`, counted under the 24-month rule. FXCM reported a similar exposure without naming its provider and is not linked.
+- KYCAID (paid link partner): its main claims were read again in the browser by the editor's session. PEP tiers and case management were set back to "not disclosed". The old con on a smaller watchlist database had no source and was replaced.
+- Experian: scope is CrossCore and what Experian says runs through it. The KYB API, Transaction Forensics and Ascend Fraud Sandbox are not counted.
+- AMLRanger: one screening uses one credit; unused credits expire.
+- Not read: Capterra pages with a bot check; a few Experian PDFs came from stored copies.
+- Scores of both groups were approved by the owner on 17 Dec 2026 at 12:16 and are written in the same pull request. Paravision waits for a liveness rescore after 28 Dec 2026, when its iBeta letter passes 36 months.
