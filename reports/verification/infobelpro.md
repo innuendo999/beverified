@@ -2,10 +2,10 @@
 
 New record, not a re-check. Paid fast review with followed links (invoice BV-INF-2612-001, due 18 Dec 2026). Sources: infobelpro.com, Stargate API docs and OpenAPI file, Belgian Data Protection Authority, Crossroads Bank for Enterprises, Forbes Belgium, ICT Rechtswijzer, G2. Pages opened in Chrome; decision 199/2025 (PDF) read through a fetch tool in French and Dutch.
 
-## Scores (owner to confirm)
+## Scores
 
 - v3.1: **3.1** (`scripts/rescore.mjs`); 2.8 in the first pass, before the web apps were checked. 3.0 if the GDPR fine were counted.
-- KYB 1.0 dry run: **2.4** (2.375), 16th of the 23 eligible records; #10 ComplyCube has 2.9. Not written to `category_scores`, not in `rankings.yml`.
+- KYB 1.0: **2.4** (2.375), #21 of 26 on 17 Dec 2026; #10 is above 3. Written to `category_scores.kyb`; the position comes from the score, not from `rankings.yml`.
 - Eligibility is open: the record meets rules 2 and 3, but `docs/scoring-kyb.md` (section 2 and section 12 item 3) leaves company data vendors unscored. Marked PENDING in `scripts/rescore-kyb.mjs`.
 
 | KYB 1.0 criterion | Score | Why |
