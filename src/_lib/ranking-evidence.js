@@ -322,32 +322,31 @@ const FULL = {
     facts: (q) => {
       const k = kybFacts(q), reg = (label, on) => mark(label, on, "Registry named", "None named");
       return { ...k, cols: [reg("US", k.us), reg("UK", k.uk), { label: "EU", kind: "count", on: !!k.eu, value: k.eu, aria: k.eu ? `${k.eu} of 27 countries` : "None named" }],
-        top: [{ label: "Registries named", value: k.registries, shared: true }, { label: "Owner change alerts", value: k.alerts }, { label: "KYB price", value: k.price, shared: true }] };
+        top: [{ label: "Registries named", value: k.registries, shared: true }, { label: "Owner alerts", value: k.alerts }, { label: "KYB price", value: k.price, shared: true }] };
     },
   },
   fraud: {
     lede: "Types shows how many of six kinds of fraud the vendor covers: scams, account takeover, card and payment, check, onboarding and mules. A dot means it describes scam detection, or fraud checks on instant payments.",
     facts: (q) => ({ cols: [count("Types", list(q, FRAUD_TYPES).length, 6), mark("Scams", on(q?.capabilities?.fraud_scam), "Described", "Not described"), mark("Instant", on(q?.capabilities?.instant_payments), "Described", "Not described")],
-      top: fraudTop3(q).cols.slice(0, 2).map(fact) }),
+      top: [{ label: "Fraud types", value: `${list(q, FRAUD_TYPES).length} of 6` }] }),
   },
   age: {
     lede: "Checks shows how many of eight age check methods the vendor offers. The other columns show an age assurance certificate we confirmed, and a check that needs no face scan or ID photo.",
     facts: (q) => ({ cols: [count("Checks", ageMethods(q).length, 8), mark("Certificate", ageCert(q) === "confirmed", "Confirmed", "None confirmed"), mark("No face", AGE_NO_FACE.some((k) => q?.capabilities?.[k]?.status === "yes"), "Offered", "Not found")],
-      top: ageTop3(q).cols.map(fact) }),
+      top: [{ label: "Age checks", value: `${ageMethods(q).length} of 8` }, { label: "Certificate", value: { confirmed: "Confirmed", vendor: "Vendor-stated only" }[ageCert(q)] || "None found" }] }),
   },
   igaming: {
     lede: "Markets shows how many of six gambling markets have a database check with a named source: Great Britain, the US, Germany, the Netherlands, Ontario and Brazil. A dot means the vendor searches each new face against earlier players, or links accounts by device.",
     facts: (q) => ({ cols: [count("Markets", igMarkets(q).length, 6), mark("Face", q?.capabilities?.face_search?.status === "yes", "Face search offered"), mark("Device", q?.capabilities?.device_intelligence?.status === "yes", "Device linking offered")],
-      top: igamingTop3(q).cols.map(fact) }),
+      top: [{ label: "Data checks", value: `${igMarkets(q).length} of 6 markets` }, { label: "Bonus abuse", value: `${igAbuse(q).length} of ${IG_ABUSE.length} controls` }] }),
   },
-  // KYC 1.0: what happens after a failed check, a liveness letter we opened, review by the vendor's own people, and KYB registries.
+  // KYC 1.0: a liveness letter we opened, review by the vendor's own people, and KYB registries.
   kyc: {
     lede: "Every provider here sells ID checks and sanctions screening. A dot means we opened a lab letter for its liveness check, its own staff review unclear cases, or it checks companies in official registries. A dash means we have not found it.",
     facts: (q) => {
-      const c = q?.capabilities || {}, pad = livenessPad(q) || (padLevel(q) ? `iBeta PAD Level ${padLevel(q)}` : ""), up = (s) => (s ? s[0].toUpperCase() + s.slice(1) : null);
+      const c = q?.capabilities || {}, pad = livenessPad(q) || (padLevel(q) ? `iBeta PAD Level ${padLevel(q)}` : "");
       return { cols: [mark("Lab test", pad, "Letter opened", "No letter found"), mark("Staff review", on(c.manual_review), "Staff review offered", "Not found"), mark("KYB", on(c.kyb_registry), "Registry checks offered", c.kyb_registry?.status === "partial" ? "Partly described" : "Not found")],
-        top: [{ label: "After a failed check", value: up([on(c.retry_flow) && "retry in the same session", on(c.fallback_route) && "a second route"].filter(Boolean).join(", ")) || "Not documented" },
-          { label: "Liveness lab test", value: pad || "No letter found" }, { label: "Sanctions and PEP screening", value: up(c.sanctions_pep?.note) || "Offered" }] };
+        top: [{ label: "Lab test", value: pad || "No letter found" }] };
     },
   },
   crypto: {
@@ -356,7 +355,7 @@ const FULL = {
       const c = q?.capabilities || {}, src = c.wallet_screening?.status === "yes" && c.wallet_screening.data_source;
       const data = src && src !== "not_named" ? src.replace(/ \(.*\)$/, "") : "";
       return { cols: [mark("Wallet data", data, "Source named", "Source not named"), mark("Travel Rule", c.travel_rule?.status === "yes", "Own product", "None found"), mark("VPN", c.vpn_detection?.status === "yes", "Detected", "Not found")],
-        top: [{ label: "Wallet screening data", value: src === "own (government sanctioned-address lists)" ? "Government sanctions lists only" : data || "Source not named" }, { label: "Travel Rule", value: c.travel_rule?.status === "yes" ? "Own product" : "None found" }] };
+        top: [{ label: "Wallet data", value: src === "own (government sanctioned-address lists)" ? "Sanctions lists only" : !data ? "Source not named" : data.includes(",") ? `${data.split(",").length} named providers` : data }] };
     },
   },
   "aml-banks": {
@@ -365,7 +364,7 @@ const FULL = {
       const f = ev?.fit || {}, cores = named(f.core_systems), files = named(f.filing_channel), runs = f.deployment?.value && f.deployment.value !== "not stated" ? f.deployment.value : null;
       const txt = (v) => (Array.isArray(v) ? v.join(", ") : String(v).replace(/ \(.*\)$/, "")), up = (s) => s[0].toUpperCase() + s.slice(1);
       return { cols: [mark("Cores", cores, "Core systems named", "Not stated"), mark("SARs", files, "Filing route named", "Not stated"), mark("On-prem", /on-prem/i.test(txt(runs || "")), "Offered", "Not stated")],
-        top: [{ label: "Core systems named", value: cores ? txt(cores) : "Not stated" }, { label: "Runs", value: runs ? up(txt(runs)) : "Not stated" }] };
+        top: [{ label: "Core systems", value: cores ? txt(cores) : "Not stated" }] };
     },
   },
 };

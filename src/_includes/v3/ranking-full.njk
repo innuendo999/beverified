@@ -20,13 +20,12 @@
     {%- for e in entries %}{% if e.rank <= 3 %}
       <li id="rank-{{ e.rank }}">
         <div class="rg-board__head">{% if e.q.logo.wordmark %}<img{% if e.q.logo.wordmark_solid %} class="is-solid"{% endif %} src="{{ e.q.logo.wordmark }}" alt=""><h3 class="visually-hidden">{{ e.r.name }}</h3>{% else %}<h3>{{ e.r.name }}</h3>{% endif %}<span class="rg-board__score" role="img" aria-label="{{ c.score_label or 'Score' }} {{ e.score | score1 }} out of 5">{{ e.score | score1 }}</span></div>
-        {%- if e.r.award %}<p class="rg-board__award">{{ e.r.award }}</p>{% endif %}
-        <p class="rg-board__what">{{ e.r.tagline }}</p>
+        <p class="rg-board__what">{% if e.r.award %}<b>{{ e.r.award }}</b>{% endif %}{{ e.r.board_line or e.r.tagline }}</p>
         <dl>
           {%- for f in e.full.top %}{% if not (f.shared and fullLines.top3) %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endif %}
           {% endfor %}
           {%- if c.evidence != "kyb" %}<div><dt>Starting price</dt><dd>{{ e.full.price or "Not published" }}</dd></div>{% endif %}
-          <div><dt>Weak point</dt><dd>{{ e.full.weak }}</dd></div>
+          <div><dt>Weak point</dt><dd>{{ e.r.board_con or e.full.weak }}</dd></div>
         </dl>
         <p class="rg-board__go"><a class="rg-btn" href="/providers/{{ e.q.slug }}/">{{ e.r.name }} review</a> {{ visit(e.q, e.r.site_link) }}</p>
       </li>
