@@ -14,14 +14,13 @@
 </aside>{% endmacro -%}
 {%- set noun = c.list_noun or "providers" %}
 <div class="rg">
-  <section class="rg-board{% if c.board == "short" %} rg-board--short{% endif %}" aria-labelledby="top3-h">
+  <section class="rg-board" aria-labelledby="top3-h">
     <div class="rg-board__top"><h2 id="top3-h">Top 3 of {{ entries.length }} by {{ c.score_label or "score" }}</h2>{% if fullLines.top3 %}<p>{{ fullLines.top3 }}</p>{% endif %}</div>
     <ol>
     {%- for e in entries %}{% if e.rank <= 3 %}
       <li id="rank-{{ e.rank }}">
         <div class="rg-board__head">{% if e.q.logo.wordmark %}<img{% if e.q.logo.wordmark_solid %} class="is-solid"{% endif %} src="{{ e.q.logo.wordmark }}" alt=""><h3 class="visually-hidden">{{ e.r.name }}</h3>{% else %}<h3>{{ e.r.name }}</h3>{% endif %}<span class="rg-board__score" role="img" aria-label="{{ c.score_label or 'Score' }} {{ e.score | score1 }} out of 5">{{ e.score | score1 }}</span></div>
-        {%- if e.r.award and c.board != "short" %}<p class="rg-board__award">{{ e.r.award }}</p>{% endif %}
-        <p class="rg-board__what">{% if e.r.award and c.board == "short" %}<b>{{ e.r.award }}</b>{% endif %}{{ e.r.board_line or e.r.tagline }}</p>
+        <p class="rg-board__what">{% if e.r.award %}<b>{{ e.r.award }}</b>{% endif %}{{ e.r.board_line or e.r.tagline }}</p>
         <dl>
           {%- for f in e.full.top %}{% if not (f.shared and fullLines.top3) %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endif %}
           {% endfor %}
