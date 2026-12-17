@@ -80,3 +80,12 @@ export function calcProvider(d, rank, entry) {
     badges, notes, opts,
   };
 }
+
+// The cheapest three rows of the compact calculator (v3/cost-calc-mini.njk) at build time. Same rule and money format as its script.
+const usd = (x) => (x > 0 && x < 10 ? "$" + x.toFixed(2) : "$" + Math.round(x).toLocaleString("en-US"));
+export function cheapestRows(priced, slugs, n) {
+  return (priced || []).filter((p) => slugs.includes(p.slug) && !(p.quoteAbove && n > p.quoteAbove)).map((p) => {
+    const best = p.opts.map((o) => ({ o, c: o.minOnTop ? n * o.per + o.min : Math.max(n * o.per, o.min) })).reduce((a, b) => (b.c < a.c ? b : a));
+    return { name: p.name, url: p.url, plan: best.o.plan, c: best.c, month: usd(best.c), each: usd(best.c / n) };
+  }).sort((a, b) => a.c - b.c).slice(0, 3);
+}
