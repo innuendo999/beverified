@@ -35,6 +35,7 @@ features:
 - Business verification covering 330M+ businesses in 140+ jurisdictions.
 - Vendor-stated GDPR, HIPAA and CCPA compliance.
 - 'IDMkyb business checks: 330M+ companies in 140+ jurisdictions, with officers and beneficial owners (vendor figures).'
+- IDMdevice fingerprints devices, flags proxies, Tor and emulators, and links risky devices to accounts; IDMtrust scores email, phone and IP address.
 pricing:
   summary: Pricing is not published; IDMERIT quotes on request. Its FAQ says IDMkyc pricing varies by country and IDMscan by module, with discounts for volume and term. Capterra lists a Basic plan from $0.10 per user per month, which is a marketplace listing rather than a rate card on IDMERIT's own site.
   plans:
@@ -198,10 +199,10 @@ capabilities:
     source: 14
     checked: '2026-11'
   manual_review:
-    status: 'not_disclosed'
-    note: 'no review by IDMERIT staff described'
-    hours: null
-    checked: '2026-11'
+    status: 'no'
+    note: says it verifies without human review; live agents are a separate service (IDMlive)
+    source: 2
+    checked: '2026-12'
   proof_of_address:
     status: 'yes'
     note: 'proof-of-address verification service'
@@ -247,6 +248,31 @@ capabilities:
     note: IDMscan says it stores no customer data; the client keeps the scans and results
     source: 3
     checked: '2026-12'
+  device_intelligence:
+    status: 'yes'
+    note: device fingerprinting with links between devices and accounts (IDMdevice)
+    source: 21
+    checked: '2026-12'
+  vpn_detection:
+    status: 'yes'
+    note: proxy servers, Tor and mobile emulators flagged
+    source: 21
+    checked: '2026-12'
+  geo_ip:
+    status: 'yes'
+    note: IP location in the IDMtrust risk score
+    source: 22
+    checked: '2026-12'
+  digital_footprint:
+    status: 'yes'
+    note: risk score from email, phone and IP address (IDMtrust)
+    source: 22
+    checked: '2026-12'
+  db_verification:
+    status: 'yes'
+    note: matches against at least two in-country sources
+    source: 15
+    checked: '2026-12'
 integration:
   checked: '2026-12'
   docs_public:
@@ -254,8 +280,10 @@ integration:
     note: portal guide public, API list after self registration
     source: 10
   sdk_web:
-    status: not_disclosed
-    note: web app mentioned, no web SDK described
+    status: 'partial'
+    note: web app offered next to the iOS and Android SDKs; no web SDK documented
+    source: 1
+    checked: '2026-12'
   sdk_ios:
     status: 'yes'
     note: IDMscan mobile SDK for iOS
@@ -431,6 +459,14 @@ sources:
   publisher: IDMERIT
   url: https://www.idmerit.com/idmscan/
   accessed: '2026-12'
+- title: IDMdevice
+  publisher: IDMERIT
+  url: https://www.idmerit.com/idmdevice/
+  accessed: '2026-12'
+- title: IDMtrust
+  publisher: IDMERIT
+  url: https://www.idmerit.com/idmtrust/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -441,8 +477,9 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- 'Deep pass 2026-12-17: home, IDMkyb, IDMscan, IDMaml, FAQ, our story and liveness article read through a stored copy dated 16 December, because the site did not open in the browser.'
-- 'Coverage still differs by page: 440+ data sources on the homepage, 500+ on the IDMkyb page. The homepage figure is used.'
+- 'Deep pass 2026-12-17: 14 pages of idmerit.com read live in the browser (home, all main products, FAQ, our story, GDPR, coverage, newsroom). A first read the same day used a stored copy dated 16 December; the live pages matched it.'
+- The newsroom holds nothing newer than September 2021. The AML page claims no false positives; not used.
+- 'Coverage still differs by page: 440+ data sources in 180+ countries on the homepage and IDMkyc page, 500+ in the related products block, 600 databases in over 90 countries in the FAQ. The homepage figure is used.'
 - 'Re-check 2026-12-16: homepage says access policies adhere to ISO 27001 and SOC2 requirements; no certificate claim. Source counts differ between pages (440+ and 500+). No new statement on the February 2026 database report was found on the pages read.'
 - Founding year and HQ conflict across sources. IDMERIT states no founding year (Our Story says it has sourced identity data "for over a decade"); G2 says 2014 and Carlsbad, CA (source 5); GetApp says 2016. HQ San Diego per Our Story (source 2) and the 2020 ISO press release (source 6). The contact page gives no address. No company register entry found. Founded left as Not publicly disclosed.
 - 'Coverage figures differ on IDMERIT''s own pages: homepage says 180+ countries and 440+ data sources (source 1); Our Story says over 90 countries and the FAQ says over 600 databases in over 90 countries (sources 2, 3). Homepage figures used. Rechecked 2026-10-22, unchanged.'

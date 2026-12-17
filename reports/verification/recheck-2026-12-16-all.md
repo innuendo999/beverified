@@ -96,7 +96,8 @@ ADVANCE.AI, Fourthline, LexisNexis, Mitek, Middesk, Prove, iProov, Abrigo, IDMER
 - ADVANCE.AI checks merchants against Mastercard MATCH and two Visa lists, reviews websites and lets a verified profile be reused. Its pages disagree on ID templates (15,000+ and 5,000+).
 - Abrigo sells a separate payment fraud product (check, wire, ACH). It now has the fraud fields.
 - iProov: public sector data stays in the UK and EEA and the customer cannot choose the location.
-- Not read: Prove developer docs, which now need a Prove account (free sign-up with a company email). IDMERIT did not open in the browser and was read through a stored copy dated 16 December.
+- Not read: Prove developer docs, which now need a Prove account (free sign-up with a company email).
+- IDMERIT was read live in the browser on a second try. Device fingerprinting, proxy detection and an email, phone and IP risk score were missing from our record; its own pages say no human review.
 - Not added: SOC 2 Type II for Fourthline, because the page that claims it still holds placeholder text.
 
 Dry run, nothing written:
