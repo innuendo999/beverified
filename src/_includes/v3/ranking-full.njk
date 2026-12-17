@@ -60,11 +60,11 @@
       </tbody>
     </table>
     {%- if c.list_show and entries.length > c.list_show %}
-    <p class="rg-more" hidden><button type="button" class="rg-btn" aria-controls="list-table" data-show="{{ c.list_show }}">Show more</button></p>
+    <p class="rg-more" hidden><button type="button" class="rg-btn" aria-controls="list-table">Show more</button></p>
     <script>
     // Rows after the first few are hidden only here, so without JavaScript the whole list shows.
     (function () {
-      var box = document.currentScript.previousElementSibling, btn = box.firstElementChild, n = +btn.dataset.show;
+      var box = document.currentScript.previousElementSibling, btn = box.firstElementChild, n = {{ c.list_show }};
       var rows = [].slice.call(document.querySelectorAll("#list-table tr[id^='rank-']")).filter(function (r) { return +r.id.slice(5) > n; });
       function open(focus) { rows.forEach(function (r) { r.hidden = false; }); box.hidden = true; if (focus) rows[0].querySelector("a").focus(); }
       function anchor() { if (rows.some(function (r) { return "#" + r.id === location.hash; })) { open(); document.querySelector(location.hash).scrollIntoView(); } }
