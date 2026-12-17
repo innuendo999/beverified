@@ -86,7 +86,7 @@ VerifyVASP, 21 Analytics, CryptoSwift, VerifyMy, AML Watcher, Verified. Site pag
 - Not opened: docs.verified.eu (outage at its docs host on the day), CryptoSwift's compliance package (ZIP), VerifyVASP's SOC 2 report.
 - `rescore-travel-rule.mjs` ordered providers by the score before the incident deduction. It now uses the score after it. No published order changes.
 - Written on 17 Dec 2026 (owner): Verified 4.5 to 3.9 on the v3.1 AML rubric, with an AML score of 3.8 (#12 of 18); VerifyMy 4.4 to 3.1 on v3.1; CryptoSwift Travel Rule 3.8 to 3.9.
-- Still waiting: VerifyVASP Travel Rule 2.8 to 3.1, no change in order.
+- VerifyVASP Travel Rule 2.8 to 3.1, approved and written on 17 Dec 2026, no change in order.
 
 ## Deep pass, fourth group, 17 Dec 2026 (identity, KYB and bank AML)
 
@@ -100,7 +100,7 @@ ADVANCE.AI, Fourthline, LexisNexis, Mitek, Middesk, Prove, iProov, Abrigo, IDMER
 - IDMERIT was read live in the browser on a second try. Device fingerprinting, proxy detection and an email, phone and IP risk score were missing from our record; its own pages say no human review.
 - Not added: SOC 2 Type II for Fourthline, because the page that claims it still holds placeholder text.
 
-Dry run, nothing written:
+Approved by the owner on 17 Dec 2026 and written:
 
 | Provider | Score | Now | Would be | Effect on ranking |
 |---|---|---|---|---|
@@ -111,6 +111,6 @@ Dry run, nothing written:
 | ADVANCE.AI | Overall | 3.6 | 3.8 | |
 | ADVANCE.AI | KYB | 2.6 | 3.1 | would pass Trulioo for #10 (3.112 against 3.05) |
 | Abrigo | Overall | 2.6 | 2.9 | |
-| Abrigo | Fraud | none | 2.6 | below the ten listed |
+| Abrigo | Fraud | none | 2.6 | joins the list, which shows every provider that qualifies |
 
 LexisNexis, Mitek, Middesk, Prove, iProov and IDMERIT do not change.
