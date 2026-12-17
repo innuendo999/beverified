@@ -184,9 +184,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("listedCount", listedCount);
   eleventyConfig.addFilter("lowerFirst", (s) => String(s || "").replace(/^[A-Z](?=[a-z]+(?![A-Za-z]|['’]s))/, (m) => m.toLowerCase())); // not "ComplyCube says" or "Spain's authority"
   eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
-  // Travel Rule ranking reach check (src/_includes/v3/ranking-tr.njk): what each listed provider reaches, from entries[].tr.
-  eleventyConfig.addFilter("trReachData", (entries) => (entries || []).filter((e) => e.q && e.tr)
-    .map((e) => ({ rank: e.rank, name: e.r?.name || e.q.name, url: `/providers/${e.q.slug}/`, keys: e.tr.keys })));
   eleventyConfig.addFilter("usd2", (n) => (n == null ? "" : "$" + Number(n).toFixed(2)));
   // KYC Pricing Index calculator download: one line per provider plan (src/_data/costCalc.js).
   eleventyConfig.addFilter("calcCsv", (c) => {

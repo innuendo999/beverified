@@ -21,7 +21,7 @@
       <li id="rank-{{ e.rank }}">
         {#- Strip: the award, else board_label ("Best for", not an award, no badge), else the place. Owner, 2026-12-17. -#}
         <p class="rg-board__place">{% if e.r.award %}{{ e.r.award }}{% elif e.r.board_label %}{{ e.r.board_label }}{% elif e.rank == 1 %}{% if (e.score | score1) != (entries[1].score | score1) %}Highest {{ c.score_label or "score" }}{% else %}First place{% endif %}{% elif e.rank == 2 %}Second place{% else %}Third place{% endif %}</p>
-        <div class="rg-board__head">{% if e.q.logo.wordmark %}<img{% if e.q.logo.wordmark_solid %} class="is-solid"{% endif %} src="{{ e.q.logo.wordmark }}" alt=""><h3 class="visually-hidden">{{ e.r.name }}</h3>{% else %}<h3>{{ e.r.name }}</h3>{% endif %}<span class="rg-board__score" role="img" aria-label="{{ c.score_label or 'Score' }} {{ e.score | score1 }} out of 5">{{ e.score | score1 }}</span></div>
+        <div class="rg-board__head">{% if e.q.logo.wordmark %}<img{% if e.q.logo.wordmark_solid %} class="is-solid"{% endif %} src="{{ e.q.logo.wordmark }}" alt=""><h3{% if not e.full.icon %} class="visually-hidden"{% endif %}>{{ e.r.name }}</h3>{% else %}<h3>{{ e.r.name }}</h3>{% endif %}<span class="rg-board__score" role="img" aria-label="{{ c.score_label or 'Score' }} {{ e.score | score1 }} out of 5">{{ e.score | score1 }}</span></div>
         <p class="rg-board__what">{{ e.r.board_line or e.r.tagline }}</p>
         <dl>
           {%- for f in e.full.top %}{% if not (f.shared and fullLines.top3) %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endif %}
@@ -46,8 +46,8 @@
       {%- for e in entries %}{% if e.rank > 3 %}
         <tr id="rank-{{ e.rank }}">
           <td class="rg-rank">{{ e.rank }}</td>
-          <th scope="row" class="rg-name">{% if e.q.logo.wordmark %}<img class="rg-logo" src="{{ e.q.logo.wordmark }}" alt="{{ e.r.name }}" loading="lazy">{% else %}<b>{{ e.r.name }}</b>{% endif %}</th>
-          <td class="rg-what">{% if e.r.award %}<b>{{ e.r.award }}</b>{% endif %}<p>{{ e.r.tagline }}</p>{% if e.full.weak %}<p class="rg-weak">Weak point: {{ e.full.weak | lowerFirst }}</p>{% endif %}{% if c.evidence != "kyb" and e.full.price %}<p class="rg-weak">Starting price: {{ e.full.price | lowerFirst }}</p>{% endif %}</td>
+          <th scope="row" class="rg-name">{% if e.q.logo.wordmark %}<img class="rg-logo" src="{{ e.q.logo.wordmark }}" alt="{{ e.r.name if not e.full.icon }}" loading="lazy">{% if e.full.icon %}<b>{{ e.r.name }}</b>{% endif %}{% else %}<b>{{ e.r.name }}</b>{% endif %}</th>
+          <td class="rg-what">{% if e.r.award %}<b>{{ e.r.award }}</b>{% endif %}<p>{{ e.r.tagline }}</p>{% for l in e.full.lines %}<p class="rg-weak">{{ l.label }}: {{ l.value }}</p>{% endfor %}{% if e.full.weak %}<p class="rg-weak">Weak point: {{ e.full.weak | lowerFirst }}</p>{% endif %}{% if c.evidence != "kyb" and e.full.price %}<p class="rg-weak">Starting price: {{ e.full.price | lowerFirst }}</p>{% endif %}{% if e.full.deductions %}<p class="rg-weak"><a href="{{ e.full.deductions.url }}">{{ e.full.deductions.label }}</a>: {{ e.full.deductions.off }} points off the score</p>{% endif %}</td>
           {%- for x in e.full.cols %}
           <td class="rg-m" data-label="{{ x.label }}">{% if x.kind == "count" and x.on %}<span aria-hidden="true">{{ x.value }}</span>{% else %}<span class="{{ 'rg-yes' if x.on else 'rg-no' }}" aria-hidden="true"></span>{% endif %}<span class="visually-hidden">{{ x.aria }}</span></td>
           {%- endfor %}
@@ -100,10 +100,10 @@
 
   {%- if requirementRows.length %}
   <section class="rg-split" aria-labelledby="req-h">
-    <div><h2 id="req-h">By requirement</h2><p>In ranking order, from our provider records.</p></div>
+    <div><h2 id="req-h">{{ c.requirements_heading or "By requirement" }}</h2><p>{{ c.requirements_lede or "In ranking order, from our provider records." }}</p></div>
     <dl class="rg-picks rg-reqs">
     {%- for x in requirementRows %}
-      <div><dt>{{ x.label }}</dt><dd>{% for q in x.list %}<a href="/providers/{{ q.slug }}/">{{ q.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if x.note %}<p>{{ x.note }}</p>{% endif %}</dd></div>
+      <div><dt>{{ x.label }}</dt><dd>{% for q in x.list %}<a href="/providers/{{ q.slug }}/">{{ q.name }}</a>{% if q.tag %} ({{ q.tag }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% if x.note %}<p>{{ x.note }}</p>{% endif %}</dd></div>
     {%- endfor %}
     </dl>
   </section>

@@ -10,7 +10,8 @@ const cs = (q, key) => q?.category_scores?.[key];
 const r3 = (x) => Math.round((x ?? 0) * 1000);
 // Unrounded where the scorer stores it, else worked out from the breakdown (missing criteria share out their weight).
 const worked = (b) => { const k = (b || []).filter((x) => x?.score != null && x.weight); const w = k.reduce((a, x) => a + x.weight, 0); return w ? k.reduce((a, x) => a + x.score * x.weight, 0) / w : null; };
-const exact = (q, key) => r3(cs(q, key)?.unrounded ?? worked(cs(q, key)?.breakdown) ?? cs(q, key)?.score);
+// `net` = unrounded minus the deduction for counted incidents, where a scorer writes one (Travel Rule).
+const exact = (q, key) => r3(cs(q, key)?.net ?? cs(q, key)?.unrounded ?? worked(cs(q, key)?.breakdown) ?? cs(q, key)?.score);
 const OWNERSHIP = "Ownership and people";
 const crit = (q, key, name) => cs(q, key)?.breakdown?.find((b) => b.criterion === name)?.score ?? 0;
 
@@ -36,7 +37,7 @@ export function listOf(c, rankings, providers) {
   // KYC (2026-12-17): rankings.yml names every provider, and an entry without its own tagline or cons takes them from the
   // review. The order must follow the score, or the build stops.
   if (c.full_in_rankings) {
-    const sc = (r) => (c.score_source === "category" ? cs(providers[r.slug], c.slug)?.unrounded : providers[r.slug].score) ?? 0;
+    const sc = (r) => (c.score_source === "category" ? exact(providers[r.slug], c.slug) : providers[r.slug].score) ?? 0;
     const all = [...top], known = all.filter((r) => r && providers[r.slug]); // Eleventy first runs this on placeholder values
     known.forEach((r, i) => {
       if (i && sc(r) > sc(known[i - 1])) throw new Error(`${c.slug}: ${r.slug} scores higher than ${known[i - 1].slug} above it; fix the order in rankings.yml`);
@@ -68,6 +69,16 @@ export function weakPoint(c, q, r, rubric) {
   // Registry verification with no US, UK or EU registry named: the empty marks on the row already say it.
   if (lo.criterion === "Registry verification" && /^None/.test(kybFacts(q).registries)) return null;
   return `${lo.criterion}, scored ${Math.round(lo.score * 10) / 10} out of 5`;
+}
+
+// Points taken off the category score for a counted incident, with the link to its record (Travel Rule 1.0).
+export function deductions(c, q, incidents) {
+  const off = cs(q, c.slug)?.deduction;
+  if (!off) return null;
+  const x = (incidents || []).find((i) => i.slug === q.slug && i.counted !== false);
+  if (!x) throw new Error(`${c.slug}: ${q.slug} has a deduction but no counted incident`);
+  const when = new Date(x.date).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+  return { off, url: `/incidents/#${x.id}`, label: `${x.type === "breach" ? "Data leak" : "Incident"} disclosed in ${when}` };
 }
 
 // What the top 3 share, said once above them instead of three times inside them. Built from the records.

@@ -52,8 +52,9 @@ const list = (xs, max = 3) => {
 };
 const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
-function rankIn(p, uc, rankings, categories) {
+function rankIn(p, uc, rankings, categories, skip) {
   for (const key of uc.rankings) {
+    if ((SHORT[key] || key) === skip) continue;
     const r = rankings?.[key];
     const i = (r?.providers || []).findIndex((x) => x.slug === p.slug);
     if (i < 0) continue;
@@ -99,6 +100,7 @@ export function useCaseVerdicts(p, rankings, categories) {
       cert: certs[0]?.name || null,
       source: certs[0]?.source ?? (firstSrc ? p.capabilities[firstSrc].source ?? null : null),
       rank,
+      also: uc.id === "crypto" && rank ? rankIn(p, uc, rankings, categories, rank.short) : null, // Crypto KYC and Travel Rule both rank it
     });
   }
   return out;
