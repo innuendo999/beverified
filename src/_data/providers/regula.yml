@@ -282,6 +282,114 @@ capabilities:
     note: ID scanning with biometrics, liveness and document authenticity checks
     source: 25
     checked: '2026-12-10'
+  retry_flow:
+    status: 'yes'
+    note: retries are a configurable part of the IDV Platform workflow; how the person sees them is not described
+    source: 30
+    checked: '2026-12-17'
+  fallback_route:
+    status: 'partial'
+    note: client rules can add another check after a result; a named second method after a failed check is not described
+    source: 31
+    checked: '2026-12-17'
+  cdd_questionnaire:
+    status: 'yes'
+    note: questionnaires in the IDV Platform can be customized; ready questions on purpose or funds are not described
+    source: 32
+    checked: '2026-12-17'
+  refresh_expiry:
+    status: 'yes'
+    note: re-verification or screening can be started when a document expires
+    source: 27
+    checked: '2026-12-17'
+  refresh_risk:
+    status: 'yes'
+    note: Identity Refresh runs a chosen workflow on a schedule for a group of profiles; risk levels are not a named trigger there
+    source: 33
+    checked: '2026-12-17'
+  evidence_export:
+    status: 'partial'
+    note: One JSON answer per session through the API holds status, collected data and links to each file. No PDF or ZIP report per person found
+    source: 34
+    checked: '2026-12-17'
+  document_list:
+    status: 'yes'
+    note: public PDF of the Document Reader database grouped by country, dated 4 April 2024
+    source: 35
+    checked: '2026-12-17'
+  exit_terms:
+    status: 'not_disclosed'
+    note: public terms cover website use only; no DPA or customer agreement found
+    checked: '2026-12-17'
+  kyc_offer:
+    status: 'partial'
+    note: KYC product for banks and financial institutions; the pages read do not name UK, EU or US rules
+    source: 27
+    checked: '2026-12-17'
+  list_coverage:
+    status: 'not_disclosed'
+    note: screening comes from connected providers; no sanctions list named
+    checked: '2026-12-17'
+  list_updates:
+    status: 'not_disclosed'
+    note: no update time stated; lists belong to the connected provider
+    checked: '2026-12-17'
+  pep_tiers:
+    status: 'not_disclosed'
+    note: PEP is a match category; levels or relatives not mentioned for the product
+    checked: '2026-12-17'
+  fuzzy_matching:
+    status: 'not_disclosed'
+    note: matches show a confidence percentage; no client setting for strictness described
+    checked: '2026-12-17'
+  source_of_funds:
+    status: 'not_disclosed'
+    note: not found as a product feature
+    checked: '2026-12-17'
+  risk_scoring:
+    status: 'yes'
+    note: rules that reject a session or profile, block a device or open a case; no numeric score described
+    source: 36
+    checked: '2026-12-17'
+  device_intelligence:
+    status: 'yes'
+    note: device attributes and history, IP and location; device rules in Risk Predictors
+    source: 14
+    checked: '2026-12-17'
+  doc_reuse:
+    status: 'partial'
+    note: a suspected duplicate profile can open a case; the same document on another account is not stated
+    source: 30
+    checked: '2026-12-17'
+  audit_trail:
+    status: 'yes'
+    note: event log per session
+    source: 15
+    checked: '2026-12-17'
+  db_verification:
+    status: 'not_disclosed'
+    note: database screening through connected services is mentioned, but no source of person data is named
+    checked: '2026-12-17'
+  subprocessors:
+    status: 'yes'
+    note: public list in the trust centre, 11 companies with purpose; no AML screening supplier on it
+    source: 37
+    checked: '2026-12-17'
+  retention_controls:
+    status: 'yes'
+    note: the client sets how long session data is kept (cleanSessions, keepFor) in the platform configuration
+    source: 38
+    checked: '2026-12-17'
+  status_page:
+    status: 'yes'
+    note: public status page
+    source: 39
+    checked: '2026-12-17'
+  ongoing_monitoring:
+    status: 'partial'
+    note: screening can be repeated on events such as document expiry or changed customer data; constant or daily re-screening of names is not described, and scheduled Identity Refresh does not mention screening
+    source: 27
+    checked: '2026-12-17'
 integration:
   checked: '2026-12'
   docs_public:
@@ -527,6 +635,46 @@ sources:
   publisher: "Regula"
   url: https://regulaforensics.com/news/regula-completes-soc-2-type-ii-audit/
   accessed: '2026-12'
+- title: Regula idv platform overview
+  publisher: Regula
+  url: https://regulaforensics.com/blog/regula-idv-platform-overview/
+  accessed: '2026-12'
+- title: Regula idv platform faqs
+  publisher: Regula
+  url: https://regulaforensics.com/blog/regula-idv-platform-faqs/
+  accessed: '2026-12'
+- title: '8'
+  publisher: Regula
+  url: https://docs.regulaforensics.com/develop/idv/release-notes/3-8/
+  accessed: '2026-12'
+- title: Identity refresh
+  publisher: Regula
+  url: https://docs.regulaforensics.com/develop/idv/usage/identity-refresh/
+  accessed: '2026-12'
+- title: Session data via api
+  publisher: Regula
+  url: https://docs.regulaforensics.com/develop/idv/integration/checking-results/session-data-via-api/
+  accessed: '2026-12'
+- title: Documents List
+  publisher: Regula
+  url: https://static-content.regulaforensics.com/map/Documents%20List.pdf
+  accessed: '2026-12'
+- title: Risk predictors
+  publisher: Regula
+  url: https://docs.regulaforensics.com/develop/idv/usage/risk-predictors/
+  accessed: '2026-12'
+- title: Subprocessors
+  publisher: Regula
+  url: https://trust.regulaforensics.com/subprocessors
+  accessed: '2026-12'
+- title: Configuration
+  publisher: Regula
+  url: https://docs.regulaforensics.com/develop/idv/administration/configuration/
+  accessed: '2026-12'
+- title: Documentation
+  publisher: Regula
+  url: https://status.regulaforensics.com
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -695,3 +843,52 @@ category_scores:
       note: "sandbox or free trial (+1), web, iOS and Android SDKs (+0.5)"
       evidence: vendor
 # end Age verification score
+# KYC score: generated by scripts/rescore-kyc.mjs, do not edit
+  kyc:
+    score: 3.5
+    unrounded: 3.475
+    grade: Very Good
+    methodology: kyc-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Risk decision"
+      weight: 25
+      score: 3.5
+      note: "adverse media (+0.5), customer questions (+0.5), proof of address (+0.5), risk rules that route (+1)"
+      evidence: vendor
+    - criterion: "Good customers get through"
+      weight: 10
+      score: 2.5
+      note: "retry in the same session (+1.5)"
+      evidence: vendor
+    - criterion: "Fraud and repeat accounts"
+      weight: 20
+      score: 4.5
+      note: "IDV fraud defense 4.5 (PAD Level 2 lab result, NIST listing); repeat accounts 4 (1:N face search (+2), device or IP linking (+1))"
+      evidence: mixed
+    - criterion: "File and audit"
+      weight: 15
+      score: 4
+      note: "new check when the document expires (+0.5), new check by risk or time (+0.5), re-check of the person (+0.5), case management (+0.5), audit trail (+1)"
+      evidence: vendor
+    - criterion: "Market coverage"
+      weight: 10
+      score: 2.5
+      note: "documents listed by country (+1), NFC chip reading (+0.5)"
+      evidence: vendor
+    - criterion: "Cost of a full KYC"
+      weight: 5
+      score: 2
+      note: "no published price"
+      evidence: vendor
+    - criterion: "Launch and pilot"
+      weight: 5
+      score: 4
+      note: "sandbox or trial (+1.5), public API docs (+1), web, iOS and Android SDKs (+0.5)"
+      evidence: vendor
+    - criterion: "Vendor assurance"
+      weight: 10
+      score: 3
+      note: "ISO 27001 or SOC 2 confirmed (+1), public sub-processor list (+0.5), retention controls (+0.5)"
+      evidence: independent
+# end KYC score

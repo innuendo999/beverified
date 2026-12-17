@@ -520,6 +520,91 @@ capabilities:
     note: KYC specialists review cases with inconsistencies, included in every account
     source: 2
     checked: '2026-12'
+  retry_flow:
+    status: 'yes'
+    note: A rejected KYC step can be restarted when the identification is eligible for a retry
+    source: 30
+    checked: '2026-12-17'
+  fallback_route:
+    status: 'yes'
+    note: Digital ID first, then photo document with liveness or selfie in the same flow; depends on customer configuration
+    source: 31
+    checked: '2026-12-17'
+  cdd_questionnaire:
+    status: 'add_on'
+    note: KYC form is a paid add-on (EUR 200 per form) and forms are custom-built. The vendor does not name purpose of account or source of funds as questions
+    source: 32
+    checked: '2026-12-17'
+  refresh_expiry:
+    status: 'yes'
+    note: Document Validity Monitoring is listed as included on the pricing page
+    source: 2
+    checked: '2026-12-17'
+  refresh_risk:
+    status: 'partial'
+    note: Clients set triggers for reverification, document expiry is the example given. Repeating full checks by risk level or after a set time is not stated for the product; only AML monitoring has a chosen interval (daily to annual)
+    source: 33
+    checked: '2026-12-17'
+  document_list:
+    status: 'partial'
+    note: Public table of document types and subtypes; no list by country
+    source: 34
+    checked: '2026-12-17'
+  exit_terms:
+    status: 'yes'
+    note: 'Deletion: depending on the service, data is removed one month after the contract ends or kept as long as the client decides. Return of data and audit right were not found on this page'
+    source: 35
+    checked: '2026-12-17'
+  kyc_offer:
+    status: 'yes'
+    note: 'EU: financial institutions, insurance, legal and crypto are named. UK not named on the pages read'
+    source: 36
+    checked: '2026-12-17'
+  kyc_delivery:
+    status: one_contract
+    note: 'Identity check and screening are both sold by Ondato and the AML result sits in the KYC identification record. Named suppliers: FaceTec for face biometrics, Acuris Risk Intelligence for PEP, sanctions and adverse media data'
+    source: 37
+    checked: '2026-12-17'
+  list_coverage:
+    status: 'yes'
+    note: OFAC, UN and EU named; UK list not named on the page
+    source: 38
+    checked: '2026-12-17'
+  list_updates:
+    status: 'yes'
+    note: Every three hours. The FAQ on the AML page also says real time or every 24 hours depending on the source, and the general FAQ says once a day
+    source: 38
+    checked: '2026-12-17'
+  pep_tiers:
+    status: 'yes'
+    note: Three PEP tiers the client can select, plus PEP by association
+    source: 39
+    checked: '2026-12-17'
+  fuzzy_matching:
+    status: 'yes'
+    note: Client sets a match threshold (85% by default) and fuzzy or exact matching
+    source: 39
+    checked: '2026-12-17'
+  source_of_funds:
+    status: 'partial'
+    note: Named as a use of the AML tools for gaming and gambling clients; how it is collected or checked is not described
+    source: 27
+    checked: '2026-12-17'
+  reverification:
+    status: 'add_on'
+    note: Biometric authentication of returning users, EUR 0.20 to 0.10 per check on the pricing page
+    source: 40
+    checked: '2026-12-17'
+  db_verification:
+    status: 'partial'
+    note: Paid social security number validation against 'official datasets'; the source is not named. The CDD page mentions international and local registries without naming them
+    source: 2
+    checked: '2026-12-17'
+  retention_controls:
+    status: 'yes'
+    note: For services under the Data Controller's rules, the client sets how long data is kept and can start removal
+    source: 35
+    checked: '2026-12-17'
 certifications:
 - name: ISO/IEC 27001:2022
   program: iso27001
@@ -710,6 +795,50 @@ sources:
   publisher: Ondato
   url: https://ondato.atlassian.net/wiki/spaces/PUB/pages/4310204431/List+of+Sub-Processors+Per+Service
   accessed: '2026-12'
+- title: Identity Verifications IDV
+  publisher: Ondato
+  url: https://ondato.atlassian.net/wiki/spaces/PUB/pages/2295759596/Identity+Verifications+IDV
+  accessed: '2026-12'
+- title: Digital ID Verification
+  publisher: Ondato
+  url: https://ondato.atlassian.net/wiki/spaces/PUB/pages/4417912877/Digital+ID+Verification
+  accessed: '2026-12'
+- title: Forms
+  publisher: Ondato
+  url: https://ondato.atlassian.net/wiki/spaces/PUB/pages/2295923153/Forms
+  accessed: '2026-12'
+- title: Reverification
+  publisher: Ondato
+  url: https://ondato.com/blog/reverification/
+  accessed: '2026-12'
+- title: Document Subtypes
+  publisher: Ondato
+  url: https://ondato.atlassian.net/wiki/spaces/PUB/pages/4422041616/Document+Subtypes
+  accessed: '2026-12'
+- title: Data Redaction and Retention by Service
+  publisher: Ondato
+  url: https://ondato.atlassian.net/wiki/spaces/PUB/pages/4310499331/Data+Redaction+and+Retention+by+Service
+  accessed: '2026-12'
+- title: Customer due diligence
+  publisher: Ondato
+  url: https://ondato.com/customer-due-diligence/
+  accessed: '2026-12'
+- title: Registry AML screening
+  publisher: Ondato
+  url: https://ondato.atlassian.net/wiki/spaces/PUB/pages/3898638338/Registry+AML+screening
+  accessed: '2026-12'
+- title: Sanctions screening and monitoring
+  publisher: Ondato
+  url: https://ondato.com/sanctions-screening-and-monitoring/
+  accessed: '2026-12'
+- title: AML screening
+  publisher: Ondato
+  url: https://ondato.atlassian.net/wiki/spaces/PUB/pages/2388328449/AML+screening
+  accessed: '2026-12'
+- title: Biometric authentication
+  publisher: Ondato
+  url: https://ondato.com/authentication-solutions/biometric-authentication/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -897,3 +1026,52 @@ category_scores:
       score: 1.5
       note: "security certificate vendor-stated (+0.5)"
 # end KYB score
+# KYC score: generated by scripts/rescore-kyc.mjs, do not edit
+  kyc:
+    score: 3.6
+    unrounded: 3.550
+    grade: Very Good
+    methodology: kyc-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Risk decision"
+      weight: 25
+      score: 5
+      note: "sanctions lists named (+0.5), list update time (+0.5), PEP levels or relatives (+0.5), adverse media (+0.5), match controls (+0.5), customer questions (+0.5), proof of address (+0.5), risk rules that route (+1)"
+      evidence: vendor
+    - criterion: "Good customers get through"
+      weight: 10
+      score: 4.5
+      note: "retry in the same session (+1.5), second route in the same flow (+1.5), human review (+0.5)"
+      evidence: vendor
+    - criterion: "Fraud and repeat accounts"
+      weight: 20
+      score: 3.5
+      note: "IDV fraud defense 2.5 (liveness, no lab letter, NIST listing); repeat accounts 5 (1:N face search (+2), device or IP linking (+1), repeat document detection (+1))"
+      evidence: mixed
+    - criterion: "File and audit"
+      weight: 15
+      score: 2.5
+      note: "new check when the document expires (+0.5), re-check of the person (+0.5), case management (+0.5)"
+      evidence: vendor
+    - criterion: "Market coverage"
+      weight: 10
+      score: 1.5
+      note: "NFC chip reading (+0.5)"
+      evidence: vendor
+    - criterion: "Cost of a full KYC"
+      weight: 5
+      score: 3
+      note: "published range without volumes: €0.50 to €1.40 a check, screening €0.04 to €0.45"
+      evidence: vendor
+    - criterion: "Launch and pilot"
+      weight: 5
+      score: 3.5
+      note: "public API docs (+1), hosted or no-code flow (+1), web, iOS and Android SDKs (+0.5)"
+      evidence: vendor
+    - criterion: "Vendor assurance"
+      weight: 10
+      score: 3
+      note: "ISO 27001 or SOC 2 stated (+0.5), public sub-processor list (+0.5), retention controls (+0.5), public exit terms (+0.5)"
+      evidence: vendor
+# end KYC score

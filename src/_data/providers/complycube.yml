@@ -539,6 +539,86 @@ capabilities:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages checked on 16 Dec 2026
     checked: '2026-12-16'
+  retry_flow:
+    status: 'partial'
+    note: A new photo can be requested when the image cannot be read. A redo after a rejection, in the same session or link, is not described
+    source: 42
+    checked: '2026-12-17'
+  fallback_route:
+    status: 'partial'
+    note: 'The person can pick another route in the workflow, such as eID or document plus selfie. A switch after a failed check is not automatic: the same page says outcomes cannot redirect a customer into another workflow'
+    source: 43
+    checked: '2026-12-17'
+  cdd_questionnaire:
+    status: 'yes'
+    note: 'Smart Forms: configurable questions with follow-ups, source of funds listed as a use. Enabled through the account manager; plan not stated'
+    source: 44
+    checked: '2026-12-17'
+  refresh_expiry:
+    status: 'yes'
+    note: 'Lifecycle trigger template on document expiry: a re-verification flow to the person and a webhook to the client. Some templates depend on the plan'
+    source: 45
+    checked: '2026-12-17'
+  refresh_risk:
+    status: 'yes'
+    note: Periodic review trigger with intervals by client risk level. The risk filter needs risk profiles in the plan
+    source: 45
+    checked: '2026-12-17'
+  evidence_export:
+    status: 'yes'
+    note: PDF report per client or per check through the API. The page does not itemise the contents
+    source: 46
+    checked: '2026-12-17'
+  document_list:
+    status: 'yes'
+    note: Public table by country with passport, driving licence, national ID and residence permit columns
+    source: 47
+    checked: '2026-12-17'
+  exit_terms:
+    status: 'partial'
+    note: 'Privacy policy: deletion of client data on request once storage is no longer needed, with a right to keep an archive copy. No return of data, no contract-end deadline, no audit right found'
+    source: 48
+    checked: '2026-12-17'
+  kyc_offer:
+    status: 'yes'
+    note: Policies for onboarding workflows; the same page lists the UK Money Laundering Regulations, EU AMLD5, AMLD6 and AMLR, and US FinCEN rules
+    source: 49
+    checked: '2026-12-17'
+  kyc_delivery:
+    status: one_contract
+    note: Document, liveness and AML screening run in one workflow, and one workflow session records the results for the customer
+    source: 50
+    checked: '2026-12-17'
+  list_coverage:
+    status: 'yes'
+    note: The sample list names the UN Security Council, EU Consolidated List, OFAC and HM Treasury
+    source: 51
+    checked: '2026-12-17'
+  list_updates:
+    status: 'yes'
+    note: Stated as continuous through the day; no hour interval given
+    source: 51
+    checked: '2026-12-17'
+  pep_tiers:
+    status: 'yes'
+    note: PEP levels 1 to 4, plus relatives and close associates
+    source: 16
+    checked: '2026-12-17'
+  fuzzy_matching:
+    status: 'yes'
+    note: The client picks precise or fuzzy matching and sets score bands
+    source: 16
+    checked: '2026-12-17'
+  device_intelligence:
+    status: 'yes'
+    note: Device Intelligence check. The page does not state the plan
+    source: 52
+    checked: '2026-12-17'
+  db_verification:
+    status: 'partial'
+    note: Multi-Bureau Check names source types (credit agencies, motor vehicle registries, electoral rolls) and about 70 countries, but no named bureau
+    source: 53
+    checked: '2026-12-17'
 certifications:
 - name: UK DIATF certified identity service
   program: uk_dvs
@@ -784,6 +864,54 @@ sources:
 - title: "Systems rated positively for closed user groups and age verification"
   publisher: "KJM (Kommission für Jugendmedienschutz)"
   url: https://www.kjm-online.de/themen/technischer-jugendmedienschutz/
+  accessed: '2026-12'
+- title: Document verification api
+  publisher: ComplyCube
+  url: https://www.complycube.com/en/document-verification-api/
+  accessed: '2026-12'
+- title: Dynamic workflows
+  publisher: ComplyCube
+  url: https://www.complycube.com/en/solutions/compliance-suite/kyc-workflow/dynamic-workflows/
+  accessed: '2026-12'
+- title: Smart forms
+  publisher: ComplyCube
+  url: https://docs.complycube.com/documentation/product-guides/compliance-studio/smart-forms.md
+  accessed: '2026-12'
+- title: Lifecycle triggers
+  publisher: ComplyCube
+  url: https://docs.complycube.com/documentation/product-guides/compliance-studio/lifecycle-triggers.md
+  accessed: '2026-12'
+- title: Reports
+  publisher: ComplyCube
+  url: https://docs.complycube.com/documentation/api-reference/other-resources/reports.md
+  accessed: '2026-12'
+- title: Document types per country
+  publisher: ComplyCube
+  url: https://docs.complycube.com/documentation/product-guides/identity-verification/document-check/document-types-per-country.md
+  accessed: '2026-12'
+- title: Privacy policy
+  publisher: ComplyCube
+  url: https://www.complycube.com/en/privacy-policy/
+  accessed: '2026-12'
+- title: Regulatory coverage
+  publisher: ComplyCube
+  url: https://docs.complycube.com/documentation/product-guides/compliance-studio/policies/regulatory-coverage.md
+  accessed: '2026-12'
+- title: Workflows
+  publisher: ComplyCube
+  url: https://docs.complycube.com/documentation/product-guides/compliance-studio/workflows.md
+  accessed: '2026-12'
+- title: Lists included
+  publisher: ComplyCube
+  url: https://docs.complycube.com/documentation/product-guides/watchlist-pep-and-adverse-media/aml-screening-check/lists-included.md
+  accessed: '2026-12'
+- title: Device intelligence check
+  publisher: ComplyCube
+  url: https://docs.complycube.com/documentation/product-guides/digital-fraud-intelligence/device-intelligence-check.md
+  accessed: '2026-12'
+- title: Multi bureau check
+  publisher: ComplyCube
+  url: https://docs.complycube.com/documentation/product-guides/identity-verification/multi-bureau-check.md
   accessed: '2026-12'
 entity:
   wikidata: null
@@ -1182,3 +1310,52 @@ category_scores:
       score: 2
       note: "security certificate vendor-stated (+0.5), data residency choice (+0.5)"
 # end KYB score
+# KYC score: generated by scripts/rescore-kyc.mjs, do not edit
+  kyc:
+    score: 3.6
+    unrounded: 3.625
+    grade: Very Good
+    methodology: kyc-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Risk decision"
+      weight: 25
+      score: 5
+      note: "sanctions lists named (+0.5), list update time (+0.5), PEP levels or relatives (+0.5), adverse media (+0.5), match controls (+0.5), source of funds (+0.5), customer questions (+0.5), proof of address (+0.5), risk rules that route (+1)"
+      evidence: vendor
+    - criterion: "Good customers get through"
+      weight: 10
+      score: 1
+      note: "none found"
+      evidence: vendor
+    - criterion: "Fraud and repeat accounts"
+      weight: 20
+      score: 2.5
+      note: "IDV fraud defense 2 (liveness, no lab letter); repeat accounts 4 (1:N face search (+2), device or IP linking (+1))"
+      evidence: mixed
+    - criterion: "File and audit"
+      weight: 15
+      score: 5
+      note: "new check when the document expires (+0.5), new check by risk or time (+0.5), re-check of the person (+0.5), case management (+0.5), audit trail (+1), export of the full file (+1)"
+      evidence: vendor
+    - criterion: "Market coverage"
+      weight: 10
+      score: 2.5
+      note: "documents listed by country (+1), NFC chip reading (+0.5)"
+      evidence: vendor
+    - criterion: "Cost of a full KYC"
+      weight: 5
+      score: 3.5
+      note: "$1.30 a check with screening at 1,000 (Core)"
+      evidence: vendor
+    - criterion: "Launch and pilot"
+      weight: 5
+      score: 5
+      note: "sandbox or trial (+1.5), public API docs (+1), hosted or no-code flow (+1), web, iOS and Android SDKs (+0.5)"
+      evidence: vendor
+    - criterion: "Vendor assurance"
+      weight: 10
+      score: 3.5
+      note: "public identity scheme: UK DVS (+1.5), ISO 27001 or SOC 2 stated (+0.5), retention controls (+0.5)"
+      evidence: independent
+# end KYC score

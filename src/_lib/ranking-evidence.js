@@ -340,13 +340,14 @@ const FULL = {
     facts: (q) => ({ cols: [count("Markets", igMarkets(q).length, 6), mark("Face", q?.capabilities?.face_search?.status === "yes", "Face search offered"), mark("Device", q?.capabilities?.device_intelligence?.status === "yes", "Device linking offered")],
       top: igamingTop3(q).cols.map(fact) }),
   },
-  // KYC (overall score until KYC 1.0): a liveness letter we opened, review by the vendor's own people, and KYB registries.
+  // KYC 1.0: what happens after a failed check, a liveness letter we opened, review by the vendor's own people, and KYB registries.
   kyc: {
     lede: "Every provider here sells ID checks and sanctions screening. A dot means we opened a lab letter for its liveness check, its own staff review unclear cases, or it checks companies in official registries. A dash means we have not found it.",
     facts: (q) => {
       const c = q?.capabilities || {}, pad = livenessPad(q) || (padLevel(q) ? `iBeta PAD Level ${padLevel(q)}` : ""), up = (s) => (s ? s[0].toUpperCase() + s.slice(1) : null);
       return { cols: [mark("Lab test", pad, "Letter opened", "No letter found"), mark("Staff", on(c.manual_review), "Staff review offered", "Not found"), mark("KYB", on(c.kyb_registry), "Registry checks offered", c.kyb_registry?.status === "partial" ? "Partly described" : "Not found")],
-        top: [{ label: "Liveness lab test", value: pad || "No letter found" }, { label: "Sanctions and PEP screening", value: up(c.sanctions_pep?.note) || "Offered" }] };
+        top: [{ label: "After a failed check", value: up([on(c.retry_flow) && "retry in the same session", on(c.fallback_route) && "a second route"].filter(Boolean).join(", ")) || "Not documented" },
+          { label: "Liveness lab test", value: pad || "No letter found" }, { label: "Sanctions and PEP screening", value: up(c.sanctions_pep?.note) || "Offered" }] };
     },
   },
   crypto: {
