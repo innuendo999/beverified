@@ -1,6 +1,6 @@
 # BioCatch and Alloy: new reviews (2026-12-17)
 
-Records `src/_data/providers/biocatch.yml` and `alloy.yml`, built from public pages read on 17 Dec 2026. `link.type: none`. Scores below are generated; the Fraud scores are a dry run and are not written.
+Records `src/_data/providers/biocatch.yml` and `alloy.yml`, built from public pages read on 17 Dec 2026. `link.type: none`. Scores below are generated; the owner approved the Fraud scores on 17 Dec 2026 and they are written.
 
 | Provider | v3.1 overall | Scored weight | Fraud 1.0 | Place in Fraud Prevention |
 |---|---|---|---|---|
@@ -11,4 +11,5 @@ Records `src/_data/providers/biocatch.yml` and `alloy.yml`, built from public pa
 - The backlog of 30 November was too low for both: rule testing, link analysis, score reasons and payee checks (BioCatch), and backtesting, SAR filing, RTP and FedNow, client models (Alloy) are described on pages it did not cover.
 - Partner checks inside Alloy (document, liveness, device, behaviour) stay partial, the same rule as for Experian CrossCore.
 - Not confirmed: SOC 2 Type 2 (both), ISO/IEC 27001 (BioCatch).
-- Missing: logo and wordmark files for both.
+- Logos and wordmarks: drawn from the SVG files on the vendors' own sites. The white BioCatch wordmark is recoloured to navy #0B1730 and shown without the Visa mark, because the site uses a joint "Visa BioCatch" logo since the purchase.
+- Open: overall score of fraud specialists (Fraud 1.0 instead of the identity rubric). Effect: Alloy 3.1 to 3.7, BioCatch 2.2 to 3.1, Experian CrossCore 3.2 to 3.6.

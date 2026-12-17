@@ -9,9 +9,9 @@ seo:
   description: 'BioCatch review: behavioural fraud detection for retail banks against account takeover, scams and money mules, owned by Visa since December 2026. Pricing, pros & cons, alternatives.'
   h1: 'BioCatch Review 2026: Pricing, Features & Alternatives'
 logo:
-  src: null
-  background: null
-  wordmark: null
+  src: /assets/img/logos/biocatch.png
+  background: '#FFFFFF'
+  wordmark: /assets/img/wordmarks/biocatch.png
 tagline: Behavioural and device signals for banks that fight account takeover, scams and money mules, owned by Visa
 score: 2.2
 methodology: v3.1
@@ -217,7 +217,7 @@ capabilities:
     checked: 2026-12
   injection_detection:
     status: partial
-    note: DeviceIQ helps identify deepfake injection in face checks run by another vendor
+    note: flags deepfake injection in face checks (DeviceIQ)
     source: 5
     checked: 2026-12
   published_pricing:
@@ -493,8 +493,23 @@ verification_notes:
 - The backlog of 30 November had rule testing, graph analytics, explainability and payee checks as not described; the predictive intelligence and recipient account pages describe them.
 - A web article with the title "The BioCatch Breach" describes no breach and names no source. Not used.
 - Detection rates and savings on the site are vendor figures and are not scored.
-- 'Logo and wordmark missing: files needed from the owner.'
+- Logo and wordmark drawn from the SVG on its own site, read in the owner's Chrome on 2026-12-17 (owner asked for this).
 application_category: Fraud Prevention Software
 author: andrii-klymenko
 directory_categories:
 - Fraud Prevention
+category_scores:
+  fraud-prevention:
+    score: 3.1
+    unrounded: 3.1
+    methodology: fraud-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - {key: coverage, criterion: Fraud coverage, weight: 25, score: 4}
+    - {key: signals, criterion: Signals, weight: 15, score: 5}
+    - {key: decisioning, criterion: Decisioning and control, weight: 15, score: 4}
+    - {key: investigations, criterion: Investigations, weight: 10, score: 1}
+    - {key: fit, criterion: Bank and fintech fit, weight: 10, score: 2.5}
+    - {key: integration, criterion: Integration and openness, weight: 10, score: 1}
+    - {key: trust, criterion: Trust, weight: 10, score: 2}
+    - {key: pricing, criterion: Pricing transparency, weight: 5, score: 2}
