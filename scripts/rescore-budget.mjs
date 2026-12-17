@@ -47,7 +47,7 @@ function item(d, ref) {
 const toUsd = (b, v) => (b.currency === "USD" ? v : b.fx?.rate ? v * b.fx.rate : null);
 
 // Monthly cost of one option at n checks, in USD. Credited minimum = a floor; fee_on_top is added.
-function optionCost(d, b, opt, n, withAml) {
+export function optionCost(d, b, opt, n, withAml) {
   if (withAml && !opt.aml_included && !opt.aml) return null;
   // per_user_monthly: fees billed per active user each month (e.g. storage) count once, for the month of the check (owner, 2026-11-11).
   const parts = [...opt.check, ...(opt.per_user_monthly || []), ...(withAml && !opt.aml_included ? opt.aml : [])].map((r) => item(d, r).value);
@@ -58,7 +58,7 @@ function optionCost(d, b, opt, n, withAml) {
   const v = toUsd(b, cur);
   return v == null ? null : { usd: v, per, min, plan: opt.plan };
 }
-function cheapest(d, b, n, withAml) {
+export function cheapest(d, b, n, withAml) {
   const xs = b.options.map((o) => optionCost(d, b, o, n, withAml)).filter(Boolean);
   return xs.length ? xs.reduce((a, x) => (x.usd < a.usd ? x : a)) : null;
 }

@@ -415,6 +415,86 @@ capabilities:
     note: side-by-side comparison of each field with a match score
     source: 37
     checked: '2026-12'
+  retry_flow:
+    status: 'partial'
+    note: Document scan and liveness check can be retried 3 to 5 times; the limit is a setting
+    source: 39
+    checked: '2026-12-17'
+  fallback_route:
+    status: 'partial'
+    note: Fallback is a change of device when the camera or browser fails, not another way to verify
+    source: 40
+    checked: '2026-12-17'
+  cdd_questionnaire:
+    status: 'not_disclosed'
+    note: Questionnaires are described for companies only
+    checked: '2026-12-17'
+  refresh_expiry:
+    status: 'not_disclosed'
+    note: Expiry is checked at intake and shown on the profile; no alert or new request found
+    checked: '2026-12-17'
+  refresh_risk:
+    status: 'partial'
+    note: AML re-screening runs at a set interval of 1 to 365 days. Only names are repeated; no repeat identity check and no interval by risk level is described
+    source: 41
+    checked: '2026-12-17'
+  evidence_export:
+    status: 'partial'
+    note: A PDF report per verification session can be fetched by API; the page does not say what it contains
+    source: 42
+    checked: '2026-12-17'
+  document_list:
+    status: 'yes'
+    note: Public table of accepted documents per country; the UK row lists driving licence, national ID, passport and residence card
+    source: 43
+    checked: '2026-12-17'
+  exit_terms:
+    status: 'partial'
+    note: Privacy notice leaves deletion to the customer's notice. Contract end, data return and audit right are not mentioned; no public DPA found
+    source: 44
+    checked: '2026-12-17'
+  kyc_offer:
+    status: 'not_disclosed'
+    note: Pages read name FATF, the Travel Rule and global coverage, and the homepage positions the company in Southeast Asia. None names regulated firms in the UK, EU or US. A US SSN database check is documented, which is a data source, not a market claim
+    checked: '2026-12-17'
+  kyc_delivery:
+    status: one_contract
+    note: ID, liveness and AML are steps of one AdvanGuard application and profile. No outside supplier of the identity check is named
+    source: 45
+    checked: '2026-12-17'
+  list_updates:
+    status: 'not_disclosed'
+    note: Docs mention updated watchlists without a stated update time
+    checked: '2026-12-17'
+  source_of_funds:
+    status: 'partial'
+    note: Asked only in the company questionnaire; not described for individuals
+    source: 46
+    checked: '2026-12-17'
+  face_search:
+    status: 'add_on'
+    note: Face search against enrolled faces is an additional service, switched on by request
+    source: 47
+    checked: '2026-12-17'
+  device_intelligence:
+    status: 'partial'
+    note: The SDK collects device data for fraud risk. An API reference returns flags such as emulator, root and cloud phone (https://doc.advance.ai/sg/device_finger_print.html), while another older page calls a device SDK in development. Current availability is not cle
+    source: 48
+    checked: '2026-12-17'
+  doc_reuse:
+    status: 'not_disclosed'
+    note: No check for the same document on another account found
+    checked: '2026-12-17'
+  db_verification:
+    status: 'partial'
+    note: Number checks for Nigeria (BVN, NIN), Indonesia, Brazil, Argentina, South Africa, the Philippines and Thailand, plus a US SSN check against an unnamed credit bureau. Sources are mostly not named; nothing for the UK or EU
+    source: 49
+    checked: '2026-12-17'
+  retention_controls:
+    status: 'yes'
+    note: The client can delete a verification by API
+    source: 50
+    checked: '2026-12-17'
 certifications:
 - name: ISO/IEC 27001:2022
   program: iso27001
@@ -619,6 +699,54 @@ sources:
   publisher: ADVANCE.AI
   url: https://advance.ai/blog/the-next-frontier-of-identity-fraud-advance-ai-validated-against-injection-attacks-and-deepfakes/
   accessed: '2026-12'
+- title: Common backend configuration
+  publisher: Advance.AI
+  url: https://doc-center-acmp.advance.ai/docs/common-backend-configuration.md
+  accessed: '2026-12'
+- title: Fallback flow
+  publisher: Advance.AI
+  url: https://advanguard-docs.advance.ai/reference/fallback-flow
+  accessed: '2026-12'
+- title: Configure aml
+  publisher: Advance.AI
+  url: https://advanguard-docs.advance.ai/docs/configure-aml.md
+  accessed: '2026-12'
+- title: Common pdf export api
+  publisher: Advance.AI
+  url: https://doc-center-acmp.advance.ai/docs/common-pdf-export-api.md
+  accessed: '2026-12'
+- title: Idvs 3 supported regions doctypes
+  publisher: Advance.AI
+  url: https://doc-center-acmp.advance.ai/docs/idvs-3-supported-regions-doctypes.md
+  accessed: '2026-12'
+- title: Privacy notice
+  publisher: Advance.AI
+  url: https://advance.ai/privacy-notice/
+  accessed: '2026-12'
+- title: How aml works
+  publisher: Advance.AI
+  url: https://advanguard-docs.advance.ai/docs/how-aml-works.md
+  accessed: '2026-12'
+- title: Configuration questionarie
+  publisher: Advance.AI
+  url: https://advanguard-docs.advance.ai/docs/configuration-questionarie.md
+  accessed: '2026-12'
+- title: Idvs face search
+  publisher: Advance.AI
+  url: https://doc-center-acmp.advance.ai/docs/idvs-face-search.md
+  accessed: '2026-12'
+- title: Sdk compliance explanation
+  publisher: Advance.AI
+  url: https://doc-center-acmp.advance.ai/docs/sdk-compliance-explanation
+  accessed: '2026-12'
+- title: Database id verification idn
+  publisher: Advance.AI
+  url: https://doc-center-acmp.advance.ai/docs/database-id-verification-idn.md
+  accessed: '2026-12'
+- title: Common clear data
+  publisher: Advance.AI
+  url: https://doc-center-acmp.advance.ai/docs/common-clear-data.md
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -818,3 +946,52 @@ category_scores:
       score: 3
       note: "ISO/IEC 27001 or SOC 2 Type 2 confirmed (+2)"
 # end KYB score
+# KYC score: generated by scripts/rescore-kyc.mjs, do not edit
+  kyc:
+    score: 2.9
+    unrounded: 2.925
+    grade: Fair
+    methodology: kyc-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Risk decision"
+      weight: 25
+      score: 4
+      note: "PEP levels or relatives (+0.5), adverse media (+0.5), match controls (+0.5), proof of address (+0.5), risk rules that route (+1)"
+      evidence: vendor
+    - criterion: "Good customers get through"
+      weight: 10
+      score: 1
+      note: "none found"
+      evidence: vendor
+    - criterion: "Fraud and repeat accounts"
+      weight: 20
+      score: 3.5
+      note: "IDV fraud defense 4 (PAD Level 2 lab result); repeat accounts 3 (1:N face search (+2))"
+      evidence: mixed
+    - criterion: "File and audit"
+      weight: 15
+      score: 3
+      note: "re-check of the person (+0.5), case management (+0.5), audit trail (+1)"
+      evidence: vendor
+    - criterion: "Market coverage"
+      weight: 10
+      score: 2
+      note: "documents listed by country (+1)"
+      evidence: vendor
+    - criterion: "Cost of a full KYC"
+      weight: 5
+      score: 2
+      note: "no published price"
+      evidence: vendor
+    - criterion: "Launch and pilot"
+      weight: 5
+      score: 2.5
+      note: "public API docs (+1), web, iOS and Android SDKs (+0.5)"
+      evidence: vendor
+    - criterion: "Vendor assurance"
+      weight: 10
+      score: 2.5
+      note: "ISO 27001 or SOC 2 confirmed (+1), retention controls (+0.5)"
+      evidence: independent
+# end KYC score

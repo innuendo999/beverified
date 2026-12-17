@@ -1242,7 +1242,7 @@ identity-verification:
     - Identity proofing certified to ISO/IEC TS 29003 (LoIP2 and LoIP3) on the ACCS register
     - Basic plan published at $1.35 per verification, plus a 14-day trial with 50 free checks
     cons:
-    - Monthly minimums of $149 (Basic) and $299 (Compliance) apply on top of per-check fees
+    - Monthly minimums of $149 (Basic) and $299 (Compliance), and KYB is only on the custom plan
     - Non-document database checks are only in the custom, quote-based plan
     - Support hours are not published
     legacy_price_shown: From $1.35/verification
@@ -2674,22 +2674,11 @@ singapore:
 
 kyc:
   title: Best KYC Providers in 2026
+  # Every reviewed provider that sells ID document and selfie checks for people together with sanctions and PEP screening,
+  # with its own or a partner's technology, is listed (owner, 17 Dec 2026). Order: KYC 1.0 (node scripts/rescore-kyc.mjs). Entries with no tagline or cons read them from the provider record (listOf).
   providers:
-  - slug: shufti-pro
-    name: Shufti Pro
-    award: Editor's Choice
-    tagline: KYC, AML screening and KYB across 240+ countries and territories in 150+ languages, as SaaS, private cloud or on-premise.
-    coverage: Global, 240+ countries and territories
-    size: SMB to Enterprise
-    pros:
-    - Liveness tested by iBeta to ISO/IEC 30107-3 Level 3 (April 2026)
-    - AML screening from the Essentials plan, and KYB across 240+ live registries
-    - Free Forever plan for 10 verifications a month, then from $1.50 per verification
-    cons:
-    - ISO 27001, SOC 2 Type II and PCI DSS are vendor-stated, with reports only on request under NDA
-    - Transaction monitoring is only on the quote-only Enterprise plan
-    - Setup fees, minimums and trial terms are not stated on the pricing page
-    legacy_price_shown: Free (10/mo); from $1.50/verification
+  - slug: didit
+    name: Didit
   - slug: sumsub
     name: Sumsub
     award: Best All-in-One Platform
@@ -2701,7 +2690,7 @@ kyc:
     - Sanctions, PEP and adverse-media screening from the Compliance plan, plus KYB registry checks in 200+ countries and territories
     - Basic plan published at $1.35 per verification, plus a 14-day trial with 50 free checks
     cons:
-    - Monthly minimums of $149 (Basic) and $299 (Compliance) apply on top of per-check fees
+    - Monthly minimums of $149 (Basic) and $299 (Compliance), and KYB is only on the custom plan
     - Transaction monitoring is only in the custom, quote-based plan
     - Support hours are not published
     legacy_price_shown: From $1.35/verification
@@ -2720,22 +2709,44 @@ kyc:
     - Human review is only on Plus ($1.39) and Premium ($1.89); Essential is fully automated
     - KYB is quoted only, and its sign-up page still describes a limited access program
     legacy_price_shown: From $0.80/verification ($49/mo min)
-  - slug: kycaid
-    name: KYCAID
-    award: Best for Per-Check Pricing
-    tagline: Pay per check for documents, faces, AML screening, adverse media and transaction monitoring, all available on every plan.
-    coverage: Global
+  - slug: idenfy
+    name: iDenfy
+    award: Best for Approved-Only Billing
+    tagline: Published per-check KYC pricing, with an option to pay only for verifications that pass, plus KYB and AML screening plans.
     size: SMB to Mid-market
     pros:
-    - Document check €0.50 and face verification €0.25 as single modules, or €0.75 for both as Basic KYC
-    - AML database screening, adverse media and transaction monitoring checks on all plans, billed per check
-    - Customisable verification flows from one dashboard, with multiple workspaces in one account
+    - 'Approved-only billing option: rejected verifications cost nothing'
+    - Published self-serve pricing ($1.35 per check on Basic) with a free trial
+    - KYB across 180+ company registries, with full ownership mapping and KYC on shareholders
     cons:
-    - "No SOC 2 report published and no ISO/IEC 30107-3 liveness test"
-    - Ongoing monitoring is a €100 monthly add-on on top of per-check prices
-    - Native mobile SDKs are provided on request, not in the public docs
-    legacy_price_shown: From €0.50/check
+    - AML screening and transaction monitoring are sold as separate plans and products
+    - Its ISO/IEC 30107-3 liveness result is vendor-stated only
+    - Primary focus and case studies skew toward the EU market
+    legacy_price_shown: From $1.35/verification
+  - slug: seon
+    name: SEON
+    tagline: ID, selfie and eID checks next to device and digital-footprint fraud signals, with AML screening on the Premium plan.
+    card_con: 3
+    price_from: false   # the record's starting price buys fraud checks only
+  - slug: shufti-pro
+    name: Shufti Pro
+    award: Editor's Choice
+    tagline: KYC, AML screening and KYB across 240+ countries and territories in 150+ languages, as SaaS, private cloud or on-premise.
+    coverage: Global, 240+ countries and territories
+    size: SMB to Enterprise
+    pros:
+    - Liveness tested by iBeta to ISO/IEC 30107-3 Level 3 (April 2026)
+    - AML screening from the Essentials plan, and KYB across 240+ live registries
+    - Free Forever plan for 10 verifications a month, then from $1.50 per verification
+    cons:
+    - ISO 27001, SOC 2 Type II and PCI DSS are vendor-stated, with reports only on request under NDA
+    - Transaction monitoring is only on the quote-only Enterprise plan
+    - Setup fees, minimums and trial terms are not stated on the pricing page
+    legacy_price_shown: Free (10/mo); from $1.50/verification
+  - slug: complycube
+    name: ComplyCube
   - slug: persona
+    card_con: 2
     name: Persona
     award: Best for Flexible Orchestration
     tagline: No-code workflows that combine document, selfie, database, watchlist and business checks in reusable templates.
@@ -2765,65 +2776,20 @@ kyc:
     - 'ISO/IEC 27001 and eIDAS certification shown without a certifier or certificate number'
     legacy_price_shown: 'From €0.50/verification'
     segments: []
-  - slug: idenfy
-    name: iDenfy
-    award: Best for Approved-Only Billing
-    tagline: Published per-check KYC pricing, with an option to pay only for verifications that pass, plus KYB and AML screening plans.
-    size: SMB to Mid-market
-    pros:
-    - 'Approved-only billing option: rejected verifications cost nothing'
-    - Published self-serve pricing ($1.35 per check on Basic) with a free trial
-    - KYB across 180+ company registries, with full ownership mapping and KYC on shareholders
-    cons:
-    - AML screening and transaction monitoring are sold as separate plans and products
-    - Its ISO/IEC 30107-3 liveness result is vendor-stated only
-    - Primary focus and case studies skew toward the EU market
-    legacy_price_shown: From $1.35/verification
-  - slug: incode
-    name: Incode
-    award: Best for Enterprise Biometrics
-    tagline: Biometric onboarding and authentication platform, with sanctions and PEP screening sold as a Watchlist module.
-    coverage: Global, 190+ countries
-    size: Mid-market to Enterprise
-    pros:
-    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 3 on iOS and Android
-    - 4,900+ ID document types across 190+ countries, with NFC chip reading in the mobile SDK
-    - Deepsight module for deepfake and synthetic ID defense
-    cons:
-    - No published pricing; licensing is quoted by volume and deployment scope
-    - Screening is a separate Watchlist module, and we found no transaction monitoring on its pages
-    - SOC 2 Type 2 is vendor-stated, and its Kantara IAL2 entry was awaiting a renewal submission in December 2026
-    legacy_price_shown: Custom pricing
-  - slug: veridas
-    name: Veridas
-    award: Best for Face and Voice Biometrics
-    tagline: In-house face and voice biometrics, with PEP and sanctions checks run on ComplyAdvantage data.
-    coverage: 25 countries, strongest in Spain and Latin America
-    size: Mid-market to Enterprise
-    pros:
-    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 2, and voice liveness to Level 1
-    - eIDAS identity-proofing certificate (ETSI TS 119 461) issued by DEKRA
-    - Named a Visionary in Gartner's Magic Quadrant for Identity Verification in 2025 and 2026
-    cons:
-    - PEP and AML screening is a third-party check on ComplyAdvantage data
-    - No prices on its own site; the AWS Marketplace price needs a 12-month contract
-    - Merged into Fourthline in November 2026, with the platforms to be integrated in phases, so product and brand changes are likely
-    legacy_price_shown: From $1.37/verification (AWS, 12-mo contract)
-  - slug: signicat
-    name: Signicat
-    award: Best for European eIDs
-    tagline: KYC and KYB on one platform with PEP, sanctions and adverse-media screening, plus 35+ mostly European eID methods.
-    coverage: Europe
-    size: Mid-market to Enterprise
-    pros:
-    - PEP, sanctions and adverse-media screening inside the onboarding platform
-    - ReadID NFC chip reading, listed on the UK DIATF register (Kantara, valid to Jun 2029)
-    - ISO/IEC 27001:2022 certified by DNV (valid to Oct 2029), plus ENS High in Spain
-    cons:
-    - No published pricing; setup, subscription and transaction fees are quoted
-    - Screening list data comes from partners such as Trapets, and we found no transaction monitoring
-    - Coverage strength is concentrated in Europe rather than global
-    legacy_price_shown: Custom pricing
+  - slug: aiprise
+    name: AiPrise
+    card_con: 3
+  - slug: zyphe
+    name: Zyphe
+  - slug: socure
+    name: Socure
+  - slug: regula
+    name: Regula
+    card_con: 3
+  - slug: lexisnexis
+    name: LexisNexis Risk Solutions
+  - slug: onfido
+    name: Onfido
   - slug: gbg
     name: GBG
     award: Best for Data-Driven Verification
@@ -2839,6 +2805,138 @@ kyc:
     - Transaction monitoring is a separate product, GBG Predator
     - Broad product lineup spanning multiple acquisitions can be complex to navigate
     legacy_price_shown: Custom pricing
+  - slug: jumio
+    name: Jumio
+  - slug: veridas
+    name: Veridas
+    award: Best for Face and Voice Biometrics
+    tagline: In-house face and voice biometrics, with PEP and sanctions checks run on ComplyAdvantage data.
+    coverage: 25 countries, strongest in Spain and Latin America
+    size: Mid-market to Enterprise
+    pros:
+    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 2, and voice liveness to Level 1
+    - eIDAS identity-proofing certificate (ETSI TS 119 461) issued by DEKRA
+    - Named a Visionary in Gartner's Magic Quadrant for Identity Verification in 2025 and 2026
+    cons:
+    - PEP and AML screening is a third-party check on ComplyAdvantage data
+    - No prices on its own site; the AWS Marketplace price needs a 12-month contract
+    - Merged into Fourthline in November 2026, with the platforms to be integrated in phases, so product and brand changes are likely
+    legacy_price_shown: From $1.37/verification (AWS, 12-mo contract)
+  - slug: fourthline
+    name: Fourthline
+  - slug: yoti
+    name: Yoti
+    tagline: Document, selfie and liveness checks with human review by its own team, a reusable Digital ID app and eight age check methods.
+  - slug: incode
+    name: Incode
+    award: Best for Enterprise Biometrics
+    tagline: Biometric onboarding and authentication platform, with sanctions and PEP screening sold as a Watchlist module.
+    coverage: Global, 190+ countries
+    size: Mid-market to Enterprise
+    pros:
+    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 3 on iOS and Android
+    - 4,900+ ID document types across 190+ countries, with NFC chip reading in the mobile SDK
+    - Deepsight module for deepfake and synthetic ID defense
+    cons:
+    - No published pricing; licensing is quoted by volume and deployment scope
+    - Screening is a separate Watchlist module, and we found no transaction monitoring on its pages
+    - SOC 2 Type 2 is vendor-stated, and its Kantara IAL2 entry was awaiting a renewal submission in December 2026
+    legacy_price_shown: Custom pricing
+  - slug: kycaid
+    name: KYCAID
+    award: Best for Per-Check Pricing
+    tagline: Pay per check for documents, faces, AML screening, adverse media and transaction monitoring, all available on every plan.
+    coverage: Global
+    size: SMB to Mid-market
+    pros:
+    - Document check €0.50 and face verification €0.25 as single modules, or €0.75 for both as Basic KYC
+    - AML database screening, adverse media and transaction monitoring checks on all plans, billed per check
+    - Customisable verification flows from one dashboard, with multiple workspaces in one account
+    cons:
+    - "No SOC 2 report published, and no lab letter found for its liveness check"
+    - Ongoing monitoring is a €100 monthly add-on on top of per-check prices
+    - Native mobile SDKs are provided on request, not in the public docs
+    legacy_price_shown: From €0.50/check
+  - slug: idnow
+    name: IDnow
+  - slug: smartsearch
+    name: SmartSearch
+  - slug: advance-ai
+    name: Advance.AI
+  - slug: kychub
+    name: KYC Hub
+  - slug: signicat
+    name: Signicat
+    award: Best for European eIDs
+    tagline: KYC and KYB on one platform with PEP, sanctions and adverse-media screening, plus 35+ mostly European eID methods.
+    coverage: Europe
+    size: Mid-market to Enterprise
+    pros:
+    - PEP, sanctions and adverse-media screening inside the onboarding platform
+    - ReadID NFC chip reading, listed on the UK DIATF register (Kantara, valid to Jun 2029)
+    - ISO/IEC 27001:2022 certified by DNV (valid to Oct 2029), plus ENS High in Spain
+    cons:
+    - No published pricing; setup, subscription and transaction fees are quoted
+    - Screening list data comes from partners such as Trapets, and we found no transaction monitoring
+    - Coverage strength is concentrated in Europe rather than global
+    legacy_price_shown: Custom pricing
+  - slug: mitek
+    name: Mitek
+  - slug: plaid
+    name: Plaid
+    card_con: 3
+  - slug: kyc360
+    name: KYC360
+    card_con: 2
+  - slug: trulioo
+    name: Trulioo
+    card_con: 2
+  - slug: relycomply
+    name: RelyComply
+  - slug: signzy
+    name: Signzy
+  - slug: hyperverge
+    name: HyperVerge
+  - slug: membercheck
+    name: MemberCheck
+    tagline: PEP, sanctions and adverse-media screening with document, selfie and liveness checks on the same record.
+  - slug: idfy
+    name: IDfy
+    card_con: 2
+  - slug: namescan
+    name: NameScan
+    tagline: Pay-as-you-go sanctions and PEP screening, with ID, document and liveness checks sold as separate credits.
+    price_from: false   # the record's price is a name screening, ID checks have no price
+  - slug: au10tix
+    name: AU10TIX
+    card_con: 3
+  - slug: experian-crosscore
+    name: Experian CrossCore
+    card_con: 2
+  - slug: fullcircl
+    name: FullCircl
+  - slug: sardine
+    name: Sardine
+    tagline: Device and behavior signals first, with document and selfie liveness checks as a step-up, plus sanctions screening.
+  - slug: alloy
+    name: Alloy
+    card_con: 2
+  - slug: blockpass
+    name: Blockpass
+    tagline: 'KYC for crypto firms: ID documents, face match with liveness, proof of address, screening and reusable profiles.'
+    cons:
+    - Liveness is vendor-stated, with no lab test claimed
+    price_item: KYC check (ID document + face match)
+  - slug: width
+    name: WIDTH
+    tagline: Compliance platform for Singapore and Asia-Pacific with ID, face match and device checks, screening and wallet checks.
+    cons:
+    - Liveness is vendor-stated, with no lab test claimed
+  - slug: idmerit
+    price_from: false   # the record's figure is a third-party listing (Capterra)
+    name: IDMERIT
+  - slug: horuscheck
+    name: HorusCheck
 
 uk:
   title: Best KYC & AML Providers for the UK in 2026

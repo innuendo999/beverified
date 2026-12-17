@@ -556,6 +556,74 @@ capabilities:
     note: prefilled suspicious activity reports; no management reports described
     source: 22
     checked: '2026-12-16'
+  retry_flow:
+    status: 'yes'
+    note: a failed verification can be retried with the same token; one retry by default, configurable
+    source: 53
+    checked: '2026-12-17'
+  fallback_route:
+    status: 'not_disclosed'
+    note: The flow settings page offers only manual country and document choice when detection fails. A blog post recommends a digital ID alternative as general advice, not as a product function
+    checked: '2026-12-17'
+  cdd_questionnaire:
+    status: 'yes'
+    note: own questions with text, date or file answers, shown before the identity check; no source of funds or purpose example on the page
+    source: 54
+    checked: '2026-12-17'
+  refresh_expiry:
+    status: 'yes'
+    note: alerts to the client 30 days, 7 days and 24 hours before a document expires, and once it has expired
+    source: 55
+    checked: '2026-12-17'
+  refresh_risk:
+    status: 'not_disclosed'
+    note: names are re-screened daily and an update can be requested by hand or API; no rule that repeats checks by time or risk was found
+    checked: '2026-12-17'
+  evidence_export:
+    status: 'yes'
+    note: one PDF per verification with data, status, AML data, face photo and document photos
+    source: 56
+    checked: '2026-12-17'
+  document_list:
+    status: 'yes'
+    note: table by country with document types and the sides captured; the quote is the Aruba row
+    source: 57
+    checked: '2026-12-17'
+  exit_terms:
+    status: 'yes'
+    note: deletion or return within 30 days, at the customer's choice (data processing agreement, Termination section). An Audit section exists but its scope was not settled
+    source: 58
+    checked: '2026-12-17'
+  kyc_offer:
+    status: 'yes'
+    note: fintech page names the EU AMLD and the US Bank Secrecy Act; no UK rule named
+    source: 59
+    checked: '2026-12-17'
+  kyc_delivery:
+    status: one_contract
+    note: screening runs inside the identity verification and is linked to the person verified. No supplier named on the pages read
+    source: 60
+    checked: '2026-12-17'
+  list_updates:
+    status: 'partial'
+    note: An update time is given for PEP records only; none for sanctions lists
+    source: 61
+    checked: '2026-12-17'
+  pep_tiers:
+    status: 'yes'
+    note: current, former and linked PEP categories; linked covers family and close contacts
+    source: 62
+    checked: '2026-12-17'
+  fuzzy_matching:
+    status: 'yes'
+    note: the client sets a match threshold; a threshold per request applies to one-off checks only, not to monitoring
+    source: 63
+    checked: '2026-12-17'
+  status_page:
+    status: 'yes'
+    note: public status page named in the docs; the page itself was not opened (fetch budget ran out)
+    source: 64
+    checked: '2026-12-17'
 integration:
   checked: '2026-12'
   docs_public:
@@ -893,6 +961,54 @@ sources:
 - title: iDenfy launches Transaction Monitoring software
   publisher: iDenfy
   url: https://idenfy.com/newsroom/idenfy-launches-transaction-monitoring-software/
+  accessed: '2026-12'
+- title: Webhooks
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/kyc/webhooks
+  accessed: '2026-12'
+- title: Setting up questionnaires kyc kyb
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/guides/dashboard/kyb/setting-up-questionnaires-kyc-kyb
+  accessed: '2026-12'
+- title: Notifications
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/guides/dashboard/settings/notifications
+  accessed: '2026-12'
+- title: Pdf generation
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/kyc/pdf-generation
+  accessed: '2026-12'
+- title: Supported documents
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/resources/supported-documents
+  accessed: '2026-12'
+- title: Service Agreement 1.1.2 signed
+  publisher: iDenfy
+  url: https://idenfy.com/wp-content/uploads/2025/12/Service-Agreement-1.1.2-signed.pdf
+  accessed: '2026-12'
+- title: Identity verification for fintech
+  publisher: iDenfy
+  url: https://idenfy.com/identity-verification-for-fintech/
+  accessed: '2026-12'
+- title: Aml from verification
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/guides/dashboard/aml/aml-from-verification
+  accessed: '2026-12'
+- title: Aml screening
+  publisher: iDenfy
+  url: https://idenfy.com/aml-screening/
+  accessed: '2026-12'
+- title: Aml key terms concepts
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/guides/dashboard/aml/aml-key-terms-concepts
+  accessed: '2026-12'
+- title: Aml check
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/guides/dashboard/aml/aml-check
+  accessed: '2026-12'
+- title: Sla uptime
+  publisher: iDenfy
+  url: https://documentation.idenfy.com/guides/compliance/sla-uptime
   accessed: '2026-12'
 entity:
   wikidata: null
@@ -1299,3 +1415,52 @@ category_scores:
       score: 3
       note: "ISO/IEC 27001 or SOC 2 Type 2 confirmed (+2)"
 # end KYB score
+# KYC score: generated by scripts/rescore-kyc.mjs, do not edit
+  kyc:
+    score: 4.0
+    unrounded: 4.025
+    grade: Great
+    methodology: kyc-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Risk decision"
+      weight: 25
+      score: 5
+      note: "sanctions lists named (+0.5), PEP levels or relatives (+0.5), adverse media (+0.5), match controls (+0.5), customer questions (+0.5), proof of address (+0.5), risk rules that route (+1)"
+      evidence: vendor
+    - criterion: "Good customers get through"
+      weight: 10
+      score: 3.5
+      note: "retry in the same session (+1.5), human review (+0.5), review hours published (+0.5)"
+      evidence: vendor
+    - criterion: "Fraud and repeat accounts"
+      weight: 20
+      score: 2.5
+      note: "IDV fraud defense 2 (liveness, no lab letter); repeat accounts 3 (1:N face search (+2))"
+      evidence: mixed
+    - criterion: "File and audit"
+      weight: 15
+      score: 4.5
+      note: "new check when the document expires (+0.5), re-check of the person (+0.5), case management (+0.5), audit trail (+1), export of the full file (+1)"
+      evidence: vendor
+    - criterion: "Market coverage"
+      weight: 10
+      score: 4.5
+      note: "documents listed by country (+1), UK data source (+1), US data source (+1), NFC chip reading (+0.5)"
+      evidence: vendor
+    - criterion: "Cost of a full KYC"
+      weight: 5
+      score: 2.5
+      note: "incomplete official price"
+      evidence: vendor
+    - criterion: "Launch and pilot"
+      weight: 5
+      score: 4.5
+      note: "sandbox or trial (+1.5), public API docs (+1), hosted or no-code flow (+1)"
+      evidence: vendor
+    - criterion: "Vendor assurance"
+      weight: 10
+      score: 4.5
+      note: "public identity scheme: ETSI TS 119 461 (+1.5), ISO 27001 or SOC 2 confirmed (+1), retention controls (+0.5), public exit terms (+0.5)"
+      evidence: independent
+# end KYC score

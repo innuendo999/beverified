@@ -180,7 +180,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("mrzLine", (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9<]+/g, "<").replace(/<{3,}/g, "<<").padEnd(88, "<").slice(0, 88));
   eleventyConfig.addFilter("slice3names", (entries) => (entries || []).slice(0, 3).map((e) => e.r?.name || "").join("<<"));
   eleventyConfig.addFilter("listedCount", listedCount);
-  eleventyConfig.addFilter("lowerFirst", (s) => String(s || "").replace(/^[A-Z](?=[a-z])/, (m) => m.toLowerCase()));
+  eleventyConfig.addFilter("lowerFirst", (s) => String(s || "").replace(/^[A-Z](?=[a-z]+(?![A-Za-z]|['’]s))/, (m) => m.toLowerCase())); // not "ComplyCube says" or "Spain's authority"
   eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
   // Travel Rule ranking reach check (src/_includes/v3/ranking-tr.njk): what each listed provider reaches, from entries[].tr.
   eleventyConfig.addFilter("trReachData", (entries) => (entries || []).filter((e) => e.q && e.tr)

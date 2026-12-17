@@ -363,6 +363,92 @@ capabilities:
     note: UN, EU, OFAC and OFSI named
     source: 19
     checked: '2026-12'
+  retry_flow:
+    status: 'yes'
+    note: 'GBG Go v2: a section can be retried in the same session, 2 to 5 attempts in total (default 3), then an Exhausted path'
+    source: 50
+    checked: '2026-12-17'
+  fallback_route:
+    status: 'yes'
+    note: 'GBG Go: if database checks are inconclusive, the journey can ask for another method such as document and biometrics. Described in a vendor glossary page, not in the docs pages read'
+    source: 51
+    checked: '2026-12-17'
+  cdd_questionnaire:
+    status: 'not_disclosed'
+    note: No configurable purpose-of-account or source-of-funds questions found. Data Information Capture takes fixed fields such as name, address and date of birth
+    checked: '2026-12-17'
+  refresh_expiry:
+    status: 'not_disclosed'
+    note: Nothing found on alerts or new requests when an ID document expires
+    checked: '2026-12-17'
+  refresh_risk:
+    status: 'partial'
+    note: Re-screening at set intervals and when risk changes
+    source: 52
+    checked: '2026-12-17'
+  evidence_export:
+    status: 'yes'
+    note: One PDF per journey session with modules, user data, documents, biometrics, checks and audit logs
+    source: 47
+    checked: '2026-12-17'
+  exit_terms:
+    status: 'yes'
+    note: 'Public DPA: data destroyed or returned within 30 days of the end, as the client chooses. Audit rights are referred to the main agreement, which is not on the page'
+    source: 53
+    checked: '2026-12-17'
+  kyc_offer:
+    status: 'yes'
+    note: Legal sector page for UK law firms names KYC and AML compliant onboarding
+    source: 54
+    checked: '2026-12-17'
+  kyc_delivery:
+    status: one_contract
+    note: Identity checks and PEPs and sanctions screening are modules of GBG Go and the results sit in one journey session. No supplier of the document or face check is named on the pages read
+    source: 52
+    checked: '2026-12-17'
+  list_updates:
+    status: 'partial'
+    note: Only "continuously updated" for PEP profiles; no update time given and nothing on sanctions lists
+    source: 55
+    checked: '2026-12-17'
+  pep_tiers:
+    status: 'yes'
+    note: PEP tiers with Tier 1 as the most senior, plus family members and known associates
+    source: 56
+    checked: '2026-12-17'
+  fuzzy_matching:
+    status: 'yes'
+    note: 'GBG Go v1: the client sets a matching threshold in the module settings. In v2, for US instances, GBG sets the match score for the client'
+    source: 57
+    checked: '2026-12-17'
+  source_of_funds:
+    status: 'not_disclosed'
+    note: No collection or check of source of funds found
+    checked: '2026-12-17'
+  face_search:
+    status: 'partial'
+    note: GBG says it detects the same person across several onboarding attempts; a face search against all past users is not described as a GBG Go module
+    source: 58
+    checked: '2026-12-17'
+  device_intelligence:
+    status: 'partial'
+    note: A legal notice describes a Device Intelligence Module on GBG Go, but the v2 module list does not include it, so availability is unclear
+    source: 59
+    checked: '2026-12-17'
+  doc_reuse:
+    status: 'not_disclosed'
+    note: No check for the same document on another account found
+    checked: '2026-12-17'
+  subprocessors:
+    status: 'yes'
+    note: Public lists by product. The GBG Go table names Amazon Web Services only; ID3global and IDscan have their own list
+    source: 60
+    checked: '2026-12-17'
+  retention_controls:
+    status: 'yes'
+    note: The client sets retention periods overall and by data type, up to 10 years; data is deleted after that
+    source: 48
+    checked: '2026-12-17'
 integration:
   checked: '2026-12'
   docs_public:
@@ -683,6 +769,50 @@ sources:
   publisher: GBG
   url: https://docs.go.gbgplc.com/docs/go-v2/platform/modules/others/consent-collection.md
   accessed: '2026-12'
+- title: Configure retries
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/guides/product-guides/configure-retries.md
+  accessed: '2026-12'
+- title: Identity verification platforms that can fast track low risk banking customers and escalat
+  publisher: GBG
+  url: https://www.gbg.com/en/glossary/identity-verification-platforms-that-can-fast-track-low-risk-banking-customers-and-escalate-suspicious-applications/
+  accessed: '2026-12'
+- title: Compliance
+  publisher: GBG
+  url: https://www.gbg.com/products/go/compliance/
+  accessed: '2026-12'
+- title: Data processing agreement
+  publisher: GBG
+  url: https://www.gbgplc.com/legal-and-regulatory/data-processing-agreement/
+  accessed: '2026-12'
+- title: Legal
+  publisher: GBG
+  url: https://www.gbg.com/en/role/legal/
+  accessed: '2026-12'
+- title: Peps sanction checks
+  publisher: GBG
+  url: https://www.gbg.com/en/identity-verification/peps-sanction-checks/
+  accessed: '2026-12'
+- title: Peps and sanctions
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/modules/compliance-screening/peps-and-sanctions.md
+  accessed: '2026-12'
+- title: Peps and sanctions
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v1/guides/product-guides/peps-and-sanctions
+  accessed: '2026-12'
+- title: Which biometric verification solutions are best for detecting fraudsters registering multi
+  publisher: GBG
+  url: https://www.gbg.com/en/glossary/which-biometric-verification-solutions-are-best-for-detecting-fraudsters-registering-multiple-accounts-with-the-same-identity/
+  accessed: '2026-12'
+- title: Device intelligence processing notice shared networks
+  publisher: GBG
+  url: https://www.gbgplc.com/legal-and-regulatory/products-services-privacy-policy/device-intelligence-processing-notice-shared-networks/
+  accessed: '2026-12'
+- title: Schedule 3 authorised processors sub processors
+  publisher: GBG
+  url: https://www.gbgplc.com/legal-and-regulatory/data-processing-agreement/schedule-3-authorised-processors-sub-processors/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -848,3 +978,52 @@ category_scores:
       score: 3.5
       note: "ISO/IEC 27001 or SOC 2 Type 2 confirmed (+2), data residency choice (+0.5)"
 # end KYB score
+# KYC score: generated by scripts/rescore-kyc.mjs, do not edit
+  kyc:
+    score: 3.4
+    unrounded: 3.375
+    grade: Good
+    methodology: kyc-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Risk decision"
+      weight: 25
+      score: 4
+      note: "sanctions lists named (+0.5), PEP levels or relatives (+0.5), adverse media (+0.5), match controls (+0.5), risk rules that route (+1)"
+      evidence: vendor
+    - criterion: "Good customers get through"
+      weight: 10
+      score: 4.5
+      note: "retry in the same session (+1.5), second route in the same flow (+1.5), human review (+0.5)"
+      evidence: vendor
+    - criterion: "Fraud and repeat accounts"
+      weight: 20
+      score: 1.5
+      note: "IDV fraud defense 2 (liveness, no lab letter); repeat accounts 1 (none found)"
+      evidence: mixed
+    - criterion: "File and audit"
+      weight: 15
+      score: 3
+      note: "re-check of the person (+0.5), case management (+0.5), export of the full file (+1)"
+      evidence: vendor
+    - criterion: "Market coverage"
+      weight: 10
+      score: 4
+      note: "UK data source (+1), US data source (+1), EU data source (+0.5), NFC chip reading (+0.5)"
+      evidence: vendor
+    - criterion: "Cost of a full KYC"
+      weight: 5
+      score: 2
+      note: "no published price"
+      evidence: vendor
+    - criterion: "Launch and pilot"
+      weight: 5
+      score: 3.5
+      note: "public API docs (+1), hosted or no-code flow (+1), web, iOS and Android SDKs (+0.5)"
+      evidence: vendor
+    - criterion: "Vendor assurance"
+      weight: 10
+      score: 5
+      note: "public identity scheme: UK DVS (+1.5), ISO 27001 or SOC 2 confirmed (+1), public sub-processor list (+0.5), retention controls (+0.5), public exit terms (+0.5)"
+      evidence: independent
+# end KYC score

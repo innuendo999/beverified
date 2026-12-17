@@ -314,6 +314,97 @@ capabilities:
     note: ComplyAdvantage runs the newer Watchlist Mesh screening
     source: 20
     checked: '2026-12-16'
+  retry_flow:
+    status: 'yes'
+    note: Retry task in Workflow Studio returns the person to the previous step; the client sets the limit
+    source: 44
+    checked: '2026-12-17'
+  fallback_route:
+    status: 'yes'
+    note: Country database check first, then document and biometrics in the same Studio workflow
+    source: 45
+    checked: '2026-12-17'
+  cdd_questionnaire:
+    status: 'not_disclosed'
+    note: No page on own questions for individuals in the docs index, search or workflow pages
+    checked: '2026-12-17'
+  refresh_expiry:
+    status: 'not_disclosed'
+    note: Expiry is checked at verification time only; no later notice found
+    checked: '2026-12-17'
+  refresh_risk:
+    status: 'not_disclosed'
+    note: No scheduled or risk-based repeat of identity checks found; only watchlist monitoring
+    checked: '2026-12-17'
+  evidence_export:
+    status: 'yes'
+    note: 'Evidence Folder: one ZIP per workflow run with a signed PDF summary and the captured media; must be enabled for the account'
+    source: 46
+    checked: '2026-12-17'
+  document_list:
+    status: 'yes'
+    note: Public table by country for Document Report Instant, about 131 countries. The larger catalogue behind the full document report is in a page filter that does not load for our reader
+    source: 47
+    checked: '2026-12-17'
+  exit_terms:
+    status: 'yes'
+    note: 'Entrust customer DPA: return or deletion on request after the agreement ends (6.14) and a yearly audit right with 60 days notice (6.12.1)'
+    source: 48
+    checked: '2026-12-17'
+  kyc_offer:
+    status: 'yes'
+    note: US guide offers market ready workflows for financial institutions, including CIP
+    source: 49
+    checked: '2026-12-17'
+  kyc_delivery:
+    status: one_contract
+    note: Document, biometric, data checks and watchlist screening sold by Entrust and available in one workflow
+    source: 50
+    checked: '2026-12-17'
+  list_coverage:
+    status: 'yes'
+    note: Public source list names OFAC SDN, the EU consolidated list and the Bank of England list (described as UN, EU and UK targets)
+    source: 51
+    checked: '2026-12-17'
+  pep_tiers:
+    status: 'partial'
+    note: Close associates covered in Watchlist Mesh; no PEP levels described and relatives not named
+    source: 52
+    checked: '2026-12-17'
+  fuzzy_matching:
+    status: 'partial'
+    note: Matching sensitivity can be set per account, but only through Entrust Support
+    source: 53
+    checked: '2026-12-17'
+  source_of_funds:
+    status: 'not_disclosed'
+    note: Not mentioned in the docs index, search or AML page
+    checked: '2026-12-17'
+  device_intelligence:
+    status: 'yes'
+    note: Device Intelligence report in Workflow Studio; some signals depend on the SDK used
+    source: 54
+    checked: '2026-12-17'
+  doc_reuse:
+    status: 'yes'
+    note: Repeat Attempts compares a document with earlier ones in the client database, to catch the same document with small changes
+    source: 55
+    checked: '2026-12-17'
+  case_management:
+    status: 'partial'
+    note: Workflows can end in a review state handled by the client; the same page recommends a separate case management system for managing applicant status
+    source: 44
+    checked: '2026-12-17'
+  db_verification:
+    status: 'partial'
+    note: US CIP sources named by type only; the Australian Document Verification Service is named (https://documentation.identity.entrust.com/guide/identity-enhanced-report.md). Guides for US driving licence data, Mexico INE and India tax ID exist but were not read
+    source: 49
+    checked: '2026-12-17'
+  retention_controls:
+    status: 'yes'
+    note: Client-set retention for fraud-related data; applicants can be deleted by API with a 20 day default delay
+    source: 56
+    checked: '2026-12-17'
 integration:
   checked: '2026-12'
   docs_public:
@@ -633,6 +724,58 @@ sources:
   publisher: "Kantara Initiative"
   url: https://kantarainitiative.org/trust-status-list/
   accessed: '2026-12'
+- title: Workflow studio product
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/getting-started/workflow-studio-product.md
+  accessed: '2026-12'
+- title: Identity enhanced report
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/identity-enhanced-report/
+  accessed: '2026-12'
+- title: Etsi certified idv
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/etsi-certified-idv.md
+  accessed: '2026-12'
+- title: Supported documents instant
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/supported-documents-instant.md
+  accessed: '2026-12'
+- title: Dpa entrust acting as processor
+  publisher: Onfido
+  url: https://www.entrust.com/sites/default/files/documentation/licensingandagreements/dpa---entrust-acting-as-processor.pdf
+  accessed: '2026-12'
+- title: Usa
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/usa.md
+  accessed: '2026-12'
+- title: Anti money laundering aml
+  publisher: Onfido
+  url: https://www.entrust.com/use-case/anti-money-laundering-aml
+  accessed: '2026-12'
+- title: Watchlists
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/watchlists.md
+  accessed: '2026-12'
+- title: Watchlist reports
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/watchlist-reports.md
+  accessed: '2026-12'
+- title: Watchlist screening configurations
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/watchlist-screening-configurations.md
+  accessed: '2026-12'
+- title: Device intelligence report
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/device-intelligence-report.md
+  accessed: '2026-12'
+- title: Repeat attempts
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/repeat-attempts.md
+  accessed: '2026-12'
+- title: Data deletion
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/data-deletion.md
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -813,3 +956,52 @@ category_scores:
       note: "Price on request"
       parts: {independent: 0, vendor: 0, base: 2}
 # end Liveness score
+# KYC score: generated by scripts/rescore-kyc.mjs, do not edit
+  kyc:
+    score: 3.4
+    unrounded: 3.400
+    grade: Good
+    methodology: kyc-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Risk decision"
+      weight: 25
+      score: 2.5
+      note: "sanctions lists named (+0.5), adverse media (+0.5), proof of address (+0.5)"
+      evidence: vendor
+    - criterion: "Good customers get through"
+      weight: 10
+      score: 4.5
+      note: "retry in the same session (+1.5), second route in the same flow (+1.5), human review (+0.5)"
+      evidence: vendor
+    - criterion: "Fraud and repeat accounts"
+      weight: 20
+      score: 4.5
+      note: "IDV fraud defense 4 (PAD Level 2 lab result); repeat accounts 5 (1:N face search (+2), device or IP linking (+1), repeat document detection (+1))"
+      evidence: mixed
+    - criterion: "File and audit"
+      weight: 15
+      score: 3
+      note: "audit trail (+1), export of the full file (+1)"
+      evidence: vendor
+    - criterion: "Market coverage"
+      weight: 10
+      score: 2.5
+      note: "documents listed by country (+1), NFC chip reading (+0.5)"
+      evidence: vendor
+    - criterion: "Cost of a full KYC"
+      weight: 5
+      score: 2
+      note: "no published price"
+      evidence: vendor
+    - criterion: "Launch and pilot"
+      weight: 5
+      score: 3.5
+      note: "public API docs (+1), hosted or no-code flow (+1), web, iOS and Android SDKs (+0.5)"
+      evidence: vendor
+    - criterion: "Vendor assurance"
+      weight: 10
+      score: 4.5
+      note: "public identity scheme: UK DVS, Kantara IAL2 (+1.5), ISO 27001 or SOC 2 stated (+0.5), public sub-processor list (+0.5), retention controls (+0.5), public exit terms (+0.5)"
+      evidence: independent
+# end KYC score
