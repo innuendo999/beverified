@@ -1,6 +1,6 @@
-# Price watch 2026-12-16
+# Price watch 2026-12-17
 
-33 of 39 pricing pages read.
+38 of 43 pricing pages read.
 
 ## Record figures not found on the page
 
@@ -26,13 +26,12 @@ Each line is a price in our record that the vendor page no longer shows. Open th
 - **Ondato** (ondato), "Biometric authentication": record says "€0.20 to €0.10 per check"; not on the page: €0.2, €0.1. https://ondato.com/identity-verification-pricing/
 - **Ondato** (ondato), "Age verification": record says "From €0.01"; not on the page: €0.01. https://ondato.com/identity-verification-pricing/
 - **Ondato** (ondato), "Lost and stolen document check": record says "€0.32 to €0.22 per check"; not on the page: €0.32, €0.22. https://ondato.com/identity-verification-pricing/
+- **Yoti** (yoti), "UK public sector price list": record says "From £1.80 per identity verification, with a £30 monthly minimum on the portal or £500 integrated (G-Cloud 15, January 2026)"; not on the page: £1.8, £30, £500. https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/702818/615462452489660-pricing-document-2026-01-28-0928.pdf
 
 ## Money figures that changed since the last run
 
-Figures added to or removed from a page since the previous read. Often a new plan or a price change; sometimes a banner or currency switch.
+None (or first run).
 
-- ComplyAdvantage: added $119, $197, $239, $281, $323, $353, $383, $164, $199, $234, $269, $294, $319, $179, $296, $359, $422, $485, $530, $575, $149, $246, $299, $351, $404, $441, $479; removed none. https://complyadvantage.com/starter-plan/
-- GBG: added none; removed £500000. https://www.loqate.com/en-gb/pricing/
 
 ## Pages we could not read
 
@@ -43,7 +42,6 @@ Check these by hand (browser) or ask the owner for a screenshot.
 - persona: fetch: HTTP 403; curl: curl: (22) The requested URL returned error: 403. https://withpersona.com/pricing
 - shufti-pro-cd6c10: no money figures in the page text (rendered by script?). https://backoffice.shuftipro.com/
 - sumsub-7da645: no money figures in the page text (rendered by script?). https://cockpit.sumsub.com/checkus/pricing
-- yoti: fetch: HTTP 404; curl: curl: (22) The requested URL returned error: 404. https://www.yoti.com/business/pricing/
 
 ## Calculator prices due for a re-check
 
