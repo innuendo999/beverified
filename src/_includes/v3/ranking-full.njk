@@ -38,7 +38,7 @@
   <section id="list" class="rg-list" aria-labelledby="list-h">
     <h2 id="list-h">{{ c.list_heading or "More " + noun }}</h2>
     <p class="rg-lede">{{ fullLines.lede }}</p>
-    <table{% if c.evidence != "kyb" %} class="rg-cols"{% endif %}>
+    <table{% if c.list_show %} id="list-table"{% endif %}{% if c.evidence != "kyb" %} class="rg-cols"{% endif %}>
       <caption class="visually-hidden">{{ c.breadcrumb_label }}: positions 4 to {{ entries.length }}, with {% if c.evidence == "kyb" %}the registries each one names{% else %}what each one covers{% endif %} and its {{ c.score_label or "score" }}.</caption>
       <thead><tr><th scope="col"><span class="visually-hidden">Rank</span></th><th scope="col">Provider</th><th scope="col">What it does</th>{% for x in entries[0].full.cols %}<th scope="col" class="rg-m">{{ x.label }}</th>{% endfor %}<th scope="col" class="rg-n">{% if c.evidence == "kyb" %}{{ c.score_label }}{% else %}Score{% endif %}</th><th scope="col"><span class="visually-hidden">Review</span></th></tr></thead>
       <tbody>
@@ -59,7 +59,24 @@
       {%- endif %}{% endfor %}
       </tbody>
     </table>
-    <p class="rg-note">{{ c.score_note }} <a href="{{ site.v3.methodologyHref }}{{ c.methodology_anchor or "" }}">{{ c.methodology_label or site.v3.methodologyVersion }} methodology</a>{% if c.evidence == "age" %} Certificates and lab letters are in the <a href="/kyc-certification-tracker/">KYC Certification Tracker</a>.{% endif %}</p>
+    {%- if c.list_show and entries.length > c.list_show %}
+    <p class="rg-more" hidden><button type="button" class="rg-btn" aria-controls="list-table" data-show="{{ c.list_show }}">Show more</button></p>
+    <script>
+    // Rows after the first few are hidden only here, so without JavaScript the whole list shows.
+    (function () {
+      var box = document.currentScript.previousElementSibling, btn = box.firstElementChild, n = +btn.dataset.show;
+      var rows = [].slice.call(document.querySelectorAll("#list-table tr[id^='rank-']")).filter(function (r) { return +r.id.slice(5) > n; });
+      function open(focus) { rows.forEach(function (r) { r.hidden = false; }); box.hidden = true; if (focus) rows[0].querySelector("a").focus(); }
+      function anchor() { if (rows.some(function (r) { return "#" + r.id === location.hash; })) { open(); document.querySelector(location.hash).scrollIntoView(); } }
+      rows.forEach(function (r) { r.hidden = true; });
+      box.hidden = false;
+      btn.addEventListener("click", function () { open(true); });
+      window.addEventListener("hashchange", anchor); window.addEventListener("beforeprint", function () { open(); });
+      anchor();
+    })();
+    </script>
+    {%- endif %}
+    <p class="rg-note">{% if c.score_note %}{{ c.score_note }} {% endif %}<a href="{{ site.v3.methodologyHref }}{{ c.methodology_anchor or "" }}">{{ c.methodology_label or site.v3.methodologyVersion }} methodology</a>{% if c.evidence == "age" %} Certificates and lab letters are in the <a href="/kyc-certification-tracker/">KYC Certification Tracker</a>.{% endif %}</p>
   </section>
 
   {%- if c.slug == "kyc" and costCalc %}
