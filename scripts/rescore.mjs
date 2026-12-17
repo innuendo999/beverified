@@ -176,7 +176,8 @@ export { fraudDefense, coverage, breadth, integration, pricing };
 const FN = { fraud_defense: fraudDefense, pricing, coverage, breadth, integration, trust, screening, workflow };
 
 // Kept on their v3.0 score until per-category methodologies exist (owner, 2026-11-05).
-export const HOLD = { quantexa: "entity resolution layer", verified: "Nordic eID and AML", verifymy: "age assurance", paravision: "face biometrics engine" };
+// Verified and VerifyMy left the list on 2026-12-17 (owner): AML 1.0 and Age Verification 1.0 exist and their data is complete.
+export const HOLD = { quantexa: "entity resolution layer", paravision: "face biometrics engine" };
 // Grade bands for v3.1 (owner asked to reset them, 2026-11-05).
 import { grade } from "../src/_lib/grade.js";
 export { grade };

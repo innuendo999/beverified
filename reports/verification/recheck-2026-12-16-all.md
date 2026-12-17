@@ -85,4 +85,5 @@ VerifyVASP, 21 Analytics, CryptoSwift, VerifyMy, AML Watcher, Verified. Site pag
 - CryptoSwift's network page lists BeVerified among its ecosystem partners. No effect on the score.
 - Not opened: docs.verified.eu (outage at its docs host on the day), CryptoSwift's compliance package (ZIP), VerifyVASP's SOC 2 report.
 - `rescore-travel-rule.mjs` ordered providers by the score before the incident deduction. It now uses the score after it. No published order changes.
-- Scores are a dry run and wait for the owner: Travel Rule CryptoSwift 3.8 to 3.9 and VerifyVASP 2.8 to 3.1, no change in order. On v3.1 the held v3.0 scores would be 2.9 for Verified (now 4.5) and 2.7 for VerifyMy (now 4.4).
+- Written on 17 Dec 2026 (owner): Verified 4.5 to 3.9 on the v3.1 AML rubric, with an AML score of 3.8 (#12 of 18); VerifyMy 4.4 to 3.1 on v3.1; CryptoSwift Travel Rule 3.8 to 3.9.
+- Still waiting: VerifyVASP Travel Rule 2.8 to 3.1, no change in order.

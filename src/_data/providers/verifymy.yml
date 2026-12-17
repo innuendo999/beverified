@@ -11,8 +11,8 @@ logo:
   background: '#5E35D6'
   wordmark: /assets/img/wordmarks/verifymy.png
 tagline: Age assurance specialist, including an email-based age-estimation method
-score: 4.4
-methodology: v3.0
+score: 3.1
+methodology: v3.1
 primary_category: age-verification
 legacy_rank_claim: 'ranked #8 in Identity Verification'
 categories:
@@ -88,6 +88,10 @@ facts:
   value: English, German, French, Italian, Portuguese (Brazil) and Spanish (Latin America)
   source: 16
   evidence: vendor
+- label: Countries
+  value: 195, per VerifyMy; mobile checks are a UK method and CPF checks a Brazilian one
+  source: 30
+  evidence: vendor
 pros:
 - Email-based age estimation, a method few age assurance vendors offer
 - Platform certified to ISO/IEC 27566-1 by the Age Check Certification Scheme, listed on its public register
@@ -153,8 +157,9 @@ capabilities:
     source: 6
   age_document:
     status: 'yes'
-    note: ID document and face match
-    source: 12
+    note: ID document with face match; 10,000+ document templates stated
+    source: 31
+    checked: '2026-12'
   age_facial_estimation:
     status: 'yes'
     note: facial age estimation
@@ -264,16 +269,20 @@ integration:
     note: developer documentation readable without login
     source: 15
   sdk_web:
-    status: not_disclosed
-    note: redirect and API, no web SDK named
+    status: 'partial'
+    note: PHP SDK for servers, no web component named
+    source: 32
+    checked: '2026-12'
   sdk_ios:
-    status: partial
-    note: WebView embedding guide, no native SDK named
-    source: 15
+    status: 'partial'
+    note: WebView guide, no native SDK
+    source: 32
+    checked: '2026-12'
   sdk_android:
-    status: partial
-    note: WebView embedding guide, no native SDK named
-    source: 15
+    status: 'partial'
+    note: WebView guide, no native SDK
+    source: 32
+    checked: '2026-12'
   sandbox:
     status: 'partial'
     note: separate sandbox; API keys come from an onboarding manager
@@ -284,16 +293,20 @@ integration:
     note: Shopify, WooCommerce and eBay apps
     source: 17
   support_hours:
-    status: not_disclosed
-    note: contact form and help guide, no hours
+    status: 'not_disclosed'
+    note: status page and onboarding manager named, no hours
+    source: 33
+    checked: '2026-12'
 coverage:
-  checked: '2026-11'
+  checked: '2026-12'
   countries:
-    value: null
-    note: global claimed, no country count
+    value: 195
+    note: countries it says it operates in; some methods work in one country only
+    source: 30
   document_types:
-    value: null
-    note: not stated
+    value: 10000
+    note: document templates, stated as 10,000+
+    source: 31
   non_doc:
     status: 'yes'
     note: email, mobile, credit bureau, credit card and CPF checks
@@ -326,7 +339,37 @@ user_ratings:
   checked: '2026-12'
   url: https://www.gartner.com/reviews/product/verifymy
 use_case_verdicts: []
-score_breakdown: []
+score_breakdown:
+- criterion: "Fraud defense"
+  weight: 25
+  score: 2
+  note: "liveness, no lab letter"
+  evidence: vendor
+- criterion: "Pricing and total cost"
+  weight: 20
+  score: 2
+  note: "no published price, quoted by sales"
+  evidence: vendor
+- criterion: "Coverage"
+  weight: 15
+  score: 5
+  note: "195 countries and territories, 10,000 document types, checks without a document"
+  evidence: vendor
+- criterion: "Platform breadth"
+  weight: 15
+  score: 5
+  note: "6 of 8 age modules: ID document, facial age estimation, email estimation, mobile operator, credit card, reusable age result"
+  evidence: vendor
+- criterion: "Integration and time to launch"
+  weight: 15
+  score: 3
+  note: "public API docs, no-code or hosted flow"
+  evidence: vendor
+- criterion: "Trust and track record"
+  weight: 10
+  score: 2
+  note: "operating since 2019"
+  evidence: vendor
 hands_on: null
 sources:
 - title: VerifyMy homepage
@@ -445,6 +488,22 @@ sources:
   publisher: Companies House
   url: https://find-and-update.company-information.service.gov.uk/company/12050874/filing-history
   accessed: '2026-12'
+- title: Highly effective age assurance
+  publisher: VerifyMy
+  url: https://verifymy.io/highly-effective/
+  accessed: '2026-12'
+- title: Identity document and face match
+  publisher: VerifyMy
+  url: https://verifymy.io/age-assurance/identity-document-face-match/
+  accessed: '2026-12'
+- title: Plugins and mobile
+  publisher: VerifyMy
+  url: https://verifymy.io/developer-documentation/plugins-and-mobile
+  accessed: '2026-12'
+- title: Troubleshooting
+  publisher: VerifyMy
+  url: https://verifymy.io/developer-documentation/age-verification-estimation/troubleshooting/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -455,9 +514,10 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- 'Scored on v3.1 from 2026-12-17 (owner): an age verification methodology exists since 10 Dec 2026 and all six criteria have data.'
 - 'Deep pass 2026-12-17: 22 product, privacy and developer pages read in the browser, with the ACCS register entry (active, valid to 20 May 2029) and Companies House (accounts to 31 December 2025 filed 28 September 2026; two director changes in September and November 2025).'
 - Several FAQ answers on the new method pages are empty or hold placeholder text (accuracy, storage, thresholds), so accuracy and a challenge-age buffer stay undisclosed.
-- Offices are back on the about page (17 Dec 2026). An older landing page still says 35 million users and 195 countries; the homepage figure of 45 million is used, the country figure is not.
+- Offices are back on the about page (17 Dec 2026). The country count (195) comes from a landing page that still shows the older 35 million users figure; it is the only count VerifyMy gives, so it is used and labelled vendor-stated. The homepage figure of 45 million users is used.
 - 'User ratings 2026-12-16: Gartner Peer Insights 4.6 from 12 ratings; Trustpilot has two one-star reviews on an unclaimed profile, not added.'
 - ISO/IEC 27001 is mentioned as 'compliant' on the privacy page without a certificate, so it is not listed.
 - KJM list read in full in the browser on 16 Dec 2026 (17 pages).
