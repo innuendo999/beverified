@@ -19,8 +19,10 @@
     <ol>
     {%- for e in entries %}{% if e.rank <= 3 %}
       <li id="rank-{{ e.rank }}">
+        {#- Strip: the award, else board_label ("Best for", not an award, no badge), else the place. Owner, 2026-12-17. -#}
+        <p class="rg-board__place">{% if e.r.award %}{{ e.r.award }}{% elif e.r.board_label %}{{ e.r.board_label }}{% elif e.rank == 1 %}{% if (e.score | score1) != (entries[1].score | score1) %}Highest {{ c.score_label or "score" }}{% else %}First place{% endif %}{% elif e.rank == 2 %}Second place{% else %}Third place{% endif %}</p>
         <div class="rg-board__head">{% if e.q.logo.wordmark %}<img{% if e.q.logo.wordmark_solid %} class="is-solid"{% endif %} src="{{ e.q.logo.wordmark }}" alt=""><h3 class="visually-hidden">{{ e.r.name }}</h3>{% else %}<h3>{{ e.r.name }}</h3>{% endif %}<span class="rg-board__score" role="img" aria-label="{{ c.score_label or 'Score' }} {{ e.score | score1 }} out of 5">{{ e.score | score1 }}</span></div>
-        <p class="rg-board__what">{% if e.r.award %}<b>{{ e.r.award }}</b>{% endif %}{{ e.r.board_line or e.r.tagline }}</p>
+        <p class="rg-board__what">{{ e.r.board_line or e.r.tagline }}</p>
         <dl>
           {%- for f in e.full.top %}{% if not (f.shared and fullLines.top3) %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endif %}
           {% endfor %}
