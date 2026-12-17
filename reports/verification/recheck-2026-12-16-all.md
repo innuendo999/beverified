@@ -87,3 +87,29 @@ VerifyVASP, 21 Analytics, CryptoSwift, VerifyMy, AML Watcher, Verified. Site pag
 - `rescore-travel-rule.mjs` ordered providers by the score before the incident deduction. It now uses the score after it. No published order changes.
 - Written on 17 Dec 2026 (owner): Verified 4.5 to 3.9 on the v3.1 AML rubric, with an AML score of 3.8 (#12 of 18); VerifyMy 4.4 to 3.1 on v3.1; CryptoSwift Travel Rule 3.8 to 3.9.
 - Still waiting: VerifyVASP Travel Rule 2.8 to 3.1, no change in order.
+
+## Deep pass, fourth group, 17 Dec 2026 (identity, KYB and bank AML)
+
+ADVANCE.AI, Fourthline, LexisNexis, Mitek, Middesk, Prove, iProov, Abrigo, IDMERIT. Product pages and open developer docs read in the browser. Data batch: `scripts/data/deep-2026-12-17-7.json`.
+
+- **Corrected:** Fourthline does describe injection detection, document tampering checks, human review by its own agents, re-verification and a self-service trial (our record said it did not). Its merger FAQ still spoke of a signed agreement; the deal closed on 3 November 2026. Two ADVANCE.AI cons repeated each other.
+- ADVANCE.AI checks merchants against Mastercard MATCH and two Visa lists, reviews websites and lets a verified profile be reused. Its pages disagree on ID templates (15,000+ and 5,000+).
+- Abrigo sells a separate payment fraud product (check, wire, ACH). It now has the fraud fields.
+- iProov: public sector data stays in the UK and EEA and the customer cannot choose the location.
+- Not opened: Prove developer docs (portal login behind a bot check). IDMERIT did not open in the browser and was read through a stored copy dated 16 December.
+- Not added: SOC 2 Type II for Fourthline, because the page that claims it still holds placeholder text.
+
+Dry run, nothing written:
+
+| Provider | Score | Now | Would be | Effect on ranking |
+|---|---|---|---|---|
+| Fourthline | Overall | 2.9 | 3.1 | |
+| Fourthline | E-KYC | 3.3 | 3.6 | enters the top 10 at #10, Veriff (3.4) drops out |
+| Fourthline | Identity verification | 2.6 | 3.0 | not in the top 10 |
+| Fourthline | Liveness | 2.0 | 2.1 | none |
+| ADVANCE.AI | Overall | 3.6 | 3.8 | |
+| ADVANCE.AI | KYB | 2.6 | 3.1 | would pass Trulioo for #10 (3.112 against 3.05) |
+| Abrigo | Overall | 2.6 | 2.9 | |
+| Abrigo | Fraud | none | 2.6 | below the ten listed |
+
+LexisNexis, Mitek, Middesk, Prove, iProov and IDMERIT do not change.

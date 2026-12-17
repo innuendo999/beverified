@@ -22,17 +22,17 @@ link:
   url: https://www.advance.ai
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
 verdict: 'Advance.AI is an identity verification provider for businesses onboarding customers in emerging markets, strongest in Southeast Asia, with KYC, KYB, AML and credit scoring from one vendor. Prices are not published, and the old pricing page is gone, so expect a demo first. It claims ID checks in 200+ countries, but its customers and offices are mostly in Asia.'
 what_is:
 - Advance.AI was founded in Singapore in August 2016 and is part of Singapore-headquartered Advance Intelligence Group, whose backers include SoftBank Vision Fund 2, Warburg Pincus, Northstar and EDBI. It launched in Singapore, China, Indonesia, India, Vietnam and the Philippines and later expanded into Mexico and Nigeria. Its AdvanGuard suite covers identity and document verification, face authentication with liveness detection and know-your-business checks, alongside AML, compliance and credit-scoring products for lenders.
 features:
-- Identity and document verification (AdvanGuard suite).
-- Face authentication with liveness detection.
-- Know Your Business (KYB) checks.
-- Configurable end-to-end eKYC workflows.
-- AML, compliance and risk management solutions.
+- Identity and document verification (AdvanGuard), with age checks, OCR in 50+ languages and tamper checks.
+- Face authentication with liveness detection and an injection attack test by BixeLab.
+- 'KYB: registry lookups, ownership traced through up to 10 layers, website review, and Mastercard MATCH and Visa merchant list checks.'
+- AML screening with five PEP levels, three match strictness settings, re-screening from every day to once a year, and a case log.
+- 'Reusable KYC: a verified profile can be shared with another business in its network when the user agrees.'
 - Credit scoring for lenders, such as its Facial Multi-loan Score.
 pricing:
   summary: Pricing is not published. Advance.AI quotes after a demo. Its old pricing page, which described usage-based, prepaid and license billing with a free sign-up, returned a not-found page on 16 December 2026.
@@ -125,13 +125,13 @@ facts:
   source: 1
   evidence: vendor
 pros:
-- Strong regional focus on APAC/Southeast Asian emerging markets
-- Combines identity verification with credit scoring in one vendor
-- Part of the broader Advance Intelligence Group ecosystem
+- Strong in Southeast Asia, with priority registry coverage in Indonesia, the Philippines, Vietnam, Thailand, Malaysia and Singapore
+- Independent tests for liveness (iBeta Level 2) and injection attacks (BixeLab, June 2026)
+- Open docs explain match thresholds, PEP levels and how deep ownership checks go
 cons:
-- The pricing page was removed, so even the billing models are no longer public
-- Smaller presence outside APAC/Southeast Asia
-- No published pricing
+- No published prices; the old pricing page is gone, and a test account has to be requested from sales
+- 'Its pages disagree on coverage: 15,000+ ID templates on the website, 5,000+ in the docs'
+- 'Smaller presence outside Asia: its offices and most named customers are in the region'
 alternatives:
 - slug: idmerit
   name: IDMERIT
@@ -159,13 +159,15 @@ user_reviews:
   - Companies operating primarily outside APAC should verify regional coverage before committing.
 faq:
 - q: How much does Advance.AI cost?
-  a: Advance.AI does not publish prices. Its pricing page offers usage-based, prepaid capacity and license-period billing, with rates on request and free sign-up to test.
+  a: Advance.AI does not publish prices, and its old pricing page is gone. Test accounts come from its sales team. Ongoing AML monitoring is sold as a 365-day subscription for each profile.
 - q: Where is Advance.AI based?
   a: Advance.AI was founded in Singapore in 2016 and is part of Singapore-headquartered Advance Intelligence Group.
 - q: What markets does Advance.AI focus on?
   a: Advance.AI focuses on Southeast Asia. It launched in Singapore, China, Indonesia, India, Vietnam and the Philippines and later expanded into Mexico and Nigeria.
 - q: Does Advance.AI offer credit-risk assessment?
   a: Yes. Advance.AI offers credit-scoring products for lenders, such as its Facial Multi-loan Score, alongside identity verification.
+- q: Can Advance.AI check merchants for payment companies?
+  a: Yes. Its company checks include a registry lookup, a manual review of the website, the Mastercard MATCH list and two Visa lists of high-risk merchants. Owners and directors can go through ID and AML checks in the same case.
 - q: What is the best alternative to Advance.AI?
   a: IDMERIT is the best alternative for broader multi-country coverage. Trulioo is the closest fit for global data-layer proofing.
 - q: Who are Advance.AI's main competitors?
@@ -211,8 +213,10 @@ capabilities:
     source: 20
     checked: '2026-11'
   reusable_id:
-    status: not_disclosed
-    note: nothing found on vendor pages
+    status: 'yes'
+    note: a verified profile can be shared with another business in its network through a share token and user consent
+    source: 36
+    checked: '2026-12'
   data_residency:
     status: not_disclosed
     note: nothing found on vendor pages
@@ -233,8 +237,10 @@ capabilities:
     note: company and individuals, PEP, sanctions, adverse media in KYB Applications
     source: 19
   kyb_monitoring:
-    status: not_disclosed
-    note: nothing found on vendor pages
+    status: 'yes'
+    note: 'product page: tracks changes in business status and risk signals; frequency not stated'
+    source: 25
+    checked: '2026-12'
   ongoing_monitoring:
     status: 'yes'
     note: active profiles monitored against updated watchlists
@@ -285,10 +291,10 @@ capabilities:
     note: no public status page found
     checked: '2026-11-30'
   audit_trail:
-    status: 'partial'
-    note: activity log of case decisions; export is not described
-    source: 28
-    checked: '2026-12-16'
+    status: 'yes'
+    note: activity log of every case action with comments and attachments
+    source: 35
+    checked: '2026-12'
   risk_scoring:
     status: 'add_on'
     note: scorecard with a risk level and score, an additional service
@@ -305,9 +311,10 @@ capabilities:
     source: 24
     checked: '2026-12'
   kyb_markets:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
-    checked: '2026-12-13'
+    status: 'partial'
+    note: 'live registry lookups listed by country: US, UK and 25 EU member states among 55 countries; registers not named'
+    source: 32
+    checked: '2026-12'
   kyb_tin_match:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
@@ -317,9 +324,10 @@ capabilities:
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
     checked: '2026-12-13'
   kyb_coverage_list:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
-    checked: '2026-12-13'
+    status: 'yes'
+    note: published lists of countries for live registry lookups and for cached data
+    source: 32
+    checked: '2026-12'
   kyb_ubo_layers:
     status: 'yes'
     note: ownership penetration and a company structure graph in the KYB application
@@ -348,9 +356,10 @@ capabilities:
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
     checked: '2026-12-13'
   kyb_ownership_monitoring:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
-    checked: '2026-12-13'
+    status: 'partial'
+    note: product page names changes in ownership; alert events not documented
+    source: 25
+    checked: '2026-12'
   kyb_webhooks:
     status: 'yes'
     note: application events sent by webhook
@@ -363,12 +372,49 @@ capabilities:
     checked: '2026-12-16'
   kyb_industry_class:
     status: 'not_disclosed'
-    note: not found on the vendor's KYB pages checked on 16 Dec 2026
-    checked: '2026-12-16'
+    note: business category checked during the website review; no industry code returned
+    checked: '2026-12'
   kyb_website_check:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages checked on 16 Dec 2026
-    checked: '2026-12-16'
+    status: 'yes'
+    note: manual review of the company website for prohibited content, business category and terms of service
+    source: 31
+    checked: '2026-12'
+  kyb_match_vmss:
+    status: 'yes'
+    note: Mastercard MATCH and the Visa VMAS and chargeback monitoring lists
+    source: 31
+    checked: '2026-12'
+  fuzzy_matching:
+    status: 'yes'
+    note: three match strictness levels with published score thresholds
+    source: 34
+    checked: '2026-12'
+  calibration_docs:
+    status: 'yes'
+    note: public guide to match thresholds, risk categories and PEP levels
+    source: 34
+    checked: '2026-12'
+  pep_tiers:
+    status: 'yes'
+    note: five PEP levels; relatives and close associates included
+    source: 34
+    checked: '2026-12'
+  secondary_identifiers:
+    status: 'yes'
+    note: gender and nationality mismatches are excluded; date of birth is shown to the reviewer, not used as a filter
+    source: 34
+    checked: '2026-12'
+  list_coverage:
+    status: 'partial'
+    lists: [ofac, eu, un]
+    note: OFAC, EU and UN named; the UK list is not
+    source: 34
+    checked: '2026-12'
+  alert_explanation:
+    status: 'partial'
+    note: side-by-side comparison of each field with a match score
+    source: 37
+    checked: '2026-12'
 certifications:
 - name: ISO/IEC 27001:2022
   program: iso27001
@@ -541,6 +587,38 @@ sources:
   publisher: "BSI"
   url: https://www.bsigroup.com/en-GB/products-and-services/assessment-and-certification/validation-and-verification/client-directory-certificate/PM%20794550/
   accessed: '2026-12'
+- title: Company verification level
+  publisher: ADVANCE.AI
+  url: https://advanguard-docs.advance.ai/docs/company-verification-level
+  accessed: '2026-12'
+- title: Supported regions for KYB
+  publisher: ADVANCE.AI
+  url: https://advanguard-docs.advance.ai/docs/supported-regions-state-type
+  accessed: '2026-12'
+- title: Business verification integration guide
+  publisher: ADVANCE.AI
+  url: https://advanguard-docs.advance.ai/docs/business-verification-integration-guide
+  accessed: '2026-12'
+- title: Configure AML screening
+  publisher: ADVANCE.AI
+  url: https://advanguard-docs.advance.ai/docs/configure-aml
+  accessed: '2026-12'
+- title: Activity log and access control
+  publisher: ADVANCE.AI
+  url: https://advanguard-docs.advance.ai/docs/activity-log-and-access-control
+  accessed: '2026-12'
+- title: About reusable KYC
+  publisher: ADVANCE.AI
+  url: https://advanguard-docs.advance.ai/docs/about-reusable-kyc
+  accessed: '2026-12'
+- title: Review alerts and matches
+  publisher: ADVANCE.AI
+  url: https://advanguard-docs.advance.ai/docs/review-alerts-and-matches
+  accessed: '2026-12'
+- title: ADVANCE.AI validated against injection attacks and deepfakes
+  publisher: ADVANCE.AI
+  url: https://advance.ai/blog/the-next-frontier-of-identity-fraud-advance-ai-validated-against-injection-attacks-and-deepfakes/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -551,12 +629,14 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- "Re-check 2026-12-16: /pricing returns a not-found page. Document pages state 200+ countries and 15,000+ ID templates (14,000 on the payment page). KYB page states 200+ jurisdictions and 570M+ company records. A June 2026 blog post claims validation against injection attacks but the part read names no lab, so it is not counted."
-- "Founding (Aug 2016, Singapore) is from the vendor about page only. No official ACRA record opened; a third-party registry mirror could not be tied to the ADVANCE.AI brand. Fintech News Singapore (May 2023) dates the parent group to 2016."
-- "Parent is still named Advance Intelligence Group on its own site (it shortens to \"Advance\"; no rebrand to \"ADVANCE Group\" found). Group site lists ADVANCE.AI, Atome Financial and Ginee. Investors in what_is match Bloomberg (May 2023: Warburg Pincus, Northstar; 2021 Series D led by SoftBank Vision Fund 2); EDBI is from the vendor page only."
-- "Credit scoring is not in the homepage product menu; the Facial Multi-loan Score page still loads but is undated and has no demo link. Confirm it is still sold, since a pro and the tagline rely on it."
-- "No user ratings: G2 lists Advance.AI only under AI Consulting Services with no rating; Capterra and Gartner Peer Insights pages did not load."
-- "2026-12-01: added capabilities liveness_mode (both, source 24) and liveness_offer (both, source 24) from the vendor's own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged."
+- 'Deep pass 2026-12-17: website, 45 pages of the AdvanGuard docs and the injection test article read in the browser. New: merchant list checks, website review, published country lists for KYB, AML match settings and PEP levels, reusable KYC, case activity log.'
+- 'Document templates differ: 15,000+ on the product page, 5,000+ in the docs (17 Dec 2026). The product page figure stays in coverage and the gap is a con. KYB company records: 570M+, 200+ jurisdictions on the product page; live registry lookups are listed for 55 countries.'
+- 'Re-check 2026-12-16: /pricing returns a not-found page. Document pages state 200+ countries and 15,000+ ID templates (14,000 on the payment page). KYB page states 200+ jurisdictions and 570M+ company records. A June 2026 blog post claims validation against injection attacks but the part read names no lab, so it is not counted.'
+- Founding (Aug 2016, Singapore) is from the vendor about page only. No official ACRA record opened; a third-party registry mirror could not be tied to the ADVANCE.AI brand. Fintech News Singapore (May 2023) dates the parent group to 2016.
+- 'Parent is still named Advance Intelligence Group on its own site (it shortens to "Advance"; no rebrand to "ADVANCE Group" found). Group site lists ADVANCE.AI, Atome Financial and Ginee. Investors in what_is match Bloomberg (May 2023: Warburg Pincus, Northstar; 2021 Series D led by SoftBank Vision Fund 2); EDBI is from the vendor page only.'
+- Credit scoring is not in the homepage product menu; the Facial Multi-loan Score page still loads but is undated and has no demo link. Confirm it is still sold, since a pro and the tagline rely on it.
+- 'No user ratings: G2 lists Advance.AI only under AI Consulting Services with no rating; Capterra and Gartner Peer Insights pages did not load.'
+- '2026-12-01: added capabilities liveness_mode (both, source 24) and liveness_offer (both, source 24) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
