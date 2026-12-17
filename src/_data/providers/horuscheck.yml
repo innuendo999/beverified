@@ -22,8 +22,8 @@ link:
   url: https://horuscheck.io
   type: null
   legacy_rel: null
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
 verdict: 'HorusCheck is a self-service KYC, KYB and AML platform with document checks, liveness, watchlist screening and a no-code flow builder. It sells pay as you go but publishes no prices. We could not confirm who runs it: the site names no company or address, so confirm the legal entity before you send it customer data.'
 what_is:
 - HorusCheck (Horus Checks, horuscheck.io) is a self-service compliance platform for KYC, KYB and AML checks, aimed at both regulated and non-regulated businesses such as banks, crypto exchanges, fintech, gaming, hospitality, insurtech, real estate and travel. It offers ID document verification with OCR and MRZ validation across 14,000+ document templates, one-shot and 3D liveness with face matching, AML watchlist and sanctions screening, KYB with registry and UBO checks, and a no-code verification flow builder. Its website, terms and privacy policy do not name a legal entity, address or founding year.
@@ -34,6 +34,7 @@ features:
 - KYB with data collection, registry verification and UBO checks.
 - No-code flow builder with routing by risk score, geography or document type.
 - Self-service console with pay-as-you-go pricing.
+- REST API, web and mobile SDKs and a white-label flow, per HorusCheck, with no public documentation.
 pricing:
   summary: Pricing is not published as figures; Horus Checks describes its model as pay as you go and quotes on request.
   plans:
@@ -195,26 +196,28 @@ capabilities:
     status: not_disclosed
     note: hosting region not named
   doc_forensics:
-    status: 'not_disclosed'
-    note: 'nothing found on 17 Nov 2026'
-    checked: '2026-11'
+    status: 'partial'
+    note: template, security feature and tamper checks appear only in a company blog post
+    source: 11
+    checked: '2026-12'
   manual_review:
-    status: 'not_disclosed'
-    note: 'nothing found on 17 Nov 2026'
-    hours: null
-    checked: '2026-11'
+    status: 'partial'
+    note: manual review where a case needs it, per HorusCheck; who reviews and how fast is not stated
+    source: 9
+    checked: '2026-12'
   proof_of_address:
     status: 'not_disclosed'
     note: 'nothing found on 17 Nov 2026'
     checked: '2026-11'
   reverification:
-    status: 'not_disclosed'
-    note: 'nothing found on 17 Nov 2026'
-    checked: '2026-11'
+    status: 'partial'
+    note: re-check of a claimant at claim stage, described only in a company blog post
+    source: 11
+    checked: '2026-12'
   liveness_mode:
-    status: 'not_disclosed'
-    note: one-shot and 3D liveness; no mode named
-    source: 1
+    status: passive
+    note: insurtech page names passive liveness; one-shot and 3D liveness elsewhere, no user action described
+    source: 10
     checked: '2026-12'
   liveness_offer:
     status: platform
@@ -238,13 +241,15 @@ capabilities:
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
     checked: '2026-12-13'
   kyb_ubo_layers:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
-    checked: '2026-12-13'
+    status: 'partial'
+    note: ownership structure analysis and UBO tracing claimed; depth and method not described
+    source: 9
+    checked: '2026-12'
   kyb_control_persons:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
-    checked: '2026-12-13'
+    status: 'yes'
+    note: legal representatives verified with owners and registries, per HorusCheck
+    source: 9
+    checked: '2026-12'
   kyb_bo_register:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
@@ -274,9 +279,10 @@ capabilities:
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
     checked: '2026-12-13'
   kyb_entity_screening:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages checked on 16 Dec 2026
-    checked: '2026-12-16'
+    status: 'yes'
+    note: businesses screened against sanctions lists, watchlists and PEP databases, per HorusCheck
+    source: 1
+    checked: '2026-12'
   kyb_industry_class:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages checked on 16 Dec 2026
@@ -290,23 +296,53 @@ capabilities:
     note: not found on the vendor's KYB pages checked on 16 Dec 2026
     checked: '2026-12-16'
   kyb_documents:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages checked on 16 Dec 2026
-    checked: '2026-12-16'
+    status: 'partial'
+    note: legal documents of companies verified; field extraction not described
+    source: 12
+    checked: '2026-12'
+  list_coverage:
+    status: 'yes'
+    lists: [ofac, eu, un]
+    note: OFAC, EU and UN lists named on the banks page; the UK list is not named
+    source: 9
+    checked: '2026-12'
+  age_document:
+    status: 'yes'
+    note: age checked against the ID document for gaming sites
+    source: 14
+    checked: '2026-12'
+  gambling_offer:
+    status: 'yes'
+    note: gaming and betting industry page
+    source: 14
+    checked: '2026-12'
+  geo_ip:
+    status: 'yes'
+    note: IP location checks and location blocking listed for gaming sites
+    source: 14
+    checked: '2026-12'
+  source_of_funds:
+    status: 'partial'
+    note: source of funds checks named for property deals, no detail
+    source: 15
+    checked: '2026-12'
 integration:
   checked: '2026-12'
   docs_public:
     status: not_disclosed
     note: no API docs linked from the site
   sdk_web:
-    status: not_disclosed
-    note: no SDKs listed
+    status: 'yes'
+    note: SDK for web claimed; no SDK documentation is public
+    source: 13
   sdk_ios:
-    status: not_disclosed
-    note: no SDKs listed
+    status: 'partial'
+    note: mobile SDK claimed; iOS not named and no documentation is public
+    source: 13
   sdk_android:
-    status: not_disclosed
-    note: no SDKs listed
+    status: 'partial'
+    note: mobile SDK claimed; Android not named and no documentation is public
+    source: 13
   sandbox:
     status: not_disclosed
     note: console sign-up, no trial or free checks stated
@@ -390,6 +426,34 @@ sources:
   publisher: Horus Checks
   url: https://horuscheck.io/solutions/cloud-aml-compliance
   accessed: '2026-12'
+- title: Banks
+  publisher: HorusCheck
+  url: https://horuscheck.io/industries/banks
+  accessed: '2026-12'
+- title: Insurtech
+  publisher: HorusCheck
+  url: https://horuscheck.io/industries/insurtech
+  accessed: '2026-12'
+- title: Top 7 KYC Tools for Insurance Companies
+  publisher: HorusCheck
+  url: https://horuscheck.io/news/best-kyc-tools-insurance-companies
+  accessed: '2026-12'
+- title: Healthcare
+  publisher: HorusCheck
+  url: https://horuscheck.io/industries/healthcare
+  accessed: '2026-12'
+- title: Compliance Solutions
+  publisher: HorusCheck
+  url: https://horuscheck.io/solutions
+  accessed: '2026-12'
+- title: 'Gaming and betting (FAQ: How does age verification work?)'
+  publisher: HorusCheck
+  url: https://horuscheck.io/industries/gaming-betting
+  accessed: '2026-12'
+- title: 'Real estate (FAQ: luxury transactions)'
+  publisher: HorusCheck
+  url: https://horuscheck.io/industries/real-estate
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -398,6 +462,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Deep pass 2026-12-17: all sitemap pages read. Docs are promised on one page, but none are linked. Claims found only in company blog posts are recorded as partial."
 - "Re-check 2026-12-16: home, solutions, news, contact, terms and privacy pages re-read. Still no legal entity, address, prices, certificates or API documentation."
 - 'Company identity not confirmed by any independent source (2026-10-22). Website, terms, privacy policy, contact page and console sign-in name only the brand "Horus Checks"; no legal entity, registration number, address, founders or founding year. Terms have no governing-law clause. UK Companies House has no company named "Horus Checks" (source 6). No Crunchbase, LinkedIn or press coverage found.'
 - 'Trustpilot business profile (claimed June 2025, 0 reviews) lists the country as Mauritius (source 5). This is company-supplied, gives no address and was not matched to a Mauritius company register entry, so HQ stays "Not publicly disclosed".'

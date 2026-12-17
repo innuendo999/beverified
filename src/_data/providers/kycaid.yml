@@ -25,9 +25,9 @@ link:
   rel: noopener   # editor agreement with KYCAID: followed link, no sponsored/nofollow
   label: false    # editor decision 22 Oct 2026: no "Sponsored link" label
   legacy_rel: nofollow sponsored
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
-verdict: 'KYCAID is an AML and KYC option for small and mid-market teams that want pay-per-check screening and verification with no monthly minimum. Database screening costs €0.10 a check and document verification €0.50. Its watchlist database is smaller than the leaders'', and ongoing monitoring is a €100 monthly add-on.'
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
+verdict: "KYCAID is an AML and KYC option for small and mid-market teams that want pay-per-check screening and verification with no monthly minimum. Database screening costs €0.10 a check and document verification €0.50. It does not score customer risk, and ongoing monitoring is a €100 monthly add-on."
 what_is:
 - KYCAID is a KYC/AML verification platform that lets businesses configure onboarding flows combining document checks, face verification with liveness, AML screening, address checks and company checks. Its team says it has worked in KYC since 2018; the UK company KYCAID Limited was incorporated in November 2018 with a registered office in London, and KYCAID's privacy policy names Compligate Ltd, a company registered in England, as the operating entity. KYCAID says it covers 240+ countries and territories and is used by 100+ companies, mainly fintechs, exchanges and platforms.
 features:
@@ -37,6 +37,8 @@ features:
 - Company check (KYB) covering corporate documents, business address, UBOs and authorised persons.
 - Dashboard for customising the verification flow, with multiple workspaces in one account.
 - API and hosted form integration, embeddable by iframe and on a custom domain; white labeling on the Enterprise plan.
+- Duplicate document, face and device checks, and a selfie re-check of returning users at €0.05.
+- Screening of companies by API, with a name score and a total score for each match.
 pricing:
   summary: KYCAID publishes per-check prices in euros, excluding VAT, with no subscription or monthly minimum on its usage-based plan. A document check costs €0.50, liveness with face match €0.25, database screening against PEP, sanctions and other watchlists €0.10, an adverse media check €0.10, address verification €0.25 and a company check €10. Ongoing monitoring is an add-on at €100 a month. Non-document checks against government databases cost €0.05 to €0.80 depending on the country. New accounts get €50 credit on registration, and Enterprise pricing is tailored from 10,000 verifications a month.
   plans:
@@ -68,77 +70,102 @@ pricing:
     value: €0.50 / check
     kind: official
     source: 1
-    verified: '2026-12'
+    verified: 2026-12
   - label: Liveness and face match
     value: €0.25 / check
     kind: official
     source: 1
-    verified: '2026-12'
+    verified: 2026-12
   - label: Database screening (PEP, sanctions, watchlists)
     value: €0.10 / check
     kind: official
     source: 1
-    verified: '2026-12'
+    verified: 2026-12
   - label: Adverse media check
     value: €0.10 / check
     kind: official
     source: 1
-    verified: '2026-12'
+    verified: 2026-12
   - label: Address verification
     value: €0.25 / check
     kind: official
     source: 1
-    verified: '2026-12'
+    verified: 2026-12
   - label: Live video verification
     value: €1.00 / check
     kind: official
     source: 1
-    verified: '2026-12'
+    verified: 2026-12
   - label: Company check (KYB)
     value: €10.00 / check
     kind: official
     source: 1
-    verified: '2026-11'
+    verified: 2026-12
   - label: Transaction monitoring
     value: €0.05 / transaction
     kind: official
     source: 1
-    verified: '2026-11'
+    verified: 2026-12
   - label: Crypto address verification
     value: €0.50 / check
     kind: official
     source: 1
-    verified: '2026-11'
+    verified: 2026-12
   - label: Ongoing monitoring (add-on)
     value: €100 / month
     kind: official
     source: 1
-    verified: '2026-12'
+    verified: 2026-12
   - label: Non-document checks in government databases
     value: €0.05 to €0.80 / check by country (e.g. €0.10 for Brazil CPF)
     kind: official
     source: 1
-    verified: '2026-11'
+    verified: 2026-12
   - label: Monthly minimum
     value: None on the usage-based plan; no subscription
     kind: official
     source: 1
-    verified: '2026-12'
+    verified: 2026-12
   - label: Credit on registration
     value: €50
     kind: official
     source: 1
-    verified: '2026-12'
+    verified: 2026-12
   - label: Enterprise
     value: Custom, from 10,000 verifications / mo
     kind: official
     source: 1
-    verified: '2026-11'
+    verified: 2026-12
   - label: VAT
     value: All prices exclude VAT
     kind: official
     source: 1
-    verified: '2026-11'
+    verified: 2026-12
+  - label: 1:N face search
+    value: €0.05 / check
+    kind: official
+    source: 1
+    verified: 2026-12
+  - label: Biometric authentication
+    value: €0.05 / check
+    kind: official
+    source: 1
+    verified: 2026-12
+  - label: Source of funds check
+    value: €0.50 / check
+    kind: official
+    source: 1
+    verified: 2026-12
+  - label: Crypto transaction check
+    value: €0.50 / check
+    kind: official
+    source: 1
+    verified: 2026-12
+  - label: Minimum top-up
+    value: €100
+    kind: official
+    source: 35
+    verified: 2026-12
   model:
     published: core
     minimum: false
@@ -166,11 +193,11 @@ facts:
   source: 5
   evidence: independent
 - label: Regions
-  value: "240+ countries and territories"
+  value: 240+ countries and territories
   source: 7
   evidence: vendor
 - label: Certifications
-  value: ISO 27001, PCI DSS (vendor-stated); SOC 2 in progress
+  value: ISO 27001 (vendor-stated); SOC 2 Type 2 and PCI DSS named in the privacy policy, no report published
   source: 3
   evidence: vendor
 pros:
@@ -178,7 +205,7 @@ pros:
 - Low published per-verification prices, with white labeling on the Enterprise plan
 - 24/7 chat support, with a stated 15-minute SLA for resolving issues
 cons:
-- Smaller watchlist database than category leaders
+- 'No customer risk scoring: KYCAID says it screens and verifies but does not score customer risk'
 - Ongoing monitoring is a €100 monthly add-on on top of per-check prices
 - Public docs cover the API, hosted form, iframe and mobile WebView; native mobile SDKs are provided on request
 alternatives:
@@ -199,7 +226,7 @@ alternatives:
   best_for: 4.6/5
 choose_instead:
 - slug: sumsub
-  text: you need deeper watchlist coverage and don't mind a monthly minimum on its published plans.
+  text: you need customer risk scoring in the same platform and don't mind a monthly minimum on its published plans.
 - slug: trulioo
   text: you run high volumes across many countries and are fine with pricing quoted on request.
 - slug: jumio
@@ -217,22 +244,22 @@ user_reviews:
   - Platforms verifying users for their own clients may want the white-label option on the Enterprise plan.
   - Larger enterprises may find watchlist depth a gap versus category leaders.
 faq:
-- q: How much does KYCAID cost?
-  a: KYCAID charges per check, with no monthly minimum on its usage-based plan. A document check costs €0.50, liveness with face match €0.25, PEP and sanctions screening €0.10 and a company check €10. Ongoing monitoring is a €100 monthly add-on, new accounts get €50 credit, and Enterprise pricing is tailored from 10,000 verifications a month.
-- q: Does KYCAID support AML watchlist screening?
-  a: Yes. KYCAID's database screening covers PEPs, sanctions, OFAC and other regulatory watchlists, and the pricing page lists it as a separate check at €0.10. Adverse media and ongoing monitoring are priced separately.
-- q: Is KYCAID good for startups?
-  a: Yes, its pay-as-you-go pricing and dashboard for customising verification flows make it accessible for startups that don't have dedicated compliance engineering resources.
-- q: Can KYCAID be white-labeled?
-  a: Yes. White labeling is part of KYCAID's Enterprise plan, which starts at 10,000 verifications a month. Its docs also cover hosting the verification form on a custom domain.
-- q: How does KYCAID compare to Sumsub?
-  a: Sumsub offers deeper built-in watchlist coverage, while KYCAID is generally more affordable for smaller-volume, budget-conscious teams.
-- q: What is the best alternative to KYCAID?
-  a: Sumsub is the strongest overall alternative if watchlist depth matters more than price. Trulioo is another option to compare for high-volume global checks.
-- q: How does KYCAID compare to Jumio?
-  a: Jumio has broader brand recognition and more mature fraud-detection models, but KYCAID's customisable flows and published per-verification pricing make it more flexible for smaller teams.
-- q: Who are KYCAID's main competitors?
-  a: KYCAID's main competitors are Sumsub, Trulioo, Jumio, and ComplyAdvantage. It differentiates mainly through customisable verification flows and published per-verification pricing.
+- q: "How much does KYCAID cost?"
+  a: "KYCAID charges per check, with no monthly minimum on its usage-based plan. A document check costs €0.50, liveness with face match €0.25, PEP and sanctions screening €0.10 and a company check €10. Ongoing monitoring is a €100 monthly add-on, new accounts get €50 credit, and Enterprise pricing is tailored from 10,000 verifications a month."
+- q: "Does KYCAID support AML watchlist screening?"
+  a: "Yes. KYCAID's database screening covers PEPs, the OFAC, EU, UK and UN sanctions lists and other watchlists, and the pricing page lists it as a separate check at €0.10. Adverse media and ongoing monitoring are priced separately."
+- q: "Is KYCAID good for startups?"
+  a: "Yes, its pay-as-you-go pricing and dashboard for customising verification flows make it accessible for startups that don't have dedicated compliance engineering resources."
+- q: "Can KYCAID be white-labeled?"
+  a: "Yes. White labeling is part of KYCAID's Enterprise plan, which starts at 10,000 verifications a month. Its docs also cover hosting the verification form on a custom domain."
+- q: "How does KYCAID compare to Sumsub?"
+  a: "Sumsub includes customer risk scoring and has monthly minimums on its published plans. KYCAID has no monthly minimum and prices each check separately, but it does not score customer risk."
+- q: "What is the best alternative to KYCAID?"
+  a: "Sumsub is the strongest overall alternative if you need customer risk scoring and case management in the same platform. Trulioo is another option to compare for high-volume global checks."
+- q: "How does KYCAID compare to Jumio?"
+  a: "Jumio has broader brand recognition and more mature fraud-detection models, but KYCAID's customisable flows and published per-verification pricing make it more flexible for smaller teams."
+- q: "Who are KYCAID's main competitors?"
+  a: "KYCAID's main competitors are Sumsub, Trulioo, Jumio, and ComplyAdvantage. It differentiates mainly through customisable verification flows and published per-verification pricing."
 segments: []
 capabilities:
   checked: '2026-10'
@@ -245,18 +272,19 @@ capabilities:
     note: Liveness and face match sold as a module (EUR 0.25 a check on the pricing page)
     source: 1
   injection_detection:
-    status: 'not_disclosed'
-    note: the liveness page explains injection attacks but says they need separate detection
+    status: 'partial'
+    note: one line claims each liveness check looks for injected streams; its own FAQ says injection needs separate detection
     source: 24
-    checked: '2026-12-16'
+    checked: '2026-12'
   sanctions_pep:
     status: 'yes'
     note: Database screening check, all plans
     source: 1
   adverse_media:
     status: 'yes'
-    note: Adverse Media Check, all plans
-    source: 1
+    note: named news sources such as BBC, CNN and Financial Times; relevance and sentiment score per article
+    source: 40
+    checked: '2026-12'
   transaction_monitoring:
     status: 'yes'
     note: per-transaction check, all plans
@@ -302,16 +330,18 @@ capabilities:
     status: not_disclosed
     note: nothing found on vendor pages
   kyb_registry:
-    status: 'yes'
-    note: registry data, coverage not stated
+    status: partial
+    note: official registries claimed in one line; only Brazil named, and the product page describes uploaded documents
     source: 7
   kyb_ubo:
     status: 'yes'
     note: UBO checks in company check
     source: 1
   kyb_entity_screening:
-    status: not_disclosed
-    note: no company AML screening found
+    status: 'yes'
+    note: companies screened against sanctions databases by API since November 2026; owners and representatives screened in the company check
+    source: 17
+    checked: '2026-12'
   kyb_monitoring:
     status: not_disclosed
     note: monitoring described for individuals only
@@ -336,33 +366,42 @@ capabilities:
     source: 1
     checked: '2026-11-23'
   pep_tiers:
-    status: not_disclosed
-    note: PEP databases, no tiers or RCA described
+    status: 'partial'
+    note: PEP status kept 20 years for national and intergovernmental posts, 5 years for others; no tiers or relatives data described
+    source: 33
+    checked: '2026-12'
   fuzzy_matching:
     status: 'yes'
     note: configurable name match threshold and field weights
     source: 17
   alert_explanation:
-    status: 'partial'
-    note: name and total match scores returned; derivation not explained
+    status: 'yes'
+    note: name score and total score returned; docs give the company score formula, and transaction results show each rule with value and limit
     source: 17
-    checked: '2026-11-23'
+    checked: '2026-12'
   audit_trail:
-    status: not_disclosed
-    note: not described
+    status: 'yes'
+    note: events log on each verification, consent records with date and version, PDF report per verification
+    source: 44
+    checked: '2026-12'
   risk_scoring:
-    status: 'not_disclosed'
-    note: no customer risk scoring described
-    checked: '2026-11-30'
+    status: 'no'
+    note: KYCAID says it does not score customer risk; flows can route a high-risk profile to extra steps
+    source: 36
+    checked: '2026-12'
   batch_screening:
     status: not_disclosed
     note: single person requests only in docs
   case_management:
-    status: not_disclosed
-    note: not described
+    status: 'partial'
+    note: reviewer can approve or decline with reasons and filter cases in the dashboard; no assignment or second approval described
+    source: 45
+    checked: '2026-12'
   data_residency:
-    status: not_disclosed
-    note: hosting region not stated
+    status: 'partial'
+    note: stored in the EU on Google Cloud, Belgium named; no choice of region described
+    source: 3
+    checked: '2026-12'
   doc_forensics:
     status: 'yes'
     note: 'forensic document analysis of holograms, fonts and edges'
@@ -370,19 +409,19 @@ capabilities:
     checked: '2026-11'
   manual_review:
     status: 'yes'
-    note: 'human verification experts review cases the automatic check cannot decide; no hours or turnaround published on kycaid.com'
-    source: 18
-    hours: null
-    checked: '2026-11'
+    note: KYCAID staff review undecided cases; 15 minute SLA stated for source of funds documents, 24 hour maximum for company checks
+    source: 54
+    checked: '2026-12'
   proof_of_address:
     status: 'yes'
     note: 'proof of address check with manual review when needed'
     source: 18
     checked: '2026-11'
   reverification:
-    status: 'not_disclosed'
-    note: 'no re-verification of returning users described'
-    checked: '2026-11'
+    status: 'yes'
+    note: returning user matched by selfie at login, recovery or a sensitive action; EUR 0.05 a check
+    source: 24
+    checked: '2026-12'
   kyb_website_check:
     status: not_disclosed
     note: "not found in public docs"
@@ -400,19 +439,21 @@ capabilities:
     note: "not found in public docs"
     checked: '2026-11'
   list_coverage:
-    status: 'partial'
-    lists: [ofac]
-    note: OFAC named; API docs say only global and local sanctions databases
-    source: 1
-    checked: '2026-11-23'
+    status: 'yes'
+    lists: [ofac, eu, uk, un]
+    note: OFAC, EU, UN and UK lists named by KYCAID
+    source: 38
+    checked: '2026-12'
   data_provenance:
-    status: 'not_disclosed'
-    note: provider not stated (sample API response shows an OpenSanctions database name)
-    checked: '2026-11-23'
+    status: 'yes'
+    note: API docs name OpenSanctions and OCCRP data next to direct list feeds; PEP page cites government websites
+    source: 39
+    checked: '2026-12'
   transliteration:
-    status: 'not_disclosed'
-    note: name input accepts Latin characters only; transliteration not described
-    checked: '2026-11-23'
+    status: 'yes'
+    note: matching covers alternative names and transliterations; records hold original script and Latin names
+    source: 38
+    checked: '2026-12'
   secondary_identifiers:
     status: 'yes'
     note: date of birth, residence country and gender, each with a weight
@@ -428,9 +469,10 @@ capabilities:
     source: 17
     checked: '2026-11-23'
   alert_reporting:
-    status: 'not_disclosed'
-    note: no alert reports described
-    checked: '2026-11-23'
+    status: 'partial'
+    note: monitoring report can be created and downloaded; contents not described
+    source: 46
+    checked: '2026-12'
   model_validation:
     status: 'not_disclosed'
     note: not described
@@ -441,17 +483,20 @@ capabilities:
     source: 11
     checked: '2026-11-23'
   eid:
-    status: 'not_disclosed'
-    note: no eID verification found
-    checked: '2026-11-30'
+    status: 'yes'
+    note: 'Ukraine: Diia app and bank BankID; India: DigiLocker'
+    source: 47
+    checked: '2026-12'
   qes:
-    status: 'not_disclosed'
-    note: no QES found
-    checked: '2026-11-30'
+    status: 'partial'
+    note: 'Ukraine only: PrivatBank SmartID or Diia.Signature, under Ukrainian law, not eIDAS'
+    source: 48
+    checked: '2026-12'
   subprocessors:
-    status: 'not_disclosed'
-    note: no public sub-processor list found
-    checked: '2026-11-30'
+    status: 'no'
+    note: register of sub-processors is shown only inside the customer dashboard
+    source: 37
+    checked: '2026-12'
   biometric_engine:
     status: 'not_disclosed'
     note: liveness letter held by its SDK supplier; supplier not named
@@ -488,16 +533,15 @@ capabilities:
     source: 25
     checked: '2026-12-10'
   travel_rule:
-    status: 'not_disclosed'
-    note: no Travel Rule route on crypto pages
-    source: 25
-    checked: '2026-12-10'
-    route: not_named
+    status: 'partial'
+    note: sold as a separate platform of a sister company; networks not named
+    source: 50
+    checked: '2026-12'
   wallet_risk_profile:
-    status: 'not_disclosed'
-    note: not stated
-    source: 25
-    checked: '2026-12-10'
+    status: 'yes'
+    note: risk score with shares by source, such as mixer, sanctions, scam and dark market
+    source: 39
+    checked: '2026-12'
   geo_ip:
     status: 'yes'
     note: IP address check returns location and threat data
@@ -510,19 +554,19 @@ capabilities:
     checked: '2026-12-10'
   location_mismatch:
     status: 'yes'
-    note: rule to block when IP country does not match the document's issuing country (KYCAID Hub, seen in a Google result; page later 404)
-    source: 27
-    checked: '2026-12-10'
+    note: decline reason when document country and IP address do not match
+    source: 49
+    checked: '2026-12'
   face_search:
     status: 'yes'
     note: Face Duplicate Matching across users
     source: 26
     checked: '2026-12-10'
   doc_reuse:
-    status: 'not_disclosed'
-    note: not found
-    source: 26
-    checked: '2026-12-10'
+    status: 'yes'
+    note: repeat document across applicants declined as a duplicate
+    source: 49
+    checked: '2026-12'
   source_of_funds:
     status: 'yes'
     note: Source of Funds check with bank statements and tax returns
@@ -534,10 +578,10 @@ capabilities:
     source: 21
     checked: '2026-12-10'
   trust_page:
-    status: 'not_disclosed'
-    note: no trust or security page found
-    source: 25
-    checked: '2026-12-10'
+    status: 'partial'
+    note: data protection policy describes security measures; no security or trust page with certificates
+    source: 51
+    checked: '2026-12'
   age_database:
     status: 'yes'
     note: government database check in Brazil, Mexico, Peru, India, Nigeria, South Africa, Kazakhstan, Ukraine, USA
@@ -559,10 +603,10 @@ capabilities:
     source: 29
     checked: '2026-12-10'
   age_signal_only:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
+    status: 'yes'
+    note: client can choose to receive only pass or fail
     source: 29
-    checked: '2026-12-10'
+    checked: '2026-12'
   age_image_retention:
     status: 'not_disclosed'
     note: not stated on the vendor's age pages
@@ -574,20 +618,20 @@ capabilities:
     source: 29
     checked: '2026-12-10'
   age_appeal:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
+    status: 'yes'
+    note: a user who does not pass is reviewed by a compliance manager
     source: 29
-    checked: '2026-12-10'
+    checked: '2026-12'
   age_double_blind:
     status: 'not_disclosed'
     note: not stated on the vendor's age pages
     source: 29
     checked: '2026-12-10'
   age_price:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 29
-    checked: '2026-12-10'
+    status: 'yes'
+    note: age estimation is listed inside the liveness check at EUR 0.25, no minimum
+    source: 1
+    checked: '2026-12'
   gambling_offer:
     status: 'yes'
     note: gambling and iGaming page
@@ -596,22 +640,25 @@ capabilities:
     url: https://kycaid.com/gambling-kyc/
   db_verification:
     status: 'yes'
-    note: 'non-doc countries: Brazil, India, Kazakhstan, Peru, Mexico, Nigeria'
-    source: 31
-    checked: '2026-12-10'
+    note: ID number or data match in Brazil, USA, Mexico, Peru, India, Nigeria, South Africa, Kazakhstan, Ukraine and Turkey
+    source: 53
+    checked: '2026-12'
     markets: [{market: BR, data_source: Receita Federal CPF}]
   device_intelligence:
-    status: 'no'
-    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'partial'
+    note: blocks a second applicant on a device used before; no wider device risk data described
+    source: 26
+    checked: '2026-12'
   digital_footprint:
-    status: 'no'
-    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'partial'
+    note: privacy policy describes phone and email risk scoring on client request; no product page or price
+    source: 3
+    checked: '2026-12'
   financial_risk:
     status: 'no'
-    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
-    checked: '2026-12-11'
+    note: KYCAID says it does not offer affordability or credit reference checks
+    source: 52
+    checked: '2026-12'
   self_exclusion:
     status: 'no'
     note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
@@ -637,13 +684,15 @@ capabilities:
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
     checked: '2026-12-11'
   kyb_ubo_layers:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'partial'
+    note: a blog post claims registry tracing through parent companies; the product page and API docs take owners as declared by the applicant
+    source: 43
+    checked: '2026-12'
   kyb_control_persons:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: authorised person identified by ID document and screened
+    source: 41
+    checked: '2026-12'
   kyb_bo_register:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
@@ -653,9 +702,10 @@ capabilities:
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
     checked: '2026-12-11'
   kyb_ubo_kyc:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: owner ID document checked and screened inside the company check; no face check described
+    source: 41
+    checked: '2026-12'
   kyb_ownership_sanctions:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
@@ -665,13 +715,15 @@ capabilities:
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
     checked: '2026-12-11'
   kyb_webhooks:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: verification completed callback also sent for company checks
+    source: 42
+    checked: '2026-12'
   kyb_applicant_flow:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: hosted form supports business applicants
+    source: 13
+    checked: '2026-12'
 integration:
   checked: '2026-12'
   docs_public:
@@ -692,21 +744,20 @@ integration:
     source: 20
   sandbox:
     status: 'yes'
-    note: welcome credit, no card; no separate sandbox
-    source: 1
+    note: test API key and test forms that open on a zero balance, sample documents; welcome credit for live checks
+    source: 55
   no_code:
     status: 'yes'
     note: hosted form by direct URL, flow set in dashboard
     source: 13
   support_hours:
-    status: partial
-    note: 24/7 priority support on Enterprise only
-    source: 1
+    status: 'yes'
+    note: 24/7 chat support for every customer and a 15 minute SLA, per KYCAID
+    source: 50
   webhooks:
-    status: 'partial'
-    note: verification status callbacks; monitoring alert callbacks not described
-    source: 23
-    checked: '2026-11-23'
+    status: 'yes'
+    note: callback when monitoring finds a person in a sanctions, PEP or wanted list, or an expired document
+    source: 39
   pam_connectors:
     status: 'no'
     note: gambling page says it integrates by REST API with any platform; no PAM connector named
@@ -729,12 +780,12 @@ coverage:
 track_record:
   ownership:
     status: changed_disclosed
-    note: operator's controlling person changed Nov 2025 per Companies House
+    note: operator's controlling person changed and three founding directors left the board in Nov 2025, per Companies House
     source: 14
 certifications:
 - name: ISO/IEC 27001
   program: iso27001
-  what: Information security; the privacy policy says compliance is continuously verified and does not say certified
+  what: Information security; KYCAID says it is certified, with no certificate, number or certification body published
   status: vendor_stated
   source: 3
 - name: SOC 2 Type 2
@@ -923,6 +974,90 @@ sources:
   publisher: KYCAID
   url: https://kycaid.com/blog/kycaid-november-2026-product-update/
   accessed: '2026-12'
+- title: "KYCAID vs Onfido"
+  publisher: "KYCAID"
+  url: https://kycaid.com/compare/kycaid-vs-onfido/
+  accessed: '2026-12'
+- title: "CDD, SDD and EDD: differences and review frequency"
+  publisher: "KYCAID"
+  url: https://kycaid.com/blog/cdd-sdd-edd-differences-requirements-and-review-frequency
+  accessed: '2026-12'
+- title: "Terms and conditions"
+  publisher: "KYCAID"
+  url: https://kycaid.com/terms-and-conditions/
+  accessed: '2026-12'
+- title: Sanctions Screening Is More Than an OFAC Check
+  publisher: KYCAID
+  url: https://kycaid.com/blog/sanctions-screening-lists-beyond-ofac
+  accessed: '2026-12'
+- title: KYCAID Documentation (v1), Databases
+  publisher: KYCAID
+  url: https://docs-v1.kycaid.com/
+  accessed: '2026-12'
+- title: Adverse Media Check
+  publisher: KYCAID
+  url: https://kycaid.com/adverse-media-check/
+  accessed: '2026-12'
+- title: Automated KYB Verification
+  publisher: KYCAID
+  url: https://kycaid.com/kyb/
+  accessed: '2026-12'
+- title: Verification completed
+  publisher: KYCAID
+  url: https://docs.kycaid.com/callbacks/verification-completed
+  accessed: '2026-12'
+- title: The UBO Challenge
+  publisher: KYCAID
+  url: https://kycaid.com/blog/the-ubo-challenge-automating-complex-kyc-requirements-for-corporates-and-institutional-clients
+  accessed: '2026-12'
+- title: 'KYCAID Product Update: September 2026'
+  publisher: KYCAID
+  url: https://kycaid.com/blog/kycaid-com-blog-product-update-september-2026
+  accessed: '2026-12'
+- title: Verifications
+  publisher: KYCAID
+  url: https://docs.kycaid.com/objects/verifications
+  accessed: '2026-12'
+- title: Reports, KYCAID Hub
+  publisher: KYCAID
+  url: https://kycaid.com/kycaid-hub/verification-results/reports/
+  accessed: '2026-12'
+- title: Ukraine (API docs)
+  publisher: KYCAID
+  url: https://docs.kycaid.com/non-doc/ukraine
+  accessed: '2026-12'
+- title: QES
+  publisher: KYCAID
+  url: https://docs.kycaid.com/risks-check/qes
+  accessed: '2026-12'
+- title: Decline reasons
+  publisher: KYCAID
+  url: https://docs.kycaid.com/decline-reasons
+  accessed: '2026-12'
+- title: KYCAID vs Sumsub
+  publisher: KYCAID
+  url: https://kycaid.com/compare/kycaid-vs-sumsub/
+  accessed: '2026-12'
+- title: Data Protection Policy
+  publisher: KYCAID
+  url: https://kycaid.com/data-protection-policy/
+  accessed: '2026-12'
+- title: How to Choose a KYC Provider for iGaming
+  publisher: KYCAID
+  url: https://kycaid.com/blog/how-to-choose-an-igaming-kyc-provider-rfp-checklist-and-20-questions/
+  accessed: '2026-12'
+- title: USA eIDV (API docs)
+  publisher: KYCAID
+  url: https://docs.kycaid.com/non-doc/usa
+  accessed: '2026-12'
+- title: Source of Funds and Wealth Verification
+  publisher: KYCAID
+  url: https://kycaid.com/source-of-funds-check/
+  accessed: '2026-12'
+- title: Test documents
+  publisher: KYCAID
+  url: https://docs.kycaid.com/guides/test-documents
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -933,6 +1068,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Deep pass 2026-12-17: the con on a smaller watchlist database had no source and was removed. Its gambling page claims an iBeta Level 2 liveness check, while its comparison page of 30 Nov 2026 says it publishes no third-party liveness certification, so no test is credited. A blog claim of registry tracing of owners contradicts the product page and a later post, so it is recorded as partial. The paid link does not affect any of these readings."
 - "Re-check 2026-12-16: homepage states 240+ countries and 14,000+ document types. Privacy policy unchanged since 17 Oct 2025, including the SOC 2 Type 2 wording. The screening page says monitoring is daily but names no lists and no list refresh time."
 - "Product updates: September to November 2026 added US state restrictions, an age estimation confidence setting, Mexican CLABE and RFC checks, retry of failed steps only, consent records, and manual review of suspected edited or AI-generated documents (source 34)."
 - 'HQ: operational HQ not confirmed. Only registered offices are on record: KYCAID Limited (no. 11670407, London, incorporated 9 Nov 2018, active) and Compligate Ltd (no. 15376538, London, incorporated 29 Dec 2023, active), which the privacy policy names as the operator (sources 4, 5, 3). Companies House lists only Ukrainian-resident individuals as persons with significant control of both; Compligate''s controlling person changed on 12 Nov 2025 to a single holder of 75% or more (source 14). Ownership by another company not found. Neither G2 nor the about page now gives an HQ.'
@@ -992,6 +1128,21 @@ liveness:
   priced_alone:
     status: 'yes'
     note: Liveness and face match priced as its own item
+    source: 1
+    checked: '2026-12'
+  retention:
+    status: 'yes'
+    note: client sets the period; biometric data deleted within 1 year (Texas), 3 years (Illinois) or 5 years at most (others)
+    source: 37
+    checked: '2026-12'
+  consent:
+    status: 'yes'
+    note: consent captured before the camera opens and stored with date and document version
+    source: 29
+    checked: '2026-12'
+  face_search:
+    status: 'yes'
+    note: 1:N face search priced at EUR 0.05 a check
     source: 1
     checked: '2026-12'
 category_scores:

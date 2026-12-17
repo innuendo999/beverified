@@ -21,8 +21,8 @@ link:
   url: https://amlranger.ai/
   type: null
   legacy_rel: null
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
 verdict: 'AMLRanger is an AI screening assistant from Ondato for small teams that run one-off sanctions, PEP and adverse-media checks and want a short report back. Plans start at €9.98 a month for 30 credits. It describes no case management or ongoing monitoring, so teams that need those should look at Ondato''s main AML software.'
 what_is:
 - AMLRanger is an AI-powered AML screening assistant launched by Ondato in October 2025. It has four assistants, called Rangers, for sanctions, PEP, adverse-media and digital-footprint checks. Each searches public sources and returns a report with a risk level. The sanctions page names OFAC, UN, EU and UK lists. It is sold as monthly plans with credits; Ondato's own blog also mentions free monthly credits, which the pricing page does not show. Ondato was founded in 2018, is headquartered in London and runs R&D in Vilnius, Lithuania.
@@ -34,7 +34,7 @@ features:
 - Reports with a risk level and the reason for the match, exportable as PDF.
 - API integration included in every plan; no public API documentation found.
 pricing:
-  summary: AMLRanger sells three monthly plans. Starter costs €9.98 for 30 credits, Pro costs €49.98 for 500 credits, and Enterprise starts at €250 with unlimited credits under a fair-use limit. The site does not say how many credits one check uses. The first subscription has a 14-day money-back guarantee.
+  summary: "AMLRanger sells three monthly plans. Starter costs €9.98 for 30 credits, Pro costs €49.98 for 500 credits, and Enterprise starts at €250 with unlimited screenings under a fair-use limit. One screening uses one credit, and unused credits do not roll over. The first subscription has a 14-day money-back guarantee."
   plans:
   - tier: Starter
     price: €9.98 per month
@@ -69,27 +69,27 @@ pricing:
     value: €9.98 per month, 30 credits
     kind: official
     source: 10
-    verified: '2026-12'
+    verified: 2026-12
   - label: Pro
     value: €49.98 per month, 500 credits
     kind: official
     source: 10
-    verified: '2026-12'
+    verified: 2026-12
   - label: Enterprise
     value: From €250 per month, unlimited credits (fair use)
     kind: official
     source: 10
-    verified: '2026-12'
+    verified: 2026-12
   - label: Credits per check
-    value: Not publicly disclosed
+    value: 1 credit per screening; unused credits do not roll over
     kind: official
-    source: 10
-    verified: '2026-12'
+    source: 11
+    verified: 2026-12
   - label: Money-back guarantee
     value: 14 days on the first subscription
     kind: official
     source: 10
-    verified: '2026-12'
+    verified: 2026-12
 facts:
 - label: From
   value: €9.98 per month
@@ -111,13 +111,17 @@ facts:
   value: London, UK (R&D in Vilnius)
   source: 4
   evidence: vendor
+- label: Contract party
+  value: UAB Ondato, Vilnius, Lithuania
+  source: 11
+  evidence: vendor
 pros:
 - Low published entry price, with a 14-day money-back guarantee
 - Covers sanctions, PEP and adverse media in one plan, and names OFAC, UN, EU and UK lists
 - Built by Ondato, an established KYC and AML vendor
 cons:
 - Built for individual checks, with no case management or ongoing monitoring described and no public API documentation
-- The site does not say how many credits a check uses, so the cost per check is unknown
+- Unused credits expire each month, and the terms give no uptime commitment
 - New product (launched October 2025) with little public track record
 alternatives:
 - slug: complyadvantage
@@ -143,20 +147,20 @@ user_reviews:
   by_profile:
   - Small compliance teams can use it for quick one-off sanctions, PEP and adverse-media checks.
   - Teams that need ongoing monitoring, case management or documented API screening should look at Ondato's main AML software or other platforms.
-  - Regulated firms should confirm data sources and audit trail before relying on it as their main screening tool.
+  - Regulated firms should note that the terms tell users not to base a compliance decision on the results alone.
 faq:
-- q: How much does AMLRanger cost?
-  a: AMLRanger costs €9.98 a month for 30 credits (Starter), €49.98 for 500 credits (Pro) and from €250 for unlimited credits under a fair-use limit (Enterprise). The site does not say how many credits one check uses.
-- q: Who makes AMLRanger?
-  a: AMLRanger is a product of Ondato, a KYC and AML vendor founded in 2018 and headquartered in London. It went live in October 2025.
-- q: Where is AMLRanger's company headquartered?
-  a: Ondato, which makes AMLRanger, lists its headquarters in London and its R&D centre in Vilnius, Lithuania.
-- q: What does AMLRanger screen for?
-  a: AMLRanger screens for sanctions, PEPs and adverse media, and has a fourth assistant that looks up a person's digital footprint. Each returns a report with a risk level.
-- q: What is the best alternative to AMLRanger?
-  a: ComplyAdvantage is the best-documented alternative with a verified enterprise track record. Napier AI is the closest fit for AI-native transaction monitoring.
-- q: Who are AMLRanger's competitors?
-  a: AMLRanger competes in the sanctions/PEP screening space alongside ComplyAdvantage, Napier AI, and SEON.
+- q: "How much does AMLRanger cost?"
+  a: "AMLRanger costs €9.98 a month for 30 credits (Starter), €49.98 for 500 credits (Pro) and from €250 for unlimited credits under a fair-use limit (Enterprise). One screening uses one credit, and unused credits do not roll over."
+- q: "Who makes AMLRanger?"
+  a: "AMLRanger is a product of Ondato, a KYC and AML vendor founded in 2018 and headquartered in London. It went live in October 2025."
+- q: "Where is AMLRanger's company headquartered?"
+  a: "Ondato, which makes AMLRanger, lists its headquarters in London and its R&D centre in Vilnius, Lithuania."
+- q: "What does AMLRanger screen for?"
+  a: "AMLRanger screens for sanctions, PEPs and adverse media, and has a fourth assistant that looks up a person's digital footprint. Each returns a report with a risk level."
+- q: "What is the best alternative to AMLRanger?"
+  a: "ComplyAdvantage is the best-documented alternative with a verified enterprise track record. Napier AI is the closest fit for AI-native transaction monitoring."
+- q: "Who are AMLRanger's competitors?"
+  a: "AMLRanger competes in the sanctions/PEP screening space alongside ComplyAdvantage, Napier AI, and SEON."
 segments: []
 capabilities:
   sanctions_pep:
@@ -180,9 +184,10 @@ capabilities:
     note: not announced for this product
     source: null
   deployment:
-    status: not_disclosed
-    note: not stated
-    source: null
+    status: cloud
+    note: runs online as a hosted service; no on-premises option described
+    source: 7
+    checked: '2026-12'
   published_pricing:
     status: 'yes'
     note: three monthly plans with credit allowances
@@ -198,9 +203,9 @@ capabilities:
     checked: '2026-12-16'
   pep_tiers:
     status: 'yes'
-    note: PEPs and their close connections
+    note: close associates and family members, per Ondato
     source: 9
-    checked: '2026-12-16'
+    checked: '2026-12'
   fuzzy_matching:
     status: 'not_disclosed'
     note: context-aware matching; no user settings described
@@ -212,24 +217,28 @@ capabilities:
     checked: '2026-12-16'
   audit_trail:
     status: 'partial'
-    note: every result logged; log contents not described
-    source: 9
-    checked: '2026-12-16'
+    note: results kept while the account is active and can be deleted by the user; no decision log described
+    source: 11
+    checked: '2026-12'
   risk_scoring:
-    status: not_disclosed
-    note: not described
+    status: 'partial'
+    note: a risk level per report; no customer risk score that updates over time
+    source: 7
+    checked: '2026-12'
   batch_screening:
     status: not_disclosed
     note: not described
   data_residency:
-    status: not_disclosed
-    note: not stated
+    status: 'partial'
+    note: data processed and kept in the EU; no region choice
+    source: 11
+    checked: '2026-12'
   list_coverage:
     status: 'yes'
     lists: [ofac, eu, uk, un]
     note: OFAC, UN, EU and UK lists named
     source: 8
-    checked: '2026-12-16'
+    checked: '2026-12'
 integration:
   checked: '2026-11'
   docs_public:
@@ -255,8 +264,9 @@ integration:
     note: web portal, no setup or API needed
     source: 7
   support_hours:
-    status: not_disclosed
-    note: no support channel or hours found
+    status: 'partial'
+    note: support by email, reply aimed at within one business day; no uptime commitment
+    source: 11
 track_record:
   ownership:
     status: stable
@@ -338,6 +348,10 @@ sources:
   publisher: Ondato (AML Ranger)
   url: https://amlranger.ai/pricing
   accessed: '2026-12'
+- title: "Terms"
+  publisher: "AMLRanger (UAB Ondato)"
+  url: https://amlranger.ai/terms
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -346,6 +360,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Deep pass 2026-12-17: terms read in full. Source 2 (amlnetwork.org) is suspended. Closing an account deletes its screening history."
 - 'Re-check 16 Dec 2026 in the browser. Correction: the record said AMLRanger was free. amlranger.ai shows three paid plans (Starter 9.98, Pro 49.98, Enterprise from 250 EUR a month). Earlier checks could not read the page because it renders by script, and relied on Ondato''s blog.'
 - 'Conflict left open: Ondato''s blog (source 6, still live) says "free monthly credits"; the pricing section shows no free plan. Sign-up not tried.'
 - 'Credits per check, billing terms and the legal entity on the terms page were not confirmed.'
