@@ -11,7 +11,7 @@ logo:
   background: '#9B6EF3'
   wordmark: /assets/img/wordmarks/fourthline.png
 tagline: Bank-grade KYC/AML built for regulated European institutions
-score: 2.9
+score: 3.1
 methodology: v3.1
 primary_category: identity-verification
 legacy_rank_claim: 'ranked #9 in Identity Verification'
@@ -22,18 +22,18 @@ link:
   url: https://www.fourthline.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
 verdict: 'Fourthline is an identity verification platform for regulated European financial firms such as Revolut, N26 and Bitpanda, combining identity checks, AML screening, monitoring and re-KYC. Pricing is quoted. Its merger with Veridas closed on 3 November 2026 and the platforms will be integrated in phases, so products and contracts may change.'
 what_is:
 - Fourthline is a KYC and AML compliance company founded in 2017 and headquartered in Amsterdam, with an office in Barcelona. It was co-founded by Krik Gunning and Chris van Straeten; Paul Stoddart became CEO in 2026. It provides a modular platform combining identity verification, AML screening and monitoring, re-KYC and fraud detection for banks, fintechs and insurers, and says it is locally compliant in 30+ jurisdictions and supports 3,500+ document types. Clients named in 2026 include Revolut, N26, Trade Republic, Qonto, Scalable Capital, Raisin, Rabobank and Bitpanda.
 features:
-- Modular platform covering identity verification, AML screening and monitoring, and fraud detection.
-- Biometric face match and liveness detection, with iBeta Level 1 and 2 testing stated by the vendor.
-- Automated re-KYC and remediation for existing customers.
-- Digital proof of address and qualified electronic signatures (QES).
-- Investigations, CDD reporting and a case review portal.
-- 'Modular deployment: pick individual modules by risk appetite.'
+- Document, selfie and liveness checks, reviewed by Fourthline agents or by your own team.
+- Injection attack and bot signals from the device, with a watermark added at capture since November 2026.
+- Duplicate account detection and, since October 2026, a face search against earlier fraud cases.
+- AML screening with daily monitoring, and investigation of hits by AI and Fourthline analysts.
+- Re-KYC, biometric authentication and remediation for existing clients.
+- Digital proof of address, bank account verification and qualified electronic signatures (QES).
 pricing:
   summary: Pricing is not published; Fourthline quotes on request. Its modular KYC/AML platform is licensed to regulated institutions based on volume and module selection.
   plans:
@@ -73,10 +73,10 @@ integration:
     note: Mobile SDK for Android
     source: 16
   sandbox:
-    status: 'partial'
-    note: free trial of AML screening, by sign-up; terms not stated
-    source: 28
-    checked: '2026-12-16'
+    status: 'yes'
+    note: self-service Hub account with a trial and test workflows
+    source: 33
+    checked: '2026-12'
   no_code:
     status: partial
     note: Web SDK flow by QR or SMS link
@@ -84,6 +84,11 @@ integration:
   support_hours:
     status: not_disclosed
     note: status page only, no hours
+  webhooks:
+    status: 'yes'
+    note: status webhooks for verification and AML cases
+    source: 36
+    checked: '2026-12'
 coverage:
   checked: '2026-11'
   countries:
@@ -121,12 +126,16 @@ facts:
   source: 2
   evidence: vendor
 - label: Ownership
-  value: Fourthline Group Holding B.V.; merged with Veridas 3 Nov 2026, backed by Finch Capital and Seaya Andromeda
+  value: Merged with Veridas, closed 3 Nov 2026; up to €65M in financing from Finch Capital, Seaya Andromeda and Ashgrove Capital
   source: 19
   evidence: vendor
 - label: Certifications
   value: ISO/IEC 27001:2022 (EY CertifyPoint), eIDAS QTSP (vendor-stated)
   source: 2
+  evidence: vendor
+- label: Hosting
+  value: AWS in Ireland; retention set in the contract, deletion on request
+  source: 17
   evidence: vendor
 pros:
 - Deep client base among regulated European fintechs and banks (Revolut, N26, Trade Republic, Qonto)
@@ -171,11 +180,13 @@ faq:
 - q: Who uses Fourthline?
   a: Fourthline serves European banks and fintechs. Clients named in July 2026 include Revolut, N26, Trade Republic, Qonto, Scalable Capital, Scalapay, Raisin, Rabobank and Bitpanda.
 - q: What is re-KYC?
-  a: Re-KYC is Fourthline's automated process for re-verifying and remediating existing customer files so they stay compliant without manual review.
+  a: Re-KYC means checking existing customers again so that their files stay current. Fourthline sells it with biometric, document and NFC authentication, and can also run remediation projects for old files.
 - q: Is Fourthline merging with another company?
-  a: Yes. On 16 July 2026 Fourthline and Spanish digital identity provider Veridas signed an agreement to merge, aiming at a combined platform for Europe, Latin America and the US. Veridas shareholders, including BBVA, will remain shareholders in the combined company, and the deal is partly funded by Finch Capital and Rabo Investments. Financial terms were not disclosed. The merger closed on 3 November 2026 with up to EUR 65 million in financing from Finch Capital, Seaya Andromeda and Ashgrove Capital. Paul Stoddart is CEO and Veridas's Eduardo Azanza is president; no new brand name has been announced.
+  a: The merger is complete. Fourthline and the Spanish digital identity provider Veridas agreed to merge on 16 July 2026 and closed the deal on 3 November 2026, with up to €65 million in financing from Finch Capital, Seaya Andromeda and Ashgrove Capital. Paul Stoddart is CEO and Eduardo Azanza of Veridas is president. Both brands still run their own websites.
 - q: Can Fourthline issue qualified electronic signatures?
   a: Yes. In August 2026 its subsidiary Fourthline Trust Services AB received qualified trust service provider status under eIDAS, supervised by the Swedish Post and Telecom Authority.
+- q: Who reviews the cases, Fourthline or the client?
+  a: You choose. In the operated model, Fourthline agents process and audit the cases. In the other model your own team works in the Case Review Portal, with guidance for 700+ types of ID document.
 - q: What is the best alternative to Fourthline?
   a: Sumsub is the best alternative for published pricing and broader global/crypto coverage. IDnow is the closest fit for BaFin-compliant video identification specifically in Germany.
 - q: Who are Fourthline's main competitors?
@@ -233,9 +244,10 @@ capabilities:
     note: selfie and random head movement liveness
     source: 20
   injection_detection:
-    status: not_disclosed
-    note: not described on Fourthline pages
-    checked: '2026-11'
+    status: 'yes'
+    note: device and interaction signals against video injection, replay and bots, plus a capture watermark checked on its servers (SDK 3.9.9, November 2026)
+    source: 30
+    checked: '2026-12'
   reusable_id:
     status: not_disclosed
     note: nothing found on vendor pages
@@ -257,28 +269,31 @@ capabilities:
     note: AWS in Ireland
     source: 17
   doc_forensics:
-    status: 'not_disclosed'
-    note: 'no document tampering checks found on fourthline.com'
-    checked: '2026-11'
+    status: 'yes'
+    note: hologram and microprint, tampering, counterfeit and paper copy checks, with a 10-second document video
+    source: 14
+    checked: '2026-12'
   manual_review:
-    status: 'not_disclosed'
-    note: 'no review by Fourthline staff described'
-    hours: null
-    checked: '2026-11'
+    status: 'yes'
+    note: choice of Fourthline agents or your own team; agents process and audit cases
+    source: 31
+    checked: '2026-12'
   proof_of_address:
     status: 'yes'
     note: 'digital proof of address using geolocation and device signals'
     source: 21
     checked: '2026-11'
   reverification:
-    status: 'not_disclosed'
-    note: 'no re-verification of returning users found'
-    checked: '2026-11'
+    status: 'yes'
+    note: biometric, document, NFC and location authentication of existing clients
+    source: 32
+    checked: '2026-12'
   eid:
     status: 'yes'
-    note: eID verification for Europe; EUDI Wallet integrations targeted for 2027
-    source: 22
-    checked: '2026-11-30'
+    note: German online ID function in the Mobile SDK; other schemes not listed
+    source: 39
+    checked: '2026-12'
+    schemes: [German eID]
     wallet: none
   qes:
     status: 'yes'
@@ -291,9 +306,10 @@ capabilities:
     note: no public sub-processor list found
     checked: '2026-11-30'
   biometric_engine:
-    status: 'not_disclosed'
-    note: iBeta results vendor-stated; engine not named
-    checked: '2026-11-30'
+    status: 'yes'
+    note: says it builds its own algorithms
+    source: 14
+    checked: '2026-12'
   status_page:
     status: 'yes'
     note: public status page with 90-day uptime per component, incl. QES and the Namirial QTSP
@@ -318,6 +334,26 @@ capabilities:
     status: platform
     note: Biometrics combined into the Identity Verification solution
     source: 20
+    checked: '2026-12'
+  face_search:
+    status: 'yes'
+    note: duplicate accounts, and since October 2026 a search against faces from earlier fraud cases
+    source: 35
+    checked: '2026-12'
+  fuzzy_matching:
+    status: 'yes'
+    note: configurable name matching, set up with its customer success manager
+    source: 13
+    checked: '2026-12'
+  transliteration:
+    status: 'yes'
+    note: transliterated names and aliases are matched
+    source: 13
+    checked: '2026-12'
+  retention_controls:
+    status: 'partial'
+    note: retention is set in the contract; deletion on request, not by API
+    source: 17
     checked: '2026-12'
 certifications:
 - name: ISO/IEC 27001:2022
@@ -368,8 +404,8 @@ score_breakdown:
   evidence: vendor
 - criterion: "Integration and time to launch"
   weight: 15
-  score: 3
-  note: "public API docs, web, iOS and Android SDKs"
+  score: 4
+  note: "public API docs, self-serve sandbox or trial, web, iOS and Android SDKs"
   evidence: vendor
 - criterion: "Trust and track record"
   weight: 10
@@ -504,6 +540,46 @@ sources:
   publisher: Fourthline
   url: https://www.fourthline.com/trust-at-fourthline
   accessed: '2026-12'
+- title: Behavioural trust signals
+  publisher: Fourthline
+  url: https://docs.fourthline.com/docs/behavioural-trust-signals
+  accessed: '2026-12'
+- title: Review and audit
+  publisher: Fourthline
+  url: https://docs.fourthline.com/docs/review-audit
+  accessed: '2026-12'
+- title: Authentication overview
+  publisher: Fourthline
+  url: https://docs.fourthline.com/docs/authentication-overview
+  accessed: '2026-12'
+- title: Fourthline Hub
+  publisher: Fourthline
+  url: https://docs.fourthline.com/docs/hub
+  accessed: '2026-12'
+- title: November 2026 release notes
+  publisher: Fourthline
+  url: https://docs.fourthline.com/changelog/november-release-notes
+  accessed: '2026-12'
+- title: October 2026 release notes
+  publisher: Fourthline
+  url: https://docs.fourthline.com/changelog/october-release-notes
+  accessed: '2026-12'
+- title: AML integration
+  publisher: Fourthline
+  url: https://docs.fourthline.com/docs/aml-integration
+  accessed: '2026-12'
+- title: Risk scores
+  publisher: Fourthline
+  url: https://docs.fourthline.com/docs/risk
+  accessed: '2026-12'
+- title: Documents
+  publisher: Fourthline
+  url: https://docs.fourthline.com/docs/documents
+  accessed: '2026-12'
+- title: German eID solution
+  publisher: Fourthline
+  url: https://docs.fourthline.com/docs/eid-overview
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -514,12 +590,15 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- "Re-check 2026-12-16: the merger page puts projected combined revenue above EUR 50 million for 2026 and coverage at 50+ countries. No new brand name. Riverty AML partnership extended on 10 December 2026. The AML page claims up to 95% and up to 85% automatic false positive rule-out on the same page; not used."
-- "KYB (re-checked 2026-10-25): the homepage navigation lists Identity Verification, Digital Proof of Address, Qualified Electronic Signature, Investigations & CDD Reporting, AML Screening & Monitoring, Re-KYC & Remediation, Anti-Financial Crime and Case Review Portal, with no KYB or business verification product; the docs describe clients as natural persons. kyb removed from categories and KYB from directory_categories on 2026-10-25. Only historical mention found: a 13 Jan 2021 Fourthline news item on 2020 growth (fourthline.com/news/fourthline-celebrates-record-growth-2020) says Bol.com verified 20,000+ resellers through \"Fourthline's KYC for Business solution\". Not used in copy; no current product page found."
-- "ISO/IEC 27001:2022 (EY CertifyPoint 2021-039), iBeta ISO 30107-3 Level 1/2 and ISAE 3000 remain vendor-stated. The certificate was not opened, and iBeta's confirmation-letter page could not be fetched (robots block), so no lab letter was seen."
-- "eIDAS QTSP status: Fourthline's 24 Aug 2026 release says Fourthline Trust Services AB is on the EU Trusted List under PTS supervision. The EU trusted list browser and the PTS list could not be read with our tools; status stays vendor_stated."
-- "No user ratings: the G2 page (source 11) and the Capterra listing (capterra.com/p/206795/Fourthline) show no rating or reviews; Gartner Peer Insights could not be fetched. Review themes are general statements, not counted themes."
-- "2026-12-01: added capabilities liveness_mode (active, source 20) and liveness_offer (platform, source 20) from the vendor's own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged."
+- 'Deep pass 2026-12-17: product pages, trust page, 20 docs pages and the September to November 2026 release notes read in the browser.'
+- The deepfake page says SOC 2 Type II certified, but that page and the trust page still hold placeholder text, and the docs name ISO/IEC 27001 and ISAE 3000 only. SOC 2 is not added.
+- The German eID works only in the Mobile SDK (NFC). AML screening does not name its sanctions lists.
+- 'Re-check 2026-12-16: the merger page puts projected combined revenue above EUR 50 million for 2026 and coverage at 50+ countries. No new brand name. Riverty AML partnership extended on 10 December 2026. The AML page claims up to 95% and up to 85% automatic false positive rule-out on the same page; not used.'
+- 'KYB (re-checked 2026-10-25): the homepage navigation lists Identity Verification, Digital Proof of Address, Qualified Electronic Signature, Investigations & CDD Reporting, AML Screening & Monitoring, Re-KYC & Remediation, Anti-Financial Crime and Case Review Portal, with no KYB or business verification product; the docs describe clients as natural persons. kyb removed from categories and KYB from directory_categories on 2026-10-25. Only historical mention found: a 13 Jan 2021 Fourthline news item on 2020 growth (fourthline.com/news/fourthline-celebrates-record-growth-2020) says Bol.com verified 20,000+ resellers through "Fourthline''s KYC for Business solution". Not used in copy; no current product page found.'
+- ISO/IEC 27001:2022 (EY CertifyPoint 2021-039), iBeta ISO 30107-3 Level 1/2 and ISAE 3000 remain vendor-stated. The certificate was not opened, and iBeta's confirmation-letter page could not be fetched (robots block), so no lab letter was seen.
+- 'eIDAS QTSP status: Fourthline''s 24 Aug 2026 release says Fourthline Trust Services AB is on the EU Trusted List under PTS supervision. The EU trusted list browser and the PTS list could not be read with our tools; status stays vendor_stated.'
+- 'No user ratings: the G2 page (source 11) and the Capterra listing (capterra.com/p/206795/Fourthline) show no rating or reviews; Gartner Peer Insights could not be fetched. Review themes are general statements, not counted themes.'
+- '2026-12-01: added capabilities liveness_mode (active, source 20) and liveness_offer (platform, source 20) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
@@ -531,15 +610,15 @@ directory_categories:
 category_scores:
 # eKYC score: generated by scripts/rescore-ekyc.mjs, do not edit
   e-kyc:
-    score: 3.3
-    grade: Good
+    score: 3.6
+    grade: Very Good
     methodology: ekyc-1.0
     scored: '2026-12-17'
     breakdown:
     - criterion: "Accepted routes"
       weight: 25
       score: 4
-      note: "eID (schemes not listed), NFC, QES"
+      note: "eID (1 schemes), NFC, QES"
       evidence: vendor
     - criterion: "Assurance and oversight"
       weight: 25
@@ -553,13 +632,13 @@ category_scores:
       evidence: vendor
     - criterion: "Fraud defense"
       weight: 15
-      score: 2
-      note: "liveness, no lab letter"
+      score: 2.5
+      note: "liveness, no lab letter, document fraud checks"
       evidence: vendor
     - criterion: "Integration and operations"
       weight: 10
-      score: 3
-      note: "public API docs, web, iOS and Android SDKs"
+      score: 4.5
+      note: "self-serve sandbox or trial, public API docs, web, iOS and Android SDKs"
       evidence: vendor
     - criterion: "Pricing transparency"
       weight: 5
@@ -569,8 +648,8 @@ category_scores:
 # end eKYC score
 # IDV score: generated by scripts/rescore-idv.mjs, do not edit
   identity-verification:
-    score: 2.6
-    grade: Fair
+    score: 3.0
+    grade: Good
     methodology: idv-1.0
     scored: '2026-12-17'
     breakdown:
@@ -581,8 +660,8 @@ category_scores:
       evidence: vendor
     - criterion: "Coverage"
       weight: 20
-      score: 4
-      note: "185 countries and territories, NFC, a route without a document"
+      score: 5
+      note: "185 countries and territories, NFC, document fraud checks, a route without a document"
       evidence: vendor
     - criterion: "Pricing and total cost"
       weight: 15
@@ -591,8 +670,8 @@ category_scores:
       evidence: vendor
     - criterion: "Integration and user flow"
       weight: 15
-      score: 3
-      note: "public API docs, web, iOS and Android SDKs"
+      score: 4
+      note: "public API docs, web, iOS and Android SDKs, self-serve sandbox or trial, human review offered, hours not published"
       evidence: vendor
     - criterion: "Compliance fit"
       weight: 15
@@ -601,19 +680,19 @@ category_scores:
       evidence: vendor
     - criterion: "Platform breadth"
       weight: 5
-      score: 3
-      note: "sanctions and PEP screening, proof of address"
+      score: 4
+      note: "sanctions and PEP screening, proof of address, re-verification"
       evidence: vendor
 # end IDV score
 # Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
   liveness-detection:
-    score: 2.0
+    score: 2.1
     grade: Fair
     methodology: liveness-1.1
     scored: '2026-12-17'
-    unrounded: 1.975
-    evidence_share: {independent: 0, vendor: 19, base: 81}
-    rank_range: [30, 32]
+    unrounded: 2.125
+    evidence_share: {independent: 0, vendor: 25, base: 75}
+    rank_range: [27, 28]
     breakdown:
     - criterion: "Presentation attack defence"
       weight: 25
@@ -627,9 +706,9 @@ category_scores:
       parts: {independent: 0, vendor: 0, base: 1.5}
     - criterion: "Genuine users"
       weight: 20
-      score: 2.5
-      note: "Web capture"
-      parts: {independent: 0, vendor: 0.5, base: 2}
+      score: 3
+      note: "Web capture, human review fallback"
+      parts: {independent: 0, vendor: 1, base: 2}
     - criterion: "Independent assurance"
       weight: 10
       score: 1.5
@@ -642,9 +721,9 @@ category_scores:
       parts: {independent: 0, vendor: 1.5, base: 1.5}
     - criterion: "Integration and reuse"
       weight: 5
-      score: 3.5
-      note: "Public API docs, web, iOS and Android SDKs, sandbox on request"
-      parts: {independent: 0, vendor: 2.5, base: 1}
+      score: 4.5
+      note: "Public API docs, web, iOS and Android SDKs, self-serve sandbox, re-verification"
+      parts: {independent: 0, vendor: 3.5, base: 1}
     - criterion: "Pricing transparency"
       weight: 5
       score: 2

@@ -24,19 +24,20 @@ categories:
 link:
   url: https://risk.lexisnexis.com
   type: none
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
 verdict: "LexisNexis Risk Solutions is an identity verification provider for large banks and gambling operators that want US and UK identity data, ThreatMetrix device intelligence and document checks under one enterprise contract. Prices are not published. Public API docs cover only its RiskNarrative platform, and a December 2024 breach exposed Social Security and driver's licence numbers of 364,333 people."
 what_is:
 - LexisNexis Risk Solutions is the data and analytics business of RELX, headquartered in Alpharetta, Georgia. It grew out of the Risk & Information Analytics Group inside LexisNexis and ChoicePoint, which it absorbed in 2009; RELX bought ThreatMetrix in 2018. Mike Walsh became chief executive on 1 July 2026, replacing Mark Kelsey. The company says it has more than 11,000 employees and serves customers in more than 190 countries and territories.
 - For identity checks it sells InstantID (US identity data), Instant Verify International, ThreatMetrix device and digital identity intelligence, Emailage email risk, BehavioSec behavioural biometrics, IDVerse document and selfie checks (bought in February 2025), Bridger and WorldCompliance sanctions screening, and the RiskNarrative orchestration platform.
 features:
-- 'InstantID checks US name, address, date of birth and SSN against credit bureau identity activity and government records, and runs watchlist checks.'
-- 'UK identity checks against the Electoral Register and other public sources; Instant Verify International covers 35+ countries with national databases, credit header files, electoral rolls and property records.'
-- 'IDVerse document authentication for 16,000+ document types, with face match, liveness and document liveness by video capture.'
-- 'ThreatMetrix and the Digital Identity Network recognise returning devices, flag location masking and link accounts against multi-accounting and bonus abuse.'
-- 'Emailage email risk and phone intelligence for digital footprint checks.'
+- InstantID checks US name, address, date of birth and SSN against credit bureau identity activity and government records, and runs watchlist checks.
+- UK identity checks against the Electoral Register and other public sources; Instant Verify International covers 35+ countries with national databases, credit header files, electoral rolls and property records.
+- IDVerse document authentication for 16,000+ document types, with up to 300 fraud checks, face match, liveness and a face re-check for returning users.
+- ThreatMetrix and the Digital Identity Network recognise returning devices, flag location masking and link accounts against multi-accounting and bonus abuse.
+- Emailage email risk and phone intelligence for digital footprint checks.
 - 'RiskNarrative: a no-code platform for onboarding, transaction monitoring, case management with an audit trail, and responsible gambling and affordability checks.'
+- Bridger Insight XG screens customers and payments against its own WorldCompliance data (8M+ profiles, 180 sanctions lists), in the cloud or on your own servers.
 pricing:
   summary: 'LexisNexis Risk Solutions does not publish prices. Its products are sold by quote, usually under enterprise contracts.'
   plans:
@@ -113,15 +114,17 @@ user_reviews:
   by_profile: []
 faq:
 - q: How much does LexisNexis Risk Solutions cost?
-  a: 'LexisNexis Risk Solutions does not publish prices. InstantID, ThreatMetrix, IDVerse and RiskNarrative are sold by quote, usually under enterprise contracts.'
+  a: LexisNexis Risk Solutions does not publish prices. InstantID, ThreatMetrix, IDVerse and RiskNarrative are sold by quote, usually under enterprise contracts.
 - q: What is LexisNexis InstantID?
-  a: 'InstantID is LexisNexis Risk Solutions'' US identity verification product. It checks a person''s name, address, date of birth and Social Security number against credit bureau identity activity, government records and other sources, and adds watchlist checks.'
+  a: InstantID is LexisNexis Risk Solutions' US identity verification product. It checks a person's name, address, date of birth and Social Security number against credit bureau identity activity, government records and other sources, and adds watchlist checks.
 - q: Does LexisNexis Risk Solutions do document and selfie checks?
-  a: 'Yes, through IDVerse, which it bought in February 2025. IDVerse checks 16,000+ document types and matches the face on the document to a selfie with liveness detection.'
+  a: Yes, through IDVerse, which it bought in February 2025. IDVerse checks 16,000+ document types and matches the face on the document to a selfie with liveness detection.
+- q: How often does LexisNexis update its sanctions data?
+  a: Up to four times a day, within 24 hours of a list being published, according to its WorldCompliance page. The page counts its sanctions lists but does not name every one.
 - q: Does LexisNexis Risk Solutions work for gambling operators?
-  a: 'Yes. Its gaming pages cover player onboarding, multi-account and bonus abuse detection with ThreatMetrix, affordability assessments and behaviour monitoring, and bet365 is a named ThreatMetrix customer. We found no documented connector to a national self-exclusion register.'
+  a: Yes. Its gaming pages cover player onboarding, multi-account and bonus abuse detection with ThreatMetrix, affordability assessments and behaviour monitoring, and bet365 is a named ThreatMetrix customer. We found no documented connector to a national self-exclusion register.
 - q: Has LexisNexis Risk Solutions had a data breach?
-  a: 'Yes. On 25 December 2024 an unauthorised party took data from a third-party platform LNRS used for software development (its GitHub account). LNRS learned of it on 1 April 2025 and notified 364,333 people in May 2025; the data included names, dates of birth, Social Security numbers and driver''s licence numbers. LNRS says its own networks and systems were not affected.'
+  a: Yes. On 25 December 2024 an unauthorised party took data from a third-party platform LNRS used for software development (its GitHub account). LNRS learned of it on 1 April 2025 and notified 364,333 people in May 2025; the data included names, dates of birth, Social Security numbers and driver's licence numbers. LNRS says its own networks and systems were not affected.
 segments: []
 capabilities:
   checked: '2026-12-11'
@@ -177,8 +180,10 @@ capabilities:
     note: risk-based onboarding and authentication with step-up
     source: 2
   reverification:
-    status: not_disclosed
-    note: not found
+    status: 'yes'
+    note: IDVerse Face Access re-checks returning users with a live selfie
+    source: 29
+    checked: '2026-12'
   data_residency:
     status: 'partial'
     note: customers can control the location for IDVerse, not for RiskNarrative or ThreatMetrix
@@ -189,9 +194,10 @@ capabilities:
     note: IDVerse document authentication
     source: 4
   manual_review:
-    status: not_disclosed
-    note: no review by LNRS staff described
-    hours: null
+    status: 'no'
+    note: IDVerse is described as fully automated, with a yes or no answer
+    source: 29
+    checked: '2026-12'
   kyb_registry:
     status: 'yes'
     note: InstantID Business verifies businesses
@@ -320,6 +326,57 @@ capabilities:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
     checked: '2026-12-13'
+  kyb_ubo:
+    status: 'yes'
+    note: RiskNarrative business onboarding covers ownership, control structure, directors and beneficial owners
+    source: 28
+    checked: '2026-12'
+  list_updates:
+    status: 'yes'
+    hours: 24
+    note: sanctions updates up to four times a day, within 24 hours of publication
+    source: 24
+    checked: '2026-12'
+  pep_tiers:
+    status: 'yes'
+    note: 3.4 million+ PEP profiles, with state-owned enterprises and country-specific PEP sets
+    source: 27
+    checked: '2026-12'
+  data_provenance:
+    status: 'yes'
+    note: own WorldCompliance data; Bridger also accepts another data supplier
+    source: 27
+    checked: '2026-12'
+  batch_screening:
+    status: 'yes'
+    note: customer portfolios uploaded by batch or API
+    source: 27
+    checked: '2026-12'
+  transfer_screening:
+    status: 'yes'
+    note: one engine for account and payment screening
+    source: 27
+    checked: '2026-12'
+  secondary_identifiers:
+    status: 'yes'
+    note: date and place of birth, national ID numbers and aliases in each profile
+    source: 24
+    checked: '2026-12'
+  alert_reporting:
+    status: 'partial'
+    note: regulator reports in one click; contents not described
+    source: 27
+    checked: '2026-12'
+  payee_verification:
+    status: 'add_on'
+    note: Safe Payment Verification checks who owns the receiving account
+    source: 31
+    checked: '2026-12'
+  fraud_consortium:
+    status: 'yes'
+    note: Digital Identity Network and regional Risk Intelligence Consortium groups
+    source: 34
+    checked: '2026-12'
 integration:
   checked: '2026-12-11'
   docs_public:
@@ -532,6 +589,38 @@ sources:
   publisher: Digital Marketplace
   url: https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/277590790145027
   accessed: '2026-12'
+- title: Bridger Insight XG
+  publisher: LexisNexis Risk Solutions
+  url: https://lexisnexisrisk.com/en/business-services/products/bridger-insight-xg
+  accessed: '2026-12'
+- title: RiskNarrative
+  publisher: LexisNexis Risk Solutions
+  url: https://lexisnexisrisk.com/en/business-services/products/risknarrative
+  accessed: '2026-12'
+- title: IDVerse
+  publisher: LexisNexis Risk Solutions
+  url: https://lexisnexisrisk.com/en/business-services/products/idverse
+  accessed: '2026-12'
+- title: Bankers Almanac Counterparty KYC
+  publisher: LexisNexis Risk Solutions
+  url: https://lexisnexisrisk.com/en/business-services/products/bankers-almanac-counterparty-kyc
+  accessed: '2026-12'
+- title: Safe Payment Verification
+  publisher: LexisNexis Risk Solutions
+  url: https://lexisnexisrisk.com/en/business-services/products/safe-payment-verification
+  accessed: '2026-12'
+- title: Compliance Lens
+  publisher: LexisNexis Risk Solutions
+  url: https://lexisnexisrisk.com/en/business-services/products/compliance-lens
+  accessed: '2026-12'
+- title: Digital Identity Network
+  publisher: LexisNexis Risk Solutions
+  url: https://lexisnexisrisk.com/en/business-services/products/digital-identity-network
+  accessed: '2026-12'
+- title: Risk Intelligence Consortium
+  publisher: LexisNexis Risk Solutions
+  url: https://lexisnexisrisk.com/en/business-services/products/risk-intelligence-consortium
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -540,14 +629,16 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- "IDVerse price list, 2026-12-16: a UK public sector price list is on the Digital Marketplace, but its footer says Confidential. No figures are used; ask the owner before linking it."
-- "A February 2026 breach claim concerns LexisNexis Legal & Professional, not Risk Solutions, and is not counted."
-- "Kantara trust status list read in the browser on 16 Dec 2026."
-- 'New review, written 2026-12-11 from public sources (owner''s Chrome and web search). Score computed by scripts/rescore.mjs (v3.1); owner to confirm before merge.'
-- 'Logo and wordmark from files the owner sent on 2026-12-11; logo tile cut from the symbol.'
+- 'Deep pass 2026-12-17: the global product site now lives on lexisnexisrisk.com; Bridger Insight XG, WorldCompliance, RiskNarrative, IDVerse, Compliance Lens and the KYC pages read there in the browser.'
+- 'Profile counts differ by page: Bridger says 8M+ profiles and 3.4M+ PEPs, Compliance Lens says five million and almost two million. The Bridger figures are used.'
+- 'IDVerse price list, 2026-12-16: a UK public sector price list is on the Digital Marketplace, but its footer says Confidential. No figures are used; ask the owner before linking it.'
+- A February 2026 breach claim concerns LexisNexis Legal & Professional, not Risk Solutions, and is not counted.
+- Kantara trust status list read in the browser on 16 Dec 2026.
+- New review, written 2026-12-11 from public sources (owner's Chrome and web search). Score computed by scripts/rescore.mjs (v3.1); owner to confirm before merge.
+- Logo and wordmark from files the owner sent on 2026-12-11; logo tile cut from the symbol.
 - 'PAD letter: iBeta''s table lists OCR Labs Level 2 (30 Jun 2020, Digital Identification Process v1.0) and Level 1 (3 Sep 2019). OCR Labs renamed itself IDVerse in May 2023 and LNRS bought it in Feb 2025. Counted as confirmed for LNRS because the letter names the company LNRS now owns (owner decision, 2026-12-11), although the letter is six years old and predates the current product. Without it Fraud defense drops from 4 to 2 and the v3.1 score to about 2.8.'
 - 'GB database route: the Electoral Register is named in the Business Services processing notice (source 15). US: credit bureau identity activity and government records in the InstantID brochure (source 3). Instant Verify International is powered by GBG ID3 per the German and Spanish product pages; per-country sources are in a guide for customers only.'
-- 'ISO 27001 comes from the G-Cloud listing (supplier-submitted; Alcumus ISOQAR, registered 2019, re-issued Jan 2024); certificate not opened. The trust centre (trust.lexisnexisrisk.com) needs a sales contact.'
+- ISO 27001 comes from the G-Cloud listing (supplier-submitted; Alcumus ISOQAR, registered 2019, re-issued Jan 2024); certificate not opened. The trust centre (trust.lexisnexisrisk.com) needs a sales contact.
 - 'Incident added to incidents.yml: December 2024 GitHub breach, primary source the Nebraska AG notice of 2 May 2025.'
 - 'FedRAMP Moderate added 2026-12-14 from the FedRAMP Marketplace entry FR2611036548 (opened 2026-12-14: LexisNexis Risk Enterprise Platform, Class C, Rev5 agency path, FedRAMP Certified since 7 Dec 2026, sponsor not listed) and the company release of 10 Dec 2026 (GSA sponsorship, identity assurance and fraud prevention among the services). Program other: no v3.1 score change. last_verified unchanged (not a full re-check).'
 - 'Coverage country count left empty: the company serves customers in 180+ countries, but no document-check country count is published.'
