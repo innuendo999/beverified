@@ -24,7 +24,7 @@
         <dl>
           {%- for f in e.full.top %}{% if not (f.shared and fullLines.top3) %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endif %}
           {% endfor %}
-          {%- if c.evidence != "kyb" %}<div><dt>Starting price</dt><dd>{{ e.full.price or "Not published" }}</dd></div>{% endif %}
+          {%- if c.evidence != "kyb" and c.evidence != "budget" %}<div><dt>Starting price</dt><dd>{{ e.full.price or "Not published" }}</dd></div>{% endif %}
           <div><dt>Weak point</dt><dd>{{ e.r.board_con or e.full.weak }}</dd></div>
         </dl>
         <p class="rg-board__go"><a class="rg-btn" href="/providers/{{ e.q.slug }}/">{{ e.r.name }} review</a> {{ visit(e.q, e.r.site_link) }}</p>
@@ -78,6 +78,9 @@
     <p class="rg-note">{% if c.score_note %}{{ c.score_note }} {% endif %}<a href="{{ site.v3.methodologyHref }}{{ c.methodology_anchor or "" }}">{{ c.methodology_label or site.v3.methodologyVersion }} methodology</a>{% if c.evidence == "age" %} Certificates and lab letters are in the <a href="/kyc-certification-tracker/">KYC Certification Tracker</a>.{% endif %}</p>
   </section>
 
+  {%- if budgetCalc and budgetCalc.length %}
+  {% include "v3/budget-calc.njk" %}
+  {%- endif %}
   {%- if c.slug == "kyc" and costCalc %}
   {% include "v3/cost-calc-mini.njk" %}
   {%- endif %}

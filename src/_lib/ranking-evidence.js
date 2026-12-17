@@ -13,6 +13,12 @@ export function padLevel(q) {
   return lv.length ? Math.max(...lv) : 0;
 }
 
+// The same, iBeta letters only (IDnow's confirmed PAD letter is from LSTI and has no iBeta level).
+export function ibetaLevel(q) {
+  return Math.max(0, ...certs(q).filter((c) => /iBeta/.test(c.name) && /30107/.test(c.name) && c.status === "confirmed")
+    .map((c) => Math.max(1, ...[...(c.name + " " + (c.what || "")).matchAll(/Level\s*(\d)/gi)].map((m) => +m[1]))));
+}
+
 // Trust frameworks confirmed on a public register, by name.
 export function frameworks(q) {
   return [...new Set(certs(q).filter((c) => c.status === "confirmed").map((c) => FRAMEWORKS.find(([, re]) => re.test(c.name))?.[0]).filter(Boolean))];
@@ -347,6 +353,26 @@ const FULL = {
       const c = q?.capabilities || {}, pad = livenessPad(q) || (padLevel(q) ? `iBeta PAD Level ${padLevel(q)}` : "");
       return { cols: [mark("Lab test", pad, "Letter opened", "No letter found"), mark("Staff review", on(c.manual_review), "Staff review offered", "Not found"), mark("KYB", on(c.kyb_registry), "Registry checks offered", c.kyb_registry?.status === "partial" ? "Partly described" : "Not found")],
         top: [{ label: "Lab test", value: pad || "No letter found" }] };
+    },
+  },
+  // Identity Verification (IDV 1.0): iBeta level from a letter we confirmed, a public identity scheme entry, chip reading.
+  idv: {
+    lede: "iBeta shows the highest liveness test level we confirmed in a lab letter, from 1 to 3. A dot means an identity scheme entry or certificate we confirmed, such as the UK DVS register, or chip reading from passports and ID cards. A dash means we have not found it.",
+    facts: (q) => {
+      const lv = ibetaLevel(q), fw = frameworks(q);
+      return { cols: [{ label: "iBeta", kind: "count", on: lv > 0, value: lv, aria: lv ? `Level ${lv}` : "None confirmed" }, mark("Scheme", fw.length, fw.join(", "), "None confirmed"), mark("NFC", on(q?.capabilities?.nfc), "Offered", "Not found")],
+        top: [{ label: "Lab test", value: livenessPad(q) || "No letter found" }, { label: "ID scheme", value: fw.join(", ") || "None confirmed" }] };
+    },
+  },
+  // Budget KYC: costs written by scripts/rescore-budget.mjs, never typed.
+  budget: {
+    lede: "Cost of one full check (ID document, liveness and face match) at 100 and 1,000 checks a month, with monthly minimums counted. AML is what one sanctions and PEP screen adds at 1,000 a month. Prices in euros are converted to US dollars.",
+    facts: (q) => {
+      const b = q?.category_scores?.["cheap-kyc"] || {}, usd = (x) => `$${Number(x).toFixed(2)}`;
+      const aml = b.cost_aml == null ? "Not published" : Number(b.cost_aml) === 0 ? "Included" : `${usd(b.cost_aml)} a check`;
+      const cell = (label, v, aria) => ({ label, kind: "count", on: v != null, value: v, aria });
+      return { cols: [cell("At 100", usd(b.cost_s), "a check at 100 a month"), cell("At 1,000", usd(b.cost_m), "a check at 1,000 a month"), cell("AML", b.cost_aml == null ? null : Number(b.cost_aml) === 0 ? "Incl." : usd(b.cost_aml), b.cost_aml == null ? "Price not published" : Number(b.cost_aml) === 0 ? "Included" : "a check")],
+        top: [{ label: "100 a month", value: `${usd(b.cost_s)} a check` }, { label: "1,000 a month", value: `${usd(b.cost_m)} a check` }, { label: "AML", value: aml }] };
     },
   },
   crypto: {

@@ -58,7 +58,7 @@ export default {
       // Full list: what the buyer checks first (columns and top 3 facts per category) and one weak point per row.
       const full = d.c.layout === "full" && q ? { ...fullFacts(d.c, q, d.amlBanksEvidence?.[q.slug]), weak: weakPoint(d.c, q, r, d.site.v3[d.c.rubric]) } : null;
       // Starting price on the row, only where the vendor publishes a figure. KYB says it in one sentence instead.
-      if (full && d.c.evidence !== "kyb") full.price = /\d/.test(price || "") ? price : null;
+      if (full && d.c.evidence !== "kyb" && d.c.evidence !== "budget") full.price = /\d/.test(price || "") ? price : null;
       // AML for Banks: "For banks" facts the vendor states (category file fit_line: aml-banks).
       const fit = d.c.fit_line === "aml-banks" && q ? amlBanksFit(q, d.amlBanksEvidence?.[q.slug]) : null;
       // Travel Rule layout (layout: tr): networks, deployment and criterion scores from the record.
