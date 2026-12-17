@@ -2,13 +2,13 @@
 
 Read live in the owner's Chrome: 23 pages of featurespace.com plus Visa's A2A Protect page and release, 35 pages of datavisor.com, 33 pages of oscilar.com, and the press releases listed in the records. The fraud data collected on 30 November was re-checked field by field.
 
-| Provider | Overall (Fraud 1.0 rule) | Fraud 1.0, dry run | Place |
+| Provider | Overall (Fraud 1.0 rule) | Fraud 1.0 | Place |
 |---|---|---|---|
 | DataVisor | 4.3 | 4.3 (raw 4.300) | #2 of 19, behind SEON (raw 4.325) |
 | Oscilar | 4.0 | 4.0 (raw 4.000) | #4 of 19 |
 | Featurespace | 3.4 | 3.4 (raw 3.400) | #12 of 19 |
 
-Not written yet: `category_scores.fraud-prevention`, `rankings.yml`, ranking copy and counts, methodology changelog. Waiting for the owner.
+Approved by the owner on 17 Dec 2026 and written: `category_scores.fraud-prevention`, `rankings.yml`, ranking copy and counts, methodology changelog.
 
 Points that decide places:
 
