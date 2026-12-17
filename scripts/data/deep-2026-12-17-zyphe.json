@@ -1,0 +1,107 @@
+{
+ "zyphe": {
+  "sources": [
+   {
+    "title": "Document verification",
+    "publisher": "Zyphe",
+    "url": "https://docs.zyphe.com/docs/how-it-works/document-verification",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Antifraud controls",
+    "publisher": "Zyphe",
+    "url": "https://docs.zyphe.com/docs/how-it-works/antifraud-controls",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Self-exclusion checks",
+    "publisher": "Zyphe",
+    "url": "https://docs.zyphe.com/docs/how-it-works/self-exclusion",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Privacy, consent and retention",
+    "publisher": "Zyphe",
+    "url": "https://docs.zyphe.com/docs/privacy-consent-and-retention",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Liveness",
+    "publisher": "Zyphe",
+    "url": "https://docs.zyphe.com/docs/how-it-works/liveness",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Manual review",
+    "publisher": "Zyphe",
+    "url": "https://docs.zyphe.com/docs/guides/manual-review",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Verification types",
+    "publisher": "Zyphe",
+    "url": "https://docs.zyphe.com/docs/verification-types",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "doc_forensics": {
+    "status": "yes",
+    "note": "tamper, screen and paper copy, voided document and fake layout checks, with reason codes",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "reverification": {
+    "status": "partial",
+    "note": "a check can expire after a set number of days and ask the person to verify again; no selfie re-check at login described",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "device_intelligence": {
+    "status": "yes",
+    "note": "VPN or proxy, blacklisted IP and device fingerprint signals",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "self_exclusion": {
+    "status": "yes",
+    "note": "GAMSTOP and Sweden's Spelpaus, checked at signup, first deposit and on triggers",
+    "source": "@3",
+    "checked": "2026-12",
+    "registers": [
+     "gamstop"
+    ]
+   },
+   "manual_review": {
+    "status": "no",
+    "note": "results are reviewed by the customer's own team",
+    "source": "@6",
+    "checked": "2026-12"
+   },
+   "eid": {
+    "status": "yes",
+    "note": "Italian SPID and CIE logins",
+    "source": "@7",
+    "checked": "2026-12",
+    "schemes": [
+     "SPID",
+     "CIE"
+    ]
+   }
+  },
+  "liveness": {
+   "consent": {
+    "status": "yes",
+    "note": "explicit consent for face data collected at the point of verification",
+    "source": "@4",
+    "checked": "2026-12"
+   },
+   "face_search": {
+    "status": "yes",
+    "note": "biometric uniqueness check, switched on by support",
+    "source": "@5",
+    "checked": "2026-12"
+   }
+  }
+ }
+}

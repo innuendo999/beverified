@@ -107,7 +107,7 @@ napier:
     framl: {value: not stated}
     filing_channel: {value: not stated}
 nice-actimize:
-  checked: '2026-11-24'
+  checked: '2026-12-17'
   bank_evidence: {value: TF Bank chose NICE Actimize AML SaaS (NICE press release, 21 Nov 2024), url: 'https://www.fintechfutures.com/press-releases/nice-actimize-aml-saas-solutions-chosen-by-tf-bank-to-elevate-its-financial-crime-program'}
   typologies: {value: count, note: hundreds of engineered models; typologies not listed, url: 'https://info.nice.com/rs/338-EJP-431/images/AML_SAM%20Brochure_v2_2022.pdf'}
   latency: {value: none, note: 200 ms is stated for payment screening, not for monitoring, url: 'https://www.niceactimize.com/Documents/aml_payments_screening_datasheet_2024.pdf'}
@@ -118,7 +118,7 @@ nice-actimize:
   alert_reason: {value: generic, note: explanations of AI insights in ActOne (record), url: 'https://www.niceactimize.com/anti-money-laundering/suspicious-activity-monitoring'}
   filing: {value: claimed, note: e-filing to the relevant FIU, pre-filled fields and drafted narrative; channel not named, url: 'https://www.niceactimize.com/anti-money-laundering/suspicious-transaction-activity-reporting'}
   four_eyes: {value: no, url: 'https://www.niceactimize.com/anti-money-laundering/suspicious-activity-monitoring'}
-  self_service_rules: {value: partial, note: clients can build their own machine-learning analytics; rule changes without the vendor not stated, url: 'https://www.niceactimize.com/anti-money-laundering/suspicious-activity-monitoring'}
+  self_service_rules: {value: yes, note: 'SAM clients can build their own rules and analytics, per the SAM brochure', url: 'https://www.niceactimize.com/Documents/SAM10_Brochure.pdf'}
   simulation: {value: yes, note: SAM simulation environment before models go live, url: 'https://www.niceactimize.com/anti-money-laundering/actimizewatch-for-aml'}
   model_docs: {value: partial, note: model governance included; no documentation pack named, url: 'https://www.niceactimize.com/Documents/Anomaly_Detection_Datasheet.pdf'}
   change_log: {value: no, url: 'https://www.niceactimize.com/anti-money-laundering/suspicious-activity-monitoring'}
@@ -241,3 +241,27 @@ abrigo:
     overlay: {value: not stated}
     framl: {value: yes, note: fraud, AML and sanctions share case management, url: 'https://www.abrigo.com/software/bsa-aml-and-fraud/fraud-detection/'}
     filing_channel: {value: FinCEN, url: 'https://www.abrigo.com/software/bsa-aml-and-fraud/bam/'}
+seon:
+  checked: '2026-12-16'
+  bank_evidence: {value: tbi bank case study (digital bank in South-East Europe), url: 'https://seon.io/resources/case-study/tbi-bank/'}
+  typologies: {value: named, note: 'structuring, smurfing, layering', url: 'https://seon.io/products/aml-transaction-monitoring/'}
+  latency: {value: stated, note: payments screened in milliseconds, url: 'https://docs.seon.io/knowledge-base/data-enrichment/payment-screening'}
+  channels: {value: [], note: none named for monitoring, url: 'https://seon.io/products/aml-transaction-monitoring/'}
+  entity_links: {value: yes, note: graph view of linked customers in investigations, url: 'https://docs.seon.io/whatsnew'}
+  segmentation: {value: partial, note: separate rule sets for customer types and products set by the client, url: 'https://docs.seon.io/getting-started/aml-customer-screening-integration-and-onboarding-guide'}
+  alert_priority: {value: yes, note: 'alerts routed by priority, risk or SLA', url: 'https://seon.io/products/aml-transaction-monitoring/'}
+  alert_reason: {value: factors, note: rules and signals behind each score shown, url: 'https://seon.io/industries/digital-banks/'}
+  filing: {value: named_channel, note: 'SAR, CTR and Form 8300 filed directly to FinCEN', url: 'https://docs.seon.io/case-management/overview'}
+  four_eyes: {value: no, note: second-user approval covers rules and lists, not case decisions, url: 'https://docs.seon.io/interface/four-eye-principle'}
+  self_service_rules: {value: yes, note: no-code rule builder, url: 'https://seon.io/products/aml-transaction-monitoring/'}
+  simulation: {value: yes, note: rules tested on past transactions or in shadow mode, url: 'https://seon.io/industries/digital-banks/'}
+  model_docs: {value: no, note: no documentation pack for examiners found, url: 'https://docs.seon.io/llms.txt'}
+  change_log: {value: with_approvals, note: proposals and approvals for rule and list changes are logged, url: 'https://docs.seon.io/interface/four-eye-principle'}
+  data_model: {value: published, note: public API reference, url: 'https://docs.seon.io/api-reference'}
+  ingestion: {value: both, note: real-time API and CSV batch upload, url: 'https://docs.seon.io/knowledge-base/data-enrichment/manual-lookup-and-batch-screening'}
+  fit:
+    deployment: {value: vendor-hosted cloud, url: 'https://trust.seon.io/faq'}
+    core_systems: {value: not stated}
+    overlay: {value: not stated}
+    framl: {value: yes, url: 'https://seon.io/products/aml-transaction-monitoring/'}
+    filing_channel: {value: FinCEN, url: 'https://docs.seon.io/case-management/overview'}

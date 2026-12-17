@@ -1,9 +1,30 @@
 aml/banks:
   title: Best AML Software for Banks in 2026
   providers:
+  - slug: seon
+    board_line: "Monitoring, payment screening and fraud signals"
+    name: SEON
+    award: null
+    card_con: 0
+    tagline: "Transaction monitoring, payment screening and fraud signals in one case tool, with rules your team can test first."
+    coverage: "Global"
+    size: null
+    pros:
+    - "Rules can be tested on past transactions or in shadow mode before they go live"
+    - "Files SARs, CTRs and Form 8300 directly to FinCEN from case management"
+    - "Screens both payment parties, their banks and wallets, and names all four core sanctions lists"
+    cons:
+    - "Names no core banking integration, and its bank evidence is one digital bank, tbi bank"
+    - "A second person approves rule and list changes, but no such step is described for case decisions"
+    - "Monitoring and screening need the quoted Premium plan, and it runs only as vendor-hosted cloud"
+    legacy_price_shown: "Quote only (Premium plan)"
+    legacy_rating_shown: null
+    segments: []
   - slug: complyadvantage
+    board_line: "Screening, with monitoring on the Enterprise plan"
     name: ComplyAdvantage
     award: Editor's Choice
+    card_con: 0
     tagline: Sanctions, PEP and adverse-media screening, plus real-time transaction monitoring on the Enterprise plan, for regulated institutions.
     coverage: Global
     size: null
@@ -19,8 +40,10 @@ aml/banks:
     legacy_rating_shown: 4.7
     segments: []
   - slug: unit21
+    board_line: "Fraud and AML with AI agents for investigations"
     name: Unit21
     award: Best for Real-Time Payment Rails
+    card_con: 0
     tagline: Fraud and AML platform with AI agents that handle investigations, beyond alerts.
     coverage: null
     size: null
@@ -35,60 +58,10 @@ aml/banks:
     legacy_price_shown: Not published
     legacy_rating_shown: null
     segments: []
-  - slug: abrigo
-    name: Abrigo
-    award: null
-    tagline: BAM+ AML software for US community banks and credit unions, with a scenario tuner and direct FinCEN filing.
-    coverage: United States
-    size: null
-    pros:
-    - Scenario Tuner tests parameter changes above and below the line before they go live
-    - SARs and CTRs are prepared in BAM+ and filed directly to FinCEN, and every action leaves an audit trail
-    - The optional AML Assistant scores alerts and shows the factors behind each score
-    cons:
-    - No published prices for BAM+ or its add-ons
-    - Three security incidents in about 14 months, the latest an October 2026 breach of its Sageworks lending platform
-    - Intelligent Scan counts its sanctions lists (200+) but does not name them or say how fast they are updated
-    legacy_price_shown: Custom pricing
-    legacy_rating_shown: null
-    segments: []
-  - slug: napier
-    name: Napier
-    award: Best for On-Premises Deployment
-    tagline: AI-native transaction monitoring and sanctions screening for financial institutions.
-    coverage: Global (offices in Europe, Middle East, APAC and US)
-    size: null
-    pros:
-    - Built-in sandbox lets teams test monitoring rules before deploying them live
-    - Trusted by 150+ institutions, per Napier, including Banco do Brasil and Australia Post
-    - AI fuzzy name matching in more than 20 languages, including simplified Chinese and Arabic, helps cut false positives
-    cons:
-    - Does not perform identity verification, so it needs a separate IDV vendor alongside it
-    - No published pricing
-    - Enterprise-only focus, less suited to early-stage fintechs
-    legacy_price_shown: Custom pricing
-    legacy_rating_shown: null
-    segments: []
-  - slug: hawkai
-    name: Hawk AI
-    award: Best AI Overlay for Existing Monitoring
-    tagline: Explainable-AI AML transaction monitoring, screening and fraud detection for banks and fintechs.
-    coverage: null
-    size: null
-    pros:
-    - Explainable AI built for regulator-facing audit transparency
-    - AML monitoring, screening and fraud detection on one platform with a unified case manager
-    - AML AI Overlay adds AI detection on top of an existing monitoring system, with direct integrations to CSI, FIS, Fiserv and Jack Henry cores
-    cons:
-    - Enterprise/mid-market focus, not built for very small teams
-    - No published pricing
-    - Transaction-monitoring/AML focus, not document-first identity verification
-    legacy_price_shown: Custom pricing
-    legacy_rating_shown: null
-    segments: []
   - slug: nice-actimize
     name: NICE Actimize
     award: Best End-to-End Financial-Crime Suite
+    card_con: 3
     tagline: Broad financial-crime suite covering transaction monitoring, screening, entity risk and regulatory reporting.
     coverage: Global
     size: null
@@ -103,9 +76,64 @@ aml/banks:
     legacy_price_shown: Custom pricing
     legacy_rating_shown: 4.6
     segments: []
+  - slug: abrigo
+    name: Abrigo
+    award: null
+    card_con: 2
+    tagline: BAM+ AML software for US community banks and credit unions, with a scenario tuner and direct FinCEN filing.
+    coverage: United States
+    size: null
+    pros:
+    - Scenario Tuner tests parameter changes above and below the line before they go live
+    - SARs and CTRs are prepared in BAM+ and filed directly to FinCEN, and every action leaves an audit trail
+    - The optional AML Assistant scores alerts and shows the factors behind each score
+    cons:
+    - No published prices for BAM+ or its add-ons
+    - Three security incidents in about 14 months, the latest unauthorised access to its Sageworks lending platform in October 2026
+    - Intelligent Scan counts its sanctions lists (200+) but does not name them or say how fast they are updated
+    legacy_price_shown: Custom pricing
+    legacy_rating_shown: null
+    segments: []
+  - slug: napier
+    name: Napier
+    award: Best for On-Premises Deployment
+    card_con: 0
+    tagline: AI-native transaction monitoring and sanctions screening for financial institutions.
+    coverage: Global (offices in Europe, Middle East, APAC and US)
+    size: null
+    pros:
+    - Built-in sandbox lets teams test monitoring rules before deploying them live
+    - Screens payments before settlement across SWIFT MT, ISO 20022, SEPA Instant, Fedwire and NACHA/ACH
+    - AI fuzzy name matching in more than 20 languages, including simplified Chinese and Arabic, helps cut false positives
+    cons:
+    - Does not perform identity verification, so it needs a separate IDV vendor alongside it
+    - No published pricing
+    - Enterprise-only focus, less suited to early-stage fintechs
+    legacy_price_shown: Custom pricing
+    legacy_rating_shown: null
+    segments: []
+  - slug: hawkai
+    name: Hawk AI
+    award: Best AI Overlay for Existing Monitoring
+    card_con: 0
+    tagline: Explainable-AI AML transaction monitoring, screening and fraud detection for banks and fintechs.
+    coverage: null
+    size: null
+    pros:
+    - Explainable AI built for regulator-facing audit transparency
+    - AML monitoring, screening and fraud detection on one platform with a unified case manager
+    - AML AI Overlay adds AI detection on top of an existing monitoring system, with direct integrations to CSI, FIS, Fiserv and Jack Henry cores
+    cons:
+    - Enterprise/mid-market focus, not built for very small teams
+    - No published pricing
+    - Transaction-monitoring/AML focus, not document-first identity verification
+    legacy_price_shown: Custom pricing
+    legacy_rating_shown: null
+    segments: []
   - slug: verafin
     name: Nasdaq Verafin
     award: null
+    card_con: 2
     tagline: Cloud AML, fraud and sanctions software for banks and credit unions, built on data shared across thousands of institutions.
     coverage: United States and Canada
     size: null
@@ -123,6 +151,7 @@ aml/banks:
   - slug: feedzai
     name: Feedzai
     award: Best for Payment Fraud at Scale
+    card_con: 0
     tagline: Real-time AI fraud and AML detection built for large banks and processors.
     coverage: Global
     size: null
@@ -140,6 +169,7 @@ aml/banks:
   - slug: quantexa
     name: Quantexa
     award: Best for Entity Resolution
+    card_con: 0
     tagline: Decision intelligence built on entity resolution and graph analytics, with contextual monitoring for banks.
     coverage: Global
     size: null
@@ -158,6 +188,7 @@ aml/banks:
 aml:
   title: Best AML Software Providers in 2026
   providers:
+  # Complead and Sanction Scanner are one company and one screening engine: only Complead is listed here (owner, 2026-12-16).
   - slug: complyadvantage
     name: ComplyAdvantage
     award: Editor's Choice
@@ -167,13 +198,81 @@ aml:
     pros:
     - Proprietary sanctions, PEP and adverse-media data
     - Real-time transaction monitoring and payment screening on the Enterprise plan
-    - Starter plan from $99/month, plus free ComplyLaunch access for qualifying startups
+    - Every Starter price is public, from $99/month billed yearly, with a 3-day trial
     cons:
     - Initial setup can be involved, per user reviews
     - Does not perform identity verification, so it needs a separate IDV vendor
     - Enterprise tier with unlimited usage is quoted only
     legacy_price_shown: From $99/mo
     legacy_rating_shown: 4.7
+    segments: []
+  - slug: seon
+    name: SEON
+    award: null
+    tagline: "Customer, payment and wallet screening next to fraud signals and transaction monitoring, on the Premium plan."
+    coverage: "Global"
+    size: "Startup to Enterprise"
+    pros:
+    - "Names the OFAC, EU, UK and UN lists among 50+ sanctions sources, updated daily"
+    - "Public guide to match thresholds, with recommended values and a test mode"
+    - "Screens the sender, receiver, bank and wallet of a payment in one call"
+    cons:
+    - "AML screening is on the Premium plan, not the $699 Starter plan"
+    - "SEON's site gives no Premium price; its AWS Marketplace listing shows $2,999 a month by private offer"
+    - "Does not name the supplier of its list and media data"
+    legacy_price_shown: "AML on Premium, quoted"
+    legacy_rating_shown: null
+    segments: []
+  - slug: amlwatcher
+    name: AML Watcher
+    award: null
+    tagline: "Sanctions, PEP and adverse media screening on its own data, from $95 a month for 100 monitored entities."
+    coverage: "235+ countries"
+    size: "Small and mid-sized firms"
+    pros:
+    - "Published plans from $95 and $450 a month, with the first five searches free"
+    - "Screening runs on its own watchlist data, with sanctions updates every 15 minutes, per the vendor"
+    - "Public API docs with an adjustable match score, and cloud, in-country or on-premises deployment"
+    cons:
+    - "The $95 Basic plan leaves out aliases, relatives and associates, whitelisting and bulk screening"
+    - "Coverage figures conflict across its own pages, such as 200+ and 215+ sanctions regimes"
+    - "No SOC 2 claim found, and no founding year or funding disclosed"
+    legacy_price_shown: "From $95/mo (Basic, 100 entities)"
+    legacy_rating_shown: null
+    segments: []
+  - slug: kychub
+    name: KYC Hub
+    award: Best for No-Code Workflows
+    tagline: No-code platform for screening, transaction monitoring, cases and KYB, in the cloud or on-premises.
+    coverage: 240+ countries and territories
+    size: null
+    pros:
+    - Screens the whole customer base again when a sanctions list changes, with lists refreshed within 15 minutes
+    - Match thresholds can be set by list, country and segment and back-tested before they go live
+    - Runs as SaaS, in your own cloud account, hybrid or on-premises
+    cons:
+    - No published prices; a quote needs a demo and a pilot
+    - Transaction monitoring and adverse media need the Growth plan, and KYB needs Enterprise
+    - ISO 27001 certificate is shown only during a security review, and no SOC 2 report is mentioned
+    legacy_price_shown: Quote only
+    legacy_rating_shown: null
+    segments: []
+  - slug: shufti-pro
+    name: Shufti Pro
+    award: null
+    tagline: "AML screening tied to its own identity checks, with lists refreshed every 15 minutes and an on-premises option."
+    coverage: "240+ countries and territories"
+    size: "SMB to Enterprise"
+    pros:
+    - "Names the OFAC, EU, UK, UN, Australian and Swiss lists and refreshes data every 15 minutes, per the vendor"
+    - "Four PEP tiers with relatives and close associates, and name matching in 80+ languages"
+    - "Can match on date of birth, nationality and document number read from the verified ID"
+    cons:
+    - "Transaction monitoring is on the quoted Enterprise plan only"
+    - "No public guide to match settings and no alert reports found"
+    - "AML screening starts on the Essentials plan, not the free one"
+    legacy_price_shown: "From $1.50/verification (Essentials)"
+    legacy_rating_shown: null
     segments: []
   - slug: sumsub
     name: Sumsub
@@ -192,6 +291,23 @@ aml:
     legacy_price_shown: From $1.85/check (Compliance plan)
     legacy_rating_shown: 4.8
     segments: []
+  - slug: complead
+    name: Complead
+    award: null
+    tagline: "Formerly Sanction Scanner, with screening, transaction monitoring, fraud and KYB on one customer record."
+    coverage: "220+ jurisdictions"
+    size: "Mid-market"
+    pros:
+    - "Screening, adverse media, monitoring, fraud and KYB share one customer record and one risk score"
+    - "Cleared names stay cleared until the record changes, with the match rate set per search or profile"
+    - "Public API documentation covers screening, transactions, KYB and cases"
+    cons:
+    - "No published prices since the Sanction Scanner plan page was removed"
+    - "No document or biometric identity verification; it relies on partners"
+    - "The free trial starts only after a one-to-one session"
+    legacy_price_shown: "Quote only"
+    legacy_rating_shown: null
+    segments: []
   - slug: castellum-ai
     name: Castellum.AI
     award: Best for Fast-Updating Sanctions Data
@@ -209,6 +325,88 @@ aml:
     legacy_price_shown: Quote only
     legacy_rating_shown: null
     segments: []
+  - slug: relycomply
+    name: RelyComply
+    award: null
+    tagline: One customer record for KYC, KYB, screening, transaction monitoring and goAML reporting, built for South African firms.
+    coverage: South Africa and UK
+    size: null
+    pros:
+    - Two or three people can be required to approve a match before a case closes
+    - Rule and threshold changes can be simulated on past data before they reach the live queue
+    - Screens customers against OFAC, UN, EU and South African FIC lists, and payments before release
+    cons:
+    - Customer data was removed in a September 2026 cyber incident, and the forensic review could not say which records
+    - No published pricing
+    - UK sanctions list is not named on its customer screening page, and no list update time is stated
+    segments: []
+    legacy_price_shown: Quote only
+    legacy_rating_shown: null
+  - slug: membercheck
+    name: MemberCheck
+    award: null
+    tagline: "PEP, sanctions and adverse media screening with a choice of four data regions."
+    coverage: "Global"
+    size: null
+    pros:
+    - "Data stays in a region you pick: Australia, Germany, Indonesia or the Gulf"
+    - "Cleared names can be whitelisted, and monitored names are checked again daily"
+    - "API reference is public, with callbacks when a monitored record changes"
+    cons:
+    - "No published pricing; the pricing page leads to a demo form"
+    - "Sanctions data is refreshed every 24 hours, slower than vendors that state minutes"
+    - "Transaction monitoring runs on a separate platform with its own login"
+    legacy_price_shown: "Quote only"
+    legacy_rating_shown: null
+    segments: []
+  - slug: kycaid
+    name: KYCAID
+    award: Best for No-Minimum Screening
+    tagline: Pay-per-check sanctions, PEP and adverse-media screening with public API docs and no monthly minimum.
+    coverage: Global
+    size: null
+    pros:
+    - PEP and sanctions screening costs €0.10 a check, with no subscription or monthly minimum
+    - "Names the OFAC, EU, UK and UN lists, and its public API docs explain the match score"
+    - €50 credit on registration, no card needed
+    cons:
+    - "Does not score customer risk; KYCAID says that decision stays with the client"
+    - Ongoing monitoring is a flat €100 a month add-on
+    - "No case management with assignment or notes described"
+    legacy_price_shown: €0.10/check
+    segments: []
+  - slug: verified
+    name: Verified
+    award: null
+    tagline: "AML and KYC portal for Nordic firms, with eID checks, risk rating and e-signing on one customer record."
+    coverage: "Nordics"
+    size: null
+    pros:
+    - "Monitored customers are screened once a day against Dow Jones sanctions and PEP data"
+    - "High-risk customers need a second approval, and every decision stays on file"
+    - "Help centre explains how names are matched and scored"
+    cons:
+    - "No published prices; Verified quotes after a demo"
+    - "Adverse media and company monitoring are paid extras, off by default"
+    - "No transaction monitoring found, and only Verified can change the match threshold"
+    segments: []
+  - slug: kyc360
+    name: KYC360
+    award: Best for Pay-per-Search Screening
+    tagline: Full-lifecycle AML platform built on deep founder expertise, now part of Experian.
+    coverage: Global
+    size: null
+    pros:
+    - Match thresholds for each part of a name, set per customer group, with birth date and ID number used to rule matches out
+    - Published per-search credit pricing with unlimited users suits lower, variable screening volumes
+    - Now backed by Experian's data network following its October 2025 acquisition
+    cons:
+    - Smaller team scale than category giants
+    - More focused on AML screening and lifecycle than document-first identity verification
+    - Experian announced integration into its Ascend platform from 2026, so the combined offer is still new
+    legacy_price_shown: From £105/mo (21 search credits)
+    legacy_rating_shown: null
+    segments: []
   - slug: hawkai
     name: Hawk AI
     award: Best for Explainable AI Monitoring
@@ -218,11 +416,28 @@ aml:
     pros:
     - Explainable AI built for regulator-facing audit transparency
     - AML monitoring, screening and fraud detection on one platform with a unified case manager
-    - Vendor-reported 70% fewer false alerts and 62% less AML investigation time
+    - Reports need four-eyes approval before filing, and SARs and CTRs go directly to FinCEN
     cons:
     - Enterprise/mid-market focus, not built for very small teams
     - No published pricing
     - Transaction-monitoring/AML focus, not document-first identity verification
+    legacy_price_shown: Quote only
+    legacy_rating_shown: null
+    segments: []
+  - slug: napier
+    name: Napier
+    award: Best for On-Premises Deployment
+    tagline: AI-native transaction monitoring and sanctions screening for financial institutions.
+    coverage: Global (offices in Europe, Middle East, APAC and US)
+    size: null
+    pros:
+    - Built-in sandbox lets teams test monitoring rules before deploying them live
+    - Screens payments before settlement across SWIFT MT, ISO 20022, SEPA Instant, Fedwire and NACHA/ACH
+    - AI fuzzy name matching in more than 20 languages, including simplified Chinese and Arabic, helps cut false positives
+    cons:
+    - Does not perform identity verification, so it needs a separate IDV vendor alongside it
+    - No published pricing
+    - Enterprise-only focus, less suited to early-stage fintechs
     legacy_price_shown: Quote only
     legacy_rating_shown: null
     segments: []
@@ -243,23 +458,6 @@ aml:
     legacy_price_shown: Quote only
     legacy_rating_shown: null
     segments: []
-  - slug: napier
-    name: Napier
-    award: Best for On-Premises Deployment
-    tagline: AI-native transaction monitoring and sanctions screening for financial institutions.
-    coverage: Global (offices in Europe, Middle East, APAC and US)
-    size: null
-    pros:
-    - Built-in sandbox lets teams test monitoring rules before deploying them live
-    - Trusted by 150+ institutions, per Napier, including Banco do Brasil and Australia Post
-    - AI fuzzy name matching in more than 20 languages, including simplified Chinese and Arabic, helps cut false positives
-    cons:
-    - Does not perform identity verification, so it needs a separate IDV vendor alongside it
-    - No published pricing
-    - Enterprise-only focus, less suited to early-stage fintechs
-    legacy_price_shown: Quote only
-    legacy_rating_shown: null
-    segments: []
   - slug: strise
     name: Strise
     award: Best for Nordic Banks and Insurers
@@ -277,57 +475,24 @@ aml:
     legacy_price_shown: Quote only
     legacy_rating_shown: null
     segments: []
+  - slug: sardine
+    name: Sardine
+    award: null
+    tagline: "Screening and transaction monitoring built into a fraud platform for banks and fintechs."
+    coverage: "Global"
+    size: null
+    pros:
+    - "Checks payment parties, banks and instructions against sanctions lists before funds move"
+    - "500+ pre-built rules for AML scenarios"
+    - "Shows scores and reasons on each alert"
+    cons:
+    - "The UK sanctions list is not named, and no PEP tiers are stated"
+    - "API documentation is not public, and the sandbox needs a Sardine representative"
+    - "No published pricing"
+    legacy_price_shown: "Quote only"
+    legacy_rating_shown: null
+    segments: []
 
-  - slug: kycaid
-    name: KYCAID
-    award: Best for No-Minimum Screening
-    tagline: Pay-per-check sanctions, PEP and adverse-media screening with public API docs and no monthly minimum.
-    coverage: Global
-    size: null
-    pros:
-    - PEP and sanctions screening costs €0.10 a check, with no subscription or monthly minimum
-    - Public API docs explain the match threshold and the weight of each field
-    - €50 credit on registration, no card needed
-    cons:
-    - Public docs do not name its sanctions lists, update times or data provider
-    - Ongoing monitoring is a flat €100 a month add-on
-    - No audit trail or case management described
-    legacy_price_shown: €0.10/check
-    segments: []
-  - slug: kyc360
-    name: KYC360
-    award: Best for Pay-per-Search Screening
-    tagline: Full-lifecycle AML platform built on deep founder expertise, now part of Experian.
-    coverage: Global
-    size: null
-    pros:
-    - Deep AML expertise from founder Stephen Platt, also a founder of the International Compliance Association
-    - Published per-search credit pricing with unlimited users suits lower, variable screening volumes
-    - Now backed by Experian's data network following its October 2025 acquisition
-    cons:
-    - Smaller team scale than category giants
-    - More focused on AML screening and lifecycle than document-first identity verification
-    - Experian announced integration into its Ascend platform from 2026, so the combined offer is still new
-    legacy_price_shown: From £105/mo (21 search credits)
-    legacy_rating_shown: null
-    segments: []
-  - slug: kychub
-    name: KYC Hub
-    award: Best for No-Code Workflows
-    tagline: No-code financial-crime orchestration covering the full lifecycle in one platform.
-    coverage: 190+ countries
-    size: null
-    pros:
-    - Full financial-crime lifecycle (identity, screening, monitoring, case management) in one no-code platform, with monitoring from the Growth tier
-    - 'Fast configuration: 100+ templates to ship flows in hours, per the vendor'
-    - Modular pricing that lets you change tiers or add and remove modules at any time
-    cons:
-    - No published prices; a quote needs a demo and a pilot
-    - SOC 2 is described only as "aligned", not as an audited report
-    - Younger, smaller brand than established category leaders
-    legacy_price_shown: Quote only
-    legacy_rating_shown: null
-    segments: []
 australia:
   title: Best KYC & AML Providers for Australia in 2026
   # Scored providers: a check through the Australian Government DVS documented by the vendor, directly or via a partner
@@ -364,21 +529,6 @@ australia:
     - Young company, founded in 2023
     - AML screening priced at $0.27 in our console, above the $0.20 on the pricing page
     segments: []
-  - slug: persona
-    name: Persona
-    award: Best for Custom Workflows
-    tagline: Configurable verification workflows, with DVS and other Australian databases through its partnership with Data Zoo.
-    coverage: Global, 200+ countries and territories
-    size: Mid-market to Enterprise
-    pros:
-    - Supports the DVS and other Australian databases through Data Zoo, per Persona (September 2026)
-    - Highly customizable, reusable workflow templates
-    - Selfie Liveness 2.0 tested by iBeta to ISO/IEC 30107-3 Level 2
-    cons:
-    - DVS access runs through a partner, Data Zoo, not a direct gateway
-    - Only the entry plan has a published price, and it carries a 12-month minimum term
-    - Flexibility means a steeper configuration curve
-    segments: []
   - slug: jumio
     name: Jumio
     award: null
@@ -393,6 +543,21 @@ australia:
     - DVS access runs through a partner, National Crime Check, not a direct gateway
     - Pricing is available only through sales, with no published rate card
     - Heavier integration lift for teams without dedicated developer resources
+    segments: []
+  - slug: persona
+    name: Persona
+    award: Best for Custom Workflows
+    tagline: Configurable verification workflows, with DVS and other Australian databases through its partnership with Data Zoo.
+    coverage: Global, 200+ countries and territories
+    size: Mid-market to Enterprise
+    pros:
+    - Supports the DVS and other Australian databases through Data Zoo, per Persona (September 2026)
+    - Highly customizable, reusable workflow templates
+    - Selfie Liveness 2.0 tested by iBeta to ISO/IEC 30107-3 Level 2
+    cons:
+    - DVS access runs through a partner, Data Zoo, not a direct gateway
+    - Only the entry plan has a published price, and it carries a 12-month minimum term
+    - Flexibility means a steeper configuration curve
     segments: []
   - slug: onfido
     name: Onfido (Entrust)
@@ -600,6 +765,8 @@ cheap-kyc:
   title: Best Cheap KYC Providers in 2026
   providers:
   - slug: didit
+    board_line: "Full check with face match and device checks"
+    board_con: "A declined session can still contain billable checks"
     name: Didit
     award: null
     tradeoff: Full check at $0.33 with iBeta Level 2 liveness; founded in 2023
@@ -616,6 +783,9 @@ cheap-kyc:
     - Young company, founded in 2023
     segments: []
   - slug: kycaid
+    board_label: Best for Paying in Euros
+    board_line: "No subscription and no contract"
+    board_con: "Ongoing monitoring is a flat €100 a month"
     name: KYCAID
     award: null
     tradeoff: No subscription or contract; ongoing monitoring is a flat €100 a month
@@ -632,6 +802,8 @@ cheap-kyc:
     - No iBeta liveness letter found
     segments: []
   - slug: zyphe
+    board_line: "Pay per check, no monthly fee"
+    board_con: "No iBeta liveness letter found"
     name: Zyphe
     award: Editor's Choice
     tradeoff: Cheapest full check; no independent liveness test found
@@ -728,9 +900,10 @@ cheap-kyc:
     - AML screening price not published
     segments: []
   - slug: idenfy
+    card_con: 1
     name: iDenfy
     award: null
-    tradeoff: AML screening price not published
+    tradeoff: Monthly minimum of $135 or $325; no independent liveness test found
     tagline: Basic at $1.35 a verification with a $135 monthly minimum; Premium at $1.30 with $325.
     coverage: Global
     size: null
@@ -739,16 +912,38 @@ cheap-kyc:
     - The monthly minimum covers verifications
     - 14-day trial with 10 checks
     cons:
-    - AML screening price not published
     - No iBeta liveness letter found
     - Approved-only billing costs $0.50 more a check
+    - AML screening adds $0.50 a check on Basic, $0.45 on Premium
     segments: []
+
 crypto:
   title: Top Crypto KYC Providers in 2026
   providers:
+  # 16 Dec 2026, rescore: Didit 4.60 passed Sumsub 4.45 (device matching across users, docs.didit.me, opened 16 Dec; owner approved).
+  - slug: didit
+    board_line: "Low prices and its own Travel Rule"
+    board_con: "Its wallet screening names no data provider"
+    name: Didit
+    award: null
+    tagline: Low published prices, duplicate checks on faces, devices and documents, and its own Travel Rule, with wallet screening on the same balance.
+    coverage: Global, 220+ countries
+    size: Startup to Mid-market
+    pros:
+    - $0.33 a full check at 1,000 and 10,000 checks a month on published prices
+    - 1:N face search plus duplicate device and document warnings across your users
+    - Own Travel Rule product with a Satoshi test for self-hosted wallets
+    cons:
+    - Its managed wallet screening names no data provider
+    - No human review of undecided cases found
+    - Ongoing monitoring of business customers not documented
+    segments: []
   - slug: sumsub
+    board_line: "Identity, wallet screening and its own Travel Rule"
+    board_con: "Crypto Monitoring is a paid add-on"
     name: Sumsub
     award: Editor's Choice
+    card_con: 2
     tagline: Identity checks, wallet and transaction screening through named data providers, and its own Travel Rule in one platform.
     coverage: Global, 220+ countries and territories
     size: SMB to Enterprise
@@ -761,22 +956,10 @@ crypto:
     - Crypto Monitoring is a paid add-on, and some data providers need your own API key
     - An attacker in a support system went unnoticed for 18 months, reported in Feb 2026
     segments: []
-  - slug: didit
-    name: Didit
-    award: null
-    tagline: Low published prices, face and document duplicate checks, and its own Travel Rule, with wallet screening on the same balance.
-    coverage: Global, 220+ countries
-    size: Startup to Mid-market
-    pros:
-    - $0.33 a full check at 1,000 and 10,000 checks a month on published prices
-    - 1:N face search and duplicate-document warnings across your users
-    - Own Travel Rule product with a Satoshi test for self-hosted wallets
-    cons:
-    - Its managed wallet screening names no data provider
-    - No human review of undecided cases found
-    - Ongoing monitoring of business customers not documented
-    segments: []
   - slug: shufti-pro
+    board_label: Best for On-Premise Deployment
+    board_line: "Strong fraud checks and its own Travel Rule"
+    board_con: "No on-chain risk scoring or KYT found"
     name: Shufti Pro
     award: null
     tagline: Strong identity fraud checks, location controls and its own Travel Rule, with wallet screening against sanctions lists.
@@ -833,8 +1016,23 @@ crypto:
     - A setting deletes applicant data after the check is completed
     cons:
     - Its crypto address and transaction checks name no data provider
-    - No Travel Rule route or self-hosted wallet check found
+    - "Travel Rule is sold as a separate platform, and no self-hosted wallet check was found"
     - No iBeta liveness letter found under KYCAID
+    segments: []
+  - slug: seon
+    name: SEON
+    award: null
+    tagline: "Device, VPN and duplicate checks against farmed accounts, with wallets checked against sanctioned addresses."
+    coverage: "200+ countries"
+    size: "Startup to Enterprise"
+    pros:
+    - "Links accounts by device, face and exact document number"
+    - "Detects VPNs and datacenter and residential proxies"
+    - "Blocks or routes risky sessions by rule, and collects source of funds documents"
+    cons:
+    - "Wallet checks cover sanctioned addresses, and the data source is not named"
+    - "No Travel Rule route or self-hosted wallet check found"
+    - "AML screening is on the quoted Premium plan"
     segments: []
   - slug: socure
     name: Socure
@@ -866,6 +1064,7 @@ crypto:
     - No VPN detection documented
     - No independent liveness lab letter found
     segments: []
+
 e-kyc:
   title: Top eKYC Solution Providers in 2026
   providers:
@@ -949,6 +1148,21 @@ e-kyc:
     legacy_price_shown: Custom pricing
     legacy_rating_shown: 4.6
     segments: []
+  - slug: seon
+    name: SEON
+    award: null
+    tagline: "eIDs, NFC, document and database checks next to AML screening and fraud signals."
+    coverage: "200+ countries"
+    size: "Startup to Enterprise"
+    pros:
+    - "60+ digital identity schemes in 35+ countries, as stated, with NFC chip reading"
+    - "eIDAS identity proofing certificates are valid on the QSCert register"
+    - "Clients pick one of five hosting regions, and retention is set per product"
+    cons:
+    - "Some eIDs need your own registration or agreement with the scheme"
+    - "No live-agent video identification found"
+    - "Liveness is lab-tested to iBeta Level 1 only"
+    segments: []
   - slug: complycube
     name: ComplyCube
     award: null
@@ -1000,42 +1214,28 @@ e-kyc:
     segments: []
   - slug: fourthline
     name: Fourthline
-    award: Best for European Neobanks
-    tagline: Automated onboarding with NFC chip reading, eID, AML screening and re-KYC, used by Revolut, N26, Trade Republic and Qonto.
-    coverage: Europe, 30+ jurisdictions
-    size: Mid-market to Enterprise
+    award: null
+    tagline: "Document, NFC and eID checks for European banks and fintechs, reviewed by its own agents or yours, with e-signatures from its own qualified trust service."
+    coverage: "Europe, 185 countries for documents"
+    size: "Mid-market to Enterprise"
     pros:
-    - Mobile SDKs read passport and eID chips by NFC
-    - Fourthline Trust Services AB on the Swedish trusted list for qualified e-signature certificates since Aug 2026
-    - Locally compliant in 30+ jurisdictions, with 3,500+ document types, per Fourthline
+    - "Fourthline Trust Services AB is on the EU Trusted List for qualified e-signatures"
+    - "AML screening with daily monitoring, risk scores and re-KYC in the same client file"
+    - "Self-service trial with test workflows, and open developer docs"
     cons:
-    - No live-agent video identification found
-    - iBeta liveness levels and ISO/IEC 27001 are vendor-stated only
-    - Merged with Veridas in Nov 2026, so the product and brand may change
-    legacy_price_shown: Custom pricing
-    legacy_rating_shown: 4.5
+    - "No liveness lab letter found; its iBeta results are vendor-stated"
+    - "No published prices"
+    - "The Veridas merger closed in November 2026, and the two platforms will be integrated in phases"
+    legacy_price_shown: "Custom pricing"
+    legacy_rating_shown: null
     segments: []
-  - slug: veriff
-    name: Veriff
-    award: Best for UK Right to Work Checks
-    tagline: Certified under the UK DIATF for Right to Work and Right to Rent checks, with NFC chip reading enabled on request.
-    coverage: Global, 230+ countries and territories
-    size: SMB to Enterprise
-    pros:
-    - UK DIATF certified (gamma 0.4) as an identity service, valid to Jan 2029
-    - SDK reads document chips by NFC, enabled on request
-    - Published self-serve plans from a $49 monthly minimum plus $0.80 per verification
-    cons:
-    - No live-agent video identification found
-    - PEP and sanctions screening costs $0.64 extra per verification
-    - End users on Trustpilot report selfie capture failures and unexplained rejections
-    legacy_price_shown: From $0.80/verification ($49/mo min)
-    legacy_rating_shown: 4.6
-    segments: []
+
 identity-verification:
   title: Top Identity Verification Companies in 2026
   providers:
   - slug: shufti-pro
+    board_line: "Runs as SaaS, private cloud or on-premise"
+    board_con: "Security certificates are vendor-stated"
     name: Shufti Pro
     award: Editor's Choice
     tagline: Covers 240+ countries and territories in 150+ languages, and can run as SaaS, private cloud or on-premise.
@@ -1053,6 +1253,8 @@ identity-verification:
     legacy_rating_shown: 4.6
     segments: []
   - slug: sumsub
+    board_line: "14,000+ document types, prices per check"
+    board_con: "Monthly minimums of $149 (Basic) and $299 (Compliance)"
     name: Sumsub
     award: Best All-in-One Platform
     tagline: Document, liveness and face match checks across 14,000+ document types, with prices published per verification.
@@ -1063,11 +1265,29 @@ identity-verification:
     - Identity proofing certified to ISO/IEC TS 29003 (LoIP2 and LoIP3) on the ACCS register
     - Basic plan published at $1.35 per verification, plus a 14-day trial with 50 free checks
     cons:
-    - Monthly minimums of $149 (Basic) and $299 (Compliance) apply on top of per-check fees
+    - Monthly minimums of $149 (Basic) and $299 (Compliance), and KYB is only on the custom plan
     - Non-document database checks are only in the custom, quote-based plan
-    - SOC 2 Type 2 and ISO/IEC 27001 are vendor-stated, with no report or certificate linked from its Trust Center
+    - Support hours are not published
     legacy_price_shown: From $1.35/verification
     legacy_rating_shown: 4.8
+    segments: []
+  - slug: didit
+    board_label: Best for Per-Module Pricing
+    board_line: "Every module on a public price list"
+    board_con: "No lab test found for its injection attack signals"
+    name: Didit
+    award: null
+    tagline: "Document, selfie and database checks in one API, sold per module on a public price list."
+    coverage: "Global, 220+ countries and territories"
+    size: "Startup to Enterprise"
+    pros:
+    - "$0.33 per full KYC check on a public price list, with no monthly minimum"
+    - "Document checks flag screen captures, printed copies and replaced portraits"
+    - "Liveness confirmed by iBeta at ISO/IEC 30107-3 Level 2, and an ISO/IEC 27001 certificate from Bureau Veritas is published"
+    cons:
+    - "No lab test found for its injection attack signals"
+    - "Our console priced AML screening at $0.27, above the $0.20 on the public pricing page"
+    - "Founded in 2023, a shorter track record than most providers here"
     segments: []
   - slug: veriff
     name: Veriff
@@ -1087,6 +1307,7 @@ identity-verification:
     legacy_rating_shown: 4.6
     segments: []
   - slug: persona
+    card_con: 2
     name: Persona
     award: Best for Flexible Orchestration
     tagline: No-code workflow builder that combines document, selfie and database checks in reusable templates, with Graph link analysis for coordinated fraud.
@@ -1099,7 +1320,7 @@ identity-verification:
     cons:
     - Flexibility means a steeper configuration curve
     - Only the Essential plan is priced (from $250 a month), with a 12-month minimum term
-    - SOC 2 Type II, ISO/IEC 27001 and Kantara listings are vendor-stated only
+    - SOC 2 Type II and ISO/IEC 27001 are vendor-stated only
     legacy_price_shown: From $250/mo
     legacy_rating_shown: 4.6
     segments: []
@@ -1116,43 +1337,9 @@ identity-verification:
     cons:
     - No published pricing; licensing is quoted by volume and deployment scope
     - Enterprise-oriented, so pricier for smaller teams
-    - SOC 2 Type 2, ISO/IEC 27001 and Kantara IAL2 are listed only on its trust centre
+    - SOC 2 Type 2 is vendor-stated, and its Kantara IAL2 entry was awaiting a renewal submission in December 2026
     legacy_price_shown: Custom pricing
     legacy_rating_shown: 4.7
-    segments: []
-  - slug: onfido
-    name: Onfido
-    award: Best for Developer SDKs
-    tagline: Developer SDKs and the Workflow Studio no-code builder for global document and selfie checks, now sold as Entrust Identity Verification.
-    coverage: Global, 195 countries
-    size: Mid-market to Enterprise
-    pros:
-    - More than 2,500 document types across 195 countries, with NFC chip reading where supported
-    - UK DVSTF certified by Kantara for the Identity role, valid to March 2029
-    - Integrations with Microsoft Entra Verified ID and Okta Workforce Identity
-    cons:
-    - Newest liveness version (Motion v2.0) holds an iBeta Level 1 letter, not Level 2
-    - No published pricing; Vendr buyer data puts the average contract at about $260,000 a year
-    - Mixed reviews on support responsiveness
-    legacy_price_shown: Custom pricing
-    legacy_rating_shown: 4.5
-    segments: []
-  - slug: complycube
-    name: ComplyCube
-    award: Best for Self-Serve Plans
-    tagline: API-first KYC and AML platform on the UK DVS register, with self-serve plans from $99 a month.
-    coverage: Global
-    size: SMB to Mid-market
-    pros:
-    - ComplyCube Platform is on the DVS register with Right to Work, Right to Rent and DBS (Kantara, Mar 2026 to Mar 2029)
-    - Published per-check prices and self-serve plans from $99 a month, credited against checks
-    - API-first design with web and mobile SDKs
-    cons:
-    - No iBeta liveness letter found under its name
-    - Growth and Enterprise tiers, and checks such as NFC and video liveness, are quote-only
-    - The lower Core per-check prices need the $299 monthly plan
-    legacy_price_shown: From $99/mo (Starter)
-    legacy_rating_shown: null
     segments: []
   - slug: jumio
     name: Jumio
@@ -1180,7 +1367,7 @@ identity-verification:
     pros:
     - In-house team double-checks verifications 24/7, typically within about 3 minutes
     - Published self-serve pricing ($1.35 per check on Basic) with a 14-day trial
-    - 'Approved-only billing option: rejected verifications cost nothing'
+    - Remote identity proofing assessed to ETSI TS 119 461 by the Czech institute EZU, valid to September 2027
     cons:
     - No iBeta liveness letter found under its name
     - $135 monthly minimum on Basic ($325 on Premium)
@@ -1188,23 +1375,42 @@ identity-verification:
     legacy_price_shown: From $1.35/verification ($135/mo min)
     legacy_rating_shown: null
     segments: []
-  - slug: kycaid
-    name: KYCAID
-    award: Best for Per-Module Pricing
-    tagline: Customisable document, face and liveness flows from one dashboard, with published prices per module instead of an enterprise quote.
-    coverage: Global
-    size: SMB to Mid-market
+  - slug: seon
+    price_from: false   # the record's starting price buys fraud checks only
+    name: SEON
+    award: null
+    tagline: "Document and selfie checks launched in January 2026, next to device, email and phone fraud signals."
+    coverage: "200+ countries"
+    size: "Startup to Enterprise"
     pros:
-    - Document check €0.50 and liveness with face match €0.25, priced per module with no monthly minimum
-    - Customisable verification flows from one dashboard, with multiple workspaces in one account
-    - White labeling on the Enterprise plan, from 10,000 verifications a month
+    - "eIDAS identity proofing certificates are valid on the QSCert register"
+    - "Database checks in 19 countries and 60+ digital identity schemes, as stated"
+    - "Screens for virtual cameras and tampered SDKs on document and selfie capture"
     cons:
-    - No SOC 2 report yet (KYCAID expects one in early 2027) and no published ISO/IEC 30107-3 liveness test
-    - Native mobile SDKs are provided on request, not in the public docs
-    - Ongoing monitoring is a €100 monthly add-on on top of per-check prices
-    legacy_price_shown: From €0.50/check
-    legacy_rating_shown: 4.6
+    - "Liveness is lab-tested to iBeta Level 1 only, the lowest of three levels"
+    - "Identity verification is a separate product with no published price"
+    - "Its document checks have less than a year of track record"
+    legacy_price_shown: "Identity checks quoted"
+    legacy_rating_shown: null
     segments: []
+  - slug: onfido
+    name: Onfido
+    award: Best for Developer SDKs
+    tagline: Developer SDKs and the Workflow Studio no-code builder for global document and selfie checks, now sold as Entrust Identity Verification.
+    coverage: Global, 195 countries
+    size: Mid-market to Enterprise
+    pros:
+    - More than 2,500 document types across 195 countries, with NFC chip reading where supported
+    - UK DVSTF certified by Kantara for the Identity role, valid to March 2029
+    - Integrations with Microsoft Entra Verified ID and Okta Workforce Identity
+    cons:
+    - Newest liveness version (Motion v2.0) holds an iBeta Level 1 letter, not Level 2
+    - No published pricing; Vendr buyer data puts the average contract at about $260,000 a year
+    - Mixed reviews on support responsiveness
+    legacy_price_shown: Custom pricing
+    legacy_rating_shown: 4.5
+    segments: []
+
 india:
   title: Best KYC & AML Providers for India in 2026
   providers:
@@ -1310,7 +1516,33 @@ india:
 kyb:
   title: Best KYB Solution Providers in 2026
   providers:
+  - slug: shufti-pro
+    board_line: "240+ live registries, ownership traced in layers"
+    board_con: "Security certificates are vendor-stated, with no auditor named"
+    card_con: 3
+    name: Shufti Pro
+    award: Editor's Choice
+    tagline: KYB across 240+ live registries, tracing direct and indirect ownership layers
+      and flagging ownership, registry and director changes.
+    coverage: 240+ live registries
+    size: SMB to Enterprise
+    pros:
+    - 240+ live registries, per Shufti Pro, with direct and indirect ownership layers traced
+    - The entity, its directors and its UBOs are screened, with changes in ownership flagged and webhooks
+      on registry and director changes
+    - OCR on incorporation certificates and registers
+    cons:
+    - KYB is not priced separately; rates are quoted
+    - Setup fees, minimums and trial terms are not stated on the pricing page
+    - ISO 27001, SOC 2 Type II and PCI DSS are vendor-stated, with no certification body or
+      auditor named
+    legacy_price_shown: Custom pricing
+    price_from: false
+    segments: []
   - slug: sumsub
+    board_line: "KYB, KYC, AML screening and monitoring"
+    board_con: "Some reviewers report false-positive flags"
+    card_con: 2
     name: Sumsub
     award: Best for All-in-One KYC and KYB
     tagline: KYC, KYB, AML screening and transaction monitoring in one platform, with company
@@ -1324,32 +1556,50 @@ kyb:
     cons:
     - KYB is only in the custom, quote-based plan, so there is no published KYB price
     - Some reviewers report occasional false-positive flags
-    - SOC 2 Type 2 and ISO/IEC 27001 are vendor-stated, with no report or certificate linked
-      from its Trust Center
+    - No alerts on ownership changes described in its docs
     legacy_price_shown: Custom pricing
     price_from: false
     segments: []
-  - slug: shufti-pro
-    name: Shufti Pro
-    award: Editor's Choice
-    tagline: KYB across 240+ live registries, tracing direct and indirect ownership layers
-      and sending webhooks when registry or director details change.
-    coverage: 240+ live registries
-    size: SMB to Enterprise
+  - slug: aiprise
+    board_label: Best for AI-Prepared Case Reviews
+    board_line: "Country registers, ownership and change alerts"
+    board_con: "No self-serve sandbox; AiPrise's team sets it up"
+    card_con: 1
+    name: AiPrise
+    tagline: Company checks against the register of each country, ownership traced to people, and alerts
+      when directors, shareholders or owners change.
+    coverage: 200+ countries (per AiPrise)
+    size: null
     pros:
-    - 240+ live registries, per Shufti Pro, with direct and indirect ownership layers traced
-    - The entity, its directors and its UBOs are screened, with webhooks on registry and director
-      changes
-    - OCR on incorporation certificates and registers
+    - Docs name the register for every US state, the UK and all 27 EU member states, with the data each
+      one returns
+    - Traces ownership through every holding layer and runs KYC and screening on each owner in the same case
+    - Scheduled registry checks flag changes in status, directors, shareholders and UBOs
     cons:
-    - KYB is not priced separately; rates are quoted
-    - Setup fees, minimums and trial terms are not stated on the pricing page
-    - ISO 27001, SOC 2 Type II and PCI DSS are vendor-stated, with no certification body or
-      auditor named
-    legacy_price_shown: Custom pricing
+    - No self-serve sandbox; AiPrise's team sets it up
+    - KYB prices are not on its own site; G2 shows a starting price only
+    - SOC 2 Type II is vendor-stated, with no report opened
     price_from: false
+    segments: []
+  - slug: zyphe
+    card_con: 2
+    price_from: false
+    name: Zyphe
+    tagline: Official company registers in all 50 US states and DC, the UK and all 27 EU member
+      states, with every covered jurisdiction listed.
+    coverage: 49 countries and territories plus all US states (per Zyphe docs)
+    size: Startup to Mid-market
+    pros:
+    - Every covered jurisdiction listed, with what each register returns
+    - Follows corporate shareholders through every available ownership tier
+    - Company, owners and directors screened in the KYB case
+    cons:
+    - EIN match with the IRS is a separate TIN Check product
+    - No alerts on ownership changes found
+    - SOC 2 and ISO 27001 still in progress, per Zyphe
     segments: []
   - slug: idenfy
+    card_con: 3
     name: iDenfy
     award: Best for KYB with Shareholder KYC
     tagline: KYB with access to 180+ company registries across 120 countries, full ownership
@@ -1368,42 +1618,8 @@ kyb:
     legacy_price_shown: Custom pricing
     price_from: false
     segments: []
-  - slug: didit
-    name: Didit
-    tagline: Registry checks in every US state, the UK and all 27 EU member states, with per-country
-      KYB prices published in its docs.
-    coverage: All US states and DC, UK, EU-27 (per Didit docs)
-    size: Startup to Enterprise
-    pros:
-    - Registry coverage listed country by country, with every US state, the UK and all 27
-      EU member states
-    - Parent companies in the ownership chain, plus directors and officers verified in the
-      same session
-    - KYB registry checks priced per country and tier, from $2.00 a check
-    cons:
-    - Registry and shareholder monitoring listed as coming soon, not live in any country on
-      11 Dec 2026
-    - Company document collection still in staging
-    - No support for reporting register discrepancies found
-    price_item: KYB registry check
-    segments: []
-  - slug: zyphe
-    price_from: false
-    name: Zyphe
-    tagline: Official company registers in all 50 US states and DC, the UK and all 27 EU member
-      states, with every covered jurisdiction listed.
-    coverage: 49 countries and territories plus all US states (per Zyphe docs)
-    size: Startup to Mid-market
-    pros:
-    - Every covered jurisdiction listed, with what each register returns
-    - Follows corporate shareholders through every available ownership tier
-    - Company, owners and directors screened in the KYB case
-    cons:
-    - EIN match with the IRS is a separate TIN Check product
-    - No alerts on ownership changes found
-    - SOC 2 and ISO 27001 still in progress, per Zyphe
-    segments: []
   - slug: persona
+    card_con: 2
     name: Persona
     award: Best for Configurable KYB Workflows
     tagline: No-code workflow builder that combines business verification in 150+ countries
@@ -1421,24 +1637,40 @@ kyb:
     legacy_price_shown: Custom pricing
     price_from: false
     segments: []
-  - slug: middesk
-    name: Middesk
-    award: Best for US KYB with Monitoring
-    tagline: US business verification across every Secretary of State, with IRS TIN matching,
-      owner checks, OFAC screening and change alerts by webhook.
-    coverage: US (50 states and DC); 30 countries on the Verify plan
-    size: null
+  - slug: didit
+    name: Didit
+    tagline: Registry checks in every US state, the UK and all 27 EU member states, with per-country
+      KYB prices published in its docs.
+    coverage: All US states and DC, UK, EU-27 (per Didit docs)
+    size: Startup to Enterprise
     pros:
-    - Searches every US Secretary of State (50 states and DC) and matches the TIN with the
-      IRS in one verification
-    - Pulls formation documents from government sources and sends webhooks when registrations,
-      watchlist results, bankruptcies or TINs change
-    - Website analysis and NAICS, SIC and MCC codes for merchant onboarding
+    - Registry coverage listed country by country, with every US state, the UK and all 27
+      EU member states
+    - Parent companies in the ownership chain, plus directors and officers verified in the
+      same session
+    - KYB registry checks priced per country and tier, from $2.00 a check
     cons:
-    - No published pricing; plans are quoted by sales
-    - International verification is new, starts with 30 countries and needs the Verify plan
-    - KYC on owners runs through Socure as a separate module
-    legacy_price_shown: Custom pricing
+    - Registry and shareholder monitoring listed as coming soon, not live in any country on
+      11 Dec 2026
+    - No IRS match of the company name and EIN found
+    - No support for reporting register discrepancies found
+    price_item: KYB registry check
+    segments: []
+  - slug: signzy
+    card_con: 1
+    name: Signzy
+    tagline: US company checks on Secretary of State records with EIN validation, ownership chains and
+      KYC on directors and shareholders in one flow.
+    coverage: 50 US states and 180+ countries (per Signzy)
+    size: Mid-market to Enterprise
+    pros:
+    - Secretary of State records for all 50 states, with the EIN checked against official records
+    - Ownership chains traced through holding companies
+    - Directors and shareholders go through KYC in the same flow
+    cons:
+    - No registry named outside the US
+    - KYB prices are quoted only
+    - ISO 27001, SOC 2 and PCI DSS are vendor-stated
     price_from: false
     segments: []
   - slug: smartsearch
@@ -1450,7 +1682,7 @@ kyb:
     pros:
     - Persons with significant control and group structures from Companies House
     - Ongoing UBO monitoring with alerts when new documents are filed
-    - Company filings and confirmation statements read in the check
+    - Companies House filings and confirmation statements in the check, ready to download
     cons:
     - No registry source named outside the UK
     - KYB prices are quoted, not published
@@ -1458,41 +1690,37 @@ kyb:
     legacy_price_shown: Custom pricing
     price_from: false
     segments: []
+  - slug: advance-ai
+    name: ADVANCE.AI
+    award: null
+    price_from: false
+    tagline: "Company checks for Asian markets, with ownership traced through up to 10 layers, KYC on the owners and merchant list checks."
+    coverage: "55 countries live, 200+ jurisdictions stated"
+    size: "Mid-market to Enterprise"
+    pros:
+    - "Ownership traced through up to 10 layers, with ID and AML checks on owners and directors"
+    - "Mastercard MATCH, two Visa merchant lists and a manual website review in the company check"
+    - "Public lists of the countries it covers, live and from cached data"
+    cons:
+    - "No company register is named in its public docs"
+    - "KYB prices are quoted, not published"
+    - "Alerts on ownership changes are claimed on the product page but not documented"
+    segments: []
   - slug: trulioo
     name: Trulioo
-    tagline: KYB with registry documents fetched in real time, UBO Discovery for ownership
-      chains and monitoring of status, directors and ownership.
-    coverage: 195 countries (per Trulioo)
-    size: Mid-market to Enterprise
-    pros:
-    - Shareholder documents, articles of association and financial filings requested from
-      the government registry in real time
-    - Monitoring tracks changes to business status, directors and officers and the ownership
-      hierarchy, with callbacks
-    - UBO Discovery reconstructs ownership chains, and owners are verified and screened as
-      individuals
-    cons:
-    - No registry named per market on its public pages
-    - KYB prices are quoted only
-    - ISO 27001 and SOC 2 Type 2 are vendor-stated
-    legacy_price_shown: Custom pricing
+    award: null
     price_from: false
-    segments: []
-  - slug: complycube
-    name: ComplyCube
-    tagline: Company search in official registers, each named on a coverage page, with directors and owners verified in the KYB flow.
-    coverage: 50+ jurisdictions (per ComplyCube docs)
-    size: SMB to Mid-market
+    tagline: "Company checks with ownership traced across borders, KYC on the owners, and alerts when status, directors or ownership change."
+    coverage: "195 countries (per Trulioo)"
+    size: "Mid-market to Enterprise"
     pros:
-    - Coverage page names the registry for each country, including Companies House, US state registries and 22 EU member states
-    - Directors, shareholders and beneficial owners returned from official registers where available
-    - Directors, shareholders and UBOs go through identity checks in the KYB flow
+    - "Alerts on business status, directors, officers and the ownership hierarchy, sent to a callback URL"
+    - "Ownership reconstructed across cross-border chains, with owners verified and screened as individuals"
+    - "ISO/IEC 27001 certificate confirmed in the BSI directory, valid to November 2027"
     cons:
-    - KYB is only on the quoted Growth plan, not on Starter or Core
-    - No alerts on registry or ownership changes found; monitoring covers AML screening
-    - No IRS TIN match or registry document retrieval found
-    legacy_price_shown: Custom pricing
-    price_from: false
+    - "No country registry is named in its public pages, only counts of countries and companies"
+    - "KYB prices are quoted, not published"
+    - "No self-serve sandbox found; testing starts with a demo"
     segments: []
 
 liveness-detection:
@@ -1514,6 +1742,22 @@ liveness-detection:
     - No ISO/IEC 27001 or SOC 2 claim, and no published support hours
     legacy_rating_shown: null
     segments: []
+  - slug: veriff
+    name: Veriff
+    award: Best for FIDO-Certified Face Matching
+    tagline: Passive liveness with deepfake and injected-media detection, tested by iBeta to Level 2.
+    coverage: Global, 230+ countries and territories
+    size: null
+    pros:
+    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 1 and Level 2
+    - FIDO Face Verification certification at Level 2 for its Full Auto IDV product
+    - Hosted verification page, SDKs and webhooks
+    cons:
+    - Per-verification fees sit on top of a monthly minimum
+    - End users on Trustpilot report selfie capture failures
+    - Some G2 reviewers report verification glitches and call the service expensive
+    legacy_rating_shown: 4.6
+    segments: []
   - slug: incode
     name: Incode
     award: Best for Enterprise Biometrics
@@ -1527,7 +1771,7 @@ liveness-detection:
     cons:
     - No published pricing; licensing is quoted by volume and deployment scope
     - Enterprise-oriented, so pricier for smaller teams
-    - SOC 2 Type 2, ISO/IEC 27001 and Kantara IAL2 are listed only on its trust centre
+    - SOC 2 Type 2 is vendor-stated, and its Kantara IAL2 entry was awaiting a renewal submission in December 2026
     legacy_rating_shown: null
     segments: []
   - slug: shufti-pro
@@ -1546,21 +1790,21 @@ liveness-detection:
     - Setup fees, minimums and trial terms are not stated on the pricing page
     legacy_rating_shown: null
     segments: []
-  - slug: veriff
-    name: Veriff
-    award: Best for FIDO-Certified Face Matching
-    tagline: Passive liveness with deepfake and injected-media detection, tested by iBeta to Level 2.
-    coverage: Global, 230+ countries and territories
-    size: null
+  - slug: veridas
+    name: Veridas
+    award: Best for Face and Voice Biometrics
+    tagline: In-house face and voice biometrics, with passive liveness tested by iBeta to Level 2 and voice liveness to Level 1.
+    coverage: 25 countries, strongest in Spain and Latin America
+    size: Mid-market to Enterprise
     pros:
-    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 1 and Level 2
-    - FIDO Face Verification certification at Level 2 for its Full Auto IDV product
-    - Hosted verification page, SDKs and webhooks
+    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 2, and voice liveness to Level 1
+    - eIDAS identity-proofing certificate (ETSI TS 119 461) issued by DEKRA
+    - Named a Visionary in Gartner's Magic Quadrant for Identity Verification in 2025 and 2026
     cons:
-    - Per-verification fees sit on top of a monthly minimum
-    - End users on Trustpilot report selfie capture failures
-    - Some G2 reviewers report verification glitches and call the service expensive
-    legacy_rating_shown: 4.6
+    - No prices on its own site; the AWS Marketplace price needs a 12-month contract
+    - SOC 2 Type II is shown as a one-page certificate, and the report itself is not published
+    - Merged into Fourthline in November 2026, with the platforms to be integrated in phases, so product and brand changes are likely
+    legacy_rating_shown: null
     segments: []
   - slug: sumsub
     name: Sumsub
@@ -1590,7 +1834,7 @@ liveness-detection:
     - Liveness confirmed by iBeta at ISO/IEC 30107-3 Level 2, and an ISO/IEC 27001 certificate from Bureau Veritas is published
     - 1:N face search against your own users and blocklist runs with each liveness check
     cons:
-    - No injection attack test found; its controls are described only on its blog
+    - No lab test found for its injection attack signals, which the client has to switch on
     - Level 2, while Incode, Shufti Pro, Sumsub and Yoti hold iBeta Level 3 letters
     - Founded in 2023, a shorter track record than most providers here
     legacy_rating_shown: null
@@ -1605,9 +1849,9 @@ liveness-detection:
     pros:
     - Liveness tested by iBeta to ISO/IEC 30107-3 Level 3 (January 2026), with no attacks passing in 450 attempts
     - Identity services on the UK DVS register for Right to Work, Right to Rent and DBS
-    - Published price of £0.15 per age-only check
+    - A live-camera check (SICAP) against injected images, per Yoti
     cons:
-    - Document and selfie identity verification is quoted, not on the public price list
+    - No public prices since it removed its price page in December 2026
     - No independent injection attack test found
     - Spain's data protection authority fined Yoti €950,000 in March 2026 over its Digital ID app; Yoti is appealing
     legacy_price_shown: null
@@ -1645,22 +1889,7 @@ liveness-detection:
     - No published prices
     legacy_rating_shown: null
     segments: []
-  - slug: veridas
-    name: Veridas
-    award: Best for Face and Voice Biometrics
-    tagline: In-house face and voice biometrics, with passive liveness tested by iBeta to Level 2 and voice liveness to Level 1.
-    coverage: 25 countries, strongest in Spain and Latin America
-    size: Mid-market to Enterprise
-    pros:
-    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 2, and voice liveness to Level 1
-    - eIDAS identity-proofing certificate (ETSI TS 119 461) issued by DEKRA
-    - Named a Visionary in Gartner's Magic Quadrant for Identity Verification in 2025 and 2026
-    cons:
-    - No prices on its own site; the AWS Marketplace price needs a 12-month contract
-    - No SOC 2 Type II statement found, and its only public ISO 27001 certificate copy expired in March 2024
-    - Merged into Fourthline in November 2026, with the platforms to be integrated in phases, so product and brand changes are likely
-    legacy_rating_shown: null
-    segments: []
+
 mexico:
   title: Best KYC & AML Providers for Mexico in 2026
   providers:
@@ -1810,23 +2039,26 @@ travel-rule:
     name: CryptoSwift
     award: Editor's Choice
     tagline: Hosted Travel Rule API from Estonia with published plans, its own STRIP network, a rule engine and four ways to verify self-hosted wallets.
+    board_line: Hosted API with published plans and its own network.
+    board_con: 'No TRUST or TRISA link, and no counterparty live on TRP yet'
     coverage: EU focus; 85+ jurisdictions (vendor-stated)
     size: Startups to mid-market
     pros:
-    - Published plans from €600 a month on annual billing, no setup fee and a free sandbox
+    - Published plans from €600 a month on annual billing, no setup fee, and a free plan that receives messages
     - Listed by CODE as a connected network, and receives transfers from Notabene
     - Self-hosted wallet checks by signature, micro-transfer, photo or self-declaration
     cons:
     - No TRUST or TRISA link found, and no counterparty is live on its TRP support yet
-    - No SOC 2 report, and no support response times are published
-    - Registered in 2023 with a €510,000 pre-seed; KYT checks priced only on request
-    legacy_price_shown: From €600 / month
-    legacy_rating_shown: null
+    - No SOC 2 report, and no support response times on the plans page
+    - Registered in 2023 with a €510,000 pre-seed; a small team and a short track record
     segments: []
   - slug: 21analytics
     name: 21 Analytics
     award: Best Self-Hosted Travel Rule Software
     tagline: Self-hosted Travel Rule software with built-in TRUST and TRP connectivity and four ways to prove self-hosted wallet ownership.
+    board_line: Software you run on your own servers, with TRUST and TRP built in.
+    board_con: You install, patch and back it up yourself
+    price_from: false   # the CHF 900 figure is only on G2 and Capterra
     coverage: Global, strong in Switzerland and the EU
     size: Mid-market to Enterprise
     site_link: true   # owner, 2026-11-10: followed link to the provider site on this listing
@@ -1837,14 +2069,14 @@ travel-rule:
     cons:
     - No prices on the vendor's page; CHF 900 a month Starter figure only from G2 and Capterra
     - No SOC 2 report; only ISO/IEC 27001:2022 is certified
-    - You install, patch and back up the software yourself
-    legacy_price_shown: On request
-    legacy_rating_shown: null
+    - You install, patch and back up the software yourself; audit logs need the Enterprise tier
     segments: []
   - slug: codevasp
     name: CODE
     award: Best for Korean Exchanges
     tagline: Korean Travel Rule network set up by Bithumb, Coinone and Korbit, with links to Sumsub, GTR, VerifyVASP and Sygna.
+    board_line: The main route to Korean exchanges.
+    board_con: 'No TRUST, TRISA or TRP route'
     coverage: Korea-led; 350+ VASPs in 60 jurisdictions (vendor-stated)
     size: Exchanges and custodians
     pros:
@@ -1855,25 +2087,21 @@ travel-rule:
     - No TRUST, TRISA or TRP route; the VerifyVASP link covers Korean domestic transfers only
     - No published prices, and no certificate published for its ISO claims
     - Shareholders have changed and the current split is not disclosed
-    legacy_price_shown: On request
-    legacy_rating_shown: null
     segments: []
   - slug: notabene
     name: Notabene
     award: Best for Hosted Travel Rule Exchange
     tagline: Hosted Travel Rule network from New York with a free receive-and-respond plan and a published SLA.
-    coverage: Global (vendor-stated 2,300+ institutions); data in US or EU region
+    coverage: Global (vendor-stated 2,500+ institutions); data in US or EU region
     size: Startups to enterprise
     pros:
     - Free plan answers unlimited incoming transfers and sends up to $10,000 a month with no integration
     - Large hosted network and integrations documented by Fireblocks and Ripple Custody
     - Published SLA with 99.5% monthly uptime and a 30-minute P1 response
     cons:
-    - No direct TRUST connection, TRP only in version 1.0 (not the current 3.x), VerifyVASP support pending, and no live TRISA route documented
+    - No direct TRUST link, and TRP only in the old 1.0 version
     - Paid platform has no published price, and fees may change at each automatic renewal
     - ISO/IEC 27001 and SOC 2 evidence only through the Trust Center; no customer KYC of its own
-    legacy_price_shown: Free plan; paid plans on request
-    legacy_rating_shown: null
     segments: []
   - slug: width
     name: WIDTH
@@ -1886,11 +2114,9 @@ travel-rule:
     - Names TRP, Sygna Bridge, Notabene and Veriscope routes, with fallback per counterparty
     - Data kept in Singapore, the EU or the UAE; Satoshi test or signature proofs for self-hosted wallets
     cons:
-    - None of the networks it names lists WIDTH
+    - Its digital assets page says it does not send or receive Travel Rule messages, and no network it names lists WIDTH
     - No Travel Rule price; quoted after a demo
     - No public Travel Rule API docs or SDK; no published support hours or SLA
-    legacy_price_shown: On request
-    legacy_rating_shown: null
     segments: []
   - slug: verifyvasp
     name: VerifyVASP
@@ -1900,14 +2126,12 @@ travel-rule:
     size: Mid-market to Enterprise
     pros:
     - Large Asia-Pacific exchange network, with a live CODE connection documented by CODE
-    - Owns Sygna Bridge since April 2026, adding its Japanese members and public API docs
+    - Reaches Sygna members in Japan from the same integration since November 2026, with public API docs
     - Self-hosted wallet checks by signature challenge, plus a name-match check for first-party transfers
     cons:
-    - No prices published; the terms describe only a subscription plus usage fee
+    - Personal data of 3,553 people leaked from its Sygna Gate service, according to the exchange CoinTrade
+    - No prices published, and no TRUST, TRP or GTR link
     - SOC 2 Type II is vendor-stated with no auditor named; no current ISO/IEC 27001 certificate found
-    - Network size differs by page (110+ to 150+ VASPs) and there is no TRUST, TRP or GTR link
-    legacy_price_shown: On request
-    legacy_rating_shown: null
     segments: []
   - slug: ospree
     name: Ospree
@@ -1921,10 +2145,38 @@ travel-rule:
     - Public developer docs with OpenAPI references and a sandbox environment
     cons:
     - No prices published, and all three plans show the same feature list
-    - No ISO/IEC 27001 or SOC 2 claim; only a vendor-stated UK Cyber Essentials certificate
+    - No ISO/IEC 27001 or SOC 2 claim; only the self-assessed UK Cyber Essentials certificate
     - Self-hosted wallets verified by signature only; no TRUST, GTR, Sygna or CODE route yet
-    legacy_price_shown: On request
-    legacy_rating_shown: null
+    segments: []
+  - slug: ledgerbrain
+    name: LedgerBrain
+    award: null
+    tagline: "Wallet and transaction screening with IVMS101 Travel Rule messages and licence register checks in one workspace, on the Enterprise plan."
+    coverage: "Global (vendor-stated); company in Pretoria, South Africa"
+    size: "VASPs to mid-market"
+    pros:
+    - "Checks a counterparty's licence in the South African, EU MiCA and Australian registers, plus sanctions and PEP lists, before sending"
+    - "Public API reference for transfers, counterparty checks and audit records"
+    - "Wallet screening, case management and Travel Rule messages in one workspace"
+    cons:
+    - "No self-hosted wallet proof or country threshold rules found"
+    - "No network operator confirms its TRISA or TRP routes, and no Travel Rule customer is named"
+    - "Travel Rule is only in the Enterprise plan, which has no published price"
+    segments: []
+  - slug: trp
+    name: TRP
+    award: Best Published Travel Rule Pricing
+    tagline: Hosted Travel Rule API with published per-message pricing, a sandbox and an email route for self-hosted wallets.
+    coverage: Global (vendor-stated)
+    size: Small to mid-sized VASPs
+    pros:
+    - Published prices for every message type, from a €2,000 deposit that becomes your balance
+    - Public API docs with a sandbox and a free VASP directory search
+    - Wallet control by Satoshi Test or signed message on Bitcoin, Ethereum and TRON
+    cons:
+    - No certifications stated; the site names Compligate LTD, the docs refer to a Kycaid contract
+    - The website names TRISA, GTR and VerifyVASP, but the docs describe only Travel Address and email routes
+    - Short track record, no named customers, minimum monthly commitment not disclosed
     segments: []
   - slug: blockpass
     name: Blockpass
@@ -1937,36 +2189,21 @@ travel-rule:
     - KYC, KYB, wallet screening and Travel Rule from one vendor, with per-check prices published
     - Envoy sends over TRISA and TRP, with an email fallback for VASPs on neither
     cons:
-    - Envoy is a Corporate plan add-on ($999 a month, 12-month term) with no published add-on price
+    - Sold on a 12-month plan, with a 6-month minimum option
     - No TRUST, GTR, CODE or Sygna route found; TRISA and TRP links are vendor-stated
     - Self-hosted wallets checked by signature only, on five EVM networks
-    legacy_price_shown: Envoy Travel Rule add-on on request
-    legacy_rating_shown: null
     segments: []
-  - slug: trp
-    name: TRP
-    award: Best Published Travel Rule Pricing
-    tagline: Hosted Travel Rule API with published per-message pricing, its own VASP registry and an email fallback for self-hosted wallets.
-    coverage: Global (vendor-stated)
-    size: Small to mid-sized VASPs
-    pros:
-    - Published pricing, from a €2,000 deposit that becomes your message balance
-    - Public API docs covering IVMS101, Travel Addresses, a VASP registry and signed callbacks
-    - Self-hosted wallet checks by email self-attestation or Satoshi Test on BTC, ETH and TRON
-    cons:
-    - No legal entity named and no certifications stated; docs name only the KYCAID TRP Team
-    - Called interoperable, but no connection to TRISA, TRUST, GTR or Sygna is documented
-    - Domain registered in 2025, shares its name with the open Travel Rule Protocol of the OpenVASP Association, minimum commitment not disclosed
-    legacy_price_shown: €2,000 deposit + per message
-    legacy_rating_shown: null
-    segments: []
+
 age-verification:
   title: Best Age Verification Providers in 2026
   providers:
   - slug: yoti
+    board_line: "Seven age check methods in one integration"
+    board_con: "€950,000 data protection fine in Spain (March 2026), which it is appealing"
     price_item: Age check
     name: Yoti
     award: Best Age Check Specialist
+    card_con: 2
     tagline: Seven accepted age check methods behind one integration, with an ACCS 1:2025 age assurance certificate we confirmed in the registry.
     coverage: Global, 200+ countries and territories
     size: null
@@ -1975,13 +2212,15 @@ age-verification:
     - Age estimation results published by NIST under Yoti's name
     - The business receives only the estimated age or an over or under result
     cons:
-    - Its pricing page was offline on 10 Dec 2026, so confirm the £0.15 per check price listed in November
+    - No public prices since it removed its price page in December 2026
     - Spain's data protection authority fined Yoti €950,000 in March 2026 over its Digital ID app; Yoti is appealing
     - Open banking age checks are not listed
     legacy_price_shown: null
     legacy_rating_shown: null
     segments: []
   - slug: shufti-pro
+    board_line: "Face age estimate, then ID or database checks"
+    board_con: "No entry in the ACCS public registry"
     name: Shufti Pro
     award: Editor's Choice
     tagline: On-device facial age estimation that steps up to database or document checks when confidence is low, with NIST results under its name.
@@ -1999,6 +2238,9 @@ age-verification:
     legacy_rating_shown: null
     segments: []
   - slug: ondato
+    board_label: Best for Reusable Age Checks
+    board_line: "Selfie age check with a reusable token"
+    board_con: "The volumes behind its per-check prices are not published"
     price_item: Age verification
     name: Ondato
     award: null
@@ -2010,7 +2252,7 @@ age-verification:
     - OnAge reusable age token for returning users
     cons:
     - Age verification costs €0.30 to €0.01 per check, but the volume behind each price is not published
-    - No liveness lab letter in Ondato's own name; its liveness comes from an unnamed supplier
+    - No liveness lab letter in Ondato's own name; its liveness comes from FaceTec
     - Its age page does not say whether the client receives only an over or under result
     legacy_price_shown: From €0.01
     segments: []
@@ -2048,39 +2290,20 @@ age-verification:
     legacy_price_shown: $1.35/verification
     legacy_rating_shown: null
     segments: []
-  - slug: persona
-    name: Persona
-    award: Most age check methods
-    tagline: Age checks from selfie estimation and email inference to ID, database and digital ID, in one platform.
-    coverage: Global
-    size: Mid-market to Enterprise
+  - slug: veriff
+    name: Veriff
+    award: null
+    tagline: "Database check first, then a selfie estimate, then an ID document, in one flow with a threshold you set."
+    coverage: "Global"
+    size: null
     pros:
-    - Selfie age estimation, email-based inference, phone, credit card, ID, database and digital ID checks
-    - Users can reuse a verified age attribute such as 18+
-    - Flows are configurable per market and risk level
+    - "Starts with a database check in the US, UK and Brazil, then steps up to a selfie and an ID document"
+    - "Age Validation returns pass or fail instead of the date of birth"
+    - "On the German KJM list of age verification systems"
     cons:
-    - You assemble and tune the flows yourself
-    - Only the entry plan is priced (from $250/month on a 12-month term); larger plans are quoted
-    - Method details sit in help-centre articles rather than a single product page
-    legacy_price_shown: From $250/mo
-    legacy_rating_shown: null
-    segments: []
-  - slug: sumsub
-    name: Sumsub
-    award: Best All-in-One Platform
-    tagline: Document checks, selfie age estimation and database checks in one platform, with published per-verification pricing.
-    coverage: Global
-    size: SMB to Enterprise
-    pros:
-    - Offers document, selfie age estimation and non-document database checks from one account
-    - Lists KJM approval for the German market on its age verification page
-    - Publishes per-verification pricing
-    cons:
-    - Its 99.8% age estimation accuracy figure is a vendor claim, not an independent test
-    - A full KYC platform can be more than a simple age gate needs
-    - Email and phone based age checks are not listed on its age verification page
-    legacy_price_shown: From $1.35/verification
-    legacy_rating_shown: null
+    - "No confirmed age assurance certificate"
+    - "By default, Enterprise age estimation data is kept 90 days and then 3 years in archive"
+    - "ID images and dates of birth of 8,583 Total Wireless customers were taken from its systems in November 2025"
     segments: []
   - slug: kycaid
     name: KYCAID
@@ -2094,7 +2317,7 @@ age-verification:
     - Published entry price of €0.75 per verification
     cons:
     - Names no age assurance certification or regulator approval
-    - Its age page does not say what the client receives or how long images are kept
+    - "Retention periods are set by the client and run up to 5 years for biometric data, per its terms"
     - No published accuracy figures for its age estimation
     legacy_price_shown: From €0.50/check
     legacy_rating_shown: null
@@ -2114,21 +2337,58 @@ age-verification:
     - 'Only two age check methods: selfie estimation and ID documents'
     - Founded in 2023, a shorter track record than most ranked providers
     segments: []
+  # 16 Dec 2026, full rescore: Veriff 2.65 passed Socure 2.525 (retention terms recorded 11 to 14 Dec). Positions 11 and up come from the records.
+  - slug: persona
+    name: Persona
+    award: Most age check methods
+    tagline: Age checks from selfie estimation and email inference to ID, database and digital ID, in one platform.
+    coverage: Global
+    size: Mid-market to Enterprise
+    pros:
+    - Selfie age estimation, email-based inference, phone, credit card, ID, database and digital ID checks
+    - Users can reuse a verified age attribute such as 18+
+    - Flows are configurable per market and risk level
+    cons:
+    - You assemble and tune the flows yourself
+    - Only the entry plan is priced (from $250/month on a 12-month term); larger plans are quoted
+    - Method details sit in help-centre articles rather than a single product page
+    legacy_price_shown: From $250/mo
+    legacy_rating_shown: null
+    segments: []
   - slug: socure
     name: Socure
     award: null
-    tagline: Age assurance that checks entered details against its identity graph first and escalates to documents when needed.
-    coverage: Global, document checks in 190 countries
+    tagline: "Checks email, phone and identity data first, then asks for a selfie or an ID only when the result calls for it."
+    coverage: "Global; strongest on US identity data"
     size: null
     pros:
-    - Passive data age checks on its identity network graph, with no document
-    - Escalates age estimation into document checks or guardian flows
-    - Facial, ID, mobile, digital ID and email age checks on one platform
+    - "Email, phone and data checks run before any selfie or document"
+    - "Returns only an age threshold flag, per Socure"
+    - "Checks the selfie for deepfakes, virtual cameras and borrowed faces"
     cons:
-    - No age assurance certificate or NIST age estimation results under its name
-    - Its age page does not say what the client receives or how long data is kept
-    - Age check prices are not published separately
+    - "No age assurance certificate, NIST age estimation result or KJM listing found"
+    - "No price published for its age checks"
+    - "Does not describe a buffer above the legal age"
     segments: []
+  - slug: sumsub
+    name: Sumsub
+    award: Best All-in-One Platform
+    card_con: 3
+    tagline: Document checks, selfie age estimation and database checks in one platform, with published per-verification pricing.
+    coverage: Global
+    size: SMB to Enterprise
+    pros:
+    - Offers document, selfie age estimation and non-document database checks from one account
+    - On the German KJM list of age verification systems
+    - Publishes per-verification pricing
+    cons:
+    - Its 99.8% age estimation accuracy figure is a vendor claim, not an independent test
+    - A full KYC platform can be more than a simple age gate needs
+    - Email and phone based age checks are not listed on its age verification page
+    legacy_price_shown: From $1.35/verification
+    legacy_rating_shown: null
+    segments: []
+
 nigeria:
   title: Best KYC & AML Providers for Nigeria in 2026
   # Scored providers: a NIN or BVN check against a government database documented by the vendor (owner, 2026-11-17).
@@ -2360,17 +2620,17 @@ south-africa:
   - slug: relycomply
     name: RelyComply
     award: Best South African-Built Platform
-    tagline: KYC, KYB and AML platform with offices in Johannesburg and Cape Town and goAML reporting built in.
+    tagline: KYC, KYB and AML platform built in South Africa, with CIPC registry checks and goAML reporting.
     coverage: South Africa and UK
     size: null
     pros:
-    - Offices in Johannesburg and Cape Town, plus London
-    - KYC, KYB, transaction monitoring, case management and goAML reporting in one platform
-    - Named clients include Standard Bank and SnapScan
+    - Checks businesses against CIPC and traces owners through companies and trusts
+    - KYC, KYB, screening, transaction monitoring, case management and goAML reporting on one customer record
+    - Named clients include Standard Bank, iKhokha and SnapScan
     cons:
-    - Disclosed a September 2026 cyber incident affecting systems that hold customer data; forensic review still ongoing at the latest update found (22 Sep 2026)
+    - Customer data was removed in a September 2026 cyber incident, and the forensic review could not say which records
     - No published pricing
-    - Smaller, younger company than established category players
+    - API reference is not public
     legacy_price_shown: Custom pricing
     legacy_rating_shown: null
     segments: []
@@ -2425,13 +2685,87 @@ singapore:
     - Data centers in the US or EU only, with no Singapore hosting option
     - Only the Essential plan is priced (from $250 a month), with a 12-month minimum term
     segments: []
+  - slug: seon
+    name: SEON
+    award: null
+    tagline: "Fraud signals and identity checks with hosting in Singapore; its Singpass route is still in a sandbox."
+    coverage: "200+ countries"
+    size: null
+    pros:
+    - "AWS Singapore is one of five hosting regions a client can choose"
+    - "Has an office in Singapore and a public list of sub-processors"
+    - "Customer risk scoring, ongoing screening and selfie re-verification after onboarding"
+    cons:
+    - "Singpass is listed as sandbox only, and needs a local entity and your own agreement"
+    - "No Myinfo business or ACRA check described"
+    - "Names no client supervised by MAS"
+    segments: []
 
 kyc:
   title: Best KYC Providers in 2026
+  # Every reviewed provider that sells ID document and selfie checks for people together with sanctions and PEP screening,
+  # with its own or a partner's technology, is listed (owner, 17 Dec 2026). Order: KYC 1.0 (node scripts/rescore-kyc.mjs). Entries with no tagline or cons read them from the provider record (listOf).
   providers:
+  - slug: didit
+    award: Editor's Choice
+    name: Didit
+    board_line: A price for every check and a free plan
+    board_con: AML screening was $0.27 in our console, $0.20 on the price page
+  - slug: sumsub
+    name: Sumsub
+    board_line: ID checks, KYB, screening and monitoring
+    board_con: $149 monthly minimum, or $299 with screening
+    award: Best All-in-One Platform
+    tagline: Identity verification, KYB, AML screening and transaction monitoring in one platform, with prices published per verification.
+    coverage: Global, 220+ countries and territories
+    size: SMB to Enterprise
+    pros:
+    - Liveness tested by iBeta to ISO/IEC 30107-3 Level 3 (Sep 2026)
+    - Sanctions, PEP and adverse-media screening from the Compliance plan, plus KYB registry checks in 200+ countries and territories
+    - Basic plan published at $1.35 per verification, plus a 14-day trial with 50 free checks
+    cons:
+    - Monthly minimums of $149 (Basic) and $299 (Compliance), and KYB is only on the custom plan
+    - Transaction monitoring is only in the custom, quote-based plan
+    - Support hours are not published
+    legacy_price_shown: From $1.35/verification
+  - slug: veriff
+    name: Veriff
+    board_line: ID checks with human review on higher plans
+    board_con: Sanctions and PEP screening costs $0.64 extra
+    award: Best for Self-Serve Pricing
+    tagline: Automated identity verification with human review on higher plans, PEP and sanctions screening as a per-check add-on.
+    coverage: Global, 230+ countries and territories
+    size: SMB to Enterprise
+    pros:
+    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 2, plus FIDO Face Verification and DocAuth certification
+    - On the UK DIATF register, valid to Jan 2029
+    - Self-serve plans published from $0.80 per verification with a $49 monthly minimum
+    cons:
+    - PEP and sanctions screening costs $0.64 extra per verification
+    - Human review is only on Plus ($1.39) and Premium ($1.89); Essential is fully automated
+    - KYB is quoted only, and its sign-up page still describes a limited access program
+    legacy_price_shown: From $0.80/verification ($49/mo min)
+  - slug: idenfy
+    name: iDenfy
+    award: Best for Approved-Only Billing
+    tagline: Published per-check KYC pricing, with an option to pay only for verifications that pass, plus KYB and AML screening plans.
+    size: SMB to Mid-market
+    pros:
+    - 'Approved-only billing option: rejected verifications cost nothing'
+    - Published self-serve pricing ($1.35 per check on Basic) with a free trial
+    - KYB across 180+ company registries, with full ownership mapping and KYC on shareholders
+    cons:
+    - AML screening and transaction monitoring are sold as separate plans and products
+    - Its ISO/IEC 30107-3 liveness result is vendor-stated only
+    - Primary focus and case studies skew toward the EU market
+    legacy_price_shown: From $1.35/verification
+  - slug: seon
+    name: SEON
+    tagline: ID, selfie and eID checks next to device and digital-footprint fraud signals, with AML screening on the Premium plan.
+    card_con: 3
+    price_from: false   # the record's starting price buys fraud checks only
   - slug: shufti-pro
     name: Shufti Pro
-    award: Editor's Choice
     tagline: KYC, AML screening and KYB across 240+ countries and territories in 150+ languages, as SaaS, private cloud or on-premise.
     coverage: Global, 240+ countries and territories
     size: SMB to Enterprise
@@ -2444,52 +2778,10 @@ kyc:
     - Transaction monitoring is only on the quote-only Enterprise plan
     - Setup fees, minimums and trial terms are not stated on the pricing page
     legacy_price_shown: Free (10/mo); from $1.50/verification
-  - slug: sumsub
-    name: Sumsub
-    award: Best All-in-One Platform
-    tagline: Identity verification, KYB, AML screening and transaction monitoring in one platform, with prices published per verification.
-    coverage: Global, 220+ countries and territories
-    size: SMB to Enterprise
-    pros:
-    - Liveness tested by iBeta to ISO/IEC 30107-3 Level 3 (Sep 2026)
-    - Sanctions, PEP and adverse-media screening from the Compliance plan, plus KYB registry checks in 200+ countries and territories
-    - Basic plan published at $1.35 per verification, plus a 14-day trial with 50 free checks
-    cons:
-    - Monthly minimums of $149 (Basic) and $299 (Compliance) apply on top of per-check fees
-    - Transaction monitoring is only in the custom, quote-based plan
-    - SOC 2 Type 2 and ISO/IEC 27001 are vendor-stated, with no report or certificate linked from its Trust Center
-    legacy_price_shown: From $1.35/verification
-  - slug: veriff
-    name: Veriff
-    award: Best for Self-Serve Pricing
-    tagline: Automated identity verification with human review on higher plans, PEP and sanctions screening as a per-check add-on.
-    coverage: Global, 230+ countries and territories
-    size: SMB to Enterprise
-    pros:
-    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 2, plus FIDO Face Verification and DocAuth certification
-    - On the UK DIATF register, valid to Jan 2029
-    - Self-serve plans published from $0.80 per verification with a $49 monthly minimum
-    cons:
-    - PEP and sanctions screening costs $0.64 extra per verification
-    - Human review is only on Plus ($1.39) and Premium ($1.89); Essential is fully automated
-    - KYB, added through the Vespia acquisition, is in a limited access program
-    legacy_price_shown: From $0.80/verification ($49/mo min)
-  - slug: kycaid
-    name: KYCAID
-    award: Best for Per-Check Pricing
-    tagline: Pay per check for documents, faces, AML screening, adverse media and transaction monitoring, all available on every plan.
-    coverage: Global
-    size: SMB to Mid-market
-    pros:
-    - Document check €0.50 and face verification €0.25 as single modules, or €0.75 for both as Basic KYC
-    - AML database screening, adverse media and transaction monitoring checks on all plans, billed per check
-    - Customisable verification flows from one dashboard, with multiple workspaces in one account
-    cons:
-    - No SOC 2 report yet (KYCAID expects one in early 2027) and no published ISO/IEC 30107-3 liveness test
-    - Ongoing monitoring is a €100 monthly add-on on top of per-check prices
-    - Native mobile SDKs are provided on request, not in the public docs
-    legacy_price_shown: From €0.50/check
+  - slug: complycube
+    name: ComplyCube
   - slug: persona
+    card_con: 2
     name: Persona
     award: Best for Flexible Orchestration
     tagline: No-code workflows that combine document, selfie, database, watchlist and business checks in reusable templates.
@@ -2514,71 +2806,25 @@ kyc:
     - '10,000+ document types from 192 countries, with NFC and video identification'
     - 'KYB, AML screening and ongoing monitoring on the same platform'
     cons:
-    - 'No liveness lab letter in Ondatos own name; its liveness comes from an unnamed supplier'
+    - "No liveness lab letter in Ondato's own name; its liveness comes from FaceTec"
     - 'Volume tiers behind its price ranges are not published'
     - 'ISO/IEC 27001 and eIDAS certification shown without a certifier or certificate number'
     legacy_price_shown: 'From €0.50/verification'
     segments: []
-  - slug: incode
-    name: Incode
-    award: Best for Enterprise Biometrics
-    tagline: Biometric onboarding and authentication platform, with sanctions and PEP screening sold as a Watchlist module.
-    coverage: Global, 190+ countries
-    size: Mid-market to Enterprise
-    pros:
-    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 3 on iOS and Android
-    - 4,900+ ID document types across 190+ countries, with NFC chip reading in the mobile SDK
-    - Deepsight module for deepfake and synthetic ID defense
-    cons:
-    - No published pricing; licensing is quoted by volume and deployment scope
-    - Screening is a separate Watchlist module, and we found no transaction monitoring on its pages
-    - SOC 2 Type 2, ISO/IEC 27001 and Kantara IAL2 are listed only on its trust centre
-    legacy_price_shown: Custom pricing
-  - slug: veridas
-    name: Veridas
-    award: Best for Face and Voice Biometrics
-    tagline: In-house face and voice biometrics, with PEP and sanctions checks run on ComplyAdvantage data.
-    coverage: 25 countries, strongest in Spain and Latin America
-    size: Mid-market to Enterprise
-    pros:
-    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 2, and voice liveness to Level 1
-    - eIDAS identity-proofing certificate (ETSI TS 119 461) issued by DEKRA
-    - Named a Visionary in Gartner's Magic Quadrant for Identity Verification in 2025 and 2026
-    cons:
-    - PEP and AML screening is a third-party check on ComplyAdvantage data
-    - No prices on its own site; the AWS Marketplace price needs a 12-month contract
-    - Merged into Fourthline in November 2026, with the platforms to be integrated in phases, so product and brand changes are likely
-    legacy_price_shown: From $1.37/verification (AWS, 12-mo contract)
-  - slug: idenfy
-    name: iDenfy
-    award: Best for Approved-Only Billing
-    tagline: Published per-check KYC pricing, with an option to pay only for verifications that pass, plus KYB and AML screening plans.
-    size: SMB to Mid-market
-    pros:
-    - 'Approved-only billing option: rejected verifications cost nothing'
-    - Published self-serve pricing ($1.35 per check on Basic) with a free trial
-    - KYB across 180+ company registries, with full ownership mapping and KYC on shareholders
-    cons:
-    - AML screening and transaction monitoring are sold as separate plans and products
-    - Its ISO/IEC 30107-3 liveness result is vendor-stated only
-    - Primary focus and case studies skew toward the EU market
-    legacy_price_shown: From $1.35/verification
-
-  - slug: signicat
-    name: Signicat
-    award: Best for European eIDs
-    tagline: KYC and KYB on one platform with PEP, sanctions and adverse-media screening, plus 35+ mostly European eID methods.
-    coverage: Europe
-    size: Mid-market to Enterprise
-    pros:
-    - PEP, sanctions and adverse-media screening inside the onboarding platform
-    - ReadID NFC chip reading, listed on the UK DIATF register (Kantara, valid to Jun 2029)
-    - ISO/IEC 27001:2022 certified by DNV (valid to Oct 2029), plus ENS High in Spain
-    cons:
-    - No published pricing; setup, subscription and transaction fees are quoted
-    - Screening list data comes from partners such as Trapets, and we found no transaction monitoring
-    - Coverage strength is concentrated in Europe rather than global
-    legacy_price_shown: Custom pricing
+  - slug: aiprise
+    name: AiPrise
+    card_con: 3
+  - slug: zyphe
+    name: Zyphe
+  - slug: socure
+    name: Socure
+  - slug: regula
+    name: Regula
+    card_con: 3
+  - slug: lexisnexis
+    name: LexisNexis Risk Solutions
+  - slug: onfido
+    name: Onfido
   - slug: gbg
     name: GBG
     award: Best for Data-Driven Verification
@@ -2594,6 +2840,139 @@ kyc:
     - Transaction monitoring is a separate product, GBG Predator
     - Broad product lineup spanning multiple acquisitions can be complex to navigate
     legacy_price_shown: Custom pricing
+  - slug: jumio
+    name: Jumio
+  - slug: veridas
+    name: Veridas
+    award: Best for Face and Voice Biometrics
+    tagline: In-house face and voice biometrics, with PEP and sanctions checks run on ComplyAdvantage data.
+    coverage: 25 countries, strongest in Spain and Latin America
+    size: Mid-market to Enterprise
+    pros:
+    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 2, and voice liveness to Level 1
+    - eIDAS identity-proofing certificate (ETSI TS 119 461) issued by DEKRA
+    - Named a Visionary in Gartner's Magic Quadrant for Identity Verification in 2025 and 2026
+    cons:
+    - PEP and AML screening is a third-party check on ComplyAdvantage data
+    - No prices on its own site; the AWS Marketplace price needs a 12-month contract
+    - Merged into Fourthline in November 2026, with the platforms to be integrated in phases, so product and brand changes are likely
+    legacy_price_shown: From $1.37/verification (AWS, 12-mo contract)
+  - slug: fourthline
+    name: Fourthline
+  - slug: yoti
+    name: Yoti
+    tagline: Document, selfie and liveness checks with human review by its own team, a reusable Digital ID app and eight age check methods.
+  - slug: incode
+    name: Incode
+    award: Best for Enterprise Biometrics
+    tagline: Biometric onboarding and authentication platform, with sanctions and PEP screening sold as a Watchlist module.
+    coverage: Global, 190+ countries
+    size: Mid-market to Enterprise
+    pros:
+    - Passive liveness tested by iBeta to ISO/IEC 30107-3 Level 3 on iOS and Android
+    - 4,900+ ID document types across 190+ countries, with NFC chip reading in the mobile SDK
+    - Deepsight module for deepfake and synthetic ID defense
+    cons:
+    - No published pricing; licensing is quoted by volume and deployment scope
+    - Screening is a separate Watchlist module, and we found no transaction monitoring on its pages
+    - SOC 2 Type 2 is vendor-stated, and its Kantara IAL2 entry was awaiting a renewal submission in December 2026
+    legacy_price_shown: Custom pricing
+  - slug: kycaid
+    name: KYCAID
+    award: Best for Per-Check Pricing
+    tagline: Pay per check for documents, faces, AML screening, adverse media and transaction monitoring, all available on every plan.
+    coverage: Global
+    size: SMB to Mid-market
+    pros:
+    - Document check €0.50 and face verification €0.25 as single modules, or €0.75 for both as Basic KYC
+    - AML database screening, adverse media and transaction monitoring checks on all plans, billed per check
+    - Customisable verification flows from one dashboard, with multiple workspaces in one account
+    cons:
+    - "No SOC 2 report published, and no lab letter found for its liveness check"
+    - Ongoing monitoring is a €100 monthly add-on on top of per-check prices
+    - Native mobile SDKs are provided on request, not in the public docs
+    legacy_price_shown: From €0.50/check
+  - slug: idnow
+    name: IDnow
+  - slug: smartsearch
+    name: SmartSearch
+  - slug: advance-ai
+    name: Advance.AI
+  - slug: kychub
+    name: KYC Hub
+  - slug: signicat
+    name: Signicat
+    award: Best for European eIDs
+    tagline: KYC and KYB on one platform with PEP, sanctions and adverse-media screening, plus 35+ mostly European eID methods.
+    coverage: Europe
+    size: Mid-market to Enterprise
+    pros:
+    - PEP, sanctions and adverse-media screening inside the onboarding platform
+    - ReadID NFC chip reading, listed on the UK DIATF register (Kantara, valid to Jun 2029)
+    - ISO/IEC 27001:2022 certified by DNV (valid to Oct 2029), plus ENS High in Spain
+    cons:
+    - No published pricing; setup, subscription and transaction fees are quoted
+    - Screening list data comes from partners such as Trapets, and we found no transaction monitoring
+    - Coverage strength is concentrated in Europe rather than global
+    legacy_price_shown: Custom pricing
+  - slug: mitek
+    name: Mitek
+  - slug: plaid
+    name: Plaid
+    card_con: 3
+  - slug: kyc360
+    name: KYC360
+    card_con: 2
+  - slug: trulioo
+    name: Trulioo
+    card_con: 2
+  - slug: relycomply
+    name: RelyComply
+  - slug: signzy
+    name: Signzy
+  - slug: hyperverge
+    name: HyperVerge
+  - slug: membercheck
+    name: MemberCheck
+    tagline: PEP, sanctions and adverse-media screening with document, selfie and liveness checks on the same record.
+  - slug: idfy
+    name: IDfy
+    card_con: 2
+  - slug: namescan
+    name: NameScan
+    tagline: Pay-as-you-go sanctions and PEP screening, with ID, document and liveness checks sold as separate credits.
+    price_from: false   # the record's price is a name screening, ID checks have no price
+  - slug: au10tix
+    name: AU10TIX
+    card_con: 3
+  - slug: experian-crosscore
+    name: Experian CrossCore
+    card_con: 2
+  - slug: fullcircl
+    name: FullCircl
+  - slug: sardine
+    name: Sardine
+    tagline: Device and behavior signals first, with document and selfie liveness checks as a step-up, plus sanctions screening.
+  - slug: alloy
+    name: Alloy
+    card_con: 2
+  - slug: blockpass
+    name: Blockpass
+    tagline: 'KYC for crypto firms: ID documents, face match with liveness, proof of address, screening and reusable profiles.'
+    cons:
+    - Liveness is vendor-stated, with no lab test claimed
+    price_item: KYC check (ID document + face match)
+  - slug: width
+    name: WIDTH
+    tagline: Compliance platform for Singapore and Asia-Pacific with ID, face match and device checks, screening and wallet checks.
+    cons:
+    - Liveness is vendor-stated, with no lab test claimed
+  - slug: idmerit
+    price_from: false   # the record's figure is a third-party listing (Capterra)
+    name: IDMERIT
+  - slug: horuscheck
+    name: HorusCheck
+
 uk:
   title: Best KYC & AML Providers for the UK in 2026
   # Only providers with a service on the UK DVS register (owner, 2026-11-10). Register checked 10 Nov 2026:
@@ -2611,7 +2990,7 @@ uk:
     - Liveness tested by iBeta to ISO/IEC 30107-3 Level 3 (January 2026)
     - In-branch identity checks at the Post Office for people who cannot verify online
     cons:
-    - Document and selfie identity verification is quoted, not on the public price list
+    - No public prices since it removed its price page in December 2026
     - Spain's data protection authority fined Yoti €950,000 in March 2026 over its Digital ID app; Yoti is appealing
     - Support hours are not published
     segments: []
@@ -2689,21 +3068,6 @@ uk:
     - The iBeta letters date from 2019 and 2020 and cover older IDLive Face versions
     - No country or document count published
     segments: []
-  - slug: onfido
-    name: Onfido
-    award: Best for Developer SDKs
-    tagline: Entrust IDV is on the DVS register for identity, Right to Work, Right to Rent and DBS checks, with broad document coverage.
-    coverage: Global, 195 countries
-    size: null
-    pros:
-    - Entrust IDV is on the DVS register with Right to Work, Right to Rent and DBS (Kantara, Mar 2026 to Mar 2029)
-    - Strong developer SDKs and API tooling
-    - More than 2,500 document types across 195 countries
-    cons:
-    - No published pricing; quoted via Entrust sales
-    - AML/watchlist screening is a separate module
-    - Mixed reviews on support responsiveness
-    segments: []
   - slug: iproov
     name: iProov
     award: Best for Face Verification
@@ -2718,6 +3082,21 @@ uk:
     - The register entry lists no supplementary codes, so check Right to Work or DBS use with iProov
     - Document checks and AML screening need another vendor
     - No published pricing; quoted on request
+    segments: []
+  - slug: onfido
+    name: Onfido
+    award: Best for Developer SDKs
+    tagline: Entrust IDV is on the DVS register for identity, Right to Work, Right to Rent and DBS checks, with broad document coverage.
+    coverage: Global, 195 countries
+    size: null
+    pros:
+    - Entrust IDV is on the DVS register with Right to Work, Right to Rent and DBS (Kantara, Mar 2026 to Mar 2029)
+    - Strong developer SDKs and API tooling
+    - More than 2,500 document types across 195 countries
+    cons:
+    - No published pricing; quoted via Entrust sales
+    - AML/watchlist screening is a separate module
+    - Mixed reviews on support responsiveness
     segments: []
   - slug: signicat
     name: Signicat
@@ -2778,6 +3157,7 @@ uk:
     - Document, selfie and liveness checks come from partners, so their lab results are not Experian's own
     - No public API documentation or self-serve sandbox
     segments: []
+
 know-your-agent:
   title: Best Know Your Agent (KYA) Providers in 2026
   providers:
@@ -2848,6 +3228,21 @@ know-your-agent:
     - No separate KYA release status or price; sold through sales
     legacy_price_shown: null
     legacy_rating_shown: null
+    segments: []
+  - slug: seon
+    name: SEON
+    award: null
+    tagline: "Detects and names AI agents in web sessions as part of its device intelligence, and routes risky actions to a selfie check."
+    coverage: null
+    size: null
+    pros:
+    - "Names 17 agents and flags unknown ones from device and behaviour signals"
+    - "Checks Web Bot Auth signatures and returns the result"
+    - "Public documentation, with the JavaScript agent on npm"
+    cons:
+    - "Does not bind an agent to a verified person or business"
+    - "No permission limits, expiry or revocation described"
+    - "No score for how far an agent can be trusted"
     segments: []
   - slug: socure
     name: Socure
@@ -2981,6 +3376,35 @@ eu:
     - Only the entry plan has a published price, and it carries a 12-month minimum term
     - Flexibility means a steeper configuration curve
     segments: []
+  - slug: ondato
+    name: Ondato
+    award: null
+    tagline: 'Smart-ID and Mobile-ID in its docs, plus document, NFC and video identification, with published per-check prices in euros.'
+    coverage: 'Global'
+    pros:
+    - 'Smart-ID and Mobile-ID are documented in its developer docs'
+    - 'Identity proofing certified under eIDAS in April 2025, per Ondato'
+    - 'Published per-check prices in euros, charged only for completed verifications'
+    cons:
+    - 'The eIDAS certificate has no published certifier or number'
+    - "No liveness lab letter in Ondato's own name; its liveness comes from FaceTec"
+    - 'Its docs document only Smart-ID and Mobile-ID among EU eIDs'
+    segments: []
+  - slug: idenfy
+    name: iDenfy
+    award: null
+    tagline: "Lithuanian provider with published prices and an ETSI TS 119 461 assessment you can open."
+    coverage: "200+ countries and territories"
+    size: null
+    pros:
+    - "Declaration of conformity for remote identity proofing (ETSI TS 119 461, EZU), valid to September 2027"
+    - "Data is stored in the EU by default"
+    - "Published price of $1.35 per check on Basic, with approved-only billing as an add-on"
+    cons:
+    - "The certificate covers ETSI TS 119 461 version 1.1.1, not the newer 2.1.1"
+    - "No iBeta liveness letter found under its name"
+    - "$135 monthly minimum on Basic"
+    segments: []
   - slug: complycube
     name: ComplyCube
     award: null
@@ -2995,20 +3419,6 @@ eu:
     - eID checks are on the quote-only Growth tier and above
     - No iBeta liveness letter found under its name
     - Smaller scale and brand recognition than category leaders
-    segments: []
-  - slug: ondato
-    name: Ondato
-    award: null
-    tagline: 'Smart-ID and Mobile-ID in its docs, plus document, NFC and video identification, with published per-check prices in euros.'
-    coverage: 'Global'
-    pros:
-    - 'Smart-ID and Mobile-ID are documented in its developer docs'
-    - 'Identity proofing certified under eIDAS in April 2025, per Ondato'
-    - 'Published per-check prices in euros, charged only for completed verifications'
-    cons:
-    - 'The eIDAS certificate has no published certifier or number'
-    - 'No liveness lab letter in Ondatos own name; its liveness comes from an unnamed supplier'
-    - 'Its docs document only Smart-ID and Mobile-ID among EU eIDs'
     segments: []
   - slug: incode
     name: Incode
@@ -3038,12 +3448,49 @@ eu:
     cons:
     - Merged into Fourthline in November 2026, with the platforms to be integrated in phases, so product and brand changes are likely
     - No prices on its own site; the AWS Marketplace price needs a 12-month contract
-    - No SOC 2 Type II statement found, and its only public ISO 27001 certificate copy expired in March 2024
+    - SOC 2 Type II is shown as a one-page certificate, and the report itself is not published
     segments: []
+
 fraud-prevention:
   title: Best Fraud Prevention Solutions for Banks and Fintechs in 2026
   providers:
+  - slug: seon
+    board_line: "Device and behavioural signals, rules you can backtest"
+    name: SEON
+    award: Editor's Choice
+    tagline: Device, behavioural and digital-footprint signals with rules you can backtest, and a published entry plan.
+    price_item: Starter plan
+    pros:
+    - Device intelligence, behavioural biometrics, link analysis and consortium data from 5,000+ customers
+    - New and changed rules can be backtested on past transactions while the live rule keeps running
+    - Starter plan published at $699 a month for 2,500 fraud checks
+    cons:
+    - No check fraud product described
+    - No instant payment rail named
+    - Case management and SAR filing are on the Premium plan only
+    segments: []
+  - slug: datavisor
+    board_label: Best for Payments, Logins and Applications
+    board_line: "Payments, logins and applications in one platform"
+    board_con: "Prices on request, and the API guide is behind a form"
+    name: DataVisor
+    award: null
+    tagline: "Payments, logins and applications decided on one platform, with its own device signals and cases filed to FinCEN."
+    coverage: null
+    size: null
+    pros:
+    - "Covers all six fraud types we track, and can warn the customer, hold a payment or step up a check"
+    - "Rule changes can be backtested, run in shadow mode and rolled back"
+    - "Names RTP and FedNow, and runs in the cloud or on-premises"
+    cons:
+    - "Prices are quoted only, and the API guide sits behind a form"
+    - "Shows a SOC badge without saying which type of report it has"
+    - "No payee name check described"
+    legacy_price_shown: "Custom pricing"
+    legacy_rating_shown: null
+    segments: []
   - slug: sardine
+    board_line: "Signals that spot coached sessions, plus check fraud"
     name: Sardine
     award: Best for Device and Behaviour Signals
     tagline: Device and behaviour signals that spot coached sessions, with check fraud, named instant rails and shadow mode for new rules.
@@ -3057,19 +3504,35 @@ fraud-prevention:
     - Prices are quoted only
     - No deployment or hosting region details published
     segments: []
-  - slug: seon
-    name: SEON
-    award: Editor's Choice
-    tagline: Device, behavioural and digital-footprint signals with rules you can backtest, and a published entry plan.
-    price_item: Starter plan
+  - slug: oscilar
+    name: Oscilar
+    award: null
+    tagline: "Fraud, AML, credit and onboarding rules in one workflow builder, with device signals and models trained on your data."
+    coverage: null
+    size: null
     pros:
-    - Device intelligence, behavioural biometrics, link analysis and consortium data from 5,000+ customers
-    - New and changed rules can be backtested on past transactions while the live rule keeps running
-    - Starter plan published at $699 a month for 2,500 fraud checks
+    - "Workflows written in plain language, then backtested or A/B tested"
+    - "Own device signals and behavioural biometrics, with links between accounts"
+    - "You can bring your own models, and SARs are filed to FinCEN from the case"
     cons:
-    - No check fraud product and no detection of scam payments the customer authorises described
-    - No instant payment rail named
-    - Case management and SAR filing are on the Premium plan only
+    - "Check fraud is not described"
+    - "RTP and FedNow are not named"
+    - "Prices are quoted only, and it has been on the market since March 2023"
+    legacy_price_shown: "Custom pricing"
+    legacy_rating_shown: null
+    segments: []
+  - slug: nice-actimize
+    name: NICE Actimize
+    tagline: Enterprise fraud management for large banks, on premises or as SaaS, covering cards, checks, scams, mules and new accounts.
+    price_from: false
+    pros:
+    - Covers all six fraud types we track, including check and deposit fraud
+    - "Strategies can be simulated before they go live, and each score shows the signals behind it"
+    - Automated SAR filing and AI help in investigations
+    cons:
+    - NICE is running a sale process for the unit
+    - "Device intelligence comes only from marketplace partners"
+    - No public documentation, and prices are quoted only
     segments: []
   - slug: hawkai
     name: Hawk AI
@@ -3083,6 +3546,23 @@ fraud-prevention:
     - Shared fraud data only for check images, through Mitek
     - No instant payment rail named as supported
     - API documentation is not public and prices are quoted only
+    segments: []
+  - slug: alloy
+    name: Alloy
+    award: null
+    tagline: "One decision engine over 300+ identity, fraud and AML data sources, with payment monitoring and direct filing to FinCEN."
+    coverage: "195 markets (per Alloy)"
+    size: "SMB to Enterprise"
+    pros:
+    - "Rule changes can be backtested, A/B tested or run in shadow mode first"
+    - "Names ACH, wire, RTP, FedNow and P2P payments, and can hold one before funds leave"
+    - "SARs and CTRs are filed to FinCEN from the case tool"
+    cons:
+    - "Device and behaviour signals come from partners, not from Alloy"
+    - "Prices are quoted, and partner data adds to the bill"
+    - "Check fraud is not described"
+    legacy_price_shown: "Custom pricing"
+    legacy_rating_shown: null
     segments: []
   - slug: unit21
     name: Unit21
@@ -3124,18 +3604,35 @@ fraud-prevention:
     - Fraud prevention is only in the top Custom (Enterprise) plan
     - Disclosed a security incident in February 2026
     segments: []
-  - slug: nice-actimize
-    name: NICE Actimize
-    tagline: Enterprise fraud management for large banks, on premises or as SaaS, covering cards, checks, scams, mules and new accounts.
+  - slug: experian-crosscore
+    name: Experian CrossCore
+    tagline: Orchestration of Experian identity data, device and NeuroID behavioural signals and partner document checks for banks and lenders.
     price_from: false
     pros:
-    - Covers all six fraud types we track, including check and deposit fraud
-    - Strategies can be simulated before they go live
-    - Automated SAR filing and AI help in investigations
+    - NeuroID behavioural analytics flag bots, account takeover and customers acting under coercion
+    - Precise ID scores identity theft, first-party and synthetic identity fraud at account opening (US)
+    - One API and workflow manager call Experian, partner and in-house services
     cons:
-    - NICE is running a sale process for the unit
-    - No device intelligence or decision explanations described
-    - No public documentation, and prices are quoted only
+    - No card, payment or check fraud scoring described
+    - "Public API specs and a sandbox cover only its UK identity, age and bank account checks"
+    - "No rule testing before go-live described, and the investigation tool comes with Hunter in the UK"
+    segments: []
+  - slug: featurespace
+    name: Featurespace
+    award: null
+    tagline: "Scores cards, transfers and checks against how each customer normally pays; owned by Visa since December 2024."
+    coverage: null
+    size: null
+    pros:
+    - "Covers all six fraud types we track, including check images"
+    - "Visa A2A Protect scores bank transfers through one API with 13 data fields"
+    - "Names NatWest, Danske Bank and Permanent TSB among its clients"
+    cons:
+    - "No security certificate named on its current site"
+    - "Testing a rule before it goes live is not described"
+    - "Prices are quoted only, with no public API docs"
+    legacy_price_shown: "Custom pricing"
+    legacy_rating_shown: null
     segments: []
   - slug: socure
     name: Socure
@@ -3163,23 +3660,13 @@ fraud-prevention:
     - Rules can be tried only in a sandbox; no backtesting or shadow mode described
     - Its fraud product is priced by quote; published prices cover screening only
     segments: []
-  - slug: experian-crosscore
-    name: Experian CrossCore
-    tagline: Orchestration of Experian identity data, device and NeuroID behavioural signals and partner document checks for banks and lenders.
-    price_from: false
-    pros:
-    - NeuroID behavioural analytics flag bots, account takeover and customers acting under coercion
-    - Precise ID scores identity theft, first-party and synthetic identity fraud at account opening (US)
-    - One API and workflow manager call Experian, partner and in-house services
-    cons:
-    - No card, payment or check fraud scoring described
-    - No public API documentation or self-serve sandbox
-    - No alert queue, rule testing before go-live or reason codes described
-    segments: []
+
 igaming-kyc:
   title: Best KYC Providers for Online Gambling in 2026
   providers:
   - slug: didit
+    board_line: "Face, device and document duplicate checks"
+    board_con: "No PAM or self-exclusion register connector found"
     name: Didit
     award: Editor's Choice
     tagline: Database checks in all six markets we track, face search and device checks against bonus abuse, at $0.33 a full KYC check.
@@ -3193,6 +3680,40 @@ igaming-kyc:
     - No PAM connector and no self-exclusion register connector found
     - No review of hard cases by Didit staff described
     - Founded in 2023, a shorter track record than most providers on this list
+    segments: []
+  - slug: veriff
+    board_line: "Named data sources and published prices"
+    board_con: "Across operators, it flags only known fraudsters"
+    name: Veriff
+    award: Best Database Coverage
+    tagline: Database checks with a named source in all six markets we track, from $0.80 a verification.
+    coverage: null
+    size: null
+    pros:
+    - Database checks in GB, the US, Germany, the Netherlands, Canada and Brazil
+    - "Flags a person, document or device already used in the account, plus a face blocklist"
+    - Liveness confirmed by iBeta at ISO/IEC 30107-3 Level 2
+    cons:
+    - "Duplicate checks run within one integration; across operators it flags only known fraudsters"
+    - AML screening and ongoing monitoring are paid add-ons
+    - ID images and dates of birth of 8,583 Total Wireless customers were taken from its systems in November 2025
+    segments: []
+  - slug: seon
+    board_label: Best for Email and Phone Signals
+    board_line: "Email, phone and device signals"
+    board_con: "Liveness tested to iBeta Level 1 only; ID checks launched in January 2026"
+    name: SEON
+    tagline: Fraud signals from email, phone and device data, with face and document duplicate checks.
+    coverage: null
+    size: null
+    pros:
+    - Duplicate detection by face and by exact document number
+    - Device fingerprinting and email and phone signals
+    - Risk scores that can trigger step-up checks on withdrawals
+    cons:
+    - Liveness is lab-tested to iBeta Level 1 only, and its document checks launched in January 2026
+    - No connector to a national self-exclusion register; its API keeps the operator's own list
+    - AML screening is not in the Starter plan
     segments: []
   - slug: sumsub
     name: Sumsub
@@ -3209,20 +3730,19 @@ igaming-kyc:
     - $1.35 a check on the Basic plan at 1,000 and 10,000 checks a month
     - An attacker in a support system went unnoticed for 18 months, reported in Feb 2026
     segments: []
-  - slug: veriff
-    name: Veriff
-    award: Best Database Coverage
-    tagline: Database checks with a named source in all six markets we track, from $0.80 a verification.
+  - slug: kycaid
+    name: KYCAID
+    tagline: Pay-per-check KYC with face duplicate checks, source of funds checks and Brazilian CPF lookups.
     coverage: null
     size: null
     pros:
-    - Database checks in GB, the US, Germany, the Netherlands, Canada and Brazil
-    - Device and network fingerprinting with VPN warnings
-    - Liveness confirmed by iBeta at ISO/IEC 30107-3 Level 2
+    - "Flags repeat faces and repeat documents across applicants"
+    - Source of funds checks can be added to the flow
+    - Pay-per-check prices with no monthly minimum
     cons:
-    - A face blocklist, but no 1:N face search across all your players described
-    - AML screening and ongoing monitoring are paid add-ons
-    - ID images and dates of birth of 8,583 Total Wireless customers were taken from its systems in November 2025
+    - Database checks with a named source only in Brazil
+    - "Blocks reuse of a device but describes no wider device risk signals"
+    - Ongoing monitoring is a €100 monthly add-on
     segments: []
   - slug: idenfy
     name: iDenfy
@@ -3240,6 +3760,7 @@ igaming-kyc:
     segments: []
   - slug: jumio
     name: Jumio
+    card_con: 2
     tagline: Face Lookup across past verifications, device and phone risk, and database checks in GB, the US and Brazil.
     coverage: null
     size: null
@@ -3266,20 +3787,6 @@ igaming-kyc:
     - Unit prices are not published; they show in the Dashboard or come from sales
     - No liveness lab letter found on iBeta's list
     segments: []
-  - slug: kycaid
-    name: KYCAID
-    tagline: Pay-per-check KYC with face duplicate checks, source of funds checks and Brazilian CPF lookups.
-    coverage: null
-    size: null
-    pros:
-    - Duplicate account attempts flagged by face matching
-    - Source of funds checks can be added to the flow
-    - Pay-per-check prices with no monthly minimum
-    cons:
-    - Database checks with a named source only in Brazil
-    - No device fingerprinting found
-    - Ongoing monitoring is a €100 monthly add-on
-    segments: []
   - slug: incode
     name: Incode
     tagline: Face duplicate detection and device signals, data checks first and a document only when needed.
@@ -3294,19 +3801,20 @@ igaming-kyc:
     - No published pricing
     - No source of funds collection or PAM connector found
     segments: []
-  - slug: seon
-    name: SEON
-    tagline: Fraud signals from email, phone and device data, with face and document duplicate checks.
+  - slug: veridas
+    name: Veridas
+    card_con: 2
+    tagline: Own biometrics with a deduplication check, Receita Federal checks in Brazil and AAMVA checks in the US.
     coverage: null
     size: null
     pros:
-    - Duplicate detection by face and by exact document number
-    - Device fingerprinting and email and phone signals
-    - Risk scores that can trigger step-up checks on withdrawals
+    - Deduplication check in its iGaming flow
+    - Receita Federal checks in Brazil and DMV checks through AAMVA in the US
+    - Liveness confirmed by iBeta at ISO/IEC 30107-3 Level 2
     cons:
-    - Its document and liveness checks only launched in January 2026, Europe first
-    - Database checks with a named source only in Brazil
-    - AML screening is not in the Starter plan
+    - No price on its own site; its AWS Marketplace listing is $1.37 a verification on a 12-month contract
+    - No device fingerprinting or VPN detection found
+    - Merged into Fourthline in November 2026, so product and brand changes are likely
     segments: []
   - slug: socure
     name: Socure
@@ -3332,26 +3840,13 @@ igaming-kyc:
     - ThreatMetrix links devices across accounts and flags location masking, used by bet365
     - Sanctions screening, transaction monitoring and case management with an audit trail in RiskNarrative
     cons:
-    - No published prices, public docs or self-serve sandbox
+    - No published prices or self-serve sandbox, and public docs for RiskNarrative only
     - No face search across earlier players found
     - A December 2024 breach exposed Social Security and driver's licence numbers of 364,333 people
     segments: []
-  - slug: veridas
-    name: Veridas
-    tagline: Own biometrics with a deduplication check, Receita Federal checks in Brazil and AAMVA checks in the US.
-    coverage: null
-    size: null
-    pros:
-    - Deduplication check in its iGaming flow
-    - Receita Federal checks in Brazil and DMV checks through AAMVA in the US
-    - Liveness confirmed by iBeta at ISO/IEC 30107-3 Level 2
-    cons:
-    - No price on its own site; its AWS Marketplace listing is $1.37 a verification on a 12-month contract
-    - No device fingerprinting or VPN detection found
-    - Merged into Fourthline in November 2026, so product and brand changes are likely
-    segments: []
   - slug: signicat
     name: Signicat
+    card_con: 2
     tagline: European eID and data checks, including SCHUFA in Germany, with AML screening.
     coverage: null
     size: null
@@ -3378,3 +3873,4 @@ igaming-kyc:
     - No published pricing
     - Affordability checks are claimed without a named data source
     segments: []
+

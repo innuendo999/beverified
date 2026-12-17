@@ -20,9 +20,9 @@ categories:
 link:
   url: https://www.middesk.com
   type: none
-last_verified: '2026-11-24'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
-verdict: 'Middesk is a KYB provider for US fintechs, banks and lenders onboarding US businesses at volume: one call searches every Secretary of State, matches the TIN with the IRS and screens OFAC lists. Prices are quoted by sales. International checks are new and start with 30 countries on the Verify plan only.'
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
+verdict: "Middesk is a KYB provider for US fintechs, banks and lenders onboarding US businesses at volume: one call searches every Secretary of State, matches the TIN with the IRS and screens OFAC lists. Prices are quoted by sales. International checks cover 65+ countries since October 2026, but the country list is not published."
 what_is:
 - Middesk is a San Francisco and New York business identity company that went through Y Combinator in Winter 2019. Its founders, CEO Kyle Mack and CTO Kurt Ruppel, worked at Checkr before starting it. It raised a $4 million seed round led by Accel with Sequoia and Y Combinator in September 2019, and a $57 million Series B co-led by Insight Partners and Canapi Ventures in June 2022. Its about page reports more than 600 customers and 135 staff.
 - Middesk builds one profile per business from more than 400 government and other sources, according to its platform page. Products cover business verification (KYB), fraud models and AI agents for reviews, underwriting searches (liens, UCC, bankruptcies), monitoring, and state tax registration for payroll. Logos on its homepage include Toast, Mercury, Brex, Ramp, Plaid, Rippling, Gusto and Shopify.
@@ -30,12 +30,13 @@ features:
 - Secretary of State search across all 50 states and DC with every business verification, with registration status summarised in review tasks.
 - IRS TIN and name match, plus name and address verification.
 - Owners and officers list researched for each business; people you submit are checked against it.
-- OFAC screening on eight lists by default, with an enhanced screening option that adds PEP lists and thousands of other watchlists.
+- OFAC screening on eight lists, pulled every day, with an adjustable match threshold; PEP lists and thousands of other watchlists come with enhanced screening.
 - Articles of incorporation, good standing certificates and UCC filings retrieved from government sources.
 - Monitoring with webhooks for registration, watchlist, bankruptcy and TIN changes.
 - Website analysis and industry classification with NAICS, SIC and MCC codes for merchant onboarding.
 - KYC on associated people through Socure, as a separate module.
-- International business verification in 30 countries across Canada, Europe and APAC, on the Verify plan.
+- International business verification in 65+ countries, with registry extracts or formation documents in 18 of them.
+- 'Connected businesses: up to 250 companies that share people or addresses with the one you check, each with a confidence score.'
 pricing:
   summary: Middesk does not publish prices. Its business onboarding pricing page asks for monthly volume and routes buyers to sales. Vendr, a third party, reports that buyers with 1,000 to 5,000 requests a month often pay $2 to $5 per verification.
   plans:
@@ -91,9 +92,9 @@ integration:
 coverage:
   checked: '2026-11'
   countries:
-    value: 31
-    note: US (50 states and DC) plus 30 countries in Canada, Europe and APAC
-    source: 6
+    value: 65
+    note: 65+ countries; the page does not say whether the US is counted
+    source: 31
   document_types:
     value: null
     note: no identity document checks of its own
@@ -122,8 +123,8 @@ facts:
   source: 19
   evidence: vendor
 - label: Regions
-  value: US (50 states and DC); 30 countries in Canada, Europe and APAC on the Verify plan
-  source: 6
+  value: US (50 states and DC); 65+ countries across Canada, Europe, APAC, Latin America, the Middle East and Africa
+  source: 31
   evidence: vendor
 - label: Data sources
   value: 400+ government and other sources
@@ -143,7 +144,7 @@ pros:
 - Covers merchant onboarding checks too, with website analysis and NAICS, SIC and MCC industry codes
 cons:
 - No published prices; every plan is quoted by sales
-- International verification is new, starts with 30 countries on the Verify plan only, and the country list is not published
+- International verification is new, with no published country list for its 65+ countries and official documents in only 18 of them
 - KYC on owners runs through Socure as a separate module, so document and selfie checks are not Middesk's own
 alternatives:
 - slug: enigma
@@ -177,13 +178,15 @@ faq:
 - q: How much does Middesk cost?
   a: Middesk does not publish prices. Its pricing page asks for your monthly onboarding volume and routes you to sales. Vendr, a third party, reports that buyers with 1,000 to 5,000 requests a month often pay $2 to $5 per verification.
 - q: Does Middesk verify businesses outside the US?
-  a: Yes, but coverage is new. Middesk's International Business Verification started with 30 countries across Canada, Europe and APAC, on the Verify plan, and returns registrations in the same format as US Secretary of State data. Middesk calls it phase one and does not publish the country list.
+  a: Yes. Since 29 October 2026 Middesk's International Business Verification covers 65+ countries across Canada, Europe, APAC, Latin America, the Middle East and Africa, and returns registrations in the same format as US Secretary of State data. Registry extracts or formation documents are available in 18 countries. Middesk does not publish the full country list, so ask sales about the countries you need.
 - q: Does Middesk provide beneficial ownership (UBO) data?
-  a: Partly. Middesk researches an aggregate list of owners, officers and registered agents for each business from multiple sources, and checks the people you submit against it. Its documentation does not describe a separate beneficial owner register output.
+  a: Partly. Middesk researches a list of owners, officers and registered agents for each business and checks the people you submit against it. Its docs note that no single source covers owners of private US companies. Connected businesses show shared people and addresses, not ownership shares.
 - q: Which sanctions lists does Middesk screen?
   a: By default Middesk screens businesses against eight OFAC lists, including the SDN list, and pulls them from government sources daily. Enhanced screening adds PEP lists and 5,704 more sources, such as international sanctions lists, regulatory exclusions and law enforcement lists.
 - q: Does Middesk monitor businesses after onboarding?
   a: Yes. Middesk monitoring sends webhook events and email notifications when a business's registrations, watchlist results, bankruptcies or TIN records change. It can be turned on per business, for all businesses or by policy. The documentation does not state how often changes are checked.
+- q: Can you tune Middesk's sanctions matching?
+  a: Yes. The match threshold can be set from 80 to 100, and a public table in the docs shows what each level lets through. Matching uses edit distance, Jaro-Winkler and Soundex.
 - q: Is Middesk SOC 2 certified?
   a: Middesk says it undergoes annual SOC 2 Type II audits by an independent third party and shares the report through its trust center. We have not seen the report, so we list it as vendor-stated.
 - q: What is the best alternative to Middesk?
@@ -193,8 +196,9 @@ capabilities:
   checked: '2026-11'
   kyb_registry:
     status: 'yes'
-    note: all 50 states and DC; 30 countries on the Verify plan
-    source: 5
+    note: all 50 states and DC; 65+ countries through International Verify
+    source: 31
+    checked: '2026-12'
   kyb_ubo:
     status: 'yes'
     note: owners and officers list from multiple sources
@@ -296,9 +300,10 @@ capabilities:
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
     checked: '2026-12-11'
   kyb_ubo_layers:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'partial'
+    note: the platform page names mapped ownership structures and corporate hierarchies; the docs show connected businesses, not ownership shares
+    source: 2
+    checked: '2026-12'
   kyb_control_persons:
     status: 'yes'
     note: officers from Secretary of State filings with roles
@@ -335,6 +340,48 @@ capabilities:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
     checked: '2026-12-11'
+  risk_scoring:
+    status: 'add_on'
+    note: scored risk assessment of the business, ordered as a separate product
+    source: 30
+    checked: '2026-12-16'
+  audit_trail:
+    status: 'partial'
+    note: a chronological timeline of every change by API; export of a case not described
+    source: 34
+    checked: '2026-12'
+  graph_analytics:
+    status: 'yes'
+    note: up to 250 connected businesses through shared people and addresses, with a confidence score
+    source: 32
+    checked: '2026-12'
+  list_coverage:
+    status: 'partial'
+    lists: [ofac]
+    note: eight OFAC lists by default; other lists in enhanced screening
+    source: 9
+    checked: '2026-12'
+  list_updates:
+    status: 'yes'
+    hours: 24
+    note: OFAC lists pulled daily at 3:00 AM Pacific time
+    source: 9
+    checked: '2026-12'
+  fuzzy_matching:
+    status: 'yes'
+    note: Levenshtein, Jaro-Winkler and Soundex, with a match threshold from 80 to 100
+    source: 9
+    checked: '2026-12'
+  calibration_docs:
+    status: 'yes'
+    note: public table of how each threshold changes the results
+    source: 9
+    checked: '2026-12'
+  pep_tiers:
+    status: 'yes'
+    note: direct PEPs, relatives and associates, as an add-on
+    source: 33
+    checked: '2026-12'
 certifications:
 - name: SOC 2 Type II
   program: soc2
@@ -492,6 +539,26 @@ sources:
   publisher: Middesk
   url: https://www.middesk.com/products/verify
   accessed: '2026-12'
+- title: Assess business risk
+  publisher: Middesk
+  url: https://docs.middesk.com/business-risk
+  accessed: '2026-12'
+- title: "International Business Verification expands"
+  publisher: "Middesk"
+  url: https://www.middesk.com/product-releases/middesk-international-expands
+  accessed: '2026-12'
+- title: Discover connections
+  publisher: Middesk
+  url: https://docs.middesk.com/verify-business/discover-connections
+  accessed: '2026-12'
+- title: Politically exposed persons
+  publisher: Middesk
+  url: https://docs.middesk.com/verify-business/politically-exposed-persons
+  accessed: '2026-12'
+- title: Timeline
+  publisher: Middesk
+  url: https://docs.middesk.com/monitor-activity/timeline
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -501,10 +568,12 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- 'Deep pass 2026-12-17: docs for sanctions, PEPs, owners, connections, monitoring, timeline, environments and the platform, pricing and release pages read in the browser.'
+- The platform page claims mapped ownership structures and hierarchies; the API docs do not return ownership shares, so ownership layers are partial.
+- 'International coverage 2026-12-16: the 29 Oct 2026 release says 65+ countries; opened and read.'
 - 'link.type set to none: no commercial relationship with Middesk is recorded.'
 - 'Founded: Middesk''s own llms.txt (source 22) and Y Combinator (source 21) say 2019; Crunchbase and some profiles say 2018 (co-founded before the YC W19 batch). 2019 used.'
 - 'Funding: vendor blog posts give the $4M seed (Sept 2019, source 20) and $57M Series B (June 2022, source 19). Third-party profiles give $77M total and a $16M Series A (Mar 2021); not used in copy.'
-- 'International coverage: the release (source 6) and docs (source 7) say 30 countries in phase one and name only Canada, the UK and Singapore as examples; the homepage teaser mentions 65+ countries including Latin America, which no release or docs page confirms. 30 used. Release has no date; the docs changelog dates the API change 10 Aug 2026 (source 24). Available on the Verify plan; access through sales.'
 - 'UBO: docs describe an aggregate list of owners, officers and registered agents "from multiple sources" and validation of submitted beneficial owners; no FinCEN BOI or register source named. kyb_ubo yes with that note, as for Enigma.'
 - 'Sanctions: eight OFAC lists by default, pulled daily at 3:00 AM PT (source 9). Enhanced screening adds 5,704 sources incl. PEP; no update schedule stated for those. Docs do not describe periodic re-screening; monitoring docs list watchlist_result.created/updated webhook events (source 11).'
 - 'SOC 2 Type II: docs (source 16) say annual audits by an independent third party, report in the trust center; auditor and period not seen. vendor_stated. No ISO/IEC 27001 claim found.'
@@ -512,7 +581,7 @@ verification_notes:
 - 'Pricing: middesk.com/pricing returned an error; /pricing/business-onboarding shows packages without figures and a contact form. G2 and TrustRadius list no prices. Vendr range (source 25) labelled third-party; Vendr does not say how the range was built.'
 - 'User ratings: G2 not readable by our tools; a TrustRadius snippet shows 8.9 out of 10 without a review count. Not recorded.'
 - 'Vendor performance figures not used: 7M businesses verified a year, 150K a week, 92% of records updated in under 10 days, 10% of new US businesses verified within 90 days, Rho case study figures.'
-- 'Logo tile and wordmark from the owner''s images (2026-11-24).'
+- Logo tile and wordmark from the owner's images (2026-11-24).
 - 'Incidents: none found in searches on 2026-11-24.'
 application_category: Identity Verification Software
 author: andrii-klymenko
@@ -522,10 +591,10 @@ directory_categories:
 category_scores:
   kyb:
     score: 3.0
-    unrounded: 2.988
+    unrounded: 3.025
     grade: Good
     methodology: kyb-1.0
-    scored: '2026-12-14'
+    scored: '2026-12-16'
     breakdown:
     - criterion: "Registry verification"
       weight: 25
@@ -537,8 +606,8 @@ category_scores:
       note: "control persons (+0.5), KYC on owners and directors (+1)"
     - criterion: "Screening and risk"
       weight: 15
-      score: 3.25
-      note: "entity and people screening (+1), adverse media (+0.25), industry classification (+0.5), website check (+0.5)"
+      score: 3.5
+      note: "entity and people screening (+1), adverse media (+0.25), business risk score (+0.25), industry classification (+0.5), website check (+0.5)"
     - criterion: "Ongoing monitoring"
       weight: 15
       score: 5

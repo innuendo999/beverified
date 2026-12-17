@@ -7,13 +7,13 @@ section: guide
 cover_label: "Agents in compliance"
 cover_motif: flow
 published: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-16
 author: andrii-klymenko
 takeaways:
   - "Article 76(5) of the EU AML Regulation, which applies from 10 July 2027, requires meaningful human intervention before an automated or AI-driven decision to take on, refuse or keep a customer, to carry out or refuse an occasional transaction, or to change the level of due diligence."
   - "Clearing a false screening match or closing a monitoring alert is not on that list, so an agent can do it under the firm's own policy; reports of suspicion go to the FIU through the compliance officer under Article 69."
   - "Of nine vendors whose agent pages we checked on 20 November 2026, seven quote performance figures and none publishes the method behind them or an independent test."
-  - "ComplyAdvantage is the only one of these vendors that puts an agent in a public plan, as the Agentic version of its Starter plan from $99 a month; the others do not publish a price for their agents."
+  - "ComplyAdvantage is the only one of these vendors that puts an agent in a public plan, as the Agentic version of its Starter plan, from $149 a month billed yearly; the others do not publish a price for their agents."
   - "The reliable test is a blind back-test on alerts your team has already closed, judged first on the true positives the agent would have missed."
 topics: [AI in Compliance, AI Agents, AML Investigations, Alert Triage, Know Your Agent]
 provider_slugs: [complyadvantage, unit21, castellum-ai, aiprise, feedzai, sardine]
@@ -73,7 +73,7 @@ faq:
   - q: "Is it allowed to use AI for KYC and AML in the US?"
     a: "Yes. No US rule bans it, and FinCEN's April 2026 program proposal encourages institutions to evaluate machine learning, generative AI and digital identity tools, saying responsible experimentation will not add supervisory or enforcement risk on its own. The proposal is not final yet."
   - q: "How much do AI agents for AML cost?"
-    a: "Most vendors quote on request. ComplyAdvantage is the exception among the vendors we checked: its Starter plan starts from $99 a month and comes in an Essentials version and an Agentic version with agentic workflows, without a separate price per version on the page."
+    a: "Most vendors quote on request. ComplyAdvantage is the exception among the vendors we checked: the Agentic version of its Starter plan starts at $149 a month billed yearly, or $179 billed monthly, against $99 and $119 for the Essentials version without agents."
   - q: "Do AI agents for AML have independent test results?"
     a: "Not among the nine vendors we checked on 20 November 2026. Several quote figures such as alerts resolved or false positives removed, but none publishes the method or an independent test of its agents."
 sources:
@@ -132,7 +132,11 @@ sources:
   - title: "ComplyAdvantage pricing"
     publisher: "ComplyAdvantage"
     url: "https://complyadvantage.com/pricing/"
-    accessed: 2026-11
+    accessed: 2026-12
+  - title: "ComplyAdvantage Starter plan"
+    publisher: "ComplyAdvantage"
+    url: "https://complyadvantage.com/starter-plan/"
+    accessed: 2026-12
   - title: "Castellum.AI homepage (Arbiter AI agents)"
     publisher: "Castellum.AI"
     url: "https://www.castellum.ai/"
@@ -272,7 +276,7 @@ If you have few labelled cases, synthetic data is an option. [Napier AI](https:/
 
 ## What AI agents cost
 
-Of the vendors in this guide, only ComplyAdvantage puts an agent in a public plan. [Its pricing page](https://complyadvantage.com/pricing/) lists a Starter plan from $99 a month, for 100 to 2,000 monitored entities, in two versions: Essentials, and Agentic, which adds agentic workflows. The page does not show a separate price for each version or each entity tier. Enterprise is priced on application.
+Of the vendors in this guide, only ComplyAdvantage puts an agent in a public plan. [Its Starter plan page](https://complyadvantage.com/starter-plan/) prices two versions for 100 to 2,000 monitored entities. Essentials starts at $99 a month billed yearly, or $119 billed monthly. Agentic, which adds agents that work routine alerts, starts at $149 or $179. Enterprise is [priced on application](https://complyadvantage.com/pricing/).
 
 [Castellum.AI's pricing page](https://www.castellum.ai/pricing) shows no figures. AML Watcher sells TruRisk as a paid add-on for existing clients without a public price. Unit21, Hawk AI, Feedzai, Sardine, Strise, AiPrise and NICE Actimize quote on request, as recorded in our reviews in October 2026. Ask whether agents are priced per alert, per seat or as a platform module, and whether a pilot on your own alerts is included.
 

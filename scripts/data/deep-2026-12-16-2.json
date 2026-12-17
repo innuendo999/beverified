@@ -1,0 +1,540 @@
+{
+ "enigma": {
+  "sources": [
+   {
+    "title": "Screening MCP Tools",
+    "publisher": "Enigma",
+    "url": "https://documentation.enigma.com/guides/mcp/screening-tools/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "The Enigma request lifecycle",
+    "publisher": "Enigma",
+    "url": "https://documentation.enigma.com/reference/graphql/request-lifecycle/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "November 2026 Product Updates",
+    "publisher": "Enigma",
+    "url": "https://www.enigma.com/resources/blog/november-2026-product-updates",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Registered entities",
+    "publisher": "Enigma",
+    "url": "https://documentation.enigma.com/reference/kyb-api/response/registered-entities/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Privacy policy",
+    "publisher": "Enigma",
+    "url": "https://www.enigma.com/legal/privacy-policy",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Enigma status",
+    "publisher": "Enigma",
+    "url": "https://status.enigma.com/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Watchlist screening",
+    "publisher": "Enigma",
+    "url": "https://documentation.enigma.com/reference/kyb-api/checks/watchlist-screening/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Brands",
+    "publisher": "Enigma",
+    "url": "https://documentation.enigma.com/reference/kyb-api/response/brands/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Reduce default risk and increase originations",
+    "publisher": "Enigma",
+    "url": "https://www.enigma.com/solutions/payment-risk-and-underwriting",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "TIN and SSN checks",
+    "publisher": "Enigma",
+    "url": "https://documentation.enigma.com/reference/kyb-api/checks/tin-and-ssn/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Onboarding and KYB",
+    "publisher": "Enigma",
+    "url": "https://www.enigma.com/solutions/onboarding-and-kyb",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "case_management": {
+    "status": "add_on",
+    "note": "Screening decisions with status, assignee and notes, turned on in the screening product; no case tool for KYB results",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "kyb_webhooks": {
+    "status": "no",
+    "note": "No webhooks; background results such as negative news are polled",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "kyb_ubo_layers": {
+    "status": "partial",
+    "note": "Links parent, subsidiary and affiliated companies; no shareholder percentages or tracing to people documented",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "kyb_coverage_list": {
+    "status": "yes",
+    "note": "Docs name the covered registries: Secretaries of State of all 50 states, Washington DC and Puerto Rico",
+    "source": "@4",
+    "checked": "2026-12"
+   },
+   "data_residency": {
+    "status": "no",
+    "note": "Servers run in the United States, per Enigma's privacy policy; no region choice offered",
+    "source": "@5",
+    "checked": "2026-12"
+   },
+   "status_page": {
+    "status": "yes",
+    "note": "Public status page with components and 90 days of history",
+    "source": "@6",
+    "checked": "2026-12"
+   },
+   "sanctions_pep": {
+    "status": "add_on",
+    "note": "KYB watchlist add-on: OFAC SDN and non-SDN, UN list, World Bank debarment and Enigma's own PEP list. UK list not named",
+    "source": "@7",
+    "checked": "2026-12"
+   },
+   "kyb_industry_class": {
+    "status": "yes",
+    "note": "NAICS 2017 and 2022, SIC, MCC and Enigma's own description",
+    "source": "@8",
+    "checked": "2026-12"
+   },
+   "kyb_monitoring": {
+    "status": "add_on",
+    "note": "Portfolio alerts in the risk and underwriting product and sanctions re-screening; no registry change alerts described in the KYB API",
+    "source": "@9",
+    "checked": "2026-12"
+   },
+   "list_coverage": {
+    "status": "yes",
+    "note": "OFAC SDN and non-SDN, UN and World Bank lists named; EU and UK lists not named in the KYB API",
+    "source": "@7",
+    "checked": "2026-12",
+    "lists": [
+     "ofac",
+     "un"
+    ]
+   },
+   "kyb_ubo": {
+    "status": "partial",
+    "note": "officers, directors and linked people; no ownership shares",
+    "source": "@11",
+    "checked": "2026-12"
+   },
+   "kyb_documents": {
+    "status": "not_disclosed",
+    "note": "current docs describe no document upload or retrieval",
+    "checked": "2026-12"
+   }
+  },
+  "integration": {
+   "sandbox": {
+    "status": "partial",
+    "note": "No separate sandbox; a non-billable API key returns mock TIN results. API access needs Pro ($20 a month) or higher",
+    "source": "@10"
+   }
+  }
+ },
+ "signzy": {
+  "sources": [
+   {
+    "title": "Fetch Merchant Report",
+    "publisher": "Signzy",
+    "url": "https://docs.signzy.com/grc-suite/fetch-merchant-report",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Global KYB Asia UBO Initiate",
+    "publisher": "Signzy",
+    "url": "https://docs.signzy.com/us-apis/global-kyb-asia-ubo-initiate",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "One Touch KYB",
+    "publisher": "Signzy",
+    "url": "https://www.signzy.com/our-innovations/one-touch-kyb",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Global KYB - Advance",
+    "publisher": "Signzy",
+    "url": "https://docs.signzy.com/us-apis/global-kyb-advance",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Business Verification API US",
+    "publisher": "Signzy",
+    "url": "https://docs.signzy.com/us-apis/business-verification-api-us",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Case management and decision engine",
+    "publisher": "Signzy",
+    "url": "https://docs.signzy.com/us-apis/case-management-and-decision-engine",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Deployment types",
+    "publisher": "Signzy",
+    "url": "https://docs.signzy.com/generic-onboarding/deployment-types-effort-and-other-criteria",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Status portal & community",
+    "publisher": "Signzy",
+    "url": "https://docs.signzy.com/us-apis/status-portal-and-community",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Watchlist and sanction categories",
+    "publisher": "Signzy",
+    "url": "https://docs.signzy.com/us-apis/watchlist-and-sanction-categories",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Watchlists, PEP, Adverse Media Screening",
+    "publisher": "Signzy",
+    "url": "https://docs.signzy.com/us-apis/watchlists-politically-exposed-persons-adverse-media-screening",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "US APIs: Getting started",
+    "publisher": "Signzy",
+    "url": "https://docs.signzy.com/us-apis",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "One Touch KYC Callbacks",
+    "publisher": "Signzy",
+    "url": "https://docs.signzy.com/one-touch-kyc/callbacks",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Technical FAQs",
+    "publisher": "Signzy",
+    "url": "https://docs.signzy.com/us-apis/technical-faqs",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "DigiLocker SDK",
+    "publisher": "Signzy",
+    "url": "https://docs.signzy.com/digilocker-sdk",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "kyb_industry_class": {
+    "status": "yes",
+    "note": "Merchant website report returns MCC codes and flags high-risk ones; US KYB API returns industry codes",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "kyb_website_check": {
+    "status": "yes",
+    "note": "Merchant crawl report covers policy pages, contact page, products, links and MCC codes",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "kyb_webhooks": {
+    "status": "yes",
+    "note": "Callback URL for KYB results in the Asia Pacific KYB and UBO APIs and the merchant website report; none described for monitoring alerts",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "kyb_ubo_layers": {
+    "status": "yes",
+    "note": "customer sets the number of layers and a 10, 15 or 25% threshold, in 8 Asia Pacific markets",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "kyb_ownership_monitoring": {
+    "status": "partial",
+    "note": "named in a general FAQ; the API docs describe no such alerts",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "kyb_coverage_list": {
+    "status": "yes",
+    "note": "Docs list 58 countries for Global KYB Advance, including 25 EU states, the UK and the US",
+    "source": "@4",
+    "checked": "2026-12"
+   },
+   "kyb_registry_docs": {
+    "status": "yes",
+    "note": "US: Articles of Incorporation and Certificates of Good Standing can be ordered as subproducts",
+    "source": "@5",
+    "checked": "2026-12"
+   },
+   "case_management": {
+    "status": "yes",
+    "note": "Cases assigned to reviewers, restricted roles, override log with user, time and reason",
+    "source": "@6",
+    "checked": "2026-12"
+   },
+   "audit_trail": {
+    "status": "yes",
+    "note": "Case activity and decision overrides are logged",
+    "source": "@6",
+    "checked": "2026-12"
+   },
+   "deployment": {
+    "status": "cloud_and_on_prem",
+    "note": "Shared cloud, dedicated cloud, private cloud or on-premises, with or without internet access",
+    "source": "@7",
+    "checked": "2026-12"
+   },
+   "status_page": {
+    "status": "yes",
+    "note": "Docs link a public status portal for all products. Portal itself not opened (blocked), so confirm it loads first",
+    "source": "@8",
+    "checked": "2026-12"
+   },
+   "sanctions_pep": {
+    "status": "yes",
+    "note": "Docs name OFAC, EU, UK, Canada and US Commerce and State lists, updated daily; UN only on the transaction monitoring page",
+    "source": "@9",
+    "checked": "2026-12"
+   },
+   "ongoing_monitoring": {
+    "status": "yes",
+    "note": "API switch creates a monitor for a screened person; list data updated daily",
+    "source": "@10",
+    "checked": "2026-12"
+   },
+   "list_coverage": {
+    "status": "yes",
+    "note": "OFAC, EU, UK and Canadian lists named",
+    "source": "@9",
+    "checked": "2026-12",
+    "lists": [
+     "ofac",
+     "eu",
+     "uk"
+    ]
+   }
+  },
+  "integration": {
+   "sandbox": {
+    "status": "partial",
+    "note": "Sandbox exists, but credentials come from the Signzy team; no self-serve sign-up yet",
+    "source": "@11"
+   },
+   "webhooks": {
+    "status": "yes",
+    "note": "Callback when a One Touch KYC journey finishes; no callback described for monitoring alerts",
+    "source": "@12"
+   },
+   "support_hours": {
+    "status": "yes",
+    "note": "24/7 support team per Signzy; tickets by email, no response times published",
+    "source": "@13"
+   },
+   "sdk_ios": {
+    "status": "partial",
+    "note": "React Native DigiLocker SDK for iOS; no native SDK for document or selfie checks documented",
+    "source": "@14"
+   },
+   "sdk_android": {
+    "status": "partial",
+    "note": "React Native DigiLocker SDK and an Android eSign SDK; no native SDK for document or selfie checks documented",
+    "source": "@14"
+   }
+  }
+ },
+ "gbg": {
+  "sources": [
+   {
+    "title": "Biometrics Reverification",
+    "publisher": "GBG",
+    "url": "https://docs.go.gbgplc.com/docs/go-v2/platform/modules/biometrics/biometrics-reverification.md",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Business Insights",
+    "publisher": "GBG",
+    "url": "https://docs.go.gbgplc.com/docs/go-v2/platform/modules/others/business-insights.md",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Banking KYB",
+    "publisher": "GBG",
+    "url": "https://www.gbg.com/en/banking-kyb/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Document Attachments",
+    "publisher": "GBG",
+    "url": "https://docs.go.gbgplc.com/docs/go-v2/platform/modules/documents/document-attachments.md",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYB for law firms",
+    "publisher": "GBG",
+    "url": "https://www.gbg.com/en/law-firms-kyb/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Webhook",
+    "publisher": "GBG",
+    "url": "https://docs.go.gbgplc.com/docs/go-v2/platform/modules/utilities/webhook.md",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Data Verification",
+    "publisher": "GBG",
+    "url": "https://docs.go.gbgplc.com/docs/go-v2/platform/modules/data/data-verification.md",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Export journey session",
+    "publisher": "GBG",
+    "url": "https://docs.go.gbgplc.com/docs/go-v2/platform/investigate/export-journey-session.md",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Manage data retention policies",
+    "publisher": "GBG",
+    "url": "https://docs.go.gbgplc.com/docs/go-v2/platform/settings/manage-data-retention-policies.md",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Consent Collection",
+    "publisher": "GBG",
+    "url": "https://docs.go.gbgplc.com/docs/go-v2/platform/modules/others/consent-collection.md",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Troubleshooting and support",
+    "publisher": "GBG",
+    "url": "https://docs.go.gbgplc.com/docs/go-v2/get-started/troubleshooting-and-support.md",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "PEPs and Sanctions",
+    "publisher": "GBG",
+    "url": "https://www.gbg.com/en/assess-risk/peps-and-sanctions/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "reverification": {
+    "status": "yes",
+    "note": "GBG Go module compares a returning person's live selfie with the stored image, with liveness and injection checks",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "kyb_tin_match": {
+    "status": "yes",
+    "note": "GBG Go checks a US business name, address and taxpayer ID; the IRS is not named",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "risk_scoring": {
+    "status": "yes",
+    "note": "each business case is scored against the customer's own rules",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "proof_of_address": {
+    "status": "partial",
+    "note": "GBG Go collects utility bills and bank statements for review; no automatic check of the document described",
+    "source": "@4",
+    "checked": "2026-12"
+   },
+   "kyb_documents": {
+    "status": "partial",
+    "note": "supporting company documents checked for authenticity and date on upload; no field extraction described",
+    "source": "@5",
+    "checked": "2026-12"
+   },
+   "kyb_webhooks": {
+    "status": "yes",
+    "note": "GBG Go sends a webhook when a journey completes, company checks included; nothing found for GBG Detected",
+    "source": "@6",
+    "checked": "2026-12"
+   },
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "directors, shareholders and owners traced; GBG Go also checks whether a person is a registered officer",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "db_verification": {
+    "status": "yes",
+    "note": "UK credit bureaus and electoral register, German Schufa and US credit bureaus named in the GBG Go docs",
+    "source": "@7",
+    "checked": "2026-12",
+    "markets": [
+     {
+      "market": "GB",
+      "data_source": "credit bureaus and electoral register"
+     },
+     {
+      "market": "DE",
+      "data_source": "Schufa"
+     },
+     {
+      "market": "US",
+      "data_source": "credit bureaus"
+     }
+    ]
+   },
+   "audit_trail": {
+    "status": "partial",
+    "note": "GBG Go exports a session with its audit logs as PDF; export of a GBG Detected company case is not described",
+    "source": "@8",
+    "checked": "2026-12"
+   },
+   "status_page": {
+    "status": "yes",
+    "note": "status page linked from the docs, with email updates",
+    "source": "@11",
+    "checked": "2026-12"
+   },
+   "list_coverage": {
+    "status": "yes",
+    "note": "UN, EU, OFAC and OFSI named",
+    "source": "@12",
+    "checked": "2026-12",
+    "lists": [
+     "ofac",
+     "eu",
+     "uk",
+     "un"
+    ]
+   }
+  },
+  "liveness": {
+   "retention": {
+    "status": "yes",
+    "note": "customer sets how long selfies and documents are kept, up to 10 years, then permanent deletion",
+    "source": "@9",
+    "checked": "2026-12"
+   },
+   "consent": {
+    "status": "yes",
+    "note": "consent module asks the user and records acceptance; general personal data, not face data as such",
+    "source": "@10",
+    "checked": "2026-12"
+   }
+  }
+ }
+}

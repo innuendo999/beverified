@@ -15,7 +15,7 @@ const oldest = (months) => months.filter(Boolean).sort()[0] || null;
 export default function () {
   const records = fs.readdirSync(dir).filter((f) => f.endsWith(".yml"))
     .map((f) => yaml.load(fs.readFileSync(new URL(f, dir), "utf8")))
-    .filter((d) => d && d.status === "published");
+    .filter((d) => d && d.status === "published" && !d.part_of);
 
   const official = [], thirdParty = [], excluded = [], noFigure = [];
   for (const d of records) {

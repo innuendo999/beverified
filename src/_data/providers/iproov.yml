@@ -12,7 +12,7 @@ logo:
   background: '#FFFFFF'
   wordmark: /assets/img/wordmarks/iproov.png
 tagline: Face verification and liveness specialist used by banks and government digital identity programmes
-score: 3.4
+score: 3.7
 methodology: v3.1
 primary_category: liveness-detection
 categories:
@@ -21,9 +21,9 @@ categories:
 link:
   url: https://www.iproov.com
   type: none
-last_verified: '2026-11-24'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
-verdict: 'iProov is a liveness provider for banks, governments and large platforms that need strong face verification inside an identity flow they already run; its Dynamic Liveness holds a FIDO certificate and iProov ID is on the UK DVS register. Prices are quoted. It sells no document checks or AML screening, and its iBeta letters date from 2020.'
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
+verdict: "iProov is a liveness provider for banks, governments and large platforms that need strong face verification inside an identity flow they already run; its Dynamic Liveness holds a FIDO certificate and iProov ID is on the UK DVS register. Prices are quoted. Document checks run through partners, it has no AML screening, and its iBeta letters date from 2020."
 what_is:
 - iProov is a London biometrics company founded in 2011 by its CEO, Andrew Bud, and is privately owned. In January 2022 it raised $70 million from Sumeru Partners. Its about page names UBS, ING, Rabobank, the UK NHS login and government programmes in Singapore and Australia among its users.
 - iProov sells face verification for remote onboarding, authentication, account recovery and workforce access. Dynamic Liveness checks a user against the photo on their ID or an earlier enrolment, using a sequence of screen colours to show the face is real and present; Express Liveness is a passive version. iProov runs its own Security Operations Center (iSOC) that monitors attacks and updates its defences.
@@ -83,16 +83,18 @@ integration:
     note: Android SDK
     source: 13
   sandbox:
-    status: partial
-    note: API credentials by registering on the iProov Portal; free use not stated
-    source: 13
+    status: 'yes'
+    note: trial of 250 transactions over 4 weeks for public sector buyers
+    source: 20
+    checked: '2026-12'
   no_code:
     status: not_disclosed
     note: no hosted or no-code flow found
   support_hours:
     status: 'yes'
-    note: phone support 24 hours, 7 days a week (G-Cloud listing)
-    source: 14
+    note: 24/7 for critical incidents, answered in under an hour; phone 9 to 5 UK time, every day
+    source: 20
+    checked: '2026-12'
 coverage:
   checked: '2026-11'
   countries:
@@ -133,15 +135,23 @@ facts:
   source: 6
   evidence: independent
 - label: Certifications
-  value: SOC 2 Type II, ISO/IEC 27001, CSA STAR Level 2 (vendor-stated)
-  source: 3
+  value: CSA STAR Level 2 (registry); SOC 2 Type II and ISO/IEC 27001 (vendor-stated)
+  source: 17
+  evidence: independent
+- label: Public sector hosting
+  value: UK and EEA, per its G-Cloud listing
+  source: 20
+  evidence: vendor
+- label: Uptime commitment
+  value: 99.5% to 99.95% by support level, per its G-Cloud listing
+  source: 20
   evidence: vendor
 pros:
 - FIDO Face Verification certificate (July 2024, valid to January 2028) and iBeta Level 2 letters for its liveness
-- iProov ID is on the UK DVS register, and its users include the UK NHS login and large banks such as UBS and ING
+- iProov ID is on the UK DVS register, and in November 2026 it won a GOV.UK One Login contract worth up to £45 million
 - Its injection attack test at CEN/TS 18099 High (Ingenium Level 4, February 2026) is one of the few named injection results, per iProov
 cons:
-- 'A liveness and face verification specialist: document checks, AML screening and case management need other vendors'
+- 'A liveness and face verification specialist: reading ID documents runs through partners such as Signicat, and it has no AML screening or case management'
 - No published prices; G-Cloud public sector listings are the only figures
 - Its iBeta letters date from 2020, and the injection test report is not published
 alternatives:
@@ -181,6 +191,8 @@ faq:
   a: iProov matches the user's face to the photo on their ID document, but it does not sell a full document verification and AML product. Teams usually pair it with a document verification vendor.
 - q: Is iProov on the UK DVS register?
   a: Yes. iProov ID is certified on the UK DVS register in the Holder role, under trust framework version 0.4 gamma, from 16 October 2025 to 16 October 2028. The register entry lists no supplementary codes such as Right to Work.
+- q: What is the iProov contract with GOV.UK One Login?
+  a: In November 2026 iProov won a contract worth up to £45 million over three years, with an option for a fourth. iProov checks the face, and its subcontractor Signicat reads the chip in the ID document.
 - q: What is the difference between Dynamic Liveness and Express Liveness?
   a: Dynamic Liveness lights the user's face with a short sequence of screen colours to check the face is real and present, and is the version iProov has certified. Express Liveness is passive and needs no extra step from the user.
 - q: What is the best alternative to iProov?
@@ -202,8 +214,10 @@ capabilities:
     source: 5
     checked: '2026-11'
   nfc:
-    status: not_disclosed
-    note: nothing found on vendor pages
+    status: 'partial'
+    note: document reading by NFC through partners such as Signicat
+    source: 19
+    checked: '2026-12'
   reusable_id:
     status: 'yes'
     note: iProov ID on the UK DVS register
@@ -224,8 +238,10 @@ capabilities:
     status: not_disclosed
     note: nothing found on vendor pages
   data_residency:
-    status: not_disclosed
-    note: EU multi-tenant default and dedicated environments in G-Cloud documents; region choice not stated
+    status: 'no'
+    note: UK and EEA processing for public sector buyers; customers cannot choose the location
+    source: 20
+    checked: '2026-12'
   deployment:
     status: cloud
     note: SaaS, multi-tenant or dedicated
@@ -275,16 +291,21 @@ certifications:
   source: 3
 - name: ISO/IEC 27001:2022
   program: iso27001
-  what: Information security
+  what: Information security (Certification Europe, per its G-Cloud listing)
   status: vendor_stated
-  source: 3
+  source: 10
+- name: CSA STAR Level 2
+  program: other
+  what: Cloud security, on the Cloud Security Alliance's registry
+  status: confirmed
+  source: 17
 user_ratings: []
 use_case_verdicts: []
 score_breakdown:
 - criterion: "Fraud defense"
   weight: 25
-  score: 4
-  note: "PAD Level 2 lab result"
+  score: 4.5
+  note: "PAD Level 2 lab result, NFC"
   evidence: independent
 - criterion: "Pricing and total cost"
   weight: 20
@@ -303,8 +324,8 @@ score_breakdown:
   evidence: vendor
 - criterion: "Integration and time to launch"
   weight: 15
-  score: 4
-  note: "public API docs, published support hours, web, iOS and Android SDKs"
+  score: 5
+  note: "public API docs, self-serve sandbox or trial, published support hours, web, iOS and Android SDKs"
   evidence: vendor
 - criterion: "Trust and track record"
   weight: 10
@@ -352,7 +373,7 @@ sources:
 - title: 'iProov Remote Onboarding (G-Cloud listing)'
   publisher: GOV.UK Digital Marketplace
   url: https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/309820052994111
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: iProov G-Cloud 14 pricing document
   publisher: GOV.UK Digital Marketplace
   url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/704371/548413327321593-pricing-document-2025-12-05-0920.pdf
@@ -377,6 +398,22 @@ sources:
   publisher: iProov
   url: https://www.iproov.com/liveness-detection
   accessed: '2026-12'
+- title: "CSA STAR registry: iProov"
+  publisher: "Cloud Security Alliance"
+  url: https://cloudsecurityalliance.org/star/registry/iproov-limited/services/biometric-authentication-services
+  accessed: '2026-12'
+- title: "Biometric remote onboarding"
+  publisher: "iProov"
+  url: https://www.iproov.com/biometric-remote-onboarding-solution
+  accessed: '2026-12'
+- title: "GOV.UK One Login contract"
+  publisher: "iProov"
+  url: https://www.iproov.com/press/gov-uk-one-login-contract-45-million
+  accessed: '2026-12'
+- title: iProov Biometric Solution Suite, G-Cloud listing
+  publisher: UK Digital Marketplace
+  url: https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/815926630021298
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -385,16 +422,18 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- 'Deep pass 2026-12-17: certifications, press, product and docs pages read in the browser, and the G-Cloud listing for the Biometric Solution Suite (data in the UK and EEA, ISO/IEC 27001 by British Assessment Bureau dated 4 March 2025, trial of 250 transactions).'
+- The certifications page now links no reports for the CEN/TS 18099 test, as on 16 December.
 - 'link.type set to none: no commercial relationship with iProov is recorded.'
 - 'iBeta: page lists iProov SDK Level 1 and 2 (Jul and Aug 2020) and Liveness Assurance v7.0.0 Level 1 and 2 (Sep and Oct 2020). Letters not reopened; the list on iBeta''s own page is the confirmation. No newer iBeta letter found on 24 Nov 2026.'
 - 'Injection: CEN/TS 18099 High / Ingenium Level 4 from iProov''s press release (12 Feb 2026); Ingenium''s page lists no vendor results and no report is published. injection_detection yes with vendor-stated note, no independent flag.'
 - 'FIDO certificate opened: iProov Ltd, Dynamic Liveness, Face Verification Level 1 Reference Type 1, lab Ingenium, issued 24 Jul 2024, expires 24 Jan 2028. The certificate number printed differs from the file name (IDV100020240704001 in the URL, IDV100020240724001 on the certificate).'
 - 'UK DVS: iProov ID register entry opened (Holder, identity, gamma 0.4, Kantara, 16 Oct 2025 to 16 Oct 2028, no supplementary codes listed).'
-- 'SOC 2, ISO 27001, CSA STAR Level 2, eIDAS/ETSI TS 119 461 (TÜV Austria), NIST SP 800-63-4 and iRAP are on iProov''s certifications page without certificates; vendor_stated. The NIST item is a conformance claim, not a NIST listing.'
+- SOC 2, ISO 27001, CSA STAR Level 2, eIDAS/ETSI TS 119 461 (TÜV Austria), NIST SP 800-63-4 and iRAP are on iProov's certifications page without certificates; vendor_stated. The NIST item is a conformance claim, not a NIST listing.
 - 'Founded: about page says 2011 and "trading since 2013"; 2011 used.'
 - 'Pricing: G-Cloud figures are iProov''s own public sector offers on the UK marketplace, labelled third_party per verification-spec. A competitor page (Didit) mentions a $500 monthly minimum and a 2024 credential exposure; neither confirmed, not used.'
 - 'Coverage: no country or document count published, so the Coverage criterion is not scored and its weight is shared out.'
-- 'Logo tile and wordmark from the owner''s images (2026-11-24).'
+- Logo tile and wordmark from the owner's images (2026-11-24).
 - 'Incidents: none found in searches on 2026-11-24.'
 - '2026-12-01: added capabilities liveness_mode (passive, source 16) and liveness_offer (sdk, source 16) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 application_category: Identity Verification Software
@@ -419,21 +458,21 @@ liveness:
     note: WCAG 2.2 AA conformance stated, tested by TetraLogical
     source: 15
     checked: '2026-12'
-# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
 category_scores:
+# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
   liveness-detection:
     score: 3.3
     grade: Good
     methodology: liveness-1.1
-    scored: '2026-12-01'
-    unrounded: 3.250
+    scored: '2026-12-17'
+    unrounded: 3.275
     evidence_share: {independent: 39, vendor: 35, base: 26}
-    rank_range: [8, 11]
+    rank_range: [9, 14]
     breakdown:
     - criterion: "Presentation attack defence"
       weight: 25
       score: 3.5
-      note: "iBeta Level 2 (Oct 2020), tested version 73 months old"
+      note: "iBeta Level 2 (Oct 2020), tested version 74 months old"
       parts: {independent: 3.5, vendor: 0, base: 0}
     - criterion: "Injection and deepfake defence"
       weight: 25
@@ -457,9 +496,9 @@ category_scores:
       parts: {independent: 0, vendor: 0.5, base: 1.5}
     - criterion: "Integration and reuse"
       weight: 5
-      score: 3.5
-      note: "Public API docs, web, iOS and Android SDKs, sandbox on request"
-      parts: {independent: 0, vendor: 2.5, base: 1}
+      score: 4
+      note: "Public API docs, web, iOS and Android SDKs, self-serve sandbox"
+      parts: {independent: 0, vendor: 3, base: 1}
     - criterion: "Pricing transparency"
       weight: 5
       score: 2

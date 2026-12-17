@@ -1,0 +1,192 @@
+{
+ "fullcircl": {
+  "sources": [
+   {
+    "title": "W2 Data IDV Check 013",
+    "publisher": "nCino Identity Solutions",
+    "url": "https://docs.w2globaldata.com/services/31-w2-data-idv-check-013.html",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Watchlist 006",
+    "publisher": "nCino Identity Solutions",
+    "url": "https://docs.w2globaldata.com/services/38-pep-and-sanction-006.html",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "How to Create an Ideal KYB Onboarding Process",
+    "publisher": "nCino Identity Solutions",
+    "url": "https://www.identitysolutions.ncino.com/blog/how-to-create-an-ideal-kyb-onboarding-process",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Country Coverage",
+    "publisher": "nCino Identity Solutions",
+    "url": "https://www.identitysolutions.ncino.com/success-hub/country-coverage",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Data Providers",
+    "publisher": "nCino Identity Solutions",
+    "url": "https://www.identitysolutions.ncino.com/success-hub/data-providers",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Webhooks for Monitoring Alerts (Alpha)",
+    "publisher": "nCino Identity Solutions",
+    "url": "https://docs.w2globaldata.com/webhooks/monitoring-alerts.html",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "How to Integrate",
+    "publisher": "nCino Identity Solutions",
+    "url": "https://www.identitysolutions.ncino.com/success-hub/how-to-integrate",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Companies House rogue filings alert",
+    "publisher": "nCino Identity Solutions",
+    "url": "https://www.identitysolutions.ncino.com/blog/companies-house-rogue-filings-alert-highlights-the-importance-of-holistic-kyc",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "W2 DVFC 047",
+    "publisher": "nCino Identity Solutions",
+    "url": "https://docs.w2globaldata.com/rest/dvfc-047.html",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Case Management: important concepts",
+    "publisher": "nCino Identity Solutions",
+    "url": "https://docs.w2globaldata.com/case-management/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "w2-global-data on GitHub",
+    "publisher": "nCino Identity Solutions",
+    "url": "https://github.com/w2-global-data",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Case Groups",
+    "publisher": "nCino Identity Solutions",
+    "url": "https://docs.w2globaldata.com/case-management/case-groups.html",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "W2-DATA-DISQUALIFIEDS-UK-008",
+    "publisher": "nCino Identity Solutions",
+    "url": "https://docs.w2globaldata.com/services/47-w2-data-disqualifieds-uk-008.html",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "manual_review": {
+    "status": "yes",
+    "note": "manual ID and address document check run by people, per the developer docs",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "proof_of_address": {
+    "status": "yes",
+    "note": "utility bill, phone bill or tax statement, checked by a person",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "kyb_entity_screening": {
+    "status": "yes",
+    "note": "companies checked for sanctions and adverse media (Watchlist 006, Watchlist 002 and SIS Plus services)",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "risk_scoring": {
+    "status": "yes",
+    "note": "risk scoring named as part of the KYB product, per nCino; method not described",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "kyb_coverage_list": {
+    "status": "yes",
+    "note": "a page per country lists the checks offered; 156 of 246 pages list KYB",
+    "source": "@4",
+    "checked": "2026-12"
+   },
+   "kyb_markets": {
+    "status": "partial",
+    "note": "UK through Companies House, Ireland through the UK KYB service; US and all 27 EU states listed for KYB without a named source",
+    "source": "@5",
+    "checked": "2026-12",
+    "markets": [
+     {
+      "market": "GB",
+      "source": "Companies House",
+      "via": "direct"
+     }
+    ]
+   },
+   "kyb_webhooks": {
+    "status": "partial",
+    "note": "monitoring alert webhooks documented, still marked alpha",
+    "source": "@6",
+    "checked": "2026-12"
+   },
+   "audit_trail": {
+    "status": "partial",
+    "note": "full audit trail of checks in the platform; no case export described",
+    "source": "@7",
+    "checked": "2026-12"
+   },
+   "kyb_registry_docs": {
+    "status": "partial",
+    "note": "UK only: document updates from Companies House, such as mortgages and charges; no extract download documented",
+    "source": "@8",
+    "checked": "2026-12"
+   },
+   "kyb_documents": {
+    "status": "no",
+    "note": "a company registration extract can be uploaded but is not analysed",
+    "source": "@9",
+    "checked": "2026-12"
+   },
+   "ongoing_monitoring": {
+    "status": "yes",
+    "note": "re-screening daily, weekly or monthly",
+    "source": "@12",
+    "checked": "2026-12"
+   },
+   "kyb_control_persons": {
+    "status": "yes",
+    "note": "directors and shareholders with percentage shares in the company report; weekly updated list of disqualified UK directors",
+    "source": "@13",
+    "checked": "2026-12"
+   }
+  },
+  "integration": {
+   "no_code": {
+    "status": "yes",
+    "note": "no-code platform, drag and drop bundle builder and hosted ID check link",
+    "source": "@7"
+   },
+   "sandbox": {
+    "status": "partial",
+    "note": "sandbox with test records in all environments, but the API key comes from the vendor at onboarding",
+    "source": "@10"
+   },
+   "sdk_web": {
+    "status": "partial",
+    "note": "hosted web capture session by URL; no web SDK package named",
+    "source": "@9"
+   },
+   "sdk_ios": {
+    "status": "partial",
+    "note": "mobile SDKs stated; native iOS sample app is public but archived",
+    "source": "@11"
+   },
+   "sdk_android": {
+    "status": "partial",
+    "note": "mobile SDKs stated; native Android sample app is public but archived",
+    "source": "@11"
+   }
+  }
+ }
+}

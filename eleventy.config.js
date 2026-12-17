@@ -1,3 +1,5 @@
+import { listedCount } from "./src/_lib/ranking-full.js";
+import { cheapestRows } from "./src/_lib/budget.js";
 import { rowsToCsv, annexCsv } from "./src/_lib/recap-travel-rule.js";
 import { grade } from "./src/_lib/grade.js";
 import { createHash } from "node:crypto";
@@ -110,6 +112,7 @@ export default function (eleventyConfig) {
     return hash ? `${url}?v=${hash}` : url;
   });
   eleventyConfig.addFilter("iso", isoDate);
+  eleventyConfig.addFilter("cheapestRows", cheapestRows);
   // Recap downloads (CSV, CC BY 4.0): src/_lib/recap-travel-rule.js
   eleventyConfig.addFilter("rowsToCsv", rowsToCsv);
   // Recaps: split the rendered body at each <h2 id> into chapters (each gets its own colour band in recap.njk).
@@ -178,10 +181,9 @@ export default function (eleventyConfig) {
   // MRZ-style decorative line for ranking pages (owner request 2026-11-23): full text, padded with "<" to 88 characters.
   eleventyConfig.addFilter("mrzLine", (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9<]+/g, "<").replace(/<{3,}/g, "<<").padEnd(88, "<").slice(0, 88));
   eleventyConfig.addFilter("slice3names", (entries) => (entries || []).slice(0, 3).map((e) => e.r?.name || "").join("<<"));
+  eleventyConfig.addFilter("listedCount", listedCount);
+  eleventyConfig.addFilter("lowerFirst", (s) => String(s || "").replace(/^[A-Z](?=[a-z]+(?![A-Za-z]|['’]s))/, (m) => m.toLowerCase())); // not "ComplyCube says" or "Spain's authority"
   eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
-  // Travel Rule ranking reach check (src/_includes/v3/ranking-tr.njk): what each listed provider reaches, from entries[].tr.
-  eleventyConfig.addFilter("trReachData", (entries) => (entries || []).filter((e) => e.q && e.tr)
-    .map((e) => ({ rank: e.rank, name: e.r?.name || e.q.name, url: `/providers/${e.q.slug}/`, keys: e.tr.keys })));
   eleventyConfig.addFilter("usd2", (n) => (n == null ? "" : "$" + Number(n).toFixed(2)));
   // KYC Pricing Index calculator download: one line per provider plan (src/_data/costCalc.js).
   eleventyConfig.addFilter("calcCsv", (c) => {

@@ -9,8 +9,9 @@ seo:
   description: 'Block Infrastructure review: BlockTravel, a Travel Rule and pre-settlement screening API from London with TRP and TRISA, still in design partner stage. Features, pricing, pros & cons, alternatives.'
   h1: 'Block Infrastructure Review 2026: Pricing, Features & Alternatives'
 logo:
-  src: null
-  background: null
+  src: /assets/img/logos/block-infrastructure.png
+  background: '#0D1117'
+  wordmark: /assets/img/wordmarks/block-infrastructure.png
 tagline: Travel Rule and pre-settlement screening API from London with TRP and TRISA today, still in design partner stage
 score: 3.0
 methodology: v3.0
@@ -20,12 +21,12 @@ categories:
 link:
   url: https://www.block-infrastructure.com/products/blocktravel/
   type: none
-last_verified: '2026-11-11'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'BlockTravel, from Block Infrastructure, is a Travel Rule API for VASPs that want Travel Rule messages and sanctions checks to run before a payment settles. There are no published prices: it is in a design partner program, with public availability planned for later in 2026. It has no public docs, named customers or certifications, and its TRP and TRISA links are confirmed only by the vendor.'
 what_is:
-- BlockTravel is Block Infrastructure's compliance product for digital asset payments. Before a payment moves, it screens every party on every leg of the transfer, exchanges Travel Rule data with the counterparty VASP in the IVMS 101 format, and holds settlement until the checks pass. The screening runs in what the company calls Agentic Compliance, an automated workflow that runs sanctions screening, checks on-chain data and applies the institution's own rules, with a manual review queue for exceptions. Block Infrastructure says OpenVASP TRP and TRISA work today as both sender and receiver, and that the same adapter model extends to Sygna Bridge, Notabene, VerifyVASP, CODE and Veriscope, without saying any of those connections is live. Integration is through a REST API and an event layer, with webhooks on each state change, on compliance exceptions and on counterparty timeouts, and a sandbox with synthetic payments and reference counterparty VASPs. In May 2026 the company showed the product at the Bermuda Digital Finance Forum, in a simulated transfer on Canton DevNet where checks ran before Canton Coin settled and the result was written on-chain.
-- The company is Block Infrastructure Ltd, a private limited company registered at Companies House on 21 October 2024 (number 16030386), with its registered office in London. Richard Beverley is co-founder and CEO, Kurtis Wright co-founder and COO, and Joshan Mahmud co-founder and CTO; the team page says they previously worked at ClearBank, and Wright also at HSBC. The register lists four directors, all appointed at incorporation. In January 2026 the register recorded a first Gazette notice for compulsory strike-off, and the action was discontinued a week later, the day after a late confirmation statement was filed. The company calls itself seed stage and names no investors or customers. Its other product, BlockID, is a reusable KYC and KYB network for banks, also in design partner stage. It is unrelated to 1Kosmos's BlockID.
+- BlockTravel is Block Infrastructure's compliance product for digital asset payments. Before a payment moves, it screens every party on every leg of the transfer, exchanges Travel Rule data with the counterparty VASP in the IVMS 101 format, and holds settlement until the checks pass. The screening runs in what the company calls Agentic Compliance, an automated workflow that runs sanctions screening, checks on-chain data and applies the institution's own rules, with webhooks on compliance exceptions. Block Infrastructure says OpenVASP TRP and TRISA work today as both sender and receiver, and that the same adapter model extends to Sygna Bridge, Notabene, VerifyVASP, CODE and Veriscope, without saying any of those connections is live. Integration is through a REST API and an event layer, with webhooks on each state change, on compliance exceptions and on counterparty timeouts, and a sandbox with synthetic payments and reference counterparty VASPs. In May 2026 the company showed the product at the Bermuda Digital Finance Forum, in a simulated transfer on Canton DevNet where checks ran before Canton Coin settled and the result was written on-chain.
+- The company is Block Infrastructure Ltd, a private limited company registered at Companies House on 21 October 2024 (number 16030386), with its registered office in London. Richard Beverley is co-founder and CEO, Kurtis Wright co-founder and COO, Joshan Mahmud co-founder and CTO, and Suhumar Karur co-founder and Chief Data Officer; the team page says they previously worked at ClearBank, and Wright also at HSBC. The register lists four directors, all appointed at incorporation. In January 2026 the register recorded a first Gazette notice for compulsory strike-off, and the action was discontinued a week later, the day after a late confirmation statement was filed. The company calls itself seed stage and names no investors or customers. Its other product, BlockID, is a reusable KYC and KYB network for banks, also in design partner stage. It is unrelated to 1Kosmos's BlockID.
 features:
 - Travel Rule messaging over OpenVASP TRP and TRISA, as both sender and receiver, with IVMS 101 data, per Block Infrastructure. Sygna Bridge, Notabene, VerifyVASP, CODE and Veriscope are named as networks the same adapter model can reach, with no live connection stated.
 - Screening of every party on every leg of a payment before it moves, covering sanctions, on-chain data and your own policy rules, with a manual review queue for exceptions.
@@ -86,7 +87,7 @@ facts:
   source: 10
   evidence: independent
 - label: Leadership
-  value: Richard Beverley (co-founder and CEO), Kurtis Wright (co-founder and COO), Joshan Mahmud (co-founder and CTO)
+  value: Richard Beverley (co-founder and CEO), Kurtis Wright (co-founder and COO), Joshan Mahmud (co-founder and CTO), Suhumar Karur (co-founder and Chief Data Officer)
   source: 5
   evidence: vendor
 - label: Owner
@@ -117,7 +118,7 @@ facts:
   value: None claimed; no ISO/IEC 27001 or SOC 2 claim found
 pros:
 - TRP and TRISA work today as both sender and receiver, per Block Infrastructure, with IVMS 101 data and one API meant to add other networks
-- Sanctions, on-chain and policy checks run before a payment settles, and settlement is held until they pass, with a manual review queue for exceptions
+- Sanctions, on-chain and policy checks run before a payment settles, and settlement is held until they pass
 - REST and event APIs with webhooks on each state change and timeout, plus a sandbox with synthetic payments and reference counterparty VASPs
 cons:
 - Not generally available yet; BlockTravel is in design partner stage, with public availability planned for later in 2026 and no named customers
@@ -138,8 +139,8 @@ choose_instead:
   need: Prices and a product on sale today
   text: you need a hosted Travel Rule API you can buy now at a published price. CryptoSwift publishes plans from €600 a month on annual billing, offers a free sandbox and checks self-hosted wallets by signature, micro-transfer, photo or self-declaration.
 - slug: ospree
-  need: TRP and TRISA with outside confirmation
-  text: you want TRP and TRISA routes plus built-in wallet screening from a hosted platform. TRISA itself announced full interoperability with Ospree, and its public developer docs include a sandbox.
+  need: TRP with outside confirmation
+  text: you want a TRP route plus built-in wallet screening from a hosted platform. OpenVASP lists Ospree on its TRP page, and its public developer docs include a sandbox.
 - slug: 21analytics
   need: TRUST counterparties
   text: many of your transfers go to TRUST members such as Coinbase. TRUST lists 21 Analytics as its only interoperability partner, and 21 Analytics holds a public ISO/IEC 27001 certificate.
@@ -167,7 +168,7 @@ faq:
 - q: Who is behind Block Infrastructure?
   a: Block Infrastructure Ltd was registered in London on 21 October 2024. Its co-founders are Richard Beverley (CEO), Kurtis Wright (COO) and Joshan Mahmud (CTO), who previously worked at ClearBank according to the team page. The company calls itself seed stage and names no investors. In January 2026 Companies House recorded a first Gazette notice for compulsory strike-off, which was discontinued a week later, the day after a late confirmation statement was filed.
 - q: What is the best alternative to BlockTravel?
-  a: CryptoSwift if you need a hosted Travel Rule API with published prices today. Ospree if you want TRP and TRISA routes with built-in wallet screening. 21 Analytics if many of your counterparties are on TRUST or you want software you run yourself.
+  a: CryptoSwift if you need a hosted Travel Rule API with published prices today. Ospree if you want a TRP route with built-in wallet screening. 21 Analytics if many of your counterparties are on TRUST or you want software you run yourself.
 segments: []
 capabilities:
   deployment:
@@ -246,7 +247,7 @@ sources:
 - title: Team
   publisher: Block Infrastructure
   url: https://www.block-infrastructure.com/team/
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Contact
   publisher: Block Infrastructure
   url: https://block-infrastructure.com/contact/
@@ -297,6 +298,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: the homepage still says public availability later in 2026 and no launch is announced. Check again in January 2027."
 - 'Record decisions: link.type none (suggested by 21 Analytics, a partner ranked in Travel Rule; no commercial relationship with Block Infrastructure recorded, and the suggestion has no influence on the score). link.url points to the BlockTravel page given in the brief. Categories travel-rule only: sanctions and on-chain checks are part of BlockTravel, but BlockID (KYC and KYB) is a separate pre-release product, so crypto KYC is left as a suggestion for the owner. Logo null: the site serves /brand-assets/01-logo/lockup-horizontal.svg, but the fetch tool needed a permission nobody could grant in this unattended run; owner to supply the logo. Not confused with 1Kosmos BlockID (passwordless authentication, Capterra listing 266248, 0 reviews) or with Block, Inc.'
 - 'Availability: homepage says "validating with a small group ahead of public availability later in 2026"; product, BlockTravel and use-case pages all describe design partner stage and V1 scope. Financial IT (19 May 2026) and TechBullion (21 May 2026, labelled partner content) say the same. The homepage also says the infrastructure is validated "in production" with that group; no deployment is named. Eligibility of a pre-GA product for the Travel Rule ranking is an owner decision (the KYA rubric ranks only GA or open beta; Travel Rule has no written rule).'
 - 'Networks: BlockTravel page (11 Nov 2026): "OpenVASP TRP and TRISA are the protocols we operate today, on both the sending and receiving side"; "the same adapter model extends to Sygna..."; "The Travel Rule market runs several others, including Sygna Bridge, Notabene, VerifyVASP, CODE and Veriscope"; "BlockTravel is built to speak to each of them through the same API". Recorded as planned, not live. No TRUST, GTR or own network. OpenVASP TRP page (openvasp.org/trp) could not be opened (permission); web searches found no TRISA or travelrule.io listing for Block Infrastructure. Open: re-check both at the next pass.'

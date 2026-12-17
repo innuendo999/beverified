@@ -6,13 +6,13 @@ alternate_names:
 status: published
 seo:
   title: 'TRP Review 2026: Pricing, Features & Alternatives | BeVerified'
-  description: 'TRP review: the hosted Travel Rule API at travel-rule.com, with published per-message pricing, its own VASP registry and email fallback for self-hosted wallets. Who runs it, what it costs, pros & cons, alternatives.'
+  description: 'TRP review: the hosted Travel Rule API at travel-rule.com, with published per-message pricing, a sandbox and an email route for self-hosted wallets. Who runs it, what it costs, pros & cons, alternatives.'
   h1: 'TRP Review 2026: Pricing, Features & Alternatives'
 logo:
-  src: null
-  background: null
-  wordmark: null
-tagline: Hosted Travel Rule API with published per-message pricing, its own VASP registry and an email fallback for self-hosted wallets
+  src: /assets/img/logos/trp.png
+  background: '#FFFFFF'
+  wordmark: /assets/img/wordmarks/trp.png
+tagline: Hosted Travel Rule API with published per-message pricing, a sandbox and an email route for self-hosted wallets
 score: 3.7
 methodology: v3.0
 primary_category: travel-rule
@@ -21,42 +21,46 @@ categories:
 link:
   url: https://travel-rule.com
   type: none
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
-verdict: 'TRP, at travel-rule.com, is a hosted Travel Rule API for smaller VASPs and is not the open Travel Rule Protocol. A €2,000 deposit becomes your message balance, then self-hosted wallet messages cost €0.02 each. The site names no legal entity or certifications, and the docs show no connection to other Travel Rule networks.'
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+verdict: 'TRP, at travel-rule.com, is a hosted Travel Rule API for smaller VASPs that want public docs, a sandbox and published prices. It starts with a €2,000 deposit that becomes your balance, less €100 a month and €0.10 per Travel Rule message. It states no certifications, and its docs do not back the website''s claims about TRISA, GTR and VerifyVASP.'
 what_is:
-- 'TRP is a hosted Travel Rule service sold from travel-rule.com. A VASP connects through one API to send and receive the originator and beneficiary data that FATF Recommendation 16 requires. TRP looks up the counterparty VASP in its own registry, applies a rule engine, and routes IVMS101 data between participating VASPs through its central API at trp.travel-rule.com. When the other side is not a VASP on the network, for example a self-hosted wallet, the beneficiary gets an email with a self-attestation form, and wallet ownership can also be shown with a Satoshi Test on Bitcoin, Ethereum or TRON. The homepage claims 348+ VASPs in the network, 29+ member VASPs and 29 jurisdictions, and says the service supports compliance with MiCA, FinCEN, FCA, BaFin and over 40 other regulators. We could not check those numbers, and the docs list no jurisdictions.'
-- 'This TRP is a commercial service. It is not the open Travel Rule Protocol maintained by the OpenVASP Association, although it uses the same name and the same version number, 3.2.1. The open protocol runs peer to peer between VASPs over mutual TLS. TRP at travel-rule.com is a proprietary hub: you authenticate with an API key, and messages pass through TRP''s servers. Its docs never mention OpenVASP, OpenVASP does not list it among TRP vendors, and we found nothing showing whether it can exchange messages with standard TRP endpoints run by other vendors.'
-- 'The website does not name a company. The footer reads "© 2026 TRP", gives Germany as the jurisdiction and shows a "Verified entity" badge, last verified 25 May 2026, without saying who issued it. The domain was registered on 7 February 2025. We found no named customers, funding, user ratings or press coverage.'
-- TRP's developer documentation names the KYCAID TRP Team as its publisher. KYCAID, which BeVerified also reviews, has a paid link arrangement with BeVerified. TRP is reviewed against the same rubric as every other provider.
+- 'TRP is a hosted Travel Rule service sold from travel-rule.com. A VASP connects through one API to send and receive the originator and beneficiary data that FATF Recommendation 16 requires, and TRP builds the IVMS101 payload. A Travel Address routes the inquiry to the other VASP, on the same hub or on another one. If the counterparty is a wallet owner, TRP emails a review link that stays valid for 72 hours. Wallet control can be shown with a Satoshi Test or a signed message on Bitcoin, Ethereum and TRON. The homepage claims 4,600+ VASPs in the network, 120+ member VASPs and 60+ jurisdictions. In October 2026 the same page said 348+, 29+ and 29. TRP does not explain the change, and we could not check the numbers.'
+- 'This TRP is a commercial service. The open Travel Rule Protocol, also called TRP, is a free specification maintained by the OpenVASP Association. Since our October check the service has rewritten its docs, and they now say it uses that open protocol, version 3.2.1, and sends inquiries to VASPs on other hubs. We found no other vendor that confirms a live exchange with it, and the OpenVASP Association did not list it among TRP vendors in October 2026.'
+- 'The privacy policy names Compligate LTD, registered in England (company number 15376538) and incorporated on 29 December 2023. The docs point elsewhere: they name the KYCAID TRP Team as publisher and say "Your Kycaid contract" governs retention, hosting regions and processors. Ask which company you would sign with. The domain was registered on 7 February 2025, and we found no named customers, funding or user ratings.'
+- KYCAID, which BeVerified also reviews, has a paid link arrangement with BeVerified. TRP is reviewed against the same rubric as every other provider.
 features:
-- One REST API for VASP-to-VASP Travel Rule messages with IVMS101 originator and beneficiary data, and SDKs that TRP says cover Java, Python, JavaScript and other popular languages.
-- Counterparty lookup in TRP's own registry by domain, LEI, name, email or directory ID.
-- Travel Addresses that route a transfer to the beneficiary VASP, with inquiry, resolution and confirmation steps.
-- Email fallback with a self-attestation form when there is no VASP on the other side, plus an optional signature challenge.
-- Satoshi Test for self-hosted wallets on Bitcoin, Ethereum and TRON (USDT TRC-20 by default).
-- Callbacks signed with HMAC-SHA512 and retried for up to 24 hours, and a TRP Dashboard where you issue API keys.
+- One REST API for VASP-to-VASP Travel Rule messages, with IVMS101 data built from flat fields.
+- Sandbox with test keys. Test transfers are free, limited to one per project per day.
+- Public VASP directory search by name, domain, email, LEI or directory ID.
+- Travel Addresses that route an inquiry to a VASP on the same hub or another one.
+- Email review for self-hosted wallet owners, with a one-time link valid for 72 hours.
+- Satoshi Test or signed message for wallet control on Bitcoin, Ethereum and TRON (USDT TRC-20 by default).
+- Optional blockchain screening of the wallet or deposit, with a risk score and PDF report.
+- Dashboard with five roles, two-factor sign-in, CSV export and webhooks signed with HMAC-SHA512.
 pricing:
-  summary: TRP publishes its prices. You pay a one-time €2,000 initial deposit, which activates the account and serves as your operating balance for messaging and network use. After that you pay per message, €0.02 per self-hosted wallet message and €0.05 per database screening, plus a per-message price for protocol messages whose amount we could not confirm. A minimum monthly commitment applies to usage volume, but the page does not show the amount. Prices exclude VAT. The homepage also offers a €2,000 first-year unlimited plan to the first 100 clients.
+  summary: TRP publishes its prices. A one-time €2,000 deposit activates the account and serves as your operating balance. The page then lists a €100 monthly deduction, €0.10 per Travel Rule message, €0.05 per CODE protocol message, €0.02 per self-hosted wallet message and €0.05 per database screening. A minimum monthly commitment applies to usage volume, but the page does not show the amount. Prices exclude VAT. The homepage also offers a €2,000 first-year unlimited plan to the first 100 clients.
   plans:
   - tier: Initial setup
     price: €2,000 one-time deposit
-    note: Activates the account and serves as the operating balance for messaging and network usage
-    extra: Then per message; a minimum monthly commitment applies (amount not shown)
+    note: Activates the account and serves as the operating balance
+    extra: Then €100 a month and a price per message; a minimum monthly commitment applies (amount not shown)
   - tier: First-year unlimited offer
     price: €2,000 for the first year
     note: Homepage offer for the first 100 clients
     extra: Terms not shown
   legacy_verified_note: null
-  verified: '2026-10'
+  verified: '2026-12'
   index:
     product: 'Travel Rule messaging'
     price:
+    - 'Travel Rule messages'
+    - 'CODE protocol messages'
     - 'Self-hosted wallet messages'
     - 'Database screening'
-    - 'Protocol messages'
     minimum:
     - 'Initial setup'
+    - 'Monthly deduction'
     - 'Minimum monthly commitment'
     included: 'API access, onboarding help and 24/7 support, with no separate setup fees or network contracts'
   items:
@@ -64,91 +68,101 @@ pricing:
     value: €2,000 one-time deposit, used as the operating balance for messaging and network usage
     kind: official
     source: 2
-    verified: '2026-10'
-  - label: Protocol messages
-    value: Priced per message; amount not confirmed
+    verified: '2026-12'
+  - label: Monthly deduction
+    value: €100 per month
     kind: official
     source: 2
-    verified: '2026-10'
+    verified: '2026-12'
+  - label: Travel Rule messages
+    value: €0.10 per message
+    kind: official
+    source: 2
+    verified: '2026-12'
+  - label: CODE protocol messages
+    value: €0.05 per message
+    kind: official
+    source: 2
+    verified: '2026-12'
   - label: Self-hosted wallet messages
     value: €0.02 per message
     kind: official
     source: 2
-    verified: '2026-10'
+    verified: '2026-12'
   - label: Database screening
     value: €0.05 per screening
     kind: official
     source: 2
-    verified: '2026-10'
+    verified: '2026-12'
   - label: Minimum monthly commitment
     value: Applies to usage volume; amount not shown
     kind: official
     source: 2
-    verified: '2026-10'
+    verified: '2026-12'
   - label: Included
     value: API credentials, onboarding assistance, 24/7 technical support and compliance guidance; no separate setup fees or network contracts
     kind: official
     source: 2
-    verified: '2026-10'
+    verified: '2026-12'
   - label: Taxes
     value: Prices exclude VAT and other taxes
     kind: official
     source: 2
-    verified: '2026-10'
+    verified: '2026-12'
   - label: First-year offer
     value: €2,000 first-year unlimited plan for the first 100 clients
     kind: official
     source: 1
-    verified: '2026-10'
+    verified: '2026-12'
 facts:
 - label: From
-  value: €2,000 one-time deposit, then per message
+  value: €2,000 deposit, then €100 a month
   source: 2
   evidence: vendor
-- label: Jurisdiction
-  value: Germany (vendor-stated)
-  source: 1
-  evidence: vendor
 - label: Operator
-  value: Not publicly disclosed; docs name the KYCAID TRP Team
-  source: 3
+  value: Compligate LTD, per the privacy policy; docs refer to a Kycaid contract
+  source: 29
   evidence: vendor
+- label: HQ
+  value: London, UK (registered office)
+  source: 30
+  evidence: independent
 - label: Founded
-  value: Not publicly disclosed (domain registered Feb 2025)
-  source: 15
+  value: '2023'
+  source: 30
   evidence: independent
 - label: Funding
   value: Not publicly disclosed
 - label: Network size
-  value: 348+ VASPs in network and 29+ member VASPs (vendor-stated)
+  value: 4,600+ VASPs in network and 120+ member VASPs (vendor-stated; 348+ and 29+ in Oct 2026)
   source: 1
   evidence: vendor
 - label: Jurisdictions
-  value: 29 covered (vendor-stated); the docs list none
+  value: 60+ covered (vendor-stated); the docs list none
   source: 1
   evidence: vendor
 - label: Networks and protocols
-  value: TRP's own hosted network and registry, plus email fallback; no other networks documented
-  source: 4
+  value: TRP's own hub, other hubs by Travel Address over the open TRP protocol, plus email
+  source: 22
   evidence: vendor
 - label: Self-hosted wallet checks
-  value: Email self-attestation, optional signature challenge, Satoshi Test on Bitcoin, Ethereum and TRON
-  source: 9
+  value: Satoshi Test or signed message on Bitcoin, Ethereum and TRON, plus email review
+  source: 10
   evidence: vendor
 - label: API
-  value: REST with API key and JWT, IVMS101 payloads, HMAC-SHA512 signed callbacks; no sandbox documented
-  source: 3
+  value: REST with API key and JWT, IVMS101 payloads, HMAC-SHA512 signed webhooks, sandbox keys
+  source: 23
   evidence: vendor
 - label: Certifications
   value: None stated
 pros:
-- Published pricing, with a €2,000 deposit that becomes your message balance, €0.02 per self-hosted wallet message and €0.05 per database screening
-- Public API docs covering IVMS101 data, Travel Addresses, a VASP registry and signed callbacks
-- Self-hosted wallet checks by email self-attestation, signature challenge or Satoshi Test on Bitcoin, Ethereum and TRON
+- Published prices for every message type, from €0.02 for self-hosted wallets to €0.10 for a Travel Rule message
+- Public API docs with a sandbox, a dated changelog and a free VASP directory search
+- Wallet control can be shown by Satoshi Test or signed message on Bitcoin, Ethereum and TRON
 cons:
-- The site names no legal entity and states no certifications; the docs name only the KYCAID TRP Team
-- Called interoperable, but the docs show no connection to TRISA, TRUST, GTR, Sygna or any other network
-- Domain registered in 2025, easily confused with the open Travel Rule Protocol of the OpenVASP Association, and the minimum monthly commitment is not disclosed
+- No certifications stated, and the site names Compligate LTD as operator while the docs refer to a Kycaid contract
+- The website names TRISA, GTR and VerifyVASP, but the docs describe only Travel Address and email routes
+- Short track record, with no named customers, and the minimum monthly commitment is not disclosed
 alternatives:
 - slug: 21analytics
   name: 21 Analytics
@@ -161,35 +175,35 @@ alternatives:
   best_for: Hosted Travel Rule Network
 choose_instead:
 - slug: 21analytics
-  text: you want an established Swiss vendor with a named company, built-in TRUST access and the open TRP protocol, and you can run the software yourself.
+  text: you want an established Swiss vendor with built-in TRUST access and the open TRP protocol, and you can run the software yourself.
 - slug: sumsub
   text: you want Travel Rule inside a hosted KYC and AML platform that reaches TRP, GTR, CODE and Sygna Bridge counterparties.
 - slug: notabene
   name: Notabene
-  text: you want a hosted Travel Rule network from a vendor with a longer record. Notabene says every customer gets a live endpoint on version 1.0 of the open TRP protocol as well.
+  text: you want a hosted Travel Rule network from a vendor with a longer record.
 user_reviews:
   legacy_note: null
   praise: []
   criticize: []
   by_profile:
   - Small and mid-sized VASPs that want a hosted API and a known starting price are TRP's clearest fit.
-  - Firms whose main counterparties sit on TRUST, TRISA, GTR or Sygna should check first, since the docs show no connection to those networks.
-  - Firms that need vendor due diligence papers, such as the legal entity, certifications or a security report, should ask for them before onboarding, because none are published.
+  - Firms whose main counterparties sit on TRUST, TRISA, GTR or Sygna should test first, since the docs describe no connection to those networks.
+  - Firms that need certifications or a security report for vendor due diligence should ask before onboarding, because none are published.
 faq:
 - q: Who runs TRP?
-  a: TRP's developer documentation names the KYCAID TRP Team as its publisher. KYCAID, which BeVerified also reviews, has a paid link arrangement with BeVerified. TRP is reviewed against the same rubric as every other provider. The website itself names no legal entity. Its footer gives Germany as the jurisdiction, and kycaid.com does not mention TRP, so ask which company you would sign with.
+  a: TRP's privacy policy names Compligate LTD, a company registered in England (number 15376538) and incorporated in December 2023. Its developer docs name the KYCAID TRP Team and refer to "Your Kycaid contract", so ask which company you would sign with. KYCAID, which BeVerified also reviews, has a paid link arrangement with BeVerified. TRP is reviewed against the same rubric as every other provider.
 - q: Is TRP the same as the Travel Rule Protocol from OpenVASP?
-  a: No. The open Travel Rule Protocol is a free specification that VASPs implement peer to peer over mutual TLS. TRP at travel-rule.com is a commercial, hosted service that uses the same name and version number, 3.2.1, but authenticates with API keys and routes messages through its own servers. OpenVASP does not list it among TRP vendors, and we found no evidence either way on whether it can talk to standard TRP endpoints.
+  a: No. The open Travel Rule Protocol is a free specification that any vendor can implement. TRP at travel-rule.com is a commercial, hosted service with the same name. Its docs say it uses the open protocol, version 3.2.1, and can send inquiries to VASPs on other hubs. We found no other vendor that confirms a live exchange with it, so test one with your own counterparties.
 - q: How much does TRP cost?
-  a: The pricing page shows a one-time €2,000 initial deposit that becomes your operating balance, then €0.02 per self-hosted wallet message and €0.05 per database screening. Protocol messages are priced per message too, but we could not confirm the amount. A minimum monthly commitment applies, with no figure shown, and prices exclude VAT. The homepage also offers a €2,000 first-year unlimited plan to the first 100 clients.
+  a: TRP asks for a one-time €2,000 deposit that becomes your operating balance. The pricing page then lists a €100 monthly deduction, €0.10 per Travel Rule message, €0.05 per CODE protocol message, €0.02 per self-hosted wallet message and €0.05 per database screening. A minimum monthly commitment applies, with no figure shown, and prices exclude VAT. The homepage also offers a €2,000 first-year unlimited plan to the first 100 clients.
 - q: Which networks and protocols can TRP reach?
-  a: The docs describe TRP's own registry of VASPs and an email fallback. They do not mention TRISA, TRUST, GTR, Sygna, VerifyVASP, CODE or Notabene, so the homepage's "interoperable" claim has no documented connection behind it. The homepage says 348+ VASPs are in the network. Check that your counterparties are among them before you commit.
+  a: TRP's docs describe two routes. A Travel Address reaches a VASP on TRP's hub or on another hub, and email reaches a wallet owner. The website also names TRISA, GTR and VerifyVASP, and the pricing page lists CODE messages, but the docs describe none of them. Check that your counterparties can be reached before you commit.
 - q: How does TRP handle self-hosted wallets?
-  a: The beneficiary gets an email with a self-attestation form, with an optional signature challenge. You can also run a Satoshi Test, a small payment from the wallet to a TRP deposit address, on Bitcoin, Ethereum or TRON (USDT TRC-20). Self-hosted wallet messages cost €0.02 each.
+  a: TRP emails the wallet owner a review link that is valid for 72 hours. To prove control of the wallet, the owner can make a Satoshi Test payment or sign a message, on Bitcoin, Ethereum or TRON (USDT TRC-20 by default). Bitcoin Taproot addresses cannot sign. Self-hosted wallet messages cost €0.02 each.
 - q: Is TRP ISO 27001 or SOC 2 certified?
-  a: TRP states no certifications on the pages we saw or in its docs. KYCAID's own certification claims cover KYCAID, and we have no confirmation that they extend to TRP. Ask for certificates and their scope during due diligence.
+  a: TRP states no certifications on its website or in its docs. KYCAID's own certification claims cover KYCAID, and we have no confirmation that they extend to TRP. Ask for certificates and their scope during due diligence.
 - q: Is there a sandbox or free trial?
-  a: The docs list only a production host, so no sandbox is documented, and we found no free trial. The account starts with the €2,000 deposit.
+  a: Yes, there is a sandbox. A test key works on the same host, test transfers are free and limited to one per project per day, and screening returns a fixed test result. A test transfer sent to another hub is a real inquiry, so use your own addresses. Live use starts with the €2,000 deposit.
 segments: []
 capabilities: {}
 certifications: []
@@ -199,22 +213,22 @@ score_breakdown:
 - criterion: Compliance & certifications
   weight: 25
   score: 3.3
-  note: The API follows FATF Recommendation 16 with IVMS101 data and signs its callbacks, but the site names no legal entity, states no certifications or licences, and the "Verified entity" badge does not say who issued it.
+  note: The API follows FATF Recommendation 16 with IVMS101 data and signs its callbacks, but the site states no certifications or licences, and the site and the docs name different companies.
   evidence: vendor
 - criterion: Coverage
   weight: 20
   score: 3.5
-  note: TRP claims 348+ VASPs and 29 jurisdictions and documents an email fallback and Satoshi Tests on three chains, but the network is its own registry, with no TRISA, TRUST, GTR or Sygna connection documented and no jurisdiction list in the docs.
+  note: TRP claims 4,600+ VASPs and 60+ jurisdictions and documents transfers to other hubs, an email route and Satoshi Tests on three chains, but no TRISA, TRUST, GTR or Sygna connection is documented and the docs list no jurisdictions.
   evidence: vendor
 - criterion: Pricing transparency
   weight: 20
   score: 4.4
-  note: The deposit, self-hosted message and screening prices are published, as are what is included and the tax treatment. We could not confirm the protocol message price, and the minimum monthly commitment has no figure.
+  note: The deposit, monthly deduction and every message price are published, as are what is included and the tax treatment. The minimum monthly commitment has no figure.
   evidence: vendor
 - criterion: Integration & API depth
   weight: 15
   score: 4.0
-  note: Public OpenAPI reference and guides cover authentication, transfers, discovery, Satoshi Tests and signed callbacks, and the homepage claims SDKs for popular languages. No sandbox and no changelog are documented.
+  note: Public OpenAPI reference and guides cover authentication, transfers, discovery, Satoshi Tests and signed webhooks, with sandbox keys and a dated changelog. No SDKs are documented.
   evidence: vendor
 - criterion: Support responsiveness
   weight: 10
@@ -224,18 +238,18 @@ score_breakdown:
 - criterion: Track record
   weight: 10
   score: 3.2
-  note: The domain dates from February 2025, about 20 months before this review, and we found no named company, customers, funding or press. We also found no regulatory actions or breach disclosures.
+  note: The domain dates from February 2025, about 22 months before this check, and we found no named customers, funding or press. We also found no regulatory actions or breach disclosures.
   evidence: independent
 hands_on: null
 sources:
-- title: TRP homepage (page viewed by the editor, 19 Oct 2026)
+- title: TRP homepage
   publisher: TRP
   url: https://travel-rule.com/
-  accessed: '2026-10'
-- title: TRP pricing (page viewed by the editor, 19 Oct 2026)
+  accessed: '2026-12'
+- title: TRP pricing
   publisher: TRP
-  url: https://travel-rule.com/pricing
-  accessed: '2026-10'
+  url: https://travel-rule.com/pricing/
+  accessed: '2026-12'
 - title: Travel Rule Protocol (TRP) API, OpenAPI reference
   publisher: TRP
   url: https://docs.travel-rule.com/openapi
@@ -243,7 +257,7 @@ sources:
 - title: TRP documentation
   publisher: TRP
   url: https://docs.travel-rule.com/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Identity endpoint
   publisher: TRP
   url: https://docs.travel-rule.com/openapi/identity
@@ -251,7 +265,7 @@ sources:
 - title: Callbacks
   publisher: TRP
   url: https://docs.travel-rule.com/pages/callbacks
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Integration guide
   publisher: TRP
   url: https://docs.travel-rule.com/pages/integration-guide
@@ -263,11 +277,11 @@ sources:
 - title: Custodial vs non-custodial
   publisher: TRP
   url: https://docs.travel-rule.com/pages/custodial-vs-non-custodial
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Satoshi Test guide
   publisher: TRP
   url: https://docs.travel-rule.com/pages/satoshi-test-guide
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Discovery endpoint
   publisher: TRP
   url: https://docs.travel-rule.com/openapi/discovery
@@ -279,7 +293,7 @@ sources:
 - title: About TRP
   publisher: TRP
   url: https://docs.travel-rule.com/pages/about
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Address endpoint
   publisher: TRP
   url: https://docs.travel-rule.com/openapi/address
@@ -308,6 +322,54 @@ sources:
   publisher: Sumsub
   url: https://docs.sumsub.com/docs/travel-rule-faq
   accessed: '2026-10'
+- title: Changelog
+  publisher: TRP
+  url: https://docs.travel-rule.com/changelog
+  accessed: '2026-12'
+- title: How it works
+  publisher: TRP
+  url: https://docs.travel-rule.com/pages/how-it-works
+  accessed: '2026-12'
+- title: Testing in the sandbox
+  publisher: TRP
+  url: https://docs.travel-rule.com/pages/sandbox
+  accessed: '2026-12'
+- title: Sending transfers
+  publisher: TRP
+  url: https://docs.travel-rule.com/pages/transfers
+  accessed: '2026-12'
+- title: Billing and AML
+  publisher: TRP
+  url: https://docs.travel-rule.com/pages/billing-and-aml
+  accessed: '2026-12'
+- title: Data and security
+  publisher: TRP
+  url: https://docs.travel-rule.com/pages/data-and-security
+  accessed: '2026-12'
+- title: Dashboard
+  publisher: TRP
+  url: https://docs.travel-rule.com/pages/dashboard
+  accessed: '2026-12'
+- title: Search the VASP directory
+  publisher: TRP
+  url: https://docs.travel-rule.com/pages/vasp-directory-search
+  accessed: '2026-12'
+- title: Privacy policy
+  publisher: TRP (Compligate LTD)
+  url: https://travel-rule.com/privacy-policy/
+  accessed: '2026-12'
+- title: COMPLIGATE LTD (15376538), company overview
+  publisher: Companies House
+  url: https://find-and-update.company-information.service.gov.uk/company/15376538
+  accessed: '2026-12'
+- title: Travel Rule automation
+  publisher: TRP
+  url: https://travel-rule.com/automation/
+  accessed: '2026-12'
+- title: Travel Rule in Germany
+  publisher: TRP
+  url: https://travel-rule.com/germany/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -317,16 +379,16 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- 'Record decisions: rewritten 2026-10-19. The earlier draft on this slug reviewed the open OpenVASP Travel Rule Protocol by mistake; link.url https://travel-rule.com belongs to this commercial vendor. link.type none (no arrangement recorded for travel-rule.com). Docs name the KYCAID TRP Team and KYCAID has a paid link arrangement with BeVerified (kycaid.yml link.type paid); editor to confirm whether that arrangement covers TRP. Wikidata id not found; kg_mid unknown; LinkedIn not opened.'
-- 'Access: travel-rule.com (homepage, pricing, terms, privacy policy) is still robots-disallowed for our fetcher on 22 Oct 2026; no bypass tried. Every homepage and pricing fact (prices, 348+ VASPs, 29+ members, 29 jurisdictions, "over 40 other regulators", first-year offer, footer "Jurisdiction: Germany", "Verified entity" badge, SDK claim, 24/7 support) rests on the editor''s screenshots of 19 Oct 2026 and could not be re-checked.'
-- 'Follow-up 22 Oct 2026, confirmed and kept from docs.travel-rule.com: OpenAPI info still "Travel Rule Protocol (TRP) API" 3.2.1, contact KYCAID TRP Team, support@travel-rule.com, licence Proprietary, servers trp.travel-rule.com and localhost only; no sandbox, staging, changelog, SDK, jurisdiction or interoperability page; no OpenVASP, TRISA, TRUST, GTR, Sygna or mTLS mention; docs "Last updated 4 months ago". Callbacks: HMAC-SHA512 x-data-integrity header, retries at 1m to 24h, 9 attempts then FAILED, "KYCAID TRP backend"; no encryption described although the about page promises "Encrypted, signed callbacks". Satoshi Test: bitcoin, ethereum, trc20 (USDT default), 3 sessions per VASP, 20-minute TTL. RDAP: created 2025-02-07, changed 2025-10-24, expires 2028-02-07, GoDaddy, Cloudflare. OpenVASP TRP page still lists 21 Analytics, Blockchain Intelligence Group and ospree only. kycaid.com still does not mention TRP or the Travel Rule. Notabene TRP page: every Notabene customer has a live TRP 1.0 endpoint. Sumsub FAQ: Sumsub protocol, GTR, TRP, CODE, Sygna Bridge.'
-- 'Correction: con "Launched in 2025" changed to "Domain registered in 2025". The only dated evidence is the domain record (Feb 2025) and a docs example build 26.4.0 with timestamp 2026-05-11; no launch date found.'
-- 'Still open, legal entity: no company name, address, company number or imprint seen; terms and privacy policy not opened (robots). KYCAID Limited (UK 11670407) and Compligate Ltd (UK 15376538) are candidates only; neither is linked to TRP by any page, and the footer "Germany" does not match either UK company.'
-- 'Still open, pricing: protocol message price (not legible in the screenshot), minimum monthly commitment amount, and whether the homepage "2000 EUR first-year unlimited plan" for the first 100 clients is the same payment as the €2,000 deposit.'
-- 'Still open, interoperability: homepage says "Global, Interoperable", docs document only TRP''s own registry and the EMAIL flow. Unknown whether trp.travel-rule.com can exchange messages with standard OpenVASP TRP endpoints (21 Analytics, Notabene); the API reuses the TRP name and version 3.2.1 but authenticates by API key and JWT through a central hub.'
-- 'Still open, trust signals: issuer of the "Verified entity, Last verified: 25.05.2026" footer badge not shown; not treated as a certification. No certifications stated by TRP; KYCAID''s ISO 27001, SOC 2 Type 2 and PCI DSS claims (SOC 2 Type 2 corrected by the editor as not yet held) are not carried over.'
-- 'Still open, vendor counts: 348+ VASPs, 29+ member VASPs, 29 jurisdictions and "over 40 other regulators" unverified and hard to reconcile; docs list no jurisdictions. SDKs claimed on the homepage, not in the docs. Support: no SLA found.'
-- 'Track record: no customers, funding, press, regulatory actions or listings on G2, Capterra or Trustpilot found in searches to 22 Oct 2026. Example LEI in the docs (529900T8BM49AURSDO55) belongs to Ubisecure Oy, a placeholder. Homepage Solutions menu: Self-Hosted Wallet Verification, Travel Rule Automation; not separately priced.'
+- 'Re-check 16 Dec 2026 in the browser: homepage, pricing, automation, self-hosted wallet, Germany, privacy, terms and 12 docs pages. Earlier checks rested on the editor''s screenshots of 19 Oct 2026.'
+- 'Operator: privacy policy and terms name Compligate LTD (15376538); Companies House shows it active, incorporated 29 Dec 2023, registered office in London. Control of the company changed on 12 Nov 2025; individuals are not named on the page. Docs: "Your Kycaid contract governs retention, hosting regions and processors" and "contact Kycaid support".'
+- 'Correction: the footer "Jurisdiction: Germany" is a link to the Germany product page, not the company''s jurisdiction. The "Verified entity" badge is no longer in the footer.'
+- 'Counters on the homepage: 4,600+ VASPs in network, 60+ jurisdictions, 120+ members (Oct 2026: 348+, 29, 29+). The Germany page says 500+ global VASPs. Not reconciled.'
+- 'Networks: /automation/ says TRP routes via "TRISA, OpenVASP, or GTR"; /germany/ lists VerifyVASP; pricing lists a CODE message price. Docs describe only OPEN_VASP (Travel Address) and EMAIL flows, so these are not recorded as connections.'
+- 'Website claims not found in the docs: automatic jurisdiction rules, AOPP / BIP-120 signing, mTLS, servers in Frankfurt, data residency options, response under 200 ms.'
+- 'SDK claim from October is no longer on the homepage.'
+- 'travel-rule.com domain record, OpenVASP vendor list, Notabene and Sumsub sources were not re-opened in December.'
+- 'KYCAID has a paid link arrangement with BeVerified (kycaid.yml link.type paid). Owner, 16 Dec 2026: it does not cover TRP; link.type stays none.'
+- 'v3.0 score_breakdown notes were corrected to the new facts; the sub-scores were not changed. Travel Rule 1.0 rescored 16 Dec 2026 with sandbox, CSV export and the TRP route (2.2 to 2.6); owner approved.'
 application_category: Travel Rule compliance software
 author: andrii-klymenko
 directory_categories:
@@ -334,38 +396,44 @@ directory_categories:
 # Review page V4 (owner, 2026-11-10): "Who it's for" lines and networks, only facts already sourced above.
 fit:
   'yes':
-  - 'are a small or mid-sized VASP that wants a hosted API with a known starting price: a €2,000 one-time deposit, then per message'
-  - want to read the API docs before you sign. They are public
+  - 'are a small or mid-sized VASP that wants a hosted API with a known starting price: a €2,000 one-time deposit, then €100 a month and a price per message'
+  - want to read the API docs and test with a sandbox key before you sign
   'no':
-  - text: need a named contracting entity and certifications for vendor due diligence. TRP's site names neither
-  - text: need a sandbox to test against. The docs show none
+  - text: need certifications for vendor due diligence. TRP states none
 networks:
 - name: Own network
   status: own
-  note: TRP's hosted network and VASP registry
+  note: TRP's hosted hub, with a public VASP directory search
   evidence: vendor
-  source: 4
+  source: 28
+- name: TRP
+  status: claimed
+  note: Docs describe inquiries to VASPs on other hubs by Travel Address, protocol version 3.2.1; no other vendor confirms it
+  evidence: vendor
+  source: 22
 - name: Email
   status: fallback
-  note: Email fallback for counterparties outside the network
+  note: Email review for self-hosted wallet owners
   evidence: vendor
-  source: 4
+  source: 9
 - name: Other networks
   status: not_found
-  note: No connection to other Travel Rule networks documented
-# Travel Rule score: generated by scripts/rescore-travel-rule.mjs, do not edit
+  note: The website names TRISA, GTR and VerifyVASP and prices CODE messages; the docs describe none of them
+  evidence: vendor
+  source: 31
 category_scores:
+# Travel Rule score: generated by scripts/rescore-travel-rule.mjs, do not edit
   travel-rule:
-    score: 2.2
-    unrounded: 2.17
+    score: 2.5
+    unrounded: 2.49
     grade: Fair
     methodology: travel-rule-1.0
-    scored: '2026-12-07'
+    scored: '2026-12-16'
     breakdown:
     - criterion: "Counterparty reach"
       weight: 30
-      score: 2
-      note: "Own network 0.25 (own network, no public list); Email 0.5 (no-tool fallback)"
+      score: 2.25
+      note: "Own network 0.25 (own network, no public list); TRP 0.5 (provider-stated); Email 0.5 (no-tool fallback)"
     - criterion: "Counterparty identification and due diligence"
       weight: 15
       score: 2.14
@@ -376,16 +444,16 @@ category_scores:
       note: "shw_methods 2; shw_detection 0.5"
     - criterion: "Country rules, missing data and audit trail"
       weight: 10
-      score: 1
-      note: "no public evidence"
+      score: 2.33
+      note: "audit_export 1"
     - criterion: "Data protection in transit and at rest"
       weight: 10
       score: 1
       note: "no public evidence"
     - criterion: "Integration and support"
       weight: 10
-      score: 2.14
-      note: "api_docs_public 1"
+      score: 3.29
+      note: "api_docs_public 1; sandbox 1"
     - criterion: "Vendor security assurance"
       weight: 5
       score: 1

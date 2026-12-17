@@ -22,15 +22,15 @@ link:
   url: https://membercheck.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
-verdict: 'MemberCheck is an AML screening service for sales-led compliance programs that need PEP and sanctions checks against 1,000+ watchlists, enhanced due diligence and ongoing monitoring. Pricing is quoted; transaction monitoring has a 30-day trial with 500 test credits. It publishes no hosting region, a data-residency question for some EU clients.'
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+verdict: 'MemberCheck is an AML screening service for sales-led compliance programs that need PEP and sanctions checks against 1,000+ watchlists, enhanced due diligence and ongoing monitoring. Pricing is quoted; transaction monitoring has a 30-day trial with 500 test credits. Transaction monitoring runs on a separate platform with its own login.'
 what_is:
 - MemberCheck is an AML/CTF screening company established in 2008. It says it operates under Neurocom Group, founded in 1992, which also runs NameScan and GPayments, and its site now presents it as a Nexiant brand. Nexiant AI Pty Ltd is registered in Chatswood, New South Wales, Australia. MemberCheck screens against 1,000+ PEP and sanctions watchlists in 195 countries plus adverse media from thousands of monitored sources, and says it serves 13,000+ customers in accounting, casinos and betting, financial services, legal, real estate and crypto exchanges.
 features:
 - PEP and sanctions screening against 1,000+ watchlists, with match scoring and an audit trail.
 - Adverse-media screening from thousands of monitored sources.
-- ID verification inside the platform: passports, driving licences and national ID cards checked against official sources (60+ countries), with a live selfie matched to the document photo where requested, and liveness detection.
+- "ID verification inside the platform: passports, driving licences and national ID cards checked against official sources (60+ countries), with a live selfie matched to the document photo where requested, and liveness detection."
 - Know Your Business (KYB) ownership and UBO assessment, enhanced due diligence and risk assessment.
 - Ongoing monitoring after onboarding, with the screening database updated daily.
 - Transaction monitoring with configurable rules, risk-ranked alerts and case management, on a separate platform with its own login.
@@ -86,11 +86,11 @@ facts:
   evidence: vendor
 pros:
 - Broad screening coverage, with 1,000+ PEP and sanctions watchlists and adverse media
-- API integration for building a custom front-end
+- "Data stays in a region you pick at the start: Australia, Germany, Indonesia or the Gulf"
 - Ongoing monitoring with daily database updates, plus ID verification with selfie matching and liveness
 cons:
-- Australian-based group with no published hosting region, a data-residency question for some EU clients
-- Smaller brand than enterprise AML platforms, and no published pricing
+- No published pricing; the pricing page now leads to a demo form
+- Sanctions data is refreshed every 24 hours, slower than AML vendors that state minutes
 - Transaction monitoring runs on a separate platform with its own login, apart from the screening app
 alternatives:
 - slug: namescan
@@ -143,16 +143,20 @@ capabilities:
     source: 1
   adverse_media:
     status: 'yes'
-    note: negative-news screening
-    source: 1
+    note: thousands of news sources, checked daily for monitored names
+    source: 16
+    checked: '2026-12-16'
   transaction_monitoring:
     status: add_on
     note: separate platform from screening app
     source: 8
   case_management:
-    status: add_on
-    note: in the transaction monitoring platform
+    status: 'add_on'
+    four_eyes: 'partial'
+    four_eyes_source: 8
+    note: in the transaction monitoring platform, optional closure review
     source: 8
+    checked: '2026-12-16'
   identity_verification:
     status: 'yes'
     note: document, selfie and liveness
@@ -187,12 +191,17 @@ capabilities:
     note: company level monitoring not described
   ongoing_monitoring:
     status: 'yes'
-    note: monitoring list rescreened daily
+    trigger: daily
+    trigger_source: 11
+    note: monitoring list re-screened daily
     source: 11
+    checked: '2026-12-16'
   list_updates:
     status: 'yes'
-    note: OFAC, UN, EU and HMT named, 24-hour refresh cycle
+    hours: 24
+    note: 1,000+ sources refreshed every 24 hours
     source: 11
+    checked: '2026-12-16'
   pep_tiers:
     status: 'yes'
     note: FATF PEP categories, relatives and close associates
@@ -211,16 +220,18 @@ capabilities:
     source: 1
   risk_scoring:
     status: 'yes'
-    note: AML risk assessment; AI risk score in transaction monitoring
-    source: 1
+    note: configurable questionnaire for customers and companies
+    source: 17
+    checked: '2026-12-16'
   batch_screening:
     status: 'yes'
     note: CSV or XML batch file upload
     source: 11
   data_residency:
     status: 'yes'
-    note: regional instances for Oceania, Europe, Southeast Asia, GCC
-    source: 1
+    note: Australia, Germany, Indonesia or the Gulf, fixed per account
+    source: 14
+    checked: '2026-12-16'
   kyb_markets:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
@@ -275,12 +286,165 @@ capabilities:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
     checked: '2026-12-13'
+  kyb_industry_class:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages checked on 16 Dec 2026
+    checked: '2026-12-16'
+  kyb_website_check:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages checked on 16 Dec 2026
+    checked: '2026-12-16'
+  whitelisting:
+    status: 'yes'
+    note: names cleared as a false match can be whitelisted
+    source: 15
+    checked: '2026-12-16'
+  transliteration:
+    status: 'yes'
+    note: phonetic and fuzzy matching covers transliteration
+    source: 11
+    checked: '2026-12-16'
+  secondary_identifiers:
+    status: 'yes'
+    note: date of birth, gender, nationality and ID number
+    source: 11
+    checked: '2026-12-16'
+  list_coverage:
+    status: 'yes'
+    lists: [ofac, eu, uk, un]
+    note: OFAC, UN, EU and HMT named
+    source: 11
+    checked: '2026-12-16'
+  data_provenance:
+    status: 'not_disclosed'
+    note: data source not stated
+    checked: '2026-12-16'
+  calibration_docs:
+    status: 'partial'
+    note: settings described publicly; the guide sits in the user help centre
+    source: 11
+    checked: '2026-12-16'
+  alert_reporting:
+    status: 'partial'
+    note: due diligence and activity reports; no alert statistics described
+    source: 11
+    checked: '2026-12-16'
+  model_validation:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-12-16'
+  transfer_screening:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-12-16'
+  retry_flow:
+    status: 'partial'
+    note: The client corrects the request and sends a new link; no redo by the person inside the same session described
+    source: 18
+    checked: '2026-12-17'
+  fallback_route:
+    status: 'not_disclosed'
+    note: ID Check and FaceMatch are both offered, but no automatic second route after a failure was found
+    checked: '2026-12-17'
+  cdd_questionnaire:
+    status: 'yes'
+    note: AML risk assessment for individuals, answered by the client's staff. Standard questions can be cloned and edited, up to 100
+    source: 19
+    checked: '2026-12-17'
+  refresh_expiry:
+    status: 'not_disclosed'
+    note: The pages speak of verification links that expire, not of ID documents that expire later
+    checked: '2026-12-17'
+  refresh_risk:
+    status: 'partial'
+    note: Higher risk leads to more frequent monitoring of names; the interval is changed through MemberCheck support. No repeat identity check
+    source: 17
+    checked: '2026-12-17'
+  evidence_export:
+    status: 'partial'
+    note: PDF, Word or Excel per person for screening and decisions; not confirmed that the identity check is in the same file
+    source: 20
+    checked: '2026-12-17'
+  document_list:
+    status: 'partial'
+    note: Country count only; Australian documents named
+    source: 19
+    checked: '2026-12-17'
+  exit_terms:
+    status: 'partial'
+    note: Deletion or return at termination and an audit right are in the NameScan service agreement, where Member Check Pty Limited contracts. It is not confirmed to cover the MemberCheck product or ID checks
+    source: 21
+    checked: '2026-12-17'
+  kyc_offer:
+    status: 'yes'
+    note: Country page lists UK, US and German regulators among the markets it serves with AML screening
+    source: 22
+    checked: '2026-12-17'
+  kyc_delivery:
+    status: one_contract
+    note: Sold by MemberCheck, result on the same record. Supplier of the face check is not named; the sub-processor list includes Realyou Limited for data analysis
+    source: 9
+    checked: '2026-12-17'
+  source_of_funds:
+    status: 'yes'
+    note: Staff upload and store the evidence; no check of it described
+    source: 23
+    checked: '2026-12-17'
+  proof_of_address:
+    status: 'not_disclosed'
+    note: No address document check found; address is only a field in the ID check
+    checked: '2026-12-17'
+  manual_review:
+    status: 'not_disclosed'
+    note: No reviewers on the vendor's side found. For a review-required result the help guide tells the client to review the detail, and the client can override the outcome
+    checked: '2026-12-17'
+  device_intelligence:
+    status: 'not_disclosed'
+    note: Nothing found
+    checked: '2026-12-17'
+  doc_reuse:
+    status: 'not_disclosed'
+    note: Only a warning for repeated requests with the same name within 24 hours was found, not a check for the same document
+    checked: '2026-12-17'
+  reverification:
+    status: 'not_disclosed'
+    note: An expired request needs a new verification. No repeat selfie or document check for a known customer was found
+    checked: '2026-12-17'
+  db_verification:
+    status: 'partial'
+    note: Passport and driver's licence against Australian government records; other sources are not named
+    source: 19
+    checked: '2026-12-17'
+  nfc:
+    status: 'not_disclosed'
+    note: Nothing found
+    checked: '2026-12-17'
+  subprocessors:
+    status: 'yes'
+    note: 11 companies listed with location and service
+    source: 4
+    checked: '2026-12-17'
+  retention_controls:
+    status: 'yes'
+    note: Client deletes scan data itself; no automatic period described
+    source: 24
+    checked: '2026-12-17'
+  status_page:
+    status: 'not_disclosed'
+    note: Nothing found
+    checked: '2026-12-17'
+  liveness:
+    status: 'yes'
+    note: Part of the selfie check
+    source: 9
+    checked: '2026-12-17'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
-    note: API reference at api.membercheck.com readable without login
-    source: 12
+    note: API reference per region, readable without login
+    source: 14
+    checked: '2026-12-16'
   sdk_web:
     status: not_disclosed
     note: no SDKs listed
@@ -291,15 +455,22 @@ integration:
     status: not_disclosed
     note: no SDKs listed
   sandbox:
-    status: partial
-    note: self-serve trial for transaction monitoring; screening sandbox on request
-    source: 8
+    status: 'partial'
+    note: demo environment with its own key for customers; self-serve trial for transaction monitoring only
+    source: 14
+    checked: '2026-12-16'
   no_code:
     status: not_disclosed
     note: web dashboard, no workflow builder or hosted link described
   support_hours:
-    status: not_disclosed
-    note: no support hours published
+    status: 'not_disclosed'
+    note: support email only, no hours
+    checked: '2026-12-16'
+  webhooks:
+    status: 'yes'
+    note: callbacks when a monitored record changes
+    source: 14
+    checked: '2026-12-16'
 track_record:
   ownership:
     status: stable
@@ -364,15 +535,15 @@ sources:
 - title: MemberCheck homepage
   publisher: MemberCheck
   url: https://membercheck.com
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: About us
   publisher: MemberCheck
   url: https://membercheck.com/about-us/
-  accessed: '2026-10'
-- title: Pricing (demo request)
+  accessed: '2026-12'
+- title: Contact and demo request
   publisher: MemberCheck
-  url: https://membercheck.com/pricing/
-  accessed: '2026-10'
+  url: https://membercheck.com/contact-us/
+  accessed: '2026-12'
 - title: Sub-processors
   publisher: MemberCheck
   url: https://membercheck.com/sub-processors/
@@ -392,11 +563,11 @@ sources:
 - title: Transaction monitoring
   publisher: MemberCheck
   url: https://membercheck.com/transaction-monitoring/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: ID verification
   publisher: MemberCheck
   url: https://membercheck.com/id-verification/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: MemberCheck reviews
   publisher: Capterra
   url: https://www.capterra.com/p/154148/MemberCheck/reviews/
@@ -404,7 +575,7 @@ sources:
 - title: PEP and sanctions screening
   publisher: MemberCheck
   url: https://membercheck.com/pep-sanction-screening/
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: MemberCheck API v3 reference
   publisher: MemberCheck
   url: https://api.membercheck.com/docs/index.html
@@ -412,7 +583,51 @@ sources:
 - title: Know Your Business
   publisher: MemberCheck
   url: https://membercheck.com/knowyourbusiness/
-  accessed: '2026-11'
+  accessed: '2026-12'
+- title: API integration
+  publisher: MemberCheck
+  url: https://membercheck.com/api-integration/
+  accessed: '2026-12'
+- title: FAQ
+  publisher: MemberCheck
+  url: https://membercheck.com/faq/
+  accessed: '2026-12'
+- title: Adverse media check
+  publisher: MemberCheck
+  url: https://membercheck.com/adverse-media-check/
+  accessed: '2026-12'
+- title: AML risk assessment
+  publisher: MemberCheck
+  url: https://membercheck.com/product/aml-risk-assessment/
+  accessed: '2026-12'
+- title: Scan results individual
+  publisher: MemberCheck
+  url: https://help.membercheck.com/guides/scan_results_individual/
+  accessed: '2026-12'
+- title: Single scans individual
+  publisher: MemberCheck
+  url: https://help.membercheck.com/guides/single_scans_individual/
+  accessed: '2026-12'
+- title: Reports
+  publisher: MemberCheck
+  url: https://help.membercheck.com/guides/reports/
+  accessed: '2026-12'
+- title: ScanAgreement
+  publisher: MemberCheck
+  url: https://docs.membercheck.com/docs/ScanAgreement.pdf?v=07_2025
+  accessed: '2026-12'
+- title: Country coverage
+  publisher: MemberCheck
+  url: https://membercheck.com/country-coverage/
+  accessed: '2026-12'
+- title: Release notes
+  publisher: MemberCheck
+  url: https://help.membercheck.com/release_notes/
+  accessed: '2026-12'
+- title: Manage data
+  publisher: MemberCheck
+  url: https://help.membercheck.com/guides/manage_data/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -423,6 +638,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: /pricing/ redirects to the contact form. The API page names four regions (Australia, Germany, Indonesia, Gulf), which corrects the earlier con about an unpublished hosting region. ID documents are recognised from 240+ countries and territories; official data checks cover 60+ countries. KYB covers 130+ countries and states."
 - 'Ownership: about page says MemberCheck operates under Neurocom Group (est. 1992), which also includes NameScan, GPayments and Creative Digital Technology; the header logo says "a Nexiant brand". nexiant.ai (footer: Nexiant AI PTY LTD) lists MemberCheck, NameScan, GPayments and FraudShield as solutions but does not mention Neurocom. Legal relationship between Neurocom and Nexiant AI Pty Ltd (ABN active from 15 Dec 2023) still not confirmed.'
 - 'HQ: MemberCheck pages give no address. Chatswood is taken from the Nexiant AI Pty Ltd ABR record (NSW 2067, rechecked 2026-10) and the shared Railway St address on NameScan and Nexiant G2 pages.'
 - 'ISO/IEC 27001:2022 and ISO/IEC 27701:2019 are vendor-stated on the MemberCheck about page and nexiant.ai; no certificate, certification body or register entry found.'
@@ -437,14 +653,52 @@ legacy_reviewer:
 directory_categories:
 - AML
 - Crypto KYC
-# KYB score: generated by scripts/rescore-kyb.mjs, do not edit
 category_scores:
+# AML score: generated by scripts/rescore-aml.mjs, do not edit
+  aml:
+    score: 3.9
+    grade: Very Good
+    methodology: aml-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Sanctions, PEP and media data"
+      weight: 25
+      score: 4
+      note: "all four core lists named, stated update time 24 hours, PEP tiers or relatives and close associates"
+      evidence: vendor
+    - criterion: "Match quality controls"
+      weight: 20
+      score: 5
+      note: "configurable matching threshold, transliteration, secondary identifiers, cleared matches suppressed, match explanation"
+      evidence: vendor
+    - criterion: "Calibration, testing and audit"
+      weight: 15
+      score: 3.5
+      note: "audit trail, case management (half), public calibration documentation (half), alert reporting (half)"
+      evidence: vendor
+    - criterion: "Ongoing and transfer monitoring"
+      weight: 15
+      score: 4
+      note: "re-screening (daily), transaction monitoring, customer risk scoring"
+      evidence: vendor
+    - criterion: "Pricing and total cost"
+      weight: 15
+      score: 2
+      note: "no published price, quoted by sales"
+      evidence: vendor
+    - criterion: "Integration"
+      weight: 10
+      score: 4.5
+      note: "public API docs, sandbox or trial (half), batch screening, webhooks"
+      evidence: vendor
+# end AML score
+# KYB score: generated by scripts/rescore-kyb.mjs, do not edit
   kyb:
     score: 2.1
     unrounded: 2.125
     grade: Fair
     methodology: kyb-1.0
-    scored: '2026-12-14'
+    scored: '2026-12-16'
     breakdown:
     - criterion: "Registry verification"
       weight: 25
@@ -475,3 +729,52 @@ category_scores:
       score: 2
       note: "security certificate vendor-stated (+0.5), data residency choice (+0.5)"
 # end KYB score
+# KYC score: generated by scripts/rescore-kyc.mjs, do not edit
+  kyc:
+    score: 2.6
+    unrounded: 2.575
+    grade: Fair
+    methodology: kyc-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Risk decision"
+      weight: 25
+      score: 5
+      note: "sanctions lists named (+0.5), list update time (+0.5), PEP levels or relatives (+0.5), adverse media (+0.5), match controls (+0.5), source of funds (+0.5), customer questions (+0.5), risk rules that route (+1)"
+      evidence: vendor
+    - criterion: "Good customers get through"
+      weight: 10
+      score: 1
+      note: "none found"
+      evidence: vendor
+    - criterion: "Fraud and repeat accounts"
+      weight: 20
+      score: 1.5
+      note: "IDV fraud defense 2 (liveness, no lab letter); repeat accounts 1 (none found)"
+      evidence: mixed
+    - criterion: "File and audit"
+      weight: 15
+      score: 2.5
+      note: "case management (+0.5), audit trail (+1)"
+      evidence: vendor
+    - criterion: "Market coverage"
+      weight: 10
+      score: 1
+      note: "none found"
+      evidence: vendor
+    - criterion: "Cost of a full KYC"
+      weight: 5
+      score: 2
+      note: "no published price"
+      evidence: vendor
+    - criterion: "Launch and pilot"
+      weight: 5
+      score: 2
+      note: "public API docs (+1)"
+      evidence: vendor
+    - criterion: "Vendor assurance"
+      weight: 10
+      score: 2.5
+      note: "ISO 27001 or SOC 2 stated (+0.5), public sub-processor list (+0.5), retention controls (+0.5)"
+      evidence: vendor
+# end KYC score

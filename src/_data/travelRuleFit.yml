@@ -17,6 +17,7 @@ networks:
   - { key: notabene, label: Notabene network, aliases: [Notabene] }
   - { key: cryptoswift, label: CryptoSwift STRIP, aliases: [CryptoSwift, STRIP] }
   - { key: ospree, label: Ospree network, aliases: [Ospree] }
+  - { key: ledgerbrain, label: LedgerBrain directory, aliases: [LedgerBrain] }
   - { key: trpnet, label: travel-rule.com network, aliases: [] }
   - { key: email, label: Email for VASPs with no tool, aliases: [Email] }
 
@@ -28,6 +29,7 @@ own_network:
   trp: trpnet
   ospree: ospree
   codevasp: code
+  ledgerbrain: ledgerbrain
 
 # Extra rows read from a record's own network note
 also:
@@ -36,7 +38,8 @@ also:
 
 # "Other networks: not_found" covers every network except these
 other_networks_skip:
-  trp: [trp, trpnet, email]   # whether travel-rule.com speaks the OpenVASP TRP protocol is not in the record
+  ledgerbrain: [trisa, trp]
+  trp: [trp, trpnet, email]   # the open TRP protocol has its own row since the 2026-12-16 re-check
   blockpass: [trisa, trp, email, cryptoswift]   # CryptoSwift partnership announced Jun 2025, current status not stated
   width: [trp, sygna, notabene]   # named by WIDTH; covered by their own rows
 
@@ -45,6 +48,7 @@ other_networks_skip:
 deploy:
   21analytics: { self: yes, hosted: partly, short: Self-hosted, sub: 'Podman, Kubernetes or OpenShift; managed option through AML Incubator' }   # sub: hero line, from the Deployment fact
   notabene: { self: not_found, hosted: yes, short: Hosted, fact: Self-hosted option }
+  verifyvasp: { self: partly, hosted: yes, short: 'Hosted, with your own Enclave server' }
   cryptoswift: { self: partly, hosted: yes, short: Hosted }
   ospree: { self: not_found, hosted: yes, short: Hosted, fact: Self-hosted option }
   blockpass: { self: not_found, hosted: yes, short: Hosted, fact: Self-hosted option }
@@ -56,4 +60,4 @@ deploy:
 price:
   21analytics: { status: not_found, item: Published prices }
   verifyvasp: { status: not_found, item: Published prices }
-  trp: { status: partly, note: "Deposit, self-hosted wallet message and screening prices are published; the protocol message price is not confirmed", item: Self-hosted wallet messages }
+  trp: { status: partly, note: "Deposit, monthly deduction and all message prices are published; the minimum monthly commitment is not shown", item: Self-hosted wallet messages }

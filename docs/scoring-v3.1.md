@@ -11,6 +11,7 @@ Status: DRAFT. Nothing on the site changes until the owner approves this file an
 5. Grade bands reset: Excellent 4.5+, Great 4.0 to 4.4, Very Good 3.5 to 3.9, Good 3.0 to 3.4, Fair below 3.0.
 6. An incident the vendor credibly limits to a test environment with no personal data is recorded with `counted: false` and a note, not deducted (Persona, Feb 2026).
 7. Next: a separate methodology per category (owner).
+8. Fraud specialists (`primary_category: fraud-prevention`) take the Fraud 1.0 score (`docs/scoring-fraud.md`) as their overall score (owner, 2026-12-17). On that date: Alloy, BioCatch, Experian CrossCore.
 
 ## Why v3.1
 

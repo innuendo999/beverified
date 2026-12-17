@@ -113,8 +113,8 @@
     </div>
     {%- endif %}
     {#- Use-case fit (use_case_verdicts[] shape): built from capabilities, confirmed certificates, networks and rank
-        (src/_lib/use-cases.js); a row without data is left out, the table needs two rows -#}
-    {%- if v.useCases.length > 1 %}
+        (src/_lib/use-cases.js); a row without data is left out, the table needs two rows, or one with a ranking -#}
+    {%- if v.useCases.length > 1 or (v.useCases.length and v.useCases[0].rank) %}
     <div class="rv6-uc">
       <h3 id="uc-h" class="rv6-h3">{{ p.name }} by use case</h3>
       <table class="rv6-uc__t" aria-labelledby="uc-h">
@@ -123,7 +123,7 @@
           {%- for u in v.useCases %}
           <tr>
             <th scope="row">{{ p.name }} for {{ u.use_case }}</th>
-            <td class="rv6-uc__s rv6-uc__s--{{ u.verdict }}">{% if u.rank %}<a href="{{ u.rank.url }}">Ranked #{{ u.rank.pos }} in {{ u.rank.short }}</a><span class="rv6-uc__of"> of {{ u.rank.of }}</span>{% else %}{{ u.label }}{% endif %}</td>
+            <td class="rv6-uc__s rv6-uc__s--{{ u.verdict }}">{% if u.rank %}<a href="{{ u.rank.url }}">Ranked #{{ u.rank.pos }} in {{ u.rank.short }}</a><span class="rv6-uc__of"> of {{ u.rank.of }}</span>{% if u.also %}<br><a href="{{ u.also.url }}">Ranked #{{ u.also.pos }} in {{ u.also.short }}</a><span class="rv6-uc__of"> of {{ u.also.of }}</span>{% endif %}{% else %}{{ u.label }}{% endif %}</td>
             <td>{{ u.reason }}{% if u.cert %} <span class="rv6-ok">◆ {{ u.cert }} confirmed</span>{% endif %}</td>
           </tr>
           {%- endfor %}

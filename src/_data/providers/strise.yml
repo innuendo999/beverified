@@ -11,7 +11,7 @@ logo:
   background: '#9166F2'
   wordmark: /assets/img/wordmarks/strise.png
 tagline: Autonomous, agentic AML operations built to cut routine compliance work
-score: 3.6
+score: 3.9
 methodology: v3.1
 primary_category: aml
 legacy_rank_claim: 'ranked #15 in AML'
@@ -22,8 +22,8 @@ link:
   url: https://strise.ai
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Strise is an AML platform for Nordic banks and insurers that want AI to automate routine compliance work, built on a knowledge graph of companies, owners, sanctions and adverse media. Pricing is usage-based and quoted. It is a smaller company ($10.8M Series A in 2023) whose customers are mostly Nordic.'
 what_is:
 - Strise is an AML compliance company founded in 2016 in Norway by Marit Rødevand, Patrick Skjennum and Sigve Søråsen, and launched commercially in 2019. Strise AS is registered in Oslo. It automates KYB and KYC onboarding, screening, ongoing monitoring, UBO discovery and risk scoring, and uses a knowledge graph of corporate data to cut manual compliance work. Customers named on its site include Nordea, Storebrand, SpareBank 1, Vipps MobilePay, BDO and British Land.
@@ -147,9 +147,12 @@ capabilities:
     note: not offered; syncs with your TMS
     source: 6
   case_management:
-    status: not_disclosed
-    note: results go to your case system
-    source: 6
+    status: 'partial'
+    four_eyes: 'yes'
+    four_eyes_source: 22
+    note: four-eyes review with reviewer comment and verdict; hits can also go to your case system
+    source: 22
+    checked: '2026-12-16'
   identity_verification:
     status: 'yes'
     note: document and liveness checks
@@ -176,9 +179,10 @@ capabilities:
     note: PEP and sanctions checks on owners
     source: 13
   kyb_monitoring:
-    status: 'yes'
-    note: registry, ownership changes; daily list checks
-    source: 14
+    status: 'add_on'
+    note: register changes alerted in the Monitoring Module, sold separately
+    source: 20
+    checked: '2026-12-16'
   kyb_documents:
     status: 'yes'
     note: client forms, AI reads filings, articles
@@ -266,9 +270,11 @@ capabilities:
     note: screens entities; payments not described
     checked: '2026-11-23'
   kyb_markets:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'partial'
+    note: UK through Creditsafe; official registers named for Denmark and Finland, other countries through data vendors
+    source: 19
+    checked: '2026-12-16'
+    markets: [{market: GB, source: Creditsafe, via: aggregator}]
   kyb_tin_match:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
@@ -278,48 +284,63 @@ capabilities:
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
     checked: '2026-12-11'
   kyb_coverage_list:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: data source named per data point for five countries, other countries through Sayari
+    source: 19
+    checked: '2026-12-16'
   kyb_ubo_layers:
     status: 'yes'
     note: ownership chains traced across borders on an ownership graph
     source: 13
     checked: '2026-12-11'
   kyb_control_persons:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: board members, CEO, other roles and signatory rights
+    source: 19
+    checked: '2026-12-16'
   kyb_bo_register:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: beneficial owner registers in Norway, Denmark and others, PSC in the UK
+    source: 19
+    checked: '2026-12-16'
   kyb_discrepancy:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
     checked: '2026-12-11'
   kyb_ubo_kyc:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'add_on'
+    note: identity verification of role holders and beneficial owners in the IDV Module
+    source: 21
+    checked: '2026-12-16'
   kyb_ownership_sanctions:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
     checked: '2026-12-11'
   kyb_ownership_monitoring:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'add_on'
+    note: changes in roles, owners and beneficial owners alerted in the Monitoring Module
+    source: 20
+    checked: '2026-12-16'
   kyb_webhooks:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: beta
+    note: webhooks in beta, turned on per team
+    source: 18
+    checked: '2026-12-16'
   kyb_applicant_flow:
+    status: 'add_on'
+    note: customer forms in the Forms Module
+    source: 21
+    checked: '2026-12-16'
+  kyb_industry_class:
     status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    note: not found on the vendor's KYB pages checked on 16 Dec 2026
+    checked: '2026-12-16'
+  kyb_website_check:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages checked on 16 Dec 2026
+    checked: '2026-12-16'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
     note: GraphQL schema reference open without login
@@ -345,9 +366,9 @@ integration:
     note: support email, no hours stated
   webhooks:
     status: 'partial'
-    note: outbound webhooks in alpha, access on request
-    source: 18
-    checked: '2026-11-23'
+    note: webhooks for form status; alert webhooks not described
+    source: 22
+    checked: '2026-12-16'
 track_record:
   ownership:
     status: stable
@@ -384,13 +405,13 @@ score_breakdown:
   evidence: vendor
 - criterion: "Investigation and audit workflow"
   weight: 15
-  score: 4
-  note: "match reasons shown, audit trail, risk scoring"
+  score: 5
+  note: "case management, match reasons shown, audit trail, risk scoring"
   evidence: vendor
 - criterion: "Platform breadth"
   weight: 15
-  score: 4
-  note: "5 of 6 modules: sanctions screening, adverse media, monitoring, KYB, identity verification"
+  score: 5
+  note: "6 of 6 modules: sanctions screening, adverse media, monitoring, case management, KYB, identity verification"
   evidence: vendor
 - criterion: "Integration and time to launch"
   weight: 15
@@ -407,7 +428,7 @@ sources:
 - title: Strise homepage
   publisher: Strise
   url: https://strise.ai
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Strise raises 10M Series A
   publisher: Silicon Canals
   url: https://siliconcanals.com/strise-raises-10m/
@@ -427,7 +448,7 @@ sources:
 - title: Screening and alert triage
   publisher: Strise
   url: https://strise.ai/product/screening-and-alert-triage
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: ID verification
   publisher: Strise
   url: https://strise.ai/product/id-verification
@@ -451,15 +472,15 @@ sources:
 - title: KYB onboarding
   publisher: Strise
   url: https://strise.ai/product/kyb-onboarding
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: UBO discovery
   publisher: Strise
   url: https://strise.ai/product/ubo-discovery
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Ongoing due diligence
   publisher: Strise
   url: https://strise.ai/product/ongoing-due-diligence
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Strise Connect API
   publisher: Strise
   url: https://docs.strise.ai/api/strise-connect-api/
@@ -476,6 +497,26 @@ sources:
   publisher: Strise
   url: https://docs.strise.ai/api/webhooks/
   accessed: '2026-11'
+- title: Data sources
+  publisher: Strise
+  url: https://docs.strise.ai/data/data-sources/
+  accessed: '2026-12'
+- title: Monitoring Module
+  publisher: Strise
+  url: https://docs.strise.ai/product-overview/monitoring-module/
+  accessed: '2026-12'
+- title: Product overview
+  publisher: Strise
+  url: https://docs.strise.ai/product-overview/
+  accessed: '2026-12'
+- title: Changelog
+  publisher: Strise
+  url: https://strise.ai/changelog
+  accessed: '2026-12'
+- title: FAQ
+  publisher: Strise
+  url: https://strise.ai/faq
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -486,6 +527,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: registry data from 250+ jurisdictions and a claim that 70% of Nordic tier-1 banks use Strise, both vendor-stated. The screening page says lists update in real time; the due diligence page says sanctions and PEP checks run daily overnight."
 - 'Founded 2016 and the founders come from Silicon Canals (source 2), not a vendor page. The Brønnøysund page shows no date; registry announcements (source 11) show the company, formerly MITO.AI AS, with a first financial period from 12.12.2016 and articles dated 06.01.2017.'
 - 'ISO/IEC 27001:2022 (Prescient Security badge) and SOC 2 Type 2 (Prescient Assurance badge) are vendor-stated on the homepage and docs (sources 1, 9); trust.strise.ai did not show a certificate or report publicly.'
 - 'Funding: CB Insights lists the May 2023 Series A as the latest round (source 10); no later round found as of 2026-10-22.'
@@ -497,13 +539,13 @@ legacy_reviewer:
 directory_categories:
 - AML
 - KYB
-# AML score: generated by scripts/rescore-aml.mjs, do not edit
 category_scores:
+# AML score: generated by scripts/rescore-aml.mjs, do not edit
   aml:
-    score: 2.9
-    grade: Fair
+    score: 3.1
+    grade: Good
     methodology: aml-1.0
-    scored: '2026-11-23'
+    scored: '2026-12-17'
     breakdown:
     - criterion: "Sanctions, PEP and media data"
       weight: 25
@@ -517,8 +559,8 @@ category_scores:
       evidence: vendor
     - criterion: "Calibration, testing and audit"
       weight: 15
-      score: 2
-      note: "audit trail"
+      score: 3
+      note: "audit trail, case management with approval step"
       evidence: vendor
     - criterion: "Ongoing and transfer monitoring"
       weight: 15
@@ -538,32 +580,32 @@ category_scores:
 # end AML score
 # KYB score: generated by scripts/rescore-kyb.mjs, do not edit
   kyb:
-    score: 2.2
-    unrounded: 2.200
+    score: 2.8
+    unrounded: 2.813
     grade: Fair
     methodology: kyb-1.0
-    scored: '2026-12-14'
+    scored: '2026-12-16'
     breakdown:
     - criterion: "Registry verification"
       weight: 25
-      score: 1
-      note: "none found"
+      score: 2
+      note: "markets: GB aggregator (+0.5) (+0.5), published coverage list (+0.5)"
     - criterion: "Ownership and people"
       weight: 25
-      score: 2
-      note: "multi-layer ownership (+1)"
+      score: 3.5
+      note: "multi-layer ownership (+1), control persons (+0.5), BO or PSC register lookup (+0.5), KYC on owners and directors (+0.5)"
     - criterion: "Screening and risk"
       weight: 15
       score: 3
       note: "entity and people screening (+1), adverse media (+0.5), business risk score (+0.5)"
     - criterion: "Ongoing monitoring"
       weight: 15
-      score: 3.5
-      note: "registry change alerts (+1.5), ongoing re-screening (+1)"
+      score: 3.25
+      note: "registry change alerts (+0.75), director and ownership change alerts (+0.5), ongoing re-screening (+1)"
     - criterion: "Integration and case handling"
       weight: 10
-      score: 3
-      note: "company document parsing (+1), case management with audit trail (+1)"
+      score: 3.25
+      note: "company document parsing (+1), case management with audit trail (+1), hosted business form (+0.25)"
     - criterion: "Pricing transparency"
       weight: 5
       score: 2

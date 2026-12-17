@@ -3,18 +3,20 @@ url: /providers/kyb/
 score_source: category
 price_source: record
 score_label: KYB score
+layout: full
+evidence: kyb
 rubric: rubricKyb
 methodology_label: KYB 1.0
 methodology_anchor: '#kyb'
 score_note: 'The KYB score orders this list only; each review keeps its overall score. Coverage counts are not scored: a market counts only where the vendor names the registry it checks.'
 seo:
   title: Best KYB Solution Providers in 2026 | BeVerified
-  description: 'Sumsub, Shufti Pro and iDenfy lead our 2026 ranking of 10 KYB providers. Compare registries, ownership, screening and monitoring.'
-  h1: Best KYB Solution Providers in 2026
+  description: 'Shufti Pro, Sumsub and AiPrise lead our 2026 ranking of 25 KYB providers. Compare registries, ownership, screening and monitoring.'
+  h1: Best KYB Solution Providers
 breadcrumb_label: Best KYB Solution Providers
-quick_answer: 'Sumsub is our top KYB provider: its docs name the registry for every US state, the UK and every EU country, and owners are verified in the same case. Shufti Pro suits teams that want a registry named on each country page. Didit publishes KYB prices for each country. We compared 10 providers on registries, ownership, screening and monitoring.'
-last_verified: '2026-12-14'
-updated: '2026-12-14'
+quick_answer: 'Shufti Pro is our top KYB provider: its country pages name the registry for the US, the UK and every EU country, and it flags ownership changes after onboarding. Sumsub suits teams that want KYB, KYC and AML in one case. Didit publishes KYB prices for each country. We compared 25 providers on registries, ownership, screening and monitoring.'
+last_verified: '2026-12-16'
+updated: '2026-12-16'
 legacy_stats:
 - value: '7'
   label: providers compared
@@ -33,7 +35,7 @@ explainer_html:
 
   <li>Registry data: legal name, registration number, status, address and officers, from company registries or data providers that aggregate them.</li>
 
-  <li>UBO discovery: tracing ownership through holding companies until it reaches natural persons. The usual test is a 25% stake, but the rules also count control by other means.</li>
+  <li><a href="/glossary/ultimate-beneficial-owner/">UBO</a> discovery: tracing ownership through holding companies until it reaches natural persons. The usual test is a 25% stake, but the rules also count control by other means.</li>
 
   <li>Screening: the company, its directors and its owners against sanctions, PEP and adverse-media lists.</li>
 
@@ -45,7 +47,25 @@ explainer_html:
 
   <p>Vendors count coverage in different units (countries, jurisdictions, registries or entities), so check the countries you onboard from.</p>
 
-  <h2>Beneficial ownership rules: FATF and the EU</h2>
+  <h2 id="how-to-choose">How to choose a KYB provider</h2>
+
+  <p>The KYB score is built from public evidence, so it cannot show how a tool performs on your customers. Run a pilot and ask each vendor these questions before you sign.</p>
+
+  <ul>
+
+  <li>What is the match rate per country on a sample of our own applicants?</li>
+
+  <li>Which registries do you read directly, and which come from a data vendor?</li>
+
+  <li>How many ownership layers do you trace before a person has to step in?</li>
+
+  <li>Which changes trigger an alert: status, directors, owners or all three?</li>
+
+  <li>What is the full price per company, including documents and KYC on each owner?</li>
+
+  </ul>
+
+  <h2 id="beneficial-ownership-rules">Beneficial ownership rules: FATF and the EU</h2>
 
   <p>FATF Recommendation 10 requires firms to identify the beneficial owner of a customer and, for legal persons, to understand its ownership and control structure. Recommendation 24, revised in March 2022, asks countries to keep adequate, accurate and up-to-date beneficial ownership information, held by a registry or an alternative mechanism.</p>
 
@@ -59,9 +79,7 @@ explainer_html:
 
   <li>UK: companies must tell Companies House who their people with significant control are, such as anyone holding more than 25% of shares or voting rights. Under the Economic Crime and Corporate Transparency Act 2023, identity verification for directors and people with significant control has been a legal requirement since 18 November 2025, with a 12-month transition from that date for people already on the register.</li>
 
-  </ul>
-
-  <p><a href="/methodology/">How we evaluate every provider on this list →</a></p>'
+  </ul>'
 faq:
 - q: 'What is the difference between KYB and KYC?'
   a: 'KYC verifies an individual; KYB verifies a business, including its registration, its directors and the people who ultimately own or control it. KYB usually includes KYC on those owners and directors, so many providers sell both in one flow.'
@@ -70,15 +88,16 @@ faq:
 - q: 'How long does a KYB check take?'
   a: 'There is no standard time for a KYB check, and our reviews do not list a verified KYB completion time for any provider in this ranking. Time depends mostly on the company: a single-layer business with an online registry record is the simple case, while foreign holding companies, trusts, registries without online access, missing documents and screening hits all add manual review. Ask vendors for times measured on your own customer mix.'
 - q: 'What is perpetual KYB?'
-  a: 'Perpetual KYB is ongoing monitoring of business customers: the provider watches registry status, directors, ownership and screening results and raises an alert when something changes, instead of waiting for a scheduled review. In this ranking, iDenfy sells a product called Perpetual KYB, Middesk sends webhooks when registrations, watchlist results, bankruptcies or TINs change, Shufti Pro sends webhooks on registry and director changes, and Sumsub runs risk-based rechecks.'
+  a: 'Perpetual KYB is ongoing monitoring of business customers: the provider watches registry status, directors, ownership and screening results and raises an alert when something changes, instead of waiting for a scheduled review. In this ranking, iDenfy sells a product called Perpetual KYB, Middesk sends webhooks when registrations, watchlist results, bankruptcies or TINs change, Shufti Pro flags ownership changes and sends webhooks on registry and director changes, AiPrise checks registries on a schedule for new directors and owners, and Sumsub runs risk-based rechecks.'
 - q: 'Which KYB providers publish their prices?'
-  a: 'Few do. Didit prices registry checks per country and tier in its docs, from $2.00 a check. Zyphe prices an AI agent''s company and UBO review at $3.00 but does not list KYB itself on its rate card. Shufti Pro includes KYB in its Essentials plan without a separate price, and the other providers in this ranking quote on request.'
+  a: 'Few do. Didit prices registry checks per country and tier in its docs, from $2.00 a check. Zyphe prices an AI agent''s company and UBO review at $3.00 but does not list KYB itself on its rate card. Shufti Pro includes KYB in its Essentials plan without a separate price. AiPrise lists a KYB starting price on G2 but not on its own site, and the other providers in our top 10 quote on request.'
 - q: 'Which KYB providers cover only the US?'
-  a: 'Middesk is the only provider in this ranking whose KYB registry checks are US only: it checks Secretary of State records in all 50 states and DC and matches the tax ID with the IRS. Shufti Pro, Sumsub, Didit, iDenfy and Zyphe name registries in the US, the UK and the EU; SmartSearch names Companies House and no registry outside the UK.'
+  a: 'Signzy and Middesk name registries only for the US. Middesk checks Secretary of State records in all 50 states and DC and matches the tax ID with the IRS; Signzy covers the 50 states and says it checks companies in 180+ countries without naming their registries. Shufti Pro, Sumsub, AiPrise, iDenfy, Zyphe and Didit name registries in the US, the UK and the EU; SmartSearch names Companies House and no registry outside the UK, and Trulioo counts its registries without naming them.'
 - q: 'Can the public still search EU beneficial ownership registers?'
   a: 'Not freely. On 22 November 2022 the Court of Justice of the EU invalidated the rule that gave any member of the public access to beneficial ownership registers (joined cases C-37/20 and C-601/20, WM and Sovim). Directive (EU) 2024/1640 gave member states until 10 July 2026 to give obliged entities such as banks access for customer due diligence, and to open access to people who can show a legitimate interest, such as journalists and civil society organisations.'
 - q: 'Do US companies still report their beneficial owners to FinCEN?'
   a: 'No. FinCEN''s March 2025 interim final rule exempted US companies and their beneficial owners from reporting under the Corporate Transparency Act, and a final rule effective 14 August 2026 made the exemption permanent. Foreign companies registered to do business in a US state or tribal jurisdiction must still report unless another exemption applies. Banks still collect ownership details from business customers under FinCEN''s customer due diligence rule.'
+list_heading: 'More KYB providers'
 segments_heading: 'Best pick by use case'
 segments:
 - segment: 'SMEs that want a published KYB price'
@@ -90,6 +109,15 @@ segments:
 - segment: 'US small-business onboarding'
   slug: middesk
   reason: 'Middesk checks Secretary of State records in all 50 states and DC, matches the tax ID with the IRS and sends monitoring events by webhook.'
+- segment: 'US payment companies onboarding merchants'
+  slug: middesk
+  reason: 'Middesk reviews the merchant''s website and returns NAICS, SIC and MCC codes next to the registry check.'
+- segment: 'Perpetual KYB: watching existing business customers'
+  slug: trulioo
+  reason: 'Trulioo monitors business status, directors, officers and the ownership hierarchy, and sends each change to a callback URL.'
+- segment: 'Sanctioned owners below the 50% line'
+  slug: complead
+  reason: 'Complead adds up the stakes of sanctioned owners through every ownership layer and tests the total under each regime, including the OFAC 50% rule.'
 - segment: 'UK firms onboarding UK companies'
   slug: smartsearch
   reason: 'SmartSearch reads persons with significant control and group structures from Companies House and alerts when new documents are filed.'
@@ -97,15 +125,16 @@ segments:
   slug: complycube
   reason: 'ComplyCube names the registry for each country it covers, including ASIC in Australia, ACRA in Singapore and the Ministry of Corporate Affairs in India.'
 adjacent:
+- kyc
 - e-kyc
 - aml
 - identity-verification
 - crypto
 - cheap-kyc
+# The table is off on this page (owner, 2026-12-16); the columns stay for the gaps check.
+capability_table: false
 capability_columns:
 - kyb_registry
-- kyb_ubo
-- kyb_entity_screening
 - kyb_monitoring
 - kyb_documents
 - kyb_pricing

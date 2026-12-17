@@ -86,3 +86,34 @@ AiPrise says its global AML screening "is powered by ComplyAdvantage"; set to ad
 - video_ident: not_disclosed (unchanged, nothing on homepage or product pages)
 - reusable_id: not_disclosed (unchanged; Reverification feature re-runs checks, no reuse without new scan stated)
 - case_management, kyb_*: unchanged
+
+## Follow-up 2026-12-16 (profile claimed by AiPrise)
+
+Trigger: emails from Anjal Parikh (AiPrise) of 23 Nov and 15 Dec 2026. Every page below was opened in Chrome on 16 Dec 2026.
+
+### Changed
+
+- KYB registries: EU 26 of 27 to 27 of 27 (Hungary: e-Cegjegyzek, own country page); US 50 states to 50 states and DC. Register named per country (sources 24 to 26, 39).
+- KYB keys found that the 11 Dec pass recorded as not found: IRS name and EIN match, registry documents, multi-layer ownership, directors and officers, beneficial ownership registers, KYC on owners, ownership change alerts, webhooks, hosted business flow, website check, risk score, audit trail with export (sources 17, 24 to 32, 40 to 42).
+- `kyb_discrepancy`: no. Differences between declared and registered owners are flagged, no report to the register is described (same reading as Sumsub).
+- `kyb_industry_class`: partial. "Business activity and industry classification" is listed, the vendor's own classification or MCC and NAICS codes are not described.
+- `transaction_monitoring`: not_disclosed to no (the Continuous Monitoring page says it does not monitor payments).
+- `injection_detection`: not_disclosed to yes, vendor claim on the KYC page ("injected feeds"), no lab test.
+- G2: 4.7 (28) to 4.4 (75). G2 price listing (29 Jul 2026): KYC $1.25 to $1.00, KYB $3.00.
+- Compliance Co-pilot removed: not on the current homepage or product pages, only in older blog posts. Five agents are listed instead.
+- Con "Few public user reviews so far" replaced (75 reviews on G2 now).
+
+### Not changed, against the vendor's request
+
+- iOS and Android stay `partial`: the docs tell native apps to load the flow in a WebView, and the React Native SDK installs react-native-webview.
+- SOC 2 Type II stays vendor-stated: the Trust Center lists the report behind an access request.
+- Sandbox: no self-serve signup (confirmed by the vendor's email).
+
+### Not re-checked
+
+- Capterra (human check page); funding articles (sources 3, 4).
+
+### Score flag
+
+- v3.1 stays 2.8, IDV 2.7. KYB 1.0 dry run on the new data: 4.050 (4.1) against 2.525 published. Not written: `category_scores.kyb`, `rankings.yml` and the KYB page are unchanged until the owner decides.
+- Before AiPrise enters the top 3, the same keys need a check for the others: Sumsub `kyb_webhooks` is recorded as not found, but its webhook docs cover company applicants (+0.075, 4.063); Shufti Pro has no `risk_scoring` or `audit_trail` entry at all.

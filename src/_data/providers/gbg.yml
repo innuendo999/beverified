@@ -22,8 +22,8 @@ link:
   url: https://www.gbg.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'GBG is an identity verification provider for teams that need deep data infrastructure: GBG Go offers 110+ identity, fraud and risk modules across 195+ countries. Identity and fraud products are quoted; only Loqate address lookups have public prices, from 5.0p. The lineup comes from several acquisitions and can be complex to navigate.'
 what_is:
 - GBG (GB Group plc) is a publicly traded identity, fraud and location-intelligence company incorporated in 1989 and registered in Chester, UK, led by CEO Dev Dhiman. It has more than 1,100 staff across 15 countries and reported revenue of £285.0m for the year to 31 March 2026. It combines identity data verification, document and biometric verification, fraud signals and location intelligence (via Loqate) in its GBG Go platform, built up through acquisitions including PCA Predict (2017), IDology (2019) and Acuant (2021).
@@ -34,6 +34,8 @@ features:
 - Fraud signals, including application fraud, identity takeover and mule detection.
 - 'GBG Trust Network: a cross-industry consortium powered by more than 1,000 brands.'
 - 110+ identity, fraud and risk modules within GBG Go, including GBG Identity Score.
+- Re-verification of a returning customer by selfie, in GBG Go since July 2026.
+- US business check of name, address and taxpayer ID, in GBG Go since August 2026.
 pricing:
   summary: Pricing for GBG's identity and fraud products is not published; GBG quotes on request, based on volume and module selection. Its Loqate address products have published pay-as-you-go credit packs from £50, excluding VAT.
   plans:
@@ -94,7 +96,7 @@ pros:
 - 'Large data network: 110+ GBG Go modules across 195+ countries and a Trust Network of 1,000+ brands'
 - Location-intelligence layer via Loqate on top of identity data
 cons:
-- Data-centric approach, less focused on no-code UX
+- Its KYB pages count registries but name no company registry or country list
 - No published pricing for identity and fraud products
 - Broad product lineup spanning multiple acquisitions can be complex to navigate
 alternatives:
@@ -158,7 +160,7 @@ capabilities:
     source: 19
   transaction_monitoring:
     status: add_on
-    note: GBG Predator, separate AML transaction monitoring product
+    note: separate transaction monitoring product, mainly for fraud
     source: 21
   nfc:
     status: 'yes'
@@ -188,8 +190,10 @@ capabilities:
     note: background risk monitoring after onboarding
     source: 17
   kyb_documents:
-    status: not_disclosed
-    note: company documents not described
+    status: 'partial'
+    note: supporting company documents checked for authenticity and date on upload; no field extraction described
+    source: 44
+    checked: '2026-12'
   kyb_pricing:
     status: 'no'
     note: quote only
@@ -230,13 +234,15 @@ capabilities:
     hours: null
     checked: '2026-11'
   proof_of_address:
-    status: 'not_disclosed'
-    note: 'no proof-of-address document check found'
-    checked: '2026-11'
+    status: 'partial'
+    note: GBG Go collects utility bills and bank statements for review; no automatic check of the document described
+    source: 43
+    checked: '2026-12'
   reverification:
-    status: 'not_disclosed'
-    note: 'no re-verification of returning users found'
-    checked: '2026-11'
+    status: 'yes'
+    note: GBG Go module compares a returning person's live selfie with the stored image, with liveness and injection checks
+    source: 41
+    checked: '2026-12'
   kyb_website_check:
     status: not_disclosed
     note: "not found in public docs"
@@ -270,20 +276,21 @@ capabilities:
     checked: '2026-12-10'
     url: https://www.gbg.com/en/industry/gaming/
   db_verification:
-    status: 'partial'
-    note: identity data in 50 countries claimed; no market or source named on the KYC or gaming pages
-    source: 34
-    checked: '2026-12-10'
-    markets: []
+    status: 'yes'
+    note: UK credit bureaus and electoral register, German Schufa and US credit bureaus named in the GBG Go docs
+    source: 46
+    checked: '2026-12'
+    markets: [{market: GB, data_source: credit bureaus and electoral register}, {market: DE, data_source: Schufa}, {market: US, data_source: credit bureaus}]
   kyb_markets:
     status: 'not_disclosed'
     note: 600m+ company records and 200 beneficial ownership registries stated; no market named
     source: 35
     checked: '2026-12-11'
   kyb_tin_match:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: GBG Go checks a US business name, address and taxpayer ID; the IRS is not named
+    source: 42
+    checked: '2026-12'
   kyb_registry_docs:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
@@ -298,9 +305,10 @@ capabilities:
     source: 35
     checked: '2026-12-11'
   kyb_control_persons:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: directors, shareholders and owners traced; GBG Go also checks whether a person is a registered officer
+    source: 42
+    checked: '2026-12'
   kyb_bo_register:
     status: 'yes'
     note: 200 beneficial ownership registries (vendor statement)
@@ -325,16 +333,124 @@ capabilities:
     source: 36
     checked: '2026-12-11'
   kyb_webhooks:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: GBG Go sends a webhook when a journey completes, company checks included; nothing found for GBG Detected
+    source: 45
+    checked: '2026-12'
   kyb_applicant_flow:
     status: 'yes'
     note: no-code case management to build and brand business onboarding
     source: 37
     checked: '2026-12-14'
+  audit_trail:
+    status: 'partial'
+    note: GBG Go exports a session with its audit logs as PDF; export of a GBG Detected company case is not described
+    source: 47
+    checked: '2026-12'
+  risk_scoring:
+    status: 'yes'
+    note: each business case is scored against the customer's own rules
+    source: 35
+    checked: '2026-12'
+  status_page:
+    status: 'yes'
+    note: status page linked from the docs, with email updates
+    source: 24
+    checked: '2026-12'
+  list_coverage:
+    status: 'yes'
+    lists: [ofac, eu, uk, un]
+    note: UN, EU, OFAC and OFSI named
+    source: 19
+    checked: '2026-12'
+  retry_flow:
+    status: 'yes'
+    note: 'GBG Go v2: a section can be retried in the same session, 2 to 5 attempts in total (default 3), then an Exhausted path'
+    source: 50
+    checked: '2026-12-17'
+  fallback_route:
+    status: 'yes'
+    note: 'GBG Go: if database checks are inconclusive, the journey can ask for another method such as document and biometrics. Described in a vendor glossary page, not in the docs pages read'
+    source: 51
+    checked: '2026-12-17'
+  cdd_questionnaire:
+    status: 'not_disclosed'
+    note: No configurable purpose-of-account or source-of-funds questions found. Data Information Capture takes fixed fields such as name, address and date of birth
+    checked: '2026-12-17'
+  refresh_expiry:
+    status: 'not_disclosed'
+    note: Nothing found on alerts or new requests when an ID document expires
+    checked: '2026-12-17'
+  refresh_risk:
+    status: 'partial'
+    note: Re-screening at set intervals and when risk changes
+    source: 52
+    checked: '2026-12-17'
+  evidence_export:
+    status: 'yes'
+    note: One PDF per journey session with modules, user data, documents, biometrics, checks and audit logs
+    source: 47
+    checked: '2026-12-17'
+  exit_terms:
+    status: 'yes'
+    note: 'Public DPA: data destroyed or returned within 30 days of the end, as the client chooses. Audit rights are referred to the main agreement, which is not on the page'
+    source: 53
+    checked: '2026-12-17'
+  kyc_offer:
+    status: 'yes'
+    note: Legal sector page for UK law firms names KYC and AML compliant onboarding
+    source: 54
+    checked: '2026-12-17'
+  kyc_delivery:
+    status: one_contract
+    note: Identity checks and PEPs and sanctions screening are modules of GBG Go and the results sit in one journey session. No supplier of the document or face check is named on the pages read
+    source: 52
+    checked: '2026-12-17'
+  list_updates:
+    status: 'partial'
+    note: Only "continuously updated" for PEP profiles; no update time given and nothing on sanctions lists
+    source: 55
+    checked: '2026-12-17'
+  pep_tiers:
+    status: 'yes'
+    note: PEP tiers with Tier 1 as the most senior, plus family members and known associates
+    source: 56
+    checked: '2026-12-17'
+  fuzzy_matching:
+    status: 'yes'
+    note: 'GBG Go v1: the client sets a matching threshold in the module settings. In v2, for US instances, GBG sets the match score for the client'
+    source: 57
+    checked: '2026-12-17'
+  source_of_funds:
+    status: 'not_disclosed'
+    note: No collection or check of source of funds found
+    checked: '2026-12-17'
+  face_search:
+    status: 'partial'
+    note: GBG says it detects the same person across several onboarding attempts; a face search against all past users is not described as a GBG Go module
+    source: 58
+    checked: '2026-12-17'
+  device_intelligence:
+    status: 'partial'
+    note: A legal notice describes a Device Intelligence Module on GBG Go, but the v2 module list does not include it, so availability is unclear
+    source: 59
+    checked: '2026-12-17'
+  doc_reuse:
+    status: 'not_disclosed'
+    note: No check for the same document on another account found
+    checked: '2026-12-17'
+  subprocessors:
+    status: 'yes'
+    note: Public lists by product. The GBG Go table names Amazon Web Services only; ID3global and IDscan have their own list
+    source: 60
+    checked: '2026-12-17'
+  retention_controls:
+    status: 'yes'
+    note: The client sets retention periods overall and by data type, up to 10 years; data is deleted after that
+    source: 48
+    checked: '2026-12-17'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
     note: docs.go.gbgplc.com readable without login
@@ -389,9 +505,9 @@ certifications:
   source: 13
 - name: ISO/IEC 27001:2022
   program: iso27001
-  what: Information security (global scope)
-  status: vendor_stated
-  source: 6
+  what: Information security, GB Group Plc (BSI, valid to May 2028)
+  status: confirmed
+  source: 39
 - name: SOC 2 Type 2
   program: soc2
   what: Security controls report
@@ -404,7 +520,7 @@ certifications:
   source: 6
 - name: Cyber Essentials Plus
   program: other
-  what: UK cyber security
+  what: UK cyber security, for the Investigate and ID3global products only
   status: vendor_stated
   source: 6
 - name: FedRAMP Moderate (Acuant COFRS)
@@ -412,6 +528,11 @@ certifications:
   what: US federal cloud authorisation, held by Acuant, Inc. since Nov 2021
   status: confirmed
   source: 14
+- name: KJM approval (Germany)
+  program: other
+  what: Age verification, on the German regulator's public list (GBG GO, listed November 2023)
+  status: confirmed
+  source: 38
 user_ratings:
 - platform: G2 (GBG Go)
   rating: 4.0
@@ -448,14 +569,14 @@ score_breakdown:
 - criterion: "Trust and track record"
   weight: 10
   score: 5
-  note: "ISO 27001 or SOC 2 vendor-stated, trust framework confirmed, data residency or on-premises, operating since 1989"
-  evidence: vendor
+  note: "ISO 27001 or SOC 2 confirmed, trust framework confirmed, data residency or on-premises, operating since 1989"
+  evidence: independent
 hands_on: null
 sources:
 - title: About GBG
   publisher: GBG
   url: https://www.gbg.com/en/about-us/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: FY26 results announcement
   publisher: GBG
   url: https://www.gbg.com/en/news/fy26-results-rns/
@@ -600,6 +721,98 @@ sources:
   publisher: GBG
   url: https://www.gbg.com/en/use-cases/business-verification/
   accessed: '2026-12'
+- title: "Systems rated positively for closed user groups and age verification"
+  publisher: "KJM (Kommission für Jugendmedienschutz)"
+  url: https://www.kjm-online.de/themen/technischer-jugendmedienschutz/
+  accessed: '2026-12'
+- title: "BSI client directory: certificate IS 552579"
+  publisher: "BSI"
+  url: https://www.bsigroup.com/en-GB/products-and-services/assessment-and-certification/validation-and-verification/client-directory-certificate/IS%20552579/
+  accessed: '2026-12'
+- title: "GBG Go release notes"
+  publisher: "GBG"
+  url: https://docs.go.gbgplc.com/docs/go-v2/release-note/release-note.md
+  accessed: '2026-12'
+- title: Biometrics Reverification
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/modules/biometrics/biometrics-reverification.md
+  accessed: '2026-12'
+- title: Business Insights
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/modules/others/business-insights.md
+  accessed: '2026-12'
+- title: Document Attachments
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/modules/documents/document-attachments.md
+  accessed: '2026-12'
+- title: KYB for law firms
+  publisher: GBG
+  url: https://www.gbg.com/en/law-firms-kyb/
+  accessed: '2026-12'
+- title: Webhook
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/modules/utilities/webhook.md
+  accessed: '2026-12'
+- title: Data Verification
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/modules/data/data-verification.md
+  accessed: '2026-12'
+- title: Export journey session
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/investigate/export-journey-session.md
+  accessed: '2026-12'
+- title: Manage data retention policies
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/settings/manage-data-retention-policies.md
+  accessed: '2026-12'
+- title: Consent Collection
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/modules/others/consent-collection.md
+  accessed: '2026-12'
+- title: Configure retries
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/guides/product-guides/configure-retries.md
+  accessed: '2026-12'
+- title: Identity verification platforms that can fast track low risk banking customers and escalat
+  publisher: GBG
+  url: https://www.gbg.com/en/glossary/identity-verification-platforms-that-can-fast-track-low-risk-banking-customers-and-escalate-suspicious-applications/
+  accessed: '2026-12'
+- title: Compliance
+  publisher: GBG
+  url: https://www.gbg.com/products/go/compliance/
+  accessed: '2026-12'
+- title: Data processing agreement
+  publisher: GBG
+  url: https://www.gbgplc.com/legal-and-regulatory/data-processing-agreement/
+  accessed: '2026-12'
+- title: Legal
+  publisher: GBG
+  url: https://www.gbg.com/en/role/legal/
+  accessed: '2026-12'
+- title: Peps sanction checks
+  publisher: GBG
+  url: https://www.gbg.com/en/identity-verification/peps-sanction-checks/
+  accessed: '2026-12'
+- title: Peps and sanctions
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v2/platform/modules/compliance-screening/peps-and-sanctions.md
+  accessed: '2026-12'
+- title: Peps and sanctions
+  publisher: GBG
+  url: https://docs.go.gbgplc.com/docs/go-v1/guides/product-guides/peps-and-sanctions
+  accessed: '2026-12'
+- title: Which biometric verification solutions are best for detecting fraudsters registering multi
+  publisher: GBG
+  url: https://www.gbg.com/en/glossary/which-biometric-verification-solutions-are-best-for-detecting-fraudsters-registering-multiple-accounts-with-the-same-identity/
+  accessed: '2026-12'
+- title: Device intelligence processing notice shared networks
+  publisher: GBG
+  url: https://www.gbgplc.com/legal-and-regulatory/products-services-privacy-policy/device-intelligence-processing-notice-shared-networks/
+  accessed: '2026-12'
+- title: Schedule 3 authorised processors sub processors
+  publisher: GBG
+  url: https://www.gbgplc.com/legal-and-regulatory/data-processing-agreement/schedule-3-authorised-processors-sub-processors/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -610,6 +823,9 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Deep pass 2026-12-16: sources 4, 11 and 15 were not opened; the others were read again."
+- "KJM list read in full in the browser on 16 Dec 2026 (17 pages)."
+- "Re-check 2026-12-16: gbg.com states 195 countries for documents and biometrics, 50 countries for data verification, 8,500+ IDs and 20,000+ business customers. GBG Go page lists ISO/IEC 27001:2022, PCI DSS v4.0.1 and FedRAMP Moderate. No prices for identity products. Investor news not read."
 - GBG Go page is still inconsistent (body 110+ modules, meta description 80+); the body figure is used (source 5).
 - ISO/IEC 27001:2022, SOC 2 Type 2, PCI DSS v4.0.1 and Cyber Essentials Plus come from GBG's Trust Centre only (source 6); certificates and the IASME register were not opened. The Trust Centre also lists ISO/IEC 20243:2024, not added.
 - FedRAMP Moderate is held by Acuant, Inc. for COFRS (source 14); it does not cover GBG Go as a whole.
@@ -624,13 +840,29 @@ legacy_reviewer:
 directory_categories:
 - Identity Verification
 - KYB
+liveness:
+  retention:
+    status: 'yes'
+    note: customer sets how long selfies and documents are kept, up to 10 years, then permanent deletion
+    source: 48
+    checked: '2026-12'
+  consent:
+    status: 'yes'
+    note: consent module asks the user and records acceptance; general personal data, not face data as such
+    source: 49
+    checked: '2026-12'
+  iad:
+    note: detects images inserted into the capture pipeline, per GBG docs; no lab letter
+    source: 22
+    checked: '2026-12'
+    step: 2.5
 category_scores:
 # IDV score: generated by scripts/rescore-idv.mjs, do not edit
   identity-verification:
-    score: 3.2
-    grade: Good
+    score: 3.5
+    grade: Very Good
     methodology: idv-1.0
-    scored: '2026-11-17'
+    scored: '2026-12-17'
     breakdown:
     - criterion: "Fraud defense"
       weight: 30
@@ -654,24 +886,24 @@ category_scores:
       evidence: vendor
     - criterion: "Compliance fit"
       weight: 15
-      score: 4
-      note: "ISO 27001 or SOC 2 vendor-stated, confirmed on a register: UK DIATF, data residency or on-premises"
+      score: 5
+      note: "ISO 27001 or SOC 2 confirmed, confirmed on a register: UK DIATF, data residency or on-premises"
       evidence: independent
     - criterion: "Platform breadth"
       weight: 5
-      score: 2
-      note: "sanctions and PEP screening"
+      score: 4
+      note: "sanctions and PEP screening, proof of address, re-verification"
       evidence: vendor
 # end IDV score
 # Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
   liveness-detection:
-    score: 2.3
+    score: 2.7
     grade: Fair
     methodology: liveness-1.1
-    scored: '2026-12-01'
-    unrounded: 2.250
-    evidence_share: {independent: 9, vendor: 20, base: 71}
-    rank_range: [21, 23]
+    scored: '2026-12-17'
+    unrounded: 2.725
+    evidence_share: {independent: 11, vendor: 45, base: 44}
+    rank_range: [19, 21]
     breakdown:
     - criterion: "Presentation attack defence"
       weight: 25
@@ -680,9 +912,9 @@ category_scores:
       parts: {independent: 0, vendor: 0, base: 1.5}
     - criterion: "Injection and deepfake defence"
       weight: 25
-      score: 1.5
-      note: "No injection defence documented"
-      parts: {independent: 0, vendor: 0, base: 1.5}
+      score: 2.5
+      note: "Detects images inserted into the capture pipeline, per GBG docs; no lab letter"
+      parts: {independent: 0, vendor: 2.5, base: 0}
     - criterion: "Genuine users"
       weight: 20
       score: 3
@@ -695,14 +927,14 @@ category_scores:
       parts: {independent: 2, vendor: 0, base: 1.5}
     - criterion: "Biometric data and security"
       weight: 10
-      score: 3
-      note: "Region choice or on-premises, ISO/IEC 27001 or SOC 2 vendor-stated"
-      parts: {independent: 0, vendor: 1.5, base: 1.5}
+      score: 5
+      note: "Retention and deletion documented, region choice or on-premises, consent capture, ISO/IEC 27001 or SOC 2 confirmed"
+      parts: {independent: 0.91, vendor: 2.73, base: 1.36}
     - criterion: "Integration and reuse"
       weight: 5
-      score: 3
-      note: "Public API docs, web, iOS and Android SDKs"
-      parts: {independent: 0, vendor: 2, base: 1}
+      score: 3.5
+      note: "Public API docs, web, iOS and Android SDKs, re-verification"
+      parts: {independent: 0, vendor: 2.5, base: 1}
     - criterion: "Pricing transparency"
       weight: 5
       score: 2
@@ -711,28 +943,28 @@ category_scores:
 # end Liveness score
 # KYB score: generated by scripts/rescore-kyb.mjs, do not edit
   kyb:
-    score: 2.6
-    unrounded: 2.575
-    grade: Fair
+    score: 3.1
+    unrounded: 3.050
+    grade: Good
     methodology: kyb-1.0
-    scored: '2026-12-14'
+    scored: '2026-12-16'
     breakdown:
     - criterion: "Registry verification"
       weight: 25
-      score: 1
-      note: "none found"
+      score: 1.5
+      note: "IRS TIN match (+0.5)"
     - criterion: "Ownership and people"
       weight: 25
-      score: 3.5
-      note: "multi-layer ownership (+1), BO or PSC register lookup (+0.5), KYC on owners and directors (+1)"
+      score: 4
+      note: "multi-layer ownership (+1), control persons (+0.5), BO or PSC register lookup (+0.5), KYC on owners and directors (+1)"
     - criterion: "Screening and risk"
       weight: 15
-      score: 2.5
-      note: "entity and people screening (+1), adverse media (+0.5)"
+      score: 3
+      note: "entity and people screening (+1), adverse media (+0.5), business risk score (+0.5)"
     - criterion: "Ongoing monitoring"
       weight: 15
-      score: 4.5
-      note: "registry change alerts (+1.5), director and ownership change alerts (+1), ongoing re-screening (+1)"
+      score: 5
+      note: "registry change alerts (+1.5), director and ownership change alerts (+1), ongoing re-screening (+1), webhooks (+0.5)"
     - criterion: "Integration and case handling"
       weight: 10
       score: 2
@@ -743,6 +975,55 @@ category_scores:
       note: "quote only"
     - criterion: "Security assurance"
       weight: 5
-      score: 2
-      note: "security certificate vendor-stated (+0.5), data residency choice (+0.5)"
+      score: 3.5
+      note: "ISO/IEC 27001 or SOC 2 Type 2 confirmed (+2), data residency choice (+0.5)"
 # end KYB score
+# KYC score: generated by scripts/rescore-kyc.mjs, do not edit
+  kyc:
+    score: 3.4
+    unrounded: 3.375
+    grade: Good
+    methodology: kyc-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Risk decision"
+      weight: 25
+      score: 4
+      note: "sanctions lists named (+0.5), PEP levels or relatives (+0.5), adverse media (+0.5), match controls (+0.5), risk rules that route (+1)"
+      evidence: vendor
+    - criterion: "Good customers get through"
+      weight: 10
+      score: 4.5
+      note: "retry in the same session (+1.5), second route in the same flow (+1.5), human review (+0.5)"
+      evidence: vendor
+    - criterion: "Fraud and repeat accounts"
+      weight: 20
+      score: 1.5
+      note: "IDV fraud defense 2 (liveness, no lab letter); repeat accounts 1 (none found)"
+      evidence: mixed
+    - criterion: "File and audit"
+      weight: 15
+      score: 3
+      note: "re-check of the person (+0.5), case management (+0.5), export of the full file (+1)"
+      evidence: vendor
+    - criterion: "Market coverage"
+      weight: 10
+      score: 4
+      note: "UK data source (+1), US data source (+1), EU data source (+0.5), NFC chip reading (+0.5)"
+      evidence: vendor
+    - criterion: "Cost of a full KYC"
+      weight: 5
+      score: 2
+      note: "no published price"
+      evidence: vendor
+    - criterion: "Launch and pilot"
+      weight: 5
+      score: 3.5
+      note: "public API docs (+1), hosted or no-code flow (+1), web, iOS and Android SDKs (+0.5)"
+      evidence: vendor
+    - criterion: "Vendor assurance"
+      weight: 10
+      score: 5
+      note: "public identity scheme: UK DVS (+1.5), ISO 27001 or SOC 2 confirmed (+1), public sub-processor list (+0.5), retention controls (+0.5), public exit terms (+0.5)"
+      evidence: independent
+# end KYC score

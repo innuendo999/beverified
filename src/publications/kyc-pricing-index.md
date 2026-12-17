@@ -8,7 +8,7 @@ section: publications
 cover_label: "Published KYC prices"
 cover_motif: scale
 published: 2026-11-02
-updated: 2026-11-20
+updated: 2026-12-16
 author: andrii-klymenko
 takeaways:
   - "Most KYC providers we review do not publish prices; the official table covers only those that do, and the rest are quoted by sales."
@@ -18,7 +18,7 @@ takeaways:
   - "Every figure in the tables is pulled from the same provider records that feed our reviews and carries the month it was last checked."
 topics: [KYC Pricing, Identity Verification, AML Screening, Budgeting]
 provider_slugs: [sumsub, veriff, idenfy, kycaid, complycube, onfido]
-ranking_keys: [cheap-kyc, identity-verification, aml, liveness-detection]
+ranking_keys: [kyc, cheap-kyc, identity-verification, aml]
 about_terms: [know-your-customer, document-verification, sanctions-screening]
 faq:
   - q: "How much does KYC cost per check?"
@@ -67,12 +67,12 @@ sources:
     accessed: 2026-11
   - title: "Pricing"
     publisher: "ComplyAdvantage"
-    url: "https://complyadvantage.com/pricing/"
-    accessed: 2026-11
-  - title: "Pricing"
-    publisher: "Sanction Scanner"
-    url: "https://sanctionscanner.com/pricing"
-    accessed: 2026-11
+    url: "https://complyadvantage.com/starter-plan/"
+    accessed: 2026-12
+  - title: "Pricing and plans"
+    publisher: "AML Watcher"
+    url: "https://amlwatcher.com/pricing/"
+    accessed: 2026-12
   - title: "Pricing"
     publisher: "SEON"
     url: "https://seon.io/pricing/"
@@ -93,10 +93,6 @@ sources:
     publisher: "Zyphe"
     url: "https://www.zyphe.com/pricing"
     accessed: 2026-11
-  - title: "Vespia"
-    publisher: "Vespia"
-    url: "https://www.vespia.io"
-    accessed: 2026-11
   - title: "Pricing"
     publisher: "CryptoSwift"
     url: "https://cryptoswift.eu/pricing/"
@@ -104,7 +100,7 @@ sources:
   - title: "Pricing"
     publisher: "TRP (Travel Rule Protocol)"
     url: "https://travel-rule.com/pricing"
-    accessed: 2026-10
+    accessed: 2026-12
   - title: "Onfido identity verification, G-Cloud 14 pricing document"
     publisher: "UK Digital Marketplace"
     url: "https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/715460/168785180660845-pricing-document-2024-05-07-1230.pdf"
@@ -138,7 +134,7 @@ The vendor publishes a unit price and a floor. Sumsub, Veriff and iDenfy all pub
 
 ### Flat plan fee with an allowance
 
-A monthly fee buys a set number of checks, monitored entities or credits. ComplyAdvantage, Sanction Scanner and SEON price their entry plans this way. ComplyCube is a hybrid: the monthly fee converts into credits you spend at its per-check rates.
+A monthly fee buys a set number of checks, monitored entities or credits. ComplyAdvantage, AML Watcher and SEON price their entry plans this way. ComplyCube is a hybrid: the monthly fee converts into credits you spend at its per-check rates.
 
 ### Credits
 
@@ -164,7 +160,7 @@ Sanctions, PEP and adverse media screening is often a separate line. Our [screen
 
 ### Manual review
 
-Automated decisions are the cheapest. When a person checks the cases the software cannot decide, the price goes up: iDenfy's ROI calculator lists 24/7 manual review at {{ pricingIndex.price("idenfy", "24/7 manual review add-on (ROI calculator)") | replace(", by plan", "") }}, depending on the plan, and Veriff adds human review from its Plus plan.
+Automated decisions are the cheapest. When a person checks the cases the software cannot decide, the price goes up: iDenfy lists 24/7 manual review at {{ pricingIndex.price("idenfy", "24/7 manual review add-on") }}, and Veriff adds human review from its Plus plan.
 
 ### Volume
 
@@ -172,7 +168,7 @@ List prices are for small and mid-size buyers. iDenfy says its rate drops to {{ 
 
 ### Billing rules
 
-Read what counts as a billable check. Persona and Sumsub bill per successful verification, Enigma charges {{ pricingIndex.price("enigma", "KYB searches with no match") | replace(" (billed per match, not per search)", "") }} for a KYB search that returns no match, and iDenfy sells approved-only billing as an add-on at {{ pricingIndex.price("idenfy", "Approved-only billing add-on (ROI calculator)") }}. Two vendors with the same unit price can send very different invoices if one charges for abandoned or rejected sessions.
+Read what counts as a billable check. Persona and Sumsub bill per successful verification, Enigma charges {{ pricingIndex.price("enigma", "KYB searches with no match") | replace(" (billed per match, not per search)", "") }} for a KYB search that returns no match, and iDenfy sells approved-only billing as an add-on at {{ pricingIndex.price("idenfy", "Approved-only billing add-on") }}. Two vendors with the same unit price can send very different invoices if one charges for abandoned or rejected sessions.
 
 ## Published prices by provider
 
@@ -211,7 +207,7 @@ A price counts as official if the provider shows it on its own website without a
 
 Each figure lives once, in that provider's record in our database, with its source and the month we checked it. The tables on this page, the pricing block on each review and our rankings read from the same record. The methodology behind the reviews is on our [methodology page](/methodology/).
 
-We re-opened every official pricing page on 2 November 2026 and again on 20 November 2026, and corrected the records where something had changed. TRP's page blocked our fetcher both times, so its row still shows the October 2026 check.
+We re-opened every official pricing page on 2 November 2026 and again on 20 November 2026, and corrected the records where something had changed. TRP's page blocked our fetcher both times, so we read it in a browser on 16 December 2026 and updated its row. AML Ranger joined the index on the same day.
 
 We leave {{ pricingIndex.excluded.length }} records with official figures out of the main table. {% for e in pricingIndex.excluded %}{{ e.name }}: {{ e.reason }}. {% endfor %}Tax is excluded unless the vendor says otherwise; KYCAID and TRP both state that their prices exclude VAT.
 

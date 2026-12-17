@@ -1,0 +1,76 @@
+{
+ "idmerit": {
+  "sources": [
+   {
+    "title": "IDMdevice",
+    "publisher": "IDMERIT",
+    "url": "https://www.idmerit.com/idmdevice/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "IDMtrust",
+    "publisher": "IDMERIT",
+    "url": "https://www.idmerit.com/idmtrust/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Our story",
+    "publisher": "IDMERIT",
+    "url": "https://www.idmerit.com/our-story/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "IDMkyc",
+    "publisher": "IDMERIT",
+    "url": "https://www.idmerit.com/idmkyc/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "manual_review": {
+    "status": "no",
+    "note": "says it verifies without human review; live agents are a separate service (IDMlive)",
+    "checked": "2026-12",
+    "source": "@3"
+   },
+   "device_intelligence": {
+    "status": "yes",
+    "note": "device fingerprinting with links between devices and accounts (IDMdevice)",
+    "checked": "2026-12",
+    "source": "@1"
+   },
+   "vpn_detection": {
+    "status": "yes",
+    "note": "proxy servers, Tor and mobile emulators flagged",
+    "checked": "2026-12",
+    "source": "@1"
+   },
+   "geo_ip": {
+    "status": "yes",
+    "note": "IP location in the IDMtrust risk score",
+    "checked": "2026-12",
+    "source": "@2"
+   },
+   "digital_footprint": {
+    "status": "yes",
+    "note": "risk score from email, phone and IP address (IDMtrust)",
+    "checked": "2026-12",
+    "source": "@2"
+   },
+   "db_verification": {
+    "status": "yes",
+    "note": "matches against at least two in-country sources",
+    "checked": "2026-12",
+    "source": "@4"
+   }
+  },
+  "integration": {
+   "sdk_web": {
+    "status": "partial",
+    "note": "web app offered next to the iOS and Android SDKs; no web SDK documented",
+    "checked": "2026-12",
+    "source": 1
+   }
+  }
+ }
+}

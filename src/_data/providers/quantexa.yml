@@ -9,7 +9,7 @@ seo:
 logo:
   src: /assets/img/logos/quantexa.jpg
   background: '#835AEB'
-  wordmark: null
+  wordmark: /assets/img/wordmarks/quantexa.png
 tagline: Decision intelligence built on entity resolution and graph analytics
 score: 4.6
 methodology: v3.0
@@ -22,8 +22,8 @@ link:
   url: https://www.quantexa.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Quantexa is an AML platform for large banks that want entity resolution: it joins scattered data into one graph to surface hidden relationships, with HSBC, Standard Chartered and ING among its users. Pricing is quoted. The core platform needs significant data and implementation work; a separate Cloud AML product targets US mid-size and community banks.'
 what_is:
 - Quantexa is a decision-intelligence software company founded in 2016 and headquartered in London, UK, led by co-founder and CEO Vishal Marria. It reports more than 900 employees, 17 offices and activity in 100 countries, and was valued at about $2.6 billion when it raised a $175 million Series F in March 2025. Its Decision Intelligence Platform resolves fragmented data into unified entities and network graphs to power AML, fraud detection, and KYC applications for banks, insurers, telecoms and government agencies. In August 2026 Marria told Reuters the company could list in the UK, the US or both, with no timing set.
@@ -131,9 +131,10 @@ capabilities:
     note: network sanctions risk over your existing screening
     source: 13
   adverse_media:
-    status: not_disclosed
-    note: Used as input data, no screening product found
+    status: 'partial'
+    note: adverse media taken in as external data, no own feed
     source: 10
+    checked: '2026-12-16'
   transaction_monitoring:
     status: 'yes'
     note: Contextual monitoring
@@ -154,8 +155,10 @@ capabilities:
     note: Quote on request
     source: 2
   ongoing_monitoring:
-    status: not_disclosed
-    note: network monitoring described, no list change re-screening
+    status: 'partial'
+    note: perpetual KYC driven by trigger events; no list-change screening stated
+    source: 18
+    checked: '2026-12-16'
   list_updates:
     status: not_disclosed
   pep_tiers:
@@ -169,7 +172,10 @@ capabilities:
     note: explains how data is joined for decisions
     source: 7
   audit_trail:
-    status: not_disclosed
+    status: 'partial'
+    note: audit trails for AI agent actions
+    source: 19
+    checked: '2026-12-16'
   risk_scoring:
     status: 'yes'
     note: customer risk rating across the lifecycle
@@ -290,7 +296,7 @@ capabilities:
     note: quote only
     checked: '2026-11-27'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: not_disclosed
     note: docs site blocks automated reading
@@ -314,44 +320,34 @@ track_record:
 certifications:
 - name: ISO/IEC 27001:2022
   program: iso27001
-  what: Information security
-  status: vendor_stated
-  source: 3
+  what: Information security (BSI IS 679528, valid to May 2027)
+  status: confirmed
+  source: 20
 - name: ISO/IEC 27017:2015
   program: other
-  what: Cloud security controls
-  status: vendor_stated
-  source: 3
-- name: ISO 22301
-  program: other
-  what: Business continuity
-  status: vendor_stated
-  source: 3
+  what: Cloud security controls (BSI, valid to May 2027)
+  status: confirmed
+  source: 21
 - name: ISO 9001:2015
   program: other
-  what: Quality management
-  status: vendor_stated
-  source: 3
-- name: SOC 2
+  what: Quality management (BSI, valid to Aug 2029)
+  status: confirmed
+  source: 22
+- name: SOC 2 Type 1
   program: soc2
-  what: Security controls audit (Type 1 reports per Trust Center updates)
+  what: Security controls report by Coalfire, 2026, on request
   status: vendor_stated
   source: 3
 - name: Cyber Essentials Plus
   program: other
-  what: UK cyber security
-  status: vendor_stated
-  source: 3
-- name: IRAP
-  program: other
-  what: Australian government security assessment
-  status: vendor_stated
-  source: 3
+  what: UK scheme for corporate networks; excludes its cloud infrastructure (valid to Dec 2027)
+  status: confirmed
+  source: 23
 - name: NHS DSPT
   program: other
-  what: UK health data security
-  status: vendor_stated
-  source: 3
+  what: UK health data security self-assessment, published by the NHS for 2025-26
+  status: confirmed
+  source: 24
 user_ratings:
 - platform: Gartner Peer Insights
   rating: 4.4
@@ -369,7 +365,7 @@ sources:
 - title: Quantexa homepage
   publisher: Quantexa
   url: https://www.quantexa.com/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Quantexa Trust and Policy Center
   publisher: Quantexa
   url: https://trust.quantexa.com/
@@ -389,19 +385,19 @@ sources:
 - title: Anti-money laundering solutions
   publisher: Quantexa
   url: https://www.quantexa.com/solutions/aml/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Quantexa Cloud AML
   publisher: Quantexa
   url: https://www.quantexa.com/solutions/cloud-aml/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Decision Intelligence Platform
   publisher: Quantexa
   url: https://www.quantexa.com/platform/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Financial crime detection solutions
   publisher: Quantexa
   url: https://www.quantexa.com/solutions/financial-crime/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Vishal Marria, Founder and Chief Executive Officer
   publisher: Quantexa
   url: https://www.quantexa.com/team/vishal-marria/
@@ -430,6 +426,34 @@ sources:
   publisher: Quantexa
   url: https://www.quantexa.com/industries/banking/
   accessed: '2026-12'
+- title: KYC solution
+  publisher: Quantexa
+  url: https://www.quantexa.com/solutions/kyc/
+  accessed: '2026-12'
+- title: Agent Gateway
+  publisher: Quantexa
+  url: https://www.quantexa.com/platform/agent-gateway/
+  accessed: '2026-12'
+- title: "BSI client directory: ISO/IEC 27001 certificate IS 679528"
+  publisher: "BSI"
+  url: https://www.bsigroup.com/en-GB/products-and-services/assessment-and-certification/validation-and-verification/client-directory-certificate/IS%20679528/
+  accessed: '2026-12'
+- title: "BSI client directory: ISO/IEC 27017 certificate CLOUD 786260"
+  publisher: "BSI"
+  url: https://www.bsigroup.com/en-GB/products-and-services/assessment-and-certification/validation-and-verification/client-directory-certificate/CLOUD%20786260/
+  accessed: '2026-12'
+- title: "BSI client directory: ISO 9001 certificate FS 846383"
+  publisher: "BSI"
+  url: https://www.bsigroup.com/en-GB/products-and-services/assessment-and-certification/validation-and-verification/client-directory-certificate/FS%20846383/
+  accessed: '2026-12'
+- title: "Cyber Essentials Plus certificate of Quantexa Limited"
+  publisher: "IASME, BlockMark registry"
+  url: https://registry.blockmarktech.com/certificates/08a67d5d-8048-4703-9cc8-5cf7418cf035/
+  accessed: '2026-12'
+- title: "Data Security and Protection Toolkit: Quantexa"
+  publisher: "NHS England"
+  url: https://www.dsptoolkit.nhs.uk/OrganisationSearch/J8R5G
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -440,6 +464,8 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Certification check 2026-12-16: BSI, IASME and NHS registers opened. ISO 22301 and IRAP removed: the trust centre itself calls the first an alignment with a 2025 attestation, and says the second is not an official IRAP assessment."
+- "Re-check 2026-12-16: country figures differ between pages (60+ countries of deployment on the entity resolution page, 62 for one customer base, 100 in the older company text). Perpetual KYC is trigger-based; no list names or update times found. No prices."
 - G2 still shows no reviews for Quantexa (source 6, checked 2026-10-22), so the old review themes attributed to G2 and Capterra could not have come from G2; praise and criticize stay removed. Gartner Peer Insights rating added (source 12). No Capterra listing was checked.
 - Certifications are vendor-stated only (Trust Center, source 3); no certification-body register was opened. The Trust Center names BSI as the ISO certification body and says certificates will be uploaded once issued; the business continuity item is an external attestation said to reflect alignment with ISO 22301, not a certificate. SOC 2 reports listed are Type 1 (2025 and 2026); no Type 2 report is listed.
 - 'IPO and investor sale are still early stage: Reuters (19 August 2026, source 4) says no listing date is set and that Warburg Pincus (9% to 10%) is exploring a possible stake sale, with an auction expected later in 2026. No later report was found as of 2026-10-22; re-check before the next release.'
@@ -453,31 +479,17 @@ directory_categories:
 - AML
 - KYB
 category_scores:
-  fraud-prevention:
-    score: 2.6
-    unrounded: 2.55
-    methodology: fraud-1.0
-    scored: '2026-12-14'
-    breakdown:
-    - {key: coverage, score: 3}
-    - {key: signals, score: 2}
-    - {key: decisioning, score: 1}
-    - {key: investigations, score: 4}
-    - {key: fit, score: 3}
-    - {key: integration, score: 2.5}
-    - {key: trust, score: 3}
-    - {key: pricing, score: 2}
 # AML Banks score: generated by scripts/rescore-aml-banks.mjs, do not edit
   aml/banks:
-    score: 2.1
+    score: 2.3
     grade: Fair
     methodology: aml-banks-1.1
-    scored: '2026-12-14'
+    scored: '2026-12-17'
     breakdown:
     - criterion: "Detection"
       weight: 20
-      score: 2.71
-      note: "links across accounts +1; customer risk scoring +0.5; 1.5 of 3.5 points (calibrated top)"
+      score: 2.6
+      note: "links across accounts +1; customer risk scoring +0.5; 1.5 of 3.75 points (calibrated top)"
       evidence: Vendor-stated
     - criterion: "Alert quality and analyst workload"
       weight: 20
@@ -491,22 +503,36 @@ category_scores:
       evidence: Vendor-stated
     - criterion: "Validation and audit for examiners"
       weight: 15
-      score: 1
-      note: "no evidence found; 0 of 3 points (calibrated top)"
+      score: 1.67
+      note: "alert audit trail +0.5; 0.5 of 3 points (calibrated top)"
       evidence: Vendor-stated
     - criterion: "Implementation and data integration"
       weight: 15
-      score: 2.33
-      note: "data model (described) +0.5; ingestion (one) +0.5; 1 of 3 points (calibrated top)"
+      score: 2.23
+      note: "data model (described) +0.5; ingestion (one) +0.5; 1 of 3.25 points (calibrated top)"
       evidence: Vendor-stated
     - criterion: "Sanctions screening of customers and payments"
       weight: 10
       score: 1
-      note: "no evidence found; 0 of 3.5 points (calibrated top)"
+      note: "no evidence found; 0 of 4 points (calibrated top)"
       evidence: Vendor-stated
     - criterion: "Vendor risk and cost transparency"
       weight: 5
-      score: 1
-      note: "no evidence found; 0 of 2.5 points (calibrated top)"
+      score: 3.4
+      note: "confirmed ISO/IEC 27001 or SOC 2 +1.5; 1.5 of 2.5 points (calibrated top)"
       evidence: Vendor-stated
 # end AML Banks score
+  fraud-prevention:
+    score: 2.7
+    unrounded: 2.65
+    methodology: fraud-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - {key: coverage, criterion: Fraud coverage, weight: 25, score: 3}
+    - {key: signals, criterion: Signals, weight: 15, score: 2}
+    - {key: decisioning, criterion: Decisioning and control, weight: 15, score: 1}
+    - {key: investigations, criterion: Investigations, weight: 10, score: 4}
+    - {key: fit, criterion: Bank and fintech fit, weight: 10, score: 3}
+    - {key: integration, criterion: Integration and openness, weight: 10, score: 2.5}
+    - {key: trust, criterion: Trust, weight: 10, score: 4}
+    - {key: pricing, criterion: Pricing transparency, weight: 5, score: 2}

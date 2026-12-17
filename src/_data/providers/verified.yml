@@ -11,9 +11,9 @@ logo:
   background: '#5E35D6'
   wordmark: /assets/img/wordmarks/verified.png
 tagline: Nordic-first compliance suite combining AML/KYC with e-signing and e-ID
-score: 4.5
-methodology: v3.0
-primary_category: e-kyc
+score: 3.9
+methodology: v3.1
+primary_category: aml
 legacy_rank_claim: 'ranked #2 in eKYC'
 categories:
 - e-kyc
@@ -22,19 +22,22 @@ link:
   url: https://www.verified.io
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
-verdict: 'Verified is an eKYC provider for Nordic B2B firms that want AML and KYC screening, e-signing and digital identification in one system. Prices are not published; it quotes after a demo. Its reach outside the Nordics is limited, and there are few public user reviews.'
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
+verdict: "Verified is an AML tool for Nordic firms that want customer due diligence, eID checks and e-signing in one system, with every monitored customer screened daily. Prices are not published; it quotes after a demo. Adverse media and company monitoring cost extra, and its eIDs are mainly Nordic and Baltic."
 what_is:
 - 'Verified is a Nordic compliance-technology company founded in Sweden in 2012. It started with electronic signing and identification and later added anti-money laundering checks and third-party assessment. Verdane invested in spring 2023, after which Verified acquired Assently (e-signing and e-ID) and Pliance (AML automation) in 2023 and GRC WATCH (due diligence) in April 2024.'
-- 'Verified says it serves 6,500+ Nordic businesses, with Sweden, Finland and Norway as its core markets. Verdane lists its headquarters as Stockholm; its registered address is in Solna. In October 2026 Verified launched a new brand and moved its website to verified.io.'
+- 'Verified says it serves 6,500+ Nordic businesses, with Sweden, Finland and Norway as its core markets. Verdane lists its headquarters as Stockholm; its registered address is in Solna. In October 2026 Verified launched a new brand and moved its website to verified.io. Sofia Alexus has been CEO since January 2026.'
 features:
-- 'AML screening: every customer screened daily against PEP, sanctions and adverse media, with risk reassessed when owners, board members or hits change.'
-- KYC workflows with beneficial owners identified automatically from official registers and a customer risk score based on your own risk policy.
+- 'AML screening: customers are screened daily against EU, UN, OFAC and UK sanctions lists and Dow Jones PEP data, and the risk is reassessed when owners, board members or hits change. Adverse media is a paid extra.'
+- KYC workflows with beneficial owners identified from official registers such as Bolagsverket and Brønnøysund, and a risk score based on your own policy.
+- Four-eyes approval for high-risk customers, with every check, review and decision logged on the customer record.
 - E-signing for digital contract execution, covering simple, advanced and qualified eIDAS signatures.
 - Integrated Nordic and Baltic electronic IDs (BankID, MitID, Finnish Trust Network, Freja, Smart-ID), plus passport and SMS options in signing flows.
 - 'GRC Due Diligence: one shared profile for supplier and partner checks instead of questionnaires.'
 - 'LiveID: callers identify with their eID during a phone call, from the web portal or via API.'
+- Name matching that converts non-Latin scripts, adds phonetic matching and scores each hit with the date of birth.
+- 'Norwegian checks: bank account ownership through the KAR register for companies (October 2026) and private people (November 2026), and lookups in the population register.'
 pricing:
   summary: Pricing is not published; Verified quotes on request after a demo.
   plans:
@@ -43,7 +46,7 @@ pricing:
     note: Quoted on request
     extra: Not publicly disclosed; Verified quotes after a demo
   legacy_verified_note: null
-  verified: '2026-10'
+  verified: '2026-12'
   model:
     published: none
     minimum: null
@@ -54,7 +57,7 @@ pricing:
     value: Not publicly disclosed
     kind: official
     source: 14
-    verified: '2026-10'
+    verified: '2026-12'
 facts:
 - label: From
   value: Custom quote
@@ -82,13 +85,21 @@ facts:
   value: Verdane (since 2023)
   source: 4
   evidence: vendor
+- label: Hosting
+  value: AWS in Stockholm; data of deactivated accounts deleted within 30 days
+  source: 42
+  evidence: vendor
+- label: Named customers
+  value: Aspia (AML and KYC in Sweden, December 2026)
+  source: 40
+  evidence: vendor
 pros:
 - All-in-one AML+KYC+e-signing+e-ID in one system, reducing vendor fragmentation
-- Strong Nordic/EU regulatory compliance fit
-- Daily PEP, sanctions and adverse-media screening of every customer, with automatic risk reassessment
+- High-risk customers go to four-eyes approval, and every decision stays on the customer record
+- Daily PEP and sanctions screening with Dow Jones data, and a help centre that explains how matches are scored
 cons:
-- Nordic/EU-centric, limited global reach
-- Few public user reviews; G2 shows none for Verified AML
+- eIDs are mainly Nordic and Baltic, and SverigeID, the new Swedish state eID, is not supported yet
+- Adverse media and company monitoring are paid extras, and former PEPs stop matching after a fixed 18 months
 - No published prices; Verified quotes after a demo
 alternatives:
 - slug: signicat
@@ -121,11 +132,15 @@ faq:
 - q: What does Verified's platform include?
   a: Verified combines AML/KYC screening, e-signing, digital identification with Nordic and Baltic eIDs, and GRC Due Diligence for supplier and partner checks.
 - q: Which eIDs does Verified support?
-  a: Verified lists Swedish BankID, Norwegian BankID, Danish MitID, Finnish Trust Network, Freja and Baltic eIDs including Smart-ID.
+  a: Verified lists Swedish BankID, Norwegian BankID, Danish MitID, Finnish Trust Network, Freja and Baltic eIDs including Smart-ID. SverigeID, issued by the Swedish police since 1 December 2026, is not supported yet; Verified says it will add it once other providers can use it.
+- q: Which sanctions lists does Verified screen against?
+  a: Verified names EU, UN, OFAC and UK lists in its own article. Its help centre lists the EU and UN lists, the Finnish freeze list and global sanctions and PEP data from Dow Jones. Monitored customers are screened once a day. Adverse media is a separate paid service that is off by default.
 - q: What companies has Verified acquired?
   a: Verified acquired Assently (e-signing and e-ID) and Pliance (AML automation) in 2023, and GRC WATCH (due diligence) in April 2024.
 - q: When was Verified founded?
   a: Verified was founded in Sweden in 2012, starting with electronic signing and identification.
+- q: Can you tune Verified's name matching?
+  a: Only with help from Verified. It can raise the score threshold for your portal so that you see fewer weak matches, and hits hidden this way do not come back if the threshold is lowered later. Former PEPs stop matching 18 months after they leave office, and that period cannot be changed.
 - q: What is the best alternative to Verified?
   a: Signicat is the best alternative for the broadest eID coverage across Europe. SmartSearch is the closest fit for UK-specific JMLSG compliance.
 - q: Who are Verified's main competitors?
@@ -133,20 +148,24 @@ faq:
 segments: []
 capabilities:
   identity_verification:
-    status: not_disclosed
-    note: 'eID and passport chip read; no selfie check stated'
+    status: 'partial'
+    note: eID, or passport chip read in a separate app; no selfie check described
+    source: 22
+    checked: '2026-12'
   sanctions_pep:
     status: 'yes'
-    note: 'AML portal, PEP and sanction lists'
-    source: 23
+    note: EU, UN, OFAC and UK lists, PEPs with relatives
+    source: 28
+    checked: '2026-12-16'
   adverse_media:
-    status: 'yes'
-    note: 'integrated in AML Portal screening'
+    status: 'add_on'
+    note: paid per transaction and off by default; top 10 articles shown
     source: 24
+    checked: '2026-12'
   transaction_monitoring:
     status: not_disclosed
     note: 'nothing found on vendor pages'
-  checked: '2026-10'
+  checked: '2026-12'
   nfc:
     status: add_on
     note: passport chip reader via Verified Secure
@@ -158,6 +177,7 @@ capabilities:
     status: 'no'
     note: demo request, no prices
     source: 14
+    checked: '2026-12-16'
   liveness:
     status: not_disclosed
     note: no selfie or liveness check stated
@@ -168,17 +188,135 @@ capabilities:
     status: not_disclosed
     note: shared GRC profile is for companies, not a reusable ID
   data_residency:
-    status: not_disclosed
-    note: all data in EU data centres, no region choice stated
+    status: 'partial'
+    note: hosted on AWS in Stockholm, with failover in the EEA; no choice of region
+    source: 37
+    checked: '2026-12'
+  ongoing_monitoring:
+    status: 'yes'
+    trigger: daily
+    trigger_source: 14
+    note: every customer screened daily
+    source: 14
+    checked: '2026-12-16'
+  list_updates:
+    status: 'yes'
+    hours: 24
+    note: PEP and sanctions lists updated daily
+    source: 28
+    checked: '2026-12-16'
+  list_coverage:
+    status: 'yes'
+    lists: [ofac, eu, uk, un]
+    note: four lists named in an article; the help centre names EU, UN, the Finnish freeze list and Dow Jones global data
+    source: 28
+    checked: '2026-12'
+  pep_tiers:
+    status: 'yes'
+    note: relatives, associates and special interest persons; former PEPs drop out after 18 months
+    source: 31
+    checked: '2026-12'
+  case_management:
+    status: 'yes'
+    four_eyes: 'yes'
+    four_eyes_source: 14
+    note: hits assigned to a reviewer, four-eyes approval
+    source: 14
+    checked: '2026-12-16'
+  audit_trail:
+    status: 'yes'
+    note: every check, review and decision logged
+    source: 28
+    checked: '2026-12-16'
+  risk_scoring:
+    status: 'yes'
+    note: point-based or weighted risk matrix, reassessed on changes
+    source: 14
+    checked: '2026-12-16'
+  data_provenance:
+    status: 'yes'
+    note: Dow Jones for PEP and sanctions, Valu8 and Nordic registers for companies
+    source: 32
+    checked: '2026-12'
+  kyb_registry:
+    status: 'yes'
+    note: company registers of Sweden, Finland, Norway and Denmark
+    source: 32
+    checked: '2026-12'
+  kyb_ubo:
+    status: 'partial'
+    note: Swedish beneficial owner register and a Norwegian ownership map; not available for Denmark
+    source: 32
+    checked: '2026-12'
+  kyb_entity_screening:
+    status: 'yes'
+    note: customers and their owners screened
+    source: 14
+    checked: '2026-12-16'
+  kyb_monitoring:
+    status: 'add_on'
+    note: paid, off by default; Norwegian beneficial owners are not monitored
+    source: 33
+    checked: '2026-12'
+  fuzzy_matching:
+    status: 'partial'
+    note: phonetic and letter-distance matching; the score threshold is changed by Verified, not by you
+    source: 31
+    checked: '2026-12'
+  transliteration:
+    status: 'yes'
+    note: non-Latin names converted to Latin script before matching
+    source: 31
+    checked: '2026-12'
+  secondary_identifiers:
+    status: 'yes'
+    note: date of birth narrows and scores matches
+    source: 31
+    checked: '2026-12'
+  whitelisting:
+    status: 'partial'
+    note: hits can be marked as false positives; cleared alerts stay on the overview card
+    source: 31
+    checked: '2026-12'
+  calibration_docs:
+    status: 'yes'
+    note: help article explains match scores and thresholds
+    source: 31
+    checked: '2026-12'
+  alert_explanation:
+    status: 'partial'
+    note: each hit says which name and birth date parts match
+    source: 31
+    checked: '2026-12'
+  alert_reporting:
+    status: 'not_disclosed'
+    note: CSV export of projects; no alert or update-time reports described
+    checked: '2026-12'
+  model_validation:
+    status: 'not_disclosed'
+    note: not described
+    checked: '2026-12'
+  transfer_screening:
+    status: 'not_disclosed'
+    note: nothing found on vendor pages
+    checked: '2026-12'
+  batch_screening:
+    status: 'partial'
+    note: mass upload creates customer projects, which are then screened
+    source: 34
+    checked: '2026-12'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
-    note: API docs linked publicly, AML API on docs.pliance.io
-    source: 27
+    note: eight API references linked publicly
+    source: 26
+    checked: '2026-12-16'
   sdk_web:
-    status: not_disclosed
-    note: no SDK named on API overview
+    status: 'partial'
+    note: JavaScript library for eID login (CoreID) only
+    source: 36
+    checked: '2026-12'
   sdk_ios:
     status: not_disclosed
     note: no SDK named on API overview
@@ -186,15 +324,25 @@ integration:
     status: not_disclosed
     note: no SDK named on API overview
   sandbox:
-    status: not_disclosed
-    note: no sandbox or trial found
+    status: 'partial'
+    note: test environment for the Assently e-sign and eID APIs; none described for AML
+    source: 35
+    checked: '2026-12'
   no_code:
-    status: partial
-    note: eSign flow builder with forms and templates
-    source: 12
+    status: 'yes'
+    note: form and flow builder with branch logic
+    source: 14
+    checked: '2026-12-16'
   support_hours:
-    status: not_disclosed
-    note: help centre link only, no hours
+    status: 'partial'
+    note: weekdays 08:00 to 17:00 CET in the terms of its Assently e-sign product; normal service hours for the rest
+    source: 38
+    checked: '2026-12'
+  webhooks:
+    status: 'yes'
+    note: real-time notifications from the AML API
+    source: 26
+    checked: '2026-12-16'
 coverage:
   checked: '2026-11'
   countries:
@@ -220,7 +368,37 @@ certifications:
   source: 18
 user_ratings: []
 use_case_verdicts: []
-score_breakdown: []
+score_breakdown:
+- criterion: "Screening data and match quality"
+  weight: 25
+  score: 5
+  note: "stated list update frequency, PEP tiers, adverse media, configurable fuzzy matching, ongoing re-screening"
+  evidence: vendor
+- criterion: "Pricing and total cost"
+  weight: 20
+  score: 2
+  note: "no published price, quoted by sales"
+  evidence: vendor
+- criterion: "Investigation and audit workflow"
+  weight: 15
+  score: 5
+  note: "case management, match reasons shown, audit trail, risk scoring, batch screening"
+  evidence: vendor
+- criterion: "Platform breadth"
+  weight: 15
+  score: 5
+  note: "6 of 6 modules: sanctions screening, adverse media, monitoring, case management, KYB, identity verification"
+  evidence: vendor
+- criterion: "Integration and time to launch"
+  weight: 15
+  score: 3
+  note: "public API docs, no-code or hosted flow"
+  evidence: vendor
+- criterion: "Trust and track record"
+  weight: 10
+  score: 3
+  note: "ISO 27001 or SOC 2 vendor-stated, operating since 2012"
+  evidence: vendor
 hands_on: null
 sources:
 - title: Verified homepage
@@ -270,35 +448,35 @@ sources:
 - title: Verified homepage (verified.io)
   publisher: Verified
   url: https://www.verified.io/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Company
   publisher: Verified
   url: https://www.verified.io/company
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: AML & KYC
   publisher: Verified
   url: https://www.verified.io/product/aml-kyc
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: eSign
   publisher: Verified
   url: https://www.verified.io/product/esign
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Identification
   publisher: Verified
   url: https://www.verified.io/product/identification
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: GRC Due Diligence
   publisher: Verified
   url: https://www.verified.io/product/grc-due-diligence
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'Trust center: compliance'
   publisher: Verified
   url: https://www.verified.io/trust-center-compliance
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: A bold new brand for a famously unbold industry
   publisher: Verified
   url: https://www.verified.io/insights/new-brand
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Verified seller profile
   publisher: G2
   url: https://www.g2.com/sellers/verified
@@ -326,11 +504,71 @@ sources:
 - title: 'API documentation'
   publisher: Verified
   url: https://www.verified.io/resources/api-documentation
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: 'Pliance API documentation'
   publisher: Verified (Pliance)
   url: https://docs.pliance.io/
   accessed: '2026-11'
+- title: Real-time PEP and sanctions screening
+  publisher: Verified
+  url: https://www.verified.io/insights/real-time-pep-and-sanctions-screening-2026
+  accessed: '2026-12'
+- title: 'SverigeID is live: what Sweden''s new state eID means for onboarding'
+  publisher: Verified
+  url: https://www.verified.io/insights/sverigeid-is-live-what-swedens-new-state-eid-means-for-onboarding
+  accessed: '2026-12'
+- title: Verified expands leadership team with two key hires
+  publisher: Verified
+  url: https://www.verified.io/insights/verified-expands-leadership-team-with-two-key-hires
+  accessed: '2026-12'
+- title: Screening in the AML Portal
+  publisher: Verified
+  url: https://support.verified.eu/guide/screening-in-the-aml-portal
+  accessed: '2026-12'
+- title: Data availability and sources in the AML Portal
+  publisher: Verified
+  url: https://support.verified.eu/guide/data-availability-and-sources-in-the-aml-portal
+  accessed: '2026-12'
+- title: Company information monitoring
+  publisher: Verified
+  url: https://support.verified.eu/guide/company-information-monitoring
+  accessed: '2026-12'
+- title: AML Portal release notes
+  publisher: Verified
+  url: https://support.verified.eu/guide/aml-release-notes
+  accessed: '2026-12'
+- title: Environments
+  publisher: Verified (Assently)
+  url: https://developer.assently.com/docs/environments
+  accessed: '2026-12'
+- title: CoreID client API and configuration
+  publisher: Verified (Assently)
+  url: https://developer.assently.com/docs/client-api-and-configuration
+  accessed: '2026-12'
+- title: 'Trust center: reliability'
+  publisher: Verified
+  url: https://www.verified.io/trust-center-reliability
+  accessed: '2026-12'
+- title: Service availability and maintenance
+  publisher: Verified
+  url: https://support.verified.eu/guide/service-availability-and-maintenance
+  accessed: '2026-12'
+- title: How does screening work
+  publisher: Verified
+  url: https://support.verified.eu/guide/how-does-screening-work
+  accessed: '2026-12'
+- title: Aspia chooses Verified for AML/KYC and client onboarding
+  publisher: Verified
+  url: https://www.verified.io/insights/aspia-chooses-verified
+  accessed: '2026-12'
+- title: "Trust center: security"
+  publisher: "Verified"
+  url: https://www.verified.io/trust-center-security
+  accessed: '2026-12'
+- title: "Trust center: customer data"
+  publisher: "Verified"
+  url: https://www.verified.io/trustcenter-socdp
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -341,6 +579,13 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- Scored on the v3.1 AML rubric from 2026-12-17 (owner). Its KYC product is the AML and KYC portal, and all six AML criteria have data. On the identity rubric only 60% of the weight could be scored, because it names no selfie or liveness check and gives no country count. Primary category changed from eKYC to AML.
+- 'Deep pass 2026-12-17: all verified.io pages, 19 help centre guides, the Assently developer docs and the status page read in the browser. New: adverse media and company monitoring are paid and off by default, Dow Jones named as PEP and sanctions source (via Pliance), matching method and threshold rules, KAR bank account checks, hosting.'
+- docs.verified.eu showed a service disruption at its docs host (Stoplight) on 2026-12-17, so the AML v3 API reference was not opened.
+- 'Sanctions lists differ by page: the article names OFAC and UK, the help centre does not (EU, UN, Finnish freeze list, Dow Jones global data). Both are shown.'
+- 'Status page, 2026-12-17: the Norwegian BankID price model changes on 1 January 2027, after a change at the supplier Stø AS. No amounts in the notice text we read.'
+- 'Re-check 2026-12-16: AML, eSign, identification, GRC, trust center, company and API pages on verified.io re-read. CEO Sofia Alexus since January 2026, with Susanne Mideklint (Chief Growth Officer), Luisa Stock (Chief Product Officer) and Christian Erlandson (chair) named in the leadership post (source 30).'
+- 'Data sources: the AML page names Nordic registers and Dow Jones for company data; the supplier of sanctions and PEP data is not named.'
 - 'Rebrand: Verified launched a new brand on 19 to 20 Oct 2026 (source 19) and verified.eu now redirects (302) to verified.io. Sources 1, 2 and 5 to 11 are verified.eu pages that now redirect; facts were re-pointed to sources 12 to 18 where the new site confirms them.'
 - 'HQ: Verdane lists Stockholm (source 3). tic.io, a third-party view of Bolagsverket data (source 21), shows Verified Global AB, org. no. 556883-1233, seat Stockholm municipality, address Gårdsvägen 10 B, Solna, registered 3 Feb 2012. Official Bolagsverket record not opened. The office list (Solna, Oslo, Espoo, Bucharest) and staff count (about 90) are no longer on the site and were removed.'
 - 'Pricing: the AML pricing page (source 8) that described a setup fee, a monthly licence and usage fees now redirects to the AML product page, which shows no pricing; the verified.io sitemap has no pricing page. Structure removed from summary, items, FAQ and cons.'
@@ -348,7 +593,7 @@ verification_notes:
 - 'Contract management: not described on the new eSign page (source 15), which mentions a document archive and status view; removed from features and FAQ.'
 - 'ISO/IEC 27001 is vendor-stated: the new site says certified since 2018 (sources 12, 18) with no version, certification body or certificate number. The earlier news post (source 10) that said ISO/IEC 27001:2022, valid until November 2027, now redirects.'
 - 'User ratings: the G2 seller profile "Verified" matches this company (www.verified.eu, Stockholm, founded 2012, source 20). It shows 5.0 from 2 reviews, both on Assently E-Sign; Verified AML has 0 reviews. Not added as a rating for the whole suite. No Capterra, Gartner Peer Insights or Trustpilot profile found.'
-- 'GRC WATCH acquisition month (April 2024) came from source 5, which now redirects; the company page (source 13) confirms the year 2024 only.'
+- GRC WATCH acquisition month (April 2024) came from source 5, which now redirects; the company page (source 13) confirms the year 2024 only.
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
@@ -357,3 +602,42 @@ legacy_reviewer:
 directory_categories:
 - eKYC
 - AML
+# AML score: generated by scripts/rescore-aml.mjs, do not edit
+category_scores:
+  aml:
+    score: 3.8
+    grade: Very Good
+    methodology: aml-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Sanctions, PEP and media data"
+      weight: 25
+      score: 4.5
+      note: "all four core lists named, stated update time 24 hours, PEP tiers or relatives and close associates, data source stated"
+      evidence: vendor
+    - criterion: "Match quality controls"
+      weight: 20
+      score: 4.5
+      note: "configurable matching threshold (half), transliteration, secondary identifiers, cleared matches suppressed (half), match explanation (half)"
+      evidence: vendor
+    - criterion: "Calibration, testing and audit"
+      weight: 15
+      score: 4
+      note: "audit trail, case management with approval step, public calibration documentation"
+      evidence: vendor
+    - criterion: "Ongoing and transfer monitoring"
+      weight: 15
+      score: 3
+      note: "re-screening (daily), customer risk scoring"
+      evidence: vendor
+    - criterion: "Pricing and total cost"
+      weight: 15
+      score: 2
+      note: "no published price, quoted by sales"
+      evidence: vendor
+    - criterion: "Integration"
+      weight: 10
+      score: 4.5
+      note: "public API docs, sandbox or trial (half), batch screening (half), webhooks, no-code dashboard"
+      evidence: vendor
+# end AML score
