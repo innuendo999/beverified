@@ -22,11 +22,11 @@ link:
   url: https://namescan.io
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
 verdict: 'NameScan is an AML screening tool for legal, real-estate and crypto SMEs that need one-off or batch sanctions and PEP checks without a contract. Prepaid packages start at $2.00 a scan and fall to $1.40. Ongoing monitoring sits in sister product MemberCheck, and packages expire after 12 months.'
 what_is:
-- NameScan is a sanctions, PEP, and adverse-media screening service based in Chatswood, New South Wales, Australia, and a member of the Neurocom Group alongside sister company MemberCheck. G2 lists it as founded in 2016. It serves accountants, betting, financial institutions, insurance, legal, precious metals, real-estate and virtual currency businesses, and says it has 27,000+ customers across 195 countries. It is positioned as an accessible, self-serve option for SMEs that don't need a full enterprise AML lifecycle platform.
+- NameScan is a sanctions, PEP, and adverse-media screening service based in Chatswood, New South Wales, Australia, and run by Member Check Pty Limited, the company behind MemberCheck and part of the Neurocom Group. G2 lists it as founded in 2016. It serves accountants, betting, financial institutions, insurance, legal, precious metals, real-estate and virtual currency businesses, and says it has 27,000+ customers across 195 countries. It is positioned as an accessible, self-serve option for SMEs that don't need a full enterprise AML lifecycle platform.
 features:
 - PEP and sanctions screening (OFAC, UN, EU, UK, Australian and other regimes) from 20,000+ government and watchlist sources, updated daily.
 - Two data tiers, Emerald (NameScan's own database, 700,000+ profiles) and Sapphire (Acuris Risk Intelligence data, 4,400,000+ profiles).
@@ -124,9 +124,9 @@ facts:
   source: 3
   evidence: vendor
 - label: Owner
-  value: Neurocom Pty Ltd (registered holder of the NameScan business name)
-  source: 7
-  evidence: independent
+  value: Member Check Pty Limited (ABN 64 129 012 344), part of the Neurocom group
+  source: 13
+  evidence: vendor
 - label: Regions
   value: 195 countries
   source: 1
@@ -193,8 +193,9 @@ capabilities:
     source: 1
   adverse_media:
     status: 'yes'
-    note: included in screening packages
+    note: 400,000+ adverse media links in Sapphire, per NameScan
     source: 2
+    checked: '2026-12'
   transaction_monitoring:
     status: not_disclosed
     note: advertised on the homepage as now live, no details read
@@ -217,8 +218,9 @@ capabilities:
     source: 1
   kyb_registry:
     status: 'yes'
-    note: checks from official company registries
-    source: 1
+    note: 180+ company registries in 120 countries, per NameScan
+    source: 16
+    checked: '2026-12'
   kyb_ubo:
     status: 'yes'
     note: directors and beneficial owners
@@ -229,8 +231,10 @@ capabilities:
     source: 6
   list_updates:
     status: 'yes'
-    note: OFAC, UN, EU, UK, Australia, updated daily
-    source: 1
+    hours: 24
+    note: both data tiers updated daily
+    source: 2
+    checked: '2026-12'
   pep_tiers:
     status: 'yes'
     note: relatives and close associates as RCA
@@ -314,9 +318,10 @@ capabilities:
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
     checked: '2026-12-13'
   kyb_entity_screening:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages checked on 16 Dec 2026
-    checked: '2026-12-16'
+    status: 'yes'
+    note: company names screened against sanctions lists as a separate paid scan; not stated as part of the KYB report
+    source: 14
+    checked: '2026-12'
   kyb_industry_class:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages checked on 16 Dec 2026
@@ -333,6 +338,27 @@ capabilities:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages checked on 16 Dec 2026
     checked: '2026-12-16'
+  list_coverage:
+    status: 'yes'
+    lists: [ofac, eu, uk, un]
+    note: OFAC SDN, EU consolidated, UK HMT and OFSI, UN lists named for Emerald
+    source: 15
+    checked: '2026-12'
+  data_provenance:
+    status: 'yes'
+    note: Sapphire uses Acuris Risk Intelligence; Emerald is NameScan's own database
+    source: 2
+    checked: '2026-12'
+  secondary_identifiers:
+    status: 'yes'
+    note: date of birth, gender, country and original script name narrow matches
+    source: 6
+    checked: '2026-12'
+  calibration_docs:
+    status: 'yes'
+    note: match rate from 1 to 100 and list include or exclude filters in the public API reference
+    source: 10
+    checked: '2026-12'
 integration:
   checked: '2026-12'
   docs_public:
@@ -360,8 +386,8 @@ integration:
 track_record:
   ownership:
     status: unknown
-    note: Neurocom holds the name; Nexiant group link unconfirmed
-    source: 7
+    note: Run by Member Check Pty Limited (Neurocom group); link to the Nexiant group stated, not explained
+    source: 13
 certifications:
 - name: ISO/IEC 27001:2022
   program: iso27001
@@ -466,6 +492,22 @@ sources:
   publisher: Namescan
   url: https://namescan.io/knowyourbusiness
   accessed: '2026-12'
+- title: "Service agreement, effective 3 September 2026"
+  publisher: "NameScan"
+  url: https://namescan.io/termsandconditions
+  accessed: '2026-12'
+- title: Sanctions
+  publisher: NameScan
+  url: https://namescan.io/sanction
+  accessed: '2026-12'
+- title: NameScan Emerald Source Document (copyright 2024)
+  publisher: NameScan
+  url: https://docs.membercheck.com/docs/NameScan_Emerald_Countries_and_Watchlists_List.pdf?v=2024_1
+  accessed: '2026-12'
+- title: Company check
+  publisher: NameScan
+  url: https://namescan.io/companysinglescan
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -476,6 +518,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Deep pass 2026-12-17: terms, pricing and API pages read in the browser. The pricing page shows local currency by location (RON 450 for 250 Emerald scans from Romania), so the USD package prices were not re-dated. The terms mention requests to monitor a person, but no product page or API describes monitoring. The ABR register refuses automated reading."
 - "Re-check 2026-12-16: homepage states from $2.00 per scan, no contract, minimum or setup fee. The pricing page compares Emerald (own database) and Sapphire (Acuris data), both refreshed every 24 hours. It opened on the 250-scan package in a localised currency format, so the 1,000-scan and Sapphire lowest prices keep their November date. The site claims 27,000+ customers and 4.8 from 30 Capterra reviews."
 - 'Pricing: package prices come from the homepage (source 1) because the package selector on the pricing page (source 2) does not render as text. Rechecked 2026-10-22, unchanged.'
 - 'Founded 2016: only on the G2 seller profile (source 4, vendor-supplied). The Australian Business Register shows the NameScan business name registered to Neurocom Pty Ltd on 11 Oct 2021 (source 7), a registration date, not a founding date. Capterra Canada lists the vendor as MemberCheck, founded 2008.'
