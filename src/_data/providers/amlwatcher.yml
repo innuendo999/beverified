@@ -20,8 +20,8 @@ categories:
 link:
   url: https://amlwatcher.com
   type: none
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
 verdict: 'AML Watcher is an AML screening tool for small and mid-sized fintechs and payment firms, with a public API and an on-premises option. Plans start at $95 a month for 100 monitored entities. The Basic plan leaves out aliases, relatives and associates, whitelisting and bulk screening, which start on Premium at $450 a month. There is no SOC 2 claim.'
 what_is:
 - AML Watcher is a screening and monitoring product sold by Risk Watcher LLC, a Delaware company that does business under the AML Watcher name. It screens people and companies against sanctions lists, watchlists, PEP data, adverse media and leak databases, with ongoing monitoring, batch search, case management, configurable risk scoring and Arabic name matching. Newer products are Transaction Watcher for transaction monitoring (announced in late 2025) and TruRisk, a paid AI add-on that ranks name matches using date of birth, nationality and other identifiers. AML Watcher says final decisions stay with the compliance team. It also offers crypto wallet screening, vessel screening and a Travel Rule module, and it exposes its data to AI agents through an MCP server.
@@ -33,6 +33,7 @@ features:
 - Payment screening by name, bank, address, LEI and account number, with three-step setup and no code.
 - Transaction monitoring with 150+ typologies and custom rules, and TruRisk, a paid AI add-on that explains each match for the analyst who decides.
 - REST API with webhooks, bulk search and a public change log, an MCP server, and cloud, in-country or on-premises deployment.
+- 'Blockchain Intelligence, part of Transaction Watcher: wallet risk score from 0 to 100 with reasons, 18 networks and scheduled re-checks.'
 pricing:
   summary: AML Watcher publishes prices for two plans, each starting with 100 monitored entities and 100 searches. Basic starts at $95 a month or $950 a year, and Premium at $450 a month or $4,500 a year. Enterprise is quoted. The price rises with the number of entities, extra searches are billed at an agreed rate that is not published, and the first five searches are free.
   plans:
@@ -135,6 +136,14 @@ facts:
   value: ISO/IEC 27001:2022 (confirmed, valid to Apr 2029); no SOC 2 claim found
   source: 7
   evidence: vendor
+- label: Data centres
+  value: Germany, per its FAQ; in-country or on-premises hosting on request
+  source: 8
+  evidence: vendor
+- label: API limit
+  value: 3 requests per second per organisation in the API docs; up to 5 on Enterprise
+  source: 51
+  evidence: vendor
 pros:
 - Screening runs on AML Watcher's own watchlist data, with sanctions updates every 15 minutes, per the vendor
 - Cloud, in-country or on-premises deployment, including in-Kingdom hosting for Saudi customers
@@ -186,7 +195,7 @@ faq:
 - q: Can AML Watcher run on-premises?
   a: Yes, per the vendor. AML Watcher offers cloud, in-country hosting and on-premises deployment, where the screening data sits on the customer's own servers and updates arrive automatically. It announced in-Kingdom data residency for Saudi customers in November 2025. It does not publish technical requirements or on-premises pricing.
 - q: Does AML Watcher handle the crypto Travel Rule?
-  a: AML Watcher sells a Travel Rule module and presents it as its own product, not a partner's. The page does not name the messaging protocols it supports or the size of its VASP network, so ask how it connects to counterparties before you rely on it.
+  a: AML Watcher sells Travel Rule messaging as its own product, next to wallet risk scores and wallet verification in Transaction Watcher. It claims a directory of 12,000+ VASP entities but does not name the messaging protocols it supports, so ask how it connects to your counterparties before you rely on it.
 - q: What is the best alternative to AML Watcher?
   a: ComplyAdvantage is the closest alternative if you want a published starting price and SOC 2 as well as ISO/IEC 27001 claims. NameScan sells pay-as-you-go scans with no contract. Sanction Scanner, now part of Complead, no longer shows prices.
 segments: []
@@ -232,11 +241,11 @@ capabilities:
     source: 41
   ongoing_monitoring:
     status: 'yes'
-    trigger: daily
-    trigger_source: 44
-    note: automated daily monitoring, all plans
-    source: 44
-    checked: '2026-12-16'
+    trigger: list_change
+    trigger_source: 8
+    note: monitored cases are screened again when the database is updated; all plans
+    source: 8
+    checked: '2026-12'
   list_updates:
     status: 'yes'
     hours: 1
@@ -258,8 +267,9 @@ capabilities:
     source: 12
   audit_trail:
     status: 'yes'
-    note: complete audit trails with comments
-    source: 37
+    note: who decided what and when, from case assignment on
+    source: 8
+    checked: '2026-12'
   risk_scoring:
     status: 'add_on'
     note: customizable risk engine, Premium and above
@@ -272,8 +282,9 @@ capabilities:
     checked: '2026-12-16'
   data_residency:
     status: 'yes'
-    note: in-country hosting or on-premises
-    source: 16
+    note: main data centres in Germany; in-country hosting or on-premises on request
+    source: 8
+    checked: '2026-12'
   list_coverage:
     status: 'yes'
     lists: [ofac, eu, uk, un]
@@ -307,8 +318,8 @@ capabilities:
     checked: '2026-12-16'
   alert_reporting:
     status: 'not_disclosed'
-    note: detailed reports mentioned; no alert or update-time reports described
-    checked: '2026-12-16'
+    note: PDF report per search; no alert or list-update reports described
+    checked: '2026-12'
   model_validation:
     status: 'not_disclosed'
     note: not described
@@ -614,6 +625,18 @@ sources:
   publisher: AML Watcher
   url: https://amlwatcher.com/agentic-aml/
   accessed: '2026-12'
+- title: Blockchain Intelligence
+  publisher: AML Watcher
+  url: https://amlwatcher.com/blockchain-intelligence/
+  accessed: '2026-12'
+- title: Product updates
+  publisher: AML Watcher
+  url: https://amlwatcher.com/product-updates/
+  accessed: '2026-12'
+- title: Rate limiting
+  publisher: AML Watcher
+  url: https://doc.amlwatcher.com/docs/rate-limiting/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -626,10 +649,13 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- "Re-check 2026-12-16 (real browser): the pricing page shows prices, filled in by script, which is why earlier automated reads saw none. Monthly: Basic $95, Premium $450; yearly $950 and $4,500; 100 entities and 100 searches. The page labels the yearly saving 17%. Plan features read from the comparison table. G2 and Capterra figures match and were dropped from the items."
-- "Sanctions lists: OFAC, UN, EU and UK HMT are named in the sanctions page description, not in its visible text; the vessel page names OFAC, UN and EU."
-- "Agentic AML: core screening agents are live; monitoring and SAR filing agents are offered for selected deployments, per the vendor page."
-- "G2 on 2026-12-16: 4.6 from 12 reviews (4.7 in October). Trustpilot, Gartner and Capterra not re-opened."
+- 'Deep pass 2026-12-17: 20 product pages, the full FAQ, the product updates page and six API docs pages read in the browser. New: Blockchain Intelligence (18 networks, 17 risk categories, up to 20 hops on seven networks), main data centres in Germany, re-screening on each database update, adverse media monitoring in intervals from weekly to yearly for 30, 90 or 365 days.'
+- 'API rate limits differ: 3 per second in the API docs and on Premium, 5 on Enterprise (pricing page), 10 in the FAQ. The docs figure is used.'
+- Agents that monitor transactions and write suspicious activity reports are offered only for selected deployments, so they are not counted.
+- 'Re-check 2026-12-16 (real browser): the pricing page shows prices, filled in by script, which is why earlier automated reads saw none. Monthly: Basic $95, Premium $450; yearly $950 and $4,500; 100 entities and 100 searches. The page labels the yearly saving 17%. Plan features read from the comparison table. G2 and Capterra figures match and were dropped from the items.'
+- 'Sanctions lists: OFAC, UN, EU and UK HMT are named in the sanctions page description, not in its visible text; the vessel page names OFAC, UN and EU.'
+- 'Agentic AML: core screening agents are live; monitoring and SAR filing agents are offered for selected deployments, per the vendor page.'
+- 'G2 on 2026-12-16: 4.6 from 12 reviews (4.7 in October). Trustpilot, Gartner and Capterra not re-opened.'
 - 'Context: first review 2026-10-18 at AML Watcher''s request; link.type none (no commercial relationship recorded). Follow-up fact check 2026-10-22.'
 - 'Legal entity: terms (Version 4, effective 31 July 2026, re-read 2026-10-22) name Risk Watcher LLC, Delaware, dba AML Watcher, 8 The Green #16077, Dover, DE 19901; Trustpilot shows the same address. The ISO certificate names AML Watcher.com LLC at that address. Delaware registry still not checked (search form only; no OpenCorporates or news hit for Risk Watcher LLC). Open: confirm both entity names in the Delaware registry.'
 - 'ISO/IEC 27001 certificate AMER800493: the vendor-hosted PDF is still blocked to our fetcher by robots.txt (2026-10-22); contents as recorded on 2026-10-18. Americo''s register is a pop-up form (client name plus certificate number) we could not submit; no third-party listing found. IAF archive notice (https://iaf.nu/?p=6173): IAF stopped operating on 1 Jan 2026; accreditations issued under the IAF MLA before then stay valid for a transition period and signatories may join the Global Accreditation Cooperation MRA. UAF''s status under the new MRA not checked. Open: Americo register lookup and UAF status at the next re-check.'
@@ -654,7 +680,7 @@ verification_notes:
 - 'User ratings (2026-10-22): G2 4.7 from 12 (no review text visible); Trustpilot TrustScore 4.3 from 8, all 5 stars, 4 in the last 12 months, claimed Aug 2024, "hasn''t invited customers recently"; Gartner Peer Insights 5.0 from 1 rating (added). Capterra 0 reviews and PeerSpot no reviews (not listed in user_ratings). Themes taken from visible Trustpilot reviews only.'
 - 'Support: FAQ says 24/7 by phone, text and email, response in 1 to 10 minutes; Capterra lists 24/7 live rep and chat; client onboarding page says "under 60 business minutes". No SLA document found.'
 - 'Regulatory: no enforcement action, breach disclosure, litigation, acquisition or rebrand involving AML Watcher or Risk Watcher LLC found in searches to 22 Oct 2026.'
-- 'Wikidata id not found; kg_mid unknown. LinkedIn pages blocked to the fetcher.'
+- Wikidata id not found; kg_mid unknown. LinkedIn pages blocked to the fetcher.
 application_category: AML Software
 author: andrii-klymenko
 directory_categories:

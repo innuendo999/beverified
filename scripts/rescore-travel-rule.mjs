@@ -144,7 +144,9 @@ if (isMain) {
   for (const x of el) x.r = scoreTR(x.d, x.pt, top);
   // Ties: unrounded score, then the reach score (the heaviest criterion), then name (spec 4, owner 2026-12-01).
   const reachOf = (x) => x.r.rows[0].score;
-  el.sort((a, b) => (Math.abs(b.r.raw - a.r.raw) > 1e-9 ? b.r.raw - a.r.raw : 0) || reachOf(b) - reachOf(a) || a.d.name.localeCompare(b.d.name));
+  // Incidents count in the order too: the shown total is the raw score minus 0.3 per counted incident.
+  const net = (x) => x.r.raw - 0.3 * x.r.incidents.length;
+  el.sort((a, b) => (Math.abs(net(b) - net(a)) > 1e-9 ? net(b) - net(a) : 0) || reachOf(b) - reachOf(a) || a.d.name.localeCompare(b.d.name));
   el.forEach((x, i) => (x.newRank = i + 1));
   if (only.length) {
     for (const x of recs.filter((y) => only.includes(y.d.slug))) {

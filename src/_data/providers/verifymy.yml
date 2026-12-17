@@ -11,8 +11,8 @@ logo:
   background: '#5E35D6'
   wordmark: /assets/img/wordmarks/verifymy.png
 tagline: Age assurance specialist, including an email-based age-estimation method
-score: 4.4
-methodology: v3.0
+score: 3.1
+methodology: v3.1
 primary_category: age-verification
 legacy_rank_claim: 'ranked #8 in Identity Verification'
 categories:
@@ -22,8 +22,8 @@ link:
   url: https://verifymy.io
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
 verdict: "VerifyMy is an age verification provider for platforms with age-gating duties, offering email-based age estimation next to mobile, card, facial and ID document checks, certified to ISO/IEC 27566-1. Prices are not published. It is not a general KYC or AML platform, and selfie images can be kept for up to 28 days."
 what_is:
 - 'VerifyMy is a safety-technology company that launched with age assurance in 2019. Its UK entity, Verifymy Limited, was incorporated in England and Wales on 14 June 2019 as KYC AVC UK Ltd and took its current name in June 2024; the registered office is in London. Founder and CEO Ryan Shaw built the original product, VerifyMyAge, as an age-verification tool for businesses selling age-restricted products and services.'
@@ -35,6 +35,8 @@ features:
 - 'Content moderation: creator identity and consent checks, pre-recorded and livestream moderation, complaints and case management.'
 - Age assurance platform certified to ISO/IEC 27566-1:2025, with email and facial estimation rated highly effective, per VerifyMy.
 - Used by platforms in social media, gaming, e-commerce, and adult content.
+- 'Background checks: an email address or phone number the platform already holds can be checked without sending the user to an age gate, also in bulk.'
+- Double-anonymous check (anonymAGE), where a third party matches the ID document and selfie.
 pricing:
   summary: Pricing is not published; VerifyMy quotes on request through a demo or sales contact.
   plans:
@@ -78,6 +80,18 @@ facts:
   value: ISO/IEC 27566-1, valid to May 2029
   source: 4
   evidence: independent
+- label: Offices
+  value: London, Lisbon and São Paulo
+  source: 2
+  evidence: vendor
+- label: Languages
+  value: English, German, French, Italian, Portuguese (Brazil) and Spanish (Latin America)
+  source: 16
+  evidence: vendor
+- label: Countries
+  value: 195, per VerifyMy; mobile checks are a UK method and CPF checks a Brazilian one
+  source: 30
+  evidence: vendor
 pros:
 - Email-based age estimation, a method few age assurance vendors offer
 - Platform certified to ISO/IEC 27566-1 by the Age Check Certification Scheme, listed on its public register
@@ -85,7 +99,7 @@ pros:
 cons:
 - Narrow focus on age assurance and content moderation rather than full KYC or AML
 - No published pricing
-- Selfie and ID images can be kept for up to 28 days, while its product pages say no personal data is stored
+- Selfie and ID images can be kept for up to 28 days under its biometric policy, while its product pages say they are deleted after the check
 alternatives:
 - slug: shufti-pro
   name: Shufti Pro
@@ -122,6 +136,8 @@ faq:
   a: Not as a KYC or AML platform. VerifyMy offers ID document and face match checks, but for age assurance and creator verification and consent rather than regulated KYC or AML screening.
 - q: Is VerifyMy certified?
   a: Yes. The Age Check Certification Scheme register lists VerifyMy's age assurance platform as certified to ISO/IEC 27566-1:2025 and ACCS 1:2025 (valid to May 2029), and its face age estimation API to IEEE 2089.1-2024 (valid to September 2027). VerifyMy also states that Germany's KJM approved its facial age estimation in 2022.
+- q: Can VerifyMy check age without an age gate?
+  a: Yes, for email, mobile number and Brazilian CPF checks. The platform sends data it already holds, after the user has confirmed the email or number with a code or link. If that gives no result, the user gets a link to another method.
 - q: What is the best alternative to VerifyMy?
   a: Shufti Pro is the best alternative if you want age verification bundled into a broader IDV/AML platform. Onfido is the closest fit for general-purpose identity verification.
 - q: Who are VerifyMy's main competitors?
@@ -141,8 +157,9 @@ capabilities:
     source: 6
   age_document:
     status: 'yes'
-    note: ID document and face match
-    source: 12
+    note: ID document with face match; 10,000+ document templates stated
+    source: 31
+    checked: '2026-12'
   age_facial_estimation:
     status: 'yes'
     note: facial age estimation
@@ -153,8 +170,9 @@ capabilities:
     source: 12
   age_mobile_operator:
     status: 'yes'
-    note: OTP then mobile provider 18+ status
-    source: 13
+    note: one-time code, then the operator confirms 18+; marked as a UK method
+    source: 28
+    checked: '2026-12'
   age_credit_card:
     status: 'yes'
     note: credit card authorisation
@@ -211,9 +229,9 @@ capabilities:
     checked: '2026-12'
   age_challenge_age:
     status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 19
-    checked: '2026-12-10'
+    note: an FAQ heading on a conservative threshold has no published answer
+    source: 26
+    checked: '2026-12'
   age_signal_only:
     status: 'yes'
     note: yes/no response shared with the platform only
@@ -225,10 +243,10 @@ capabilities:
     source: 23
     checked: '2026-12'
   age_on_device:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 19
-    checked: '2026-12-10'
+    status: 'no'
+    note: the face scan is sent to a VerifyMy server
+    source: 25
+    checked: '2026-12'
   age_appeal:
     status: 'yes'
     note: users can ask for a manual review of an automated decision
@@ -251,35 +269,44 @@ integration:
     note: developer documentation readable without login
     source: 15
   sdk_web:
-    status: not_disclosed
-    note: redirect and API, no web SDK named
+    status: 'partial'
+    note: PHP SDK for servers, no web component named
+    source: 32
+    checked: '2026-12'
   sdk_ios:
-    status: partial
-    note: WebView embedding guide, no native SDK named
-    source: 15
+    status: 'partial'
+    note: WebView guide, no native SDK
+    source: 32
+    checked: '2026-12'
   sdk_android:
-    status: partial
-    note: WebView embedding guide, no native SDK named
-    source: 15
+    status: 'partial'
+    note: WebView guide, no native SDK
+    source: 32
+    checked: '2026-12'
   sandbox:
-    status: partial
-    note: sandbox environment, access route not stated
-    source: 16
+    status: 'partial'
+    note: separate sandbox; API keys come from an onboarding manager
+    source: 27
+    checked: '2026-12'
   no_code:
     status: 'yes'
     note: Shopify, WooCommerce and eBay apps
     source: 17
   support_hours:
-    status: not_disclosed
-    note: contact form and help guide, no hours
+    status: 'not_disclosed'
+    note: status page and onboarding manager named, no hours
+    source: 33
+    checked: '2026-12'
 coverage:
-  checked: '2026-11'
+  checked: '2026-12'
   countries:
-    value: null
-    note: global claimed, no country count
+    value: 195
+    note: countries it says it operates in; some methods work in one country only
+    source: 30
   document_types:
-    value: null
-    note: not stated
+    value: 10000
+    note: document templates, stated as 10,000+
+    source: 31
   non_doc:
     status: 'yes'
     note: email, mobile, credit bureau, credit card and CPF checks
@@ -312,7 +339,37 @@ user_ratings:
   checked: '2026-12'
   url: https://www.gartner.com/reviews/product/verifymy
 use_case_verdicts: []
-score_breakdown: []
+score_breakdown:
+- criterion: "Fraud defense"
+  weight: 25
+  score: 2
+  note: "liveness, no lab letter"
+  evidence: vendor
+- criterion: "Pricing and total cost"
+  weight: 20
+  score: 2
+  note: "no published price, quoted by sales"
+  evidence: vendor
+- criterion: "Coverage"
+  weight: 15
+  score: 5
+  note: "195 countries and territories, 10,000 document types, checks without a document"
+  evidence: vendor
+- criterion: "Platform breadth"
+  weight: 15
+  score: 5
+  note: "6 of 8 age modules: ID document, facial age estimation, email estimation, mobile operator, credit card, reusable age result"
+  evidence: vendor
+- criterion: "Integration and time to launch"
+  weight: 15
+  score: 3
+  note: "public API docs, no-code or hosted flow"
+  evidence: vendor
+- criterion: "Trust and track record"
+  weight: 10
+  score: 2
+  note: "operating since 2019"
+  evidence: vendor
 hands_on: null
 sources:
 - title: VerifyMy homepage
@@ -322,15 +379,15 @@ sources:
 - title: About VerifyMy
   publisher: VerifyMy
   url: https://verifymy.io/about/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: VERIFYMY LIMITED (company 12050874)
   publisher: Companies House
   url: https://find-and-update.company-information.service.gov.uk/company/12050874
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Registry entry for Verifymy Limited
   publisher: Age Check Certification Scheme
   url: https://accscheme.com/registry/age-assurance/kyc-avc-uk-ltd-verify-my-age/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: VerifyMy achieves ISO 27566 certification
   publisher: VerifyMy
   url: https://verifymy.io/blog/verifymy-iso-27566-certification/
@@ -411,6 +468,42 @@ sources:
   publisher: VerifyMy
   url: https://verifymy.io/age-verification-and-estimation/facial-age-estimation
   accessed: '2026-12'
+- title: Age assurance privacy and security
+  publisher: VerifyMy
+  url: https://verifymy.io/age-assurance/age-assurance-privacy-and-security/
+  accessed: '2026-12'
+- title: Facial age estimation
+  publisher: VerifyMy
+  url: https://verifymy.io/age-assurance/facial-age-estimation/
+  accessed: '2026-12'
+- title: Age assurance developer documentation
+  publisher: VerifyMy
+  url: https://verifymy.io/developer-documentation/age-verification-estimation/
+  accessed: '2026-12'
+- title: Mobile phone number age checks
+  publisher: VerifyMy
+  url: https://verifymy.io/age-assurance/mobile-phone/
+  accessed: '2026-12'
+- title: Filing history, company 12050874
+  publisher: Companies House
+  url: https://find-and-update.company-information.service.gov.uk/company/12050874/filing-history
+  accessed: '2026-12'
+- title: Highly effective age assurance
+  publisher: VerifyMy
+  url: https://verifymy.io/highly-effective/
+  accessed: '2026-12'
+- title: Identity document and face match
+  publisher: VerifyMy
+  url: https://verifymy.io/age-assurance/identity-document-face-match/
+  accessed: '2026-12'
+- title: Plugins and mobile
+  publisher: VerifyMy
+  url: https://verifymy.io/developer-documentation/plugins-and-mobile
+  accessed: '2026-12'
+- title: Troubleshooting
+  publisher: VerifyMy
+  url: https://verifymy.io/developer-documentation/age-verification-estimation/troubleshooting/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -421,12 +514,16 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- "User ratings 2026-12-16: Gartner Peer Insights 4.6 from 12 ratings; Trustpilot has two one-star reviews on an unclaimed profile, not added."
-- "ISO/IEC 27001 is mentioned as 'compliant' on the privacy page without a certificate, so it is not listed."
-- "KJM list read in full in the browser on 16 Dec 2026 (17 pages)."
-- "45M+ users verified is a vendor figure (homepage, Dec 2026; 35M+ in Oct 2026) with no date or method."
-- "Offices (London, Lisbon, São Paulo) no longer on the about page on 10 Dec 2026; fact removed. Companies House: active, registered office London EC2A (10 Dec 2026)."
-- "Funding not on the page: CB Insights lists USD 6.34M across 2 rounds (Sep 2023 angel, Jun 2022 grant); no primary source opened."
+- 'Scored on v3.1 from 2026-12-17 (owner): an age verification methodology exists since 10 Dec 2026 and all six criteria have data.'
+- 'Deep pass 2026-12-17: 22 product, privacy and developer pages read in the browser, with the ACCS register entry (active, valid to 20 May 2029) and Companies House (accounts to 31 December 2025 filed 28 September 2026; two director changes in September and November 2025).'
+- Several FAQ answers on the new method pages are empty or hold placeholder text (accuracy, storage, thresholds), so accuracy and a challenge-age buffer stay undisclosed.
+- Offices are back on the about page (17 Dec 2026). The country count (195) comes from a landing page that still shows the older 35 million users figure; it is the only count VerifyMy gives, so it is used and labelled vendor-stated. The homepage figure of 45 million users is used.
+- 'User ratings 2026-12-16: Gartner Peer Insights 4.6 from 12 ratings; Trustpilot has two one-star reviews on an unclaimed profile, not added.'
+- ISO/IEC 27001 is mentioned as 'compliant' on the privacy page without a certificate, so it is not listed.
+- KJM list read in full in the browser on 16 Dec 2026 (17 pages).
+- 45M+ users verified is a vendor figure (homepage, Dec 2026; 35M+ in Oct 2026) with no date or method.
+- 'Offices (London, Lisbon, São Paulo) no longer on the about page on 10 Dec 2026; fact removed. Companies House: active, registered office London EC2A (10 Dec 2026).'
+- 'Funding not on the page: CB Insights lists USD 6.34M across 2 rounds (Sep 2023 angel, Jun 2022 grant); no primary source opened.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:

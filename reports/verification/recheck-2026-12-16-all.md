@@ -74,3 +74,16 @@ HorusCheck, KYCAID, AMLRanger, AU10TIX, Experian CrossCore, Veriff. Unknown fiel
 - AMLRanger: one screening uses one credit; unused credits expire.
 - Not read: Capterra pages with a bot check; a few Experian PDFs came from stored copies.
 - Scores of both groups were approved by the owner on 17 Dec 2026 at 12:16 and are written in the same pull request. Paravision waits for a liveness rescore after 28 Dec 2026, when its iBeta letter passes 36 months.
+
+## Deep pass, third group, 17 Dec 2026 (Travel Rule tools, age checks and AML)
+
+VerifyVASP, 21 Analytics, CryptoSwift, VerifyMy, AML Watcher, Verified. Site pages, help centres and developer docs read in the browser. Data batch: `scripts/data/deep-2026-12-17-5.json`.
+
+- **Corrected:** VerifyVASP's API docs are public (our record said they show only an overview), and Sygna members can be reached from its integration since 4 November 2026. Verified's adverse media and company monitoring are paid extras, off by default. 21 Analytics' audit logs need the Enterprise tier.
+- VerifyMy's policy still allows images to be kept for up to 28 days, while its new product pages say they are deleted after the check.
+- AML Watcher has a new wallet risk product (Blockchain Intelligence, 18 networks).
+- CryptoSwift's network page lists BeVerified among its ecosystem partners. No effect on the score.
+- Not opened: docs.verified.eu (outage at its docs host on the day), CryptoSwift's compliance package (ZIP), VerifyVASP's SOC 2 report.
+- `rescore-travel-rule.mjs` ordered providers by the score before the incident deduction. It now uses the score after it. No published order changes.
+- Written on 17 Dec 2026 (owner): Verified 4.5 to 3.9 on the v3.1 AML rubric, with an AML score of 3.8 (#12 of 18); VerifyMy 4.4 to 3.1 on v3.1; CryptoSwift Travel Rule 3.8 to 3.9.
+- Still waiting: VerifyVASP Travel Rule 2.8 to 3.1, no change in order.
