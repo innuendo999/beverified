@@ -54,3 +54,12 @@ Registers read in the browser: Kantara trust status list and the KJM list (17 pa
 - HyperVerge: current API docs need a sign-in, so public docs are now "partial".
 
 The owner approved the new scores at 18:46 on 16 Dec 2026; they are written in the same pull request. WIDTH stays in the Travel Rule ranking (owner).
+
+## Deep pass, 16 and 17 Dec 2026 (eight records with the oldest sources)
+
+FullCircl, GBG, Zyphe, Enigma, Signzy, NameScan, NICE Actimize, Paravision: October sources opened again, empty fields filled from docs, help pages and brochures. Data batches: `scripts/data/deep-2026-12-1*.json`.
+
+- Corrected: FullCircl only captures company documents and does not analyse them; Enigma has no webhooks and no ownership shares; NameScan is run by Member Check Pty Limited.
+- Paravision: NIST FRTE 1:1 ranks read in the browser on 17 Dec, unchanged.
+- Not opened: Signzy sources 6, 8, 10, 12; GBG sources 4, 11, 15; NICE Actimize on Business Wire, Fintech Futures and Capterra Ireland; the ABR register for NameScan; PitchBook, Dealroom, Preqin and Capterra for Zyphe. Several PDFs and Signzy pages were read through a page reader, partly from stored copies.
+- Scores are not rewritten yet; they wait for the owner.
