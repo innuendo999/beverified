@@ -3,127 +3,123 @@ url: /providers/travel-rule/
 seo:
   title: Best Crypto Travel Rule Providers in 2026 | BeVerified
   description: 'CryptoSwift, 21 Analytics and CODE lead our 2026 crypto Travel Rule ranking: 10 providers compared on counterparty reach, due diligence and wallet checks.'
-  h1: Best Crypto Travel Rule Providers in 2026
+  h1: Best Crypto Travel Rule Providers
 breadcrumb_label: Best Crypto Travel Rule Providers
-quick_answer: 'CryptoSwift is the best crypto Travel Rule provider in our 2026 ranking: a hosted API with published prices and a confirmed CODE link. 21 Analytics is the best self-hosted option, with TRUST and TRP links that both networks confirm. CODE suits exchanges that trade with Korea. We compared 10 providers on counterparty reach, due diligence and self-hosted wallet checks.'
+quick_answer: 'CryptoSwift is the best crypto Travel Rule provider in our ranking: a hosted API with published prices and rules for transfers without data. 21 Analytics software runs on your servers and links to TRUST, the network Coinbase uses. CODE suits firms that send to Korean exchanges. We compared 10 providers on network reach, counterparty checks, self-hosted wallets and price.'
 last_verified: '2026-12-16'
-updated: '2026-12-16'
+updated: '2026-12-17'
 score_source: category
 score_label: Travel Rule score
 rubric: rubricTravelRule
 methodology_anchor: '#travel-rule'
-# Ranking layout v2 (owner, 2026-11-17; canvas "BeVerified: Travel Rule ranking page, redesign proposal"):
-# top 3 columns and chips from ranking-evidence.js (evidence: travel-rule), no score_note (owner removed it).
-layout: tr   # owner, 2026-12-07: Travel Rule layout (canvas "BeVerified: Travel Rule ranking page, redesign for Travel Rule 1.0 (proposal)"); was v2
-pilot_checks:
-- A live, current-version connection to each of your 20 largest counterparties
-- A test message to a customer of a different vendor, on every network you need
-- One self-hosted wallet proof, end to end, with a real wallet
-- Who can read personal data at each step, and where it is stored
-not_ranked:
-- slug: block-infrastructure
-  reason: its Travel Rule product is at the design partner stage, not on general sale (checked Dec 2026).
+layout: full   # owner, 2026-12-17 (was tr, removed)
+price_source: record
+full_in_rankings: true   # rankings.yml lists every scored provider in order
 evidence: travel-rule
 list_noun: Travel Rule providers
-top3_note: '✓ = confirmed by the network itself.'
+list_heading: More Travel Rule providers
+score_note: This list uses our Travel Rule score, so it can differ from the overall score on a review.
+requirements_heading: Providers by network
+requirements_lede: “Confirmed” means the network or the other vendor names the link on its own pages. Every other link is the provider's own statement, so test it before you sign.
+# "Providers by network" rows: who reaches each network comes from networks[]; the note defines the network (src/_lib/ranking-tr.js).
+network_notes:
+- key: trust
+  note: A members-only network set up by crypto exchanges, with Coinbase in a leading role. Your firm must pass its due diligence first.
+- key: trp
+  note: The Travel Rule Protocol, an open standard run by the OpenVASP Association. It is not the same as the provider called TRP.
+- key: trisa
+  note: An open-source protocol with a directory of verified crypto firms.
+- key: code
+  note: The Korean network set up by Bithumb, Coinone and Korbit. Its VerifyVASP link covers transfers inside South Korea only.
+- key: verifyvasp
+  note: A closed network, strongest among exchanges in Asia-Pacific.
+- key: sygna
+  note: A network with many Japanese exchanges as members. VerifyVASP bought it in April 2026.
+- key: notabene
+  note: Notabene's own hosted network.
+- key: cryptoswift
+  note: CryptoSwift's own open-source messaging standard and network.
+- key: gtr
+  note: Global Travel Rule, a network run from Singapore.
 methodology_label: Travel Rule 1.0
-legacy_stats:
-- value: '6'
-  label: providers compared
-- value: FATF R.16
-  label: core mandate
-- value: Sep 2026
-  label: last updated
 explainer_html:
-- '<section class="container-narrow section-border-top" id="methodology-deep-dive" style="padding:28px 0;">
-
-  <h2 style="font-size:19px;margin-bottom:10px;">What the crypto Travel Rule requires</h2>
-
-  <p style="font-size:15px;line-height:1.7;margin-bottom:18px;">FATF Recommendation 16, the Travel Rule, requires a sending VASP to pass originator and beneficiary information to the receiving VASP before or during a virtual-asset transfer above the relevant threshold. Screening the wallet itself is a separate crypto KYC function.</p>
-
-  <h3 style="font-size:14.5px;margin-bottom:10px;">Core capabilities compliance teams typically require</h3>
-
-  <ul style="margin:0 0 18px;padding-left:20px;font-size:14.5px;line-height:1.75;">
-
-  <li style="list-style:disc;">IVMS101-formatted counterparty data exchange</li>
-
-  <li style="list-style:disc;">VASP-to-VASP message routing without exposing data to non-VASP intermediaries</li>
-
-  <li style="list-style:disc;">Counterparty due diligence before a transfer completes</li>
-
-  <li style="list-style:disc;">Handling the "Sunrise Issue", the gap where the receiving jurisdiction hasn''t yet adopted equivalent rules</li>
-
+- |
+  <h2>What Travel Rule software does</h2>
+  <p>The crypto Travel Rule makes the firm that sends a transfer pass the sender's and recipient's details to the firm that receives it. A blockchain transaction has no field for a name, so the data travels separately. Travel Rule software, also sold as a Travel Rule solution, does that job: it finds out who runs the receiving wallet, sends the data, checks what comes back and keeps the records. The <a href="/glossary/travel-rule/">Travel Rule glossary entry</a> covers the rule itself, and <a href="/recap/crypto-travel-rule-by-country/">our table by country</a> lists each threshold.</p>
+  <p>It does not replace customer checks. Those are in our <a href="/providers/crypto/">crypto KYC ranking</a>, and Blockpass is the only provider on both lists.</p>
+  <h2>How to choose a Travel Rule provider</h2>
+  <ul>
+  <li><strong>List your counterparties first.</strong> Take the 20 firms you send to most and find out which network each one uses. Vendors that cannot reach them drop out. Our guide to <a href="/glossary/travel-rule-interoperability/">Travel Rule interoperability</a> explains how networks connect.</li>
+  <li><strong>Decide where the data sits.</strong> A hosted service is less work. <a href="/guide/on-premises-vs-saas-travel-rule-software/">Software on your own servers</a> gives you more control, and your team installs and patches it.</li>
+  <li><strong>Check the rules where you hold a licence.</strong> Thresholds differ, and so do the fields you must send.</li>
+  <li><strong>Ask about self-hosted wallets.</strong> See which proofs your customers could give: a signed message, a small test payment or a photo of the wallet.</li>
+  <li><strong>Ask what happens when data is missing.</strong> The tool may hold, reject, return or ask again. Your firm stays responsible for the decision.</li>
+  <li><strong>Work out the yearly cost.</strong> Add the minimum term, the deposit, message fees and any price change at renewal.</li>
   </ul>
-
-  <h3 style="font-size:14.5px;margin-bottom:8px;">How this differs from crypto KYC</h3>
-
-  <p style="font-size:14.5px;line-height:1.65;margin-bottom:18px;">Travel Rule software exchanges identity data between VASPs at transfer time; <a href="/providers/crypto/">crypto KYC</a> screens the wallet''s own risk and onboarding history. Most platforms in this list also appear in Crypto KYC, since the same VASP often runs both.</p>
-
-  <h3 id="protocols" style="font-size:14.5px;margin-bottom:8px;">Travel Rule networks and protocols, explained</h3>
-
-  <p style="font-size:14.5px;line-height:1.65;margin-bottom:10px;">A provider is only as useful as the networks it reaches. These are the ones that come up most often when VASPs compare tools:</p>
-
-  <ul style="margin:0 0 18px;padding-left:20px;font-size:14.5px;line-height:1.75;">
-
-  <li id="protocol-trust" style="list-style:disc;"><strong>TRUST</strong> is a Travel Rule network used by many regulated US exchanges to exchange originator and beneficiary data.</li>
-
-  <li id="protocol-trp" style="list-style:disc;"><strong>TRP (Travel Rule Protocol)</strong> is an open, royalty-free standard for VASP-to-VASP messaging, stewarded by the non-profit OpenVASP Association and bridged to TRISA.</li>
-
-  <li id="protocol-tap" style="list-style:disc;"><strong>TAP</strong> is Notabene''s own protocol. Notabene also gives its customers TRP 1.0 endpoints, not the current TRP 3.x, and it cannot connect directly to TRUST.</li>
-
-  <li id="protocol-sygna" style="list-style:disc;"><strong>Sygna Bridge</strong> is a Travel Rule network with many Japanese exchange members. VerifyVASP bought Sygna in April 2026, so it is reviewed as part of VerifyVASP.</li>
-
-  <li id="protocol-aopp" style="list-style:disc;"><strong>AOPP (Address Ownership Proof Protocol)</strong> is a one-step method to prove a customer controls a self-hosted wallet, used by 21 Analytics.</li>
-
-  <li id="protocol-ivms101" style="list-style:disc;"><strong>IVMS101</strong> is the shared data model that defines how identity data is formatted so different systems can read it.</li>
-
+  <h2>Test before you buy</h2>
+  <ol>
+  <li>Ask for a live connection to each of your 20 largest counterparties, on the current version of the protocol.</li>
+  <li>Send a test message to a customer of a different vendor on every network you need.</li>
+  <li>Send a deposit with no Travel Rule data and see whether the tool stops it before you credit the customer.</li>
+  <li>Check one self-hosted wallet from start to finish with a real wallet.</li>
+  <li>Export the full record of one transfer, as you would for an auditor.</li>
+  <li>Ask who can read personal data at each step, where it is stored and how fast the vendor reports a leak.</li>
+  </ol>
+  <h2 id="us-context">Travel Rule providers for US firms</h2>
+  <p>US money transmitters that move crypto must pass on sender and recipient data for transfers of <a href="/glossary/travel-rule/">$3,000 or more</a>. The duty comes from the Bank Secrecy Act rules (31 CFR 1010.410(f)), and FinCEN applies them to crypto.</p>
+  <p>If your counterparties are on <a href="/guide/trust-network-explained/">TRUST</a>, look at <a href="/providers/21analytics/">21 Analytics</a>, which TRUST lists as its only interoperability partner. <a href="/providers/notabene/">Notabene</a> can store data in the US and has a free plan that answers all incoming transfers and sends up to $10,000 a month. It reaches TRUST only if you hold your own membership.</p>
+  <h2 id="eu-context">Travel Rule providers for EU firms</h2>
+  <p>In the EU, every transfer between crypto-asset service providers must carry the data, whatever the amount. The <a href="/glossary/transfer-of-funds-regulation/">Transfer of Funds Regulation</a> has applied since 30 December 2024. For transfers above €1,000 to or from a customer's self-hosted wallet, the firm must also assess whether the customer controls it. Our <a href="/guide/self-hosted-wallet-verification-tfr/">guide to wallet checks under the TFR</a> goes through the methods.</p>
+  <p><a href="/providers/cryptoswift/">CryptoSwift</a> is hosted in the EU and publishes its prices. <a href="/providers/21analytics/">21 Analytics</a> suits firms that want to keep the data on their own servers.</p>
+  <h2 id="protocols">Terms vendors use</h2>
+  <ul>
+  <li id="protocol-ivms101"><strong><a href="/glossary/ivms101/">IVMS101</a></strong> is the shared format for names, addresses and account details, so that different systems can read them.</li>
+  <li id="protocol-aopp"><strong><a href="/glossary/aopp/">AOPP</a></strong>, the Address Ownership Proof Protocol, lets a customer sign a proof from their own wallet. 21 Analytics supports it.</li>
+  <li id="protocol-tap"><strong>TAP</strong>, the Transaction Authorization Protocol, is an open protocol backed by Notabene for agreeing a payment before it settles. It is not a Travel Rule network.</li>
+  <li><strong>The <a href="/glossary/sunrise-issue/">sunrise issue</a></strong> is the gap when your country applies the rule and your counterparty's does not yet.</li>
   </ul>
-
-  <h3 id="us-context" style="font-size:14.5px;margin-bottom:8px;">Travel Rule in the United States</h3>
-
-  <p style="font-size:14.5px;line-height:1.65;margin-bottom:18px;">In the US, the Travel Rule comes from the Bank Secrecy Act regulations (31 CFR 1010.410(f)): for a transfer of $3,000 or more, the sending institution passes sender and recipient data to the next one. FinCEN applies the same rule to crypto, so the <a href="/glossary/travel-rule/">US threshold for crypto is also $3,000</a>. Many regulated US exchanges exchange this data over the TRUST network, so network reach matters as much as protocol support when a provider serves the US market.</p>
-
-  <a class="entity-card__cta" href="/methodology/">See how we evaluate every provider on this list in our full methodology →</a>
-
-  </section>'
 faq:
-- q: What is the crypto Travel Rule?
-  a: The Travel Rule, FATF Recommendation 16, requires a sending Virtual Asset Service Provider (VASP) to pass originator and beneficiary information to the receiving VASP before or during a transfer above the relevant threshold.
+- q: How much does Travel Rule software cost?
+  a: 'Four of the ten providers publish a Travel Rule price. CryptoSwift starts at €600 a month, billed annually. Blockpass charges $375 a month on a 12-month plan. TRP takes a €2,000 deposit, then €100 a month plus €0.10 a message. Notabene is free while you send up to $10,000 a month, and quotes its full platform. The other six quote on request.'
+- q: Which Travel Rule providers connect to TRUST?
+  a: '21 Analytics. TRUST lists it as its only interoperability partner, and your firm must pass the due diligence that TRUST runs on members. Notabene works with TRUST only through your own membership. We found no TRUST link for the other eight. Coinbase says firms outside the network can reach members through TRUSThub.'
+- q: Which Travel Rule providers check self-hosted wallets?
+  a: 'Nine of the ten document a way to prove who controls a self-hosted wallet; we found none for LedgerBrain. CryptoSwift and Notabene score highest for this. Both accept a signed message, a small test transfer, a picture of the wallet or a self-declaration. 21 Analytics also takes a signature, a test transfer or visual proof, and supports AOPP.'
+- q: What happens when Travel Rule data is missing?
+  a: 'It depends on the tool. CryptoSwift can hold a deposit that arrives without data, and its rules let a transfer proceed, wait, go to review or be blocked. CODE finds the sending firm and asks it for the missing data. LedgerBrain marks transfers with required fields missing. In 21 Analytics, staff approve, decline or cancel a transfer by hand.'
+- q: Can different Travel Rule networks talk to each other?
+  a: 'Some can. CODE and CryptoSwift are connected, and CODE links to VerifyVASP for transfers inside South Korea. TRP is an open protocol that several vendors support, but its old version 1.0 does not work with the current 3.x. No provider we rank reaches every network, so compare the list with your counterparties before you sign.'
+- q: Should you buy Travel Rule software on its own or with KYC?
+  a: 'Buy them together if you need both and the vendor reaches your counterparties. Blockpass and WIDTH sell both. Sumsub and Didit also add Travel Rule messages to their KYC products, but we have not scored either for this ranking yet. Choose a separate Travel Rule provider if network reach or running the software yourself matters more.'
 - q: Who does the Travel Rule apply to?
-  a: The Travel Rule applies to the provider that sends a transfer, the one that receives it and any intermediary in between. Under FATF standards that means banks and virtual asset service providers (VASPs). In the US it covers banks and non-bank financial institutions, including money transmitters that move crypto, for transfers of $3,000 or more. In the EU it covers crypto-asset service providers for transfers of any amount.
-- q: What's the difference between Travel Rule compliance and crypto KYC?
-  a: Travel Rule software exchanges identity data between VASPs at transfer time. Crypto KYC screens the wallet's own risk and onboarding history. Most VASPs run both, often from different vendors.
-- q: What is IVMS101?
-  a: IVMS101 is the data-model standard that defines how originator and beneficiary information is formatted for Travel Rule message exchange between VASPs.
-- q: What is the "Sunrise Issue"?
-  a: The Sunrise Issue refers to the compliance gap that arises when a sending VASP's jurisdiction has implemented Travel Rule requirements but the receiving jurisdiction has not yet adopted equivalent rules.
-- q: How does the Travel Rule apply to crypto?
-  a: 'For crypto, the Travel Rule makes the sending VASP pass originator and beneficiary data to the receiving VASP before or at the time of the transfer. A blockchain transaction has no field for names, so the data goes over a separate network such as TRUST or TRP. The threshold depends on the country: $3,000 in the US under FinCEN guidance FIN-2019-G001, none in the EU.'
-- q: Can different Travel Rule protocols talk to each other?
-  a: Interoperability varies by provider. Some connect to shared networks such as TRUST and TRP, while others run their own protocol. Notabene, for example, is built around its own TAP protocol and provides TRP 1.0 endpoints (not the current 3.x version), but cannot connect directly to TRUST. Check a provider's networks against your counterparties before you commit.
-- q: Which Travel Rule provider works with self-hosted wallets?
-  a: 21 Analytics verifies self-hosted (non-custodial) wallet ownership in one step using AOPP, the Address Ownership Proof Protocol. That helps when a VASP needs to prove who controls an external wallet before releasing funds.
+  a: 'To the firm that sends a transfer, the one that receives it and any intermediary between them. Under FATF standards that means banks and virtual asset service providers (VASPs). In the US it covers banks and money transmitters that move crypto, for transfers of $3,000 or more. In the EU it covers crypto-asset service providers for transfers of any amount.'
 segments_heading: 'Best pick by what you need'
 segments_col: 'You need'
 segments:
-- segment: 'Counterparties on the TRUST network'
+- segment: To reach TRUST members such as Coinbase
   slug: 21analytics
-  reason: 'TRUST lists 21 Analytics as its only interoperability partner.'
-- segment: 'Hosted, with a free plan for incoming transfers'
+  reason: 'TRUST lists it as its only interoperability partner. Your firm must first pass the checks TRUST runs on members.'
+- segment: A hosted start for a US money services business
   slug: notabene
-  reason: 'Free plan answers unlimited incoming transfers and sends up to $10,000 a month with no integration.'
-- segment: 'Published prices for an EU CASP'
+  reason: 'You can store data in the US. The free plan answers all incoming transfers and sends up to $10,000 a month.'
+- segment: A hosted API for an EU crypto-asset service provider
   slug: cryptoswift
-  reason: 'Plans from €600 a month on annual billing, no setup fee and a free sandbox.'
-- segment: 'Asia-Pacific exchange counterparties'
+  reason: 'Hosted in the EU, from €600 a month billed annually, with a free sandbox and no setup fee.'
+- segment: A bank or custodian that keeps data in house
+  slug: 21analytics
+  reason: 'It runs on your own hardware or cloud and holds an ISO/IEC 27001 certificate. CryptoSwift can also keep personal data on your premises, on its Enterprise plan only.'
+- segment: Several ways to check self-hosted wallets
+  slug: cryptoswift
+  reason: 'Customers can sign a message, send a small test payment or add a photo, and the result is stored with the transfer. Notabene scores the same here.'
+- segment: Korean exchanges as counterparties
+  slug: codevasp
+  reason: 'Its network includes Bithumb, Coinone and Digital X. It has no TRUST, TRISA or TRP route.'
+- segment: Japanese exchanges on Sygna Bridge
   slug: verifyvasp
-  reason: 'Live CODE connection documented by CODE, and Sygna Bridge with its Japanese members since April 2026.'
-- segment: 'KYC and Travel Rule from one vendor'
+  reason: 'Its members can reach Sygna members since November 2026. Ask about the Sygna Gate data leak disclosed in December 2026 before you sign.'
+- segment: KYC and Travel Rule from one vendor
   slug: blockpass
-  reason: 'KYC, KYB, wallet screening and Travel Rule in one platform, with per-check prices published.'
-- segment: 'Wallet screening in the same API'
-  slug: ospree
-  reason: 'Travel Rule messaging plus wallet screening with TRM Labs, Crystal and Global Ledger data.'
+  reason: 'KYC, KYB and wallet screening have published per-check prices, and Travel Rule costs $375 a month on a 12-month plan. Its TRISA and TRP links are its own statement.'
 adjacent:
 - crypto
 - aml

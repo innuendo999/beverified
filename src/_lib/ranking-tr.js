@@ -1,72 +1,48 @@
-import { wordmarkBox } from "./wordmark.js";
+// Travel Rule facts for the full-list layout (category file `evidence: travel-rule`), all read from networks[] in the
+// provider record, src/_data/travelRuleFit.yml (network names) and src/_data/travelRuleEvidence.yml (wallet proofs).
 
-// Travel Rule ranking layout (category file `layout: tr`; owner approved the design canvas
-// "BeVerified: Travel Rule ranking page, redesign for Travel Rule 1.0 (proposal)", 2026-12-07).
-// Everything here is read from the provider record (networks[], category_scores.travel-rule, pricing) and
-// src/_data/travelRuleFit.yml (network names, deployment reading). Nothing is typed by hand.
+// networks[] statuses shown as a link today. pending, planned, not_found and fallback (email) are not links.
+const LINK = { built_in: "", live: "", claimed: "", own: "own network", bridge: "through a bridge",
+  via_membership: "with your own membership", inbound: "receive only", outdated: "version 1.0 only" };
+const SHORT = { cryptoswift: "CryptoSwift", ospree: "Ospree", ledgerbrain: "LedgerBrain", notabene: "Notabene" };
 
-// networks[] statuses that reach a counterparty today, and how each reads on the page.
-// pending, planned, outdated (old protocol version), not_found and fallback (email) do not count as reach.
-const REACH = {
-  built_in: "", live: "", own: "", claimed: "",
-  bridge: " via bridge", via_membership: " (your own membership)", inbound: " (receive only)",
-};
-
-// Record name -> one display name, so the same network reads the same way on every row and in the picker.
-function netLabel(name, slug, fit) {
-  if (/^own network$/i.test(name)) {
-    const key = fit?.own_network?.[slug];
-    const n = (fit?.networks || []).find((x) => x.key === key);
-    return n ? n.label.replace(/ network$/, "").replace(/^CryptoSwift STRIP$/, "STRIP") : "Own network";
-  }
-  const n = (fit?.networks || []).find((x) => (x.aliases || []).some((a) => a.toLowerCase() === String(name).toLowerCase()));
-  if (!n) return name;
-  return n.key === "trp" ? "TRP" : n.key === "cryptoswift" ? "STRIP" : n.label.replace(/ network$/, "");
-}
-
-// One provider's networks: confirmed by the other side (evidence: independent) and stated by the vendor.
-export function trNetworks(q, fit) {
-  const ok = [], st = [], keys = [];
+// Every link of one provider: { key, label, own, confirmed, tag }. Confirmed = the other side says so (evidence: independent).
+export function trLinks(q, fit) {
+  const nets = fit?.networks || [], byKey = (k) => nets.find((n) => n.key === k);
+  const out = [];
   for (const n of q?.networks || []) {
-    if (!n.name || !(n.status in REACH) || /,/.test(n.name) || /^other networks$/i.test(n.name)) continue;
-    const label = netLabel(n.name, q.slug, fit);
+    if (!n.name || !(n.status in LINK) || /,/.test(n.name) || /^other networks$/i.test(n.name)) continue;
     const own = n.status === "own";
-    keys.push({ key: label, how: n.evidence === "independent" && !own ? "ok" : "st" });
-    const text = label + (own ? " (own network)" : REACH[n.status]);
-    (n.evidence === "independent" && !own ? ok : st).push(text);
+    const net = own ? byKey(fit?.own_network?.[q.slug]) : nets.find((x) => (x.aliases || []).some((a) => a.toLowerCase() === n.name.toLowerCase()));
+    out.push({ key: net?.key || n.name, label: SHORT[net?.key] || net?.label || n.name, own, confirmed: !own && n.evidence === "independent", tag: LINK[n.status] });
   }
-  return { ok, st, keys };
+  // A network the provider owns next to its main one (VerifyVASP: Sygna Bridge).
+  for (const [key, x] of Object.entries(fit?.also?.[q?.slug] || {})) if (x.from === "own") out.push({ key, label: byKey(key)?.label || key, own: true, confirmed: false, tag: "own network" });
+  return out;
 }
 
-// Criterion scores in rubric order, from the generated category_scores block.
-function trCriteria(q, slug) {
-  return (q?.category_scores?.[slug]?.breakdown || []).map((b) => Math.round(b.score * 10) / 10);
+// One line per provider, confirmed links first: "TRUST (confirmed), TRP protocol (confirmed), TRISA (through a bridge)".
+// The top 3 cards leave the provider's own network out: the line above it on the card already says it.
+export function trNetworkLine(links, { own = true } = {}) {
+  const other = links.filter((x) => !x.own).sort((a, b) => b.confirmed - a.confirmed);
+  const mine = own ? links.filter((x) => x.own) : [];
+  return [...other.map((x) => `${x.label}${x.confirmed || x.tag ? ` (${[x.confirmed && "confirmed", x.tag].filter(Boolean).join(", ")})` : ""}`),
+    ...(mine.length > 1 ? mine.map((x) => `${x.label} (own network)`) : mine.map(() => "own network"))].join(", ");
 }
 
-// Per entry: networks, deployment and criterion scores for the table, the cards and the reach check.
-export function trEntry(c, q, fit) {
-  if (!q) return null;
-  const nets = trNetworks(q, fit);
-  return {
-    ok: nets.ok, st: nets.st, keys: nets.keys,
-    deploy: fit?.deploy?.[q.slug]?.short || "Not stated",
-    crit: trCriteria(q, c.slug),
-    // Wordmarks sized to the same visual area: large on the top 3 cards, small in the table and the lists.
-    // A square mark (icon: true) sits next to the provider name; no wordmark = the name as text.
-    wmL: wordmarkBox(q.logo?.wordmark, { area: 5600, minH: 26, maxH: 42, maxW: 190, iconH: 36 }),
-    wmS: wordmarkBox(q.logo?.wordmark, { area: 2600, minH: 18, maxH: 28, maxW: 132, iconH: 26 }),
-  };
+// Wallet proofs out of three: signed message, test transfer, picture or video. A self-declaration or an email proves no control.
+const PROOFS = [/sign/i, /satoshi|micro|test (payment|transfer)/i, /photo|video|visual|screenshot/i];
+export function walletProofs(ev) {
+  const v = ev?.shw_methods?.value;
+  return Array.isArray(v) ? PROOFS.filter((re) => v.some((x) => re.test(x))).length : 0;
 }
 
-// Picker options for the reach check: every network at least one listed provider reaches, in the order of
-// travelRuleFit.yml, then any other name; each with how many listed providers reach it.
-export function trPicker(entries, fit) {
-  const order = (fit?.networks || []).map((n) => (n.key === "trp" ? "TRP" : n.key === "cryptoswift" ? "STRIP" : n.label.replace(/ network$/, "")));
-  const count = new Map();
-  for (const e of entries) for (const k of new Set((e.tr?.keys || []).map((x) => x.key))) count.set(k, (count.get(k) || 0) + 1);
-  const names = [...count.keys()].sort((a, b) => {
-    const ia = order.indexOf(a), ib = order.indexOf(b);
-    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
-  });
-  return names.map((name) => ({ name, n: count.get(name) }));
+// "Providers by network": one row per network named in the category file (network_notes), providers in ranking order.
+export function networkRows(c, list, fit) {
+  return (c.network_notes || []).map(({ key, note }) => {
+    const net = (fit?.networks || []).find((n) => n.key === key);
+    if (!net) throw new Error(`${c.slug}: network_notes names ${key}, which is not in travelRuleFit.yml`);
+    const rows = list.map((q) => ({ q, x: trLinks(q, fit).find((l) => l.key === key) })).filter((r) => r.x);
+    return { label: net.label, note, list: rows.map(({ q, x }) => ({ slug: q.slug, name: q.name, tag: [x.confirmed && "confirmed", x.tag].filter(Boolean).join(", ") })) };
+  }).filter((r) => r.list.length);
 }

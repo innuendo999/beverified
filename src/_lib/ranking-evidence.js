@@ -2,6 +2,8 @@
 // Read from the provider record only. Green ("ok") is used only for a confirmed independent check
 // (owner rule, 2026-11-16); vendor claims and gaps are plain.
 
+import { trLinks, trNetworkLine, walletProofs } from "./ranking-tr.js";
+
 const has = (c) => c && ["yes", "add_on", "partial"].includes(c.status);
 const certs = (q) => q?.certifications || [];
 const FRAMEWORKS = [["UK DIATF", /DIATF|DVSTF|Digital Verification Serv|UK DVS/i], ["ISO/IEC TS 29003", /29003/], ["ETSI TS 119 461", /119 ?461/], ["Kantara IAL2", /800-63|IAL ?2/i]];
@@ -373,6 +375,15 @@ const FULL = {
       const cell = (label, v, aria) => ({ label, kind: "count", on: v != null, value: v, aria });
       return { cols: [cell("At 100", usd(b.cost_s), "a check at 100 a month"), cell("At 1,000", usd(b.cost_m), "a check at 1,000 a month"), cell("AML", b.cost_aml == null ? null : Number(b.cost_aml) === 0 ? "Incl." : usd(b.cost_aml), b.cost_aml == null ? "Price not published" : Number(b.cost_aml) === 0 ? "Included" : "a check")],
         top: [{ label: "100 a month", value: `${usd(b.cost_s)} a check` }, { label: "1,000 a month", value: `${usd(b.cost_m)} a check` }, { label: "AML", value: aml }] };
+    },
+  },
+  // Travel Rule 1.0: links from networks[], wallet proofs from travelRuleEvidence.yml.
+  "travel-rule": {
+    lede: "Confirmed counts the links that the network or the other vendor also names; the rest are the provider's own statement. A dot means a link to the TRP protocol, not in the old 1.0 version. Wallet checks counts three ways to prove who controls a self-hosted wallet: a signed message, a test transfer, and a photo or video.",
+    facts: (q, { fit, ev } = {}) => {
+      const links = trLinks(q, fit), ok = links.filter((x) => x.confirmed).length, line = trNetworkLine(links) || "None found";
+      return { cols: [{ label: "Confirmed", kind: "count", on: ok > 0, value: ok, aria: ok ? `${ok} confirmed` : "None confirmed" }, mark("TRP", links.some((x) => x.key === "trp" && !x.tag.startsWith("version")), "Linked", "Not found"), count("Wallet checks", walletProofs(ev), 3)],
+        top: [{ label: "Networks", value: trNetworkLine(links, { own: false }) || "None found" }], lines: [{ label: "Networks", value: line }] };
     },
   },
   crypto: {

@@ -5,12 +5,12 @@ import { buildMatrix } from "./_lib/capabilities.js";
 import { termForCapability } from "./_lib/glossary.js";
 import { calcProvider } from "./_lib/budget.js";
 import { v2Evidence, fullFacts, fullLede, requirementRows } from "./_lib/ranking-evidence.js";
-import { listOf, listedCount, weakPoint, sharedByTop3, priceLine, explainerSections, otherTools } from "./_lib/ranking-full.js";
+import { listOf, listedCount, weakPoint, sharedByTop3, priceLine, explainerSections, otherTools, deductions } from "./_lib/ranking-full.js";
 import { organization } from "./_lib/schema.js";
 import { rankingSponsor, rankingListSponsor } from "./_lib/placements.js";
 import { amlGrid } from "./_lib/aml-grid.js";
 import { amlBanksFit } from "./_lib/aml-banks-fit.js";
-import { trEntry, trPicker } from "./_lib/ranking-tr.js";
+import { networkRows } from "./_lib/ranking-tr.js";
 
 // layout: full is layout v2 with the whole list, filters and a second sponsor slot.
 const isV2 = (c) => c.layout === "v2" || c.layout === "full";
@@ -56,18 +56,16 @@ export default {
       // Price chip shows the listed text as it is ("From" is already part of it where it applies).
       const v2 = isV2(d.c) && q ? { ...(d.c.layout === "v2" ? v2Evidence(d.c, q, d.travelRuleFit) : {}), price: price || null } : null;
       // Full list: what the buyer checks first (columns and top 3 facts per category) and one weak point per row.
-      const full = d.c.layout === "full" && q ? { ...fullFacts(d.c, q, d.amlBanksEvidence?.[q.slug]), weak: weakPoint(d.c, q, r, d.site.v3[d.c.rubric]) } : null;
+      const full = d.c.layout === "full" && q ? { ...fullFacts(d.c, q, d.c.evidence === "travel-rule" ? { fit: d.travelRuleFit, ev: d.travelRuleEvidence?.[q.slug] } : d.amlBanksEvidence?.[q.slug]), deductions: deductions(d.c, q, d.incidents?.items), icon: q.logo?.wordmark_icon, weak: weakPoint(d.c, q, r, d.site.v3[d.c.rubric]) } : null;
       // Starting price on the row, only where the vendor publishes a figure. KYB says it in one sentence instead.
       if (full && d.c.evidence !== "kyb" && d.c.evidence !== "budget") full.price = /\d/.test(price || "") ? price : null;
       // AML for Banks: "For banks" facts the vendor states (category file fit_line: aml-banks).
       const fit = d.c.fit_line === "aml-banks" && q ? amlBanksFit(q, d.amlBanksEvidence?.[q.slug]) : null;
-      // Travel Rule layout (layout: tr): networks, deployment and criterion scores from the record.
-      const tr = d.c.layout === "tr" && q ? trEntry(d.c, q, d.travelRuleFit) : null;
-      return { rank: i + 1, r, q, price, priceVerified, score, costS, costM, v2, fit, tr, full };
+      return { rank: i + 1, r, q, price, priceVerified, score, costS, costM, v2, fit, full };
     }),
     // Layout v2: month of the oldest price check among the top 3 (pricing.verified), for the top 3 caption.
     top3Checked: (d) => {
-      if (!isV2(d.c) && d.c.layout !== "tr") return null;
+      if (!isV2(d.c)) return null;
       const ym = (d.rankings[d.c.slug]?.providers || []).slice(0, 3)
         .map((r) => String(d.providers[r.slug]?.pricing?.verified || "").slice(0, 7)).filter((x) => /^\d{4}-\d{2}$/.test(x)).sort()[0];
       return ym ? new Date(`${ym}-01T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : null;
@@ -77,7 +75,7 @@ export default {
     // Layout v2: one sponsor slot under the top 3 (placements.yml surface: ranking), with its real rank and the
     // score this page ranks on. Never changes the order of the list.
     rankSponsor: (d) => {
-      if (!isV2(d.c) && d.c.layout !== "tr") return null;
+      if (!isV2(d.c)) return null;
       const s = rankingSponsor(d.placements, { rankings: d.rankings, providers: d.providers }, d.c.slug);
       if (!s) return null;
       const q = s.provider;
@@ -115,12 +113,6 @@ export default {
           ...e.v2.tools, iad: e.v2.tools.iad.short })),
       };
     },
-    // Travel Rule layout: rubric names for the "Compare by" select, and the reach check picker.
-    trTools: (d) => (d.c.layout === "tr" ? {
-      criteria: (d.site.v3[d.c.rubric] || []).map((r) => r.name),
-      picker: trPicker(d.entries || [], d.travelRuleFit),
-      notRanked: (d.c.not_ranked || []).map((x) => ({ ...x, q: d.providers[x.slug] || null })).filter((x) => x.q),
-    } : null),
     // Cost calculator input (category file budget_calc: true), built from each record's budget{} and pricing.items.
     budgetCalc: (d) => (d.c.budget_calc ? (d.rankings[d.c.slug]?.providers || [])
       .map((r, i) => (r.slug && d.providers[r.slug] ? calcProvider({ slug: r.slug, ...d.providers[r.slug] }, i + 1, r) : null))
@@ -147,7 +139,7 @@ export default {
     segmentPicks: (d) => (d.c.segments || [])
       .map((x) => ({ segment: x.segment, reason: x.reason, q: x.slug ? d.providers[x.slug] : null }))
       .filter((x) => x.segment && x.q),
-    requirementRows: (d) => (d.c.layout === "full" ? requirementRows(d.c, (d.entries || []).map((e) => e.q).filter(Boolean)) : []),
+    requirementRows: (d) => (d.c.layout !== "full" ? [] : d.c.network_notes ? networkRows(d.c, (d.entries || []).map((e) => e.q).filter(Boolean), d.travelRuleFit) : requirementRows(d.c, (d.entries || []).map((e) => e.q).filter(Boolean))),
     related: (d) => (d.c.adjacent || []).map((slug) => {
       const cat = Object.values(d.categories).find((x) => x.slug === slug);
       return cat ? { slug, url: cat.url, name: cat.breadcrumb_label,
