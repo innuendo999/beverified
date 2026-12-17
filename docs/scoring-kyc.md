@@ -96,7 +96,7 @@ A provider that fails is left out, not scored low, with no "Not in this ranking"
 
 We score the levers, never the vendor's pass rate. `decline_reasons` is recorded and can be shown, but earns nothing: 81% of the vendors we could settle pass a reason, so it does not separate them. Its point went to retry and the second route (+0.5 each), so 5 can still be reached.
 
-**Weight rule:** if `retry_flow` is `yes` or `add_on` for fewer than half of the eligible providers once every open cell is closed, this criterion drops to 10% and File and audit rises to 15%. `partial` does not count as documented, because it earns nothing. v3 fixed this rule before the data for `retry_flow` and `decline_reasons` together; v4 reworded it when 16 of 43 were full, 12 partial and 12 still open, so the result was not known. **Applied 17 Dec 2026:** 18 of 46 document it (10 still open), so the weights are 10 and 15. With 15 and 10 the first six places are the same.
+**Weight rule:** if `retry_flow` is `yes` or `add_on` for fewer than half of the eligible providers once every open cell is closed, this criterion drops to 10% and File and audit rises to 15%. `partial` does not count as documented, because it earns nothing. v3 fixed this rule before the data for `retry_flow` and `decline_reasons` together; v4 reworded it when 16 of 43 were full, 12 partial and 12 still open, so the result was not known. **Applied 17 Dec 2026:** 18 of 46 document it; 10 are still open, so the count could still pass half. Decided on what is documented: the weights are 10 and 15. With 15 and 10 the first six places are the same.
 
 ### 6.3 Fraud and repeat accounts (20%)
 0.7 x IDV 1.0 Fraud defense + 0.3 x repeat-account controls (1:N face search +2, device or IP linking +1, document reuse +1; 1 + points, cap 5), rounded to 0.5, as in Crypto KYC 1.0. Face search is read from `capabilities{}` or `liveness{}`.
@@ -194,9 +194,9 @@ Full-list layout as on KYB. Each entry answers four questions from the record: w
 All points below are settled by the release of 17 Dec 2026. Open data: `reports/rescore-kyc-1.0.csv`, column open_cells, and the best rank each vendor could reach if every open cell were met.
 
 1. ICP: decided 17 Dec 2026 (section 2).
-2. Weights 25 / 15 / 20 / 10 / 10 / 5 / 5 / 10 (order of section 6) and the fallback rule in 6.2: open.
-3. Eligibility by delivery test (one contract, one record): open.
-4. Price table in 6.6: open.
+2. Weights 25 / 15 / 20 / 10 / 10 / 5 / 5 / 10 (order of section 6) and the fallback rule in 6.2: approved, then 15 / 10 became 10 / 15 under that rule.
+3. Eligibility by delivery test (one contract, one record): approved; the UK, EU or US rule is dropped.
+4. Price table in 6.6: approved.
 5. No points for `decline_reasons`, `screening_test` to the pilot list, file refresh split in two: accepted 17 Dec 2026. The +0.5 moved to retry and to the second route follows from the first change and needs a look.
 
 ## 14. Changes from v1 to v2 (three independent reviews, 17 Dec 2026)
