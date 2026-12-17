@@ -23,19 +23,20 @@ categories:
 link:
   url: https://www.zyphe.com
   type: none
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
 verdict: 'Zyphe is a KYB and KYC option for smaller fintech, crypto and iGaming teams that want a cheap self-serve rate card and AI agents that prepare reviews. ID and liveness cost $0.30 a check, after a $25 sign-up credit. It is very young: SOC 2 and ISO/IEC 27001 audits are still in progress, and its liveness has no published lab test.'
 what_is:
 - Zyphe Inc. sells identity verification and compliance software in two forms. Verify is a self-serve platform for KYC, KYB, AML screening, transaction monitoring, proof of address and reusable KYC (it calls this KYC Passport). Its AI agents, sold as Investigate or as a managed service, work review queues such as sanctions and PEP alerts, adverse media, UBO and enhanced due diligence, transaction alerts and periodic KYC refreshes, and return a case file with cited evidence and a written rationale. By default a person on the customer's team approves each case or sends it back; categories the customer has validated can be switched to auto-pilot.
 - The company is small and recent. Its terms name Zyphe Inc. and Delaware law, its about page lists New York, London and Milan, and its co-founders are Michelangelo Frigo, Charlene Wang and Manuel Tumiati. It announced an undisclosed funding round in July 2025 with Altitude Ventures, Azimut Group, Everywhere Ventures and ROI Ventures; PitchBook lists a $2 million early-stage round and 16 employees. Zyphe says Chartis Research named it a Market Disruptor in its Financial Crime and Compliance50 (FCC50) 2026 report, and Chartis lists Zyphe among the organisations on its FCC50 2026 ranking page. Named customers include Azimut, Protocol Labs, Supra, Vesseo and Twotixx.
 features:
 - AI agent desks for sanctions and PEP alerts, adverse media, UBO and EDD, transaction alerts and periodic KYC refresh, each returning evidence and a written rationale for human approval. The transaction alert agent is priced and documented, but Zyphe's AML page says it is not yet shipped.
-- ID document and liveness checks, with NFC chip reading for ePassports and eID cards; Zyphe says it supports 4,000+ document versions from 190+ countries.
+- ID document and liveness checks, with tamper, screen copy and fake layout checks and NFC chip reading; Zyphe says it supports 4,000+ document versions from 190+ countries.
 - KYB with register cross-checks in 49 countries and territories plus all 50 US states and DC, UBO discovery at a configurable 25% threshold and linked KYC for each owner and director.
 - Sanctions, PEP and adverse media screening with ongoing monitoring, plus wallet screening and rule-based transaction monitoring.
 - Encrypted, sharded storage of personal data across distributed nodes instead of one central database, per Zyphe.
 - REST API with an OpenAPI reference, Node and browser SDKs, signed webhooks, a sandbox mode and an MCP server for AI agents.
+- Gambling self-exclusion checks against GAMSTOP in the UK and Spelpaus in Sweden, at signup and first deposit, per its docs.
 pricing:
   summary: Zyphe publishes most of its prices. New self-serve accounts get a one-time $25 credit (about 80 ID checks) once business or payment details are verified. After that, ID plus liveness costs $0.30, AML screening $0.20 and proof of address $0.20 per check. AI agent reviews are priced per task, from $0.25 per resolved AML false positive to $3.00 per company and UBO review. KYB is not on the rate card, and Managed Operations and enterprise terms are quoted.
   plans:
@@ -52,7 +53,7 @@ pricing:
     note: Agents plus human quality assurance on an agreed queue
     extra: Priced by scope, volume and service level
   legacy_verified_note: null
-  verified: '2026-11'
+  verified: '2026-12'
   model:
     published: core
     minimum: false
@@ -70,87 +71,87 @@ pricing:
     value: $25 one-time (about 80 ID and liveness checks), no expiry
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: '2026-12'
   - label: ID and liveness
     value: $0.30 per verification
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: '2026-12'
   - label: AML screening
     value: $0.20 per screening
     kind: official
     source: 2
-    verified: '2026-12'
+    verified: 2026-12
   - label: Ongoing AML monitoring
-    value: $0.05 per subject per year
+    value: $0.05 per person or company a year
     kind: official
     source: 2
-    verified: '2026-12'
+    verified: 2026-12
   - label: Encrypted data storage
-    value: $0.10 per active user per month
+    value: $0.10 per active user a month
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: 2026-12
   - label: Forms
     value: $0.05 per form
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: '2026-12'
   - label: Proof of address
     value: $0.20 per check
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: '2026-12'
   - label: Wallet screening
     value: $0.15 per screening
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: 2026-12
   - label: Transaction monitoring
     value: $0.02 per transaction
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: '2026-12'
   - label: White label
     value: +$0.20 per check
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: '2026-12'
   - label: AML or adverse media agent
     value: $0.25 per false-positive alert resolved
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: '2026-12'
   - label: Transaction alert agent
     value: $0.40 per alert resolved
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: '2026-12'
   - label: Company and UBO investigation agent
     value: $3.00 per review
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: '2026-12'
   - label: Periodic file refresh agent
     value: $3.00 per subject file
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: '2026-12'
   - label: EDD investigation and report
     value: $1.00 per review round, with an agreed spending cap
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: '2026-12'
   - label: KYB verification
     value: Not published; priced per jurisdiction, ownership discovery billed in credits
     kind: official
     source: 8
-    verified: '2026-10'
+    verified: '2026-12'
   - label: Managed Operations and enterprise
     value: Custom; contact sales
     kind: official
     source: 2
-    verified: '2026-11'
+    verified: '2026-12'
 facts:
 - label: From
   value: $0.30 per ID and liveness check
@@ -192,7 +193,7 @@ pros:
 - KYC, KYB, screening and transaction monitoring in one self-serve platform with a sandbox, SDKs and an MCP server
 cons:
 - No SOC 2 or ISO/IEC 27001 certificate yet, and no published lab test of its liveness check
-- KYB is not on the rate card, and register checks cover 49 countries and territories plus the US
+- KYB is not on the rate card, and owners of US companies come from the applicant's own declaration
 - Young company with a short track record and only a handful of public user reviews
 alternatives:
 - slug: sumsub
@@ -319,23 +320,25 @@ capabilities:
     note: region follows the end user, not a customer setting
     source: 3
   doc_forensics:
-    status: 'not_disclosed'
-    note: 'no document tampering checks described for the product'
-    checked: '2026-11'
+    status: 'yes'
+    note: tamper, screen and paper copy, voided document and fake layout checks, with reason codes
+    source: 36
+    checked: '2026-12'
   manual_review:
-    status: 'not_disclosed'
-    note: 'no review by Zyphe staff described'
-    hours: null
-    checked: '2026-11'
+    status: 'no'
+    note: results are reviewed by the customer's own team
+    source: 41
+    checked: '2026-12'
   proof_of_address:
     status: 'yes'
     note: 'proof of address in the crypto KYC flow'
     source: 32
     checked: '2026-11'
   reverification:
-    status: 'not_disclosed'
-    note: 'reusable credentials only; no re-verification of returning users described'
-    checked: '2026-11'
+    status: 'partial'
+    note: a check can expire after a set number of days and ask the person to verify again; no selfie re-check at login described
+    source: 36
+    checked: '2026-12'
   liveness_mode:
     status: active
     note: docs name active liveness; user follows on-screen instructions
@@ -428,6 +431,23 @@ capabilities:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages checked on 16 Dec 2026
     checked: '2026-12-16'
+  device_intelligence:
+    status: 'yes'
+    note: VPN or proxy, blacklisted IP and device fingerprint signals
+    source: 37
+    checked: '2026-12'
+  self_exclusion:
+    status: 'yes'
+    note: GAMSTOP and Sweden's Spelpaus, checked at signup, first deposit and on triggers
+    source: 38
+    checked: '2026-12'
+    registers: [gamstop]
+  eid:
+    status: 'yes'
+    note: Italian SPID and CIE logins
+    source: 42
+    checked: '2026-12'
+    schemes: [SPID, CIE]
 integration:
   checked: '2026-12'
   docs_public:
@@ -488,9 +508,9 @@ certifications:
   source: 3
 user_ratings:
 - platform: G2
-  rating: 4.8
-  count: 6
-  checked: '2026-10'
+  rating: 4.9
+  count: 7
+  checked: '2026-12'
   url: https://www.g2.com/products/zyphe/reviews
 - platform: Capterra
   rating: 5.0
@@ -671,6 +691,34 @@ sources:
   publisher: Zyphe
   url: https://docs.zyphe.com/docs/guides/kyb/set-up-a-kyb-flow
   accessed: '2026-12'
+- title: Document verification
+  publisher: Zyphe
+  url: https://docs.zyphe.com/docs/how-it-works/document-verification
+  accessed: '2026-12'
+- title: Antifraud controls
+  publisher: Zyphe
+  url: https://docs.zyphe.com/docs/how-it-works/antifraud-controls
+  accessed: '2026-12'
+- title: Self-exclusion checks
+  publisher: Zyphe
+  url: https://docs.zyphe.com/docs/how-it-works/self-exclusion
+  accessed: '2026-12'
+- title: Privacy, consent and retention
+  publisher: Zyphe
+  url: https://docs.zyphe.com/docs/privacy-consent-and-retention
+  accessed: '2026-12'
+- title: Liveness
+  publisher: Zyphe
+  url: https://docs.zyphe.com/docs/how-it-works/liveness
+  accessed: '2026-12'
+- title: Manual review
+  publisher: Zyphe
+  url: https://docs.zyphe.com/docs/guides/manual-review
+  accessed: '2026-12'
+- title: Verification types
+  publisher: Zyphe
+  url: https://docs.zyphe.com/docs/verification-types
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -682,6 +730,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Deep pass 2026-12-17: product pages, pricing, security, customers, news and 24 documentation pages read in the browser. SOC 2 Type I and ISO/IEC 27001 Stage 1 were targeted for October 2026, and the security page still says in progress. Manual review in the docs is done by the customer's own team. PitchBook, Dealroom, Preqin and Capterra were not reopened."
 - "Re-check 2026-12-16: rate card unchanged, with ID and liveness at $0.30, AML screening at $0.20 and agent reviews from $0.25. The $25 credit is issued after business or payment-method verification."
 - 'New record, first review 2026-10-18. Zyphe asked to be listed; link.type set to none (no commercial relationship recorded).'
 - 'Founded: still not stated on any Zyphe page (about page, co-founder author page). Dealroom gives 2021 in its AI summary and a January 2025 launch; PitchBook shows no year; Preqin (source 30) says only "Founded in Delaware, US". Shown as Not publicly disclosed.'
@@ -737,6 +786,17 @@ budget:
     addons_listed: true
   notes: Signup credit is issued after business or payment-method verification. Storage is billed at $0.10 per active user per month on top of checks (counted once per check, owner 2026-11-11). Face match
     is not named on the pricing page.
+liveness:
+  consent:
+    status: 'yes'
+    note: explicit consent for face data collected at the point of verification
+    source: 39
+    checked: '2026-12'
+  face_search:
+    status: 'yes'
+    note: biometric uniqueness check, switched on by support
+    source: 40
+    checked: '2026-12'
 category_scores:
 # Budget score: generated by scripts/rescore-budget.mjs, do not edit
   cheap-kyc:
