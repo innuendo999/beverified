@@ -8,7 +8,9 @@
     <label for="pcm-vol" class="fs-14 fw-500">Verifications a month</label>
     <input id="pcm-vol" class="pcalc-mini__vol" type="number" min="1" step="50" value="1000" inputmode="numeric">
   </div>
-  <ol class="pcalc-mini__list" id="pcm-list"></ol>
+  {#- The default rows are in the HTML, so the prices show without JavaScript; the script below rewrites them in the same markup. #}
+  <ol class="pcalc-mini__list" id="pcm-list">
+    {%- for r in costCalc.priced | cheapestRows(rankSlugs, 1000) %}<li><span><a href="{{ r.url }}">{{ r.name }}</a><span class="c-muted fs-13"> {{ r.plan }}</span></span><span class="num"><b>{{ r.month }} a month</b><span class="c-muted fs-13"> {{ r.each }} per check</span></span></li>{% endfor %}</ol>
   <p class="pcalc-mini__link"><a href="/publications/kyc-pricing-index/#calculator">Compare all providers with public prices in the KYC Pricing Index</a></p>
   <script type="application/json" id="pcm-data">{{ costCalc.priced | dump | safe }}</script>
   <script type="application/json" id="pcm-slugs">{{ rankSlugs | dump | safe }}</script>

@@ -48,9 +48,9 @@
           <th scope="row" class="rg-name">{% if e.q.logo.wordmark %}<img class="rg-logo" src="{{ e.q.logo.wordmark }}" alt="{{ e.r.name }}" loading="lazy">{% else %}<b>{{ e.r.name }}</b>{% endif %}</th>
           <td class="rg-what">{% if e.r.award %}<b>{{ e.r.award }}</b>{% endif %}<p>{{ e.r.tagline }}</p>{% if e.full.weak %}<p class="rg-weak">Weak point: {{ e.full.weak | lowerFirst }}</p>{% endif %}{% if c.evidence != "kyb" and e.full.price %}<p class="rg-weak">Starting price: {{ e.full.price | lowerFirst }}</p>{% endif %}</td>
           {%- for x in e.full.cols %}
-          <td class="rg-m" data-label="{{ x.label }}">{% if x.kind == "count" and x.on %}<span aria-label="{{ x.aria }}">{{ x.value }}</span>{% else %}<span class="{{ 'rg-yes' if x.on else 'rg-no' }}" role="img" aria-label="{{ x.aria }}"></span>{% endif %}</td>
+          <td class="rg-m" data-label="{{ x.label }}">{% if x.kind == "count" and x.on %}<span aria-hidden="true">{{ x.value }}</span>{% else %}<span class="{{ 'rg-yes' if x.on else 'rg-no' }}" aria-hidden="true"></span>{% endif %}<span class="visually-hidden">{{ x.aria }}</span></td>
           {%- endfor %}
-          <td class="rg-n"><strong>{{ e.score | score1 }}</strong></td>
+          <td class="rg-n"><strong>{{ e.score | score1 }}</strong><span class="visually-hidden"> out of 5</span></td>
           <td class="rg-act"><a class="rg-btn rg-go" href="/providers/{{ e.q.slug }}/">{{ e.r.name }} review</a>{{ visit(e.q, e.r.site_link) }}</td>
         </tr>
         {%- if listSponsor and e.rank == 10 %}
@@ -89,6 +89,17 @@
     <dl class="rg-picks">
     {%- for x in segmentPicks %}
       <div><dt>{{ x.segment }}</dt><dd><a href="/providers/{{ x.q.slug }}/">{{ x.q.name }}</a><p>{{ x.reason }}</p></dd></div>
+    {%- endfor %}
+    </dl>
+  </section>
+  {%- endif %}
+
+  {%- if requirementRows.length %}
+  <section class="rg-split" aria-labelledby="req-h">
+    <div><h2 id="req-h">By requirement</h2><p>In ranking order, from our provider records.</p></div>
+    <dl class="rg-picks rg-reqs">
+    {%- for x in requirementRows %}
+      <div><dt>{{ x.label }}</dt><dd>{% for q in x.list %}<a href="/providers/{{ q.slug }}/">{{ q.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if x.note %}<p>{{ x.note }}</p>{% endif %}</dd></div>
     {%- endfor %}
     </dl>
   </section>

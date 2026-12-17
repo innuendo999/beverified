@@ -1,4 +1,5 @@
 import { listedCount } from "./src/_lib/ranking-full.js";
+import { cheapestRows } from "./src/_lib/budget.js";
 import { rowsToCsv, annexCsv } from "./src/_lib/recap-travel-rule.js";
 import { grade } from "./src/_lib/grade.js";
 import { createHash } from "node:crypto";
@@ -111,6 +112,7 @@ export default function (eleventyConfig) {
     return hash ? `${url}?v=${hash}` : url;
   });
   eleventyConfig.addFilter("iso", isoDate);
+  eleventyConfig.addFilter("cheapestRows", cheapestRows);
   // Recap downloads (CSV, CC BY 4.0): src/_lib/recap-travel-rule.js
   eleventyConfig.addFilter("rowsToCsv", rowsToCsv);
   // Recaps: split the rendered body at each <h2 id> into chapters (each gets its own colour band in recap.njk).

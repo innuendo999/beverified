@@ -4,8 +4,9 @@
 import { buildMatrix } from "./_lib/capabilities.js";
 import { termForCapability } from "./_lib/glossary.js";
 import { calcProvider } from "./_lib/budget.js";
-import { v2Evidence, fullFacts, fullLede } from "./_lib/ranking-evidence.js";
+import { v2Evidence, fullFacts, fullLede, requirementRows } from "./_lib/ranking-evidence.js";
 import { listOf, listedCount, weakPoint, sharedByTop3, priceLine, explainerSections, otherTools } from "./_lib/ranking-full.js";
+import { organization } from "./_lib/schema.js";
 import { rankingSponsor, rankingListSponsor } from "./_lib/placements.js";
 import { amlGrid } from "./_lib/aml-grid.js";
 import { amlBanksFit } from "./_lib/aml-banks-fit.js";
@@ -146,6 +147,7 @@ export default {
     segmentPicks: (d) => (d.c.segments || [])
       .map((x) => ({ segment: x.segment, reason: x.reason, q: x.slug ? d.providers[x.slug] : null }))
       .filter((x) => x.segment && x.q),
+    requirementRows: (d) => (d.c.layout === "full" ? requirementRows(d.c, (d.entries || []).map((e) => e.q).filter(Boolean)) : []),
     related: (d) => (d.c.adjacent || []).map((slug) => {
       const cat = Object.values(d.categories).find((x) => x.slug === slug);
       return cat ? { slug, url: cat.url, name: cat.breadcrumb_label,
@@ -155,16 +157,18 @@ export default {
         count: listedCount(slug, d.categories, d.rankings, d.providers) } : null;
     }).filter(Boolean),
     jsonld: (d) => {
-      const c = d.c, url = d.site.url + c.url;
+      const c = d.c, url = d.site.url + c.url, au = d.authors?.[c.author];
       const list = listOf(c, d.rankings, d.providers);
       const graph = [
-        { "@type": "CollectionPage", "@id": `${url}#webpage`, url, name: c.seo?.h1,
+        { "@type": "CollectionPage", "@id": `${url}#webpage`, url, name: c.seo?.h1, isPartOf: { "@id": `${d.site.url}/#website` },
+          ...(au?.url ? { author: { "@type": "Person", "@id": `${d.site.url}${au.url}#person`, name: au.name, url: `${d.site.url}${au.url}` } } : {}),
+          publisher: organization(d.site), mainEntity: { "@id": `${url}#list` },
           ...(c.updated || c.last_verified ? { dateModified: [c.updated, c.last_verified].filter(Boolean).sort().pop() } : {}) },
         { "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${d.site.url}/` },
           { "@type": "ListItem", position: 2, name: c.breadcrumb_label, item: url },
         ] },
-        { "@type": "ItemList", name: c.seo?.h1, itemListOrder: "https://schema.org/ItemListOrderAscending",
+        { "@type": "ItemList", "@id": `${url}#list`, name: c.seo?.h1, itemListOrder: "https://schema.org/ItemListOrderAscending",
           numberOfItems: list.length,
           itemListElement: list.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.name,
             ...(r.slug && d.providers[r.slug] ? { url: `${d.site.url}/providers/${r.slug}/` } : {}) })) },

@@ -345,7 +345,7 @@ const FULL = {
     lede: "Every provider here sells ID checks and sanctions screening. A dot means we opened a lab letter for its liveness check, its own staff review unclear cases, or it checks companies in official registries. A dash means we have not found it.",
     facts: (q) => {
       const c = q?.capabilities || {}, pad = livenessPad(q) || (padLevel(q) ? `iBeta PAD Level ${padLevel(q)}` : ""), up = (s) => (s ? s[0].toUpperCase() + s.slice(1) : null);
-      return { cols: [mark("Lab test", pad, "Letter opened", "No letter found"), mark("Staff", on(c.manual_review), "Staff review offered", "Not found"), mark("KYB", on(c.kyb_registry), "Registry checks offered", c.kyb_registry?.status === "partial" ? "Partly described" : "Not found")],
+      return { cols: [mark("Lab test", pad, "Letter opened", "No letter found"), mark("Staff review", on(c.manual_review), "Staff review offered", "Not found"), mark("KYB", on(c.kyb_registry), "Registry checks offered", c.kyb_registry?.status === "partial" ? "Partly described" : "Not found")],
         top: [{ label: "After a failed check", value: up([on(c.retry_flow) && "retry in the same session", on(c.fallback_route) && "a second route"].filter(Boolean).join(", ")) || "Not documented" },
           { label: "Liveness lab test", value: pad || "No letter found" }, { label: "Sanctions and PEP screening", value: up(c.sanctions_pep?.note) || "Offered" }] };
     },
@@ -374,6 +374,23 @@ export function fullFacts(c, q, ctx) {
   if (!e) throw new Error(`${c.slug}: layout full needs facts for evidence "${c.evidence}" in src/_lib/ranking-evidence.js`);
   return e.facts(q, ctx);
 }
+// "By requirement" (KYC, owner approved 2026-12-17): who meets one buyer requirement, names only, read from the records.
+// Scheme rows need a register entry or certificate we confirmed; "partial" never counts.
+const held = (re) => (q) => certs(q).some((x) => x.status === "confirmed" && re.test(x.name));
+const NFC_NARROW = ["hyperverge", "yoti"]; // chip reading for one country's card, or only inside the vendor's own app
+const REQUIREMENTS = {
+  kyc: [
+    { label: "UK DVS register entry", test: held(/DIATF|DVSTF|UK DVS/), note: "Entries we confirmed. Check which service and role each one covers." },
+    { label: "EU certificate for remote ID checks (ETSI TS 119 461)", test: held(/119 ?461/) },
+    { label: "US identity proofing approval (NIST IAL2)", test: held(/IAL2/), note: "On the Kantara Initiative list in good standing." },
+    { label: "More than one data region", test: (q) => on(q.capabilities?.data_residency), note: "At some vendors the choice needs an enterprise plan or a contract term." },
+    { label: "NFC chip reading with iOS and Android SDKs", test: (q) => on(q.capabilities?.nfc) && q.integration?.sdk_ios?.status === "yes" && q.integration?.sdk_android?.status === "yes" && !NFC_NARROW.includes(q.slug), note: "Often a paid extra or switched on by request." },
+    { label: "Data check in Brazil with a named source", test: (q) => on(q.capabilities?.db_verification) && (q.capabilities.db_verification.markets || []).some((m) => m.market === "BR" && m.data_source), note: "Mostly the CPF taxpayer registry." },
+  ],
+};
+export const requirementRows = (c, list) => (REQUIREMENTS[c.slug] || [])
+  .map((r) => ({ label: r.label, note: r.note, list: list.filter((q) => q && r.test(q)) })).filter((r) => r.list.length > 1);
+
 export const fullLede = (c) => FULL[c.evidence]?.lede || "";
 
 export function v2Evidence(c, q, fit) {
