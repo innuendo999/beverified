@@ -1,0 +1,358 @@
+{
+ "veriff": {
+  "sources": [
+   {
+    "title": "Service Description",
+    "publisher": "Veriff",
+    "url": "https://www.veriff.com/service-description/ver-vsd-2301",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Veriff's use of external data sources",
+    "publisher": "Veriff",
+    "url": "https://help.veriff.com/s/article/Veriffs-use-of-external-data-sources",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Veriff Status",
+    "publisher": "Veriff",
+    "url": "https://status.veriff.com/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Release Notes",
+    "publisher": "Veriff",
+    "url": "https://devdocs.veriff.com/docs/release-notes",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Age assurance",
+    "publisher": "Veriff",
+    "url": "https://www.veriff.com/use-cases/age-assurance",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Age estimation",
+    "publisher": "Veriff",
+    "url": "https://www.veriff.com/product/age-estimation",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Age Validation",
+    "publisher": "Veriff",
+    "url": "https://www.veriff.com/product/age-validation",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Granular reason codes",
+    "publisher": "Veriff",
+    "url": "https://devdocs.veriff.com/docs/granular-reason-codes",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Unstructured Docs",
+    "publisher": "Veriff",
+    "url": "https://www.veriff.com/product/intelligent-document-processing",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Presence Verification",
+    "publisher": "Veriff",
+    "url": "https://devdocs.veriff.com/docs/presence-verification",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Sub-processors used by Veriff",
+    "publisher": "Veriff",
+    "url": "https://help.veriff.com/s/article/Sub-processors-used-by-Veriff",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Data retention policies",
+    "publisher": "Veriff",
+    "url": "https://help.veriff.com/s/article/What-are-the-data-retention-policies-for-Veriffs-Self-Serve-and-Enterprise-plans-and-are-retention-durations-customizable",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AML Screening (enhanced)",
+    "publisher": "Veriff",
+    "url": "https://devdocs.veriff.com/docs/aml-screening-solution",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AML Screening",
+    "publisher": "Veriff",
+    "url": "https://www.veriff.com/product/aml-screening",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Service Support Information",
+    "publisher": "Veriff",
+    "url": "https://help.veriff.com/s/article/Service-Support-Information",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Watchlist-screening webhook (listed in the docs index and the AML guide)",
+    "publisher": "Veriff",
+    "url": "https://devdocs.veriff.com/docs/watchlist-screening-webhook",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Veriff's use of external data sources",
+    "publisher": "Veriff",
+    "url": "https://help.veriff.com/s/article/Veriffs-use-of-external-data-sources",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "eid": {
+    "status": "partial",
+    "note": "e-ID check in beta: MitID (Denmark), iDIN (Netherlands) and DigiLocker (India), through Trinsic, with the ID document as fallback",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "kyb_tin_match": {
+    "status": "yes",
+    "note": "US EIN and SSN check by name, bought as part of Business Registry Verification through the API",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "kyb_registry_docs": {
+    "status": "no",
+    "note": "Registry Document Request is a legacy feature, closed to new customers",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "kyb_monitoring": {
+    "status": "partial",
+    "note": "Business AML re-screens companies and people against PEP, sanctions and adverse media lists; registry change alerts not described",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "kyb_coverage_list": {
+    "status": "partial",
+    "note": "Data source list names the UK, Estonia and the Netherlands; the 300+ jurisdictions are not listed",
+    "source": "@2",
+    "checked": "2026-12"
+   },
+   "kyb_documents": {
+    "status": "partial",
+    "note": "the business answers an AML questionnaire and uploads documents; reading or checking them is not described",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "data_residency": {
+    "status": "partial",
+    "note": "separate Europe and US environments for Enterprise; the sub-processor list still says data is stored in Ireland, so ask where yours will sit",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "audit_trail": {
+    "status": "yes",
+    "note": "Activity Log in Veriff Station, added May 2026: a dated record of every action in the account; sessions export to PDF",
+    "source": "@4",
+    "checked": "2026-12"
+   },
+   "age_database": {
+    "status": "yes",
+    "note": "first step of Age Assurance checks existing records; countries named include the US, UK and Brazil",
+    "source": "@5",
+    "checked": "2026-12"
+   },
+   "age_step_up": {
+    "status": "yes",
+    "note": "Age Assurance moves from database to selfie estimate to ID document on its own when the estimate is near the threshold",
+    "source": "@5",
+    "checked": "2026-12"
+   },
+   "age_liveness": {
+    "status": "yes",
+    "note": "liveness runs in both the selfie estimate and the ID check; no lab letter for the age flow itself",
+    "source": "@6",
+    "checked": "2026-12"
+   },
+   "age_signal_only": {
+    "status": "yes",
+    "note": "Age Validation returns pass or fail, not the date of birth; Age Estimation returns the estimated age",
+    "source": "@7",
+    "checked": "2026-12"
+   },
+   "age_image_retention": {
+    "status": "partial",
+    "note": "Age Assurance says no biometric templates are stored for the selfie estimate; no deletion time given",
+    "source": "@5",
+    "checked": "2026-12"
+   },
+   "age_on_device": {
+    "status": "no",
+    "note": "checks run on Veriff's servers",
+    "source": "@5",
+    "checked": "2026-12"
+   },
+   "db_first_fallback": {
+    "status": "yes",
+    "note": "described for age checks: database first, then selfie, then document in one journey",
+    "source": "@5",
+    "checked": "2026-12"
+   },
+   "doc_reuse": {
+    "status": "yes",
+    "note": "flags an ID document already approved in the same integration",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "face_search": {
+    "status": "yes",
+    "note": "flags a person already approved in the same integration; reason code for a face already in the collection; face blocklist",
+    "source": "@8",
+    "checked": "2026-12"
+   },
+   "source_of_funds": {
+    "status": "yes",
+    "note": "Unstructured Docs reads payslips and bank statements to confirm source of income",
+    "source": "@9",
+    "checked": "2026-12"
+   },
+   "fraud_consortium": {
+    "status": "yes",
+    "note": "Industry CrossLinks flags known fraudsters across customers in the same industry",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "fraud_scam": {
+    "status": "yes",
+    "note": "Presence Verification with Coercion Detection, launched 5 Nov 2026, flags coached users from session audio and video; adults only",
+    "source": "@10",
+    "checked": "2026-12"
+   },
+   "injection_detection": {
+    "status": "yes",
+    "note": "vendor-stated: injected media, emulators and rooted devices; \"Attempted injection attack\" is a documented decline reason",
+    "source": "@8",
+    "checked": "2026-12"
+   },
+   "subprocessors": {
+    "status": "yes",
+    "note": "public list with purpose and location: cloud, messaging, review staff, AML and database suppliers",
+    "source": "@11",
+    "checked": "2026-12"
+   },
+   "status_page": {
+    "status": "yes",
+    "note": "separate uptime for Europe, US and self-serve over 90 days",
+    "source": "@3",
+    "checked": "2026-12"
+   },
+   "retention_controls": {
+    "status": "yes",
+    "note": "session deletion on request or by API; Enterprise can agree up to 8 years",
+    "source": "@12",
+    "checked": "2026-12"
+   },
+   "list_coverage": {
+    "status": "yes",
+    "note": "names OFAC SDN and Consolidated, EU, UK (OFSI) and UN",
+    "source": "@13",
+    "checked": "2026-12",
+    "lists": [
+     "ofac",
+     "eu",
+     "uk",
+     "un"
+    ]
+   },
+   "list_updates": {
+    "status": "yes",
+    "note": "sanctions every 15 minutes, PEP profiles daily, per Veriff",
+    "source": "@14",
+    "checked": "2026-12",
+    "hours": 1
+   },
+   "pep_tiers": {
+    "status": "yes",
+    "note": "PEP classes 1 to 4 can be selected",
+    "source": "@13",
+    "checked": "2026-12"
+   },
+   "fuzzy_matching": {
+    "status": "yes",
+    "note": "match threshold from 0 to 100 or exact match; set by a Veriff engineer",
+    "source": "@13",
+    "checked": "2026-12"
+   },
+   "whitelisting": {
+    "status": "yes",
+    "note": "a reviewed hit can be whitelisted so monitoring stops sending it",
+    "source": "@13",
+    "checked": "2026-12"
+   },
+   "calibration_docs": {
+    "status": "yes",
+    "note": "match threshold, country filter and list choice explained in public docs",
+    "source": "@13",
+    "checked": "2026-12"
+   },
+   "data_provenance": {
+    "status": "yes",
+    "note": "screening data from ComplyAdvantage; Business AML through MemberCheck",
+    "source": "@11",
+    "checked": "2026-12"
+   },
+   "digital_footprint": {
+    "status": "not_disclosed",
+    "note": "nothing found in Veriff's docs and product pages",
+    "checked": "2026-12"
+   },
+   "financial_risk": {
+    "status": "not_disclosed",
+    "note": "nothing found in Veriff's docs and product pages",
+    "checked": "2026-12"
+   },
+   "kyb_markets": {
+    "status": "partial",
+    "note": "Companies House (UK) and the Estonian register read directly; other countries through Moody's, not listed",
+    "source": "@17",
+    "checked": "2026-12",
+    "markets": [
+     {
+      "market": "GB",
+      "source": "Companies House",
+      "via": "direct"
+     }
+    ]
+   }
+  },
+  "integration": {
+   "support_hours": {
+    "status": "yes",
+    "note": "email support Monday to Friday, 07:00 to 22:00 GMT, requests acknowledged within 1 hour; not on UK public holidays",
+    "source": "@15"
+   },
+   "webhooks": {
+    "status": "yes",
+    "note": "separate webhook for screening results and monitoring changes",
+    "source": "@16"
+   }
+  },
+  "liveness": {
+   "face_search": {
+    "status": "yes",
+    "note": "duplicate user check within an integration and a face blocklist",
+    "source": "@1",
+    "checked": "2026-12"
+   },
+   "retention": {
+    "status": "yes",
+    "note": "self-serve help page: biometric data 6 months, then 6 months in archive; the data retention policy in the record says otherwise, see changes",
+    "source": "@12",
+    "checked": "2026-12"
+   },
+   "consent": {
+    "status": "yes",
+    "note": "consent screen in the SDK; a biometrics legal note can be switched on",
+    "source": "@4",
+    "checked": "2026-12"
+   }
+  }
+ }
+}

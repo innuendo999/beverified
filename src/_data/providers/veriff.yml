@@ -28,8 +28,8 @@ link:
   url: https://www.veriff.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
 verdict: 'Veriff is an identity verification provider for teams that want automated decisions backed by human review, with iBeta Level 2 liveness and a UK DIATF-certified service. Self-serve plans start at $0.80 per verification with a $49 monthly minimum. In November 2025 ID images of 8,583 Total Wireless customers were taken from Veriff''s systems; Veriff says a phished login of a customer employee was used.'
 what_is:
 - 'Veriff checks a person from a photo of a government ID and a selfie. On the Essential plan the decision is fully automated; Plus adds review by Veriff''s verification specialists, and Premium uses hybrid review with the most settings. Teams work in Veriff Station, a web dashboard where each session shows the decision, the reason for a decline and the data read from the document. In our trial account in November 2026 you could choose which documents to accept country by country, block faces you suspect of fraud with FaceBlock, and the prices matched the published ones.'
@@ -43,6 +43,9 @@ features:
 - Business Verification (KYB) with registry data from 300+ jurisdictions, showing directors, shareholders and beneficial owners where the source provides them.
 - Fraud tools that cross-link risky identities, documents and devices, building on its 2019 BrowserID acquisition.
 - Hosted verification page, SDKs and webhooks.
+- Presence Verification, launched in November 2026, checks that a real person is there; a higher tier looks for signs of coaching in the audio and video.
+- Unstructured Docs reads bank statements and payslips and checks them for tampering.
+- Age Assurance starts with a database check, then a selfie estimate, then an ID document when needed.
 pricing:
   summary: 'Veriff publishes self-serve plans that combine a minimum monthly commitment with a per-verification fee: Essential ($49 minimum, $0.80 per verification), Plus ($99, $1.39) and Premium ($209, $1.89). Enterprise pricing for 5,000+ verifications a month is quoted on request. PEP and sanctions screening costs $0.64 extra per verification, and a 15-day free trial includes 50 live verifications per plan plus unlimited sandbox tests.'
   plans:
@@ -342,14 +345,15 @@ capabilities:
     source: 54
     checked: '2026-12-16'
   kyb_monitoring:
-    status: 'not_disclosed'
-    note: no registry change alerts described, only advice to re-check on a schedule
-    checked: '2026-12-16'
+    status: 'partial'
+    note: Business AML re-screens companies and people against PEP, sanctions and adverse media lists; registry change alerts not described
+    source: 56
+    checked: '2026-12'
   kyb_documents:
     status: 'partial'
-    note: the business uploads documents; reading them is not described
-    source: 53
-    checked: '2026-12-16'
+    note: the business answers an AML questionnaire and uploads documents; reading or checking them is not described
+    source: 56
+    checked: '2026-12'
   kyb_pricing:
     status: 'no'
     note: quoted on request
@@ -361,15 +365,17 @@ capabilities:
     source: 6
   injection_detection:
     status: 'yes'
-    note: vendor-stated, injected video streams and emulators
-    source: 10
-    checked: '2026-11'
+    note: 'vendor-stated: injected media, emulators and rooted devices; "Attempted injection attack" is a documented decline reason'
+    source: 61
+    checked: '2026-12'
   reusable_id:
     status: not_disclosed
     note: no reusable ID product found
   data_residency:
-    status: not_disclosed
-    note: security page names AWS backups, no region choice
+    status: 'partial'
+    note: separate Europe and US environments for Enterprise; the sub-processor list still says data is stored in Ireland, so ask where yours will sit
+    source: 58
+    checked: '2026-12'
   doc_forensics:
     status: 'yes'
     note: 'document tampering checks such as data dependencies and font detection'
@@ -408,18 +414,19 @@ capabilities:
     note: "not found in public docs"
     checked: '2026-11'
   eid:
-    status: 'not_disclosed'
-    note: no eID verification product found
-    checked: '2026-11-30'
+    status: 'partial'
+    note: 'e-ID check in beta: MitID (Denmark), iDIN (Netherlands) and DigiLocker (India), through Trinsic, with the ID document as fallback'
+    source: 56
+    checked: '2026-12'
   qes:
     status: 'not_disclosed'
     note: no QES found
     checked: '2026-11-30'
   subprocessors:
     status: 'yes'
-    note: public help article listing sub-processors (Veriff group entities)
+    note: 'public list with purpose and location: cloud, messaging, review staff, AML and database suppliers'
     source: 42
-    checked: '2026-11-30'
+    checked: '2026-12'
   biometric_engine:
     status: 'yes'
     note: 'own engine: iBeta liveness letter in Veriff''s name'
@@ -427,18 +434,19 @@ capabilities:
     checked: '2026-11-30'
   status_page:
     status: 'yes'
-    note: public status page
-    source: 43
-    checked: '2026-11-30'
+    note: separate uptime for Europe, US and self-serve over 90 days
+    source: 58
+    checked: '2026-12'
   risk_scoring:
     status: 'partial'
     note: RiskScore rates fraud risk per verification session; no customer AML risk rating
     source: 44
     checked: '2026-11-30'
   audit_trail:
-    status: 'not_disclosed'
-    note: no exportable per-customer audit trail described
-    checked: '2026-11-30'
+    status: 'yes'
+    note: 'Activity Log in Veriff Station, added May 2026: a dated record of every action in the account; sessions export to PDF'
+    source: 59
+    checked: '2026-12'
   liveness_mode:
     status: passive
     note: 'Presence Verification: passive selfie, no head turns or blinking'
@@ -450,40 +458,40 @@ capabilities:
     source: 47
     checked: '2026-12'
   age_database:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 27
-    checked: '2026-12-10'
+    status: 'yes'
+    note: first step of Age Assurance checks existing records; countries named include the US, UK and Brazil
+    source: 60
+    checked: '2026-12'
   age_step_up:
-    status: 'partial'
-    note: age validation can be the step-up layer in a risk flow; no automatic trigger from estimation stated
-    source: 27
-    checked: '2026-12-10'
+    status: 'yes'
+    note: Age Assurance moves from database to selfie estimate to ID document on its own when the estimate is near the threshold
+    source: 60
+    checked: '2026-12'
   age_liveness:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 27
-    checked: '2026-12-10'
+    status: 'yes'
+    note: liveness runs in both the selfie estimate and the ID check; no lab letter for the age flow itself
+    source: 17
+    checked: '2026-12'
   age_challenge_age:
     status: 'yes'
     note: any minimum age threshold, set by product, market or region
     source: 27
     checked: '2026-12-10'
   age_signal_only:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
+    status: 'yes'
+    note: Age Validation returns pass or fail, not the date of birth; Age Estimation returns the estimated age
     source: 27
-    checked: '2026-12-10'
+    checked: '2026-12'
   age_image_retention:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 27
-    checked: '2026-12-10'
+    status: 'partial'
+    note: Age Assurance says no biometric templates are stored for the selfie estimate; no deletion time given
+    source: 60
+    checked: '2026-12'
   age_on_device:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
-    source: 27
-    checked: '2026-12-10'
+    status: 'no'
+    note: checks run on Veriff's servers
+    source: 60
+    checked: '2026-12'
   age_appeal:
     status: 'not_disclosed'
     note: not stated on the vendor's age pages
@@ -512,10 +520,10 @@ capabilities:
     checked: '2026-12-10'
     markets: [{market: GB, data_source: 'credit bureau, consumer and financial services data'}, {market: US, data_source: 'credit bureau, consumer, financial services and phone data'}, {market: DE, data_source: 'credit bureau, consumer, phone and utility data'}, {market: NL, data_source: 'consumer, residential and utility data'}, {market: CA, data_source: credit bureau (FINTRAC) and residential data}, {market: BR, data_source: national ID and tax registration (CPF) data}]
   face_search:
-    status: 'partial'
-    note: face blocklist built from extracted face embeddings; no search across all verified players described
-    source: 50
-    checked: '2026-12-11'
+    status: 'yes'
+    note: flags a person already approved in the same integration; reason code for a face already in the collection; face blocklist
+    source: 61
+    checked: '2026-12'
   device_intelligence:
     status: 'yes'
     note: device and network fingerprinting
@@ -527,52 +535,59 @@ capabilities:
     source: 50
     checked: '2026-12-11'
   doc_reuse:
-    status: 'no'
-    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: flags an ID document already approved in the same integration
+    source: 56
+    checked: '2026-12'
   digital_footprint:
-    status: 'no'
-    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'not_disclosed'
+    note: nothing found in Veriff's docs and product pages
+    checked: '2026-12'
   source_of_funds:
-    status: 'no'
-    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: Unstructured Docs reads payslips and bank statements to confirm source of income
+    source: 62
+    checked: '2026-12'
   financial_risk:
-    status: 'no'
-    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'not_disclosed'
+    note: nothing found in Veriff's docs and product pages
+    checked: '2026-12'
   self_exclusion:
     status: 'partial'
     note: ProBet check in Brazil covers people restricted from betting (minors, athletes, PEPs); not a self-exclusion register
     source: 51
     checked: '2026-12-11'
   db_first_fallback:
-    status: 'no'
-    note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: 'described for age checks: database first, then selfie, then document in one journey'
+    source: 60
+    checked: '2026-12'
   retention_controls:
     status: 'yes'
-    note: session deletion through the API
-    source: 52
-    checked: '2026-12-11'
+    note: session deletion on request or by API; Enterprise can agree up to 8 years
+    source: 64
+    checked: '2026-12'
   kyb_markets:
-    status: 'not_disclosed'
-    note: data from over 300 jurisdictions stated; no market named; sales contact only
-    source: 11
-    checked: '2026-12-11'
+    status: 'partial'
+    note: Companies House (UK) and the Estonian register read directly; other countries through Moody's, not listed
+    source: 68
+    checked: '2026-12'
+    markets: [{market: GB, source: Companies House, via: direct}]
   kyb_tin_match:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'yes'
+    note: US EIN and SSN check by name, bought as part of Business Registry Verification through the API
+    source: 56
+    checked: '2026-12'
   kyb_registry_docs:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'no'
+    note: Registry Document Request is a legacy feature, closed to new customers
+    source: 56
+    checked: '2026-12'
   kyb_coverage_list:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'partial'
+    note: Data source list names the UK, Estonia and the Netherlands; the 300+ jurisdictions are not listed
+    source: 57
+    checked: '2026-12'
   kyb_ubo_layers:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
@@ -616,9 +631,50 @@ capabilities:
   list_coverage:
     status: 'yes'
     lists: [ofac, eu, uk, un]
-    note: names OFAC, UN, HMT, EU and DFAT
+    note: names OFAC SDN and Consolidated, EU, UK (OFSI) and UN
+    source: 65
+    checked: '2026-12'
+  fraud_consortium:
+    status: 'yes'
+    note: Industry CrossLinks flags known fraudsters across customers in the same industry
+    source: 56
+    checked: '2026-12'
+  fraud_scam:
+    status: 'yes'
+    note: Presence Verification with Coercion Detection, launched 5 Nov 2026, flags coached users from session audio and video; adults only
+    source: 63
+    checked: '2026-12'
+  list_updates:
+    status: 'yes'
+    hours: 1
+    note: sanctions every 15 minutes, PEP profiles daily, per Veriff
     source: 30
-    checked: '2026-12-16'
+    checked: '2026-12'
+  pep_tiers:
+    status: 'yes'
+    note: PEP classes 1 to 4 can be selected
+    source: 65
+    checked: '2026-12'
+  fuzzy_matching:
+    status: 'yes'
+    note: match threshold from 0 to 100 or exact match; set by a Veriff engineer
+    source: 65
+    checked: '2026-12'
+  whitelisting:
+    status: 'yes'
+    note: a reviewed hit can be whitelisted so monitoring stops sending it
+    source: 65
+    checked: '2026-12'
+  calibration_docs:
+    status: 'yes'
+    note: match threshold, country filter and list choice explained in public docs
+    source: 65
+    checked: '2026-12'
+  data_provenance:
+    status: 'yes'
+    note: screening data from ComplyAdvantage; Business AML through MemberCheck
+    source: 42
+    checked: '2026-12'
 integration:
   checked: '2026-12'
   docs_public:
@@ -646,13 +702,18 @@ integration:
     note: Veriff Zapier no-code integration
     source: 33
   support_hours:
-    status: not_disclosed
-    note: help centre did not render, no hours found
+    status: 'yes'
+    note: email support Monday to Friday, 07:00 to 22:00 GMT, requests acknowledged within 1 hour; not on UK public holidays
+    source: 66
   pam_connectors:
     status: 'no'
     note: no PAM platform with a published connector found
     checked: '2026-12-11'
     names: []
+  webhooks:
+    status: 'yes'
+    note: separate webhook for screening results and monitoring changes
+    source: 67
 coverage:
   checked: '2026-11'
   countries:
@@ -862,7 +923,7 @@ sources:
   accessed: '2026-10'
 - title: Face Verification FIDO certified products (also lists DocAuth entries)
   publisher: FIDO Alliance
-  url: https://fidoalliance.org/certification/identity-verification/face-verification/fido-certified-products/
+  url: https://fidoalliance.org/certification/identity-verification/face-verification/fido-certified-identity-verification-products/
   accessed: '2026-10'
 - title: Veriff FIDO Alliance certification (press release, 22 April 2026)
   publisher: Veriff
@@ -942,7 +1003,7 @@ sources:
   accessed: '2026-11-27'
 - title: Sub-processors used by Veriff
   publisher: Veriff
-  url: https://help.veriff.com/en/articles/6896122-sub-processors-used-by-veriff
+  url: https://help.veriff.com/s/article/Sub-processors-used-by-Veriff
   accessed: '2026-11'
 - title: Veriff status
   publisher: Veriff
@@ -950,7 +1011,7 @@ sources:
   accessed: '2026-11'
 - title: What is RiskScore?
   publisher: Veriff
-  url: https://help.veriff.com/en/articles/8958172-riskscore
+  url: https://www.veriff.com/product/fraud-intelligence
   accessed: '2026-11'
 - title: Data retention in Veriff's service
   publisher: Veriff
@@ -996,6 +1057,58 @@ sources:
   publisher: "KJM (Kommission für Jugendmedienschutz)"
   url: https://www.kjm-online.de/themen/technischer-jugendmedienschutz/
   accessed: '2026-12'
+- title: Service Description
+  publisher: Veriff
+  url: https://www.veriff.com/service-description/ver-vsd-2301
+  accessed: '2026-12'
+- title: Veriff's use of external data sources
+  publisher: Veriff
+  url: https://help.veriff.com/s/article/Veriffs-use-of-external-data-sources
+  accessed: '2026-12'
+- title: Veriff Status
+  publisher: Veriff
+  url: https://status.veriff.com/
+  accessed: '2026-12'
+- title: Release Notes
+  publisher: Veriff
+  url: https://devdocs.veriff.com/docs/release-notes
+  accessed: '2026-12'
+- title: Age assurance
+  publisher: Veriff
+  url: https://www.veriff.com/use-cases/age-assurance
+  accessed: '2026-12'
+- title: Granular reason codes
+  publisher: Veriff
+  url: https://devdocs.veriff.com/docs/granular-reason-codes
+  accessed: '2026-12'
+- title: Unstructured Docs
+  publisher: Veriff
+  url: https://www.veriff.com/product/intelligent-document-processing
+  accessed: '2026-12'
+- title: Presence Verification
+  publisher: Veriff
+  url: https://devdocs.veriff.com/docs/presence-verification
+  accessed: '2026-12'
+- title: Data retention policies
+  publisher: Veriff
+  url: https://help.veriff.com/s/article/What-are-the-data-retention-policies-for-Veriffs-Self-Serve-and-Enterprise-plans-and-are-retention-durations-customizable
+  accessed: '2026-12'
+- title: AML Screening (enhanced)
+  publisher: Veriff
+  url: https://devdocs.veriff.com/docs/aml-screening-solution
+  accessed: '2026-12'
+- title: Service Support Information
+  publisher: Veriff
+  url: https://help.veriff.com/s/article/Service-Support-Information
+  accessed: '2026-12'
+- title: Watchlist-screening webhook (listed in the docs index and the AML guide)
+  publisher: Veriff
+  url: https://devdocs.veriff.com/docs/watchlist-screening-webhook
+  accessed: '2026-12'
+- title: Veriff's use of external data sources
+  publisher: Veriff
+  url: https://help.veriff.com/s/article/Veriffs-use-of-external-data-sources
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -1006,6 +1119,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Deep pass 2026-12-17: developer docs, service description, help centre and release notes read. Retention periods disagree: the pricing page gives 6 months on Plus and Premium, the help centre 3 months for self-serve plans. Review support is partly done by EXLService, which processes data in India. From 1 Feb 2027 the SDKs need iOS 17 or Android 9. Capterra showed a bot check and was not read."
 - "KJM list read in full in the browser on 16 Dec 2026 (17 pages)."
 - "Re-check 2026-12-16: prices, 230+ countries, 12,500+ documents, 50 languages and 300+ KYB jurisdictions unchanged. The security page now says the ISO/IEC 27001 certification extends to ISO/IEC 27017 and 27018 controls, still without a certification body or dates. The site says nothing about the November 2025 Total Wireless incident on the pages read."
 - "KYB on 2026-12-16: the KYB sign-up page still describes a Limited Access Program."
@@ -1131,8 +1245,18 @@ liveness:
     step: 2.5
   retention:
     status: 'yes'
-    note: 90 days by default; biometric embeddings up to 3 years
-    source: 45
+    note: 'self-serve help page: biometric data 6 months, then 6 months in archive; the data retention policy in the record says otherwise, see changes'
+    source: 64
+    checked: '2026-12'
+  face_search:
+    status: 'yes'
+    note: duplicate user check within an integration and a face blocklist
+    source: 56
+    checked: '2026-12'
+  consent:
+    status: 'yes'
+    note: consent screen in the SDK; a biometrics legal note can be switched on
+    source: 59
     checked: '2026-12'
 category_scores:
 # eKYC score: generated by scripts/rescore-ekyc.mjs, do not edit
