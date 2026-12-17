@@ -24,8 +24,8 @@ link:
   url: https://ondato.com
   type: none
 last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
-verdict: 'Ondato is an identity verification provider for EU and UK businesses that want ID checks, KYB, AML screening and age checks from one vendor with prices on the page. Identity verification costs €0.50 to €1.40, but the range does not say which volume gets which price. Its liveness comes from an unnamed third party, and in July 2024 a client''s data leaked from a database Ondato ran as processor.'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
+verdict: 'Ondato is an identity verification provider for EU and UK businesses that want ID checks, KYB, AML screening and age checks from one vendor with prices on the page. Identity verification costs €0.50 to €1.40, but the range does not say which volume gets which price. Its liveness technology comes from FaceTec, and in July 2024 a client''s data leaked from a database Ondato ran as processor.'
 what_is:
 - Ondato is a KYC and AML software company founded in 2018 by Liudas Kanapienis (CEO) and Andrej Vistorskij (Chief Product Officer). Its headquarters are in London and its R&D centre is in Vilnius, Lithuania. Ondato says it has 100+ employees and has onboarded more than 40 million users.
 - Ondato sells identity verification with document checks, liveness, NFC and video identification, plus KYB, AML screening and monitoring, age verification and e-signatures, run from its Ondato OS platform. In 2025 it launched AML Ranger, a free AI screening assistant that we review separately.
@@ -171,7 +171,7 @@ facts:
   source: 3
   evidence: vendor
 - label: Liveness
-  value: Third-party technology; the iBeta Level 1 and 2 claim on Ondato's security page is not in Ondato's name on iBeta's list
+  value: FaceTec technology; the iBeta Level 1 and 2 claim on Ondato's security page is not in Ondato's name on iBeta's list
   source: 8
   evidence: vendor
 - label: Certifications
@@ -183,7 +183,7 @@ pros:
 - 10,000+ document types from 192 countries, with NFC and video identification
 - KYC, KYB, AML screening and monitoring, and age verification on one platform
 cons:
-- No liveness lab letter in Ondato's own name; its liveness comes from an unnamed third party
+- No liveness lab letter in Ondato's own name; its liveness comes from FaceTec
 - The price range does not say which volume gets which price, and plan fees or minimums are not published
 - Its ISO/IEC 27001 certificate is named without a certifier or number, so we could not confirm it
 alternatives:
@@ -218,7 +218,7 @@ faq:
 - q: How much does Ondato cost?
   a: Ondato publishes a per-verification price of €1.40 to €0.50, depending on volume, and charges only for completed verifications. It does not say which volume gets which price. Add-ons are priced separately, for example AML screening at €0.45 to €0.04 per check and video identification at €0.90 to €0.15 per minute.
 - q: Is Ondato's liveness independently tested?
-  a: Not in Ondato's own name. Ondato's security page says its facial technology comes from a third party and shows iBeta Level 1 and 2 certifications, but iBeta's public list has no entry for Ondato. Ondato does not name the supplier.
+  a: Not in Ondato's own name. Ondato's security page says its facial technology comes from a third party and shows iBeta Level 1 and 2 certifications, but iBeta's public list has no entry for Ondato. Its public sub-processor list names FaceTec as the biometric technology provider.
 - q: How many countries and documents does Ondato support?
   a: Ondato says it accepts 10,000+ document types from 192 countries.
 - q: Does Ondato offer AML screening and KYB?
@@ -236,7 +236,7 @@ capabilities:
     source: 3
   liveness:
     status: 'yes'
-    note: active liveness, third-party technology
+    note: active liveness, FaceTec technology
     source: 3
   injection_detection:
     status: 'yes'
@@ -306,13 +306,15 @@ capabilities:
     source: 17
     checked: '2026-11-30'
   subprocessors:
-    status: 'not_disclosed'
-    note: no public sub-processor list on Ondato's own site found
-    checked: '2026-11-30'
+    status: 'yes'
+    note: public list by service, with each supplier's country and where data is stored
+    source: 29
+    checked: '2026-12-17'
   biometric_engine:
-    status: 'no'
-    note: liveness from a third-party supplier that Ondato does not name
-    checked: '2026-11-30'
+    status: 'yes'
+    note: 'named supplier: FaceTec, deployed on Ondato''s infrastructure'
+    source: 29
+    checked: '2026-12-17'
   status_page:
     status: 'not_disclosed'
     note: no public status page found
@@ -549,7 +551,7 @@ certifications:
   level:
   - 1
   - 2
-  what: Liveness of an unnamed third-party supplier; no iBeta entry for Ondato
+  what: Letters for the third-party liveness technology Ondato uses; no iBeta entry for Ondato
   status: vendor_stated
   source: 8
 - name: NIST FATE age estimation (NISTIR 8525)
@@ -704,6 +706,10 @@ sources:
   publisher: Ondato
   url: https://ondato.com/transaction-monitoring-solutions/
   accessed: '2026-12'
+- title: List of sub-processors per service
+  publisher: Ondato
+  url: https://ondato.atlassian.net/wiki/spaces/PUB/pages/4310204431/List+of+Sub-Processors+Per+Service
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -715,7 +721,8 @@ verification_notes:
 - "KJM list read in full in the browser on 16 Dec 2026 (17 pages)."
 - 'link.type set to none: no commercial relationship with Ondato is recorded.'
 - 'iBeta: the full list on iBeta''s page has no Ondato entry (checked 25 Nov 2026). Ondato''s security page shows "iBeta ISO 30107-3 Level-1 and Level-2 certifications" for third-party facial technology it does not name; per the IDV 1.0 rule a letter held by a supplier stays vendor-stated, so liveness has no lab letter.'
-- 'Ondato''s supplier wording ("NIST Level 1 & 2 PAD testing", "$100,000 Spoof Bounty Program") resembles FaceTec''s, but Ondato does not name it, so no supplier is stated.'
+- 'Ondato''s supplier wording ("NIST Level 1 & 2 PAD testing", "$100,000 Spoof Bounty Program") resembles FaceTec''s, but the page does not name it. Settled on 17 Dec 2026 (next note).'
+- '17 Dec 2026, read in the browser: Ondato''s public page "List of Sub-Processors Per Service" (version of 15 Dec 2026, source 29) names FaceTec, Inc. as biometric technology provider, deployed on Ondato''s infrastructure, for all six services. The record said until then that the supplier was unnamed and that no public list existed. The letters still belong to the supplier, so liveness has no lab letter in Ondato''s name. Scores not recalculated; last_verified unchanged.'
 - 'NIST FATE age estimation: owner checked the NIST results table on 25 Nov 2026 (table updated 6 Nov 2026): ondato-001, submitted 7 Mar 2025, is listed. Confirmed; adds 0.5 to fraud defence under v3.1.'
 - 'eIDAS: certification of the identity proofing service announced April 2025 (The Paypers); no conformity assessment body, standard version or certificate number found. vendor_stated.'
 - 'Pricing: the per-verification range is official, but the page does not map volumes to prices, so the Budget KYC cost at 100 and 1,000 checks cannot be computed. Older plan pages with monthly license fees (€259 and €569) appear only in third-party listings and are not used. The plans page at ondato.com/?p=2321 is tagged noindex.'
