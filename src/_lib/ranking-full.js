@@ -30,7 +30,17 @@ export function restOfRanking(c, rankings, providers) {
 
 export function listOf(c, rankings, providers) {
   const top = rankings[c?.slug]?.providers || [];
-  return c?.layout === "full" ? [...top, ...restOfRanking(c, rankings, providers)] : top;
+  if (c?.layout !== "full") return top;
+  // A full list on the overall score (KYC, 2026-12-17): rankings.yml names every provider, and an entry without its own
+  // tagline or cons takes them from the review. The order must follow the score, or the build stops.
+  if (c.score_source !== "category") {
+    const all = [...top], known = all.filter((r) => r && providers[r.slug]); // Eleventy first runs this on placeholder values
+    known.forEach((r, i) => {
+      if (i && providers[r.slug].score > providers[known[i - 1].slug].score) throw new Error(`${c.slug}: ${r.slug} scores higher than ${known[i - 1].slug} above it; fix the order in rankings.yml`);
+    });
+    return all.map((r) => { const q = r && providers[r.slug]; return q ? { ...r, tagline: r.tagline || q.tagline, cons: r.cons || q.cons || [] } : r; });
+  }
+  return [...top, ...restOfRanking(c, rankings, providers)];
 }
 
 // How many providers a ranking page lists (hubs, related categories, llms.txt, quick answer check).
