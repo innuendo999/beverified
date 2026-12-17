@@ -225,11 +225,26 @@ codevasp:
   chains_listed: {value: yes, pts: 0.5, note: 'seven networks listed for wallet proofs', url: 'https://docs.codevasp.com/en/docs/unhosted-wallet/api-reference/01-Unhosted-Wallet-Introduction', checked: '2026-12-16'}
 
 ledgerbrain:
-  pricing_level: {value: 3, note: 'Basic to Compliance plans priced; Travel Rule on the Enterprise plan only, custom price'}
-  checked: '2026-12-01'
-  eligibility_note: 'no Travel Rule protocol or network named; the Travel Rule page needs a sign-in. Owner to decide whether it passes eligibility'
-  eligible: {value: false, note: 'API docs describe TRISA and TRP transfers through Envoy (read 16 Dec 2026), no operator confirms them; owner to decide on eligibility', checked: '2026-12-16'}
-  discovery: {value: yes, pts: 1, note: 'counterparty directory (record)'}
-  vasp_dd: {value: yes, pts: 1, note: 'institution screening and Know Your Entity due diligence (record)'}
-  audit_export: {value: yes, pts: 1, note: 'audit history and PDF audit record (record)'}
+  pricing_level: {value: 2, note: 'screening plans priced; Travel Rule only on the Enterprise plan, custom price', url: 'https://ledgerbrain.io/pricing', checked: '2026-12-16'}
+  checked: '2026-12-16'
+  eligible: {value: yes, note: 'public API docs describe sending and receiving IVMS 101 transfers; on the Enterprise plan (owner, 2026-12-16: eligible)', url: 'https://ledgerbrain.io/docs', checked: '2026-12-16'}
+  discovery: {value: yes, pts: 1, note: 'directory of enrolled VASPs and reverse lookup of a VASP by deposit address', url: 'https://ledgerbrain.io/docs'}
+  vasp_dd: {value: yes, pts: 1, note: 'licence number and status from FSCA, MiCA and ASIC registers; sanctions and PEP check before sending', url: 'https://ledgerbrain.io/docs'}
+  network_dd: {value: [TRISA], pts: 1, url: 'https://trisacrypto.github.io/joining-trisa/index.html'}
+  sunrise: {value: no, note: 'a transfer to a VASP that is not enrolled is parked until it accepts an email invitation; no handling of countries without the rule described', url: 'https://ledgerbrain.io/docs'}
+  directory_freshness: {value: no}
+  shw_methods: {value: no, note: 'no wallet proof in the API docs', url: 'https://ledgerbrain.io/docs'}
+  shw_detection: {value: no, note: 'no wallet type field on a transfer', url: 'https://ledgerbrain.io/docs'}
+  country_rules: {value: no, note: 'inbound policy covers risk level, entity match and response time only', url: 'https://ledgerbrain.io/docs'}
+  missing_data_detect: {value: yes, pts: 1, note: 'reason code MISSING_REQUIRED_FIELDS on a decision', url: 'https://ledgerbrain.io/docs'}
+  missing_data_actions: {value: no, note: 'no rule for missing data in the inbound policy', url: 'https://ledgerbrain.io/docs'}
+  audit_export: {value: yes, pts: 1, note: 'audit record per transfer through the API, plus a PDF audit record', url: 'https://ledgerbrain.io/docs'}
+  e2e_or_no_transit: {value: no, note: 'encrypted on the client side, but a key copy is sealed to the gateway so the policy engine can read the payload', url: 'https://ledgerbrain.io/docs'}
+  data_location_choice: {value: no, note: 'managed nodes only in Africa and Western Europe, no choice', url: 'https://ledgerbrain.io/docs'}
+  retention_controls: {value: documented, pts: 0.5, note: 'Travel Rule records kept as the customer instructs', url: 'https://ledgerbrain.io/privacy'}
+  dpa_public: {value: yes, pts: 0.5, note: 'public Data Processing Addendum covers Travel Rule messages', url: 'https://ledgerbrain.io/dpa'}
+  api_docs_public: {value: yes, pts: 1, url: 'https://ledgerbrain.io/docs'}
+  sandbox: {value: no}
   chains_listed: {value: yes, pts: 0.5, note: '14 blockchains (record)'}
+  critical_response_hours: {value: no}
+  security_page: {value: yes, pts: 1, note: 'trust centre lists encryption and access controls', url: 'https://sixpence.trustcenter.eu.scytale.ai/'}

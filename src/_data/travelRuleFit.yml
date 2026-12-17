@@ -17,6 +17,7 @@ networks:
   - { key: notabene, label: Notabene network, aliases: [Notabene] }
   - { key: cryptoswift, label: CryptoSwift STRIP, aliases: [CryptoSwift, STRIP] }
   - { key: ospree, label: Ospree network, aliases: [Ospree] }
+  - { key: ledgerbrain, label: LedgerBrain directory, aliases: [LedgerBrain] }
   - { key: trpnet, label: travel-rule.com network, aliases: [] }
   - { key: email, label: Email for VASPs with no tool, aliases: [Email] }
 
@@ -28,6 +29,7 @@ own_network:
   trp: trpnet
   ospree: ospree
   codevasp: code
+  ledgerbrain: ledgerbrain
 
 # Extra rows read from a record's own network note
 also:
@@ -36,6 +38,7 @@ also:
 
 # "Other networks: not_found" covers every network except these
 other_networks_skip:
+  ledgerbrain: [trisa, trp]
   trp: [trp, trpnet, email]   # the open TRP protocol has its own row since the 2026-12-16 re-check
   blockpass: [trisa, trp, email, cryptoswift]   # CryptoSwift partnership announced Jun 2025, current status not stated
   width: [trp, sygna, notabene]   # named by WIDTH; covered by their own rows
