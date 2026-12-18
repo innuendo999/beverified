@@ -1,4 +1,4 @@
-# AML watch 2026-12-17
+# AML watch 2026-12-18
 
 149 of 166 pages read for 18 providers in the AML ranking.
 
@@ -74,9 +74,8 @@ A term is not a point. Read the passage on the page; change the record only if i
 
 ## Changes since the last run
 
-Lists, terms or stated update times added (+) or removed (-) on a page since the previous read.
+None (or first run).
 
-- MemberCheck (membercheck-58c1e6): terms +four_eyes +ongoing_trigger. https://membercheck.com/transaction-monitoring/
 
 ## Pages we could not read
 
