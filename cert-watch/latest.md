@@ -1,4 +1,4 @@
-# Certification watch, 2026-12-17
+# Certification watch, 2026-12-18
 
 ## Sources
 
@@ -13,11 +13,9 @@
 
 None.
 
-## Rows removed from a register (3)
+## Rows removed from a register (0)
 
-- veriff: fido Veriff, Full Auto Identity Verification Product (SDK integration & API integration)
-- iproov: fido iProov Ltd., iProov Dynamic Liveness
-- veriff: fido Veriff, Full Auto Identity Verification product (SDK & API Integration)
+None.
 
 ## Rows changed on a register (0)
 
