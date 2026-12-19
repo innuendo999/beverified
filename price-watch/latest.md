@@ -1,4 +1,4 @@
-# Price watch 2026-12-18
+# Price watch 2026-12-19
 
 40 of 45 pricing pages read.
 
@@ -36,8 +36,8 @@ Each line is a price in our record that the vendor page no longer shows. Open th
 
 Figures added to or removed from a page since the previous read. Often a new plan or a price change; sometimes a banner or currency switch.
 
-- KYC360: added £128; removed none. https://kyc360.com/ad-hoc-screening
-- SEON: added $35.5; removed none. https://aws.amazon.com/marketplace/pp/prodview-xm42odxa23rsk
+- GBG: added £500000; removed none. https://www.loqate.com/en-gb/pricing/
+- Socure: added $46, $4, $72, $68, $76; removed $70, $66, $74. https://www.socure.com/pricing
 
 ## Pages we could not read
 
