@@ -1,4 +1,4 @@
-# AML watch 2026-12-18
+# AML watch 2026-12-19
 
 149 of 166 pages read for 18 providers in the AML ranking.
 
@@ -74,8 +74,9 @@ A term is not a point. Read the passage on the page; change the record only if i
 
 ## Changes since the last run
 
-None (or first run).
+Lists, terms or stated update times added (+) or removed (-) on a page since the previous read.
 
+- Sardine (sardine-763dc0): terms -transliteration. https://docs.sardine.ai/guides/public/getting-started/getting-started
 
 ## Pages we could not read
 
