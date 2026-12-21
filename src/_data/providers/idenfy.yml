@@ -35,7 +35,7 @@ features:
 - "NFC-based document verification."
 - "Approved-only billing add-on: rejected verifications are not charged."
 pricing:
-  summary: iDenfy publishes two self-serve plans. Basic costs $1.35 per verification with a $135 monthly minimum, and Premium costs $1.30 per verification with a $325 monthly minimum. Paying only for approved verifications is an add-on at $0.50 per check, and sanctions and PEP screening adds $0.50 on Basic or $0.45 on Premium. Enterprise pricing is custom and volume-based; iDenfy says the price drops to $0.55 per verification. A 14-day free trial includes 10 free checks.
+  summary: iDenfy publishes two self-serve plans. Basic costs $1.35 per verification with a $135 monthly minimum, and Premium costs $1.30 per verification with a $325 monthly minimum. Paying only for approved verifications is an add-on at $0.50 per check, and sanctions and PEP screening adds $0.50 on Basic or $0.45 on Premium. Enterprise pricing is custom and volume-based; iDenfy says the price can fall to $0.50 per verification. A 14-day free trial includes 10 free checks.
   plans:
   - tier: Basic
     price: $1.35 / verification
@@ -48,7 +48,7 @@ pricing:
   - tier: Enterprise
     price: Custom
     note: Volume-based pricing
-    extra: Drops to $0.55 per verification at volume, per iDenfy
+    extra: Can fall to $0.50 per verification at volume, per iDenfy
   legacy_verified_note: null
   verified: '2026-12'
   model:
@@ -102,10 +102,10 @@ pricing:
     source: 21
     verified: '2026-12'
   - label: Enterprise, lowest stated rate at volume
-    value: $0.55 per verification
+    value: $0.50 per verification
     kind: official
-    source: 8
-    verified: '2026-11'
+    source: 21
+    verified: '2026-12'
   - label: 24/7 manual review add-on
     value: +$0.55 (Basic) / +$0.45 (Premium) per verification
     kind: official
@@ -193,7 +193,7 @@ user_reviews:
   by_profile: []
 faq:
 - q: How does iDenfy's pricing work?
-  a: iDenfy's Basic plan costs $1.35 per verification with a $135 monthly minimum, and Premium costs $1.30 per verification with a $325 monthly minimum. Its plans page lists approved-only billing at $0.50 more per check, so rejected verifications are not charged. Enterprise pricing is custom and, according to iDenfy, drops to $0.55 per verification at volume. A 14-day free trial includes 10 checks.
+  a: iDenfy's Basic plan costs $1.35 per verification with a $135 monthly minimum, and Premium costs $1.30 per verification with a $325 monthly minimum. Its plans page lists approved-only billing at $0.50 more per check, so rejected verifications are not charged. Enterprise pricing is custom and, according to iDenfy, can fall to $0.50 per verification at volume. A 14-day free trial includes 10 checks.
 - q: Does iDenfy use human review?
   a: iDenfy says in-house experts double-check identity verifications. Its plans page lists round-the-clock (24/7) manual review as a per-check add-on at $0.55 on Basic and $0.45 on Premium.
 - q: Does iDenfy support KYB?
@@ -1035,6 +1035,7 @@ verification_notes:
 - "PCI DSS: the security page says Self-Assessment Questionnaire D, tested by Trausta UAB (a QSA), attestation dated 2026-09-10. Age estimation is called ISO/IEC 27566-1 compliant (7 Dec 2026) with no certifier named, so it is not listed as a certificate."
 - "Document count: the homepage now says 16000+, matching the AI info page (3,500+ in October)."
 - 'The /pricing/ URL (source 1) now shows only a quote form to our fetcher; plan figures come from the identity-verification-price page (source 8) and the billing docs (source 9). A second iDenfy pricing page variant (idenfy.com/?p=481) shows Enterprise at $0.90 per verification with a 6,000 checks per year minimum, falling to $0.55 from 12,000; not used because it conflicts with source 8.'
+- 'Price watch 21 Dec 2026: the plans page (source 21) FAQ says the Enterprise price can decrease to as low as $0.50 per verification, so the lowest stated rate moved from $0.55 to $0.50 and now cites source 21. Basic $1.35 with a $135 minimum, the add-ons and both minimums in the billing docs still match. The Premium price ($1.30) sits behind a Basic / Premium switch our reader cannot press; not re-read, not changed.'
 - 'Pricing re-check 17 Dec 2026, read in a browser with USD selected: the plans page (source 21) now prices the add-ons per plan: sanctions and PEP screening +$0.50 Basic, +$0.45 Premium; proof of address +$1.00 and +$0.90; approved-only +$0.50; 24/7 review +$0.55 and +$0.45. Plan prices and minimums unchanged.'
 - 'Pricing re-check 2 Nov 2026: the ROI calculator (source 10) no longer shows an AML screening add-on price (+$0.40 in Oct 2026); item removed. Approved-only (+$0.50) and 24/7 review ($0.35 to $0.55) still shown. Plan prices, minimums and trial unchanged.'
 - 'Add-on prices (approved-only, AML, 24/7 review) now appear only in the ROI calculator (source 10), which calls them estimates subject to change and lists 24/7 review at different prices in different sections. The billing docs say the pay-per-approved unit price is "slightly higher" without a figure. iDenfy''s AI info page describes pay-per-approved as the default model.'

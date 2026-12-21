@@ -126,10 +126,10 @@ pricing:
     source: 2
     verified: '2026-12'
   - label: Checks without a document
-    value: Priced per country, from $0.05 to $4.30 per lookup
+    value: Priced per country, from $0.05 to $7.17 per lookup
     kind: official
-    source: 2
-    verified: '2026-11'
+    source: 63
+    verified: '2026-12'
   - label: Spend commitment
     value: None on Free, Growth and Scale; Enterprise is an annual agreement from $15,000 a year
     kind: official
@@ -262,7 +262,7 @@ faq:
 - q: Where does Didit store data?
   a: Didit says sessions are processed and stored in the EU on AWS by default. Other regions, and in-country residency where available, are offered on Enterprise contracts.
 - q: Does Didit verify identities without a document?
-  a: Yes. Didit checks ID numbers against government and bureau data in many countries and prices each lookup by country, from $0.05 to $4.30. Examples include NIN and BVN in Nigeria and the Document Verification Service in Australia.
+  a: Yes. Didit checks ID numbers against government and bureau data in many countries and prices each lookup by country, from $0.05 to $7.17. Examples include NIN and BVN in Nigeria and the Document Verification Service in Australia.
 segments: []
 capabilities:
   checked: '2026-11'
@@ -1118,6 +1118,10 @@ sources:
   publisher: Didit
   url: https://docs.didit.me/core-technology/aml-screening/overview
   accessed: '2026-12'
+- title: ID verification price per check
+  publisher: Didit
+  url: https://didit.me/pricing/id-verification/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -1127,6 +1131,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- 'Price watch 21 Dec 2026: the pricing page (source 2) now lists ID number lookup as "By country" and links to a price list (source 63), whose FAQ says "from $0.05 to $7.17"; the record said $0.05 to $4.30. Database validation is a separate product with its own list, from $0.05 to $8.00, not added. All other pricing page figures in the record match. The console figures (source 24) need a sign-in and were not re-read.'
 - "Re-check 2026-12-16: prices unchanged. G2 moved from 4.9 (18) to 4.5 (248) in a month. The Capterra figure was read through a page reader, because the page showed a bot check in the browser."
 - 'New record, first review 2026-11-17. No commercial relationship recorded; link.type none.'
 - 'iBeta Level 2 re-checked 17 Nov 2026 (owner approved the fetch): letter signed by Ryan Borgstrom, iBeta Director of Biometrics, names Didit Identity''s Didit Biometric Authentication v3.0, Apple iPhone 17 on iOS 26.1, 9 Nov 2026, 300 attacks, IAPAR 0%. Published on Didit''s site (S3 link from its blog), so confirmed under our rule; not yet on iBeta''s public list on 17 Nov 2026 (list not re-checked). Fraud defense 3.5 to 4.5.'
