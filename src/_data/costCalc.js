@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import yaml from "js-yaml";
 import { calcProvider, padLevel } from "../_lib/budget.js";
+import { wordmarkBox } from "../_lib/wordmark.js";
 import { KYC_CATS } from "../_lib/cert-tracker.js";
 
 const dir = new URL("./providers/", import.meta.url);
@@ -17,6 +18,7 @@ export default function () {
     .map((f) => yaml.load(fs.readFileSync(new URL(f, dir), "utf8")))
     .filter((d) => d && d.status === "published" && (d.categories || []).some((c) => KYC_CATS.includes(c)))
     .sort((a, b) => a.name.localeCompare(b.name, "en"));
+  const marks = {}; // logo sizes for the calculator rows; kept out of `priced`, which is also the public JSON download
   const priced = [], partial = [], onRequest = [], stale = [];
   for (const d of recs) {
     const b = d.budget;
@@ -26,6 +28,8 @@ export default function () {
       const c = calcProvider(d, null, null);
       priced.push({ slug: c.slug, name: c.name, url: c.url, badges: c.badges, notes: c.notes, opts: c.opts,
         quoteAbove: c.quoteAbove, checked: b.checked, ibeta: padLevel(d) > 0 });
+      const mark = wordmarkBox(d.logo?.wordmark, { area: 2600, minH: 20, maxH: 30, maxW: 120, iconH: 28 });
+      if (mark) marks[c.slug] = mark;
       continue;
     }
     const items = (d.pricing?.items || []).filter((i) => i.kind === "official" && MONEY.test(String(i.value)));
@@ -33,5 +37,5 @@ export default function () {
     else onRequest.push({ slug: d.slug, name: d.name });
   }
   const dates = priced.map((p) => p.checked).sort();
-  return { priced, partial, onRequest, stale, checkedFrom: dates[0] || null, checkedTo: dates[dates.length - 1] || null };
+  return { priced, marks, partial, onRequest, stale, checkedFrom: dates[0] || null, checkedTo: dates[dates.length - 1] || null };
 }
