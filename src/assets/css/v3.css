@@ -4736,17 +4736,17 @@ textarea.sf-in { resize: vertical; }
 .hub-band__text { padding-top: 24px; }
 .hub-band__text h1 { max-width: 18ch; }
 .hub-band__text p { font-size: 18px; line-height: 1.6; max-width: 640px; margin-top: 14px; }
-.art-band .desk-picks { margin: 0; background: #fff; color: var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.55); }
-.art-band .desk-picks h2 { margin: 22px 24px 6px; font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--sec); }
-.art-band .desk-picks ol { list-style: none; margin: 0; padding: 0 24px 8px; }
-.art-band .desk-picks li { position: relative; }
-.art-band .desk-picks li + li { border-top: 1px solid var(--line); }
-.art-band .desk-picks li::before { content: ""; position: absolute; left: -24px; top: 18px; width: 4px; height: 20px; border-radius: 0 3px 3px 0; background: var(--sec); }
-.art-band .desk-picks a { display: grid; gap: 14px; align-items: center; padding: 14px 0; color: var(--ink); text-decoration: none; }
-.art-band .desk-picks li:first-child a { grid-template-columns: 136px 1fr; }
-.art-band .desk-picks img { width: 136px; height: auto; border-radius: 10px; display: block; }
-.art-band .desk-picks strong { font-size: 16px; line-height: 1.35; font-weight: 600; }
-.art-band .desk-picks a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.desk-picks--band, .desk-picks--list { margin: 0; background: #fff; color: var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.55); }
+.hub.desk .desk-picks h2 { margin: 22px 24px 6px; font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--sec); }
+.hub.desk .desk-picks ol { list-style: none; margin: 0; padding: 0 24px 8px; }
+.hub.desk .desk-picks li { position: relative; }
+.hub.desk .desk-picks li + li { border-top: 1px solid var(--line); }
+.hub.desk .desk-picks li::before { content: ""; position: absolute; left: -24px; top: 18px; width: 4px; height: 20px; border-radius: 0 3px 3px 0; background: var(--sec); }
+.hub.desk .desk-picks a { display: grid; gap: 14px; align-items: center; padding: 14px 0; color: var(--ink); text-decoration: none; }
+.hub.desk .desk-picks li:first-child a { grid-template-columns: 136px 1fr; }
+.hub.desk .desk-picks img { width: 136px; height: auto; border-radius: 10px; display: block; }
+.hub.desk .desk-picks strong { font-size: 16px; line-height: 1.35; font-weight: 600; }
+.hub.desk .desk-picks a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .desk-picks__mrz { display: grid; margin: 0; padding: 9px 24px; background: #F1F4FA; color: #6F7B93; font: 500 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .2em; white-space: nowrap; overflow: hidden; }
 .dir__tabs--folders { display: flex; flex-wrap: nowrap; gap: 6px; margin: 0; padding: 0; border: 0; }
 .dir__tabs--folders a { background: rgba(255,255,255,.1); color: #fff; border: 0; border-radius: 12px 12px 0 0; padding: 11px 18px 10px; font-weight: 500; text-decoration: none; }
@@ -4760,14 +4760,30 @@ textarea.sf-in { resize: vertical; }
 @media (max-width: 1024px) {
   .art-band .art__head { margin-left: 0; }
   .hub-band--picks { grid-template-columns: minmax(0, 1fr); }
-  .art-band .desk-picks { margin-top: 24px; }
   .art-band__mrz { font-size: 10px; justify-items: start; }
   .dir__tabs--folders { overflow-x: auto; scrollbar-width: none; }
   .dir__tabs--folders a { white-space: nowrap; padding: 10px 14px 9px; }
 }
 @media (max-width: 600px) {
-    .art-band .desk-picks li:first-child a { grid-template-columns: 96px 1fr; }
-  .art-band .desk-picks img { width: 96px; }
+    .hub.desk .desk-picks li:first-child a { grid-template-columns: 96px 1fr; }
+  .hub.desk .desk-picks img { width: 96px; }
 }
 .art-band .byline time { color: #fff; }
 .gf .art-band { z-index: 6; } /* the fixed "In this article" list slides under the band until the band scrolls away */
+
+/* Equal bands (owner, 21 Dec 2026): every section's band has the same height, the H1 and lede sit centred between
+   the breadcrumb and the folder tabs, and the band does not jump when switching tabs. */
+.hub-band { grid-template-rows: auto 1fr; align-items: center; }
+.hub-band > .hub-band__text, .hub-band > .desk-picks--band { align-self: center; }
+.hub-band__text { padding: 0; }
+.desk-picks--list { display: none; }
+@media (min-width: 1025px) {
+  .hub-band { height: 470px; padding-bottom: 0; box-sizing: border-box; }
+  .hub-band--picks { grid-template-columns: minmax(0, 1fr) 480px; }
+}
+@media (max-width: 1024px) {
+  .hub-band { height: 380px; padding-bottom: 0; box-sizing: border-box; grid-template-columns: minmax(0, 1fr) !important; }
+  .desk-picks--band { display: none; }
+  .desk-picks--list { display: block; margin: 0 0 28px; box-shadow: 0 1px 0 var(--line); border: 1px solid var(--line); }
+}
+@media (max-width: 600px) { .hub-band { height: 430px; } }
