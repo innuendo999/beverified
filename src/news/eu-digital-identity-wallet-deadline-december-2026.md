@@ -2,19 +2,19 @@
 title: "EU Digital Identity Wallet Deadline: Where Member States Stand"
 seoTitle: "EUDI Wallet Deadline: Country Status | BeVerified"
 seoDescription: "EU states must offer a digital identity wallet by late December 2026, and banks must accept it a year later. Who is ready, who is not, and what KYC buyers should ask."
-lede: "Under Regulation (EU) 2024/1183 every member state has to offer at least one European Digital Identity Wallet by 24 December 2026 on our reading of the dates, and banks and other regulated private firms must accept it at the user's request a year after that. Six weeks out, Denmark has an app live, Germany has set a January 2027 start, and the Netherlands says its wallet will come later than planned."
+lede: "Under Regulation (EU) 2024/1183 every member state has to offer at least one European Digital Identity Wallet by 24 December 2026 on our reading of the dates, and banks and other regulated private firms must accept it at the user's request a year after that. Days before that date, Denmark has an app live, Germany, Romania and Bulgaria have set January 2027 starts, and the Netherlands says its wallet will come later than planned."
 section: news
 cover_label: "EU wallet countdown"
 cover_motif: stack
 cover_regions: [eu]
 published: 2026-11-13
-updated: 2026-12-11
+updated: 2026-12-21
 author: andrii-klymenko
 takeaways:
   - "Article 5a(1) of Regulation (EU) 2024/1183 gives each member state 24 months from the entry into force of the implementing acts to provide a wallet; the first acts entered into force on 24 December 2024, which puts the deadline at 24 December 2026."
   - "Private firms that must use strong user authentication by law or contract, in sectors including banking and financial services, must accept the wallet at the user's request within 36 months of the same acts; micro and small enterprises are exempt."
   - "The Commission's own Launchpad report says fewer than a quarter of member states tested with wallet-enabled apps and that only a limited number are likely to meet the deadline."
-  - "Denmark launched AltID on 3 June 2026, Germany plans to start d-you in early 2027 (2 January, per press reports), and the Dutch government says its wallet will be available later than originally anticipated."
+  - "Denmark launched AltID on 3 June 2026, Germany's d-you is due on 2 January 2027, Romania's RO Wallet on 14 January and Bulgaria's BG Wallet in stages from January; the Dutch government says its wallet will be available later than originally anticipated."
   - "Before you pick an identity verification provider, ask whether and when it can accept wallet presentations; we found no basis to say any reviewed vendor does today."
 topics: [EUDI Wallet, eIDAS 2, Reusable Identity, Identity Verification, eKYC]
 provider_slugs: [regula]
@@ -29,7 +29,7 @@ faq:
   - q: "Do banks have to accept the EU Digital Identity Wallet?"
     a: "Yes, at the user's request. Article 5f(2) covers private relying parties that must use strong user authentication for online identification under Union or national law or a contract, in sectors including banking and financial services. They must accept the wallet no later than 36 months after the same implementing acts, which on our reading is 24 December 2027. Micro and small enterprises are exempt."
   - q: "Which countries have launched an EU digital identity wallet?"
-    a: "Denmark launched its AltID app on 3 June 2026 as its national version of the EU wallet requirement. Germany plans to start its d-you wallet in early 2027, and the Netherlands says its NL Wallet will come later than planned. We found no source saying any wallet has completed EU certification."
+    a: "Denmark launched its AltID app on 3 June 2026 as its national version of the EU wallet requirement. Germany plans to start its d-you wallet on 2 January 2027, Romania its RO Wallet on 14 January and Bulgaria its BG Wallet in stages from January, and the Netherlands says its NL Wallet will come later than planned. We found no source saying any wallet has completed EU certification."
   - q: "Will the EUDI Wallet replace document and selfie checks for KYC?"
     a: "Not soon, and not for everyone. Use of the wallet is voluntary under Article 5a(15), so firms will still need a document and biometric route for customers without one, and anti-money laundering rules on customer due diligence still apply."
 sources:
@@ -109,6 +109,34 @@ sources:
     publisher: "Regula"
     url: "https://regulaforensics.com/news/regula-adds-eudi-wallet-credential-support-to-its-identity-verification-solutions/"
     accessed: 2026-12
+  - title: "Bundesrat kompakt, 1070th session, 20 November 2026 (Digitale Identitätengesetz)"
+    publisher: "Bundesrat"
+    url: "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1070/1070-node.html"
+    accessed: 2026-12
+  - title: "Digitale Identitätengesetz: D-you-Wallet startet am 2.1.2027 (secondary)"
+    publisher: "Haufe"
+    url: "https://www.haufe.de/recht/digitale-identitaetengesetz-d-you-wallet-startet-am-212027_226_702472.html"
+    accessed: 2026-12
+  - title: "RO Wallet, portofelul digital de identitate"
+    publisher: "Pentru Patrie, magazine of the Romanian Ministry of Internal Affairs"
+    url: "https://pentrupatrie.mai.gov.ro/ro-wallet-portofelul-digital-de-identitate-actul-de-identitate-permisul-de-conducere-si-diplomele-direct-pe-telefon/"
+    accessed: 2026-12
+  - title: "RO Wallet: 10 mituri verificate"
+    publisher: "RO Wallet, Romanian government"
+    url: "https://rowallet.gov.ro/noutati/ro-wallet-10-mituri-verificate"
+    accessed: 2026-12
+  - title: "Приет е Законът за Европейския портфейл за цифрова самоличност"
+    publisher: "Bulgarian Ministry of Innovation and Digital Transformation"
+    url: "https://midt.gov.bg/bg/news/1639"
+    accessed: 2026-12
+  - title: "BG Wallet: project roadmap"
+    publisher: "BG Wallet, Republic of Bulgaria"
+    url: "https://wallet.gov.bg/bg/project"
+    accessed: 2026-12
+  - title: "Справка за отразяване на становищата от обществените консултации (consultation report on the wallet bill)"
+    publisher: "Bulgarian Ministry of Innovation and Digital Transformation"
+    url: "https://midt.gov.bg/upload/4119/%D0%A1%D0%9F%D0%A0%D0%90%D0%92%D0%9A%D0%90%20%D0%BE%D0%B1%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%B8%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%82%D0%B0%D1%86%D0%B8%D0%B8%20%D0%95%D0%9F%D0%A6%D0%A1.pdf"
+    accessed: 2026-12
 ---
 
 The EU set itself a hard date for digital identity, and that date is now six weeks away. Every member state is supposed to offer its residents a European Digital Identity Wallet before the end of 2026. A year later the obligation reaches the private sector: banks, payment firms and other businesses that have to authenticate users strongly must accept the wallet when a customer chooses to use it.
@@ -187,4 +215,16 @@ DIA names only Wultra. [Biometric Update reports](https://www.biometricupdate.co
 
 Regula names four wallets it tested with: the EU reference wallet, Germany's d-you, the France Identité partner playground and Austria's A-SIT Valera. Denmark's AltID, the one app live in our table, is not on the list, and d-you is only due to start in early 2027. The announcement names no customer that accepts wallet presentations in production and mentions no conformance testing or certification. It is the vendor's own statement, and we have not tested it. Since this article first ran, our [eKYC methodology](/methodology/#ekyc) has started to give credit for an EUDI Wallet integration. Regula is not in the eKYC ranking today, and its scores elsewhere do not change with this announcement. The questions in the previous section still apply. Regula's list is a useful yardstick when you ask other vendors which wallets they accept, in test or in production, and over which protocol.
 
-The table above still shows the status as of 13 November 2026. We checked the Polish government pages on 23 November 2026, the Czech announcement on 25 November 2026 and Regula's announcement on 11 December 2026; for the other countries in the table we have not re-checked since publication.
+**Bulgaria, 16 December 2026.** Parliament [passed the wallet law](https://midt.gov.bg/bg/news/1639) at second reading. The app is called BG Wallet. It is free and voluntary, and the law sets rules for certifying wallets and supervising their providers. The ministry's announcement gives no date for the law to take effect. The project's [roadmap](https://wallet.gov.bg/bg/project) has testing until December 2026 and a rollout in stages from January to March 2027; on 21 December the app was still marked "coming soon".
+
+We also read part of the ministry's [consultation report](https://midt.gov.bg/upload/4119/%D0%A1%D0%9F%D0%A0%D0%90%D0%92%D0%9A%D0%90%20%D0%BE%D0%B1%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%B8%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%82%D0%B0%D1%86%D0%B8%D0%B8%20%D0%95%D0%9F%D0%A6%D0%A1.pdf) on the draft, because the country's banks had asked for changes. The Association of Banks in Bulgaria wanted at least 12 months to adapt once the technical means were available. The ministry refused: the deadlines are set in the EU regulation, and a national transition period would depart from them. It also turned down a general shield from liability for firms that rely on wallet data in good faith, and said that accepting the wallet does not release a firm from its anti-money laundering duties. Those answers are about the draft. We have not read the final text of the law.
+
+**Romania, 3 December 2026.** The interior ministry's magazine gives [14 January 2027](https://pentrupatrie.mai.gov.ro/ro-wallet-portofelul-digital-de-identitate-actul-de-identitate-permisul-de-conducere-si-diplomele-direct-pe-telefon/) as the official launch of RO Wallet. The project's own [question page](https://rowallet.gov.ro/noutati/ro-wallet-10-mituri-verificate), dated 3 December, says January 2027 and adds two limits. Setting up the wallet takes a Romanian electronic identity card and a recent phone with NFC (iOS 26.4 or Android 14 and later). And the app will not have full EU wallet certification at launch, because that needs functions that are not ready yet.
+
+**Germany, 20 November 2026.** The Bundesrat [approved the wallet law unanimously](https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1070/1070-node.html) and says the wallet should be available from 2 January 2027, which settles the open point in our table. We have not confirmed that the law has since been published in the Federal Law Gazette. [Haufe](https://www.haufe.de/recht/digitale-identitaetengesetz-d-you-wallet-startet-am-212027_226_702472.html) (secondary) reports that law firms and notaries that identify clients under the German Money Laundering Act must accept d-you from 24 December 2027, the same date we calculated above.
+
+**Our view, three days before the deadline.** All three January dates fall after 24 December 2026, so on our reading of the regulation these countries will be late, though by days or weeks rather than the year Czechia expects. For a firm that buys identity checks, the acceptance date matters more, and the Bulgarian answer to the banks is the clearest sign we have seen that a late wallet will not buy relying parties more time. We would plan for late December 2027 without counting on a national grace period.
+
+We would also expect few customers to arrive with a wallet in early 2027. Romania's needs a new type of ID card, and Bulgaria's is opening in stages. When you talk to a vendor, name the wallets your customers will hold and ask for a test result on each. Regula's list of tested wallets, for example, includes d-you but neither BG Wallet nor RO Wallet.
+
+The table above still shows the status as of 13 November 2026. We checked the Polish government pages on 23 November 2026, the Czech announcement on 25 November 2026, Regula's announcement on 11 December 2026 and the Bulgarian, Romanian and German pages on 21 December 2026; for the other countries in the table we have not re-checked since publication.
