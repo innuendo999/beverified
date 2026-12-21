@@ -1,0 +1,3 @@
+{#- End of a Verified Desk article: how we made it and the MRZ end mark (owner, 21 Dec 2026; the "What should we check next?" band is off for now, owner 21 Dec). -#}
+<p class="desk-how"><strong>How we work.</strong> {{ feature_how or "We link every claim to the document behind it, a regulator's text, a company's own page or our own data, and date what we checked." }} Found a mistake? Write to <a href="mailto:support@beverified.org">support@beverified.org</a>.</p>
+<p class="desk-end" aria-hidden="true">{{ ("VERIFIEDDESK<<" + page.fileSlug + "<<" + ((updated or published) | iso)) | mrzLine }}</p>

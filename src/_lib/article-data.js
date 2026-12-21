@@ -47,6 +47,8 @@ export const articleData = (section) => ({
             ...(d.mention_orgs || []).map((o) => ({ "@type": "Organization", name: o.name, url: o.url })),
           ] } : {}),
           ...((d.sources || []).length ? { citation: d.sources.map((s) => s.url) } : {}),
+          // Guides in the feature layout show the takeaways as "What we found"; the same sentences go into the schema abstract.
+          ...(d.layout === "guide-feature.njk" && (d.takeaways || []).length ? { abstract: d.takeaways.join(" ") } : {}),
         },
         { "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${d.site.url}/` },

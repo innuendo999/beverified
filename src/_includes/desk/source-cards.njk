@@ -1,0 +1,40 @@
+{#- Source card on hover or keyboard focus over an inline source link (owner, 20 Dec 2026). Only on devices that can
+    hover; without JS, or on touch, the link is an ordinary link. Text: publisher, title, month we accessed it. -#}
+{%- if sources.length %}
+<script type="application/json" id="gf-src-data">[{% for s in sources %}{"url":{{ s.url | dump | safe }},"title":{{ s.title | dump | safe }},"publisher":{{ (s.publisher or "") | dump | safe }},"accessed":{{ (s.accessed or "") | string | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]</script>
+<script>
+(function () {
+  var el = document.getElementById("gf-src-data"); if (!el || !window.matchMedia("(hover: hover)").matches) return;
+  var items; try { items = JSON.parse(el.textContent); } catch (e) { return; }
+  var M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var when = function (a) { var m = /^(\d{4})-(\d{2})/.exec(a || ""); return m ? M[+m[2] - 1] + " " + m[1] : ""; };
+  var byUrl = {}; items.forEach(function (s) { byUrl[s.url.replace(/#.*$/, "")] = s; });
+  var card = document.createElement("div"); card.className = "gf-src"; card.id = "gf-src"; card.setAttribute("role", "tooltip"); card.hidden = true;
+  document.body.appendChild(card);
+  var showT, hideT, cur = null;
+  function place(a) {
+    var r = a.getBoundingClientRect(), w = card.offsetWidth, x = Math.min(Math.max(12, r.left), window.innerWidth - w - 12);
+    var y = r.bottom + 8; if (y + card.offsetHeight > window.innerHeight - 12) y = r.top - card.offsetHeight - 8;
+    card.style.left = x + window.scrollX + "px"; card.style.top = y + window.scrollY + "px";
+  }
+  function line(cls, text) { var p = document.createElement("p"); p.className = cls; p.textContent = text; card.appendChild(p); }
+  function show(a, s) {
+    clearTimeout(hideT); cur = a; card.innerHTML = "";
+    if (s.publisher) line("gf-src__pub", s.publisher);
+    line("gf-src__title", s.title);
+    if (when(s.accessed)) line("gf-src__chk", "Source we cite · accessed " + when(s.accessed));
+    card.hidden = false; a.setAttribute("aria-describedby", "gf-src"); place(a);
+  }
+  function hide() { card.hidden = true; if (cur) cur.removeAttribute("aria-describedby"); cur = null; }
+  document.querySelectorAll("#main a[href^='http']").forEach(function (a) {
+    var s = byUrl[a.getAttribute("href").replace(/#.*$/, "")]; if (!s) return;
+    a.addEventListener("mouseenter", function () { clearTimeout(hideT); showT = setTimeout(function () { show(a, s); }, 180); });
+    a.addEventListener("mouseleave", function () { clearTimeout(showT); hideT = setTimeout(hide, 120); });
+    a.addEventListener("focus", function () { show(a, s); });
+    a.addEventListener("blur", hide);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+  window.addEventListener("scroll", function () { if (cur) place(cur); }, { passive: true });
+})();
+</script>
+{%- endif %}

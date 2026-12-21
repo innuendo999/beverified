@@ -1,0 +1,23 @@
+{#- Article band, The Verified Desk (owner chose variant H on 21 Dec 2026): navy ground with a glow in the section
+    colour (data-kind), the footer rosette, breadcrumb, H1, lede and byline, then an MRZ strip with the slug and the
+    check date. No eyebrow, nothing beside the H1. Used by article.njk and guide-feature.njk. -#}
+{%- set checked = updated or published -%}
+<header class="art-band" data-kind="{{ section }}">
+  <div class="container art-band__in">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li class="sep" aria-hidden="true">›</li><li><a href="/blog/">Blog</a></li><li class="sep" aria-hidden="true">›</li><li><a href="/category/{{ section }}/">{{ section | sectionLabel }}</a></li></ol></nav>
+    <div class="art__head">
+      {%- if sponsored_by %}<p class="art__sponsored"><strong>Sponsored.</strong> Partner content by {{ sponsored_by }}. Paid placement. It doesn't change scores or ranking order. <a href="{{ site.v3.methodologyHref }}#advertising">Advertising policy</a></p>{% endif %}
+      <h1 class="h-display art__h1">{{ title }}</h1>
+      {%- if lede %}<p class="art__lede">{{ lede }}</p>{% endif %}
+      <div class="byline">
+        {%- if au %}<div class="byline__author"><img class="avatar" src="{{ au.photo }}" alt=""><span>By <a href="{{ au.url }}">{{ au.name }}</a></span></div><span class="dot" aria-hidden="true">·</span>{% endif %}
+        {%- if published %}<span>Published <time datetime="{{ published | iso }}">{{ published | displayDate }}</time></span><span class="dot" aria-hidden="true">·</span>{% endif %}
+        {%- if updated and (updated | iso) != (published | iso) %}<span>Updated <time datetime="{{ updated | iso }}">{{ updated | displayDate }}</time></span><span class="dot" aria-hidden="true">·</span>{% endif %}
+        <span>{{ content | readingTime }} min read</span>
+      </div>
+    </div>
+  </div>
+  {%- if checked %}
+  <div class="art-band__mrz" aria-hidden="true"><span>{{ page.fileSlug | mrzLine }}</span><span>{{ ("CHECKED " + (checked | iso | replace("-", "")) + " BEVERIFIED ORG") | mrzLine }}</span></div>
+  {%- endif %}
+</header>

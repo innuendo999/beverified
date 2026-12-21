@@ -1,0 +1,77 @@
+# Guide "AML risk assessment" (/guide/aml-risk-assessment/): template rows, worked example and cases.
+# One file feeds the on-page template, the worked example and the Excel file (python3 scripts/aml-risk-template.py).
+# Residual risk is never typed: amlRiskAssessmentView.js and the Excel formula both apply the same rule:
+#   strong controls lower the inherent risk by one level, partial or weak controls leave it where it is.
+# The three-level scale is ours. AMLA and the FFIEC prescribe no scale (checked 2026-12-17).
+checked: 2026-12-18
+levels: [Low, Medium, High]
+controls: [Strong, Partial, Weak]
+template:
+  - { area: Customers, risk: "Customers whose ownership, activity or status makes them hard to verify", evidence: "Number and share of companies, PEPs, non-residents and cash-heavy businesses" }
+  - { area: Customers, risk: "Customers whose activity no longer matches what they told you", evidence: "Overdue file reviews, accounts with activity outside the expected range" }
+  - { area: Products and transactions, risk: "Products that move money fast, in large amounts or to third parties", evidence: "Volume and value per product, limits, share of instant payments" }
+  - { area: Products and transactions, risk: "Your largest product by volume, whatever it is", evidence: "Share of customers and value, alerts and reports that came from it" }
+  - { area: Geography, risk: "Customers or payments linked to higher-risk countries", evidence: "Value sent and received per country, checked against the FATF and EU lists" }
+  - { area: Delivery channels, risk: "Customers you never meet, and partners who onboard for you", evidence: "Share of remote onboarding, failed identity checks, customers per partner" }
+  - { area: Sanctions, risk: "Dealing with a listed person, or missing a company they own", evidence: "Alerts, true matches, time from a list update to re-screening" }
+example:
+  firm: "A payment app with 60,000 customers in two EU countries"
+  rows:
+    - area: Customers
+      risk: "Small companies with owners abroad"
+      evidence: "1,800 of 60,000 customers. 210 have an owner outside the EU."
+      inherent: High
+      control: Partial
+      why: "Owners are checked at onboarding and never again."
+      action: "Re-check owners every year. Compliance, by March."
+    - area: Products and transactions
+      risk: "Instant transfers to other people"
+      evidence: "71% of outgoing value. Most alerts start here."
+      inherent: High
+      control: Strong
+      why: "Limits for new accounts, real-time rules, tested in June."
+      action: "Keep the limits. Test the rules again in June."
+    - area: Geography
+      risk: "Payments to higher-risk countries"
+      evidence: "0.4% of outgoing value, to three countries."
+      inherent: Medium
+      control: Strong
+      why: "Every payment is held and reviewed by a person."
+      action: "No change."
+    - area: Delivery channels
+      risk: "A partner that onboards customers for us"
+      evidence: "6,200 customers came through one partner."
+      inherent: Medium
+      control: Weak
+      why: "We have never sampled the partner's files."
+      action: "Sample 50 files. Compliance, by the end of January."
+    - area: Sanctions
+      risk: "A listed person opens or owns an account"
+      evidence: "38 alerts last year, none of them a true match."
+      inherent: Medium
+      control: Strong
+      why: "Customers and owners are re-screened after each list update."
+      action: "No change."
+# Cases: item = enforcement.yml id. `pin` picks the finding there; `text` is used only where the tracker entry has no finding for it
+# (OCC order 2026-46, Article II(2)(a), opened in Chrome on 2026-12-17).
+cases:
+  - item: occ-aa-enf-2026-46
+    pin: "Art. II(2)(a), pp. 2-3"
+    text: "The risk assessment looked mainly at the bank's small range of demand deposit accounts and too little at its dominant credit and charge card products."
+    lesson: "Start from what the firm sells most, not from the product the template was written for."
+  - item: fca-final-notice-730427
+    pin: "¶2.4, p. 2"
+    lesson: "An assessment goes out of date when the customer base grows. Tie updates to growth, not only to the calendar."
+  - item: cssf-bank-x-2025-07
+    pin: "pp. 3/5-5/5"
+    lesson: "Check the list of risk factors against the law before you rate anything."
+  - item: cssf-rakuten-europe-bank-2025
+    pin: "p. 4/4"
+    match: "Customer risk assessment"   # two findings share this page
+    lesson: "Geography covers the people behind a customer too: beneficial owners and proxies."
+# US orders in the tracker that tell a bank to update or revise its risk assessment (besides American Express).
+orders: [occ-aa-enf-2026-29, fdic-24-0062b, fdic-24-0119b, fdic-25-0072b, fdic-26-0011b]
+# Providers in the AML ranking whose record says the customer risk model can be configured (status yes; notes checked 2026-12-18:
+# complead "configurable customer risk model", verified "point-based or weighted risk matrix", hawkai "tailored scoring model",
+# smartsearch "customisable risk assessment", strise "risk weights"). Seon and Sardine are left out: their notes describe alert or rule scoring.
+configurable: [complead, verified, hawkai, smartsearch, strise]

@@ -3,10 +3,16 @@ layout: v3.njk
 ---
 {#- Article (guide, news, research). Design: design/Blog Post V3 (Desktop).dc.html. Content: src/<section>/<slug>.md, spec docs/article-spec.md -#}
 {%- set toc = content | headingToc -%}
+{#- The Verified Desk is the default for every article since 21 Dec 2026; set desk: false in front matter to opt out. -#}
+{%- set desk = (desk != false) -%}
 {%- set related = collections.articles | relatedPosts(page.url, { providers: provider_slugs, categories: ranking_keys, topics: topics }) -%}
-<div class="read-progress" aria-hidden="true"><span class="read-progress__bar"></span></div>
+<div class="read-progress" aria-hidden="true"><span class="read-progress__bar"></span>{% if desk %}<span class="read-progress__left" data-min="{{ content | readingTime }}"></span>{% endif %}</div>
+<main id="main" class="art-page{% if desk %} desk{% endif %}" data-kind="{{ section }}"><article>
+{%- if desk %}{% include "desk/band.njk" %}{% endif %}
 <div class="container">
+  {%- if not desk %}
   <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li class="sep" aria-hidden="true">›</li><li><a href="/blog/">Blog</a></li><li class="sep" aria-hidden="true">›</li><li><a href="/category/{{ section }}/">{{ section | sectionLabel }}</a></li></ol></nav>
+  {%- endif %}
   <div class="art-layout">
     {%- if toc.length > 1 %}
     <nav class="toc art-toc" aria-label="In this article">
@@ -14,9 +20,11 @@ layout: v3.njk
       {%- for t in toc %}<a href="#{{ t.id }}">{{ t.title | safe }}</a>{% endfor %}
     </nav>
     {%- else %}<div></div>{% endif %}
-    <main id="main" class="art{% if article_style %} art--{{ article_style }}{% endif %}"><article>
+    <div class="art{% if article_style %} art--{{ article_style }}{% endif %}">
+      {%- if not desk %}
       <header class="art__head">
-        <span class="pill">{{ section | sectionLabel }}</span>
+        {%- if not desk %}
+        <span class="pill">{{ section | sectionLabel }}</span>{% endif %}
         {%- if sponsored_by %}<p class="art__sponsored"><strong>Sponsored.</strong> Partner content by {{ sponsored_by }}. Paid placement. It doesn't change scores or ranking order. <a href="{{ site.v3.methodologyHref }}#advertising">Advertising policy</a></p>{% endif %}
         <h1 class="h-display art__h1">{{ title }}</h1>
         {%- if lede %}<p class="art__lede">{{ lede }}</p>{% endif %}
@@ -27,15 +35,17 @@ layout: v3.njk
           <span>{{ content | readingTime }} min read</span>
         </div>
       </header>
+      {%- endif %}
       {%- if calculator and costCalc %}{% include "v3/cost-calc.njk" %}{% endif %}
       {%- if article_tool == "ofac-check" %}{% include "figures/ofac-check.njk" %}{% endif %}
-      {%- if cover %}
+      {%- if cover and not desk %}
       <figure class="art__cover"><img src="{{ cover }}" alt="" width="1600" height="900" fetchpriority="high" decoding="async" style="width:100%;height:auto"></figure>
       {%- endif %}
-      {%- if takeaways.length %}
+      {%- if desk %}{% include "desk/slip.njk" %}
+      {%- elif takeaways.length %}
       <section class="art__takeaways" aria-labelledby="kt-h"><h2 id="kt-h">Key takeaways</h2><ul>{% for t in takeaways %}<li>{{ t }}</li>{% endfor %}</ul></section>
       {%- endif %}
-      {%- if topics.length or mentioned.length %}
+      {%- if (topics.length or mentioned.length) and not desk %}
       <div class="art__chips"><span>In this article</span>{% for t in topics %}<span class="chip"># {{ t }}</span>{% endfor %}{% for p in mentioned %}<a class="chip chip--prov" href="/providers/{{ p.slug }}/">{{ p.name }}</a>{% endfor %}</div>
       {%- endif %}
       <div class="art__body legacy-prose">{{ content | safe }}</div>
@@ -49,7 +59,7 @@ layout: v3.njk
 
       {%- if mentioned.length %}
       <section class="art__block" aria-labelledby="mp-h">
-        <h2 id="mp-h" class="h-sub">Mentioned providers</h2>
+        <h2 id="mp-h" class="h-sub">{% if desk %}Providers named in this article{% else %}Mentioned providers{% endif %}</h2>
         <ul class="card nf__list art__provs">
           {%- for p in mentioned %}
           <li><span class="art__prov">{% if p.logo.wordmark %}<img src="{{ p.logo.wordmark }}" alt="{{ p.name }}" loading="lazy">{% else %}<strong>{{ p.name }}</strong>{% endif %}<small>{{ p.tagline }}</small></span><span>{% if p.score != null %}<b>{{ p.score | score1 }}</b> <small class="c-muted">/ 5</small>{% endif %}</span><a href="/providers/{{ p.slug }}/">Read review →</a></li>
@@ -79,6 +89,8 @@ layout: v3.njk
       </section>
       {%- endif %}
 
+      {%- if desk %}{% include "desk/end.njk" %}{% endif %}
+
       {#- Google preferred source: deeplink variant (no third-party script, see privacy policy). https://developers.google.com/search/docs/appearance/preferred-sources -#}
       <aside class="card card--pad pref-source art__block" aria-label="Follow BeVerified on Google">
         <div class="pref-source__text">
@@ -87,9 +99,11 @@ layout: v3.njk
         </div>
         <a class="btn btn--secondary btn--sm pref-source__btn" href="{{ site.v3.preferredSourceHref }}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Add as preferred source</a>
       </aside>
-    </article></main>
+    </div>
   </div>
-
+</div>
+</article></main>
+<div class="container">
   {%- if related.length %}
   <section class="art-related" aria-labelledby="rel-h">
     <h2 id="rel-h" class="h-section mb-20">Related posts</h2>
@@ -98,11 +112,13 @@ layout: v3.njk
   {%- endif %}
 </div>
 <button type="button" class="to-top" aria-label="Back to top" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+{%- if desk %}{% include "desk/source-cards.njk" %}{% endif %}
 <script>
 /* Reading progress bar and back-to-top button (articles only). Progressive enhancement: without JS both stay hidden. */
 (function () {
-  var art = document.querySelector('.art article'), bar = document.querySelector('.read-progress__bar'), btn = document.querySelector('.to-top');
+  var art = document.querySelector('.art-page .art'), bar = document.querySelector('.read-progress__bar'), btn = document.querySelector('.to-top');
   if (!art || !bar || !btn) return;
+  var left = document.querySelector('.read-progress__left'), mins = left ? +left.getAttribute('data-min') || 0 : 0;
   document.documentElement.classList.add('has-read-progress');
   var ticking = false;
   function update() {
@@ -111,6 +127,7 @@ layout: v3.njk
     var total = r.height - vh, done = -r.top;
     var p = total > 0 ? Math.min(1, Math.max(0, done / total)) : 1;
     bar.style.transform = 'scaleX(' + p + ')';
+    if (left) { var m = Math.ceil(mins * (1 - p)); left.textContent = p >= 1 ? 'Done' : (m < 1 ? 'Under a minute left' : m + ' min left'); left.hidden = window.scrollY < vh * 0.6; }
     btn.hidden = window.scrollY < vh * 1.5;
   }
   function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }

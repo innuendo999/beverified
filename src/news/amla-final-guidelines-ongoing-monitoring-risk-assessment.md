@@ -67,7 +67,7 @@ The [final report on ongoing monitoring](https://www.amla.europa.eu/document/dow
 
 ## Business-wide risk assessment
 
-The [final report on business-wide risk assessment](https://www.amla.europa.eu/document/download/7d7a7071-aa17-4a5d-a726-108047df1a81_en?filename=Final%20Report%20-%20Guidelines%20under%2010%284%29%20AMLR.pdf) sets four minimum requirements for every sector: an overview of the business, an assessment of inherent risks, an assessment of the quality of controls, and a classification of residual risk. It is reviewed at least once a year and updated without undue delay when a new risk appears. Smaller firms may write a less elaborate, more qualitative version and start from their supervisor's sector assessment. Third parties may help draft it; the firm approves it and has to understand it.
+The [final report on business-wide risk assessment](https://www.amla.europa.eu/document/download/7d7a7071-aa17-4a5d-a726-108047df1a81_en?filename=Final%20Report%20-%20Guidelines%20under%2010%284%29%20AMLR.pdf) sets four minimum requirements for every sector: an overview of the business, an assessment of inherent risks, an assessment of the quality of controls, and a classification of residual risk. It is reviewed at least once a year and updated without undue delay when a new risk appears. Smaller firms may write a less elaborate, more qualitative version and start from their supervisor's sector assessment. Third parties may help draft it; the firm approves it and has to understand it. Our [AML risk assessment guide](/guide/aml-risk-assessment/) has a template that follows the same four parts.
 
 ## What it means for buyers of monitoring and screening tools
 
