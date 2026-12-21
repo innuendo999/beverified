@@ -49,16 +49,6 @@
               {%- for f in h.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd>{% if f.sub %}<dd class="rvp-facts__sub">{{ f.sub }}</dd>{% endif %}</div>{% endfor %}
             </dl>
             {%- endif %}
-            {%- if p.score != null and p.score_breakdown and p.score_breakdown.length %}
-            <details class="rvp-how">
-              <summary>How the {{ p.score | score1 }} is made</summary>
-              <ul>
-                {%- for b in p.score_breakdown %}
-                <li><span>{{ b.criterion }}{% if b.evidence == "independent" %} <span class="rv6-ok" role="img" aria-label="independent evidence">◆</span>{% endif %}</span><b class="num">{% if b.score != null %}{{ b.score | score1 }}{% else %}n/a{% endif %}</b></li>
-                {%- endfor %}
-              </ul>
-            </details>
-            {%- endif %}
           </div>
           <div class="rvp-mrz" aria-hidden="true"><span>{{ (p.name + ("<<SCORE<" + (p.score | score1) if p.score != null else "")) | mrzLine }}</span><span>{{ ("CHECKED " + ((p.last_verified or "") | string | replace("-", "")) + " BEVERIFIED ORG") | mrzLine }}</span></div>
         </section>
