@@ -1,6 +1,6 @@
-# Price watch 2026-12-20
+# Price watch 2026-12-21
 
-40 of 45 pricing pages read.
+41 of 46 pricing pages read.
 
 ## Record figures not found on the page
 
@@ -10,7 +10,6 @@ Each line is a price in our record that the vendor page no longer shows. Open th
 - **AML Watcher** (amlwatcher), "Basic plan, yearly billing": record says "From $950 per year"; not on the page: $950. https://amlwatcher.com/pricing/
 - **AML Watcher** (amlwatcher), "Premium plan": record says "From $450 per month, 100 monitored entities"; not on the page: $450. https://amlwatcher.com/pricing/
 - **AML Watcher** (amlwatcher), "Premium plan, yearly billing": record says "From $4,500 per year"; not on the page: $4500. https://amlwatcher.com/pricing/
-- **Didit** (didit), "Checks without a document": record says "Priced per country, from $0.05 to $4.30 per lookup"; not on the page: $4.3. https://didit.me/pricing
 - **Didit** (didit), "AML screening, in our console": record says "$0.27 per screening (list price shown in the workflow editor, 27 Nov 2026; the pricing page lists $0.20)"; not on the page: $0.27, $0.2. https://business.didit.me/
 - **Didit** (didit), "KYC and AML workflow, in our console": record says "$0.65 per completed session at list price (ID verification $0.15, liveness $0.15, face match $0.05, AML screening $0.27, device and IP $0.03), seen 27 Nov 2026"; not on the page: $0.65, $0.15, $0.05, $0.27, $0.03. https://business.didit.me/
 - **Didit** (didit), "Enterprise, in our console": record says "From $15,000 a year, 15% to 40% off every list price, seen 27 Nov 2026"; not on the page: $15000. https://business.didit.me/
@@ -34,8 +33,10 @@ Each line is a price in our record that the vendor page no longer shows. Open th
 
 ## Money figures that changed since the last run
 
-None (or first run).
+Figures added to or removed from a page since the previous read. Often a new plan or a price change; sometimes a banner or currency switch.
 
+- Didit: added $9.67, $320, $300.8, $297, $0.0009, $0.006, $0.008, $0.007, $17, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $64, $66, $68, $71; removed $7.5, $16, $51, $316.8, $201.8, $19, $23, $25, $26, $27, $28, $29, $55, $57, $59, $63, $65, $1.25, $2.1, $0.0273, $0.026, $0.0213, $79, $76, $77, $8, $97, $0.317, $0.144, $0.048, $0.045, $0.0672, $0.063, $0.0192, $0.0288, $0.027, $2.88, $2.7, $4.8, $21.12, $4.5, $19.8, $8.64, $92.16, $8.1, $86.4, $0.48, $0.45, $0.0384, $0.036. https://didit.me/pricing
+- SEON: added none; removed $35.5. https://aws.amazon.com/marketplace/pp/prodview-xm42odxa23rsk
 
 ## Pages we could not read
 
