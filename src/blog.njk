@@ -25,7 +25,7 @@ eleventyComputed:
       </div>
       {%- if arc.key == "all" and editorsChoice.items.length %}
       {%- set picks = [] %}{% for u in editorsChoice.items %}{% for a in collections.articles %}{% if a.url == u %}{% set picks = (picks.push(a), picks) %}{% endif %}{% endfor %}{% endfor %}
-      <section class="desk-picks" aria-labelledby="desk-picks-h">
+      <section class="desk-picks desk-picks--band" aria-labelledby="desk-picks-h">
         <h2 id="desk-picks-h">Editor's choice</h2>
         <ol>{% for a in picks %}<li data-kind="{{ a.data.section }}"><a href="{{ a.url }}">{% if loop.first and a.data.cover %}<img src="{{ a.data.cover }}" alt="" width="1600" height="900" decoding="async">{% endif %}<strong>{{ a.data.title }}</strong></a></li>{% endfor %}</ol>
         <p class="desk-picks__mrz" aria-hidden="true"><span>{{ "THE VERIFIED DESK" | mrzLine }}</span><span>{{ "BEVERIFIED ORG BLOG" | mrzLine }}</span></p>
@@ -35,6 +35,14 @@ eleventyComputed:
     <div class="container"><nav class="dir__tabs dir__tabs--folders" aria-label="Sections">{% for t in blogArchives %}<a href="{{ t.url }}"{% if t.key == arc.key %} aria-current="page"{% endif %}>{{ t.tab }}</a>{% endfor %}</nav></div>
   </header>
   <div class="container hub-list">
+  {%- if arc.key == "all" and editorsChoice.items.length %}
+  {#- Small screens: Editor's choice sits below the tabs, so every section's band has the same height. -#}
+  <section class="desk-picks desk-picks--list" aria-labelledby="desk-picks-h2">
+        <h2 id="desk-picks-h2">Editor's choice</h2>
+        <ol>{% for a in picks %}<li data-kind="{{ a.data.section }}"><a href="{{ a.url }}">{% if loop.first and a.data.cover %}<img src="{{ a.data.cover }}" alt="" width="1600" height="900" decoding="async">{% endif %}<strong>{{ a.data.title }}</strong></a></li>{% endfor %}</ol>
+        <p class="desk-picks__mrz" aria-hidden="true"><span>{{ "THE VERIFIED DESK" | mrzLine }}</span><span>{{ "BEVERIFIED ORG BLOG" | mrzLine }}</span></p>
+      </section>
+  {%- endif %}
   {%- if list.length %}
   <div class="grid-3 post-grid">{% for a in list %}{% include "v3/post-card.njk" %}{% endfor %}</div>
   {%- else %}<p class="hub__note">No posts in this section yet.</p>{% endif %}
