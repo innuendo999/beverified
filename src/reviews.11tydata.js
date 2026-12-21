@@ -9,6 +9,7 @@ import { profileFor, heroFacts, networkRows, factRows, certRows, incidentRow, fi
 import { fitCheckData, deployHero } from "./_lib/fit-check.js";
 import { isListed as inCertTracker } from "./_lib/cert-tracker.js";
 import { productGroups, keyFacts, bestEvidence, awardsFor, fitBlock, costAtVolume, sourceLinks } from "./_lib/review-v6.js";
+import { reviewHero } from "./_lib/review-hero.js";
 import { shownAwards } from "./_lib/awards.js";
 import { guilloche } from "./_lib/hero.js";
 import { useCaseVerdicts } from "./_lib/use-cases.js";
@@ -138,7 +139,7 @@ export default {
       return {
         year: reviewYear(p),
         g: guilloche(),
-        facts: tr ? trFacts(p, keyFacts(p), deployHero(p, d.travelRuleFit), nets) : keyFacts(p),
+        hero: reviewHero(p, tr ? trFacts(p, keyFacts(p), deployHero(p, d.travelRuleFit), nets) : keyFacts(p)),
         evidence: bestEvidence(p),
         awards: awardsFor(p, awardsAll(), d.rankings),
         fit: fitBlock(p, d.rankings, d.categories, d.providers),
