@@ -1,9 +1,9 @@
-# Certification watch, 2026-12-20
+# Certification watch, 2026-12-21
 
 ## Sources
 
 - ibeta_pad: ok, 292 rows
-- uk_dvs: ok, 68 rows
+- uk_dvs: ok, 67 rows
 - fido: ok, 4 rows
 - rivr: ok
 - lab_news: ok
@@ -21,12 +21,17 @@ None.
 
 None.
 
-## To check against the record (4)
+## To check against the record (9)
 
 - incode: Disclosed RIVR alias no longer found on the results page (normalised "pada4"): https://mdtf.org/rivr/Results
 - paravision: Disclosed RIVR alias no longer found on the results page (normalised "padp9"): https://mdtf.org/rivr/Results
 - paravision: Disclosed RIVR alias no longer found on the results page (normalised "mtds12"): https://mdtf.org/rivr/Results
 - shufti-pro: Disclosed RIVR alias no longer found on the results page (normalised "mtds15"): https://mdtf.org/rivr/Results
+- ondato: ACCS registry page changed: https://accscheme.com/registry/?reg_search=Ondato
+- paravision: ACCS registry page changed: https://accscheme.com/registry/age-estimation/paravision-inc/
+- sumsub: ACCS registry page changed: https://accscheme.com/registry/id-assurance-certification/sum-and-substance-ltd/
+- verifymy: ACCS registry page changed: https://accscheme.com/registry/age-assurance/kyc-avc-uk-ltd-verify-my-age/
+- yoti: ACCS registry page changed: https://accscheme.com/registry/?reg_search=Yoti+Ltd
 
 ## Ending within 60 days or already ended (0)
 
