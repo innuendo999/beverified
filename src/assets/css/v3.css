@@ -4763,7 +4763,7 @@ textarea.sf-in { resize: vertical; }
 
 /* ===== Review first screen, "passport" hero (owner, 2026-12-21; canvas "BeVerified: review page hero, redesign proposal", 3a) =====
    Sits on the blog band (.art-band: navy ground, glow, rosette, 4px line). The white card is the provider's data page:
-   logo, score, key facts, folded score breakdown, MRZ. */
+   logo, score, key facts, MRZ. */
 .rvp__in { position: relative; padding-top: 4px; padding-bottom: 52px; }
 .rvp__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 56px; align-items: start; margin-top: 24px; }
 .rvp__main { display: flex; flex-direction: column; gap: 24px; padding-top: 28px; min-width: 0; }
@@ -4787,7 +4787,7 @@ textarea.sf-in { resize: vertical; }
 .rvp-byline .avatar { width: 28px; height: 28px; }
 .rvp :focus-visible { outline-color: #fff; }
 .rvp-card { background: var(--surface); color: var(--ink); border-radius: var(--radius-card); overflow: hidden; box-shadow: 0 34px 70px -30px rgba(0,0,0,0.6); }
-.rvp-card__in { display: flex; flex-direction: column; gap: 18px; padding: 28px 28px 14px; }
+.rvp-card__in { display: flex; flex-direction: column; gap: 18px; padding: 28px; }
 .rvp-card__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
 .rvp-logo { display: flex; align-items: center; min-height: 64px; padding: 9px 18px; border: 1px solid var(--line-strong); border-radius: var(--radius-btn); background: var(--surface); }
 .rvp-logo img { display: block; object-fit: contain; }
@@ -4803,12 +4803,6 @@ textarea.sf-in { resize: vertical; }
 .rvp-facts dt { font-size: 13px; color: var(--muted); }
 .rvp-facts dd { margin: 1px 0 0; font-size: 17px; line-height: 1.35; font-weight: 500; overflow-wrap: anywhere; }
 .rvp-facts dd.rvp-facts__sub { font-size: 13px; line-height: 1.4; font-weight: 400; color: var(--muted); }
-.rvp-how { border-top: 1px solid var(--line); padding-top: 4px; font-size: 14px; }
-.rvp-how summary { width: fit-content; line-height: 44px; color: var(--accent); cursor: pointer; }
-.rvp-how ul { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; font-size: 13px; line-height: 20px; }
-.rvp-how li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line-soft); }
-.rvp-how li > span { color: var(--body); }
-.rvp-how li b { font-weight: 600; }
 .rvp :is(.rvp-card, .rvp-ad) :focus-visible { outline-color: var(--accent); }
 .rvp-mrz { display: grid; padding: 12px 0 12px 28px; background: var(--surface-sunk); color: var(--muted); font: 400 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .2em; white-space: nowrap; overflow: hidden; }
 .rvp-ad { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 12px 24px; background: var(--surface); color: var(--ink); border-radius: 12px; font-size: 14px; }
@@ -4838,8 +4832,7 @@ textarea.sf-in { resize: vertical; }
   .rvp-h1, .rvp-h1--m, .rvp-h1--l { font-size: 34px; }
   .rvp-verdict__lead { font-size: 18px; }
   .rvp-cta .btn { flex: 1 1 100%; }
-  .rvp-card__in { padding: 20px 20px 8px; }
+  .rvp-card__in { padding: 20px; }
   .rvp-logo { min-height: 56px; }
-  .rvp-how ul { grid-template-columns: minmax(0, 1fr); font-size: 14px; }
   .rvp-mrz { padding-left: 20px; font-size: 10px; }
 }
