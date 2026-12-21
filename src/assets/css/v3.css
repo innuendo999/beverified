@@ -1913,7 +1913,7 @@ a.mm-pv__row:hover .mm-pv__sc { color: var(--accent); }
 .bcalc__head { display: flex; flex-direction: column; gap: 6px; }
 .bcalc__form { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
 .bcalc__field { display: flex; flex-direction: column; gap: 8px; flex: 1 1 240px; border: 0; margin: 0; padding: 0; min-width: 0; }
-.bcalc__field > label, .bcalc__field > legend { font-size: 14px; font-weight: 500; color: var(--ink); padding: 0; }
+.bcalc__field > label:not(.bcalc__check), .bcalc__field > legend { font-size: 14px; font-weight: 500; color: var(--ink); padding: 0; }
 .bcalc__field > legend { margin-bottom: 8px; }
 .bcalc__field input[type="number"] { font: inherit; font-size: 20px; padding: 11px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-soft); color: var(--ink); width: 100%; box-sizing: border-box; font-variant-numeric: tabular-nums; }
 .bcalc__presets { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -2269,9 +2269,62 @@ a.mm-pv__row:hover .mm-pv__sc { color: var(--accent); }
 }
 
 /* ---- KYC cost calculator in the KYC Pricing Index hero (.pcalc reuses .bcalc*) and the compact block on /providers/kyc/ (owner approved canvas, 2026-11-20) */
-.pcalc { margin: 8px 0 32px; }
-.pcalc .bcalc__badge--proof { text-decoration: none; }
+.pcalc { margin: 8px 0 32px; padding-top: 0; }
+.pcalc__panel { margin: 0 -28px; padding: 28px; background: var(--ink); color: #fff; border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0; display: flex; flex-direction: column; gap: 24px; }
+.pcalc__panel .h-section { color: #fff; }
+.pcalc__volume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
+.pcalc__volume label, .pcalc__extras legend { font-size: 15px; font-weight: 500; padding: 0; }
+.pcalc__volume input { font: inherit; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-align: right; width: 168px; min-height: 52px; padding: 4px 14px; color: #fff; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .45); border-radius: var(--radius-btn); }
+.pcalc__panel :focus-visible { outline-color: #A9C0FF; }
+.pcalc__slider input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; --track: linear-gradient(#A9C0FF, #A9C0FF) 0 / calc(14px + var(--p, .37) * (100% - 28px)) 100% no-repeat rgba(255, 255, 255, .24); }
+.pcalc__slider input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--track); }
+.pcalc__slider input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--track); }
+.pcalc__slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .4); }
+.pcalc__slider input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .4); }
+/* Common volumes sit under their place on the logarithmic track: log(v / 100) / log(500). */
+.pcalc__ticks { position: relative; height: 44px; margin: 0 14px; }
+.pcalc__ticks button { position: absolute; top: 0; transform: translateX(-50%); min-width: 44px; min-height: 44px; padding: 0 8px; font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; color: #C4D0E8; background: none; border: 0; cursor: pointer; }
+.pcalc__ticks button:nth-child(1) { left: -14px; transform: none; padding-left: 0; text-align: left; }
+.pcalc__ticks button:nth-child(2) { left: 37.05%; }
+.pcalc__ticks button:nth-child(3) { left: 74.1%; }
+.pcalc__ticks button:nth-child(4) { right: -14px; transform: none; padding-right: 0; text-align: right; }
+.pcalc__ticks button:hover, .pcalc__ticks button[aria-pressed="true"] { color: #fff; }
+.pcalc__ticks button[aria-pressed="true"] { font-weight: 600; }
+.pcalc__extras { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.pcalc__extras legend { margin-bottom: 4px; }
+.pcalc__switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; font-size: 15px; line-height: 1.35; border-top: 1px solid rgba(255, 255, 255, .2); cursor: pointer; }
+.pcalc__switch input { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 44px; height: 26px; margin: 0; border: 1px solid #93A3C4; border-radius: 13px; background: transparent; cursor: pointer; transition: background .15s; }
+.pcalc__switch input::before { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #C4D0E8; transition: transform .15s; }
+.pcalc__switch input:checked { background: #A9C0FF; border-color: #A9C0FF; }
+.pcalc__switch input:checked::before { transform: translateX(18px); background: var(--ink); }
+.pcalc__summary { display: flex; flex-direction: column; gap: 4px; }
+.pcalc__lowest { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.pcalc__list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.pcalc__row { display: grid; grid-template-columns: 132px minmax(0, 1fr) 132px; gap: 8px 24px; align-items: start; padding: 20px 0; border-top: 1px solid var(--line); }
+.pcalc__who { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.pcalc__name { display: flex; align-items: center; gap: 8px; min-height: 30px; font-weight: 600; color: var(--ink); }
+.pcalc__name img { display: block; }
+.pcalc__proof { font-size: 13px; line-height: 1.35; color: var(--ok); }
+.pcalc__proof--warn { color: var(--bad); }
+.pcalc__mid { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pcalc__track { height: 12px; margin: 9px 0 6px; border-radius: 3px; background: var(--surface-sunk); }
+.pcalc__bar { display: block; height: 100%; border-radius: 3px; background: #9DAFCF; transition: width .25s ease-out; }
+.is-lowest .pcalc__bar { background: var(--accent); }
+.pcalc__plan { font-size: 14px; font-weight: 500; }
+.pcalc__cost { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; font-variant-numeric: tabular-nums; }
+.pcalc__month { font-size: 13px; line-height: 30px; color: var(--body); white-space: nowrap; }
+.pcalc__month b { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+@media (max-width: 640px) {
+  .pcalc { padding-top: 0; }
+  .pcalc__panel { margin: 0 -20px; padding: 24px 20px; }
+  .pcalc__volume input { width: 132px; font-size: 24px; }
+  .pcalc__extras { grid-template-columns: 1fr; }
+  .pcalc__row { grid-template-columns: minmax(0, 1fr) auto; }
+  .pcalc__mid { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .pcalc__bar, .pcalc__switch input, .pcalc__switch input::before { transition: none; } }
 .pcalc__more { margin: 0; }
+.pcalc__more .btn { white-space: normal; }
 .pcalc__nofull { font-size: 14px; line-height: 1.55; color: var(--body); }
 .pcalc__nofull summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 32px; }
 .pcalc__nofull p { margin: 8px 0 0; }
