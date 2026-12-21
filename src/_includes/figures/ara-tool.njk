@@ -1,0 +1,99 @@
+{#- AML risk assessment template (owner approved: fillable table, Excel file, low/medium/high with the rule shown; 2026-12-17).
+Data: src/_data/amlRiskAssessment.yml via amlRiskAssessmentView.js. No score, tier or benchmark.
+Without JS the table lists the rows to cover and the Excel link works. With JS the ratings and notes are editable and kept in this browser only.
+No blank lines inside the markup: markdown would end the HTML block there. -#}
+{%- set ra = amlRiskAssessmentView -%}
+<div class="ara" data-ara>
+<div class="ara__bar"><p class="ara__count" data-ara-count aria-live="polite">{{ ra.template | length }} risks to start from</p><div class="ara__btns"><a class="btn btn--secondary btn--sm" href="/assets/files/aml-risk-assessment-template.xlsx" download>Download Excel</a><button type="button" class="btn btn--secondary btn--sm" data-ara-copy hidden>Copy my table</button><button type="button" class="ara__reset" data-ara-reset hidden>Clear</button></div></div>
+<p class="ara__note">Replace each line with a risk from your own business. Ratings and notes stay in your browser. Not legal advice.</p>
+<ol class="ara__list" data-ara-list>
+{%- for r in ra.template %}{% set rowi = loop.index0 %}
+<li class="ara__row" data-ara-row><div class="ara__what"><p class="ara__area visually-hidden" data-ara-area>{{ r.area }}</p><div class="ara__name"><p class="ara__risk" data-ara-risk>{{ r.risk }}</p><svg class="ara__pen" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M11.3 2.3a1.5 1.5 0 0 1 2.1 2.1L5.6 12.2 2.5 13l.8-3.1z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></div><details class="ara__ev"><summary>What to look at</summary><p>{{ r.evidence }}</p></details></div><div class="ara__rate" data-ara-rate hidden><fieldset class="ara-seg" data-ara-g="in"><legend>Risk before controls</legend><div class="ara-seg__track">{% for l in ra.levels %}<label><input type="radio" name="ara-in-{{ rowi }}" value="{{ l }}"><span>{{ l }}</span></label>{% endfor %}</div></fieldset><fieldset class="ara-seg" data-ara-g="ct"><legend>Controls</legend><div class="ara-seg__track">{% for c in ra.controls %}<label><input type="radio" name="ara-ct-{{ rowi }}" value="{{ c }}"><span>{{ c }}</span></label>{% endfor %}</div></fieldset><p class="ara__res"><span>Risk left</span> <strong data-ara-res>Not rated</strong></p></div><label class="ara__act" data-ara-actbox hidden>Next step, owner and date<input type="text" data-ara-act maxlength="240" placeholder="e.g. sample 50 files, compliance, March"></label></li>
+{%- endfor %}
+</ol>
+<p class="ara__add"><button type="button" class="btn btn--secondary btn--sm" data-ara-add hidden>Add a risk</button> <span class="ara__copied" data-ara-said aria-live="polite"></span></p>
+<section class="ara__sum" data-ara-sum hidden aria-labelledby="ara-sum-h"><h3 id="ara-sum-h" class="ara__sum-h">Your result</h3><p class="ara__sum-n" data-ara-sum-n></p><div data-ara-sum-list></div></section>
+</div>
+<script>
+(function () {
+  var root = document.querySelector("[data-ara]");
+  if (!root) return;
+  var KEY = "bv-aml-ra-v1", LEVELS = ["Low", "Medium", "High"];
+  var $ = function (s, el) { return (el || root).querySelector(s); };
+  var rows = function () { return [].slice.call(root.querySelectorAll("[data-ara-row]")); };
+  var list = $("[data-ara-list]"), base = rows().length, saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+  var residual = function (i, c) { if (!i || !c) return ""; return c === "Strong" ? LEVELS[Math.max(0, LEVELS.indexOf(i) - 1)] : i; };
+  var get = function (li, g) { var x = li.querySelector('[data-ara-g="' + g + '"] input:checked'); return x ? x.value : ""; };
+  var set = function (li, g, v) { li.querySelectorAll('[data-ara-g="' + g + '"] input').forEach(function (x) { x.checked = x.value === v; }); };
+  var val = function (li) { return { risk: $("[data-ara-risk]", li).value !== undefined ? $("[data-ara-risk]", li).value : $("[data-ara-risk]", li).textContent, i: get(li, "in"), c: get(li, "ct"), a: $("[data-ara-act]", li).value }; };
+  var uid = 1000;
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(rows().map(val))); } catch (e) {} };
+  var say = function (t) { $("[data-ara-said]").textContent = t; setTimeout(function () { $("[data-ara-said]").textContent = ""; }, 4000); };
+  function own(li, text) {
+    var old = $("[data-ara-risk]", li), box = document.createElement("textarea");
+    box.className = "ara__risk"; box.rows = CSS.supports("field-sizing", "content") ? 1 : 2; box.maxLength = 240; box.setAttribute("data-ara-risk", ""); box.setAttribute("aria-label", "Risk");
+    box.title = "Click to rename"; box.placeholder = "Name the risk";
+    box.value = text; old.replaceWith(box);
+  }
+  function add(text) {
+    var li = rows()[0].cloneNode(true);
+    $("[data-ara-area]", li).textContent = "Your own risk";
+    $(".ara__ev", li).remove();
+    li.removeAttribute("data-left");
+    uid++; li.querySelectorAll("input[type=radio]").forEach(function (x) { x.name = x.name.replace(/\d+$/, uid); x.checked = false; });
+    $("[data-ara-act]", li).value = "";
+    list.appendChild(li); own(li, text || "");
+    return li;
+  }
+  var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
+  function apply() {
+    var n = 0, by = { High: [], Medium: [], Low: [] };
+    rows().forEach(function (li) {
+      var v = val(li), r = residual(v.i, v.c), out = $("[data-ara-res]", li);
+      out.textContent = r || "Not rated"; out.dataset.araRes = r.toLowerCase();
+      li.dataset.left = r.toLowerCase(); $("[data-ara-actbox]", li).hidden = !(r === "High" || r === "Medium");
+      if (r) { n++; by[r].push(v); }
+    });
+    var total = rows().length;
+    $("[data-ara-count]").textContent = n + " of " + total + " rated" + (by.High.length ? ", " + by.High.length + " still high" : "");
+    var sum = $("[data-ara-sum]"); sum.hidden = false;
+    $("[data-ara-sum-n]").textContent = n ? n + " of " + total + " rated: " + by.High.length + " high, " + by.Medium.length + " medium, " + by.Low.length + " low after controls." : "Rate a risk above and your result appears here.";
+    var html = "";
+    ["High", "Medium"].forEach(function (lv) {
+      if (!by[lv].length) return;
+      html += '<p class="ara__sum-lv"><span class="ara-lv" data-ara-res="' + lv.toLowerCase() + '">' + lv + '</span> ' + (lv === "High" ? "Fix these first" : "Plan these next") + '</p><ul class="ara__sum-list">' + by[lv].map(function (v) {
+        return "<li><strong>" + esc(v.risk || "Unnamed risk") + "</strong><span>" + (v.a ? esc(v.a) : "No next step yet") + "</span></li>";
+      }).join("") + "</ul>";
+    });
+    $("[data-ara-sum-list]").innerHTML = html;
+  }
+  var texts = rows().map(function (li) { return $("[data-ara-risk]", li).textContent; });
+  rows().forEach(function (li, k) { own(li, texts[k]); });
+  root.querySelectorAll("[hidden]").forEach(function (x) { if (!x.hasAttribute("data-ara-actbox") && !x.hasAttribute("data-ara-sum")) x.hidden = false; });
+  root.classList.add("is-live");
+  if (Array.isArray(saved)) saved.forEach(function (v, k) {
+    var li = rows()[k] || add("");
+    $("[data-ara-risk]", li).value = v.risk || ""; set(li, "in", v.i || ""); set(li, "ct", v.c || ""); $("[data-ara-act]", li).value = v.a || "";
+  });
+  root.addEventListener("input", function () { save(); apply(); });
+  root.addEventListener("change", function () { save(); apply(); });
+  $("[data-ara-add]").addEventListener("click", function () { var li = add(""); save(); apply(); $("[data-ara-risk]", li).focus(); });
+  var copy = function () {
+    var clean = function (s) { s = String(s).replace(/[\t\r\n]+/g, " ").trim(); return /^[=+\-@]/.test(s) ? "'" + s : s; };
+    var out = [["Area", "Risk", "Risk before controls", "Controls", "Risk left", "Next step"].join("\t")].concat(rows().map(function (li) {
+      var v = val(li); return [$("[data-ara-area]", li).textContent, v.risk, v.i, v.c, residual(v.i, v.c), v.a].map(clean).join("\t");
+    })).join("\n");
+    if (navigator.clipboard) navigator.clipboard.writeText(out).then(function () { say("Copied. Paste it into Excel or Google Sheets."); }, function () { say("Your browser blocked copying."); });
+    else say("Your browser blocked copying.");
+  };
+  $("[data-ara-copy]").addEventListener("click", copy);
+  var reset = $("[data-ara-reset]"), armed = false;
+  reset.addEventListener("click", function () {
+    if (!armed) { armed = true; reset.textContent = "Click again to clear"; setTimeout(function () { armed = false; reset.textContent = "Clear"; }, 4000); return; }
+    rows().forEach(function (li, k) { if (k >= base) li.remove(); else { $("[data-ara-risk]", li).value = texts[k]; set(li, "in", ""); set(li, "ct", ""); $("[data-ara-act]", li).value = ""; } });
+    armed = false; reset.textContent = "Clear"; try { localStorage.removeItem(KEY); } catch (e) {} apply();
+  });
+  apply();
+})();
+</script>

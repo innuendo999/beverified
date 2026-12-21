@@ -4,6 +4,9 @@
 //   - articles about a jurisdiction (front matter cover_regions) get a dot map on navy with that
 //     jurisdiction lit (Natural Earth via world-atlas, as the homepage region map);
 //   - every other article gets a geometric "raster" motif on white: navy shapes, one document blue element.
+// Section colours (owner, 21 Dec 2026, The Verified Desk variant H): raster covers sit on the section colour with white
+// text, navy shapes and one white element; map covers stay navy with the jurisdiction lit in a light tint of the section
+// colour. Same hues as [data-kind] in v3.css. Never red or green, no brown.
 // The art is drawn from the article's own data (slug seed, section, regions), never from stock or AI images.
 // A cover does NOT repeat the title: it shows cover_label (2-4 words).
 //
@@ -28,11 +31,14 @@ import { feature } from "topojson-client";
 import { geoContains, geoBounds, geoCentroid, geoArea } from "d3-geo";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = path.join(ROOT, "src/assets/img/covers");
+const OUT = process.env.COVERS_OUT || path.join(ROOT, "src/assets/img/covers");
 const FONT = pathToFileURL(path.join(ROOT, "src/assets/fonts/Geist-Variable.woff2")).href;
 const SECTIONS = { guide: ["01", "Guide"], news: ["02", "News"], publications: ["03", "Research"], compare: ["04", "Comparison"], recap: ["05", "Recap"] };
 const INK = "#0B1730", BLUE = "#1F4FD8", WHITE = "#FFFFFF";
 const W = 1600, H = 900;
+// Section colours: [deep, base, light tint]. White on deep or base is at least 5:1.
+const HUES = { guide: ["#1638B8", "#2456F0", "#9DB6FF"], news: ["#4A2FC4", "#6B4EF0", "#BFB1FF"], publications: ["#76157F", "#A21CAF", "#F3B0F7"],
+  compare: ["#05566E", "#0A7896", "#86DCEF"], recap: ["#0B1730", "#1E2F5E", "#9DB6FF"] };
 
 const args = process.argv.slice(2);
 const force = args.includes("--force");
@@ -234,6 +240,7 @@ function map() {
   return MAP;
 }
 function dotMap(a) {
+  const LIT = HUES[a.section][2];
   const { land, countries } = map();
   const ids = a.regions.flatMap((c) => REGIONS[c]);
   const shapes = countries.filter((c) => ids.includes(c.id));
@@ -265,7 +272,7 @@ function dotMap(a) {
     if (!geoContains(land, pt)) continue;
     const f = shapes.find((f) => geoContains(f, pt)), on = !!f;
     if (on) { litCount++; hit.add(f.id); }
-    s += circ(ox + i * pitch, oy + j * pitch, view.world ? (on ? 2.6 : 2) : on ? 4.4 : 3.2, on ? "#9DB6FF" : "#2A3C66");
+    s += circ(ox + i * pitch, oy + j * pitch, view.world ? (on ? 2.6 : 2) : on ? 4.4 : 3.2, on ? LIT : "#2A3C66");
   }
   // a region with no dot at this pitch (Singapore, Hong Kong): a dot and a ring at each of its countries' centroids
   for (const code of a.regions) {
@@ -274,7 +281,7 @@ function dotMap(a) {
     for (const f of fs_) {
       const [lon, lat] = geoCentroid(f);
       const px = ox + ((lon - view.lon0) / step) * pitch, py = oy + ((view.lat0 - lat) / step) * pitch;
-      s += circ(px, py, view.world ? 3.4 : 6, "#9DB6FF") + `<circle cx="${n1(px)}" cy="${n1(py)}" r="${view.world ? 12 : 22}" fill="none" stroke="#9DB6FF" stroke-width="2"/>`;
+      s += circ(px, py, view.world ? 3.4 : 6, LIT) + `<circle cx="${n1(px)}" cy="${n1(py)}" r="${view.world ? 12 : 22}" fill="none" stroke="${LIT}" stroke-width="2"/>`;
     }
   }
   if (!litCount && !shapes.length) throw new Error(`${a.slug}: cover_regions matched no country`);
@@ -285,24 +292,27 @@ function dotMap(a) {
 const logo = (bars, accent, text) => `<div class="logo" style="color:${text}"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="3" y="12" width="4.5" height="9" rx="1" fill="${bars}"/><rect x="9.75" y="8" width="4.5" height="13" rx="1" fill="${bars}"/><rect x="16.5" y="3" width="4.5" height="18" rx="1" fill="${accent}"/></svg>BeVerified</div>`;
 function html(a) {
   const [num, sec] = SECTIONS[a.section];
-  const base = `@font-face{font-family:Geist;src:url('${FONT}') format('woff2');font-weight:100 900}
+  const base_css = `@font-face{font-family:Geist;src:url('${FONT}') format('woff2');font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:${W}px;height:${H}px;overflow:hidden;font-family:Geist,sans-serif;-webkit-font-smoothing:antialiased}
 .logo{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:600;letter-spacing:-0.03em}
 .label{position:absolute;left:80px;width:620px;font-size:92px;font-weight:600;letter-spacing:-0.045em;line-height:0.98}`;
   if (a.regions.length) {
-    return `<!doctype html><html><head><meta charset="utf-8"><style>${base}</style></head><body style="background:${INK}">
+    return `<!doctype html><html><head><meta charset="utf-8"><style>${base_css}</style></head><body style="background:${INK}">
 <svg style="position:absolute;inset:0" width="${W}" height="${H}">${dotMap(a)}</svg>
 <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,23,48,.96) 0%,rgba(11,23,48,.85) 34%,rgba(11,23,48,0) 52%)"></div>
-<div style="position:absolute;left:80px;right:80px;top:64px;display:flex;justify-content:space-between;align-items:center">${logo(WHITE, "#7E9BF0", WHITE)}<div style="font-size:24px;font-weight:500;color:#C9D4F2"><span style="color:#9DB6FF;font-weight:600">${num}</span>&nbsp;&nbsp;${sec}</div></div>
+<div style="position:absolute;left:80px;right:80px;top:64px;display:flex;justify-content:space-between;align-items:center">${logo(WHITE, HUES[a.section][2], WHITE)}<div style="font-size:24px;font-weight:500;color:#DCE3F5"><span style="color:${HUES[a.section][2]};font-weight:600">${num}</span>&nbsp;&nbsp;${sec}</div></div>
 <div class="label" style="bottom:80px;color:${WHITE}">${esc(a.label)}</div>
 </body></html>`;
   }
   const r = rng(a.slug);
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${base}</style></head><body style="background:${WHITE}">
-<div style="position:absolute;left:80px;right:80px;top:64px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid ${INK};padding-bottom:22px">${logo(INK, BLUE, INK)}<div style="font-size:24px;font-weight:500;color:${INK}"><span style="color:${BLUE};font-weight:600">${num}</span>&nbsp;&nbsp;${sec}</div></div>
-<svg style="position:absolute;inset:0" width="${W}" height="${H}"><defs><clipPath id="k"><rect x="780" y="170" width="740" height="650"/></clipPath></defs><g clip-path="url(#k)">${MOTIFS[a.motif](r, 780, 170, 740, 640)}</g></svg>
-<div class="label" style="bottom:80px;color:${INK}">${esc(a.label)}</div>
+  const [deep, base] = HUES[a.section];
+  let motif = MOTIFS[a.motif](r, 780, 170, 740, 640).split(WHITE).join("__HOLE__").split(BLUE).join(WHITE).split("__HOLE__").join(base);
+  if (a.section === "recap") motif = motif.split(INK).join(HUES.recap[2]);
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${base_css}</style></head><body style="background:linear-gradient(120deg,${deep} 0%,${deep} 35%,${base} 100%) fixed"><style>html{background:${base}}</style>
+<div style="position:absolute;left:80px;right:80px;top:64px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid rgba(255,255,255,.55);padding-bottom:22px">${logo(WHITE, HUES[a.section][2], WHITE)}<div style="font-size:24px;font-weight:500;color:${WHITE}"><span style="color:${HUES[a.section][2]};font-weight:600">${num}</span>&nbsp;&nbsp;${sec}</div></div>
+<svg style="position:absolute;inset:0" width="${W}" height="${H}"><defs><clipPath id="k"><rect x="780" y="170" width="740" height="650"/></clipPath></defs><g clip-path="url(#k)">${motif}</g></svg>
+<div class="label" style="bottom:80px;color:${WHITE}">${esc(a.label)}</div>
 </body></html>`;
 }
 
@@ -328,9 +338,9 @@ async function render(a) {
     "--force-device-scale-factor=1", `--window-size=${W},${H}`, `--user-data-dir=${path.join(tmp, "p-" + a.slug)}`,
     `--screenshot=${path.join(OUT, `${a.slug}.png`)}`, "--virtual-time-budget=2000", pathToFileURL(page).href]);
 }
-// a few Chrome processes at a time
+// a few Chrome processes at a time (html gets the ground colour too, so a short viewport never shows white)
 const queue = [...todo];
-await Promise.all(Array.from({ length: Math.min(6, queue.length) }, async () => { while (queue.length) await render(queue.shift()); }));
+await Promise.all(Array.from({ length: Math.min(3, queue.length) }, async () => { while (queue.length) await render(queue.shift()); }));
 const done = todo.length;
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`covers: ${done} rendered, ${list.length} articles`);

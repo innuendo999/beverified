@@ -1,0 +1,12 @@
+{#- Risk assessment failures. Firm, regulator, date and document come from enforcement.yml; data: amlRiskAssessment.yml (cases). -#}
+<div class="mlc mlc--scr" role="list">
+{%- for c in amlRiskAssessmentView.cases %}
+  <article class="mlc__case" role="listitem">
+    <p class="mlc__who"><span class="mlc__reg">{{ regulators.items[c.it.regulator].short }}</span> <span class="mlc__date">{{ c.it.date | displayDate }}</span></p>
+    <p class="mlc__firm">{{ "A bank the CSSF did not name" if c.it.firm == "Firm not named by the regulator" else c.it.firm }}</p>
+    <p class="mlc__text">{{ c.text }}</p>
+    <p class="mlc__doc"><a href="{{ c.it.document.url }}" rel="noopener">{{ regulators.items[c.it.regulator].short }} document, {{ c.pin }}<span class="visually-hidden"> (external)</span>&nbsp;<span aria-hidden="true">↗</span></a> · <a href="/aml-fines/#{{ c.it.id }}">Tracker entry<span class="visually-hidden">: {{ c.it.firm }}</span></a></p>
+    <p class="mlc__read"><span>What it shows</span> {{ c.lesson }}</p>
+  </article>
+{%- endfor %}
+</div>

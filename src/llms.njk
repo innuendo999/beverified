@@ -36,7 +36,7 @@ Key facts for citation:
 
 ## Guides
 {% for a in collections.articles | inSection("guide") %}
-- [{{ a.data.title }}]({{ site.url }}{{ a.url }}): {{ a.data.seoDescription }}{% endfor %}
+- [{{ a.data.title }}]({{ site.url }}{{ a.url }}): {{ a.data.seoDescription }}{% if a.data.layout == "guide-feature.njk" and a.data.takeaways.length %} What we found: {{ a.data.takeaways | join(" ") }}{% endif %}{% endfor %}
 
 ## Glossary
 - [KYC, AML and identity verification glossary]({{ site.url }}/glossary/)

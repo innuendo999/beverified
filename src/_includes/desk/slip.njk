@@ -1,0 +1,9 @@
+{#- "Verified by BeVerified" slip: check date and author, then the findings (front matter takeaways). Replaces the
+    Key takeaways box (owner, 20 and 21 Dec 2026; no source count, owner 21 Dec). The same sentences go to the schema
+    abstract and llms.txt. -#}
+{%- if takeaways.length %}
+<section class="gf-slip" aria-labelledby="gf-slip-h">
+  <h2 id="gf-slip-h" class="gf-slip__line"><span>Verified by BeVerified</span>{% if updated or published %}<span>Checked <time datetime="{{ (updated or published) | iso }}">{{ (updated or published) | displayDate }}</time></span>{% endif %}{% if au %}<span>{{ au.name }}</span>{% endif %}</h2>
+  <ol class="gf-slip__found">{% for t in takeaways %}<li>{{ t }}</li>{% endfor %}</ol>
+</section>
+{%- endif %}
