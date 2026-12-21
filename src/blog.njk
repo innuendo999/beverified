@@ -13,36 +13,31 @@ eleventyComputed:
 ---
 {#- Blog index and section archives (old WordPress /category/<section>/ URLs). Design: design/Blog Index V3 (Desktop).dc.html -#}
 {%- set list = collections.articles | inSection(arc.key) -%}
+{#- Card on the band: Editor's choice where the owner picked (editorsChoice.yml), else the section's newest three. -#}
+{%- set picks = [] -%}
+{%- set chosen = editorsChoice[arc.key] -%}
+{%- if chosen and chosen.length %}{% for u in chosen %}{% for a in collections.articles %}{% if a.url == u %}{% set picks = (picks.push(a), picks) %}{% endif %}{% endfor %}{% endfor %}
+{%- set picksTitle = "Editor's choice" -%}
+{%- else %}{% for a in list %}{% if loop.index <= 3 %}{% set picks = (picks.push(a), picks) %}{% endif %}{% endfor %}
+{%- set picksTitle = {"news": "Latest news", "recap": ("Latest recap" if picks.length == 1 else "Latest recaps"), "compare": "Latest comparisons"}[arc.key] or "Latest" -%}
+{%- endif -%}
 <main id="main" class="hub desk">
   {#- The Verified Desk band (owner chose variant H with folder tabs, 21 Dec 2026): navy, glow in the section colour,
-      Editor's choice card on /blog/, section tabs as folder tabs on the band's bottom edge. -#}
+      a card on the right (Editor's choice or the newest three), section tabs as folder tabs on the band's bottom edge. -#}
   <header class="art-band art-band--hub" data-kind="{{ 'guide' if arc.key == 'all' else arc.key }}">
-    <div class="container art-band__in hub-band{% if arc.key == 'all' and editorsChoice.items.length %} hub-band--picks{% endif %}">
+    <div class="container art-band__in hub-band{% if picks.length %} hub-band--picks{% endif %}">
       <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li class="sep" aria-hidden="true">›</li>{% if arc.key != "all" %}<li><a href="/blog/">Blog</a></li><li class="sep" aria-hidden="true">›</li>{% endif %}<li aria-current="page">{{ arc.crumb }}</li></ol></nav>
       <div class="hub-band__text">
         <h1 class="h-display">{{ arc.h1 }}</h1>
         <p>{% if arc.key == "all" %}<strong>The Verified Desk.</strong> {% endif %}{{ arc.lede }}</p>
       </div>
-      {%- if arc.key == "all" and editorsChoice.items.length %}
-      {%- set picks = [] %}{% for u in editorsChoice.items %}{% for a in collections.articles %}{% if a.url == u %}{% set picks = (picks.push(a), picks) %}{% endif %}{% endfor %}{% endfor %}
-      <section class="desk-picks desk-picks--band" aria-labelledby="desk-picks-h">
-        <h2 id="desk-picks-h">Editor's choice</h2>
-        <ol>{% for a in picks %}<li data-kind="{{ a.data.section }}"><a href="{{ a.url }}">{% if loop.first and a.data.cover %}<img src="{{ a.data.cover }}" alt="" width="1600" height="900" decoding="async">{% endif %}<strong>{{ a.data.title }}</strong></a></li>{% endfor %}</ol>
-        <p class="desk-picks__mrz" aria-hidden="true"><span>{{ "THE VERIFIED DESK" | mrzLine }}</span><span>{{ "BEVERIFIED ORG BLOG" | mrzLine }}</span></p>
-      </section>
-      {%- endif %}
+      {%- if picks.length %}{% set pid = "desk-picks-h" %}{% set pcls = "desk-picks--band" %}{% include "desk/picks.njk" %}{% endif %}
     </div>
     <div class="container"><nav class="dir__tabs dir__tabs--folders" aria-label="Sections">{% for t in blogArchives %}<a href="{{ t.url }}"{% if t.key == arc.key %} aria-current="page"{% endif %}>{{ t.tab }}</a>{% endfor %}</nav></div>
   </header>
   <div class="container hub-list">
-  {%- if arc.key == "all" and editorsChoice.items.length %}
-  {#- Small screens: Editor's choice sits below the tabs, so every section's band has the same height. -#}
-  <section class="desk-picks desk-picks--list" aria-labelledby="desk-picks-h2">
-        <h2 id="desk-picks-h2">Editor's choice</h2>
-        <ol>{% for a in picks %}<li data-kind="{{ a.data.section }}"><a href="{{ a.url }}">{% if loop.first and a.data.cover %}<img src="{{ a.data.cover }}" alt="" width="1600" height="900" decoding="async">{% endif %}<strong>{{ a.data.title }}</strong></a></li>{% endfor %}</ol>
-        <p class="desk-picks__mrz" aria-hidden="true"><span>{{ "THE VERIFIED DESK" | mrzLine }}</span><span>{{ "BEVERIFIED ORG BLOG" | mrzLine }}</span></p>
-      </section>
-  {%- endif %}
+  {#- Small screens: the card sits below the tabs, so every section's band has the same height. -#}
+  {%- if picks.length %}{% set pid = "desk-picks-h2" %}{% set pcls = "desk-picks--list" %}{% include "desk/picks.njk" %}{% endif %}
   {%- if list.length %}
   <div class="grid-3 post-grid">{% for a in list %}{% include "v3/post-card.njk" %}{% endfor %}</div>
   {%- else %}<p class="hub__note">No posts in this section yet.</p>{% endif %}
