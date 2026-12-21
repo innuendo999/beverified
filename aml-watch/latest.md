@@ -1,6 +1,6 @@
-# AML watch 2026-12-20
+# AML watch 2026-12-21
 
-149 of 166 pages read for 18 providers in the AML ranking.
+153 of 170 pages read for 18 providers in the AML ranking.
 
 ## Record claims the cited page no longer supports
 
@@ -12,10 +12,8 @@ The record cites this page for the field, but the list or term is no longer on i
 - **SEON** (seon) `capabilities.alert_reporting`: term for alert_reporting not found. https://docs.seon.io/whatsnew/advanced-tools-for-risk-based-aml-compliance
 - **AML Watcher** (amlwatcher) `capabilities.list_coverage`: lists not found: ofac, uk, un. https://amlwatcher.com/sanctions-screening/
 - **AML Watcher** (amlwatcher) `capabilities.fuzzy_matching`: term for fuzzy_matching not found. https://amlwatcher.com/pep-screening/
-- **AML Watcher** (amlwatcher) `capabilities.secondary_identifiers`: term for secondary_identifiers not found. https://amlwatcher.com/pep-screening/
-- **AML Watcher** (amlwatcher) `capabilities.calibration_docs`: term for calibration_docs not found. https://amlwatcher.com/pep-screening/
-- **AML Watcher** (amlwatcher) `integration.webhooks`: term for webhooks not found. https://amlwatcher.com/pep-screening/
 - **AML Watcher** (amlwatcher) `capabilities.data_provenance`: term for data_provenance not found. https://amlwatcher.com/press-release/aml-watcher-announces-availability-of-its-proprietary-databases-over-mcp-server/
+- **AML Watcher** (amlwatcher) `capabilities.calibration_docs`: term for calibration_docs not found. https://doc.amlwatcher.com/docs/Search/
 - **KYC Hub** (kychub) `capabilities.whitelisting`: term for whitelisting not found. https://www.kychub.com/adverse-media-screening
 - **KYC Hub** (kychub) `capabilities.alert_reporting`: term for alert_reporting not found. https://www.kychub.com/compliance-case-management
 - **KYC Hub** (kychub) `capabilities.data_provenance`: term for data_provenance not found. https://www.kychub.com/sanctions-screening
@@ -47,16 +45,16 @@ The record cites this page for the field, but the list or term is no longer on i
 - **Napier** (napier) `capabilities.alert_reporting`: term for alert_reporting not found. https://www.napier.ai/client-screening
 - **Napier** (napier) `capabilities.model_validation`: term for model_validation not found. https://www.napier.ai/client-screening
 - **SmartSearch** (smartsearch) `capabilities.case_management.four_eyes`: term for four_eyes not found. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
+- **SmartSearch** (smartsearch) `capabilities.list_updates`: no stated update time found on the page. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
+- **SmartSearch** (smartsearch) `capabilities.transliteration`: term for transliteration not found. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
 - **SmartSearch** (smartsearch) `capabilities.transfer_screening`: term for transfer_screening not found. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
 - **SmartSearch** (smartsearch) `capabilities.alert_reporting`: term for alert_reporting not found. https://www.smartsearch.com/solutions/configurability-and-automation
-- **Strise** (strise) `capabilities.fuzzy_matching`: term for fuzzy_matching not found. https://strise.ai/product/screening-and-alert-triage
 
 ## Candidates: terms found where the record says not disclosed
 
 A term is not a point. Read the passage on the page; change the record only if it states the feature plainly.
 
 - **KYC Hub** (kychub) `capabilities.calibration_docs`: "nd adverse media in 100+ languages. You can configure match thresholds, fuzzy logic and rescreen cadences per segment. Alerts rou"
-- **Shufti Pro** (shufti-pro) `capabilities.calibration_docs`: "ust name similarity. CONFIGURABLE NAME-MATCHING ENGINE Fine-tune matching with phonetic, diacritic, transliteration, name-order, a"
 - **Shufti Pro** (shufti-pro) `capabilities.model_validation`: "nitoring solution with implementation, integration and rule-tuning services. Your compliance team retains ownership of monitoring poli"
 - **Shufti Pro** (shufti-pro) `capabilities.transfer_screening`: "fraud risk during the verification process. --> --> Crypto Wallet Screening Screen crypto wallet addresses and associated entities agai"
 - **RelyComply** (relycomply) `capabilities.calibration_docs`: "character differences. Clear or escalate Matches below your threshold are recorded and cleared. Those above it open a case. Inves"
@@ -65,8 +63,8 @@ A term is not a point. Read the passage on the page; change the record only if i
 - **KYCAID** (kycaid) `capabilities.model_validation`: "teps. The system is specifically trained to recognise these test files. Environments Test When you upload a test document using a"
 - **KYC360** (kyc360) `capabilities.transliteration`: "uage name matching Yes Select name aliases held in multiple scripts (for example Cyrillic and Japanese) from flagged Dow Jones"
 - **Napier** (napier) `capabilities.calibration_docs`: "e layers. Multi-configuration screening lets your team tune thresholds and rules per customer risk profile first, cutting out the"
-- **SmartSearch** (smartsearch) `capabilities.calibration_docs`: "are rescreened every night for changes in status. Advanced fuzzy matching accounts for aliases, misspellings, transliteratio"
-- **Strise** (strise) `capabilities.calibration_docs`: "be treated. Set risk weights, escalation rules, and review thresholds once, then the same policy applies consistently across eve"
+- **SmartSearch** (smartsearch) `capabilities.list_coverage`: lists named on a watched page but not in the record: ofac
+- **SmartSearch** (smartsearch) `capabilities.calibration_docs`: "ge. Names, aliases, and supporting identifying information. Fuzzy matching to identify potential name variations. Review pote"
 - **Sardine** (sardine) `capabilities.whitelisting`: "cument Verification","pages":[]},{"group":"Blocklist \u0026 Allowlist","pages":[]},{"group":"Custom List","pages":[]},{"group":"F"
 - **Sardine** (sardine) `capabilities.calibration_docs`: "ions risk faster with real-time AI screening & configurable thresholds --- **Quick links:** [Human page](https://www.sardine.ai/s"
 - **Sardine** (sardine) `capabilities.model_validation`: "creates a clear audit trail for internal quality assurance, model validation, and regulatory examinations. Sardine provides explainable"
@@ -74,8 +72,9 @@ A term is not a point. Read the passage on the page; change the record only if i
 
 ## Changes since the last run
 
-None (or first run).
+Lists, terms or stated update times added (+) or removed (-) on a page since the previous read.
 
+- SmartSearch (smartsearch-c5636a): lists +ofac; terms -transliteration -ongoing_trigger; update times -updated daily. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
 
 ## Pages we could not read
 
