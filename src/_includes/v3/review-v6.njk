@@ -5,74 +5,77 @@
 {%- set v = v6 %}{% set sp = v.sponsor %}{% set ev = site.v3.evidence %}
 <main id="main" class="rv6">
 
-<div class="rv6-hero">
-  <svg class="rv6-hero__guilloche" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">{% for g in v.g %}<path d="{{ g.d }}"{% if g.strong %} class="is-strong"{% endif %}/>{% endfor %}</svg>
-  <div class="container rv6-hero__in">
+{#- First screen: the "passport" hero (owner, 2026-12-21; canvas "BeVerified: review page hero, redesign proposal", board 3a).
+    Ground, rosette and breadcrumb colours come from the blog band (.art-band). Data: v6.hero (src/_lib/review-hero.js). -#}
+{%- set h = v.hero %}
+<header class="art-band rvp">
+  <div class="container rvp__in">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <ol><li><a href="/">Home</a></li><li class="sep" aria-hidden="true">›</li><li><a href="/providers/">Reviews</a></li><li class="sep" aria-hidden="true">›</li><li aria-current="page">{{ p.name }}</li></ol>
     </nav>
-    <div class="rv6-hero__grid">
-      <div class="rv6-hero__main">
-        <div class="rv6-brand">
-          {%- if p.logo.wordmark %}<img class="wordmark" src="{{ p.logo.wordmark }}" alt="{{ p.name }} logo">{% else %}<span class="wordmark-text">{{ p.name }}</span>{% endif %}
-          {%- if p.rebranded_to %}<span class="rv6-brand__note">now {{ p.rebranded_to }}</span>{% endif %}
-        </div>
-        <h1 id="h1" class="rv6-h1">{{ p.seo.h1 or (p.name + " Review") }}</h1>
-        {%- if p.verdict %}<p class="rv6-verdict">{{ p.verdict }}</p>{% endif %}
-        <div class="rv6-byline">
-          {%- if author %}<img class="avatar" src="{{ author.photo }}" alt=""><span>By {% if author.url %}<a href="{{ author.url }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}</span><span class="dot" aria-hidden="true">·</span>{% endif %}
-          {%- if p.last_verified %}<span>Facts re-checked <time datetime="{{ p.last_verified }}">{{ p.last_verified | displayDate }}</time></span><span class="dot" aria-hidden="true">·</span>{% endif %}
-          <a href="#method">How we review</a>
-        </div>
-        {%- if p.link.url and (p.link.type == "affiliate" or p.link.type == "paid") %}<p class="rv6-disclosure">{{ site.v3.disclosure }} <a href="{{ site.v3.disclosureHref }}">How we make money</a></p>{% endif %}
-        <div class="rv6-cta">
+    <div class="rvp__grid">
+      <div class="rvp__main">
+        <h1 id="h1" class="rvp-h1 {{ h.size }}">{{ h.h1 }}</h1>
+        {%- if h.lead %}<div class="rvp-verdict"><p class="rvp-verdict__lead">{{ h.lead }}</p>{% if h.rest %}<p>{{ h.rest }}</p>{% endif %}</div>{% endif %}
+        {%- if p.link.url and (p.link.type == "affiliate" or p.link.type == "paid") %}<p class="rvp-disclosure">{{ site.v3.disclosure }} <a href="{{ site.v3.disclosureHref }}">How we make money</a></p>{% endif %}
+        <div class="rvp-cta">
           {%- if p.link.url %}<a class="btn btn--primary" href="{{ p.link.url }}" rel="{{ p.link | outRel }}" target="_blank" data-vendor="{{ p.slug }}">Visit {{ p.name }} <span aria-hidden="true">↗</span></a>{% if (p.link.type == "paid" or p.link.type == "affiliate") and p.link.label != false %}<span class="paid-note">Sponsored link</span>{% endif %}{% endif %}
           {%- if v.alts.length %}<a class="btn btn--secondary" href="#alternatives">Compare {{ v.alts.length }} alternative{% if v.alts.length > 1 %}s{% endif %}</a>{% endif %}
         </div>
-      </div>
-
-      <div class="rv6-side">
-        {%- if sp %}
-        <div class="rv6-ad">
-          <span class="rv6-ad__label">Sponsored</span>
-          <a class="rv6-ad__name" href="/providers/{{ sp.provider.slug }}/">{{ sp.provider.name }}</a>
-          <span class="rv6-ad__meta num">{{ sp.provider.score | score1 }} · #{{ sp.rank }} in {{ sp.category }}</span>
-          <a class="rv6-ad__go" href="{{ sp.provider.link.url }}" data-ad data-vendor="{{ sp.provider.slug }}" data-vendor-kind="ad" target="_blank">Visit <span aria-hidden="true">↗</span></a>
+        <div class="rvp-byline">
+          {%- if author %}<img class="avatar" src="{{ author.photo }}" alt=""><span>By {% if author.url %}<a href="{{ author.url }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}</span>{% endif %}
+          {%- if p.last_verified %}<span>Facts re-checked <time datetime="{{ p.last_verified }}">{{ p.last_verified | displayDate }}</time></span>{% endif %}
         </div>
-        {%- endif %}
-        {%- if p.score != null %}
-        <div class="rv6-score">
-          <div class="rv6-score__in">
-            <div class="rv6-score__label">BeVerified score</div>
-            <div class="rv6-score__row"><span class="rv6-score__num">{{ p.score | score1 }}</span><span class="rv6-score__of">/ 5</span>{% set gw = p.score | grade(p.methodology) %}{% if gw %}<span class="rv6-score__grade">{{ gw }}</span>{% endif %}</div>{% if p.score and not gw %}<p class="rv6-score__legacy">Method {{ p.methodology }} · re-score pending <a href="{{ site.v3.methodologyHref }}">Why</a></p>{% endif %}
-            <div class="rv6-score__bar" role="img" aria-label="{{ p.score | score1 }} out of 5"><i style="width:{{ p.score * 20 }}%"></i></div>
-            {%- if v.awards.headline %}<a class="rv6-score__award" href="#awards">{% icon "award", "", 16 %}<span>{{ v.awards.headline }}</span></a>{% endif %}
-            {%- if v.evidence %}<p class="rv6-score__ev"><span aria-hidden="true">◆</span> {{ v.evidence }}</p>{% endif %}
-            {%- if p.score_breakdown and p.score_breakdown.length %}
-            <details class="rv6-score__how">
+      </div>
+      <div class="rvp__side">
+        <section class="rvp-card" aria-label="BeVerified score and key facts">
+          <div class="rvp-card__in">
+            <div class="rvp-card__top">
+              <div class="rvp-logo">{% if h.logo %}<img src="{{ h.logo.src }}" width="{{ h.logo.w }}" height="{{ h.logo.h }}" alt="{{ p.name }} logo">{% else %}<span class="wordmark-text">{{ p.name }}</span>{% endif %}</div>
+              {%- if p.score != null %}{% set gw = p.score | grade(p.methodology) %}
+              <p class="rvp-score"><span class="visually-hidden">BeVerified score </span><b class="num">{{ p.score | score1 }}</b><span class="rvp-score__of">/ 5</span>{% if gw %}<span class="rvp-score__grade">{{ gw }}</span>{% endif %}</p>
+              {%- endif %}
+            </div>
+            {%- if p.rebranded_to or v.awards.headline or v.evidence or (p.score and not gw) %}
+            <div class="rvp-notes">
+              {%- if p.rebranded_to %}<span>Now {{ p.rebranded_to }}</span>{% endif %}
+              {%- if v.awards.headline %}<a href="#awards">{{ v.awards.headline }}</a>{% endif %}
+              {%- if v.evidence %}<span class="rvp-notes__ok">{{ v.evidence }}</span>{% endif %}
+              {%- if p.score and not gw %}<span class="rvp-notes__old">Method {{ p.methodology }}, re-score pending</span>{% endif %}
+            </div>
+            {%- endif %}
+            {%- if h.facts.length %}
+            <dl class="rvp-facts">
+              {%- for f in h.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd>{% if f.sub %}<dd class="rvp-facts__sub">{{ f.sub }}</dd>{% endif %}</div>{% endfor %}
+            </dl>
+            {%- endif %}
+            {%- if p.score != null and p.score_breakdown and p.score_breakdown.length %}
+            <details class="rvp-how">
               <summary>How the {{ p.score | score1 }} is made</summary>
               <ul>
                 {%- for b in p.score_breakdown %}
-                <li><span>{{ b.criterion }}{% if b.evidence == "independent" %} <span aria-label="independent evidence">◆</span>{% endif %}</span><span class="rv6-score__mini" aria-hidden="true"><i style="width:{{ (b.score or 0) * 20 }}%"></i></span><b class="num">{% if b.score != null %}{{ b.score | score1 }}{% else %}n/a{% endif %}</b></li>
+                <li><span>{{ b.criterion }}{% if b.evidence == "independent" %} <span class="rv6-ok" role="img" aria-label="independent evidence">◆</span>{% endif %}</span><b class="num">{% if b.score != null %}{{ b.score | score1 }}{% else %}n/a{% endif %}</b></li>
                 {%- endfor %}
               </ul>
             </details>
             {%- endif %}
           </div>
-          <div class="rv6-mrz" aria-hidden="true">{{ (p.name + "<<SCORE<" + (p.score | score1) + "<<CHECKED<" + (p.last_verified or "")) | mrzLine }}</div>
+          <div class="rvp-mrz" aria-hidden="true"><span>{{ (p.name + ("<<SCORE<" + (p.score | score1) if p.score != null else "")) | mrzLine }}</span><span>{{ ("CHECKED " + ((p.last_verified or "") | string | replace("-", "")) + " BEVERIFIED ORG") | mrzLine }}</span></div>
+        </section>
+        {%- if sp %}
+        <div class="rvp-ad">
+          <span class="rvp-ad__label">Sponsored</span>
+          <a class="rvp-ad__name" href="/providers/{{ sp.provider.slug }}/">{{ sp.provider.name }}</a>
+          <span class="rvp-ad__meta num">{{ sp.provider.score | score1 }} · #{{ sp.rank }} in {{ sp.category }}</span>
+          <a class="rvp-ad__go" href="{{ sp.provider.link.url }}" data-ad data-vendor="{{ sp.provider.slug }}" data-vendor-kind="ad" target="_blank">Visit <span aria-hidden="true">↗</span></a>
         </div>
         {%- endif %}
       </div>
     </div>
   </div>
-</div>
+</header>
 
 <div class="container">
-  {%- if v.facts.length %}
-  <dl class="rv6-facts">
-    {%- for f in v.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd>{% if f.sub %}<dd class="rv6-facts__sub">{{ f.sub }}</dd>{% endif %}</div>{% endfor %}
-  </dl>
-  {%- endif %}
   <nav class="rv6-nav" aria-label="On this page">{% for n in v.nav %}<a href="#{{ n[0] }}">{{ n[1] }}</a>{% endfor %}</nav>
 </div>
 
@@ -157,6 +160,7 @@
   {#- Pricing -#}
   <section id="pricing" aria-labelledby="pr-h">
     <div class="rv6-head"><h2 id="pr-h" class="rv6-h2">{{ p.name }} pricing</h2>{% if p.pricing.verified %}<span class="rv6-head__note">Pricing verified: <b>{{ p.pricing.verified | displayDate }}</b>{% if v.src[v.priceSrc] %} on <a href="{{ v.src[v.priceSrc] }}" rel="nofollow noopener" target="_blank">{{ v.priceSrcLabel or (p.name + '’s site') }}</a>{% endif %}</span>{% endif %}</div>
+    {%- if v.hero.price %}<p class="rv6-p rv6-pricelead">{{ v.hero.price }}</p>{% endif %}
     {%- if v.plans.length %}
     <div class="rv6-plans">
       {%- for pl in v.plans %}
@@ -303,7 +307,7 @@
     <div class="rv6-doc">
       <div class="rv6-doc__head">
         <span class="rv6-seal" aria-hidden="true">BV</span>
-        <div><p class="rv6-doc__kicker">{{ v.legal or p.name }}{% for f in p.facts %}{% if f.label == "HQ" or f.label == "Founded" %} · {% if v.src[f.source] %}<a href="{{ v.src[f.source] }}" rel="nofollow noopener" target="_blank">{% endif %}{% if f.label == "Founded" %}founded {% endif %}{{ f.value }}{% if v.src[f.source] %}</a>{% endif %}{% endif %}{% endfor %}</p>
+        <div><p class="rv6-doc__kicker">{{ v.legal or p.name }}{% for f in p.facts %}{% if f.label == "HQ" or f.label == "Headquarters" or f.label == "Founded" %} · {% if v.src[f.source] %}<a href="{{ v.src[f.source] }}" rel="nofollow noopener" target="_blank">{% endif %}{% if f.label == "Founded" %}founded {% endif %}{{ f.value }}{% if v.src[f.source] %}</a>{% endif %}{% endif %}{% endfor %}</p>
         <p class="rv6-doc__title">{{ v.confirmed.length }} confirmed with the issuer · {{ v.claimed.length }} vendor claim{% if v.claimed.length != 1 %}s{% endif %} · {{ v.incidents.length }} incident{% if v.incidents.length != 1 %}s{% endif %}</p></div>
       </div>
       <div class="rv6-doc__body">

@@ -24,14 +24,15 @@ Fields prefixed `legacy_` hold what the old pages showed. They are kept for refe
 | link.button | `primary` (dark Visit site) or `quiet` ("Official website ↗"), decided per provider by the owner; default primary for paid/affiliate, quiet for none | empty |
 | sources[].type | optional override for the Sources grouping: register, counterparty, certificate, competitor, law, press, listing, vendor; otherwise inferred in `src/_lib/review-v4.js` | empty |
 | status | published / draft | published |
-| seo.title, seo.description, seo.h1 | current meta | filled |
+| seo.title, seo.description, seo.h1 | current meta; `seo.h1` = "{name} Review", no year and no keyword tail (owner, 2026-12-21), the title keeps both | filled |
 | logo.src, logo.background | logo file and tile colour | filled |
 | tagline | one-line positioning | filled |
 | score | editorial score from the provider's own page (single source of truth). The grade word is not stored: `src/_lib/grade.js` derives it (4.5+ Excellent, 4.0 Great, 3.5 Very Good, 3.0 Good, below Fair; `grade` filter in templates) | filled |
 | primary_category, categories | category slugs | filled |
 | link.url, link.type | outbound link; type = affiliate / paid / none (owner decides). affiliate or paid → rel="sponsored noopener" plus a visible "Sponsored link" label; optional link.rel overrides the rel value (used for KYCAID by agreement); optional link.label: false hides the "Sponsored link" label (KYCAID, editor decision); none or empty → rel="nofollow noopener" (filter `outRel`) | url filled, type empty |
 | reviewer.name, reviewer.credential, last_verified | byline | filled |
-| verdict | short answer | filled from "Quick verdict" |
+| verdict | short answer, three parts in this order: who it is for, price, main limit (`scripts/checks/verdicts.mjs`). The review hero shows parts 1 and 3; the price sentence opens the Pricing section (`src/_lib/review-hero.js`) | filled from "Quick verdict" |
+| verdict_full | optional `true`: the whole verdict stays in the hero, for a price sentence that also carries a caveat a buyer must see first | Block Infrastructure |
 | what_is[] | paragraphs | filled |
 | features[] | buyer-language features | filled |
 | pricing.summary, pricing.plans[] | current pricing copy | filled |
