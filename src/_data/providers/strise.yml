@@ -209,8 +209,9 @@ capabilities:
     source: 6
   fuzzy_matching:
     status: 'yes'
-    note: AI match confidence, configurable review thresholds
-    source: 6
+    note: minimum fuzzy name match set from 75 to 100% for sanctions hits
+    source: 24
+    checked: '2026-12-21'
   alert_explanation:
     status: 'yes'
     note: matched record and trigger reason per alert
@@ -254,9 +255,10 @@ capabilities:
     note: cleared matches logged with rationale; suppression on re-screen not described
     checked: '2026-11-23'
   calibration_docs:
-    status: 'not_disclosed'
-    note: no public documentation of matching settings
-    checked: '2026-11-23'
+    status: 'yes'
+    note: public docs explain name match threshold, field weights and defaults
+    source: 24
+    checked: '2026-12-21'
   alert_reporting:
     status: 'not_disclosed'
     note: no alert reports described
@@ -516,6 +518,10 @@ sources:
 - title: FAQ
   publisher: Strise
   url: https://strise.ai/faq
+  accessed: '2026-12'
+- title: Sanctions settings
+  publisher: Strise Docs
+  url: https://docs.strise.ai/settings-pages/sanctions-settings
   accessed: '2026-12'
 entity:
   wikidata: null
