@@ -449,8 +449,7 @@
   }
  },
  "kycaid": {
-  "eligible": false,
-  "reason": "no case management described; pending transactions get a final status in the dashboard",
+  "eligible": true,
   "fields": {
    "fiat": {
     "status": "yes",
@@ -479,8 +478,76 @@
     "url": "https://docs.kycaid.com/guides/transaction-monitoring",
     "basis": "docs",
     "checked": "2026-12-22"
+   },
+   "own_engine": {
+    "status": "yes",
+    "note": "rulesets of 1 to 50 rules",
+    "url": "https://docs.kycaid.com/guides/transaction-monitoring",
+    "basis": "docs",
+    "checked": "2026-12-22"
+   },
+   "fraud_rules": {
+    "status": "yes",
+    "note": "rulesets built in the dashboard with set rule types",
+    "url": "https://docs.kycaid.com/guides/transaction-monitoring",
+    "basis": "docs",
+    "checked": "2026-12-22"
+   },
+   "case_management": {
+    "status": "no",
+    "note": "no cases described; only a review of pending transactions",
+    "url": "https://docs.kycaid.com/guides/transaction-monitoring",
+    "basis": "docs",
+    "checked": "2026-12-22"
+   },
+   "segment_rules": {
+    "status": "partial",
+    "note": "several rulesets, for example per brand; the client picks the ruleset in each request",
+    "url": "https://docs.kycaid.com/guides/transaction-monitoring",
+    "basis": "docs",
+    "checked": "2026-12-22"
+   },
+   "rule_library": {
+    "status": "partial",
+    "note": "fixed set of rule types, published with explanations",
+    "url": "https://docs.kycaid.com/guides/transaction-monitoring",
+    "basis": "docs",
+    "checked": "2026-12-22"
+   },
+   "typologies": {
+    "status": "partial",
+    "note": "many small transactions, spikes, activity after inactivity, many payment instruments; laundering scenarios not named",
+    "url": "https://docs.kycaid.com/guides/transaction-monitoring",
+    "basis": "docs",
+    "checked": "2026-12-22"
+   },
+   "data_checks": {
+    "status": "partial",
+    "note": "a rule without data returns not applicable or error; duplicates return the first request ID",
+    "url": "https://docs.kycaid.com/guides/transaction-monitoring",
+    "basis": "docs",
+    "checked": "2026-12-22"
+   },
+   "crypto": {
+    "status": "yes",
+    "note": "13 tickers in amount rules",
+    "url": "https://docs.kycaid.com/guides/transaction-monitoring",
+    "basis": "docs",
+    "checked": "2026-12-22"
    }
-  }
+  },
+  "open": [
+   "rule_testing",
+   "rule_change_log",
+   "filing",
+   "case_export",
+   "four_eyes",
+   "closing_reason",
+   "price",
+   "sandbox"
+  ],
+  "eligibility_note": "own ruleset engine, fiat, documented; pending transactions are reviewed and decided in the dashboard",
+  "commercial": "paid partner: scored by the same rubric, position follows the score"
  },
  "complead": {
   "eligible": true,
