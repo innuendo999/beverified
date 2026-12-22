@@ -1,4 +1,4 @@
-# AML watch 2026-12-21
+# AML watch 2026-12-22
 
 153 of 170 pages read for 18 providers in the AML ranking.
 
@@ -72,9 +72,8 @@ A term is not a point. Read the passage on the page; change the record only if i
 
 ## Changes since the last run
 
-Lists, terms or stated update times added (+) or removed (-) on a page since the previous read.
+None (or first run).
 
-- SmartSearch (smartsearch-c5636a): lists +ofac; terms -transliteration -ongoing_trigger; update times -updated daily. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
 
 ## Pages we could not read
 
