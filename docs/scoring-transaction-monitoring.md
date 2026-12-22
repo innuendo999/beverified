@@ -53,7 +53,7 @@ All must hold, each stored with a source and a date:
 2. The provider sells AML transaction monitoring that runs on **its own engine** (`capabilities.transaction_monitoring` is `yes` or `add_on`). Monitoring that comes from a partner does not qualify.
 3. It covers fiat payments. A tool that only scores crypto transfers or wallets does not qualify.
 4. Its own site or documentation describes how monitoring works: at least the rules or models, and what happens to an alert. One line in a feature list is not enough.
-5. Alerts can be worked in the product (`capabilities.case_management` is `yes` or `add_on`).
+5. Alerts can be worked in the product: a person can open a flagged transaction there and record the final decision. Full case management is not required to enter; it earns points under Alert handling, and a provider without it gets 0 for that item. (Clarified on 22 Dec 2026, before any score: the first wording asked for `capabilities.case_management`. The rule is the same for every provider.)
 6. The product is generally available.
 
 A provider that fails a rule is left out, not scored low. Every provider that passes is listed (full-list layout).
