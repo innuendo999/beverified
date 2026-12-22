@@ -379,7 +379,7 @@ const FULL = {
   },
   // Travel Rule 1.0: links from networks[], wallet proofs from travelRuleEvidence.yml.
   "travel-rule": {
-    lede: "Confirmed counts the links that the network or the other vendor also names; the rest are the provider's own statement. A dot means a link to the TRP protocol, not in the old 1.0 version. Wallet checks counts three ways to prove who controls a self-hosted wallet: a signed message, a test transfer, and a photo or video.",
+    lede: "Confirmed counts the links that the network or the other vendor also names and the provider's own docs do not contradict; the rest are the provider's own statement. A dot means a link to the TRP protocol, not in the old 1.0 version. Wallet checks counts three ways to prove who controls a self-hosted wallet: a signed message, a test transfer, and a photo or video.",
     facts: (q, { fit, ev } = {}) => {
       const links = trLinks(q, fit), ok = links.filter((x) => x.confirmed).length, line = trNetworkLine(links) || "None found";
       return { cols: [{ label: "Confirmed", kind: "count", on: ok > 0, value: ok, aria: ok ? `${ok} confirmed` : "None confirmed" }, mark("TRP", links.some((x) => x.key === "trp" && !x.tag.startsWith("version")), "Linked", "Not found"), count("Wallet checks", walletProofs(ev), 3)],

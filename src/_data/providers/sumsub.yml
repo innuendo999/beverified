@@ -30,8 +30,8 @@ link:
   type: null
   legacy_rel: nofollow sponsored
 last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
-verdict: 'Sumsub is an identity verification platform for crypto and fintech teams that want ID checks, AML screening and the Travel Rule from one vendor at published prices. Plans start at $1.35 a verification with a $149 monthly minimum; KYB and transaction monitoring are quoted separately. One caution: Sumsub disclosed a support-system breach in February 2026.'
+updated: '2026-12-22'   # last content edit; last_verified = last fact re-check
+verdict: 'Sumsub is an identity verification platform for crypto and fintech teams that want ID checks, AML screening and the Travel Rule from one vendor. Plans start at $1.35 a verification with a $149 monthly minimum; KYB, transaction monitoring and Travel Rule volumes are quoted separately. One caution: Sumsub disclosed a support-system breach in February 2026.'
 what_is:
 - Sumsub (legal name Sum and Substance Ltd) is a KYC/AML verification platform founded in 2015, with its registered office in London and offices in Singapore, Limassol, Berlin, Miami, Dubai and Tel Aviv. It says it is trusted by more than 4,000 companies, including Bybit and Wirex, and is particularly strong with crypto and fintech businesses that need document verification, biometric checks and AML screening in one platform.
 features:
@@ -42,7 +42,7 @@ features:
 - Transaction monitoring for AML compliance, in the custom plan.
 - Fraud-prevention tooling layered on top of the core verification flow, in the custom plan.
 pricing:
-  summary: "Sumsub publishes its pricing. Basic is $1.35 per verification with a $149 monthly minimum, aimed at non-regulated businesses, and covers ID verification, liveness and face match, reusable KYC, email and phone checks and Travel Rule. Compliance is $1.85 per verification with a $299 monthly minimum and adds AML screening; ongoing AML monitoring costs $0.08 more per check; address verification costs $1.35 more per check. Enterprise starts from $12,000 a year and adds business verification, transaction monitoring and fraud prevention. A 14-day free trial includes 50 free checks once Sumsub has verified your company."
+  summary: "Sumsub publishes its pricing. Basic is $1.35 per verification with a $149 monthly minimum, aimed at non-regulated businesses, and covers ID verification, liveness and face match, reusable KYC, email and phone checks and Travel Rule. The docs say Travel Rule is priced by volume on request, so ask for that figure. Compliance is $1.85 per verification with a $299 monthly minimum and adds AML screening; ongoing AML monitoring costs $0.08 more per check; address verification costs $1.35 more per check. Enterprise starts from $12,000 a year and adds business verification, transaction monitoring and fraud prevention. A 14-day free trial includes 50 free checks once Sumsub has verified your company."
   plans:
   - tier: Basic
     price: $1.35 / verification
@@ -171,6 +171,14 @@ facts:
   value: OpenAI, Azure OpenAI and Amazon Bedrock extract document data; Azure inference may run in any region
   source: 46
   evidence: vendor
+- label: Travel Rule data storage
+  value: Choice of region is documented for KYC and transaction monitoring; the docs do not say whether it covers Travel Rule data (checked 22 Dec 2026)
+  source: 61
+  evidence: vendor
+- label: Travel Rule price
+  value: Quoted by volume, according to the docs, although Travel Rule is listed in the Basic and Compliance plans
+  source: 91
+  evidence: vendor
 pros:
 - Transparent, published pricing, which is rare among KYC providers
 - 'Unified platform: KYC, KYB, monitoring, and fraud prevention in one suite'
@@ -233,7 +241,7 @@ faq:
 - q: Does Sumsub support KYB?
   a: Yes. Sumsub offers business verification, including UBO checks, in its custom plan alongside its individual identity-verification tools.
 - q: Is Sumsub good for crypto businesses?
-  a: Sumsub is widely used in crypto. Bybit has used it since 2021 and Wirex is listed as a customer. Travel Rule support is on every published plan, and Sumsub says its Travel Rule network connects more than 2,300 virtual asset service providers across GTR, CODE and Sygna.
+  a: Sumsub is widely used in crypto. Bybit has used it since 2021 and Wirex is listed as a customer. Travel Rule is listed in both published plans, but the docs quote it by volume. Sumsub's Travel Rule messages reach its own network, CODE, GTR and Sygna Bridge. Its docs do not say whether the choice of storage region covers Travel Rule data (checked 22 Dec 2026).
 - q: Has Sumsub's liveness check been independently tested?
   a: Yes. iBeta lists Sumsub Liveness as passing ISO/IEC 30107-3 presentation attack detection testing at Level 1 (Feb 2025), Level 2 (Mar 2025) and Level 3 (Sep 2026).
 - q: Has Sumsub had a security incident?
@@ -954,6 +962,37 @@ track_record:
     status: stable
     note: private, founder-led; ownership filings questioned in an Apr 2026 report, which Sumsub disputes
     source: 25
+networks:   # Travel Rule links, read 2026-12-22 (docs/scoring-travel-rule.md, 4.1)
+- name: Own network
+  status: own
+  note: Sumsub protocol between firms in its own network; no public list of participants
+  evidence: vendor
+  source: 90
+- name: CODE
+  status: live
+  note: CODE names Sumsub under Interoperability on its homepage; used for transfers before they go on-chain
+  evidence: independent
+  source: 97
+- name: GTR
+  status: live
+  note: GTR shows Sumsub on its homepage, but Sumsub's GTR page describes a name match that it says does not satisfy the Travel Rule, so the link is not counted as confirmed
+  evidence: vendor
+  source: 93
+- name: Sygna Bridge
+  status: live
+  note: Documented by Sumsub in both directions; the Sygna homepage does not name Sumsub
+  evidence: vendor
+  source: 95
+- name: TRP
+  status: pending
+  note: Marked "Limited" on Sumsub's protocols page; the docs describe an older address format, and OpenVASP's TRP page does not name Sumsub
+  evidence: vendor
+  source: 92
+- name: Email
+  status: fallback
+  note: Sumsub emails a firm with no Travel Rule tool, which can answer from a free account
+  evidence: vendor
+  source: 96
 certifications:
 - name: iBeta ISO/IEC 30107-3 PAD Level 3
   program: ibeta_pad
@@ -1454,6 +1493,42 @@ sources:
   publisher: Sumsub
   url: https://docs.sumsub.com/docs/aml-screening
   accessed: '2026-12'
+- title: Travel Rule overview
+  publisher: Sumsub
+  url: https://docs.sumsub.com/docs/travel-rule-overview
+  accessed: '2026-12'
+- title: Travel Rule FAQ
+  publisher: Sumsub
+  url: https://docs.sumsub.com/docs/travel-rule-faq
+  accessed: '2026-12'
+- title: Travel Rule protocols
+  publisher: Sumsub
+  url: https://sumsub.com/protocols/
+  accessed: '2026-12'
+- title: GTR protocol
+  publisher: Sumsub
+  url: https://docs.sumsub.com/docs/gtr-protocol
+  accessed: '2026-12'
+- title: CODE protocol
+  publisher: Sumsub
+  url: https://docs.sumsub.com/docs/code-protocol
+  accessed: '2026-12'
+- title: Sygna Bridge protocol
+  publisher: Sumsub
+  url: https://docs.sumsub.com/docs/sygna-bridge-protocol
+  accessed: '2026-12'
+- title: Email notification for VASPs outside the network
+  publisher: Sumsub
+  url: https://docs.sumsub.com/docs/email-notification-tool
+  accessed: '2026-12'
+- title: CodeVASP homepage (Interoperability)
+  publisher: CODE
+  url: https://www.codevasp.com/en
+  accessed: '2026-12'
+- title: Global Travel Rule homepage (Protocols Supported)
+  publisher: GTR
+  url: https://www.globaltravelrule.com/en/home
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -1473,6 +1548,7 @@ verification_notes:
 - '2026-12-01: added capabilities liveness_mode (active, source 55) and liveness_offer (both, source 56) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
 - '2026-12-01: re-check of liveness fields against a second pass: liveness_mode both (was active), source 57. Not scored.'
 - 'Singapore (checked 8 Dec 2026): release of 21 Nov 2025 says Sumsub acts as an aggregator for Singpass inside Non-Doc verification, client integration requests are approved by Singpass case by case, and clients must be registered in Singapore with a UEN. API reference lists the Singapore check sgp_gov_singpass. No client using the Singpass route is named. Score and last_verified unchanged.'
+- 'Travel Rule 1.0 (22 Dec 2026): evidence read in the browser on docs.sumsub.com, sumsub.com, codevasp.com and globaltravelrule.com. Storage region scores 0 because the Local Data Processing page does not name Travel Rule; GTR counts as provider-stated because Sumsub''s own GTR page says the flow does not satisfy the Travel Rule. Full evidence in src/_data/travelRuleEvidence.yml. Overall score and last_verified unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
@@ -2122,3 +2198,46 @@ category_scores:
       note: "every part of the check priced, AML priced, add-on fees listed"
       evidence: vendor
 # end Budget score
+# Travel Rule score: generated by scripts/rescore-travel-rule.mjs, do not edit
+  travel-rule:
+    score: 3.6
+    unrounded: 3.87
+    deduction: 0.3
+    net: 3.57
+    grade: Very Good
+    methodology: travel-rule-1.0
+    scored: '2026-12-22'
+    breakdown:
+    - criterion: "Counterparty reach"
+      weight: 30
+      score: 3.75
+      note: "Own network 0.25 (own network, no public list); CODE 1 (confirmed); GTR 0.5 (provider-stated); Sygna Bridge 0.5 (provider-stated); Email 0.5 (no-tool fallback)"
+    - criterion: "Counterparty identification and due diligence"
+      weight: 15
+      score: 5
+      note: "discovery 1; vasp_dd 1; network_dd 1; sunrise 0.5; directory_freshness 0.5"
+    - criterion: "Self-hosted wallet verification"
+      weight: 10
+      score: 5
+      note: "shw_methods 2.5; shw_detection 0.5; shw_proof_stored 0.5"
+    - criterion: "Country rules, missing data and audit trail"
+      weight: 10
+      score: 5
+      note: "country_rules 1; missing_data_detect 1; missing_data_actions 1; audit_export 1"
+    - criterion: "Data protection in transit and at rest"
+      weight: 10
+      score: 2.14
+      note: "retention_controls 0.5; dpa_public 0.5"
+    - criterion: "Integration and support"
+      weight: 10
+      score: 3.29
+      note: "api_docs_public 1; sandbox 0.5; chains_listed 0.5"
+    - criterion: "Vendor security assurance"
+      weight: 5
+      score: 5
+      note: "ISO/IEC 27001 confirmed; SOC 2 Type 2 confirmed; public security page; vendor-stated: ETSI EN 319 / TS 119 (eIDAS)"
+    - criterion: "Pricing transparency"
+      weight: 10
+      score: 2
+      note: "no Travel Rule price: the docs quote it by volume; the Basic and Compliance plans that list Travel Rule are priced per user verification"
+# end Travel Rule score

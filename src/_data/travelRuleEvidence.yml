@@ -248,3 +248,30 @@ ledgerbrain:
   chains_listed: {value: yes, pts: 0.5, note: '14 blockchains (record)'}
   critical_response_hours: {value: no}
   security_page: {value: yes, pts: 1, note: 'trust centre lists encryption and access controls', url: 'https://sixpence.trustcenter.eu.scytale.ai/'}
+
+sumsub:
+  pricing_level: {value: 2, note: 'no Travel Rule price: the docs quote it by volume; the Basic and Compliance plans that list Travel Rule are priced per user verification', url: 'https://docs.sumsub.com/docs/travel-rule-faq', checked: '2026-12-22'}
+  checked: '2026-12-22'
+  reach_fix: {own_list: no, note: 'the name search on sumsub.com/travel-rule covers the directory, which includes VASPs that cannot be reached (Travel Rule FAQ), so it is not a list of participants', url: 'https://sumsub.com/travel-rule/', gtr_note: 'GTR homepage shows Sumsub under Protocols Supported; counted as provider-stated (0.5) because Sumsub''s own GTR page describes a name match that "cannot be considered a solution satisfying the Travel Rule requirements" (spec 4.1, rule of 2026-12-22)', gtr_url: 'https://docs.sumsub.com/docs/gtr-protocol', trp_note: 'TRP marked "Limited" on sumsub.com/protocols; docs describe LNURL, not the Travel Address; not in the Protocol manager list; OpenVASP does not name Sumsub', trp_url: 'https://sumsub.com/protocols/'}
+  discovery: {value: yes, pts: 1, note: 'wallet attribution through the Wallet Address Book, protocol lookups and blockchain analytics, plus a VASP directory', url: 'https://docs.sumsub.com/docs/travel-rule-overview'}
+  vasp_dd: {value: yes, pts: 1, note: 'regulatory status label, due diligence status, and sanctions and AML screening of VASPs', url: 'https://docs.sumsub.com/docs/essential-checks-and-extended-essential-checks'}
+  network_dd: {value: [own, CODE], pts: 1, note: 'registration form or due diligence questionnaire checked before joining; Sumsub may decline it', url: 'https://docs.sumsub.com/docs/onboarding-requirements'}
+  sunrise: {value: yes, pts: 0.5, note: 'documented flow for deposits from countries where the rule is not in force yet', url: 'https://docs.sumsub.com/docs/start-exchange-after-settlement'}
+  directory_freshness: {value: weekly, pts: 0.5, note: '"New VASPs are added to the network weekly"', url: 'https://docs.sumsub.com/docs/travel-rule-faq'}
+  shw_methods: {value: [digital signature, microtransaction, screenshot, self-declaration], pts: 2.5, url: 'https://docs.sumsub.com/docs/unhosted-wallet-verification'}
+  shw_detection: {value: yes, pts: 0.5, note: 'each request is marked when the other wallet is treated as unhosted', url: 'https://docs.sumsub.com/docs/statuses-lifecycle-and-outcomes'}
+  shw_proof_stored: {value: yes, pts: 0.5, note: 'wallet ownership verification section inside the data exchange request', url: 'https://docs.sumsub.com/docs/unhosted-wallet-verification'}
+  country_rules: {value: yes, pts: 1, note: 'recommended settings and rule bundles for 21 jurisdictions', url: 'https://docs.sumsub.com/docs/travel-rule-overview'}
+  missing_data_detect: {value: yes, pts: 1, note: 'flow for an on-chain deposit with no Travel Rule data: hold the funds, look for a request, ask the sending VASP', url: 'https://docs.sumsub.com/docs/travel-rule-product-and-compliance-guide'}
+  missing_data_actions: {value: yes, pts: 1, note: 'rule actions Only score, Put on hold, Awaiting user, Reject, set per outcome', url: 'https://docs.sumsub.com/docs/travel-rule-workflow-customization'}
+  audit_export: {value: yes, pts: 1, note: 'export of one request, a group of requests or regulatory reports; audit logs', url: 'https://docs.sumsub.com/docs/travel-rule-faq'}
+  e2e_or_no_transit: {value: no, note: 'the FAQ says "readable only by the intended counterparty", but the Sygna page says Sumsub decrypts incoming payloads and the Sumsub protocol runs inside its infrastructure', url: 'https://docs.sumsub.com/docs/sygna-bridge-protocol'}
+  data_location_choice: {value: not_stated, note: 'Local Data Processing covers KYC, KYT, fraud and KYB; Travel Rule is not named (owner, 2026-12-22). Becomes 1 if Sumsub states it in public docs', url: 'https://docs.sumsub.com/docs/local-data-processing'}
+  retention_controls: {value: documented, pts: 0.5, note: 'kept for the length of the contract or until deletion is requested', url: 'https://docs.sumsub.com/docs/travel-rule-faq'}
+  dpa_public: {value: yes, pts: 0.5, note: 'Annex 3 of the public terms', url: 'https://sumsub.com/terms-and-conditions/'}
+  api_docs_public: {value: yes, pts: 1, url: 'https://docs.sumsub.com/docs/travel-rule-overview'}
+  sandbox: {value: after_setup, pts: 0.5, note: 'test VASP in the sandbox; the account must first be linked to a VASP with the protocol switched on', url: 'https://docs.sumsub.com/docs/test-data-exchanges-in-sandbox'}
+  chains_listed: {value: yes, pts: 0.5, note: '17 networks listed for signature proofs', url: 'https://docs.sumsub.com/docs/unhosted-wallet-verification'}
+  critical_response_hours: {value: no, note: 'public SLA states 99.5% uptime and no response time', url: 'https://sumsub.com/terms-and-conditions/'}
+  uptime_sla: {value: '99.5%', url: 'https://sumsub.com/terms-and-conditions/'}
+  security_page: {value: yes, note: 'does not change the score: two confirmed certificates already reach the top', url: 'https://sumsub.com/sumsub-trust-center/'}
