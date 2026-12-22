@@ -13,3 +13,11 @@ Working notes for `docs/scoring-transaction-monitoring.md`. Nothing here is a sc
 - Jumio: the transaction monitoring product address redirects to a general AML page.
 - Horus Checks: source 8 has no payment monitoring, while the record says "yes".
 - SmartSearch: "yes" rests on "transaction screening in AML check", which is not monitoring.
+
+## Second pass (22 Dec 2026)
+
+- Every scored field now has a value for all 28, except `status_page`, `exit_terms` and `webhooks` for some vendors: these move a score by 0.1 at most and are listed in `open`.
+- `basis: search` = the public site and docs were searched for the feature and nothing was found.
+- KYC Hub: the API reference is on dashboard.kychub.com, not www.kychub.com. It covers crypto transaction monitoring only.
+- ComplyAdvantage and MemberCheck: the open API docs cover screening only, so they earn nothing here for monitoring docs.
+- Shufti's developer docs show a bot check after several quick page loads: read them slowly, by hand.

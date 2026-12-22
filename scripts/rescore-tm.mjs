@@ -18,7 +18,9 @@ const bank = (s, k) => {
   if (v === undefined) return null;
   return { typologies: { named: 1, count: 1 / 3, none: 0 }, alert_reason: { factors: 1, generic: 0.5 }, change_log: { with_approvals: 1, log_only: 0.5 }, filing: { named_channel: 1, claimed: 0.5 }, ingestion: { both: 1, one: 0 } }[k]?.[v] ?? (k === "channels" ? (v.length >= 3 ? 1 : 0) : TRUEISH(v));
 };
-const val = (d, k, b) => {
+const MISS = {};
+const val = (d, k, b) => { const x = val0(d, k, b); if (x === null) (MISS[d.slug] ||= new Set()).add(k); return x; };
+const val0 = (d, k, b) => {
   const st = (x) => (x == null ? null : ({ yes: 1, add_on: 1, partial: 0.5, no: 0, not_disclosed: 0, not_offered: 0 })[typeof x === "object" ? x.status : x] ?? null);
   const e = st(EV[d.slug]?.fields?.[k]); if (e !== null) return k === "typologies" && e === 0.5 ? 1 / 3 : e;
   const r = REC[k] ? st(d.capabilities?.[k]) : INTEG[k] ? st(d.integration?.[k]) : null; if (r !== null) return r;
@@ -53,10 +55,11 @@ const rows = Object.entries(EV).filter(([, e]) => e.eligible).map(([slug, e]) =>
     const s = it.reduce((a, [x, w]) => a + (x ?? 0) * w, 0), u = it.reduce((a, [x, w]) => a + (x === null ? w : 0), 0);
     lo[k] = 1 + s; hi[k] = 1 + s + u; unk += u; tot += 4;
   }
-  lo.pricing = hi.pricing = PRICE[e.fields?.price?.status] ?? 2; lo.trust = hi.trust = trust(d);
+  lo.pricing = hi.pricing = PRICE[e.fields?.price?.status] ?? 2; lo.trust = trust(d); hi.trust = cap(lo.trust + (val(d, "status_page") === null ? 0.5 : 0) + (val(d, "exit_terms") === null ? 1 : 0));
   const avg = (o) => Object.entries(W).reduce((a, [k, w]) => a + o[k] * w, 0) / 100;
   return { slug, score: avg(lo), max: avg(hi), known: Math.round(100 * (1 - unk / tot)), ...lo };
 }).sort((a, b) => b.score - a.score || b.rules - a.rules || a.slug.localeCompare(b.slug));
 const f = (x) => x.toFixed(1), H = ["slug", "score", "max", "known", ...Object.keys(W)];
 fs.writeFileSync("reports/rescore-tm-1.0-dry-run.csv", [H.join(","), ...rows.map((r) => H.map((h) => (typeof r[h] === "number" && h !== "known" ? r[h].toFixed(2) : r[h])).join(","))].join("\n") + "\n");
 rows.forEach((r, i) => console.log(String(i + 1).padStart(2), r.slug.padEnd(17), f(r.score), "max", f(r.max), "known", String(r.known).padStart(3) + "%", Object.keys(W).map((k) => `${k} ${f(r[k])}`).join("  ")));
+if (process.argv.includes("--open")) for (const r of rows) console.log(r.slug, [...(MISS[r.slug] || [])].join(" "));
