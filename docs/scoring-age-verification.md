@@ -63,7 +63,10 @@ Kept out of the score:
 
 1. A published BeVerified review on the current scoring version.
 2. A generally available age assurance product on the vendor's own site (a page or docs for age checks, not only a KYC product that reads a date of birth).
-3. At least two accepted methods (section 6.1) with status `yes`, run by the vendor, not a partner.
+3. At least two accepted methods (section 6.1) with status `yes`. Each one is run by the vendor, or by a partner that the vendor names on its own site or in its public terms and that comes in the same contract and price (`run_by: <partner name>`). An `add_on` that needs a second contract or fee does not count here. Changed 22 Dec 2026 (owner); before, both methods had to be run by the vendor.
+   - Why: KYB 1.0 already accepts a named partner for entry and gives it half, and section 6.1 already gives a partner method 0.35 instead of 0.75, about half. The entry rule was the only place where a partner method counted for nothing. Points are unchanged.
+   - Dry run the same day: no reviewed provider enters or leaves, and no score moves.
+   - A partner's lab letters, certificates and test results stay the partner's evidence and earn the reseller nothing in 6.3 and 6.4. The one exception stays as written in 6.3: NIST results of an engine the vendor's own docs name.
 
 A provider that does not qualify is left out, not scored low. No "Not in this ranking" block (owner, 2026-12-10).
 

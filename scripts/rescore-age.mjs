@@ -144,8 +144,10 @@ export function eligibility(d) {
   const SPECIALISTS = ["verifymy", "paravision", "verified", "quantexa"];
   const fresh = d.last_verified && (TODAY - new Date(d.last_verified)) / 864e5 <= 90;
   if (d.methodology && d.methodology !== "v3.1" && !(SPECIALISTS.includes(d.slug) && fresh)) why.push(`review on ${d.methodology}, needs a re-check`);
-  const ownMethods = METHODS.filter(([k]) => own(cap(d, k))).length;
-  if (ownMethods < 2) why.push(`${ownMethods} accepted method(s) run by the vendor, needs 2`);
+  // Spec section 4, rule 3 (22 Dec 2026): a named partner in the same contract (`status: yes`, `run_by: <name>`) counts for
+  // entry; an add-on does not. Points stay 0.75 own, 0.35 partner.
+  const entryMethods = METHODS.filter(([k]) => yes(cap(d, k))).length;
+  if (entryMethods < 2) why.push(`${entryMethods} accepted method(s) run by the vendor or a named partner in the same contract, needs 2`);
   return { ok: !why.length, why };
 }
 
