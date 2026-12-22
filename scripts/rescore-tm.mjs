@@ -1,0 +1,62 @@
+// Dry run for the Transaction Monitoring ranking, 1.0 (docs/scoring-transaction-monitoring.md).
+// node scripts/rescore-tm.mjs -> reports/rescore-tm-1.0-dry-run.csv. Never writes to provider records.
+// Order of sources per item: scripts/tm-data/evidence-*.json, the provider record, amlBanksEvidence.yml.
+// `score` counts unknown items as 0; `max` counts them as full. A wide gap means the provider is not read to the end.
+import fs from "node:fs";
+import yaml from "js-yaml";
+const y = (p) => yaml.load(fs.readFileSync(p, "utf8"));
+const EV = Object.assign({}, ...[1, 2, 3].map((n) => JSON.parse(fs.readFileSync(`scripts/tm-data/evidence-${n}.json`))));
+const bankFile = y("src/_data/amlBanksEvidence.yml"); const BANK = bankFile.providers || bankFile;
+const INC = y("src/_data/incidents.yml").items || [];
+const TODAY = new Date(process.env.TM_TODAY || "2026-12-22");
+const REC = { rule_testing: 1, fraud_rules: 1, case_management: 1, alert_explanation: 1, alert_prioritisation: 1, audit_trail: 1, status_page: 1, exit_terms: 1 };
+const INTEG = { docs_public: 1, sandbox: 1, webhooks: 1, support_hours: 1 };
+const W = { rules: 20, alerts: 20, data: 15, detection: 15, audit: 15, pricing: 10, trust: 5 };
+const TRUEISH = (v) => (v === true ? 1 : v === "partial" ? 0.5 : v === false ? 0 : null);
+const bank = (s, k) => {
+  const e = BANK[s]; if (!e) return null; const v = e[k]?.value;
+  if (v === undefined) return null;
+  return { typologies: { named: 1, count: 1 / 3, none: 0 }, alert_reason: { factors: 1, generic: 0.5 }, change_log: { with_approvals: 1, log_only: 0.5 }, filing: { named_channel: 1, claimed: 0.5 }, ingestion: { both: 1, one: 0 } }[k]?.[v] ?? (k === "channels" ? (v.length >= 3 ? 1 : 0) : TRUEISH(v));
+};
+const val = (d, k, b) => {
+  const st = (x) => (x == null ? null : ({ yes: 1, add_on: 1, partial: 0.5, no: 0, not_disclosed: 0, not_offered: 0 })[typeof x === "object" ? x.status : x] ?? null);
+  const e = st(EV[d.slug]?.fields?.[k]); if (e !== null) return k === "typologies" && e === 0.5 ? 1 / 3 : e;
+  const r = REC[k] ? st(d.capabilities?.[k]) : INTEG[k] ? st(d.integration?.[k]) : null; if (r !== null) return r;
+  return b ? bank(d.slug, b) : null;
+};
+const best = (...a) => { const b = a.filter((x) => x !== null); return b.length ? Math.max(...b) : null; };
+const on = (x) => ["yes", "add_on"].includes(x?.status);
+function parts(d) {
+  const v = (k, b) => val(d, k, b);
+  return {
+    rules: [[v("fraud_rules", "self_service_rules"), 1], [v("rule_testing", "simulation"), 1.5], [v("segment_rules", "segmentation"), 0.5], [v("rule_library"), 0.5], [v("rule_change_log", "change_log"), 0.5]],
+    alerts: [[v("case_management"), 1], [v("alert_explanation", "alert_reason"), 1], [v("alert_prioritisation", "alert_priority"), 0.5], [v("alert_grouping"), 0.5], [v("alert_ageing"), 0.5], [v("alert_context"), 0.5]],
+    data: [[v("docs_public"), 1], [v("sandbox"), 1], [v("history_import"), 0.5], [v("batch_input", "ingestion"), 0.5], [v("data_checks"), 0.5], [v("webhooks"), 0.5]],
+    detection: [[v("typologies", "typologies"), 1.5], [v("payment_types", "channels"), 1], [best(on(d.capabilities?.risk_scoring) ? 1 : d.capabilities?.risk_scoring ? 0 : null), 1], [best(v("behaviour"), on(d.capabilities?.graph_analytics) ? 1 : null, bank(d.slug, "entity_links")), 0.5]],
+    audit: [[v("audit_trail"), 1], [v("closing_reason"), 0.5], [v("four_eyes", "four_eyes"), 0.5], [v("filing", "filing"), 1], [v("case_export"), 1]],
+  };
+}
+const cap = (x) => Math.max(1, Math.min(5, x));
+function trust(d) {
+  const cs = (d.certifications || []).filter((c) => /27001|SOC 2/.test(c.name || "") && !/in progress/i.test(c.name));
+  const lv = (c) => String(c.evidence || c.status || c.level || "");
+  let p = cs.some((c) => /^confirmed/.test(lv(c))) ? 2 : cs.length ? 1 : 0;
+  p += 0.5 * (val(d, "support_hours") || 0) + 0.5 * (val(d, "status_page") || 0) + (val(d, "exit_terms") || 0);
+  const inc = INC.filter((i) => i.slug === d.slug && i.counted !== false && (TODAY - new Date(i.date)) / 864e5 <= 730).length;
+  return cap(1 + p - inc);
+}
+const PRICE = { yes: 5, partial: 3 };
+const rows = Object.entries(EV).filter(([, e]) => e.eligible).map(([slug, e]) => {
+  const d = y(`src/_data/providers/${slug}.yml`); d.slug = slug;
+  const P = parts(d), lo = {}, hi = {}; let unk = 0, tot = 0; const miss = [];
+  for (const [k, it] of Object.entries(P)) {
+    const s = it.reduce((a, [x, w]) => a + (x ?? 0) * w, 0), u = it.reduce((a, [x, w]) => a + (x === null ? w : 0), 0);
+    lo[k] = 1 + s; hi[k] = 1 + s + u; unk += u; tot += 4;
+  }
+  lo.pricing = hi.pricing = PRICE[e.fields?.price?.status] ?? 2; lo.trust = hi.trust = trust(d);
+  const avg = (o) => Object.entries(W).reduce((a, [k, w]) => a + o[k] * w, 0) / 100;
+  return { slug, score: avg(lo), max: avg(hi), known: Math.round(100 * (1 - unk / tot)), ...lo };
+}).sort((a, b) => b.score - a.score || b.rules - a.rules || a.slug.localeCompare(b.slug));
+const f = (x) => x.toFixed(1), H = ["slug", "score", "max", "known", ...Object.keys(W)];
+fs.writeFileSync("reports/rescore-tm-1.0-dry-run.csv", [H.join(","), ...rows.map((r) => H.map((h) => (typeof r[h] === "number" && h !== "known" ? r[h].toFixed(2) : r[h])).join(","))].join("\n") + "\n");
+rows.forEach((r, i) => console.log(String(i + 1).padStart(2), r.slug.padEnd(17), f(r.score), "max", f(r.max), "known", String(r.known).padStart(3) + "%", Object.keys(W).map((k) => `${k} ${f(r[k])}`).join("  ")));
