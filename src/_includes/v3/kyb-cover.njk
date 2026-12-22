@@ -1,0 +1,35 @@
+{#- KYB requirements as one company file: an example ownership chart, one requirement per level, and who
+    documents it. Everything except the example chart is built from capabilities{} by kybCover() in src/_lib/ranking-evidence.js. -#}
+{%- set art = {
+  docs: '<path class="kc-l" d="M170 134V300"/><path class="kc-p2" d="M112 34h104v100H112z"/><path class="kc-p" d="M104 24h92l20 20v90H104z"/><path class="kc-f" d="M196 24v20h20z"/><path class="kc-t" d="M118 70h70M118 82h54"/><text class="kc-n" x="116" y="48">Example Ltd</text><path class="kc-t" d="M118 94h64M118 106h40M118 118h48"/><circle class="kc-s" cx="192" cy="110" r="13"/><path class="kc-sc" d="M186.500 110.500l4 4 7.500-8.500"/>',
+  layers: '<path class="kc-l" d="M170 0V26M90 26H250M90 26V60M250 26V300M90 104V300"/><rect class="kc-b" x="30" y="60" width="120" height="44" rx="8"/><text class="kc-w" x="90" y="87" text-anchor="middle">Holding Ltd</text><text class="kc-v" x="100" y="48">70%</text><text class="kc-v" x="260" y="87">30%</text><text class="kc-v" x="100" y="142">100%</text>',
+  people: '<path class="kc-l" d="M90 0V26M250 0V26"/><g id="kc-id"><rect class="kc-p" x="36" y="26" width="108" height="70" rx="8"/><rect class="kc-ph" x="46" y="38" width="32" height="40" rx="4"/><circle class="kc-h" cx="62" cy="52" r="6.500"/><path class="kc-h" d="M50 78c0-9 5-14 12-14s12 5 12 14z"/><path class="kc-t" d="M88 44h42M88 54h30M88 64h36"/><path class="kc-z" d="M46 87h88"/></g><use href="#kc-id" x="160"/><text class="kc-w" x="90" y="118" text-anchor="middle">Owner A, 70%</text><text class="kc-w" x="250" y="118" text-anchor="middle">Owner B, 30%</text><path class="kc-d" d="M90 130V300M250 130V300"/>',
+  screen: '<path class="kc-d" d="M90 0V26H250V0M170 26V44"/><path class="kc-p2" d="M100 52h152v92H100z"/><path class="kc-p" d="M92 44h152v92H92z"/><path class="kc-t" d="M106 64h70M106 80h92M106 112h84M106 124h58"/><rect class="kc-hl" x="92" y="88" width="152" height="16"/><path class="kc-tw" d="M106 96h76"/><path class="kc-t" d="M216 64h14M216 80h14M216 112h14M216 124h14"/><path class="kc-tw" d="M216 96h14"/>'
+} -%}
+<section class="kc" aria-labelledby="req-h">
+  <div class="kc-head"><h2 id="req-h">{{ c.requirements_heading or "By requirement" }}</h2><p>{{ c.requirements_lede }}</p></div>
+  <figure class="kc-fig">
+    <ol>
+    {%- for r in kybCover.rows %}
+      <li>
+        <div class="kc-art" aria-hidden="true"><svg viewBox="0 0 340 180" width="340" height="180">{{ art[r.key] | safe }}</svg></div>
+        <div class="kc-what"><h3>{{ r.label }}</h3><p>{{ r.text }}</p></div>
+        <div class="kc-who">
+        {%- if r.missing %}<p>{{ r.list.length }} of the {{ entries.length }} providers, all except {{ r.missing }}.</p>
+        {%- else %}<p>{% for q in r.list %}<a href="/providers/{{ q.slug }}/"{% if q.all %} class="is-all"{% endif %}>{{ q.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+        {%- if r.note %}<p class="kc-note">{{ r.note }}</p>{% endif %}
+        </div>
+      </li>
+    {%- endfor %}
+    </ol>
+    <figcaption>The chart is an example. Owner A holds 70% through a holding company, so a check that stops at the first layer misses that person.</figcaption>
+  </figure>
+  <div class="kc-all">
+    <div><h3>All four from one vendor</h3><p>{{ kybCover.all.length }} of the {{ entries.length }} providers document every check above. Under each name are the registries it names in the US, the UK and the EU.</p></div>
+    <ol>
+    {%- for q in kybCover.all %}
+      <li><a href="/providers/{{ q.slug }}/">{% if q.box and not q.box.icon %}<img src="{{ q.box.src }}" width="{{ q.box.w }}" height="{{ q.box.h }}" alt="{{ q.name }}" loading="lazy">{% else %}<b>{{ q.name }}</b>{% endif %}<span>{{ q.markets }}</span></a></li>
+    {%- endfor %}
+    </ol>
+  </div>
+</section>

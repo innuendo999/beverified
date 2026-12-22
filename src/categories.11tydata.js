@@ -4,7 +4,7 @@
 import { buildMatrix } from "./_lib/capabilities.js";
 import { termForCapability } from "./_lib/glossary.js";
 import { calcProvider } from "./_lib/budget.js";
-import { v2Evidence, fullFacts, fullLede, requirementRows } from "./_lib/ranking-evidence.js";
+import { v2Evidence, fullFacts, fullLede, requirementRows, kybCover } from "./_lib/ranking-evidence.js";
 import { listOf, listedCount, weakPoint, sharedByTop3, priceLine, explainerSections, otherTools, deductions } from "./_lib/ranking-full.js";
 import { organization } from "./_lib/schema.js";
 import { rankingSponsor, rankingListSponsor } from "./_lib/placements.js";
@@ -139,6 +139,7 @@ export default {
     segmentPicks: (d) => (d.c.segments || [])
       .map((x) => ({ segment: x.segment, reason: x.reason, q: x.slug ? d.providers[x.slug] : null }))
       .filter((x) => x.segment && x.q),
+    kybCover: (d) => (d.c.slug === "kyb" ? kybCover((d.entries || []).filter((e) => e.q).map((e) => ({ ...e.q, name: e.r.name }))) : null),
     requirementRows: (d) => (d.c.layout !== "full" ? [] : d.c.network_notes ? networkRows(d.c, (d.entries || []).map((e) => e.q).filter(Boolean), d.travelRuleFit) : requirementRows(d.c, (d.entries || []).map((e) => e.q).filter(Boolean))),
     related: (d) => (d.c.adjacent || []).map((slug) => {
       const cat = Object.values(d.categories).find((x) => x.slug === slug);
