@@ -1,6 +1,6 @@
 # Transaction monitoring scoring methodology, Transaction Monitoring 1.0 (2026-12-22)
 
-Status: **approved by the owner on 2026-12-22 (draft 3).** Methodology section `/methodology/#transaction-monitoring` and `site.json v3.rubricTm` are published before any score. No provider has a Transaction Monitoring score yet.
+Status: **approved by the owner on 2026-12-22 (draft 3, evidence rule added the same day).** Methodology section `/methodology/#transaction-monitoring` and `site.json v3.rubricTm` are published before any score. No provider has a Transaction Monitoring score yet.
 
 Applies to a new ranking, proposed URL `/providers/transaction-monitoring/`.
 
@@ -60,7 +60,7 @@ A provider that fails a rule is left out, not scored low. Every provider that pa
 
 ## Rules for every criterion
 
-As AML 1.0 and Fraud 1.0: `yes` and `add_on` earn the points, `partial` earns half. A feature with no public evidence earns nothing and its weight does not move. Values are read from the record, never retyped. Sponsored, paid or affiliate status never enters any criterion. Every provider gets the same search: product pages, documentation, datasheets on its own domain and trust centre; pages behind a login or a form do not count.
+As AML 1.0 and Fraud 1.0: `yes` and `add_on` earn the points, `partial` earns half. A feature with no public evidence earns nothing and its weight does not move. **Strength of evidence (added on 22 Dec 2026, owner's decision, before publication).** A function described in open documentation earns its full points. The same function stated only on a marketing page earns half (`partial` then earns a quarter). Open documentation: product docs, API reference, help centre, user guide or release notes that anyone can read without a login. Marketing pages: product and solution pages, blogs, press releases, brochures, case studies and marketplace listings. The rule covers every item in Rules and testing, Alert handling, Detection, and Reporting and audit, and the features in Data and integration. It does not cover facts we check directly: whether docs are open, sandbox access, price, certificates, support hours, the status page and exit terms. When a function is stated in both places, the documentation counts. Values are read from the record, never retyped. Sponsored, paid or affiliate status never enters any criterion. Every provider gets the same search: product pages, documentation, datasheets on its own domain and trust centre; pages behind a login or a form do not count.
 
 Criterion score = 1 + 4 x points / maximum points. Transaction Monitoring score = weighted average, rounded to 0.1. Ties: higher unrounded score, then Rules and testing, then name.
 
