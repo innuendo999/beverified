@@ -17,6 +17,10 @@ Written: overall v3.1 = 4.2. Everything below is a dry run: `category_scores`, `
 
 Not eligible: Know Your Agent (Daon says it is developing it), KYB (no registry product found), iGaming (no gambling page, no named database source), Budget KYC (no price per check).
 
+## Places on the pages (branch `ranking/daon`)
+
+The scorers also count Yoti (Identity Verification) and HyperVerge (Liveness), which are not on those pages, so the page places are one higher than in the table: Identity Verification #8 of 32, eKYC #7 of 10, Age Verification #7 of 15, Liveness #6 of 10, UK #3 of 13. KYC is not written.
+
 ## Second pass, same day
 
 - BPCER: practice statement 1.2 quotes the 2022 iBeta test as APCER 0% and BPCER 0%. Under Liveness 1.1 a vendor quoting the lab report counts (Shufti Pro precedent, `docs/liveness-lab-protocols.md`). Genuine users 3 to 4. If the owner wants the letter itself, Liveness goes back to 3.4 and #11.
