@@ -519,3 +519,18 @@ category_scores:
       note: "batch screening, no-code dashboard"
       evidence: vendor
 # end AML score
+  transaction-monitoring:
+    score: 2.4
+    unrounded: 2.375
+    methodology: tm-1.0
+    scored: '2026-12-22'
+    docs_share: 0
+    facts: {rule_testing: 'yes', filing: 'partial', history_import: 'no', four_eyes: 'no', case_export: 'no', segment_rules: 'no', price: 'no'}
+    breakdown:
+    - {key: rules, criterion: Rules and testing, weight: 20, score: 3.06}
+    - {key: alerts, criterion: Alert handling, weight: 25, score: 2.88}
+    - {key: data, criterion: Data and integration, weight: 15, score: 1}
+    - {key: detection, criterion: Detection, weight: 15, score: 2.5}
+    - {key: audit, criterion: Reporting and audit, weight: 15, score: 2.13}
+    - {key: pricing, criterion: Pricing, weight: 5, score: 2}
+    - {key: trust, criterion: Trust and support, weight: 5, score: 2}

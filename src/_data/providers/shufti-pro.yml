@@ -1748,3 +1748,18 @@ category_scores:
       note: "every part of the check priced, AML priced, volume tiers published"
       evidence: vendor
 # end Budget score
+  transaction-monitoring:
+    score: 4.6
+    unrounded: 4.644
+    methodology: tm-1.0
+    scored: '2026-12-22'
+    docs_share: 88
+    facts: {rule_testing: 'yes', filing: 'yes', history_import: 'yes', four_eyes: 'yes', case_export: 'yes', segment_rules: 'yes', price: 'no'}
+    breakdown:
+    - {key: rules, criterion: Rules and testing, weight: 20, score: 4.88}
+    - {key: alerts, criterion: Alert handling, weight: 25, score: 5}
+    - {key: data, criterion: Data and integration, weight: 15, score: 4.13}
+    - {key: detection, criterion: Detection, weight: 15, score: 5}
+    - {key: audit, criterion: Reporting and audit, weight: 15, score: 5}
+    - {key: pricing, criterion: Pricing, weight: 5, score: 2}
+    - {key: trust, criterion: Trust and support, weight: 5, score: 4}

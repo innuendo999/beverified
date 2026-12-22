@@ -150,7 +150,7 @@ Four things matter to this buyer and have no comparable public evidence: false a
 
 ## New data fields
 
-`tm{}` in the record, written with `python3 scripts/set-capabilities.py`: `own_engine`, `fiat`, `typologies`, `behaviour`, `payment_types`, `rule_library`, `segment_rules`, `rule_change_log`, `history_import`, `batch_input`, `data_checks`, `alert_grouping`, `alert_ageing`, `alert_context`, `closing_reason`, `four_eyes`, `filing`, `case_export`, `price`, `crypto`, `pre_settlement`. Each holds `status`, `note`, `source`, `checked`. Existing capability keys are reused where named above.
+`src/_data/tmEvidence.json` (not in the record), fields: `own_engine`, `fiat`, `typologies`, `behaviour`, `payment_types`, `rule_library`, `segment_rules`, `rule_change_log`, `history_import`, `batch_input`, `data_checks`, `alert_grouping`, `alert_ageing`, `alert_context`, `closing_reason`, `four_eyes`, `filing`, `case_export`, `price`, `crypto`, `pre_settlement`. Each holds `status`, `note`, `source`, `checked`. Existing capability keys are reused where named above.
 
 ## Rollout
 

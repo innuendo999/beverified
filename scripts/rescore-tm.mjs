@@ -1,11 +1,14 @@
-// Dry run for the Transaction Monitoring ranking, 1.0 (docs/scoring-transaction-monitoring.md).
-// node scripts/rescore-tm.mjs -> reports/rescore-tm-1.0-dry-run.csv. Never writes to provider records.
-// Order of sources per item: scripts/tm-data/evidence-*.json, the provider record, amlBanksEvidence.yml.
-// `score` counts unknown items as 0; `max` counts them as full. A wide gap means the provider is not read to the end.
+// Scores the Transaction Monitoring ranking, 1.0 (docs/scoring-transaction-monitoring.md).
+// node scripts/rescore-tm.mjs          -> reports/rescore-tm-1.0.csv, records unchanged
+// node scripts/rescore-tm.mjs --write  -> adds category_scores.transaction-monitoring to each ranked record
+// node scripts/rescore-tm.mjs --open   -> also lists the fields nobody has looked up yet
+// Order of sources per item: src/_data/tmEvidence.json, the provider record, amlBanksEvidence.yml.
+// `score` counts fields not looked up as 0, `max` counts them in full; `docs` = share of evidence from open documentation.
 import fs from "node:fs";
 import yaml from "js-yaml";
+import { hoistHeader, writeRecord } from "./lib/score-blocks.mjs";
 const y = (p) => yaml.load(fs.readFileSync(p, "utf8"));
-const EV = Object.assign({}, ...[1, 2, 3].map((n) => JSON.parse(fs.readFileSync(`scripts/tm-data/evidence-${n}.json`))));
+const EV = JSON.parse(fs.readFileSync("src/_data/tmEvidence.json"));
 const bankFile = y("src/_data/amlBanksEvidence.yml"); const BANK = bankFile.providers || bankFile;
 const INC = y("src/_data/incidents.yml").items || [];
 const TODAY = new Date(process.env.TM_TODAY || "2026-12-22");
@@ -69,9 +72,28 @@ const rows = Object.entries(EV).filter(([, e]) => e.eligible).map(([slug, e]) =>
   lo.pricing = hi.pricing = PRICE[e.fields.price.status]; lo.trust = trust(d); hi.trust = cap(lo.trust + (val(d, "status_page") === null ? 0.5 : 0) + (val(d, "exit_terms") === null ? 1 : 0));
   const avg = (o) => Object.entries(W).reduce((a, [k, w]) => a + o[k] * w, 0) / 100;
   const F = Object.values(e.fields).filter((x) => ["yes", "partial"].includes(x.status)); const docs = Math.round(100 * F.filter((x) => x.basis === "docs").length / F.length);
-  return { slug, docs, score: avg(lo), max: avg(hi), known: Math.round(100 * (1 - unk / tot)), ...lo };
+  const word = (x) => (x === 1 ? "yes" : x === 0.5 ? "partial" : "no");
+  const facts = Object.fromEntries(Object.entries({ rule_testing: "simulation", filing: "filing", history_import: null, four_eyes: "four_eyes", case_export: null, segment_rules: "segmentation" }).map(([k, b]) => [k, word(val0(d, k, b))]));
+  facts.price = e.fields.price.status === "yes" ? "yes" : "no";
+  return { slug, docs, facts, score: avg(lo), max: avg(hi), known: Math.round(100 * (1 - unk / tot)), ...lo };
 }).sort((a, b) => b.score - a.score || b.rules - a.rules || a.slug.localeCompare(b.slug));
 const f = (x) => x.toFixed(1), H = ["slug", "score", "max", "known", "docs", ...Object.keys(W)];
-fs.writeFileSync("reports/rescore-tm-1.0-dry-run.csv", [H.join(","), ...rows.map((r) => H.map((h) => (typeof r[h] === "number" && !["known", "docs"].includes(h) ? r[h].toFixed(2) : r[h])).join(","))].join("\n") + "\n");
+fs.writeFileSync("reports/rescore-tm-1.0.csv", [H.join(","), ...rows.map((r) => H.map((h) => (typeof r[h] === "number" && !["known", "docs"].includes(h) ? r[h].toFixed(2) : r[h])).join(","))].join("\n") + "\n");
 rows.forEach((r, i) => console.log(String(i + 1).padStart(2), r.slug.padEnd(17), f(r.score), "max", f(r.max), "known", String(r.known).padStart(3) + "%", "docs", String(r.docs).padStart(3) + "%", Object.keys(W).map((k) => `${k} ${f(r[k])}`).join("  ")));
 if (process.argv.includes("--open")) for (const r of rows) console.log(r.slug, [...(MISS[r.slug] || [])].join(" "));
+if (process.argv.includes("--write")) {
+  const KEY = "transaction-monitoring", NAME = Object.fromEntries(JSON.parse(fs.readFileSync("src/_data/site.json")).v3.rubricTm.map((x) => [x.key, x.name]));
+  for (const x of rows) {
+    const file = `src/_data/providers/${x.slug}.yml`, orig = fs.readFileSync(file, "utf8");
+    const block = [`  ${KEY}:`, `    score: ${x.score.toFixed(1)}`, `    unrounded: ${x.score.toFixed(3)}`, "    methodology: tm-1.0", `    scored: '${TODAY.toISOString().slice(0, 10)}'`, `    docs_share: ${x.docs}`, `    facts: {${Object.entries(x.facts).map(([k, v]) => `${k}: '${v}'`).join(", ")}}`, "    breakdown:",
+      ...Object.entries(W).map(([k, w]) => `    - {key: ${k}, criterion: ${NAME[k]}, weight: ${w}, score: ${+x[k].toFixed(2)}}`)].join("\n");
+    let t = hoistHeader(orig).replace(new RegExp(`\\n  ${KEY}:\\n(    .*\\n)+`), "\n");
+    if (/^category_scores:/m.test(t)) {
+      if (t.slice(t.search(/^category_scores:/m)).split("\n").slice(1).some((l) => /^[^\s#]/.test(l))) throw new Error(`${x.slug}: category_scores is not the last key`);
+      t = t.replace(/\n*$/, "\n") + block + "\n";
+    } else t = t.replace(/\n*$/, "\n") + "category_scores:\n" + block + "\n";
+    if (yaml.load(t).category_scores?.[KEY]?.unrounded == null) throw new Error(`${x.slug}: block not readable`);
+    writeRecord(file, orig, t, KEY);
+  }
+  console.log(`wrote category_scores.${KEY} to ${rows.length} records`);
+}

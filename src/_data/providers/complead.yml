@@ -767,3 +767,18 @@ category_scores:
       score: 3.5
       note: "ISO/IEC 27001 or SOC 2 Type 2 confirmed (+2), data residency choice (+0.5)"
 # end KYB score
+  transaction-monitoring:
+    score: 3.8
+    unrounded: 3.791
+    methodology: tm-1.0
+    scored: '2026-12-22'
+    docs_share: 61
+    facts: {rule_testing: 'yes', filing: 'yes', history_import: 'no', four_eyes: 'partial', case_export: 'no', segment_rules: 'yes', price: 'no'}
+    breakdown:
+    - {key: rules, criterion: Rules and testing, weight: 20, score: 4.13}
+    - {key: alerts, criterion: Alert handling, weight: 25, score: 3.88}
+    - {key: data, criterion: Data and integration, weight: 15, score: 3.75}
+    - {key: detection, criterion: Detection, weight: 15, score: 4.38}
+    - {key: audit, criterion: Reporting and audit, weight: 15, score: 3.19}
+    - {key: pricing, criterion: Pricing, weight: 5, score: 3}
+    - {key: trust, criterion: Trust and support, weight: 5, score: 3}

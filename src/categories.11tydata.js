@@ -35,7 +35,8 @@ export default {
       if (d.c.price_source === "record" && q && r.price_from !== false) {
         const item = r.price_item ? (q.pricing?.items || []).find((x) => x.label === r.price_item) : null;
         if (r.price_item && !item) throw new Error(`${d.c.slug}: price_item "${r.price_item}" not found in ${q.slug}`);
-        const from = item ? item.value : (q.facts || []).find((x) => x.label === "From")?.value;
+        // price_label: only the price of this product counts (Transaction Monitoring), never the record's general "From".
+        const from = d.c.price_label ? (q.pricing?.items || []).find((x) => x.label === d.c.price_label)?.value : item ? item.value : (q.facts || []).find((x) => x.label === "From")?.value;
         const ym = String(item?.verified || q.pricing?.verified || "").slice(0, 7);
         if (from) {
           price = from;

@@ -1,6 +1,8 @@
 # Transaction Monitoring 1.0: evidence log
 
-Working notes for `docs/scoring-transaction-monitoring.md`. Nothing here is a score and nothing here reaches the site.
+Evidence for `docs/scoring-transaction-monitoring.md` is in `src/_data/tmEvidence.json`. Notes on how it was collected.
+
+Working notes for `docs/scoring-transaction-monitoring.md`. The ranking page reads the evidence file; the scores are written by `scripts/rescore-tm.mjs --write`.
 
 - `basis: docs` = read in product documentation. `basis: product_page` = stated by the vendor on a marketing page.
 - `open` = fields not found yet. Unread is not "no": search the vendor's docs before scoring one of them as absent.

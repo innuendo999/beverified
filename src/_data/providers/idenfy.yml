@@ -1480,3 +1480,18 @@ category_scores:
       note: "every part of the check priced, AML priced, add-on fees listed"
       evidence: vendor
 # end Budget score
+  transaction-monitoring:
+    score: 4.0
+    unrounded: 3.994
+    methodology: tm-1.0
+    scored: '2026-12-22'
+    docs_share: 92
+    facts: {rule_testing: 'yes', filing: 'partial', history_import: 'no', four_eyes: 'partial', case_export: 'partial', segment_rules: 'no', price: 'no'}
+    breakdown:
+    - {key: rules, criterion: Rules and testing, weight: 20, score: 4.5}
+    - {key: alerts, criterion: Alert handling, weight: 25, score: 4.75}
+    - {key: data, criterion: Data and integration, weight: 15, score: 3}
+    - {key: detection, criterion: Detection, weight: 15, score: 3.38}
+    - {key: audit, criterion: Reporting and audit, weight: 15, score: 3.75}
+    - {key: pricing, criterion: Pricing, weight: 5, score: 3}
+    - {key: trust, criterion: Trust and support, weight: 5, score: 4.75}

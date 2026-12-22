@@ -273,3 +273,9 @@ Same shape as other capabilities (`status`, `note`, `source`, `checked`). `statu
 | `kyb_ownership_monitoring` | Alerts when directors or owners change |
 | `kyb_webhooks` | Webhooks for KYB results or monitoring events |
 | `kyb_applicant_flow` | Hosted or no-code onboarding form for business applicants |
+
+## Transaction Monitoring (added 2026-12-22)
+
+- `src/_data/tmEvidence.json`: one entry per candidate. `eligible`, `reason` when out, `fields.<key>` = `{status, note, url, basis, checked}`. `basis`: `docs` (documentation open to anyone, full points), `product_page` (marketing page, three quarters), `search` (looked for and not found), `record` (taken from the provider record). `open` = not looked up yet.
+- `category_scores.transaction-monitoring{score, unrounded, methodology, scored, docs_share, facts{}, breakdown[]}`, written by `node scripts/rescore-tm.mjs --write`. The page reads `docs_share` and `facts` (`rule_testing`, `filing`, `history_import`, `four_eyes`, `case_export`, `segment_rules`, `price`).
+- Category file `price_label: Transaction monitoring`: the page shows only the `pricing.items[]` price with that label, never the record's general "From".

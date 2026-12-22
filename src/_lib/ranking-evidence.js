@@ -395,6 +395,15 @@ const FULL = {
         top: [{ label: "Wallet data", value: src === "own (government sanctioned-address lists)" ? "Sanctions lists only" : !data ? "Source not named" : data.includes(",") ? `${data.split(",").length} named providers` : data }] };
     },
   },
+  // Transaction Monitoring 1.0: facts and the share of open documentation come from the scorer's block (scripts/rescore-tm.mjs).
+  tm: {
+    lede: "Docs is the share of our evidence that comes from documentation anyone can open; the rest is the vendor's marketing pages. A dot means the vendor says you can test a rule on past or live transactions before it acts, or that it files suspicious activity reports directly with an authority.",
+    facts: (q) => {
+      const b = q?.category_scores?.["transaction-monitoring"] || {}, f = b.facts || {}, full = (k) => f[k] === "yes", share = b.docs_share ?? 0;
+      return { cols: [{ label: "Docs", kind: "count", on: true, value: `${share}%`, aria: `${share}% of the evidence from open documentation` }, mark("Rule test", full("rule_testing"), "Described", f.rule_testing === "partial" ? "Partly described" : "Not found"), mark("Files reports", full("filing"), "Files directly", f.filing === "partial" ? "Prepares the report only" : "Not found")],
+        top: [{ label: "Open docs", value: `${share}% of the evidence` }, { label: "Reports", value: full("filing") ? "Files directly with an authority" : "Prepares the file, you submit it" }] };
+    },
+  },
   "aml-banks": {
     lede: "A dot means the vendor names the core banking systems it connects to, says where it files suspicious activity reports (SARs), or offers on-premises deployment.",
     facts: (q, ev) => {
@@ -424,6 +433,16 @@ const REQUIREMENTS = {
     { label: "Data check in Brazil with a named source", test: (q) => on(q.capabilities?.db_verification) && (q.capabilities.db_verification.markets || []).some((m) => m.market === "BR" && m.data_source), note: "Mostly the CPF taxpayer registry." },
   ],
 };
+// Transaction Monitoring reads the facts in the scorer's block; "partial" never counts.
+const tmHas = (k) => (q) => q.category_scores?.["transaction-monitoring"]?.facts?.[k] === "yes";
+REQUIREMENTS["transaction-monitoring"] = [
+  { label: "Files suspicious activity reports directly with an authority", test: tmHas("filing"), note: "Check that your authority is covered: most name FinCEN." },
+  { label: "Published price per transaction", test: tmHas("price") },
+  { label: "Upload of past transactions", test: tmHas("history_import") },
+  { label: "A second person has to approve before a case closes", test: tmHas("four_eyes") },
+  { label: "Full case export for an auditor or a partner bank", test: tmHas("case_export") },
+  { label: "Different rules or thresholds by customer segment", test: tmHas("segment_rules") },
+];
 export const requirementRows = (c, list) => (REQUIREMENTS[c.slug] || [])
   .map((r) => ({ label: r.label, note: r.note, list: list.filter((q) => q && r.test(q)) })).filter((r) => r.list.length > 1);
 
