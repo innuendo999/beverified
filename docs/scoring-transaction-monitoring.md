@@ -55,12 +55,15 @@ All must hold, each stored with a source and a date:
 4. Its own site or documentation describes how monitoring works: at least the rules or models, and what happens to an alert. One line in a feature list is not enough.
 5. Alerts can be worked in the product: a person can open a flagged transaction there and record the final decision. Full case management is not required to enter; it earns points under Alert handling, and a provider without it gets 0 for that item. (Clarified on 22 Dec 2026, before any score: the first wording asked for `capabilities.case_management`. The rule is the same for every provider.)
 6. The product is generally available.
+7. It is sold to firms like this buyer. A system whose own site and BeVerified review name banks, credit unions or large payment processors as its buyers gets no number and no score here. It is named below the list with a link to its review and to AML for Banks. On 22 Dec 2026: Abrigo, Feedzai, Featurespace, NICE Actimize, Quantexa, Verafin.
+
+Evidence must be about transaction monitoring. A page about identity checks, name screening or company checks does not earn points for monitoring.
 
 A provider that fails a rule is left out, not scored low. Every provider that passes is listed (full-list layout).
 
 ## Rules for every criterion
 
-As AML 1.0 and Fraud 1.0: `yes` and `add_on` earn the points, `partial` earns half. A feature with no public evidence earns nothing and its weight does not move. **Strength of evidence (added on 22 Dec 2026, owner's decision, before publication).** A function described in open documentation earns its full points. The same function stated only on a marketing page earns half (`partial` then earns a quarter). Open documentation: product docs, API reference, help centre, user guide or release notes that anyone can read without a login. Marketing pages: product and solution pages, blogs, press releases, brochures, case studies and marketplace listings. The rule covers every item in Rules and testing, Alert handling, Detection, and Reporting and audit, and the features in Data and integration. It does not cover facts we check directly: whether docs are open, sandbox access, price, certificates, support hours, the status page and exit terms. When a function is stated in both places, the documentation counts. Values are read from the record, never retyped. Sponsored, paid or affiliate status never enters any criterion. Every provider gets the same search: product pages, documentation, datasheets on its own domain and trust centre; pages behind a login or a form do not count.
+As AML 1.0 and Fraud 1.0: `yes` and `add_on` earn the points, `partial` earns half. A feature with no public evidence earns nothing and its weight does not move. **Strength of evidence (added on 22 Dec 2026, owner's decision, before publication).** A function described in open documentation earns its full points. The same function stated only on a marketing page earns three quarters (`partial` then earns three eighths). The page shows next to each provider how much of its evidence comes from open documentation. Open documentation: product docs, API reference, help centre, user guide or release notes that anyone can read without a login. Marketing pages: product and solution pages, blogs, press releases, brochures, case studies and marketplace listings. The rule covers every item in Rules and testing, Alert handling, Detection, and Reporting and audit, and the features in Data and integration. It does not cover facts we check directly: whether docs are open, sandbox access, price, certificates, support hours, the status page and exit terms. When a function is stated in both places, the documentation counts. Values are read from the record, never retyped. Sponsored, paid or affiliate status never enters any criterion. Every provider gets the same search: product pages, documentation, datasheets on its own domain and trust centre; pages behind a login or a form do not count.
 
 Criterion score = 1 + 4 x points / maximum points. Transaction Monitoring score = weighted average, rounded to 0.1. Ties: higher unrounded score, then Rules and testing, then name.
 
@@ -70,10 +73,10 @@ Criterion score = 1 + 4 x points / maximum points. Transaction Monitoring score 
 |---|---|---|---|---|
 | Rules and testing | 20% | 20% | 20% | Can we write a rule, test it on our own data and explain the threshold, without the vendor? |
 | Data and integration | 15% | 20% | 10% | Can a small engineering team connect it, and will we notice if data is missing? |
-| Alert handling | 20% | 20% | 15% | Can two or three analysts see why an alert fired and close it in time? |
+| Alert handling | 25% | 20% | 15% | Can two or three analysts see why an alert fired and close it in time? |
 | Detection | 15% | 15% | 25% | Does it cover our payment types and the patterns we must report? |
 | Reporting and audit | 15% | 10% | 15% | Can we hand a sponsor bank or an examiner the full history of a case? |
-| Pricing | 10% | 10% | 10% | Can we work out the bill as volume grows? |
+| Pricing | 5% | 10% | 10% | Can we work out the bill as volume grows? |
 | Trust and support | 5% | 5% | 5% | Will it pass vendor review, and does someone answer? |
 
 **Rules and testing (20%), 4 points.**
@@ -84,14 +87,14 @@ Criterion score = 1 + 4 x points / maximum points. Transaction Monitoring score 
 - Log of rule changes with who changed what: 0.5.
 
 **Data and integration (15%), 4 points.**
-- Public API documentation (`integration.docs_public`): 1.
-- Self-serve sandbox: 1. On request: 0.5.
-- Import of past transactions, so rules have history on day one: 0.5.
+- Public documentation or API reference for monitoring, not only for other products: 0.5.
+- Self-serve sandbox: 0.5. On request: 0.25.
+- Import of past transactions, so rules have history on day one: 1.
 - Both API and file or batch input: 0.5.
-- Rejected or incomplete records are reported to the client (validation errors, reconciliation or a data quality view): 0.5.
+- Rejected or incomplete records are reported to the client (validation errors, reconciliation or a data quality view): 1.
 - Webhooks for alerts (`integration.webhooks`): 0.5.
 
-**Alert handling (20%), 4 points.**
+**Alert handling (25%), 4 points.**
 - Case management for monitoring alerts (`case_management`): 1.
 - The analyst sees which rule or factor fired (`alert_explanation`): 1. A general "explainable AI" claim: 0.5.
 - Alerts ranked by risk (`alert_prioritisation`): 0.5.
@@ -112,7 +115,7 @@ Criterion score = 1 + 4 x points / maximum points. Transaction Monitoring score 
 - A suspicious activity report prepared or exported from the case: 0.5. Filed directly with a named authority (FinCEN, goAML or a national unit): 1. Many fintechs send a referral to their sponsor bank and do not file themselves, so export earns half.
 - A full case can be exported for an examiner or a partner bank: 1.
 
-**Pricing (10%).** Price of monitoring published per transaction or per customer: 5. A plan that includes monitoring has a published price: 4. What the price depends on is stated: 3. Quote only: 2. Prices from marketplaces and public tenders are shown on the page but do not count here.
+**Pricing (5%).** Price of monitoring published per transaction or per customer: 5. A plan that includes monitoring has a published price: 4. What the price depends on is stated: 3. Quote only: 2. Prices from marketplaces and public tenders are shown on the page but do not count here.
 
 **Trust and support (5%), 4 points.** ISO/IEC 27001 or SOC 2 confirmed: 2; vendor-stated: 1. Support hours published (`integration.support_hours`): 0.5. Public status page (`status_page`): 0.5. Data return or export at the end of the contract described (`exit_terms`): 1. Each counted incident in the last 24 months: minus 1 from the sub-score, never below 1 (`incidents.yml`).
 
@@ -173,3 +176,8 @@ Added in draft 3 (Reddit, screenshots read 22 Dec 2026, anonymous and unverified
 2. https://www.reddit.com/r/AMLCompliance/comments/17wzv9g/aml_software_best_case_management/
 3. https://www.reddit.com/r/fintech/comments/14t0j5l/affordable_transaction_monitoring_software_for/
 4. https://www.reddit.com/r/fintech/comments/1p19p3c/looking_for_recommendations_on_ai_powered/
+
+
+## How this version was reached (22 Dec 2026)
+
+Stated openly because the order of events matters. The criteria were approved first. Eligibility rule 5 was then clarified, and one provider entered through it: KYCAID. Trial scores followed. After seeing them we added the evidence rule, first at one half, and commissioned an independent critique. It found that openness was counted several times, that some evidence was about other products, that prices were not researched for most providers and that bank systems were judged against the wrong buyer. The evidence rule was softened to three quarters, alert handling went from 20% to 25%, pricing from 10% to 5%, points moved from documentation and sandbox to history import and data checks, and rule 7 was added. All of this was done before any score was published.
