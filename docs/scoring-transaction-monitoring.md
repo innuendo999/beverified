@@ -1,4 +1,4 @@
-# Transaction monitoring scoring methodology, Transaction Monitoring 1.0 (proposal, draft 2, 2026-12-22)
+# Transaction monitoring scoring methodology, Transaction Monitoring 1.0 (proposal, draft 3, 2026-12-22)
 
 Status: **proposal, not approved.** Nothing on the site changes and no provider gets a score until the owner approves the scope, the H1 and the weights below.
 
@@ -27,15 +27,23 @@ Draft 1 leaned on all 57 monitoring actions in our AML Fines Tracker. 33 of them
 | Job | Evidence | Where it counts |
 |---|---|---|
 | Get all our data in, and know nothing is missing | Wise US (2025): data integrity problems in monitoring. Monzo (2025): weak customer data left it unable to tell whether transactions were suspicious. Liminal's bank survey (2026) puts integration first among monitoring challenges, ahead of false positives; it asked banks, so it supports the point and does not prove it for fintechs | Data and integration |
-| Work every alert in time with a small team | Block (2025): alert backlog, 129 days on average from alert to report. Alipay Europe (2025): alerts closed late | Alert handling |
+| Work every alert in time with a small team | Block (2025): alert backlog, 129 days on average from alert to report. Alipay Europe (2025): alerts closed late. Reddit threads 1 and 4: the time goes on what follows the alert (collecting evidence, writing the decision, quality checks), not only on false positives | Alert handling |
 | Fit rules and thresholds to our customers, and explain them | MoneyGram (2026): thresholds too high for typical transfers. PingPong Europe (2026): systems did not fit its client volume. The FCA told payment and e-money firms that they could not show how or why they calibrated their monitoring (as reported by Avyse Partners) | Rules and testing |
-| Show a sponsor bank or an examiner what happened to each alert | Unit21 (a vendor) says sponsor banks ask for the policy, the rules and thresholds, and what happens when an alert fires. PingPong could not produce copies of filed reports | Reporting and audit |
+| Show a sponsor bank or an examiner what happened to each alert | Unit21 (a vendor) says sponsor banks ask for the policy, the rules and thresholds, and what happens when an alert fires. PingPong could not produce copies of filed reports. In Reddit thread 1 a person leading monitoring at a fintech says they worked on alert triggers and neglected the audit trail | Reporting and audit |
 | Catch what we have to report | A finding of missed scenarios is rarer in these seven cases than data, alert or threshold problems. A small team starts with a short list of rules | Detection |
 | Know what it costs as volume grows | Three reviewed providers publish a price per monitored transaction on their own site: Didit, KYCAID and Zyphe (records read 22 Dec 2026) | Pricing |
 
-Weak spots in this evidence: most buyer surveys ask banks and are run or paid for by vendors; vendor blogs describe sponsor banks from the outside; seven enforcement cases show what goes wrong, not what people shop for. No buyer was interviewed. Two or three short calls with compliance leads at fintechs would test the weights better than more desk research.
+Weak spots in this evidence: most buyer surveys ask banks and are run or paid for by vendors; vendor blogs describe sponsor banks from the outside; seven enforcement cases show what goes wrong, not what people shop for. No buyer was interviewed. The Reddit threads add a handful of practitioner voices, unverified. Two or three short calls with compliance leads at fintechs would test the weights better than more desk research.
 
 Not scored: percentages of false positives removed, detection rates, number of rules without examples, "AI-powered", analyst badges, customer logos.
+
+### What the Reddit threads add
+
+Four threads, screenshots from the owner, read 22 Dec 2026. Most replies come from vendors or people selling a tool, so they are left out. Several near-identical comments recommend the same provider in thread 2; they are left out too. What is left is a few people, so it can support a point and cannot set a weight alone.
+
+- **Changed the draft:** the audit trail goes back to 15%, and the point for recorded closing reasons is new. The point for context inside the alert is new.
+- **Supports it:** tune rules and segments before adding AI (consultant); a hard engineering set-up and downtime were reasons to leave a tool, while another fintech user of the same tool had no problems; a sponsor bank's minimum decides the first purchase, and real time depends on the firm.
+- **Cannot be scored:** how good the analyst screen is. Reviewers name it often. It goes into the pilot test.
 
 ## Ranking eligibility
 
@@ -58,15 +66,15 @@ Criterion score = 1 + 4 x points / maximum points. Transaction Monitoring score 
 
 ## Criteria and weights
 
-| Criterion | Weight | Draft 1 | Buyer question |
-|---|---|---|---|
-| Rules and testing | 20% | 20% | Can we write a rule, test it on our own data and explain the threshold, without the vendor? |
-| Data and integration | 20% | 10% | Can a small engineering team connect it, and will we notice if data is missing? |
-| Alert handling | 20% | 15% | Can two or three analysts see why an alert fired and close it in time? |
-| Detection | 15% | 25% | Does it cover our payment types and the patterns we must report? |
-| Reporting and audit | 10% | 15% | Can we hand a sponsor bank or an examiner the full history of a case? |
-| Pricing | 10% | 10% | Can we work out the bill as volume grows? |
-| Trust and support | 5% | 5% | Will it pass vendor review, and does someone answer? |
+| Criterion | Weight | Draft 2 | Draft 1 | Buyer question |
+|---|---|---|---|---|
+| Rules and testing | 20% | 20% | 20% | Can we write a rule, test it on our own data and explain the threshold, without the vendor? |
+| Data and integration | 15% | 20% | 10% | Can a small engineering team connect it, and will we notice if data is missing? |
+| Alert handling | 20% | 20% | 15% | Can two or three analysts see why an alert fired and close it in time? |
+| Detection | 15% | 15% | 25% | Does it cover our payment types and the patterns we must report? |
+| Reporting and audit | 15% | 10% | 15% | Can we hand a sponsor bank or an examiner the full history of a case? |
+| Pricing | 10% | 10% | 10% | Can we work out the bill as volume grows? |
+| Trust and support | 5% | 5% | 5% | Will it pass vendor review, and does someone answer? |
 
 **Rules and testing (20%), 4 points.**
 - The client writes and changes rules without code or the vendor (`fraud_rules`): 1.
@@ -75,7 +83,7 @@ Criterion score = 1 + 4 x points / maximum points. Transaction Monitoring score 
 - Ready-made rules to start from, with examples published: 0.5.
 - Log of rule changes with who changed what: 0.5.
 
-**Data and integration (20%), 4 points.**
+**Data and integration (15%), 4 points.**
 - Public API documentation (`integration.docs_public`): 1.
 - Self-serve sandbox: 1. On request: 0.5.
 - Import of past transactions, so rules have history on day one: 0.5.
@@ -89,7 +97,7 @@ Criterion score = 1 + 4 x points / maximum points. Transaction Monitoring score 
 - Alerts ranked by risk (`alert_prioritisation`): 0.5.
 - Alerts for one customer grouped into one case: 0.5.
 - Ageing or deadline tracking for open alerts: 0.5.
-- A second person can be required to approve a decision: 0.5.
+- The alert opens with the context collected: customer and KYC data, past alerts, counterparties: 0.5.
 
 **Detection (15%), 4 points.**
 - Named laundering scenarios or typologies the product detects: 1.5. A count without names: 0.5.
@@ -97,14 +105,16 @@ Criterion score = 1 + 4 x points / maximum points. Transaction Monitoring score 
 - Customer risk score or KYC data used in monitoring (`risk_scoring`): 1.
 - Behaviour compared with the customer's own history or a peer group, or links between accounts (`graph_analytics`): 0.5.
 
-**Reporting and audit (10%), 4 points.**
-- Audit trail of alerts, decisions and reasons (`audit_trail`): 1.5.
-- A suspicious activity report prepared or exported from the case: 1. Filed directly with a named authority (FinCEN, goAML or a national unit): 1.5. Many fintechs send a referral to their sponsor bank and do not file themselves, so export earns most of the point.
+**Reporting and audit (15%), 4 points.**
+- Audit trail of alerts and decisions (`audit_trail`): 1.
+- The reason for closing an alert is recorded with the evidence used: 0.5.
+- A second person can be required to approve a decision: 0.5.
+- A suspicious activity report prepared or exported from the case: 0.5. Filed directly with a named authority (FinCEN, goAML or a national unit): 1. Many fintechs send a referral to their sponsor bank and do not file themselves, so export earns half.
 - A full case can be exported for an examiner or a partner bank: 1.
 
 **Pricing (10%).** Price of monitoring published per transaction or per customer: 5. A plan that includes monitoring has a published price: 4. What the price depends on is stated: 3. Quote only: 2. Prices from marketplaces and public tenders are shown on the page but do not count here.
 
-**Trust and support (5%), 4 points.** ISO/IEC 27001 or SOC 2 confirmed: 2; vendor-stated: 1. Support hours published (`integration.support_hours`): 1. Data return or export at the end of the contract described (`exit_terms`): 1. Each counted incident in the last 24 months: minus 1 from the sub-score, never below 1 (`incidents.yml`).
+**Trust and support (5%), 4 points.** ISO/IEC 27001 or SOC 2 confirmed: 2; vendor-stated: 1. Support hours published (`integration.support_hours`): 0.5. Public status page (`status_page`): 0.5. Data return or export at the end of the contract described (`exit_terms`): 1. Each counted incident in the last 24 months: minus 1 from the sub-score, never below 1 (`incidents.yml`).
 
 ## Shown on the page, no points
 
@@ -123,7 +133,7 @@ Four things matter to this buyer and have no comparable public evidence: false a
 
 - load your past transactions, including cases you reported, and count what arrived against your ledger;
 - change one threshold and compare the alerts;
-- let one analyst close ten alerts from start to finish;
+- let the analyst who will use it close ten alerts from start to finish, and judge the screen, not the demo;
 - ask for a written price at twice your volume, and what rule changes and data work cost extra.
 
 ## Candidates (records on `main`, 22 Dec 2026)
@@ -137,7 +147,7 @@ Four things matter to this buyer and have no comparable public evidence: false a
 
 ## New data fields
 
-`tm{}` in the record, written with `python3 scripts/set-capabilities.py`: `own_engine`, `fiat`, `typologies`, `behaviour`, `payment_types`, `rule_library`, `segment_rules`, `rule_change_log`, `history_import`, `batch_input`, `data_checks`, `alert_grouping`, `alert_ageing`, `four_eyes`, `filing`, `case_export`, `price`, `crypto`, `pre_settlement`. Each holds `status`, `note`, `source`, `checked`. Existing capability keys are reused where named above.
+`tm{}` in the record, written with `python3 scripts/set-capabilities.py`: `own_engine`, `fiat`, `typologies`, `behaviour`, `payment_types`, `rule_library`, `segment_rules`, `rule_change_log`, `history_import`, `batch_input`, `data_checks`, `alert_grouping`, `alert_ageing`, `alert_context`, `closing_reason`, `four_eyes`, `filing`, `case_export`, `price`, `crypto`, `pre_settlement`. Each holds `status`, `note`, `source`, `checked`. Existing capability keys are reused where named above.
 
 ## Rollout
 
@@ -156,3 +166,10 @@ Added in draft 2 (accessed 22 Dec 2026):
 2. Avyse Partners, summary of an FCA webinar for payments and e-money firms. https://www.avyse.co.uk/insights/fca-webinar-financial-crime-in-the-payments-and-emoney-sectors
 3. Equinox Consulting, AML transaction monitoring software: how to choose and run it, Dec 2026. Example matrix from a consultancy; it says most failures trace to data rather than rules. https://equinoxconsulting.io/blog/aml-transaction-monitoring-vendor-selection/
 4. Unit21, Compliance for fintech startups, Dec 2026 (vendor). https://www.unit21.ai/blog/fintech-startup-compliance
+
+Added in draft 3 (Reddit, screenshots read 22 Dec 2026, anonymous and unverified):
+
+1. https://www.reddit.com/r/AMLCompliance/comments/1pubo5u/bsaaml_transaction_monitoring_casework_anyone/
+2. https://www.reddit.com/r/AMLCompliance/comments/17wzv9g/aml_software_best_case_management/
+3. https://www.reddit.com/r/fintech/comments/14t0j5l/affordable_transaction_monitoring_software_for/
+4. https://www.reddit.com/r/fintech/comments/1p19p3c/looking_for_recommendations_on_ai_powered/
