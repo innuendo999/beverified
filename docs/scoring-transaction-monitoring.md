@@ -1,15 +1,15 @@
-# Transaction monitoring scoring methodology, Transaction Monitoring 1.0 (proposal, draft 3, 2026-12-22)
+# Transaction monitoring scoring methodology, Transaction Monitoring 1.0 (2026-12-22)
 
-Status: **proposal, not approved.** Nothing on the site changes and no provider gets a score until the owner approves the scope, the H1 and the weights below.
+Status: **approved by the owner on 2026-12-22 (draft 3).** Methodology section `/methodology/#transaction-monitoring` and `site.json v3.rubricTm` are published before any score. No provider has a Transaction Monitoring score yet.
 
 Applies to a new ranking, proposed URL `/providers/transaction-monitoring/`.
 
-## For the owner to approve
+## Owner decisions (2026-12-22)
 
 1. **Buyer (narrower than in draft 1).** The compliance lead or MLRO at a fintech, payment or e-money firm, money transmitter, neobank or crypto business that also moves fiat: a team of about 1 to 10, buying a first monitoring tool or replacing one it built, often because a sponsor bank or a regulator asks for it. Engineering is the second voice. Brokers are out of the buyer profile. Banks and credit unions stay with `/providers/aml/banks/`, and the page links there in the first screen.
 2. **URL and H1.** `/providers/transaction-monitoring/`, H1 "Best Transaction Monitoring Software", title "Best Transaction Monitoring Software in 2026 | BeVerified".
 3. **Weights** in the table below.
-4. **No interviews yet:** launch on desk evidence, or talk to two or three fintech compliance leads first.
+4. **Desk evidence only.** Talks with fintech compliance leads can still change the weights before the ranking is published.
 5. **Crypto-only KYT tools stay out** (own list later), and so do providers that resell another company's monitoring.
 
 ## Why a separate page

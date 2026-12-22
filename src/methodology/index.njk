@@ -7,7 +7,7 @@ lede: "We score identity verification and KYC providers on one rubric and AML pr
 updated: "2026-12-16"
 ---
 <section>
-<p>Methodology {{ site.v3.methodologyVersion }}, last updated Dec 17, 2026. <a href="#changelog">What changed</a></p>
+<p>Methodology {{ site.v3.methodologyVersion }}, last updated Dec 22, 2026. <a href="#changelog">What changed</a></p>
 </section>
 
 <section id="rubric">
@@ -350,6 +350,29 @@ updated: "2026-12-16"
 <p>The AML for Banks score can't tell you how much a system detects on your data, how many false alerts it raises, how clean your data has to be, how long the project really takes, or how the vendor supports you in an exam. Before you sign, run the vendor's scenarios on a sample of your historical transactions, including cases you reported, ask whether alerts for one customer land in one case, change a threshold in the simulation tool and read the impact report, and ask for the model documentation and the implementation plan for your core system.</p>
 </section>
 
+<section id="transaction-monitoring">
+<h2>Transaction monitoring rubric</h2>
+<p>The Transaction Monitoring ranking, in preparation, will be ordered by a separate Transaction Monitoring score from the rubric below. It will order that ranking only, and each provider's review keeps its overall score. No provider has this score yet.</p>
+<p>We built it for the person who answers for AML at a fintech, payment or e-money firm, money transmitter, neobank or crypto business that also moves regular money: a team of about one to ten people that is buying its first monitoring tool or replacing one it built, often because a partner bank or a regulator asks for it. Banks and credit unions have their own <a href="#aml-banks">AML for Banks rubric</a>. The weights follow what goes wrong at firms like these. In our <a href="/aml-fines/">AML Fines Tracker</a>, the actions against them name data that was incomplete, alerts closed late and thresholds that did not fit the customers.</p>
+<table>
+<caption>Transaction monitoring ranking: criteria, weights and what we look at</caption>
+<thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col">What we look at</th></tr></thead>
+<tbody>
+<tr><th scope="row">Rules and testing</th><td>20%</td><td>Rules your team writes and changes without code or the vendor, testing a rule on past data or silently before it goes live, different thresholds per customer segment, ready-made rules with published examples, and a log of who changed which rule.</td></tr>
+<tr><th scope="row">Alert handling</th><td>20%</td><td>Case management for alerts, the rule or factor behind each alert shown to the analyst, alerts ranked by risk, alerts for one customer grouped in one case, tracking of how long an alert has been open, and customer data and past alerts already in the alert.</td></tr>
+<tr><th scope="row">Data and integration</th><td>15%</td><td>Public API documentation, a self-serve sandbox, import of past transactions, both API and file input, a report on records that were rejected or incomplete, and webhooks for alerts.</td></tr>
+<tr><th scope="row">Detection</th><td>15%</td><td>Named money laundering scenarios, the payment types covered, customer risk or KYC data used in monitoring, and behaviour compared with the customer's history, a peer group or linked accounts.</td></tr>
+<tr><th scope="row">Reporting and audit</th><td>15%</td><td>An audit trail of alerts and decisions, the recorded reason for closing an alert, approval by a second person, suspicious activity reports prepared or filed from the case, and export of a full case for an examiner or a partner bank.</td></tr>
+<tr><th scope="row">Pricing</th><td>10%</td><td>A published price per transaction or per customer scores 5, a published plan that includes monitoring 4, a stated pricing model 3 and quotes only 2.</td></tr>
+<tr><th scope="row">Trust and support</th><td>5%</td><td>A confirmed ISO/IEC 27001 certificate or SOC 2 report, published support hours, a public status page, and what happens to your data when the contract ends. Security incidents and regulatory actions in the last 24 months cost points.</td></tr>
+</tbody>
+</table>
+<p>Each criterion except pricing has a fixed number of points. The criterion score is 1 plus 4 times the points earned, divided by the maximum. We look for evidence the same way for every provider: product pages, documentation, datasheets on the vendor's own site and its trust centre. Pages behind a login or a contact form don't count. A feature we can't find earns no points, and its weight doesn't move to other criteria. Vendor figures such as "90% fewer false positives", analyst reports, awards and customer logos never enter the score.</p>
+<p>Some needs depend on your firm, so they earn no points and are shown as facts: a decision before a payment completes, crypto transactions, where reports can be filed, sanctions screening in the same product, fraud and AML on one platform, and a view for a partner bank across its programs.</p>
+<p>To enter the ranking, a provider needs a published BeVerified review and a generally available product that monitors regular money transactions for AML on its own engine, with alerts worked in the same product. Its own site or documentation has to describe how monitoring works. Monitoring resold from a partner and tools that only score crypto transfers don't qualify. A provider that doesn't qualify is left out, not scored low. When two providers have the same rounded score, the one with the higher unrounded score ranks first, then the one that scores higher on rules and testing.</p>
+<p>The score can't tell you how much a tool detects on your data, how many false alerts it raises, how fast you go live, how good support is after you sign, or how pleasant the analyst screen is. Before you sign, load your past transactions, including cases you reported, and count what arrived against your ledger. Change one threshold and compare the alerts. Let the analyst who will use the tool close ten alerts from start to finish. Ask for a written price at twice your volume, and what rule changes and data work cost extra.</p>
+</section>
+
 <section id="fraud-prevention">
 <h2>Fraud prevention rubric</h2>
 <p>The Fraud Prevention ranking is ordered by a separate Fraud score from the rubric below. For providers whose main product is fraud prevention it is also the overall score on their review. Every other provider keeps its own overall score.</p>
@@ -428,6 +451,7 @@ updated: "2026-12-16"
 <section id="changelog">
 <h2>What changed</h2>
 <ul>
+<li><strong>Dec 22, 2026 (Transaction Monitoring 1.0):</strong> added a rubric for a new Transaction Monitoring ranking, built for fintechs, payment firms and other small AML teams. It is published before any provider is scored. No existing score or ranking changes.</li>
 <li><strong>Dec 17, 2026 (Travel Rule ranking page):</strong> the page now shows which providers reach each network and which links the other side confirms, and says where points were taken off for a disclosed data leak (VerifyVASP, 0.3). Scores, order, criteria and weights do not change.</li>
 <li><strong>Dec 17, 2026 (Identity Verification and Budget KYC):</strong> the Identity Verification ranking now lists all 31 scored providers (it listed 10); scores and order do not change. For Budget KYC we read all nine price pages again. iDenfy now publishes a price for sanctions and PEP screening, so its Budget score goes from 3.1 to 3.2. It stays ninth, because Veridas is ahead before rounding.</li>
 <li><strong>Dec 17, 2026 (KYC 1.0):</strong> added a rubric for the KYC ranking, built for regulated fintechs that want the identity check, the screening and the customer file from one vendor. It replaces the overall score there, which mixed criteria for different kinds of product. The ranking now lists all 46 reviewed providers that sell KYC (it listed 11). <strong>Didit</strong> is first at 4.6, then <strong>Sumsub</strong> (4.2) and <strong>Veriff</strong> (4.1). <strong>Shufti Pro</strong> moves from first to sixth (3.9) and <strong>KYCAID</strong> from fourth to 22nd (3.1): we found no second route after a failed check, no named source for data checks and no lab letter for its liveness check. The 2026 awards of this ranking were fixed again on its launch day, as our <a href="/about/#awards">award rules</a> say: Editor's Choice goes to Didit (it was Shufti Pro's). Overall scores do not change.</li>
