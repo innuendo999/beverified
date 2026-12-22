@@ -1,8 +1,31 @@
-# News candidates, 2026-12-21
+# News candidates, 2026-12-22
 
-New this run: 1 kept (news 0, incident 1, record-check 0, research-check 0, digest 0), 150 skipped.
-Open candidates in total: 82.
+New this run: 18 kept (news 5, incident 12, record-check 1, research-check 0, digest 0), 143 skipped.
+Open candidates in total: 98.
+
+## news
+
+- [You Can Just Lie About Your Age: 'Age Verification Should Be Mandatory for Teen Social Media Regulations'](https://news.google.com/rss/articles/CBMiVkFVX3lxTE1NNVhLRmQxZFp4d04zMmZwT2dtZk83MUtYU25qZzJESkxzY21tTjBaYWY4V2N5NGV5VU84bXZQNnJoTlByekNZcEVaWllTQ004STFBTTh3?oc=5) (뉴스1, 2026-12-22) · find primary source
+- [Authsignal introduces digital ID verification terminal for in-person transactions](https://www.biometricupdate.com/202612/authsignal-introduces-digital-id-verification-terminal-for-in-person-transactions) (Biometric Update, 2026-12-21) · find primary source
+- [Massachusetts ties access to popular social media features to age assurance](https://www.biometricupdate.com/202612/massachusetts-ties-access-to-popular-social-media-features-to-age-assurance) (Biometric Update, 2026-12-21) · find primary source
+- [After the password: how digital ID UK plans, passkeys and 2FA are changing sign-in](https://news.google.com/rss/articles/CBMitAFBVV95cUxNWmZ2YTZzOGNZeE5FaG5qM0FtWnN0azVXWVhxNm1veDhTV29ybGRJYVoyTksxcDJPZ05zRnpQSHdiV25pMjhhS3ZpdGI4NVU2Wi1ZcWRyUkpSajQtWHhtZlZ5QmNEa0ptNVQxQTJ2d1BIbVZFWnVDSzlUSS1SdkU0MW9SYklmQWJCV1pKOS13VTdaRjdzUi1XcWVkbnViZ2dvdXZpRG5rc0dkX1dXclJQcVJDTG0?oc=5) (BusinessCloud, 2026-12-21) · find primary source
+- [Claude Age Verification: Why Claude Paused Your Account and How to Get It Back](https://news.google.com/rss/articles/CBMiV0FVX3lxTE8xcGZlUkJ4TWllc1FQU2p3VUJ5em93aURoOUdRZXI2WG55Q3NQQzZTRFhGZmxmVUJFb3dFeWZRWXlZS2ZNX0Z2NXQ2eGtDREFob3ZGQTBDaw?oc=5) (Fello AI, 2026-12-16) · find primary source
 
 ## incident
 
-- [Coinbase drops identity vendor AU10TIX after breach exposes some customer data](https://news.google.com/rss/articles/CBMic0FVX3lxTE40MUhpbVd1ekprcjBCNVpKT0FtWHpSbGFrMThzNUNITUtKX3BaeXl6U3dfb1lUZ3hCT1BvTzItdklaZkliWENiMjRjMEtqVUwycEFoaFMzZm5KY21MeWYtLTdlNURhTFBIY1E3cjNRbmI4cVnSAXhBVV95cUxQSWdRS3JETndZY3l4MHRFaEwzYXdTNl9uY1AyUU5sN0pDTzNKRW1kNzM1NFctT1g4NzNJY3RRTV84ZUF1ZVZmaGIxX1JaT3llV1BQRVhneWNic0dtS2t2VjdMZ0lKLWlDbXoxVGx2aWl1RVU5OEFwS3A?oc=5) (Coinspeaker, 2026-12-21) · find primary source
+- [Coinbase Says Some Customer Data Exposed in Breach at Vendor AU10TIX](https://news.google.com/rss/articles/CBMisAFBVV95cUxQbFpJVGhodHJHcFFuaDJVdk43WDA1RV9YUzg5THd0Q0VUTkZYaGhEOWN4S3JyZzBVdjFJYUFxOXFkbXhqSzZCYk5fTWJ6T1ZiUGI2TWU0LUdhb21xZ25mVFdKUWtsYWY5UmxHbjRzcVlFX0tydVczRE1YeXlKRzNyLTc1eXhnYWU5eGsyNDJUVVNfQmk4QTFHOHIwaVBGU2VxcFppUDRrcTFhdHpDc0dWZQ?oc=5) (PYMNTS.com, 2026-12-22) · find primary source
+- [Coinbase Users' ID Numbers and Selfies Exposed in Au10tix Hack](https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TaXlLZHZxb1VPakowN2JTNExHNnAybG1sSzZzTkJNTkdhLXZocl90MkdlaUt3MWMxbWNjUEJGNzBvOW5KMWRVSTFWOFZ3V2hkYzhjS3g4VGtVQQ?oc=5) (Cryptonews.net, 2026-12-22) · find primary source
+- [Coinbase Cuts Au10tix Access After Customer Data Breach](https://news.google.com/rss/articles/CBMibEFVX3lxTFBwaExLc1ZTUVl4RExDU19GcFp4ZlNud0pKejhvWWd2d2VNaHlLOEdGbjFnRDd2Zk5NeTF3V0pXR1E1SUsyT2hwVUwxRmtGZ2dqWEZDaGZwTm93TkVEVzktVXJYM3FSbWRGN3RoUw?oc=5) (BeritaJejaring.co.id, 2026-12-22) · find primary source
+- [Coinbase Customer ID Data Exposed in Breach at Verification Firm AU10TIX](https://news.google.com/rss/articles/CBMi2wFBVV95cUxPM21rVU5vZnVWaGRsRkl3TmFobFJUZ29UTHQycWlYWG9qNVhxUXVYaXdLbHgyVUZsak9GcFRNOWU2Sm1uTEhvaXdESjAxOW8wZmJ2WUpOX3lBQjVPNzFsb2ZuWFotOS04LXV0bXpxUmFidVVfdE9yeG9WeTAtcmxWXy1hTXNFWmRMamtPTlYzMnp3TGY4YVljUVJLazZ5RzJnQXBZbll5cWVMSmFMMzRqTGRWSmh5T2dQVVpzUnVwVzhfRTZpRHdCRHZTaEZpYkJaRW9pS3NCWDVCeXc?oc=5) (UrduPoint, 2026-12-22) · find primary source
+- [Weekly Recap: Coinbase cuts Au10tix data sharing after breach and launches 11 ETF tokens](https://news.google.com/rss/articles/CBMi4wFBVV95cUxPOGlOZDFEaENmcEZBSjhkeWFXYjU1M1dFUUI0QW5MX0pBZ25sb0VfYk5Da0hHdjJDUXRIbE9PWW9hSFhQbHNVc1UzSk5JVUVJYXRldU9uNGI4dU9hZmQ5aGZzOTRkM2JoSjdVc3BUN3dwVm9yUzhmOTRRSVNENUZCZXIxRWxKUjBZTWk5WHQzZEhVVXlLdXVSOXJuc2xnQzg1ckphWHdXRlJqd3drdU9MQWMtUm1GUEZzVVo1V3I1T3RTZTFMQjlucHJUMFpxNUs0UzlUSUFKN0ZlZ1ZXQmM0ODZhaw?oc=5) (TradingView, 2026-12-21) · find primary source
+- [Coinbase Says Customers’ ID Verification Data Stolen in AU10TIX Hack](https://news.google.com/rss/articles/CBMimgFBVV95cUxQLUQzbnkta2dVdzVkaGprVnpKSXMxOUlIQ2pEdDUxa0VnQmdscGdqSmp5RlpoSncwblViOHlBeHNfdDNiSnA5dHBHeXdaRGx6eFFtRGpSM0dyaUxJajFEbnBsWGdTNHF3emhxcWFDaVdtX1RQdF9PMUtMa2N0X282Z1NGQWs0RmtPSjZRQTlhazdWTlZ1LTBVTEhR?oc=5) (Arageek, 2026-12-21) · find primary source
+- [Coinbase Data Breach Exposes Customer Identity Data via Au10tix](https://news.google.com/rss/articles/CBMinAFBVV95cUxOdFdnY09GcW1HMy04cVA4UHMtVThtWjdrVnF0V1dwcDlRZVN5YmFfY0tXaUNOaE9ZcF92aWgyOGtuT3RQLV9Mb0Y3MktJRW5STWtna0huLUNjTUdqRmMxM0tiS1dPdi1FWE5xNHBES2o0Tk84QkxPaG1VT2FjQ0M2Qk9maEhBaVhoREhsY1NVWENWOGo3bzVSQnlUVTA?oc=5) (The Tech Buzz, 2026-12-21) · find primary source
+- [AU10TIX Data Breach Hits Coinbase, Saxo and Payoneer Customers](https://news.google.com/rss/articles/CBMinAFBVV95cUxOZUxVcC1EVUtQaGlhSFBOSDItWTB3ZnZINVoyc21zbjhZT2lyQkpnLU5zZFotRHJ0Wmhvek9aVDhZLXJmVURPVW9tWXhvTWk3bnAxcjJRTWpiYzVLRU9FcGl0Ti03R1J6VWdIYk9hSjJEejB0YjlaQVdCaTd3eGJKdHVaOWo4ay1jeGR4Y1FWeFFlTE5xckRkMEx6Vmg?oc=5) (Pasquale Pillitteri, 2026-12-21) · find primary source
+- [Coinbase customers' ID details and photo links exposed in Au10tix breach](https://news.google.com/rss/articles/CBMilwFBVV95cUxQenliR1BOdEM3M1NsNXFWempDcWExUGhlYzdVakNHalQ3MGhhb2c3aDR6RWJzU3NWcDZGQ2ZaVnRPblVlZTNKMXROTnlXZS1iMjV2WEJaZkZ6ZjlIS3NRbWVMcXJobFZWaGVONmZpNWYzcjRJM2ZHMUxTUmFPS2ZUYUotZ2FnS2VGeUxtR2FKT3R0OThCVFNB?oc=5) (MLQ.ai, 2026-12-21) · find primary source
+- [Coinbase Data Breach: Au10tix Hack Exposes Customer IDs](https://news.google.com/rss/articles/CBMihgFBVV95cUxPYW5oUlBScXVHbHp1U3NPenFLNGdhNTJMLUJlWlVDOFJFaDdOeTNHcjdPMm9KWTNTdjYxTE5BSVN3c3BlX2VoaC1BSmxVejIyM3NCUjJoNFBlbFFQZ0pMclFPNlVlTkhXczI0NVpOVkdNblo2X3QtV25hUmM0Y205c0tHdlpSUQ?oc=5) (Cyber Kendra, 2026-12-21) · find primary source
+- [Coinbase Cuts AU10TIX After Identity Data Breach](https://news.google.com/rss/articles/CBMiYkFVX3lxTFBOWnpteVcwNEZQUENJdGZTZ3hZZDdYMC1XYVV2c29wNEMyNGFkVjNabHhGVXJsYUo0SFFaaG00S28yb3FtSmtxRldlZk9QbUdRMk4zcmUtSmk0cXlTNDQ4YVFB?oc=5) (TechnoSports Media Group, 2026-12-21) · find primary source
+- [Coinbase says AU10TIX breach exposed some customers’ identity verification data](https://news.google.com/rss/articles/CBMiREFVX3lxTE5abk14MUk4NTg2SkNjOU9jU3REeWNQbWpneWIzV3FhaTBndGl3dFQyb2dGZzhtdzhZNm81UUF6WmVOMk90?oc=5) (Digg, 2026-12-20) · find primary source
+
+## record-check
+
+- [Veridas completes High-level PAD and IAD certifications as EU testing deadline nears](https://www.biometricupdate.com/202612/veridas-completes-high-level-pad-and-iad-certifications-as-eu-testing-deadline-nears) (Biometric Update, 2026-12-21) · find primary source
