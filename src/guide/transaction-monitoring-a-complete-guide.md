@@ -19,7 +19,7 @@ takeaways:
   - "US bank supervisors replaced SR 11-7 and SR 21-8, the BSA/AML model statement, with revised model risk guidance (SR 26-2) on 17 April 2026."
 topics: [Transaction Monitoring, AML, Suspicious Activity Reports, Banking]
 provider_slugs: [nice-actimize, feedzai, hawkai, unit21, napier]
-ranking_keys: [aml, aml/banks, fraud-prevention]
+ranking_keys: [transaction-monitoring, aml, aml/banks, fraud-prevention]
 about_terms: [transaction-monitoring, suspicious-activity-report, aml-case-management]
 faq:
   - q: "What is transaction monitoring?"
@@ -189,4 +189,4 @@ BeVerified reviews {{ tv.tmProviders }} providers that say transaction monitorin
 
 When comparing systems, test them on your own data where you can. The questions that matter most: can it ingest every product and rail you run, does it support both rules and models, can analysts see why an alert fired, can you test a rule on past data before it goes live, how case management and regulatory filing work, and what tuning costs after go-live.
 
-Compare scores in the [AML software for banks ranking](/providers/aml/banks/) or the wider [AML software ranking](/providers/aml/); our [methodology](/methodology/) explains how we score each provider. For crypto transfers, see our guide to [choosing a blockchain analytics tool](/guide/how-to-choose-a-blockchain-analytics-provider/).
+Fintechs and payment firms can compare 22 systems in our [transaction monitoring software ranking](/providers/transaction-monitoring/). Banks have their own [AML software for banks ranking](/providers/aml/banks/), and screening tools are in the wider [AML software ranking](/providers/aml/); our [methodology](/methodology/) explains how we score each provider. For crypto transfers, see our guide to [choosing a blockchain analytics tool](/guide/how-to-choose-a-blockchain-analytics-provider/).

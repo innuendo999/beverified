@@ -854,3 +854,18 @@ category_scores:
       note: "public identity scheme: Kantara IAL2 (+1.5), ISO 27001 or SOC 2 stated (+0.5), public sub-processor list (+0.5), public exit terms (+0.5); incident 2024-12-25 (-1)"
       evidence: independent
 # end KYC score
+  transaction-monitoring:
+    score: 2.0
+    unrounded: 2.034
+    methodology: tm-1.0
+    scored: '2026-12-22'
+    docs_share: 50
+    facts: {rule_testing: 'no', filing: 'no', history_import: 'no', four_eyes: 'no', case_export: 'no', segment_rules: 'no', price: 'no'}
+    breakdown:
+    - {key: rules, criterion: Rules and testing, weight: 20, score: 1.94}
+    - {key: alerts, criterion: Alert handling, weight: 25, score: 2.19}
+    - {key: data, criterion: Data and integration, weight: 15, score: 2.25}
+    - {key: detection, criterion: Detection, weight: 15, score: 2.5}
+    - {key: audit, criterion: Reporting and audit, weight: 15, score: 1}
+    - {key: pricing, criterion: Pricing, weight: 5, score: 2}
+    - {key: trust, criterion: Trust and support, weight: 5, score: 2.75}

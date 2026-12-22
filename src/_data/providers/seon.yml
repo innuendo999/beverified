@@ -1602,3 +1602,18 @@ category_scores:
       note: "public identity scheme: ETSI TS 119 461 (+1.5), ISO 27001 or SOC 2 stated (+0.5), public sub-processor list (+0.5), retention controls (+0.5)"
       evidence: independent
 # end KYC score
+  transaction-monitoring:
+    score: 4.1
+    unrounded: 4.125
+    methodology: tm-1.0
+    scored: '2026-12-22'
+    docs_share: 100
+    facts: {rule_testing: 'yes', filing: 'yes', history_import: 'yes', four_eyes: 'partial', case_export: 'partial', segment_rules: 'partial', price: 'no'}
+    breakdown:
+    - {key: rules, criterion: Rules and testing, weight: 20, score: 4.75}
+    - {key: alerts, criterion: Alert handling, weight: 25, score: 5}
+    - {key: data, criterion: Data and integration, weight: 15, score: 4.25}
+    - {key: detection, criterion: Detection, weight: 15, score: 2.75}
+    - {key: audit, criterion: Reporting and audit, weight: 15, score: 4}
+    - {key: pricing, criterion: Pricing, weight: 5, score: 2}
+    - {key: trust, criterion: Trust and support, weight: 5, score: 3.5}

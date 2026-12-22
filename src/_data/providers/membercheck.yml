@@ -778,3 +778,18 @@ category_scores:
       note: "ISO 27001 or SOC 2 stated (+0.5), public sub-processor list (+0.5), retention controls (+0.5)"
       evidence: vendor
 # end KYC score
+  transaction-monitoring:
+    score: 3.1
+    unrounded: 3.122
+    methodology: tm-1.0
+    scored: '2026-12-22'
+    docs_share: 0
+    facts: {rule_testing: 'yes', filing: 'partial', history_import: 'partial', four_eyes: 'yes', case_export: 'yes', segment_rules: 'yes', price: 'no'}
+    breakdown:
+    - {key: rules, criterion: Rules and testing, weight: 20, score: 3.81}
+    - {key: alerts, criterion: Alert handling, weight: 25, score: 3.06}
+    - {key: data, criterion: Data and integration, weight: 15, score: 3.38}
+    - {key: detection, criterion: Detection, weight: 15, score: 2.5}
+    - {key: audit, criterion: Reporting and audit, weight: 15, score: 3.25}
+    - {key: pricing, criterion: Pricing, weight: 5, score: 2}
+    - {key: trust, criterion: Trust and support, weight: 5, score: 2.5}
