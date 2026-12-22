@@ -166,15 +166,18 @@ capabilities:
   transaction_monitoring:
     status: 'yes'
     note: rules-based transaction monitoring in RiskNarrative
-    source: 7
+    source: 23
+    checked: '2026-12-22'
   case_management:
     status: 'yes'
     note: RiskNarrative portal with case management
-    source: 7
+    source: 23
+    checked: '2026-12-22'
   audit_trail:
     status: 'yes'
     note: RiskNarrative portal keeps an audit trail
-    source: 7
+    source: 23
+    checked: '2026-12-22'
   risk_scoring:
     status: 'yes'
     note: risk-based onboarding and authentication with step-up
@@ -550,9 +553,9 @@ sources:
   publisher: LexisNexis Risk Solutions
   url: https://risk.lexisnexis.com/-/media/files/financial%20services/articles/lnrs-gaming-and-gambling-solution-brief-nxr15870-00-0223-en-us.pdf
   accessed: '2026-12'
-- title: LexisNexis RiskNarrative, G-Cloud service listing
-  publisher: UK Digital Marketplace (supplier listing)
-  url: https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/229039507675577
+- title: RiskNarrative product page (UK)
+  publisher: LexisNexis Risk Solutions
+  url: https://lexisnexisrisk.com/en-gb/business-services/products/risknarrative
   accessed: '2026-12'
 - title: ThreatMetrix gambling case study (NXR14089)
   publisher: LexisNexis Risk Solutions
@@ -855,17 +858,17 @@ category_scores:
       evidence: independent
 # end KYC score
   transaction-monitoring:
-    score: 2.0
-    unrounded: 2.034
+    score: 2.1
+    unrounded: 2.147
     methodology: tm-1.0
     scored: '2026-12-22'
-    docs_share: 50
+    docs_share: 46
     facts: {rule_testing: 'no', filing: 'no', history_import: 'no', four_eyes: 'no', case_export: 'no', segment_rules: 'no', price: 'no'}
     breakdown:
     - {key: rules, criterion: Rules and testing, weight: 20, score: 1.94}
     - {key: alerts, criterion: Alert handling, weight: 25, score: 2.19}
     - {key: data, criterion: Data and integration, weight: 15, score: 2.25}
     - {key: detection, criterion: Detection, weight: 15, score: 2.5}
-    - {key: audit, criterion: Reporting and audit, weight: 15, score: 1}
+    - {key: audit, criterion: Reporting and audit, weight: 15, score: 1.75}
     - {key: pricing, criterion: Pricing, weight: 5, score: 2}
     - {key: trust, criterion: Trust and support, weight: 5, score: 2.75}
