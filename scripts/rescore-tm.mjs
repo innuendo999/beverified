@@ -9,7 +9,7 @@ const EV = Object.assign({}, ...[1, 2, 3].map((n) => JSON.parse(fs.readFileSync(
 const bankFile = y("src/_data/amlBanksEvidence.yml"); const BANK = bankFile.providers || bankFile;
 const INC = y("src/_data/incidents.yml").items || [];
 const TODAY = new Date(process.env.TM_TODAY || "2026-12-22");
-const REC = { rule_testing: 1, fraud_rules: 1, case_management: 1, alert_explanation: 1, alert_prioritisation: 1, audit_trail: 1, status_page: 1, exit_terms: 1 };
+const REC = { risk_scoring: 1, graph_analytics: 1, rule_testing: 1, fraud_rules: 1, case_management: 1, alert_explanation: 1, alert_prioritisation: 1, audit_trail: 1, status_page: 1, exit_terms: 1 };
 const INTEG = { docs_public: 1, sandbox: 1, webhooks: 1, support_hours: 1 };
 const W = { rules: 20, alerts: 20, data: 15, detection: 15, audit: 15, pricing: 10, trust: 5 };
 const TRUEISH = (v) => (v === true ? 1 : v === "partial" ? 0.5 : v === false ? 0 : null);
@@ -19,7 +19,17 @@ const bank = (s, k) => {
   return { typologies: { named: 1, count: 1 / 3, none: 0 }, alert_reason: { factors: 1, generic: 0.5 }, change_log: { with_approvals: 1, log_only: 0.5 }, filing: { named_channel: 1, claimed: 0.5 }, ingestion: { both: 1, one: 0 } }[k]?.[v] ?? (k === "channels" ? (v.length >= 3 ? 1 : 0) : TRUEISH(v));
 };
 const MISS = {};
-const val = (d, k, b) => { const x = val0(d, k, b); if (x === null) (MISS[d.slug] ||= new Set()).add(k); return x; };
+// Strength of evidence: open docs count in full, marketing pages count half. Facts checked directly are exempt.
+const EXEMPT = new Set(["docs_public", "sandbox", "support_hours", "status_page", "exit_terms"]);
+const DOCS = /^https?:\/\/(docs?|developers?|documentation|help|support|api)\.|\/docs?\/|\/api-docs\/|\/knowledge-base\//;
+const srcUrl = (d, id) => (d.sources || []).find((x, i) => (x.id ?? i + 1) === id)?.url || "";
+const factor = (d, k, b) => {
+  if (EXEMPT.has(k)) return 1;
+  const e = EV[d.slug]?.fields?.[k]; if (e) return e.basis === "docs" ? 1 : 0.5;
+  const r = d.capabilities?.[k] ?? d.integration?.[k]; if (r && (REC[k] || INTEG[k] || k === "risk_scoring" || k === "graph_analytics")) return DOCS.test(srcUrl(d, r.source)) ? 1 : 0.5;
+  return DOCS.test(BANK[d.slug]?.[b]?.url || "") ? 1 : 0.5;
+};
+const val = (d, k, b) => { let x = val0(d, k, b); if (x !== null) x *= factor(d, k, b); if (x === null) (MISS[d.slug] ||= new Set()).add(k); return x; };
 const val0 = (d, k, b) => {
   const st = (x) => (x == null ? null : ({ yes: 1, add_on: 1, partial: 0.5, no: 0, not_disclosed: 0, not_offered: 0 })[typeof x === "object" ? x.status : x] ?? null);
   const e = st(EV[d.slug]?.fields?.[k]); if (e !== null) return k === "typologies" && e === 0.5 ? 1 / 3 : e;
@@ -34,7 +44,7 @@ function parts(d) {
     rules: [[v("fraud_rules", "self_service_rules"), 1], [v("rule_testing", "simulation"), 1.5], [v("segment_rules", "segmentation"), 0.5], [v("rule_library"), 0.5], [v("rule_change_log", "change_log"), 0.5]],
     alerts: [[v("case_management"), 1], [v("alert_explanation", "alert_reason"), 1], [v("alert_prioritisation", "alert_priority"), 0.5], [v("alert_grouping"), 0.5], [v("alert_ageing"), 0.5], [v("alert_context"), 0.5]],
     data: [[v("docs_public"), 1], [v("sandbox"), 1], [v("history_import"), 0.5], [v("batch_input", "ingestion"), 0.5], [v("data_checks"), 0.5], [v("webhooks"), 0.5]],
-    detection: [[v("typologies", "typologies"), 1.5], [v("payment_types", "channels"), 1], [best(on(d.capabilities?.risk_scoring) ? 1 : d.capabilities?.risk_scoring ? 0 : null), 1], [best(v("behaviour"), on(d.capabilities?.graph_analytics) ? 1 : null, bank(d.slug, "entity_links")), 0.5]],
+    detection: [[v("typologies", "typologies"), 1.5], [v("payment_types", "channels"), 1], [v("risk_scoring"), 1], [best(v("behaviour"), v("graph_analytics", "entity_links")), 0.5]],
     audit: [[v("audit_trail"), 1], [v("closing_reason"), 0.5], [v("four_eyes", "four_eyes"), 0.5], [v("filing", "filing"), 1], [v("case_export"), 1]],
   };
 }
