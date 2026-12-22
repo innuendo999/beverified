@@ -11,7 +11,7 @@ const INC = y("src/_data/incidents.yml").items || [];
 const TODAY = new Date(process.env.TM_TODAY || "2026-12-22");
 const REC = { risk_scoring: 1, graph_analytics: 1, rule_testing: 1, fraud_rules: 1, case_management: 1, alert_explanation: 1, alert_prioritisation: 1, audit_trail: 1, status_page: 1, exit_terms: 1 };
 const INTEG = { docs_public: 1, sandbox: 1, webhooks: 1, support_hours: 1 };
-const W = { rules: 20, alerts: 20, data: 15, detection: 15, audit: 15, pricing: 10, trust: 5 };
+const W = { rules: 20, alerts: 25, data: 15, detection: 15, audit: 15, pricing: 5, trust: 5 };
 const TRUEISH = (v) => (v === true ? 1 : v === "partial" ? 0.5 : v === false ? 0 : null);
 const bank = (s, k) => {
   const e = BANK[s]; if (!e) return null; const v = e[k]?.value;
@@ -19,15 +19,16 @@ const bank = (s, k) => {
   return { typologies: { named: 1, count: 1 / 3, none: 0 }, alert_reason: { factors: 1, generic: 0.5 }, change_log: { with_approvals: 1, log_only: 0.5 }, filing: { named_channel: 1, claimed: 0.5 }, ingestion: { both: 1, one: 0 } }[k]?.[v] ?? (k === "channels" ? (v.length >= 3 ? 1 : 0) : TRUEISH(v));
 };
 const MISS = {};
-// Strength of evidence: open docs count in full, marketing pages count half. Facts checked directly are exempt.
+// Strength of evidence: open docs count in full, marketing pages count three quarters. Facts checked directly are exempt.
+const PAGE = 0.75;
 const EXEMPT = new Set(["docs_public", "sandbox", "support_hours", "status_page", "exit_terms"]);
-const DOCS = /^https?:\/\/(docs?|developers?|documentation|help|support|api)\.|\/docs?\/|\/api-docs\/|\/knowledge-base\//;
+const DOCS = /^https?:\/\/(docs?|developers?|documentation|help|support|api)\.|\.help\.|\/docs?\/|\/api-docs\/|\/knowledge-base\//;
 const srcUrl = (d, id) => (d.sources || []).find((x, i) => (x.id ?? i + 1) === id)?.url || "";
 const factor = (d, k, b) => {
   if (EXEMPT.has(k)) return 1;
-  const e = EV[d.slug]?.fields?.[k]; if (e) return e.basis === "docs" ? 1 : 0.5;
-  const r = d.capabilities?.[k] ?? d.integration?.[k]; if (r && (REC[k] || INTEG[k] || k === "risk_scoring" || k === "graph_analytics")) return DOCS.test(srcUrl(d, r.source)) ? 1 : 0.5;
-  return DOCS.test(BANK[d.slug]?.[b]?.url || "") ? 1 : 0.5;
+  const e = EV[d.slug]?.fields?.[k]; if (e) return e.basis === "docs" ? 1 : PAGE;
+  const r = d.capabilities?.[k] ?? d.integration?.[k]; if (r && (REC[k] || INTEG[k] || k === "risk_scoring" || k === "graph_analytics")) return DOCS.test(srcUrl(d, r.source)) ? 1 : PAGE;
+  return DOCS.test(BANK[d.slug]?.[b]?.url || "") ? 1 : PAGE;
 };
 const val = (d, k, b) => { let x = val0(d, k, b); if (x !== null) x *= factor(d, k, b); if (x === null) (MISS[d.slug] ||= new Set()).add(k); return x; };
 const val0 = (d, k, b) => {
@@ -43,7 +44,7 @@ function parts(d) {
   return {
     rules: [[v("fraud_rules", "self_service_rules"), 1], [v("rule_testing", "simulation"), 1.5], [v("segment_rules", "segmentation"), 0.5], [v("rule_library"), 0.5], [v("rule_change_log", "change_log"), 0.5]],
     alerts: [[v("case_management"), 1], [v("alert_explanation", "alert_reason"), 1], [v("alert_prioritisation", "alert_priority"), 0.5], [v("alert_grouping"), 0.5], [v("alert_ageing"), 0.5], [v("alert_context"), 0.5]],
-    data: [[v("docs_public"), 1], [v("sandbox"), 1], [v("history_import"), 0.5], [v("batch_input", "ingestion"), 0.5], [v("data_checks"), 0.5], [v("webhooks"), 0.5]],
+    data: [[v("docs_public"), 0.5], [v("sandbox"), 0.5], [v("history_import"), 1], [v("batch_input", "ingestion"), 0.5], [v("data_checks"), 1], [v("webhooks"), 0.5]],
     detection: [[v("typologies", "typologies"), 1.5], [v("payment_types", "channels"), 1], [v("risk_scoring"), 1], [best(v("behaviour"), v("graph_analytics", "entity_links")), 0.5]],
     audit: [[v("audit_trail"), 1], [v("closing_reason"), 0.5], [v("four_eyes", "four_eyes"), 0.5], [v("filing", "filing"), 1], [v("case_export"), 1]],
   };
@@ -57,7 +58,7 @@ function trust(d) {
   const inc = INC.filter((i) => i.slug === d.slug && i.counted !== false && (TODAY - new Date(i.date)) / 864e5 <= 730).length;
   return cap(1 + p - inc);
 }
-const PRICE = { yes: 5, partial: 3 };
+const PRICE = { yes: 5, plan: 4, partial: 3, no: 2 };
 const rows = Object.entries(EV).filter(([, e]) => e.eligible).map(([slug, e]) => {
   const d = y(`src/_data/providers/${slug}.yml`); d.slug = slug;
   const P = parts(d), lo = {}, hi = {}; let unk = 0, tot = 0; const miss = [];
@@ -65,11 +66,12 @@ const rows = Object.entries(EV).filter(([, e]) => e.eligible).map(([slug, e]) =>
     const s = it.reduce((a, [x, w]) => a + (x ?? 0) * w, 0), u = it.reduce((a, [x, w]) => a + (x === null ? w : 0), 0);
     lo[k] = 1 + s; hi[k] = 1 + s + u; unk += u; tot += 4;
   }
-  lo.pricing = hi.pricing = PRICE[e.fields?.price?.status] ?? 2; lo.trust = trust(d); hi.trust = cap(lo.trust + (val(d, "status_page") === null ? 0.5 : 0) + (val(d, "exit_terms") === null ? 1 : 0));
+  lo.pricing = hi.pricing = PRICE[e.fields.price.status]; lo.trust = trust(d); hi.trust = cap(lo.trust + (val(d, "status_page") === null ? 0.5 : 0) + (val(d, "exit_terms") === null ? 1 : 0));
   const avg = (o) => Object.entries(W).reduce((a, [k, w]) => a + o[k] * w, 0) / 100;
-  return { slug, score: avg(lo), max: avg(hi), known: Math.round(100 * (1 - unk / tot)), ...lo };
+  const F = Object.values(e.fields).filter((x) => ["yes", "partial"].includes(x.status)); const docs = Math.round(100 * F.filter((x) => x.basis === "docs").length / F.length);
+  return { slug, docs, score: avg(lo), max: avg(hi), known: Math.round(100 * (1 - unk / tot)), ...lo };
 }).sort((a, b) => b.score - a.score || b.rules - a.rules || a.slug.localeCompare(b.slug));
-const f = (x) => x.toFixed(1), H = ["slug", "score", "max", "known", ...Object.keys(W)];
-fs.writeFileSync("reports/rescore-tm-1.0-dry-run.csv", [H.join(","), ...rows.map((r) => H.map((h) => (typeof r[h] === "number" && h !== "known" ? r[h].toFixed(2) : r[h])).join(","))].join("\n") + "\n");
-rows.forEach((r, i) => console.log(String(i + 1).padStart(2), r.slug.padEnd(17), f(r.score), "max", f(r.max), "known", String(r.known).padStart(3) + "%", Object.keys(W).map((k) => `${k} ${f(r[k])}`).join("  ")));
+const f = (x) => x.toFixed(1), H = ["slug", "score", "max", "known", "docs", ...Object.keys(W)];
+fs.writeFileSync("reports/rescore-tm-1.0-dry-run.csv", [H.join(","), ...rows.map((r) => H.map((h) => (typeof r[h] === "number" && !["known", "docs"].includes(h) ? r[h].toFixed(2) : r[h])).join(","))].join("\n") + "\n");
+rows.forEach((r, i) => console.log(String(i + 1).padStart(2), r.slug.padEnd(17), f(r.score), "max", f(r.max), "known", String(r.known).padStart(3) + "%", "docs", String(r.docs).padStart(3) + "%", Object.keys(W).map((k) => `${k} ${f(r[k])}`).join("  ")));
 if (process.argv.includes("--open")) for (const r of rows) console.log(r.slug, [...(MISS[r.slug] || [])].join(" "));

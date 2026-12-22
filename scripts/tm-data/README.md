@@ -21,3 +21,10 @@ Working notes for `docs/scoring-transaction-monitoring.md`. Nothing here is a sc
 - KYC Hub: the API reference is on dashboard.kychub.com, not www.kychub.com. It covers crypto transaction monitoring only.
 - ComplyAdvantage and MemberCheck: the open API docs cover screening only, so they earn nothing here for monitoring docs.
 - Shufti's developer docs show a bot check after several quick page loads: read them slowly, by hand.
+
+## Third pass, after the independent critique (22 Dec 2026)
+
+- Evidence taken from other products (identity checks, name screening, company checks) was replaced with evidence about monitoring, or removed.
+- `price` is set for every ranked provider. `basis: record` = taken from the provider record, not reopened today.
+- `docs` in the report = share of earned evidence that comes from open documentation. The ranking page has to show it.
+- Bank systems (rule 7) stay here with `eligible: false`; their fields are kept.
