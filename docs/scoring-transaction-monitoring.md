@@ -1,4 +1,4 @@
-# Transaction monitoring scoring methodology, Transaction Monitoring 1.0 (proposal, 2026-12-22)
+# Transaction monitoring scoring methodology, Transaction Monitoring 1.0 (proposal, draft 2, 2026-12-22)
 
 Status: **proposal, not approved.** Nothing on the site changes and no provider gets a score until the owner approves the scope, the H1 and the weights below.
 
@@ -6,10 +6,11 @@ Applies to a new ranking, proposed URL `/providers/transaction-monitoring/`.
 
 ## For the owner to approve
 
-1. **Scope and buyer.** AML transaction monitoring for fintechs, e-money and payment firms, money transmitters, brokers and crypto businesses. Banks and credit unions stay with `/providers/aml/banks/`, and the page links there in the first screen.
+1. **Buyer (narrower than in draft 1).** The compliance lead or MLRO at a fintech, payment or e-money firm, money transmitter, neobank or crypto business that also moves fiat: a team of about 1 to 10, buying a first monitoring tool or replacing one it built, often because a sponsor bank or a regulator asks for it. Engineering is the second voice. Brokers are out of the buyer profile. Banks and credit unions stay with `/providers/aml/banks/`, and the page links there in the first screen.
 2. **URL and H1.** `/providers/transaction-monitoring/`, H1 "Best Transaction Monitoring Software", title "Best Transaction Monitoring Software in 2026 | BeVerified".
 3. **Weights** in the table below.
-4. **Crypto-only KYT tools stay out** (own list later), and so do providers that resell another company's monitoring.
+4. **No interviews yet:** launch on desk evidence, or talk to two or three fintech compliance leads first.
+5. **Crypto-only KYT tools stay out** (own list later), and so do providers that resell another company's monitoring.
 
 ## Why a separate page
 
@@ -21,16 +22,20 @@ Live Google US and AI Mode, 22 Dec 2026, personalization off:
 
 ## What the buyer is choosing on
 
+Draft 1 leaned on all 57 monitoring actions in our AML Fines Tracker. 33 of them are against broker-dealers and 15 against banks, which are not this buyer. Draft 2 reads the seven against payment, e-money, crypto and neobank firms (findings in `enforcement.yml`).
+
 | Job | Evidence | Where it counts |
 |---|---|---|
-| Catch activity that has to be reported | 57 of the 95 final actions in our AML Fines Tracker since January 2025 cite a monitoring failure, and 50 of those 57 also cite suspicious activity reporting (counted 22 Dec 2026) | Detection; Reporting and audit |
-| Set rules and thresholds that fit the firm's own customers | The ACPR's MoneyGram decision found monitoring thresholds too high for typical transfer amounts (`enforcement.yml`). AMLA's guidelines expect firms to check that a bought tool's default settings fit their risks | Tuning and testing |
-| Test a change before it goes live | NYDFS requires testing before and after implementation, and documented thresholds (3 NYCRR 504.3) | Tuning and testing |
-| Work the alerts with a small team | Alert backlogs are a finding of their own, for example ACPR against Chaabi Bank (`enforcement.yml`) | Alert handling |
-| Explain a model to an auditor | Wolfsberg Group, second statement on monitoring for suspicious activity (2025): validation and explainability | Alert handling; Reporting and audit |
-| Know what it costs as volume grows | Of the providers we review, three publish a price per monitored transaction on their own site: Didit, KYCAID and Zyphe (records read 22 Dec 2026) | Pricing |
+| Get all our data in, and know nothing is missing | Wise US (2025): data integrity problems in monitoring. Monzo (2025): weak customer data left it unable to tell whether transactions were suspicious. Liminal's bank survey (2026) puts integration first among monitoring challenges, ahead of false positives; it asked banks, so it supports the point and does not prove it for fintechs | Data and integration |
+| Work every alert in time with a small team | Block (2025): alert backlog, 129 days on average from alert to report. Alipay Europe (2025): alerts closed late | Alert handling |
+| Fit rules and thresholds to our customers, and explain them | MoneyGram (2026): thresholds too high for typical transfers. PingPong Europe (2026): systems did not fit its client volume. The FCA told payment and e-money firms that they could not show how or why they calibrated their monitoring (as reported by Avyse Partners) | Rules and testing |
+| Show a sponsor bank or an examiner what happened to each alert | Unit21 (a vendor) says sponsor banks ask for the policy, the rules and thresholds, and what happens when an alert fires. PingPong could not produce copies of filed reports | Reporting and audit |
+| Catch what we have to report | A finding of missed scenarios is rarer in these seven cases than data, alert or threshold problems. A small team starts with a short list of rules | Detection |
+| Know what it costs as volume grows | Three reviewed providers publish a price per monitored transaction on their own site: Didit, KYCAID and Zyphe (records read 22 Dec 2026) | Pricing |
 
-Not scored: percentages of false positives removed, detection rates, number of rules without examples, "AI-powered", "real-time" without saying when the decision is returned, analyst badges, customer logos.
+Weak spots in this evidence: most buyer surveys ask banks and are run or paid for by vendors; vendor blogs describe sponsor banks from the outside; seven enforcement cases show what goes wrong, not what people shop for. No buyer was interviewed. Two or three short calls with compliance leads at fintechs would test the weights better than more desk research.
+
+Not scored: percentages of false positives removed, detection rates, number of rules without examples, "AI-powered", analyst badges, customer logos.
 
 ## Ranking eligibility
 
@@ -49,60 +54,77 @@ A provider that fails a rule is left out, not scored low. Every provider that pa
 
 As AML 1.0 and Fraud 1.0: `yes` and `add_on` earn the points, `partial` earns half. A feature with no public evidence earns nothing and its weight does not move. Values are read from the record, never retyped. Sponsored, paid or affiliate status never enters any criterion. Every provider gets the same search: product pages, documentation, datasheets on its own domain and trust centre; pages behind a login or a form do not count.
 
-Criterion score = 1 + 4 x points / maximum points. Transaction Monitoring score = weighted average, rounded to 0.1. Ties: higher unrounded score, then Detection, then name.
+Criterion score = 1 + 4 x points / maximum points. Transaction Monitoring score = weighted average, rounded to 0.1. Ties: higher unrounded score, then Rules and testing, then name.
 
 ## Criteria and weights
 
-| Criterion | Weight | Buyer question |
-|---|---|---|
-| Detection | 25% | Will it catch what we have to report, across our payment types? |
-| Tuning and testing | 20% | Can we write a rule and test it on our own data without the vendor? |
-| Alert handling | 15% | Can a small team see why an alert fired and close it? |
-| Reporting and audit | 15% | Can we file from the case and show an auditor every step? |
-| Integration and speed | 10% | How fast can engineering connect it, and can it act before money moves? |
-| Pricing | 10% | Can we work out the bill before a sales call? |
-| Trust | 5% | Will it pass vendor review? |
+| Criterion | Weight | Draft 1 | Buyer question |
+|---|---|---|---|
+| Rules and testing | 20% | 20% | Can we write a rule, test it on our own data and explain the threshold, without the vendor? |
+| Data and integration | 20% | 10% | Can a small engineering team connect it, and will we notice if data is missing? |
+| Alert handling | 20% | 15% | Can two or three analysts see why an alert fired and close it in time? |
+| Detection | 15% | 25% | Does it cover our payment types and the patterns we must report? |
+| Reporting and audit | 10% | 15% | Can we hand a sponsor bank or an examiner the full history of a case? |
+| Pricing | 10% | 10% | Can we work out the bill as volume grows? |
+| Trust and support | 5% | 5% | Will it pass vendor review, and does someone answer? |
 
-**Detection (25%), 4 points.**
-- Named laundering scenarios or typologies the product detects: 1. A count without names: 0.5.
-- Behaviour compared with the customer's own history or a peer group: 1.
-- Links between accounts, counterparties or devices (`graph_analytics`): 1.
-- Customer risk score used in monitoring (`risk_scoring`): 0.5.
-- At least three payment types named, for example cards, transfers, cash, instant payments, crypto: 0.5.
-
-**Tuning and testing (20%), 4 points.**
-- The client writes and changes rules without code or the vendor (`fraud_rules`): 1.5.
+**Rules and testing (20%), 4 points.**
+- The client writes and changes rules without code or the vendor (`fraud_rules`): 1.
 - A rule can be tested on past data, or run silently, before it goes live (`rule_testing`): 1.5.
+- Different rules or thresholds per customer segment or risk level: 0.5.
 - Ready-made rules to start from, with examples published: 0.5.
-- Different rules or thresholds per customer segment: 0.5.
+- Log of rule changes with who changed what: 0.5.
 
-**Alert handling (15%), 4 points.**
-- Case management for monitoring alerts (`case_management`): 1.
-- The analyst sees which rule or factor fired (`alert_explanation`): 1. A general "explainable AI" claim: 0.5.
-- Alerts ranked by risk (`alert_prioritisation`): 1.
-- Alerts for one customer grouped into one case: 0.5.
-- A second person can be required to approve a decision: 0.5.
-
-**Reporting and audit (15%), 4 points.**
-- Suspicious activity reports filed from the case, with the channel named (FinCEN, goAML or a national unit): 1.5. A drafted or exported report: 0.75.
-- Audit trail of alerts and decisions (`audit_trail`): 1.
-- Log of rule changes, with who made them: 1.
-- Model documentation or validation support (`model_validation`): 0.5.
-
-**Integration and speed (10%), 4 points.**
+**Data and integration (20%), 4 points.**
 - Public API documentation (`integration.docs_public`): 1.
 - Self-serve sandbox: 1. On request: 0.5.
-- Decision before the payment completes, stated in the docs (`realtime_decisioning`): 1.
+- Import of past transactions, so rules have history on day one: 0.5.
+- Both API and file or batch input: 0.5.
+- Rejected or incomplete records are reported to the client (validation errors, reconciliation or a data quality view): 0.5.
 - Webhooks for alerts (`integration.webhooks`): 0.5.
-- Batch upload or import of past transactions: 0.5.
+
+**Alert handling (20%), 4 points.**
+- Case management for monitoring alerts (`case_management`): 1.
+- The analyst sees which rule or factor fired (`alert_explanation`): 1. A general "explainable AI" claim: 0.5.
+- Alerts ranked by risk (`alert_prioritisation`): 0.5.
+- Alerts for one customer grouped into one case: 0.5.
+- Ageing or deadline tracking for open alerts: 0.5.
+- A second person can be required to approve a decision: 0.5.
+
+**Detection (15%), 4 points.**
+- Named laundering scenarios or typologies the product detects: 1.5. A count without names: 0.5.
+- At least three payment types named, for example cards, transfers, cash, instant payments, crypto: 1.
+- Customer risk score or KYC data used in monitoring (`risk_scoring`): 1.
+- Behaviour compared with the customer's own history or a peer group, or links between accounts (`graph_analytics`): 0.5.
+
+**Reporting and audit (10%), 4 points.**
+- Audit trail of alerts, decisions and reasons (`audit_trail`): 1.5.
+- A suspicious activity report prepared or exported from the case: 1. Filed directly with a named authority (FinCEN, goAML or a national unit): 1.5. Many fintechs send a referral to their sponsor bank and do not file themselves, so export earns most of the point.
+- A full case can be exported for an examiner or a partner bank: 1.
 
 **Pricing (10%).** Price of monitoring published per transaction or per customer: 5. A plan that includes monitoring has a published price: 4. What the price depends on is stated: 3. Quote only: 2. Prices from marketplaces and public tenders are shown on the page but do not count here.
 
-**Trust (5%).** ISO/IEC 27001 or SOC 2 confirmed: 4; vendor-stated: 3; neither: 1. Two or more confirmed: 5. Each counted incident in the last 24 months: minus 1, never below 1 (`incidents.yml`).
+**Trust and support (5%), 4 points.** ISO/IEC 27001 or SOC 2 confirmed: 2; vendor-stated: 1. Support hours published (`integration.support_hours`): 1. Data return or export at the end of the contract described (`exit_terms`): 1. Each counted incident in the last 24 months: minus 1 from the sub-score, never below 1 (`incidents.yml`).
+
+## Shown on the page, no points
+
+These depend on the firm, so more is not better for everyone:
+
+- decision before the payment completes (needed to hold instant payments, not for monthly AML reviews);
+- crypto transactions, own data or a named partner;
+- where reports can be filed;
+- sanctions and PEP screening in the same product;
+- fraud and AML on one platform;
+- one view for a sponsor bank across its programs.
 
 ## What the score cannot measure
 
-Public evidence cannot show how much laundering a product catches, how many false alerts it makes on your data, or how long setup takes. The page says so next to the list and gives a pilot test: run your past transactions through it, include cases you reported, change one threshold and compare the alerts.
+Four things matter to this buyer and have no comparable public evidence: false alerts on your data, laundering caught, time to go live, and how good support is after signing. The page says so next to the list and gives a pilot test:
+
+- load your past transactions, including cases you reported, and count what arrived against your ledger;
+- change one threshold and compare the alerts;
+- let one analyst close ten alerts from start to finish;
+- ask for a written price at twice your volume, and what rule changes and data work cost extra.
 
 ## Candidates (records on `main`, 22 Dec 2026)
 
@@ -115,7 +137,7 @@ Public evidence cannot show how much laundering a product catches, how many fals
 
 ## New data fields
 
-`tm{}` in the record, written with `python3 scripts/set-capabilities.py`: `own_engine`, `fiat`, `typologies`, `behaviour`, `payment_types`, `rule_library`, `segment_rules`, `alert_grouping`, `four_eyes`, `filing`, `rule_change_log`, `batch_import`, `price`. Each holds `status`, `note`, `source`, `checked`. Existing capability keys are reused where named above.
+`tm{}` in the record, written with `python3 scripts/set-capabilities.py`: `own_engine`, `fiat`, `typologies`, `behaviour`, `payment_types`, `rule_library`, `segment_rules`, `rule_change_log`, `history_import`, `batch_input`, `data_checks`, `alert_grouping`, `alert_ageing`, `four_eyes`, `filing`, `case_export`, `price`, `crypto`, `pre_settlement`. Each holds `status`, `note`, `source`, `checked`. Existing capability keys are reused where named above.
 
 ## Rollout
 
@@ -127,3 +149,10 @@ Public evidence cannot show how much laundering a product catches, how many fals
 ## Sources
 
 Regulator sources as in `docs/scoring-aml-banks.md` (accessed 24 Nov 2026) and the monitoring guide `src/guide/transaction-monitoring-a-complete-guide.md` (accessed Dec 2026). Enforcement counts from `src/_data/enforcement.yml`.
+
+Added in draft 2 (accessed 22 Dec 2026):
+
+1. Liminal, AML transaction monitoring has an integration problem, Oct 2026. Banks surveyed; sample size not stated. https://liminal.co/articles/aml-transaction-monitoring-has-an-integration-problem
+2. Avyse Partners, summary of an FCA webinar for payments and e-money firms. https://www.avyse.co.uk/insights/fca-webinar-financial-crime-in-the-payments-and-emoney-sectors
+3. Equinox Consulting, AML transaction monitoring software: how to choose and run it, Dec 2026. Example matrix from a consultancy; it says most failures trace to data rather than rules. https://equinoxconsulting.io/blog/aml-transaction-monitoring-vendor-selection/
+4. Unit21, Compliance for fintech startups, Dec 2026 (vendor). https://www.unit21.ai/blog/fintech-startup-compliance
