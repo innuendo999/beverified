@@ -1,4 +1,4 @@
-# AML watch 2026-12-22
+# AML watch 2026-12-23
 
 153 of 170 pages read for 18 providers in the AML ranking.
 
@@ -32,7 +32,6 @@ The record cites this page for the field, but the list or term is no longer on i
 - **RelyComply** (relycomply) `capabilities.case_management.four_eyes`: term for four_eyes not found. https://relycomply.com/case-management/
 - **RelyComply** (relycomply) `capabilities.alert_reporting`: term for alert_reporting not found. https://relycomply.com/kyc-customer-screening/
 - **RelyComply** (relycomply) `capabilities.model_validation`: term for model_validation not found. https://relycomply.com/custom-configuration/
-- **MemberCheck** (membercheck) `capabilities.list_updates`: no stated update time found on the page. https://membercheck.com/pep-sanction-screening/
 - **MemberCheck** (membercheck) `capabilities.alert_reporting`: term for alert_reporting not found. https://membercheck.com/pep-sanction-screening/
 - **KYCAID** (kycaid) `capabilities.data_provenance`: term for data_provenance not found. https://docs-v1.kycaid.com/
 - **KYCAID** (kycaid) `integration.webhooks`: term for webhooks not found. https://docs-v1.kycaid.com/
@@ -72,8 +71,12 @@ A term is not a point. Read the passage on the page; change the record only if i
 
 ## Changes since the last run
 
-None (or first run).
+Lists, terms or stated update times added (+) or removed (-) on a page since the previous read.
 
+- MemberCheck (membercheck-c0c2af): update times -refresh daily. https://membercheck.com/adverse-media-check/
+- MemberCheck (membercheck-ce16b2): update times +updated daily. https://membercheck.com/pep-sanction-screening/
+- MemberCheck (membercheck-9ee9f8): terms +ongoing_trigger. https://membercheck.com/product/aml-risk-assessment/
+- MemberCheck (membercheck-a4646e): update times +updated daily. https://membercheck.com/faq/
 
 ## Pages we could not read
 
