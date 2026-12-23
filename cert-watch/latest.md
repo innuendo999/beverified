@@ -1,4 +1,4 @@
-# Certification watch, 2026-12-22
+# Certification watch, 2026-12-23
 
 ## Sources
 
@@ -21,19 +21,14 @@ None.
 
 None.
 
-## To check against the record (11)
+## To check against the record (6)
 
 - incode: Disclosed RIVR alias no longer found on the results page (normalised "pada4"): https://mdtf.org/rivr/Results
 - paravision: Disclosed RIVR alias no longer found on the results page (normalised "padp9"): https://mdtf.org/rivr/Results
 - paravision: Disclosed RIVR alias no longer found on the results page (normalised "mtds12"): https://mdtf.org/rivr/Results
 - shufti-pro: Disclosed RIVR alias no longer found on the results page (normalised "mtds15"): https://mdtf.org/rivr/Results
-- veridas: iad: "Veridas completes High-level PAD and IAD certifications as EU testing deadline nears" (https://www.biometricupdate.com/tag/iad-certification). Open the lab letter before changing the record.
-- veridas: iad: "Veridas has earned High-level certification for detecting presentation attacks, adding to the injection attack certification it received in November. The…" (https://www.biometricupdate.com/tag/iad-certification). Open the lab letter before changing the record.
-- ondato: ACCS registry page changed: https://accscheme.com/registry/?reg_search=Ondato
-- paravision: ACCS registry page changed: https://accscheme.com/registry/age-estimation/paravision-inc/
-- sumsub: ACCS registry page changed: https://accscheme.com/registry/id-assurance-certification/sum-and-substance-ltd/
-- verifymy: ACCS registry page changed: https://accscheme.com/registry/age-assurance/kyc-avc-uk-ltd-verify-my-age/
-- yoti: ACCS registry page changed: https://accscheme.com/registry/?reg_search=Yoti+Ltd
+- veridas: bixelab: "Veridas completes High-level PAD and IAD certifications as EU testing deadline nears" (https://www.biometricupdate.com/companies/bixelab). Open the lab letter before changing the record.
+- veridas: ingenium: "Veridas completes High-level PAD and IAD certifications as EU testing deadline nears" (https://www.biometricupdate.com/tag/ingenium-biometrics). Open the lab letter before changing the record.
 
 ## Ending within 60 days or already ended (0)
 
