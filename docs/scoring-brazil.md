@@ -1,12 +1,12 @@
-# Brazil scoring methodology, Brazil 1.0 (rules approved 2026-12-15)
+# Brazil scoring methodology, Brazil 1.0
 
-Status: **weights, eligibility and calibration approved by the owner (14 and 15 Dec 2026); not published.** Dry run: `reports/rescore-brazil-1.0-dry-run.md`. Nothing is published on /methodology/ and no score is written until the owner approves the final scores (same process as Singapore 1.0 and Travel Rule 1.0: criteria and weights published with a date first, then every provider re-scored at once with before and after).
+Status: weights, eligibility and calibration approved by the owner (14 and 15 Dec 2026). Methodology section `/methodology/#brazil`, rubric `site.json` → `v3.rubricBrazil`. Dry run of 24 Dec 2026: `reports/rescore-brazil-1.0-dry-run.md`. No score is written to a record until the owner approves the final order; the ranking page changes after the SEO test `2026-12-quick-answer-ai` is read (about 20 Jan 2027), because `/providers/brazil/` is one of its test pages.
 
 Applies to the ranking `/providers/brazil/`. H1 and title stay as they are (owner's).
 
 ## Why Brazil needs its own rubric
 
-The Brazil ranking sorts on the shared v3.1 score. In Brazil the deciding question is narrower: can the vendor check a CPF against Receita Federal data and tie the person to it, and does it cover the people that check misses. On v3.1 a provider can rank in Brazil with no documented CPF database check. The evidence pass of 15 Dec 2026 found at least 13 reviewed providers that meet the CPF rule below; the live ranking shows three of them (Sumsub, KYCAID, Trulioo).
+The Brazil ranking sorts on the shared v3.1 score. In Brazil the deciding question is narrower: can the vendor check a CPF against Receita Federal data and tie the person to it, and does it cover the people that check misses. On v3.1 a provider can rank in Brazil with no documented CPF database check. The evidence pass of 15 and 24 Dec 2026 found 14 reviewed providers that meet the CPF rule below; the live ranking shows three of them (Sumsub, KYCAID, Trulioo).
 
 The rule of 2026-11-05 applies: a separate score per category, the ranking sorts by it, the overall score on reviews is unchanged.
 
@@ -43,7 +43,7 @@ All must hold, each stored with a source and a date:
 
 Why not "names Receita Federal": that wording would remove vendors whose docs return the CPF status but label the source only as "Government". Naming the source stays a scored point in criterion 1.
 
-A provider that fails is left out, not scored low. Second pass, 15 Dec 2026: 13 providers scored in the dry run, AiPrise incomplete; the list and the reasons for leaving others out are in `reports/rescore-brazil-1.0-dry-run.md`.
+A provider that fails is left out, not scored low. 14 providers are scored in the dry run of 24 Dec 2026; the list and the reasons for leaving others out are in `reports/rescore-brazil-1.0-dry-run.md`.
 
 ## Criteria and scale (0 to 5)
 
@@ -58,15 +58,15 @@ A provider that fails is left out, not scored low. Second pass, 15 Dec 2026: 13 
 - Face match against a government record (Datavalid or another official base) documented in the vendor's docs: 5; through a named partner on a product page: 4
 - Otherwise: iBeta ISO/IEC 30107-3 letter confirmed (Level 2 = 2, Level 3 = 2.5), plus Brazilian documents named (CNH, RG or CIN) 1, plus document authenticity checks documented (`capabilities.doc_forensics`) 0.5. Cap 4 without a government record.
 
-**3. Business customers, 15%**: CNPJ status check for Brazil documented 3; partners or owners returned for Brazil 1; administrators returned 1 (split proposed 15 Dec 2026, was 2 for both together). Cap 5.
+**3. Business customers, 15%**: CNPJ status check for Brazil documented 3; partners or owners returned for Brazil 1; administrators returned 1 (split on 15 Dec 2026, so that a vendor that returns only one of them gets half). Cap 5.
 
 **4. Brazilian lists, 10%**: Brazilian PEP data named (CGU list or stated domestic PEP coverage for Brazil) 3; Brazilian sanctions or restriction lists named (for example CGU's CEIS and CNEP) 2. Cap 5.
 
 **5. Pricing and integration, 10%**: published per-check price 2; sandbox or free trial 1.5; public API docs 1.5.
 
-**6. Vendor oversight, 10%**: Brazilian entity or office 1.5; public sub-processor list 1; confirmed ISO/IEC 27001 or SOC 2 report 1.5; public status page 1.
+**6. Vendor oversight, 10%**: Brazilian entity or office 1.5; public sub-processor list 1; confirmed ISO/IEC 27001 or SOC 2 report 1.5; public status page 1. A counted incident in the last 24 months (`incidents.yml`): -1 each, as in KYC 1.0, and nowhere else. The page must have been opened by us; a page only named in a document does not count.
 
-**Calibration** (owner, 15 Dec 2026; same rule as AML for Banks 1.1 and Travel Rule 1.0): each criterion gets a top, the most points any eligible provider reached, never below 3 and never above 5. Criterion score = 1 + 4 x min(points, top) / top, not rounded. Tops are recomputed only at a full re-score of every provider.
+**Calibration** (owner, 15 Dec 2026; same rule as AML for Banks 1.1 and Travel Rule 1.0): each criterion gets a top, the most points any eligible provider reached, never below 3 and never above 5. Criterion score = 1 + 4 x min(points, top) / top, not rounded. Tops are recomputed only at a full re-score of every provider. The top is set before incident deductions, so one provider's incident never lifts the others.
 
 Score = weighted average of the criterion scores, one decimal; ties by the unrounded score, then name.
 
@@ -79,7 +79,8 @@ Inputs in each record's `brazil{}` block with `source` and `checked`. `capabilit
 - 14 Dec 2026: ICP without betting; weights 25/30/15/10/10/10.
 - 15 Dec 2026: eligibility as above, SEON included; calibration with the floor at 3 points; the first re-score does not wait for the CPFHub and idwall reviews.
 
+- 24 Dec 2026: incidents and the business split as above, taken over from KYC 1.0 and the dry run; neither changes the order of the 14 providers. Owner to confirm with the final order.
+
 ## Open for the owner
 
-1. Incidents: deduct counted incidents from this score, as Travel Rule 1.0 does? Today this would touch Sumsub (Feb 2026) and Veriff (Dec 2025).
-2. Final scores and the ranking order, after the open checks in the dry-run report are closed.
+Final scores and order from the dry run of 24 Dec 2026.
