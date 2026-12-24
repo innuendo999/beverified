@@ -1,3 +1,4 @@
+import { providerLookup } from "./src/_lib/provider-lookup.js";
 import { listedCount } from "./src/_lib/ranking-full.js";
 import { cheapestRows } from "./src/_lib/budget.js";
 import { rowsToCsv, annexCsv } from "./src/_lib/recap-travel-rule.js";
@@ -106,6 +107,7 @@ export default function (eleventyConfig) {
     api.getFilteredByGlob(["src/guide/*.md", "src/news/*.md", "src/publications/*.md", "src/compare/*.md", "src/recap/*.md"])
       .sort((a, b) => articleTime(b).localeCompare(articleTime(a))));
   // Cache-busting: ?v=<content hash> so browsers never pair new HTML with an old cached stylesheet.
+  eleventyConfig.addFilter("providerLookup", providerLookup);
   eleventyConfig.addFilter("assetVersion", (url) => {
     const file = new URL(`./src${url}`, import.meta.url);
     const hash = fs.existsSync(file) ? createHash("sha1").update(fs.readFileSync(file)).digest("hex").slice(0, 10) : "";

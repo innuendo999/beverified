@@ -10,6 +10,8 @@
 // Menu v3 (owner, 2026-11-25; canvas page "Header menu v3"): preview = rank, wordmark, score (no award, no MRZ line);
 // "Most read" shows only providers with a wordmark file, as cards with score and meter; Head to head = the two
 // providers' wordmarks per comparison (provider_slugs of the article). No Alternatives list in the menu.
+// Menu v5 (owner, 2026-12-24): KYC preview first, score rows as white cards on navy; countries with passport codes (home.yml mrz);
+// Reviews = search + logo tiles without the overall score (it differs from the score of the ranking next to it); trackers and tools grouped.
 import fs from "node:fs";
 import yaml from "js-yaml";
 import { rankingSponsor, menuReviewsSponsor, menuBlogSponsor } from "../_lib/placements.js";
@@ -47,6 +49,7 @@ export default function () {
   const menu = site.v3.menu;
   const hide = site.v3.promoHide || [];
   const rankings = yaml.load(fs.readFileSync(read("./rankings.yml"), "utf8"));
+  const home = yaml.load(fs.readFileSync(read("./home.yml"), "utf8"));
   const cats = loadDir("./categories/", (f, c) => c.slug);
   const provs = loadDir("./providers/", (f) => f.replace(/\.yml$/, ""));
   // Tile colour and fit per logo, measured by scripts/menu-logo-tiles.py
@@ -81,7 +84,7 @@ export default function () {
       return { key, id: anchor(key), label, href: c.url, top, sponsor, scoreLabel: c.score_label || "Score", on: key === menu.rankings.preview };
     }).filter(Boolean),
   }));
-  const regions = menu.rankings.regions.map(([key, label]) => (cats[key] ? { label, href: cats[key].url } : null)).filter(Boolean);
+  const regions = menu.rankings.regions.map(([key, label]) => (cats[key] ? { label, href: cats[key].url, mrz: home.regions.find((x) => x.slug === key)?.mrz || "" } : null)).filter(Boolean);
 
   const r = menu.reviews;
   const rs = menuReviewsSponsor(placements, { ...ctx, mostRead: r.mostRead });
@@ -102,6 +105,6 @@ export default function () {
       compare,
       sponsor: rs ? { ...card(rs.slug), rank: rs.rank, ranking: labels[rs.category] || rsCat?.title || rs.category, rankingHref: rsCat?.url, url: rs.provider.link.url } : null },
     blog: { ...menu.blog, sponsor: bs },
-    tools: menu.tools ? { ...menu.tools, keys: menu.tools.items.map((t) => t[3]).filter(Boolean), latest: latestEntry() } : null,
+    tools: menu.tools ? { ...menu.tools, keys: menu.tools.groups.flatMap((g) => g.items).map((t) => t[3]).filter(Boolean), latest: latestEntry() } : null,
   };
 }
