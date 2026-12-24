@@ -1,4 +1,4 @@
-# AML watch 2026-12-23
+# AML watch 2026-12-24
 
 153 of 170 pages read for 18 providers in the AML ranking.
 
@@ -18,7 +18,7 @@ The record cites this page for the field, but the list or term is no longer on i
 - **KYC Hub** (kychub) `capabilities.alert_reporting`: term for alert_reporting not found. https://www.kychub.com/compliance-case-management
 - **KYC Hub** (kychub) `capabilities.data_provenance`: term for data_provenance not found. https://www.kychub.com/sanctions-screening
 - **KYC Hub** (kychub) `capabilities.transfer_screening`: term for transfer_screening not found. https://www.kychub.com/sanctions-screening
-- **Shufti Pro** (shufti-pro) `capabilities.fuzzy_matching`: term for fuzzy_matching not found. https://shuftipro.com/aml-screening/
+- **Shufti Pro** (shufti-pro) `capabilities.secondary_identifiers`: term for secondary_identifiers not found. https://shuftipro.com/aml-screening/
 - **Shufti Pro** (shufti-pro) `capabilities.whitelisting`: term for whitelisting not found. https://shuftipro.com/aml-screening/
 - **Sumsub** (sumsub) `capabilities.alert_reporting`: term for alert_reporting not found. https://sumsub.com/case-management
 - **Sumsub** (sumsub) `capabilities.list_updates`: no stated update time found on the page. https://docs.sumsub.com/docs/data-sources-and-refreshment-times
@@ -43,6 +43,7 @@ The record cites this page for the field, but the list or term is no longer on i
 - **KYC360** (kyc360) `capabilities.alert_reporting`: term for alert_reporting not found. https://kyc360.com/solutions/aml-kyc-screening
 - **Napier** (napier) `capabilities.alert_reporting`: term for alert_reporting not found. https://www.napier.ai/client-screening
 - **Napier** (napier) `capabilities.model_validation`: term for model_validation not found. https://www.napier.ai/client-screening
+- **Strise** (strise) `capabilities.secondary_identifiers`: term for secondary_identifiers not found. https://strise.ai/product/screening-and-alert-triage
 - **SmartSearch** (smartsearch) `capabilities.case_management.four_eyes`: term for four_eyes not found. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
 - **SmartSearch** (smartsearch) `capabilities.list_updates`: no stated update time found on the page. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
 - **SmartSearch** (smartsearch) `capabilities.transliteration`: term for transliteration not found. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
@@ -73,10 +74,8 @@ A term is not a point. Read the passage on the page; change the record only if i
 
 Lists, terms or stated update times added (+) or removed (-) on a page since the previous read.
 
-- MemberCheck (membercheck-c0c2af): update times -refresh daily. https://membercheck.com/adverse-media-check/
-- MemberCheck (membercheck-ce16b2): update times +updated daily. https://membercheck.com/pep-sanction-screening/
-- MemberCheck (membercheck-9ee9f8): terms +ongoing_trigger. https://membercheck.com/product/aml-risk-assessment/
-- MemberCheck (membercheck-a4646e): update times +updated daily. https://membercheck.com/faq/
+- Shufti Pro (shufti-pro-1d558f): terms +fuzzy_matching -secondary_identifiers -transfer_screening -ongoing_trigger; update times -15 minute refresh -15-minute data refresh -15-minute refresh -within minutes. https://shuftipro.com/aml-screening/
+- Strise (strise-d2d022): terms +webhooks -secondary_identifiers; update times +every 15 minutes. https://strise.ai/product/screening-and-alert-triage
 
 ## Pages we could not read
 
