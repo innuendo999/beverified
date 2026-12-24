@@ -1,4 +1,4 @@
-# Price watch 2026-12-23
+# Price watch 2026-12-24
 
 41 of 46 pricing pages read.
 
@@ -35,8 +35,8 @@ Each line is a price in our record that the vendor page no longer shows. Open th
 
 Figures added to or removed from a page since the previous read. Often a new plan or a price change; sometimes a banner or currency switch.
 
-- Didit: added $61, $79; removed $62, $92, $87. https://didit.me/pricing/id-verification/
-- GBG: added none; removed £500000. https://www.loqate.com/en-gb/pricing/
+- SEON: added $35.5; removed none. https://aws.amazon.com/marketplace/pp/prodview-xm42odxa23rsk
+- Socure: added $36, $37, $38, $39, $71, $67, $75; removed $40, $43, $44, $45, $46, $49, $72, $68, $76. https://www.socure.com/pricing
 
 ## Pages we could not read
 
