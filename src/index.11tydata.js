@@ -1,5 +1,4 @@
 // Computed data for the homepage (src/index.njk). Content: src/_data/home.yml.
-import { providerLookup } from "./_lib/provider-lookup.js";
 import { activePlacements, menuReviewsSponsor } from "./_lib/placements.js";
 import { organization } from "./_lib/schema.js";
 import { rows as certRows, COLUMNS } from "./_lib/cert-tracker.js";
@@ -42,8 +41,9 @@ export default {
       };
       return d.home.first_screen.map((k) => ({ ...item(k), total: listedCount(k, d.categories, d.rankings, d.providers) }));
     },
-    // Number of published reviews (the search itself reads /assets/providers.json).
-    lookup: (d) => (!ready(d) ? [] : providerLookup(d.providers)),
+    // Lookup by name: every published review, with former names.
+    lookup: (d) => (!ready(d) ? [] : Object.values(d.providers).filter((p) => p.status === "published")
+      .sort((x, y) => x.name.localeCompare(y.name)).map((p) => ({ n: p.name, a: [].concat(p.alternate_names || []).join(" "), u: `/providers/${p.slug}/` }))),
     // The six "Most read" reviews of the header menu, and its sponsored card when one is booked.
     readRow: (d) => {
       if (!ready(d)) return [];

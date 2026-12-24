@@ -11,7 +11,7 @@
 // "Most read" shows only providers with a wordmark file, as cards with score and meter; Head to head = the two
 // providers' wordmarks per comparison (provider_slugs of the article). No Alternatives list in the menu.
 // Menu v5 (owner, 2026-12-24): KYC preview first, score rows as white cards on navy; countries with passport codes (home.yml mrz);
-// Reviews = search + logo tiles without the overall score (it differs from the score of the ranking next to it); trackers and tools grouped.
+// Reviews = logo tiles without the overall score (it differs from the score of the ranking next to it); trackers and tools grouped.
 import fs from "node:fs";
 import yaml from "js-yaml";
 import { rankingSponsor, menuReviewsSponsor, menuBlogSponsor } from "../_lib/placements.js";

@@ -1266,11 +1266,7 @@ html:not(.mm-js) .mm-item:hover .mm-panel, html:not(.mm-js) .mm-item:focus-withi
 /* Menu v3 (owner, 2026-11-25; canvas page "Header menu v3"): one visual point per panel, the rest is text. One sponsored slot per panel (off until booked). */
 .mm-wrap { max-width: var(--container); margin: 0 auto; padding: 32px var(--gutter) 36px; display: grid; gap: 36px; align-items: start; }
 .mm-rank { grid-template-columns: repeat(3, minmax(0,1fr)) 372px; column-gap: 32px; row-gap: 24px; }
-.mm-rev { grid-template-columns: minmax(0,1fr) 340px; grid-template-rows: auto 1fr; gap: 24px 48px; }
-.mm-most { grid-column: 1; grid-row: 1 / 3; }
-.mm-find, .mm-h2h { grid-column: 2; }
-.mm-find .mm-h { margin-bottom: 8px; }
-.mm-find .ho-find { width: 100%; }
+.mm-rev { grid-template-columns: minmax(0,1fr) 340px; gap: 48px; }
 .mm-blog { grid-template-columns: 300px minmax(0,1fr) 180px; gap: 48px; }
 .mm-h { margin: 0 0 6px; font-size: 14px; font-weight: 500; color: var(--muted); }
 .mm-h--gap { margin-top: 12px; }
@@ -1325,8 +1321,8 @@ a.mm-pv__row:hover { box-shadow: 0 0 0 3px #7DA0FF; color: var(--ink); text-deco
 .mm-sp__label { font-size: 14px; font-weight: 500; color: var(--body); }
 .mm-sp__cta { display: flex; gap: 16px; font-size: 14px; font-weight: 500; white-space: nowrap; }
 .mm-sp__cta a:first-child { color: var(--ink); }
-.mm-vs-list { display: flex; flex-direction: column; gap: 12px; }
-.mm-vs { display: flex; align-items: center; justify-content: center; background: var(--surface); gap: 14px; min-height: 56px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--radius-tile); color: var(--muted); font-size: 13px; transition: border-color .15s; }
+.mm-vs-list { display: grid; gap: 12px; }
+.mm-vs { display: flex; align-items: center; justify-content: center; background: var(--surface); gap: 16px; height: 92px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--radius-tile); color: var(--muted); font-size: 13px; transition: border-color .15s; }
 .mm-vs img { display: block; width: auto; height: auto; max-width: 100px; max-height: 24px; object-fit: contain; }
 .mm-list a { display: block; padding: 6px 0; font-size: 16px; font-weight: 500; color: var(--ink); }
 .mm-list a:hover { color: var(--accent); text-decoration: none; }
@@ -1354,7 +1350,7 @@ a.mm-pv__row:hover { box-shadow: 0 0 0 3px #7DA0FF; color: var(--ink); text-deco
 @media (max-width: 860px) { .site-header__aside.btn-prov { display: none; } }
 @media (max-width: 1100px) and (min-width: 861px) {
   .mm-rank { grid-template-columns: repeat(3, minmax(0,1fr)) 300px; column-gap: 24px; }
-  .mm-rev { grid-template-columns: minmax(0,1fr) 260px; gap: 20px 28px; }
+  .mm-rev { grid-template-columns: minmax(0,1fr) 260px; gap: 28px; }
   .mm-blog { grid-template-columns: 240px minmax(0,1fr); }
   .mm-blog > .mm-list { display: none; }
 }
@@ -1367,9 +1363,7 @@ a.mm-pv__row:hover { box-shadow: 0 0 0 3px #7DA0FF; color: var(--ink); text-deco
   .mm-panel { position: static; box-shadow: none; border: 0; background: none; }
   html:not(.mm-js) .mm-item:hover .mm-panel { display: none; }
   html:not(.mm-js) .mm-item:focus-within .mm-panel { display: block; }
-  .mm-wrap, .mm-rank, .mm-rev, .mm-blog { grid-template-columns: minmax(0,1fr); grid-template-rows: none; gap: 14px; padding: 0 0 20px; }
-  .mm-find, .mm-most, .mm-h2h { grid-column: 1; grid-row: auto; }
-  .mm-find .mm-h { display: none; }
+  .mm-wrap, .mm-rank, .mm-rev, .mm-blog { grid-template-columns: minmax(0,1fr); gap: 14px; padding: 0 0 20px; }
   .mm-group + .mm-group { margin-top: 12px; }
   .mm-group { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); column-gap: 8px; }
   .mm-group > .mm-h { grid-column: 1 / -1; margin: 0 0 2px; }
@@ -1380,7 +1374,7 @@ a.mm-pv__row:hover { box-shadow: 0 0 0 3px #7DA0FF; color: var(--ink); text-deco
   .mm-countries > div a { min-height: 44px; padding: 0 14px; font-size: 16px; }
   .mm-preview, .mm-post--feature, .mm-sp, .mm-post--sp { display: none; }
   .mm-cards { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
-  .mm-card { height: 72px; }
+  .mm-card, .mm-vs { height: 72px; }
   .mm-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
   .mm-list .mm-h { grid-column: 1 / -1; margin: 0; }
   .mm-list a { display: flex; align-items: center; min-height: 44px; padding: 0; font-size: 16px; }

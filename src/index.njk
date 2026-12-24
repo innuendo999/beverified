@@ -77,7 +77,12 @@ hideFinder: true   # the first screen already picks a ranking or a provider; the
 
 <section class="container ho-sec" id="reviews" aria-labelledby="rv-h">
   <div class="ho-h"><h2 id="rv-h">Provider reviews</h2>
-      {% set findId = "ho" %}{% include "v3/find.njk" %}
+      <form class="ho-find" role="search" action="/providers/" data-find>
+        <label class="visually-hidden" for="ho-q">Find a provider</label>
+        <div><input id="ho-q" type="text" placeholder="Find a provider" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit" aria-label="Open review"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></div>
+        <div class="ho-find__list" id="ho-list" role="listbox" aria-label="Providers" hidden></div>
+        <p class="visually-hidden" aria-live="polite" data-find-live></p>
+      </form>
   </div>
   <ul class="ho-logos">
     {%- for r in readRow %}<li{% if r.sponsor %} class="is-ad"{% endif %}><a href="{{ r.url }}">{% if r.mark and not r.mark.icon %}<img src="{{ r.mark.src }}" width="{{ r.mark.w }}" height="{{ r.mark.h }}" alt="{{ r.name }}" loading="lazy">{% else %}{% if r.mark %}<img src="{{ r.mark.src }}" width="{{ r.mark.w }}" height="{{ r.mark.h }}" alt="" loading="lazy">{% endif %}<b>{{ r.name }}</b>{% endif %}</a>{% if r.sponsor %}<span><b>Sponsored</b> #{{ r.rank }} in {{ r.ranking }}, {{ r.score | score1 }} / 5</span>{% endif %}</li>{% endfor %}
@@ -134,6 +139,7 @@ hideFinder: true   # the first screen already picks a ranking or a provider; the
 </main>
 <script type="application/json" id="hc-data">{{ calc | json | safe }}</script>
 <script type="application/json" id="hm-data">{{ regionGrid | json | safe }}</script>
+<script type="application/json" id="ho-data">{{ lookup | json | safe }}</script>
 <script>
 (function () {
   // Type of check: switches the top 3 in place. Without JS every ranking's top 3 shows under its own heading.
@@ -197,5 +203,32 @@ hideFinder: true   # the first screen already picks a ranking or a provider; the
     show(pins.length - 1);
     window.addEventListener('resize', paint);
   }
+  // Lookup by name
+  var f = document.querySelector('[data-find]'), src = document.getElementById('ho-data');
+  if (!f || !src) return;
+  var D = JSON.parse(src.textContent), q = f.querySelector('input'), box = f.querySelector('.ho-find__list'), live = f.querySelector('[data-find-live]'), hits = [], at = -1;
+  var norm = function (s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+  D.forEach(function (r) { r.k = norm(r.n).replace(/ /g, ''); r.w = ' ' + norm(r.n + ' ' + r.a); });
+  q.setAttribute('role', 'combobox'); q.setAttribute('aria-expanded', 'false'); q.setAttribute('aria-controls', 'ho-list'); q.setAttribute('aria-autocomplete', 'list');
+  function close() { box.hidden = true; at = -1; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); }
+  function mark(i) { at = i; [].forEach.call(box.querySelectorAll('[role=option]'), function (o, j) { o.setAttribute('aria-selected', String(i === j)); }); if (i >= 0) q.setAttribute('aria-activedescendant', 'ho-o' + i); }
+  function draw() {
+    var s = norm(q.value), j = s.replace(/ /g, '');
+    if (!s) return close();
+    var a = D.filter(function (r) { return r.k.indexOf(j) === 0; }), b = D.filter(function (r) { return r.k.indexOf(j) !== 0 && r.w.indexOf(' ' + s) >= 0; });
+    hits = a.concat(b).slice(0, 6); box.textContent = '';
+    hits.forEach(function (r, i) { var o = document.createElement('a'); o.href = r.u; o.id = 'ho-o' + i; o.tabIndex = -1; o.setAttribute('role', 'option'); o.textContent = r.n; box.appendChild(o); });
+    if (!hits.length) { var n = document.createElement('a'); n.href = '/providers/'; n.textContent = 'Not reviewed yet. See all providers'; box.appendChild(n); }
+    box.hidden = false; q.setAttribute('aria-expanded', 'true'); live.textContent = hits.length ? hits.length + ' found' : 'Not reviewed yet'; mark(hits.length ? 0 : -1);
+  }
+  q.addEventListener('input', draw);
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') return close();
+    if (box.hidden || !hits.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mark((at + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length); }
+  });
+  f.addEventListener('submit', function (e) { e.preventDefault(); location.href = !box.hidden && at >= 0 ? box.querySelectorAll('[role=option]')[at].href : f.action; });
+  document.addEventListener('click', function (e) { if (!f.contains(e.target)) close(); });
+  f.addEventListener('focusout', function (e) { if (e.relatedTarget && !f.contains(e.relatedTarget)) close(); });
 })();
 </script>

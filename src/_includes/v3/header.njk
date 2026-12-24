@@ -58,10 +58,6 @@
         <button type="button" class="mm-top{% if navCurrent == 'reviews' %} is-current{% endif %}" aria-expanded="false" aria-controls="mm-reviews">{{ mm.reviews.label }}{{ chev | safe }}</button>
         <div class="mm-panel" id="mm-reviews">
           <div class="mm-wrap mm-rev">
-            <div class="mm-find">
-              <p class="mm-h">Search by name</p>
-              {% set findId = "mmf" %}{% include "v3/find.njk" %}
-            </div>
             <div class="mm-most">
               <p class="mm-h mm-h--row"><span>Most read reviews</span>{% if mm.reviews.links[0] %}<a class="mm-more" href="{{ mm.reviews.links[0][1] }}">{{ mm.reviews.links[0][0] }} <span aria-hidden="true">→</span></a>{% endif %}</p>
               <div class="mm-cards">

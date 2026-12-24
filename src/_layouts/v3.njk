@@ -109,40 +109,6 @@
       });
     }
   }
-  // Provider search by name (header menu, homepage). The list loads on first focus.
-  var findData;
-  [].forEach.call(document.querySelectorAll('[data-find]'), function (f) {
-  var id = f.getAttribute('data-find'), D, q = f.querySelector('input'), box = f.querySelector('.ho-find__list'), live = f.querySelector('[data-find-live]'), hits = [], at = -1;
-  var norm = function (s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
-  function load() {
-    if (D) return;
-    findData = findData || fetch('/assets/providers.json').then(function (r) { return r.json(); }).then(function (l) {
-      l.forEach(function (r) { r.k = norm(r.n).replace(/ /g, ''); r.w = ' ' + norm(r.n + ' ' + r.a); }); return l;
-    });
-    findData.then(function (l) { if (!D) { D = l; if (q.value) draw(); } }, function () { findData = null; });
-  }
-  q.setAttribute('role', 'combobox'); q.setAttribute('aria-expanded', 'false'); q.setAttribute('aria-controls', id + '-list'); q.setAttribute('aria-autocomplete', 'list');
-  function close() { box.hidden = true; at = -1; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); }
-  function mark(i) { at = i; [].forEach.call(box.querySelectorAll('[role=option]'), function (o, j) { o.setAttribute('aria-selected', String(i === j)); }); if (i >= 0) q.setAttribute('aria-activedescendant', id + '-o' + i); }
-  function draw() {
-    var s = norm(q.value), j = s.replace(/ /g, '');
-    if (!s || !D) return close();
-    var a = D.filter(function (r) { return r.k.indexOf(j) === 0; }), b = D.filter(function (r) { return r.k.indexOf(j) !== 0 && r.w.indexOf(' ' + s) >= 0; });
-    hits = a.concat(b).slice(0, 6); box.textContent = '';
-    hits.forEach(function (r, i) { var o = document.createElement('a'); o.href = r.u; o.id = id + '-o' + i; o.tabIndex = -1; o.setAttribute('role', 'option'); o.textContent = r.n; box.appendChild(o); });
-    if (!hits.length) { var n = document.createElement('a'); n.href = '/providers/'; n.textContent = 'Not reviewed yet. See all providers'; box.appendChild(n); }
-    box.hidden = false; q.setAttribute('aria-expanded', 'true'); live.textContent = hits.length ? hits.length + ' found' : 'Not reviewed yet'; mark(hits.length ? 0 : -1);
-  }
-  q.addEventListener('focus', load); q.addEventListener('input', function () { load(); draw(); });
-  q.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') return close();
-    if (box.hidden || !hits.length) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mark((at + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length); }
-  });
-  f.addEventListener('submit', function (e) { e.preventDefault(); location.href = !box.hidden && at >= 0 ? box.querySelectorAll('[role=option]')[at].href : f.action; });
-  document.addEventListener('click', function (e) { if (!f.contains(e.target)) close(); });
-  f.addEventListener('focusout', function (e) { if (e.relatedTarget && !f.contains(e.relatedTarget)) close(); });
-  });
   // Open a collapsed list (sources, certifications) when a footnote link points into it.
   function reveal(id) {
     var el = id && document.getElementById(id), d = el && el.closest('details');
