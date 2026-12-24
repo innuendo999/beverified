@@ -100,23 +100,25 @@ items:
   slug: au10tix
   vendor: AU10TIX
   date: '2026-12-05'
-  occurred: 'Identified Nov 25, 2026; vendor update Dec 5, 2026; when the access began is not disclosed'
+  occurred: "Oct 19 to Nov 25, 2026, the breach dates in Coinbase's filing with the California Attorney General; identified by AU10TIX Nov 25, 2026; vendor update Dec 5, 2026"
   type: breach
   sensitivity: high
   status: contained
   counted: true
-  confirmed_by: AU10TIX; Saxo names AU10TIX in its notice to customers
+  confirmed_by: AU10TIX; Coinbase and Saxo name AU10TIX in notices to their customers
   timeline:
+  - {when: 'Oct 19, 2026', what: 'First breach date in Coinbase''s filing with the California Attorney General'}
   - {when: 'Nov 25, 2026', what: AU10TIX identifies unauthorised access and fixes the vulnerability within hours}
   - {when: 'Dec 5, 2026', what: AU10TIX updates its public statement after an outside forensic investigation}
   - {when: 'Dec 12, 2026', what: 'Press reports that Saxo is warning customers that copies of their ID documents were taken'}
+  - {when: 'Dec 18, 2026', what: 'Coinbase reports the breach to the California Attorney General, writes to affected customers and says it has stopped sending data to AU10TIX'}
   customer_actions: []
   title: Attacker reached identity verification data of several AU10TIX customers
-  summary: AU10TIX says an attacker used legitimate verification links issued through one customer account, then exploited a vulnerability in its platform to access identity verification data relating to a limited number of other customer organisations. Security.NL reports that the bank and broker Saxo warned customers that copies of their identity documents were stolen at AU10TIX.
-  data: [ID document images (Saxo), Names and dates of birth (Saxo), National ID and document numbers (Saxo), Photos and signatures (Saxo)]
-  scale: Not published. AU10TIX speaks of a limited number of customer organisations and Saxo of a limited number of customers
-  response: AU10TIX says it fixed the vulnerability within hours, that an independent firm completed a forensic report and validated the fix, that it added access controls and monitoring, and that it reported the incident to the authorities it must notify. It is contacting affected customers directly.
-  since: We found no regulator decision as of 17 December 2026.
+  summary: AU10TIX says an attacker used legitimate verification links issued through one customer account, then exploited a vulnerability in its platform to access identity verification data relating to a limited number of other customer organisations. Two of those organisations have since told their own customers. Security.NL reports that the bank and broker Saxo warned customers that copies of their identity documents were stolen at AU10TIX. Coinbase said on 18 December 2026 that some of its customers' data was involved, that the access happened on AU10TIX's systems and not its own, and that it has stopped providing data to AU10TIX and moved identity verification to another provider, which it did not name.
+  data: [ID document images (Saxo), 'Names and dates of birth (Saxo, Coinbase)', 'National ID and document numbers (Saxo, Coinbase)', Photos and signatures (Saxo), Links to ID images and verification photos (Coinbase)]
+  scale: Not published by AU10TIX, which speaks of a limited number of customer organisations. BleepingComputer reports that Coinbase's filing with the Texas Attorney General lists 17,382 Texans; Coinbase has not given a total
+  response: AU10TIX says it fixed the vulnerability within hours, that an independent firm completed a forensic report and validated the fix, that it added access controls and monitoring, and that it reported the incident to the authorities it must notify. It is contacting affected customers directly. Coinbase says it found no evidence that Social Security numbers, card or bank details, usernames or passwords were taken, and its letters offer affected US customers credit monitoring and identity protection.
+  since: Coinbase filed a breach report with the California Attorney General on 18 December 2026 with breach dates of 19 October and 25 November 2026, so the access may have run for about five weeks before AU10TIX found it; AU10TIX has not said when it began. We found no regulator decision and no update from AU10TIX after 5 December as of 24 December 2026.
   sources:
   - title: Security Incident Update
     publisher: AU10TIX
@@ -125,6 +127,18 @@ items:
   - title: Saxo waarschuwt voor datalek met identiteitsbewijzen van klanten
     publisher: Security.NL
     url: https://www.security.nl/posting/965570/Saxo+waarschuwt+voor+datalek+met+identiteitsbewijzen+van+klanten
+    accessed: '2026-12'
+  - title: 'Data Security Breach Reports: Coinbase, Inc., reported 12/18/2026'
+    publisher: California Attorney General
+    url: https://oag.ca.gov/privacy/databreach/list
+    accessed: '2026-12'
+  - title: Coinbase discloses vendor data breach exposing KYC verification info
+    publisher: BleepingComputer
+    url: https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/
+    accessed: '2026-12'
+  - title: Coinbase drops identity verification provider after customer data breach
+    publisher: Decrypt
+    url: https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach
     accessed: '2026-12'
 - id: abrigo-2026-10
   slug: abrigo
