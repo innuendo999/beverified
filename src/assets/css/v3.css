@@ -4976,3 +4976,31 @@ textarea.sf-in { resize: vertical; }
 }
 @media (max-width: 359px) { .ho-tabs button { font-size: 14px; } .ho-cert { overflow-x: auto; } .ho-cert thead th, .ho-cert tbody th, .ho-cert td { padding-right: 3px; } .ho-calc li { grid-template-columns: 90px minmax(0,1fr) auto; } .ho-cert table, .ho-cert td, .ho-cert th { font-size: 12px; letter-spacing: -.01em; } }
 @media (min-width: 641px) and (max-width: 860px) { .ho-all a:not(.ho-btn), .ho-more a, .ho-h > a { display: inline-flex; align-items: center; min-height: 44px; } .ho-calc input { height: 44px; margin: -6px 0; } }
+/* Homepage first screen on desktop (owner, 2026-12-24): the top 3 ends just above the fold, "Compare all" starts the second screen.
+   Sizes follow the window height; all panels share one grid cell, so the tabs never move when the type of check changes. */
+@media (min-width: 861px) {
+  .ho-top { --fold: calc(min(100svh, 1400px) - 56px); }
+  .ho-top > .container { display: flex; flex-direction: column; min-height: calc(var(--fold) + 48px); }
+  .ho-intro { margin-block: auto; padding-top: clamp(28px, 7svh, 80px); }
+  .ho-pick { margin-top: clamp(24px, 6svh, 72px); }
+  .ho-pick.is-live { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .ho-pick.is-live .ho-panel { grid-area: 3 / 1; display: flex; flex-direction: column; }
+  .ho-pick.is-live .ho-panel[hidden] { visibility: hidden; }
+  .ho-pick.is-live .ho-top3 { flex: 1; }
+  .ho-head { min-height: clamp(76px, 13svh, 150px); }
+  .ho-line { padding-bottom: clamp(16px, 3.4svh, 40px); }
+  .ho-all { margin-top: 40px; min-height: 48px; }
+}
+@media (min-width: 861px) and (max-height: 760px) {
+  .ho-top:has(.ho-ad) .ho-intro { padding-top: 20px; }
+  .ho-top:has(.ho-ad) .ho-pick { margin-top: 16px; }
+  .ho-top:has(.ho-ad) .ho-intro > div p { margin-top: 12px; }
+  .ho-top:has(.ho-ad) .ho-tabs { margin: 2px 0 14px; }
+  .ho-top:has(.ho-ad) .ho-head { min-height: 64px; }
+  .ho-top:has(.ho-ad) .ho-ad { margin-top: 12px; min-height: 64px; padding-block: 8px; }
+}
+@media (min-width: 861px) and (max-height: 650px) {
+  .ho-intro > div p { margin-top: 14px; }
+  .ho-tabs { margin: 4px 0 16px; }
+  .ho-head { min-height: 72px; }
+}
