@@ -10,13 +10,6 @@
 #     end: 2026-12-31
 #   Never on the sponsor's own review. Rules: reviewPlacementIssues in src/_lib/placements.js.
 #
-# Homepage first screen (owner, 2026-11-16): one sponsor row in the first-screen card.
-#   - surface: hero
-#     slug: persona              # published review, ranked in home.yml hero.ranking, not in the rows the card shows
-#     start: 2026-12-01
-#     end: 2026-12-31
-#   Rules: heroPlacementIssues in src/_lib/placements.js.
-#
 # Full-list rankings (layout: full, 2026-12-16): one sponsor card after position 10.
 #   - surface: ranking-list
 #     category: kyb              # category file has layout: full
@@ -38,7 +31,7 @@
 # Header menu (owner, 2026-11-24):
 #   Rankings preview: add `menu: true` to a surface: ranking entry to show that sponsor under the ranking's top 3 in the
 #   header menu too (every page). Off by default: a ranking-page booking never spreads to the menu on its own.
-#   Reviews panel, one card after the "Most read" reviews:
+#   Reviews panel, one card after the "Most read" reviews; the same booking closes the reviews row on the homepage:
 #   - surface: menu-reviews
 #     slug: persona              # published review with a score and link.url, ranked in `category`, not a "Most read" pick
 #     category: kyc              # its rank in this ranking is shown
@@ -51,10 +44,10 @@
 #     end: 2026-12-31
 #   One menu-reviews and one menu-blog entry at a time. Rules: menuReviewsPlacementIssues / menuBlogPlacementIssues.
 #
-# Homepage "Pick by use case" panel:
+# Homepage first screen, under the top 3 of a type of check (home.yml first_screen; owner, 2026-12-24):
 #
 # One entry per slot:
-#   - use_case: kyc            # rankings.yml key from home.yml → use_cases
+#   - use_case: kyc            # rankings.yml key from home.yml → first_screen
 #     slug: persona            # provider with a published review, ranked in that list, not in its top 3
 #     start: 2026-12-01        # first day shown (build date)
 #     end: 2026-12-31          # last day shown

@@ -21,7 +21,7 @@ export default {
       if (!ready(d)) return [];
       const brand = (slug) => { const p = d.providers[slug];
         return { mark: wordmarkBox(p?.logo?.wordmark, { area: 4300, minH: 26, maxH: 42, maxW: 160, iconH: 38 }) }; };
-      const live = activePlacements(d.placements, { rankings: d.rankings, providers: d.providers, useCases: d.home.use_cases });
+      const live = activePlacements(d.placements, { rankings: d.rankings, providers: d.providers, useCases: d.home.use_cases.filter((u) => d.home.first_screen.includes(u.slug)) });
       const item = (slug) => {
         const u = d.home.use_cases.find((x) => x.slug === slug);
         if (!u) return null;
@@ -49,7 +49,7 @@ export default {
       if (!ready(d)) return [];
       const cell = (slug) => { const p = d.providers[slug]; return { name: p.name, url: `/providers/${slug}/`, score: p.score, mark: wordmarkBox(p.logo?.wordmark, { area: 3200, minH: 22, maxH: 36, maxW: 136, iconH: 34 }) }; };
       const most = d.site.v3.menu.reviews.mostRead, sp = menuReviewsSponsor(d.placements, { rankings: d.rankings, providers: d.providers, mostRead: most });
-      return [...most.map(cell), ...(sp ? [{ ...cell(sp.slug), sponsor: true }] : [])];
+      return [...most.map(cell), ...(sp ? [{ ...cell(sp.slug), sponsor: true, rank: sp.rank, ranking: d.home.use_cases.find((u) => u.slug === sp.category)?.name || sp.category }] : [])];
     },
     // World map: every country with a ranking. The land grid lights ten of them at most (scripts/region-map.mjs), the pins show all.
     countries: (d) => {
@@ -57,8 +57,7 @@ export default {
       const g = d.regionGrid;
       return d.home.regions.filter((r) => r.slug && r.lon != null && d.allCategories[r.slug]).map((r) => {
         const i = g.regions.indexOf(r.slug);
-        return { name: r.name, short: r.short, flag: r.flag.includes(".") ? r.flag : `${r.flag}.svg`, url: d.allCategories[r.slug].url, code: i < 0 ? "" : g.codes[i],
-          total: listedCount(r.slug, d.allCategories, d.rankings, d.providers), left: ["uk", "canada", "mexico"].includes(r.slug),
+        return { name: r.name, short: r.short, mrz: r.mrz, url: d.allCategories[r.slug].url, code: i < 0 ? "" : g.codes[i], left: ["uk", "canada", "mexico"].includes(r.slug),
           x: Math.round(((r.lon + 180) / 360) * 1000) / 10, y: Math.round(((g.top - r.lat) / (g.top - g.bottom)) * 1000) / 10,
           top: d.rankings[r.slug].providers.filter((x) => x.slug && d.providers[x.slug] && !(d.site.v3.promoHide || []).includes(x.slug)).slice(0, 3)
             .map((x) => ({ name: d.providers[x.slug].name, url: `/providers/${x.slug}/`, mark: wordmarkBox(d.providers[x.slug].logo?.wordmark, { area: 2000, minH: 18, maxH: 28, maxW: 112, iconH: 26 }) })) };

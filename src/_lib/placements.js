@@ -1,17 +1,17 @@
-// Sponsored slots in the homepage "Pick by use case" panel (owner chose layout A, 2026-11-10).
+// Sponsored slots on the homepage first screen, under the top 3 of a type of check (home.yml first_screen; owner, 2026-12-24).
 // Data: src/_data/placements.yml. One slot per use case, shown under the editorial top 3, always
 // labelled "Sponsored", with the sponsor's real rank and score from rankings.yml and its record.
 // Payment never changes scores or ranking order: the slot only adds a link to the sponsor's review.
 //
 // Rules (checked by scripts/checks/placements.mjs in CI; a broken entry is also never rendered):
-// - use_case is a rankings.yml key that appears in home.yml use_cases;
+// - use_case is a rankings.yml key that the first screen shows (home.yml first_screen);
 // - the provider has a published review with a score and is in that ranking;
 // - it is not already in that ranking's top 3 (the panel shows them anyway);
 // - start and end are ISO dates, start <= end; slots for one use case never overlap.
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 // Entries with a surface have their own rules; entries without one are homepage use-case slots.
-const SURFACES = new Set(["review", "hero", "ranking", "ranking-list", "finder", "menu-reviews", "menu-blog"]);
+const SURFACES = new Set(["review", "ranking", "ranking-list", "finder", "menu-reviews", "menu-blog"]);
 const iso = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v ?? ""));
 
 export function placementIssues(placements, { rankings, providers, useCases }) {
@@ -120,43 +120,6 @@ export function reviewSponsor(placements, { rankings, providers, categories, men
 export function liveSponsors(placements, ctx, today = new Date().toISOString().slice(0, 10)) {
   return [...new Set((placements || []).filter((e) => e?.surface === "review"
     && !reviewPlacementIssues([e], ctx).length && iso(e.start) <= today && iso(e.end) >= today).map((e) => e.slug))];
-}
-
-// ---- Homepage first screen (owner, 2026-11-16) ----
-// One sponsor row under the editorial rows of the first-screen card. Entry: { surface: hero, slug, start, end }.
-// - the sponsor has a published review with a score and is ranked in home.yml hero.ranking,
-//   but not among the rows the card already shows (hero.top);
-// - the row always says "Sponsored", shows the real rank and score, and its outbound link is rel="sponsored" (data-ad);
-// - start and end are ISO dates, start <= end; hero slots never overlap.
-export function heroPlacementIssues(placements, { rankings, providers, hero }) {
-  const issues = [];
-  const seen = [];
-  (placements || []).forEach((e, i) => {
-    if (e?.surface !== "hero") return;
-    const id = `placements[${i}] hero/${e?.slug ?? "?"}`;
-    const start = iso(e?.start), end = iso(e?.end);
-    const p = providers?.[e?.slug];
-    if (!p || p.status !== "published" || p.score == null) issues.push(`${id}: no published review with a score`);
-    if (!p?.link?.url) issues.push(`${id}: provider record has no link.url`);
-    const rank = inRanking(rankings, hero?.ranking, e?.slug);
-    if (rank < 0) issues.push(`${id}: sponsor is not ranked in ${hero?.ranking}`);
-    else if (rank < (hero?.top || 3)) issues.push(`${id}: sponsor is already shown in the card`);
-    if (!ISO.test(start) || !ISO.test(end)) issues.push(`${id}: start and end must be YYYY-MM-DD`);
-    else if (start > end) issues.push(`${id}: start is after end`);
-    for (const o of seen) if (start <= o.end && o.start <= end) issues.push(`${id}: overlaps ${o.id}`);
-    seen.push({ id, start, end });
-  });
-  return issues;
-}
-
-// The hero sponsor on the build date, or null.
-export function heroPlacement(placements, ctx, today = new Date().toISOString().slice(0, 10)) {
-  for (const e of placements || []) {
-    if (e?.surface !== "hero" || heroPlacementIssues([e], ctx).length) continue;
-    if (iso(e.start) > today || iso(e.end) < today) continue;
-    return { slug: e.slug, rank: inRanking(ctx.rankings, ctx.hero.ranking, e.slug) + 1, provider: ctx.providers[e.slug] };
-  }
-  return null;
 }
 
 // ---- Ranking pages (owner, 2026-11-17; first on Identity Verification, layout v2) ----

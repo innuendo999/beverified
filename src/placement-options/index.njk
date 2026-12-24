@@ -4,7 +4,7 @@ seoTitle: "For KYC & AML Providers: Claim Your BeVerified Profile"
 seoDescription: "Claim your BeVerified profile to correct facts, add documentation and respond to our review. Payment never changes scores or ranking order."
 ---
 {#- For providers. Advertising text: site.json v3.adPolicy (same words on /methodology/#advertising and /terms/#third-parties).
-    Slot examples reuse the live slot classes (rv4-ad, r2-sponsor, idcard__sp, ucc__sp, fd-row); rules: src/_lib/placements.js.
+    Slot examples reuse the live slot classes (rv4-ad, r2-sponsor, ucc__sp, fd-row); rules: src/_lib/placements.js.
     Example rank and score are placeholders, stated on the page. -#}
 <main id="main" class="container fp">
   <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li class="sep" aria-hidden="true">›</li><li aria-current="page">For providers</li></ol></nav>
@@ -36,7 +36,7 @@ seoDescription: "Claim your BeVerified profile to correct facts, add documentati
 
   <section class="fp-block" id="advertising" aria-labelledby="ad-h">
     <h2 id="ad-h" class="h-section">Sponsored placements</h2>
-    <p class="fp-lede">There are eight places to advertise. The same rules apply to all of them:</p>
+    <p class="fp-lede">There are seven places to advertise. The same rules apply to all of them:</p>
     <ul class="fp-rules">
       <li>You need a published BeVerified review first.</li>
       <li>Every slot says "Sponsored" and shows your real rank and score from that review. In rankings that list every scored provider, they are in your own row of the list. Links carry <code>rel="sponsored"</code>.</li>
@@ -120,44 +120,18 @@ seoDescription: "Claim your BeVerified profile to correct facts, add documentati
       </div>
     </article>
 
-    <article class="fp-slot" aria-labelledby="slot-hero">
-      <div class="fp-slot__text">
-        <h3 id="slot-hero" class="fp-slot__h"><span class="fp-num">3</span>Homepage, first screen</h3>
-        <p>A row in the KYC ranking card at the top of the homepage, under the top 3.</p>
-        <dl class="fp-dl">
-          <div><dt>Eligible</dt><dd>Ranked in the <a href="/providers/kyc/">KYC ranking</a>, outside the top 3</dd></div>
-          <div><dt>Limits</dt><dd>One sponsor at a time</dd></div>
-        </dl>
-      </div>
-      <div class="fp-ex">
-        <div class="fp-ex__bar" aria-hidden="true"><span class="fp-ex__dots"><i></i><i></i><i></i></span><span class="fp-ex__url">beverified.org</span><span class="fp-ex__badge">Example</span></div>
-        <div class="fp-ex__body">
-        <div class="fp-ex__card">
-          <ol class="fp-ex__rows" aria-hidden="true"><li><b>1</b><i></i></li><li><b>2</b><i></i></li><li><b>3</b><i></i></li></ol>
-          <div class="idcard__sp fp-hl-in">
-            <div>
-              <p class="idcard__sp-name"><span class="sp-tag"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6.5v3h2.5L9 12.5v-9L4.5 6.5z"/><path d="M11.5 6a3 3 0 0 1 0 4"/></svg>Sponsored</span>Your company</p>
-              <p class="idcard__sp-meta">#5 in KYC · Score 4.2 / 5 · Paid placement, it does not change the ranking</p>
-            </div>
-            <span class="btn btn--secondary btn--sm">Visit site <span aria-hidden="true">↗</span></span>
-          </div>
-        </div>
-        </div>
-      </div>
-    </article>
-
     <article class="fp-slot" aria-labelledby="slot-usecase">
       <div class="fp-slot__text">
-        <h3 id="slot-usecase" class="fp-slot__h"><span class="fp-num">4</span>Homepage, "Pick by use case"</h3>
-        <p>A row under the top 3 cards in one use-case panel: KYC, AML, KYB, Identity Verification, Travel Rule and the others. The KYC panel is open by default. The rest open on click.</p>
+        <h3 id="slot-usecase" class="fp-slot__h"><span class="fp-num">3</span>Homepage, under the top 3</h3>
+        <p>A row on the first screen, under the top 3 of one type of check: KYC, Identity Verification, AML, KYB, Age Verification, Travel Rule or Budget KYC. KYC is open by default. The rest open on click.</p>
         <dl class="fp-dl">
-          <div><dt>Eligible</dt><dd>Ranked in that use case's ranking, outside the top 3</dd></div>
-          <div><dt>Limits</dt><dd>One sponsor per use case</dd></div>
+          <div><dt>Eligible</dt><dd>Ranked in that ranking, outside the top 3</dd></div>
+          <div><dt>Limits</dt><dd>One sponsor per type of check</dd></div>
           <div><dt>Links to</dt><dd>Your review</dd></div>
         </dl>
       </div>
       <div class="fp-ex">
-        <div class="fp-ex__bar" aria-hidden="true"><span class="fp-ex__dots"><i></i><i></i><i></i></span><span class="fp-ex__url">beverified.org · Pick by use case</span><span class="fp-ex__badge">Example</span></div>
+        <div class="fp-ex__bar" aria-hidden="true"><span class="fp-ex__dots"><i></i><i></i><i></i></span><span class="fp-ex__url">beverified.org</span><span class="fp-ex__badge">Example</span></div>
         <div class="fp-ex__body">
         <div class="fp-ex__cards" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="ucc__sp fp-hl">
@@ -174,7 +148,7 @@ seoDescription: "Claim your BeVerified profile to correct facts, add documentati
 
     <article class="fp-slot" aria-labelledby="slot-finder">
       <div class="fp-slot__text">
-        <h3 id="slot-finder" class="fp-slot__h"><span class="fp-num">5</span>Provider finder</h3>
+        <h3 id="slot-finder" class="fp-slot__h"><span class="fp-num">4</span>Provider finder</h3>
         <p>The finder opens from the bottom right of our pages. Readers answer three questions and get their matches. A sponsor row goes under the matches.</p>
         <dl class="fp-dl">
           <div><dt>Eligible</dt><dd>Ranked in that ranking, outside the top 3</dd></div>
@@ -204,8 +178,8 @@ seoDescription: "Claim your BeVerified profile to correct facts, add documentati
 
     <article class="fp-slot" aria-labelledby="slot-menu-reviews">
       <div class="fp-slot__text">
-        <h3 id="slot-menu-reviews" class="fp-slot__h"><span class="fp-num">6</span>Header menu, Reviews</h3>
-        <p>One card after the "Most read" reviews in the Reviews menu, on every page of the site.</p>
+        <h3 id="slot-menu-reviews" class="fp-slot__h"><span class="fp-num">5</span>Header menu, Reviews</h3>
+        <p>One card after the "Most read" reviews in the Reviews menu, on every page of the site. The same booking shows at the end of the reviews row on the homepage.</p>
         <dl class="fp-dl">
           <div><dt>Eligible</dt><dd>Ranked in one of our rankings, not one of the "Most read" reviews</dd></div>
           <div><dt>Limits</dt><dd>One sponsor at a time</dd></div>
@@ -225,7 +199,7 @@ seoDescription: "Claim your BeVerified profile to correct facts, add documentati
 
     <article class="fp-slot" aria-labelledby="slot-menu-blog">
       <div class="fp-slot__text">
-        <h3 id="slot-menu-blog" class="fp-slot__h"><span class="fp-num">7</span>Header menu, Blog: partner article</h3>
+        <h3 id="slot-menu-blog" class="fp-slot__h"><span class="fp-num">6</span>Header menu, Blog: partner article</h3>
         <p>An article you write with us. We edit it and check the facts before it goes live. It shows as one row under "Latest" in the Blog menu, and the article page says "Sponsored" with your company name.</p>
         <dl class="fp-dl">
           <div><dt>Eligible</dt><dd>An article that passes our editing and fact check</dd></div>

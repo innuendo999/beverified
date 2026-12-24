@@ -27,7 +27,6 @@ hideFinder: true   # the first screen already picks a ranking or a provider; the
             <span class="ho-place">{{ t.award or ("First place" if t.rank == 1 else ("Second place" if t.rank == 2 else "Third place")) }}</span>
             <span class="ho-head">{% if t.mark and not t.mark.icon %}<img src="{{ t.mark.src }}" width="{{ t.mark.w }}" height="{{ t.mark.h }}" alt="{{ t.name }}">{% else %}<b>{{ t.name }}</b>{% endif %}{% if t.score != null %}<span class="ho-score"><span class="visually-hidden">Score </span>{{ t.score | score1 }}<span class="visually-hidden"> out of 5</span></span>{% endif %}</span>
             <span class="ho-line">{{ t.line }}</span>
-            <span class="ho-go">{{ t.name }} review</span>
           </a></li>
           {%- endfor %}
         </ol>
@@ -62,15 +61,14 @@ hideFinder: true   # the first screen already picks a ranking or a provider; the
     <div class="ho-map" data-map>
       <canvas aria-hidden="true"></canvas>
       {%- for r in countries %}
-      <button type="button" class="ho-pin{% if r.left %} is-left{% endif %}" style="left:{{ r.x }}%;top:{{ r.y }}%" data-map-pin="{{ loop.index0 }}" data-map-code="{{ r.code }}" aria-pressed="false"><img src="/assets/img/flags/{{ r.flag }}" width="28" height="21" alt=""><span>{{ r.name if r.name != "European Union" and r.name != "United Kingdom" else r.short }}</span></button>
+      <button type="button" class="ho-pin{% if r.left %} is-left{% endif %}" style="left:{{ r.x }}%;top:{{ r.y }}%" data-map-pin="{{ loop.index0 }}" data-map-code="{{ r.code }}" aria-pressed="false"><i class="ho-code" aria-hidden="true">{{ r.mrz }}</i><span>{{ r.name if r.name != "European Union" and r.name != "United Kingdom" else r.short }}</span></button>
       {%- endfor %}
     </div>
     <div class="ho-cards">
       {%- for r in countries %}
       <div class="ho-country" data-map-card="{{ loop.index0 }}">
-        <h3><a href="{{ r.url }}"><img src="/assets/img/flags/{{ r.flag }}" width="28" height="21" alt="">{{ r.name }}</a></h3>
+        <h3><a href="{{ r.url }}"><i class="ho-code" aria-hidden="true">{{ r.mrz }}</i>{{ r.name }}</a></h3>
         <ul>{% for t in r.top %}<li><a href="{{ t.url }}">{% if t.mark and not t.mark.icon %}<img src="{{ t.mark.src }}" width="{{ t.mark.w }}" height="{{ t.mark.h }}" alt="{{ t.name }}" loading="lazy">{% else %}{{ t.name }}{% endif %}</a></li>{% endfor %}</ul>
-        <a class="ho-country__go" href="{{ r.url }}">Compare {{ r.total }} providers</a>
       </div>
       {%- endfor %}
     </div>
@@ -87,7 +85,7 @@ hideFinder: true   # the first screen already picks a ranking or a provider; the
       </form>
   </div>
   <ul class="ho-logos">
-    {%- for r in readRow %}<li{% if r.sponsor %} class="is-ad"{% endif %}><a href="{{ r.url }}">{% if r.mark and not r.mark.icon %}<img src="{{ r.mark.src }}" width="{{ r.mark.w }}" height="{{ r.mark.h }}" alt="{{ r.name }}" loading="lazy">{% else %}{% if r.mark %}<img src="{{ r.mark.src }}" width="{{ r.mark.w }}" height="{{ r.mark.h }}" alt="" loading="lazy">{% endif %}<b>{{ r.name }}</b>{% endif %}</a>{% if r.sponsor %}<span>Sponsored</span>{% endif %}</li>{% endfor %}
+    {%- for r in readRow %}<li{% if r.sponsor %} class="is-ad"{% endif %}><a href="{{ r.url }}">{% if r.mark and not r.mark.icon %}<img src="{{ r.mark.src }}" width="{{ r.mark.w }}" height="{{ r.mark.h }}" alt="{{ r.name }}" loading="lazy">{% else %}{% if r.mark %}<img src="{{ r.mark.src }}" width="{{ r.mark.w }}" height="{{ r.mark.h }}" alt="" loading="lazy">{% endif %}<b>{{ r.name }}</b>{% endif %}</a>{% if r.sponsor %}<span><b>Sponsored</b> #{{ r.rank }} in {{ r.ranking }}, {{ r.score | score1 }} / 5</span>{% endif %}</li>{% endfor %}
   </ul>
   <p class="ho-more"><a href="/providers/">All {{ lookup.length }} reviews, A to Z</a></p>
 </section>
