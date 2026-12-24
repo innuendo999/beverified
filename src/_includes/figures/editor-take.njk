@@ -1,0 +1,4 @@
+{#- Editor's take: the owner's own words, approved by him. Renders nothing while `editor_take.text` is empty. Never write it for him. -#}
+{%- if editor_take and editor_take.text and au %}
+<figure class="gf-take"><blockquote><p>{{ editor_take.text }}</p></blockquote><figcaption>{{ au.name }}, editor, BeVerified</figcaption></figure>
+{%- endif %}

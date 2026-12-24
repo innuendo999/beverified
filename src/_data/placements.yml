@@ -17,6 +17,15 @@
 #     end: 2026-12-31
 #   Rules: heroPlacementIssues in src/_lib/placements.js.
 #
+# Full-list rankings (layout: full, 2026-12-16): one sponsor card after position 10.
+#   - surface: ranking-list
+#     category: kyb              # category file has layout: full
+#     slug: gbg                  # scored in that ranking, outside its top 3, not in the slot under the top 3 on the same days
+#     tagline: ...               # optional; default = the tagline of its own row
+#     start: 2027-01-01
+#     end: 2027-01-31
+#   The sponsor keeps its own row at its real rank. Rules: rankingListPlacementIssues in src/_lib/placements.js.
+#
 # Provider finder, bottom right (owner, 2026-11-23): one sponsor row per ranking, under the reader's matches.
 #   - surface: finder
 #     category: kyc              # rankings.yml key the finder shows
@@ -60,6 +69,8 @@
 - surface: ranking
   category: identity-verification
   slug: kycaid
+  outside_list: true   # 16 Dec 2026: below the top 10 after the rescore (3.6); the card shows its real position and score
+  tagline: Pay-as-you-go KYC modules priced in euros, with NFC chip reading and agent-led video calls.
   start: 2026-11-17
   end: 2026-12-31   # owner, 2026-11-17: KYCAID in the slot under the IDV top 3 (end is inclusive)
 - surface: ranking

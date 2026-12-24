@@ -1,0 +1,3 @@
+{#- The Excel template as a file card. Size and sheet names from amlRiskAssessmentView.js. -#}
+{%- set f = amlRiskAssessmentView.file -%}
+<a class="gf-file" href="{{ f.url }}" download><img class="gf-file__shot" src="/assets/img/guides/aml-risk-assessment/excel-worked-example.webp" width="900" height="295" loading="lazy" decoding="async" alt="The Worked example sheet in the Excel file: five risks with ratings, controls, risk left and next steps"><span class="gf-file__ico" aria-hidden="true">XLSX</span><span class="gf-file__body"><strong>{{ f.name }}</strong><span>{{ f.sheets | length }} sheets: {{ f.sheets | join(", ") }}</span></span><span class="gf-file__meta">{{ f.kb }} KB<br>Download</span></a>

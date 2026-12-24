@@ -1,0 +1,244 @@
+{
+ "hawkai": {
+  "sources": [
+   {
+    "title": "Customer screening",
+    "publisher": "Hawk",
+    "url": "https://hawk.ai/solutions/screening/customer-screening",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Payment screening",
+    "publisher": "Hawk",
+    "url": "https://hawk.ai/solutions/screening/payment-screening",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "SAR filing",
+    "publisher": "Hawk",
+    "url": "https://hawk.ai/platform/sar-filing",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AML transaction monitoring",
+    "publisher": "Hawk",
+    "url": "https://hawk.ai/solutions/aml/transaction-monitoring",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AML solutions",
+    "publisher": "Hawk",
+    "url": "https://hawk.ai/solutions/aml",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Risk Exposure Agent",
+    "publisher": "Hawk",
+    "url": "https://hawk.ai/solutions/aml/risk-exposure-agent",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "case_management": {
+    "status": "yes",
+    "note": "unified case manager, 4-eye review",
+    "four_eyes": "yes",
+    "four_eyes_source": "@4",
+    "source": "@4",
+    "checked": "2026-12-16"
+   },
+   "transliteration": {
+    "status": "yes",
+    "note": "transliteration and multilingual matching, stated for the Risk Exposure Agent's screening engine",
+    "source": "@6",
+    "checked": "2026-12-16"
+   },
+   "whitelisting": {
+    "status": "yes",
+    "note": "past analyst decisions remembered, alerts only on changed data",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "regulatory_filing": {
+    "status": "yes",
+    "note": "SAR and CTR filed directly with FinCEN, 4-eyes approval before filing",
+    "source": "@3",
+    "checked": "2026-12-16"
+   },
+   "deployment": {
+    "status": "cloud_and_on_prem",
+    "note": "SaaS, VPC or on-premises",
+    "source": "@5",
+    "checked": "2026-12-16"
+   },
+   "transfer_screening": {
+    "status": "yes",
+    "note": "every payment checked in under 300 ms, per the vendor",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "batch_screening": {
+    "status": "yes",
+    "note": "batch API, real-time API and on-demand screening",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "rule_testing": {
+    "status": "yes",
+    "note": "rules simulated on your own past production data",
+    "source": 17,
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "strise": {
+  "sources": [
+   {
+    "title": "Changelog",
+    "publisher": "Strise",
+    "url": "https://strise.ai/changelog",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "FAQ",
+    "publisher": "Strise",
+    "url": "https://strise.ai/faq",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "case_management": {
+    "status": "partial",
+    "note": "four-eyes review with reviewer comment and verdict; hits can also go to your case system",
+    "four_eyes": "yes",
+    "four_eyes_source": "@1",
+    "source": "@1",
+    "checked": "2026-12-16"
+   }
+  },
+  "integration": {
+   "webhooks": {
+    "status": "partial",
+    "note": "webhooks for form status; alert webhooks not described",
+    "source": "@1",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "smartsearch": {
+  "capabilities": {
+   "secondary_identifiers": {
+    "status": "partial",
+    "note": "name, address and date of birth entered for each check",
+    "source": 1,
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "quantexa": {
+  "sources": [
+   {
+    "title": "KYC solution",
+    "publisher": "Quantexa",
+    "url": "https://www.quantexa.com/solutions/kyc/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Agent Gateway",
+    "publisher": "Quantexa",
+    "url": "https://www.quantexa.com/platform/agent-gateway/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "ongoing_monitoring": {
+    "status": "partial",
+    "note": "perpetual KYC driven by trigger events; no list-change screening stated",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "audit_trail": {
+    "status": "partial",
+    "note": "audit trails for AI agent actions",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "adverse_media": {
+    "status": "partial",
+    "note": "adverse media taken in as external data, no own feed",
+    "source": 10,
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "feedzai": {
+  "sources": [
+   {
+    "title": "Agentic RiskOps",
+    "publisher": "Feedzai",
+    "url": "https://www.feedzai.com/farol-agentic-riskops/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "regulatory_filing": {
+    "status": "partial",
+    "note": "drafts the SAR narrative from case data; direct filing not stated",
+    "source": "@1",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "regula": {
+  "sources": [
+   {
+    "title": "KYC automation",
+    "publisher": "Regula",
+    "url": "https://regulaforensics.com/solutions/use-cases/kyc-automation/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "adverse_media": {
+    "status": "add_on",
+    "note": "through connected screening services on the IDV Platform",
+    "source": "@1",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "advance-ai": {
+  "sources": [
+   {
+    "title": "AdvanGuard Document Verification",
+    "publisher": "ADVANCE.AI",
+    "url": "https://advance.ai/advanguard-document-verification/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AdvanGuard Know Your Business",
+    "publisher": "ADVANCE.AI",
+    "url": "https://advance.ai/advanguard-know-your-business/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "published_pricing": {
+    "status": "no",
+    "note": "pricing page removed, quote only",
+    "source": 3,
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "signzy": {
+  "capabilities": {
+   "data_residency": {
+    "status": "yes",
+    "note": "regional data residence, EU and Canada among the regions named",
+    "source": 1,
+    "checked": "2026-12-16"
+   }
+  }
+ }
+}

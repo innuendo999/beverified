@@ -1,0 +1,514 @@
+{
+ "kyc360": {
+  "sources": [
+   {
+    "title": "Screening features",
+    "publisher": "KYC360",
+    "url": "https://kyc360.com/solutions/aml-kyc-screening/features",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Ad-hoc screening features",
+    "publisher": "KYC360",
+    "url": "https://kyc360.com/solutions/aml-kyc-screening/ad-hoc-screening/features",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Customer onboarding features",
+    "publisher": "KYC360",
+    "url": "https://kyc360.com/solutions/kyc-onboarding-software/features",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Platform",
+    "publisher": "KYC360",
+    "url": "https://kyc360.com/platform",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "fuzzy_matching": {
+    "status": "yes",
+    "note": "first, middle and last name thresholds, set per customer group",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "pep_tiers": {
+    "status": "yes",
+    "note": "relatives and close associates, switched on per customer group",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "secondary_identifiers": {
+    "status": "yes",
+    "note": "birth or incorporation date, country, passport, ISIN and IMO numbers",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "list_coverage": {
+    "status": "yes",
+    "note": "UN, EU, US and UK lists named; OFAC named on the screening page",
+    "lists": [
+     "ofac",
+     "eu",
+     "uk",
+     "un"
+    ],
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "list_updates": {
+    "status": "not_disclosed",
+    "note": "source changes trigger alerts, no update time stated",
+    "checked": "2026-12-16"
+   },
+   "calibration_docs": {
+    "status": "partial",
+    "note": "public feature list explains the matching settings, no guide",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "risk_scoring": {
+    "status": "yes",
+    "note": "risk rules and approval paths in onboarding",
+    "source": "@3",
+    "checked": "2026-12-16"
+   },
+   "ongoing_monitoring": {
+    "status": "yes",
+    "note": "overnight batch re-screening, alerts when source records change",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "transfer_screening": {
+    "status": "not_disclosed",
+    "note": "not described",
+    "checked": "2026-12-16"
+   },
+   "model_validation": {
+    "status": "not_disclosed",
+    "note": "input data quality tool only",
+    "checked": "2026-12-16"
+   }
+  },
+  "integration": {
+   "no_code": {
+    "status": "yes",
+    "note": "onboarding journeys, rules and approvals set without developers",
+    "source": "@3",
+    "checked": "2026-12-16"
+   },
+   "docs_public": {
+    "status": "partial",
+    "note": "API portal public, key needs a subscription",
+    "source": 14,
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "membercheck": {
+  "sources": [
+   {
+    "title": "API integration",
+    "publisher": "MemberCheck",
+    "url": "https://membercheck.com/api-integration/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "FAQ",
+    "publisher": "MemberCheck",
+    "url": "https://membercheck.com/faq/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Adverse media check",
+    "publisher": "MemberCheck",
+    "url": "https://membercheck.com/adverse-media-check/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AML risk assessment",
+    "publisher": "MemberCheck",
+    "url": "https://membercheck.com/product/aml-risk-assessment/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "data_residency": {
+    "status": "yes",
+    "note": "Australia, Germany, Indonesia or the Gulf, fixed per account",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "whitelisting": {
+    "status": "yes",
+    "note": "names cleared as a false match can be whitelisted",
+    "source": "@2",
+    "checked": "2026-12-16"
+   },
+   "transliteration": {
+    "status": "yes",
+    "note": "phonetic and fuzzy matching covers transliteration",
+    "source": 11,
+    "checked": "2026-12-16"
+   },
+   "secondary_identifiers": {
+    "status": "yes",
+    "note": "date of birth, gender, nationality and ID number",
+    "source": 11,
+    "checked": "2026-12-16"
+   },
+   "list_coverage": {
+    "status": "yes",
+    "note": "OFAC, UN, EU and HMT named",
+    "lists": [
+     "ofac",
+     "eu",
+     "uk",
+     "un"
+    ],
+    "source": 11,
+    "checked": "2026-12-16"
+   },
+   "list_updates": {
+    "status": "yes",
+    "note": "1,000+ sources refreshed every 24 hours",
+    "hours": 24,
+    "source": 11,
+    "checked": "2026-12-16"
+   },
+   "ongoing_monitoring": {
+    "status": "yes",
+    "note": "monitoring list re-screened daily",
+    "trigger": "daily",
+    "trigger_source": 11,
+    "source": 11,
+    "checked": "2026-12-16"
+   },
+   "adverse_media": {
+    "status": "yes",
+    "note": "thousands of news sources, checked daily for monitored names",
+    "source": "@3",
+    "checked": "2026-12-16"
+   },
+   "case_management": {
+    "status": "add_on",
+    "note": "in the transaction monitoring platform, optional closure review",
+    "four_eyes": "partial",
+    "four_eyes_source": 8,
+    "source": 8,
+    "checked": "2026-12-16"
+   },
+   "data_provenance": {
+    "status": "not_disclosed",
+    "note": "data source not stated",
+    "checked": "2026-12-16"
+   },
+   "calibration_docs": {
+    "status": "partial",
+    "note": "settings described publicly; the guide sits in the user help centre",
+    "source": 11,
+    "checked": "2026-12-16"
+   },
+   "alert_reporting": {
+    "status": "partial",
+    "note": "due diligence and activity reports; no alert statistics described",
+    "source": 11,
+    "checked": "2026-12-16"
+   },
+   "model_validation": {
+    "status": "not_disclosed",
+    "note": "not described",
+    "checked": "2026-12-16"
+   },
+   "transfer_screening": {
+    "status": "not_disclosed",
+    "note": "not described",
+    "checked": "2026-12-16"
+   },
+   "risk_scoring": {
+    "status": "yes",
+    "note": "configurable questionnaire for customers and companies",
+    "source": "@4",
+    "checked": "2026-12-16"
+   }
+  },
+  "integration": {
+   "docs_public": {
+    "status": "yes",
+    "note": "API reference per region, readable without login",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "sandbox": {
+    "status": "partial",
+    "note": "demo environment with its own key for customers; self-serve trial for transaction monitoring only",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "webhooks": {
+    "status": "yes",
+    "note": "callbacks when a monitored record changes",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "support_hours": {
+    "status": "not_disclosed",
+    "note": "support email only, no hours",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "sardine": {
+  "sources": [
+   {
+    "title": "Transaction monitoring",
+    "publisher": "Sardine",
+    "url": "https://www.sardine.ai/transaction-monitoring",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Risk case management",
+    "publisher": "Sardine",
+    "url": "https://www.sardine.ai/risk-case-management",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYC onboarding",
+    "publisher": "Sardine",
+    "url": "https://www.sardine.ai/kyc-onboarding",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "KYB",
+    "publisher": "Sardine",
+    "url": "https://www.sardine.ai/kyb",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "transaction_monitoring": {
+    "status": "yes",
+    "note": "500+ pre-built rules for AML scenarios",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "fuzzy_matching": {
+    "status": "yes",
+    "note": "weighted matching with tunable thresholds",
+    "source": 12,
+    "checked": "2026-12-16"
+   },
+   "secondary_identifiers": {
+    "status": "yes",
+    "note": "name, date of birth and country weighted in each match",
+    "source": 12,
+    "checked": "2026-12-16"
+   },
+   "transfer_screening": {
+    "status": "yes",
+    "note": "payment parties, banks and instructions checked before funds move",
+    "source": 12,
+    "checked": "2026-12-16"
+   },
+   "list_coverage": {
+    "status": "partial",
+    "note": "OFAC, EU and UN named; UK list not named",
+    "lists": [
+     "ofac",
+     "eu",
+     "un"
+    ],
+    "source": 12,
+    "checked": "2026-12-16"
+   },
+   "transliteration": {
+    "status": "partial",
+    "note": "transliterations resolved in onboarding checks; not stated for list matching",
+    "source": "@3",
+    "checked": "2026-12-16"
+   },
+   "whitelisting": {
+    "status": "not_disclosed",
+    "note": "not described",
+    "checked": "2026-12-16"
+   },
+   "data_provenance": {
+    "status": "not_disclosed",
+    "note": "trusted global sources, supplier not named",
+    "checked": "2026-12-16"
+   },
+   "calibration_docs": {
+    "status": "not_disclosed",
+    "note": "tunable matching described, no public documentation",
+    "checked": "2026-12-16"
+   },
+   "alert_reporting": {
+    "status": "not_disclosed",
+    "note": "not described",
+    "checked": "2026-12-16"
+   },
+   "model_validation": {
+    "status": "not_disclosed",
+    "note": "not described",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "castellum-ai": {
+  "sources": [
+   {
+    "title": "Real-time monitoring",
+    "publisher": "Castellum.AI",
+    "url": "https://www.castellum.ai/real-time-monitoring",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AI governance center",
+    "publisher": "Castellum.AI",
+    "url": "https://www.castellum.ai/ai-governance-center",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "whitelisting": {
+    "status": "yes",
+    "note": "alerts only for new risk, not for matches already reviewed",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "model_validation": {
+    "status": "yes",
+    "note": "test evidence and documents for validation teams, AI agents",
+    "source": "@2",
+    "checked": "2026-12-16"
+   }
+  },
+  "integration": {
+   "webhooks": {
+    "status": "partial",
+    "note": "push notifications, instant or batched; webhooks not named",
+    "source": "@1",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "unit21": {
+  "sources": [
+   {
+    "title": "AML transaction monitoring",
+    "publisher": "Unit21",
+    "url": "https://www.unit21.ai/products/aml-transaction-monitoring",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Implementation and support",
+    "publisher": "Unit21",
+    "url": "https://www.unit21.ai/implementation-and-support",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "AML teams",
+    "publisher": "Unit21",
+    "url": "https://www.unit21.ai/persona/aml",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "transaction_monitoring": {
+    "status": "yes",
+    "note": "custom rules, AI rule suggestions and back-testing",
+    "source": "@1",
+    "checked": "2026-12-16"
+   }
+  },
+  "integration": {
+   "sandbox": {
+    "status": "partial",
+    "note": "sandbox and production set up during implementation",
+    "source": "@2",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "idmerit": {
+  "sources": [
+   {
+    "title": "IDMkyc",
+    "publisher": "IDMERIT",
+    "url": "https://www.idmerit.com/idmkyc/",
+    "accessed": "2026-12"
+   }
+  ],
+  "integration": {
+   "support_hours": {
+    "status": "yes",
+    "note": "24/7 customer support listed for IDMkyc",
+    "source": "@1",
+    "checked": "2026-12-16"
+   },
+   "sandbox": {
+    "status": "yes",
+    "note": "sandbox with sample data",
+    "source": "@1",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "fourthline": {
+  "sources": [
+   {
+    "title": "AML screening and monitoring",
+    "publisher": "Fourthline",
+    "url": "https://www.fourthline.com/aml-screening-and-monitoring",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Trust at Fourthline",
+    "publisher": "Fourthline",
+    "url": "https://www.fourthline.com/trust-at-fourthline",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "data_residency": {
+    "status": "partial",
+    "note": "customer data in European AWS data centres, no region choice stated",
+    "source": "@2",
+    "checked": "2026-12-16"
+   }
+  },
+  "integration": {
+   "sandbox": {
+    "status": "partial",
+    "note": "free trial of AML screening, by sign-up; terms not stated",
+    "source": "@1",
+    "checked": "2026-12-16"
+   }
+  }
+ },
+ "veridas": {
+  "sources": [
+   {
+    "title": "Veridas delivers independently certified protection against advanced presentation attacks (16 Dec 2026)",
+    "publisher": "Veridas",
+    "url": "https://veridas.com/en/certified-protection-against-advanced-presentation-attacks/",
+    "accessed": "2026-12"
+   },
+   {
+    "title": "Identity verification platform",
+    "publisher": "Veridas",
+    "url": "https://veridas.com/en/identity-verification-platform/",
+    "accessed": "2026-12"
+   }
+  ],
+  "capabilities": {
+   "deployment": {
+    "status": "cloud_and_on_prem",
+    "note": "cloud or on-premises",
+    "source": "@2",
+    "checked": "2026-12-16"
+   }
+  }
+ }
+}

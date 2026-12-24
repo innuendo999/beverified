@@ -5,7 +5,7 @@ status: published
 seo:
   title: 'Castellum.AI Review 2026: Pricing, Features & Alternatives | BeVerified'
   description: 'Castellum.AI review: in-house risk data with watchlists refreshed every 5 minutes, built by an ex-OFAC sanctions expert. Features, pricing, pros & cons, alternatives.'
-  h1: 'Castellum.AI Review 2026: Pricing, Features & Alternatives'
+  h1: 'Castellum.AI Review'
 logo:
   src: /assets/img/logos/castellum-ai.jpg
   background: '#642de0'
@@ -22,8 +22,8 @@ link:
   url: https://www.castellum.ai
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Castellum.AI is an AML screening provider for teams that want sanctions data refreshed every 5 minutes from its own database, founded by a former US Treasury official. Prices are quoted, and the contract can carry a fewer-false-positives-or-money-back guarantee. It is a screening and data specialist with a small team, not a full identity verification platform.'
 what_is:
 - Castellum.AI is a financial-crimes compliance platform based in New York that combines in-house risk data, AML/KYC screening and AI agents. CEO and co-founder Peter Piatetsky worked at OFAC and other US Treasury offices and later ran US compliance for a major Asian bank. The company raised a $4M seed round led by Spider Capital in 2023 and an $8.5M Series A led by Curql in 2025. It says its data draws on 200,000+ sources and that its watchlists are updated every 5 minutes. Its sanctions and PEPs product page counts 1,700+ watchlists, while the homepage still says 1,000+.
@@ -111,7 +111,7 @@ choose_instead:
 - slug: complyadvantage
   text: you want a larger, more established proprietary financial-crime database.
 - slug: sanction-scanner
-  text: accessible mid-market pricing matters more than 5-minute data refresh cycles.
+  text: you want sanctions, PEP and adverse media screening that can grow into a wider AML and fraud platform.
 - slug: namescan
   text: you want simple, on-demand screening for occasional checks.
 user_reviews:
@@ -132,7 +132,7 @@ faq:
 - q: What does Castellum.AI's agentic AI do?
   a: Castellum.AI says its Arbiter AI agents instantly resolve 83% of L1 and L2 alerts and cut false positives by 94%, with an AI Governance Center for oversight.
 - q: What is the best alternative to Castellum.AI?
-  a: ComplyAdvantage is the best alternative for a larger, established financial-crime database. Sanction Scanner is the closest fit for accessible mid-market pricing.
+  a: ComplyAdvantage is the best alternative for a larger, established financial-crime database. Sanction Scanner is the closest fit for mid-market screening by API.
 - q: Who are Castellum.AI's main competitors?
   a: Castellum.AI competes with ComplyAdvantage, Sanction Scanner, and NameScan, differentiating through in-house, frequently refreshed risk data and explainable agentic AI.
 segments: []
@@ -233,10 +233,10 @@ capabilities:
     source: 10
     checked: '2026-11-23'
   whitelisting:
-    status: 'partial'
-    note: delta screening alerts only on new or updated list entries
-    source: 16
-    checked: '2026-11-23'
+    status: 'yes'
+    note: alerts only for new risk, not for matches already reviewed
+    source: 19
+    checked: '2026-12-16'
   calibration_docs:
     status: 'yes'
     note: public articles on how search and Jgram matching work
@@ -248,16 +248,16 @@ capabilities:
     checked: '2026-11-23'
   model_validation:
     status: 'yes'
-    note: joint test with standard test files at your configuration before go-live
-    source: 11
-    checked: '2026-11-23'
+    note: test evidence and documents for validation teams, AI agents
+    source: 20
+    checked: '2026-12-16'
   transfer_screening:
     status: 'yes'
     note: transaction screening and crypto wallet screening through the API
     source: 14
     checked: '2026-11-23'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
     note: REST API reference linked on SwaggerHub
@@ -283,9 +283,10 @@ integration:
     status: not_disclosed
     note: knowledge base only, no hours found
   webhooks:
-    status: 'not_disclosed'
-    note: notification channel depends on your setup; no webhooks described
-    checked: '2026-11-23'
+    status: 'partial'
+    note: push notifications, instant or batched; webhooks not named
+    source: 19
+    checked: '2026-12-16'
 track_record:
   ownership:
     status: stable
@@ -335,15 +336,15 @@ sources:
 - title: Castellum.AI homepage
   publisher: Castellum.AI
   url: https://www.castellum.ai/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: About
   publisher: Castellum.AI
   url: https://www.castellum.ai/about
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Pricing
   publisher: Castellum.AI
   url: https://www.castellum.ai/pricing
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Castellum.AI raises $4M in Spider Capital led round
   publisher: Business Wire
   url: https://www.businesswire.com/news/home/20231025586717/en/Castellum.AI-raises-4M-in-Spider-Capital-led-Round-to-Scale-Compliance-Screening-for-Enterprises
@@ -371,7 +372,7 @@ sources:
 - title: Sanctions & PEPs Screening
   publisher: Castellum.AI
   url: https://www.castellum.ai/products/sanctions-and-peps-screening
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Castellum.AI money-back guarantee
   publisher: Castellum.AI
   url: https://www.castellum.ai/castellumai-money-back-guarantee
@@ -404,6 +405,14 @@ sources:
   publisher: Castellum.AI
   url: https://www.castellum.ai/insights/adverse-media-buyers-guide
   accessed: '2026-11'
+- title: Real-time monitoring
+  publisher: Castellum.AI
+  url: https://www.castellum.ai/real-time-monitoring
+  accessed: '2026-12'
+- title: AI governance center
+  publisher: Castellum.AI
+  url: https://www.castellum.ai/ai-governance-center
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -414,6 +423,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: pricing page lists Starter and Enterprise tiers as custom. Watchlist counts still differ (1,000+ on the homepage, 1,700+ on the product page). Vendor figures (94% fewer false positives) are not used."
 - 'Founded 2019 comes only from CB Insights (third-party aggregator, no evidence label). Vendor pages give no founding year; the seed post says the beta launched in March 2022.'
 - 'Watchlist count: on 2026-10-22 the sanctions and PEPs page (source 10) says 1,700+ watchlists and the homepage (source 1) says 1,000+. Record states both with their page; drop the homepage figure once the vendor aligns its pages.'
 - 'Supply-chain risk screening and perpetual KYC still not found on current vendor pages (checked 2026-10-22); not restored. Forced labor lists (source 10) and PDF report export (source 12) are confirmed and were added back to features.'
@@ -433,10 +443,10 @@ directory_categories:
 # AML score: generated by scripts/rescore-aml.mjs, do not edit
 category_scores:
   aml:
-    score: 4.0
+    score: 4.1
     grade: Great
     methodology: aml-1.0
-    scored: '2026-11-23'
+    scored: '2026-12-17'
     breakdown:
     - criterion: "Sanctions, PEP and media data"
       weight: 25
@@ -446,7 +456,7 @@ category_scores:
     - criterion: "Match quality controls"
       weight: 20
       score: 5
-      note: "configurable matching threshold, transliteration, secondary identifiers, cleared matches suppressed (half), match explanation"
+      note: "configurable matching threshold, transliteration, secondary identifiers, cleared matches suppressed, match explanation"
       evidence: vendor
     - criterion: "Calibration, testing and audit"
       weight: 15
@@ -465,7 +475,7 @@ category_scores:
       evidence: vendor
     - criterion: "Integration"
       weight: 10
-      score: 4
-      note: "public API docs, sandbox or trial (half), batch screening, no-code dashboard"
+      score: 4.5
+      note: "public API docs, sandbox or trial (half), batch screening, webhooks (half), no-code dashboard"
       evidence: vendor
 # end AML score

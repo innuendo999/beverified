@@ -1,0 +1,55 @@
+# Guide "How to Verify a Brazilian CPF" (src/guide/how-to-verify-a-brazilian-cpf.md).
+# Facts that the guide, its CPF check tool and its FAQ read. Each block names its source and the month we checked it.
+
+statuses:
+  source: "Instrução Normativa RFB nº 2.172, de 9 de janeiro de 2024, art. 2 (as amended by IN RFB nº 2.236/2024 and nº 2.354/2026)"
+  url: "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/135611"
+  checked: "December 2026"
+  items:
+    - pt: Regular
+      en: Regular
+      meaning: "No registration inconsistency and no missing mandatory income tax return."
+      onboarding: "Continue with the other checks."
+      state: ok
+    - pt: Pendente de Regularização
+      en: Pending regularisation
+      meaning: "A mandatory annual income tax return (DIRPF) was not filed."
+      onboarding: "The person exists. Your risk policy decides whether to wait until it is fixed."
+      state: review
+    - pt: Suspensa
+      en: Suspended
+      meaning: "The registration data is inconsistent, or a death was reported through the Ministry of Health's system."
+      onboarding: "Hold. A living customer can fix the registration with the Receita."
+      state: review
+    - pt: Cancelada
+      en: Cancelled
+      meaning: "Cancelled because of multiple registrations, an administrative decision or a court order."
+      onboarding: "Do not accept this number."
+      state: stop
+    - pt: Titular Falecido
+      en: Holder deceased
+      meaning: "A death is registered at a civil registry office."
+      onboarding: "Do not accept. Someone may be using a dead person's identity."
+      state: stop
+    - pt: Nula
+      en: Null
+      meaning: "The registration was annulled after fraud was found."
+      onboarding: "Do not accept this number."
+      state: stop
+
+# Ninth digit = Receita Federal fiscal region of the address given at first registration.
+regions:
+  source: "Receita Federal, Educação Fiscal leaflet \"O que é CPF?\""
+  url: "https://www.gov.br/receitafederal/pt-br/assuntos/educacao-fiscal/educacao-fiscal/publicacoes/folhetos/cpf.pdf"
+  checked: "December 2026"
+  digits:
+    "1": "Distrito Federal, Goiás, Mato Grosso, Mato Grosso do Sul, Tocantins"
+    "2": "Pará, Amazonas, Acre, Amapá, Rondônia, Roraima"
+    "3": "Ceará, Maranhão, Piauí"
+    "4": "Pernambuco, Rio Grande do Norte, Paraíba, Alagoas"
+    "5": "Bahia, Sergipe"
+    "6": "Minas Gerais"
+    "7": "Rio de Janeiro, Espírito Santo"
+    "8": "São Paulo"
+    "9": "Paraná, Santa Catarina"
+    "0": "Rio Grande do Sul"

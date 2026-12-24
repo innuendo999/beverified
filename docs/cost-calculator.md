@@ -10,6 +10,10 @@ Owner approved the canvas "BeVerified: KYC Pricing Index with cost calculator, d
 - Downloads: `calculator-prices.csv` (one line per plan) and `calculator-prices.json`, CC BY 4.0.
 - `/llms.txt`: one line under "Data sets".
 
+## Interface (2026-12-22, proposal)
+
+Navy control panel (volume field, logarithmic slider 100 to 50,000 with the four common volumes, two switches), then the lowest list price for the settings, then rows with logo, cost bar and monthly cost. Bars share one scale: the most expensive provider priced for the settings is 100%. Typing accepts any volume, also outside the slider range. Logo sizes are in `costCalc.marks`, kept out of the CSV and JSON downloads. Ideas from 21st.dev (slider with a typed value, best value line, switches), rebuilt in plain HTML, CSS and JS; no code copied.
+
 ## Data
 
 `src/_data/costCalc.js`, from provider records only. Nothing is typed into a template.

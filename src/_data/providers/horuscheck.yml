@@ -5,11 +5,11 @@ status: published
 seo:
   title: 'HorusCheck Review 2026: Pricing, Features & Alternatives | BeVerified'
   description: 'HorusCheck (Horus Checks) review: self-service KYC, KYB and AML platform with pay-as-you-go pricing; company details not published. Features, pricing, pros & cons, alternatives.'
-  h1: 'HorusCheck Review 2026: Pricing, Features & Alternatives'
+  h1: 'HorusCheck Review'
 logo:
   src: /assets/img/logos/horuscheck.webp
   background: '#9166F2'
-  wordmark: null
+  wordmark: /assets/img/wordmarks/horuscheck.png
 tagline: Self-service KYC, KYB and AML platform; company details not publicly disclosed
 score: 2.8
 methodology: v3.1
@@ -22,8 +22,8 @@ link:
   url: https://horuscheck.io
   type: null
   legacy_rel: null
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-17'
+updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
 verdict: 'HorusCheck is a self-service KYC, KYB and AML platform with document checks, liveness, watchlist screening and a no-code flow builder. It sells pay as you go but publishes no prices. We could not confirm who runs it: the site names no company or address, so confirm the legal entity before you send it customer data.'
 what_is:
 - HorusCheck (Horus Checks, horuscheck.io) is a self-service compliance platform for KYC, KYB and AML checks, aimed at both regulated and non-regulated businesses such as banks, crypto exchanges, fintech, gaming, hospitality, insurtech, real estate and travel. It offers ID document verification with OCR and MRZ validation across 14,000+ document templates, one-shot and 3D liveness with face matching, AML watchlist and sanctions screening, KYB with registry and UBO checks, and a no-code verification flow builder. Its website, terms and privacy policy do not name a legal entity, address or founding year.
@@ -34,6 +34,7 @@ features:
 - KYB with data collection, registry verification and UBO checks.
 - No-code flow builder with routing by risk score, geography or document type.
 - Self-service console with pay-as-you-go pricing.
+- REST API, web and mobile SDKs and a white-label flow, per HorusCheck, with no public documentation.
 pricing:
   summary: Pricing is not published as figures; Horus Checks describes its model as pay as you go and quotes on request.
   plans:
@@ -141,9 +142,9 @@ capabilities:
     note: listed with PEP and sanctions screening
     source: 8
   transaction_monitoring:
-    status: 'yes'
-    note: transaction and behaviour monitoring listed, no detail
-    source: 8
+    status: not_disclosed
+    note: 'no monitoring of payments described on the site'
+    checked: '2026-12-22'
   case_management:
     status: not_disclosed
     note: escalation paths only, no case workspace described
@@ -195,26 +196,28 @@ capabilities:
     status: not_disclosed
     note: hosting region not named
   doc_forensics:
-    status: 'not_disclosed'
-    note: 'nothing found on 17 Nov 2026'
-    checked: '2026-11'
+    status: 'partial'
+    note: template, security feature and tamper checks appear only in a company blog post
+    source: 11
+    checked: '2026-12'
   manual_review:
-    status: 'not_disclosed'
-    note: 'nothing found on 17 Nov 2026'
-    hours: null
-    checked: '2026-11'
+    status: 'partial'
+    note: manual review where a case needs it, per HorusCheck; who reviews and how fast is not stated
+    source: 9
+    checked: '2026-12'
   proof_of_address:
     status: 'not_disclosed'
     note: 'nothing found on 17 Nov 2026'
     checked: '2026-11'
   reverification:
-    status: 'not_disclosed'
-    note: 'nothing found on 17 Nov 2026'
-    checked: '2026-11'
+    status: 'partial'
+    note: re-check of a claimant at claim stage, described only in a company blog post
+    source: 11
+    checked: '2026-12'
   liveness_mode:
-    status: 'not_disclosed'
-    note: one-shot and 3D liveness; no mode named
-    source: 1
+    status: passive
+    note: insurtech page names passive liveness; one-shot and 3D liveness elsewhere, no user action described
+    source: 10
     checked: '2026-12'
   liveness_offer:
     status: platform
@@ -238,13 +241,15 @@ capabilities:
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
     checked: '2026-12-13'
   kyb_ubo_layers:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
-    checked: '2026-12-13'
+    status: 'partial'
+    note: ownership structure analysis and UBO tracing claimed; depth and method not described
+    source: 9
+    checked: '2026-12'
   kyb_control_persons:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
-    checked: '2026-12-13'
+    status: 'yes'
+    note: legal representatives verified with owners and registries, per HorusCheck
+    source: 9
+    checked: '2026-12'
   kyb_bo_register:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
@@ -273,20 +278,119 @@ capabilities:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
     checked: '2026-12-13'
+  kyb_entity_screening:
+    status: 'yes'
+    note: businesses screened against sanctions lists, watchlists and PEP databases, per HorusCheck
+    source: 1
+    checked: '2026-12'
+  kyb_industry_class:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages checked on 16 Dec 2026
+    checked: '2026-12-16'
+  kyb_website_check:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages checked on 16 Dec 2026
+    checked: '2026-12-16'
+  kyb_monitoring:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages checked on 16 Dec 2026
+    checked: '2026-12-16'
+  kyb_documents:
+    status: 'partial'
+    note: legal documents of companies verified; field extraction not described
+    source: 12
+    checked: '2026-12'
+  list_coverage:
+    status: 'yes'
+    lists: [ofac, eu, un]
+    note: OFAC, EU and UN lists named on the banks page; the UK list is not named
+    source: 9
+    checked: '2026-12'
+  age_document:
+    status: 'yes'
+    note: age checked against the ID document for gaming sites
+    source: 14
+    checked: '2026-12'
+  gambling_offer:
+    status: 'yes'
+    note: gaming and betting industry page
+    source: 14
+    checked: '2026-12'
+  geo_ip:
+    status: 'yes'
+    note: IP location checks and location blocking listed for gaming sites
+    source: 14
+    checked: '2026-12'
+  source_of_funds:
+    status: 'partial'
+    note: source of funds checks named for property deals, no detail
+    source: 15
+    checked: '2026-12'
+  retry_flow:
+    status: 'not_disclosed'
+    note: Nothing found
+    checked: '2026-12-17'
+  refresh_expiry:
+    status: 'not_disclosed'
+    note: Nothing found
+    checked: '2026-12-17'
+  evidence_export:
+    status: 'partial'
+    note: Records can be exported; no single file per person described
+    source: 8
+    checked: '2026-12-17'
+  document_list:
+    status: 'partial'
+    note: Count of templates only, no list by country
+    source: 1
+    checked: '2026-12-17'
+  exit_terms:
+    status: 'not_disclosed'
+    note: Terms say the client keeps ownership of data; no return, deletion at contract end or audit right
+    checked: '2026-12-17'
+  kyc_offer:
+    status: 'yes'
+    note: Fintech page names EU, US and UK
+    source: 16
+    checked: '2026-12-17'
+  kyc_delivery:
+    status: one_contract
+    note: One hosted service. No supplier of the identity check is named, and no legal entity is named on the site
+    source: 8
+    checked: '2026-12-17'
+  face_search:
+    status: 'not_disclosed'
+    note: Only one to one face match described
+    checked: '2026-12-17'
+  nfc:
+    status: 'not_disclosed'
+    note: Nothing found
+    checked: '2026-12-17'
+  subprocessors:
+    status: 'not_disclosed'
+    note: Privacy policy names no processors
+    checked: '2026-12-17'
+  status_page:
+    status: 'not_disclosed'
+    note: Nothing found
+    checked: '2026-12-17'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: not_disclosed
     note: no API docs linked from the site
   sdk_web:
-    status: not_disclosed
-    note: no SDKs listed
+    status: 'yes'
+    note: SDK for web claimed; no SDK documentation is public
+    source: 13
   sdk_ios:
-    status: not_disclosed
-    note: no SDKs listed
+    status: 'partial'
+    note: mobile SDK claimed; iOS not named and no documentation is public
+    source: 13
   sdk_android:
-    status: not_disclosed
-    note: no SDKs listed
+    status: 'partial'
+    note: mobile SDK claimed; Android not named and no documentation is public
+    source: 13
   sandbox:
     status: not_disclosed
     note: console sign-up, no trial or free checks stated
@@ -341,19 +445,19 @@ sources:
 - title: Horus Checks homepage (products, pricing model)
   publisher: Horus Checks
   url: https://horuscheck.io/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Terms and conditions
   publisher: Horus Checks
   url: https://horuscheck.io/terms
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Privacy policy
   publisher: Horus Checks
   url: https://horuscheck.io/privacy
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Contact
   publisher: Horus Checks
   url: https://horuscheck.io/contact
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Horus Checks reviews (horuscheck.io)
   publisher: Trustpilot
   url: https://www.trustpilot.com/review/horuscheck.io
@@ -365,11 +469,43 @@ sources:
 - title: AI risk scoring and watchlist screening
   publisher: Horus Checks
   url: https://horuscheck.io/solutions/risk-scoring-watchlist-screening
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Cloud-based AML compliance
   publisher: Horus Checks
   url: https://horuscheck.io/solutions/cloud-aml-compliance
-  accessed: '2026-11'
+  accessed: '2026-12'
+- title: Banks
+  publisher: HorusCheck
+  url: https://horuscheck.io/industries/banks
+  accessed: '2026-12'
+- title: Insurtech
+  publisher: HorusCheck
+  url: https://horuscheck.io/industries/insurtech
+  accessed: '2026-12'
+- title: Top 7 KYC Tools for Insurance Companies
+  publisher: HorusCheck
+  url: https://horuscheck.io/news/best-kyc-tools-insurance-companies
+  accessed: '2026-12'
+- title: Healthcare
+  publisher: HorusCheck
+  url: https://horuscheck.io/industries/healthcare
+  accessed: '2026-12'
+- title: Compliance Solutions
+  publisher: HorusCheck
+  url: https://horuscheck.io/solutions
+  accessed: '2026-12'
+- title: 'Gaming and betting (FAQ: How does age verification work?)'
+  publisher: HorusCheck
+  url: https://horuscheck.io/industries/gaming-betting
+  accessed: '2026-12'
+- title: 'Real estate (FAQ: luxury transactions)'
+  publisher: HorusCheck
+  url: https://horuscheck.io/industries/real-estate
+  accessed: '2026-12'
+- title: Fintech
+  publisher: HorusCheck
+  url: https://horuscheck.io/industries/fintech
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -378,6 +514,8 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Deep pass 2026-12-17: all sitemap pages read. Docs are promised on one page, but none are linked. Claims found only in company blog posts are recorded as partial."
+- "Re-check 2026-12-16: home, solutions, news, contact, terms and privacy pages re-read. Still no legal entity, address, prices, certificates or API documentation."
 - 'Company identity not confirmed by any independent source (2026-10-22). Website, terms, privacy policy, contact page and console sign-in name only the brand "Horus Checks"; no legal entity, registration number, address, founders or founding year. Terms have no governing-law clause. UK Companies House has no company named "Horus Checks" (source 6). No Crunchbase, LinkedIn or press coverage found.'
 - 'Trustpilot business profile (claimed June 2025, 0 reviews) lists the country as Mauritius (source 5). This is company-supplied, gives no address and was not matched to a Mauritius company register entry, so HQ stays "Not publicly disclosed".'
 - 'Pricing section on horuscheck.io lists what KYC and KYB include under the heading "A flexible pay as you go solution" and shows no figures; the console sign-in page shows no prices either.'
@@ -396,10 +534,10 @@ directory_categories:
 category_scores:
 # IDV score: generated by scripts/rescore-idv.mjs, do not edit
   identity-verification:
-    score: 1.8
+    score: 2.0
     grade: Fair
     methodology: idv-1.0
-    scored: '2026-11-17'
+    scored: '2026-12-17'
     breakdown:
     - criterion: "Fraud defense"
       weight: 30
@@ -408,9 +546,9 @@ category_scores:
       evidence: vendor
     - criterion: "Coverage"
       weight: 20
-      score: null
-      note: "no coverage data"
-      evidence: null
+      score: 2
+      note: "document fraud checks"
+      evidence: vendor
     - criterion: "Pricing and total cost"
       weight: 15
       score: 2
@@ -418,8 +556,8 @@ category_scores:
       evidence: vendor
     - criterion: "Integration and user flow"
       weight: 15
-      score: 2
-      note: "no-code or hosted flow"
+      score: 2.5
+      note: "1 of 3 SDKs, no-code or hosted flow, human review offered, hours not published"
       evidence: vendor
     - criterion: "Compliance fit"
       weight: 15
@@ -428,19 +566,19 @@ category_scores:
       evidence: vendor
     - criterion: "Platform breadth"
       weight: 5
-      score: 2
-      note: "sanctions and PEP screening"
+      score: 3
+      note: "sanctions and PEP screening, re-verification"
       evidence: vendor
 # end IDV score
 # Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
   liveness-detection:
-    score: 1.6
+    score: 1.7
     grade: Fair
     methodology: liveness-1.1
-    scored: '2026-12-01'
-    unrounded: 1.600
-    evidence_share: {independent: 0, vendor: 0, base: 100}
-    rank_range: [36, 37]
+    scored: '2026-12-17'
+    unrounded: 1.700
+    evidence_share: {independent: 0, vendor: 6, base: 94}
+    rank_range: [38, 40]
     breakdown:
     - criterion: "Presentation attack defence"
       weight: 25
@@ -454,9 +592,9 @@ category_scores:
       parts: {independent: 0, vendor: 0, base: 1.5}
     - criterion: "Genuine users"
       weight: 20
-      score: 2
-      note: "No evidence on genuine users"
-      parts: {independent: 0, vendor: 0, base: 2}
+      score: 2.5
+      note: "Web capture"
+      parts: {independent: 0, vendor: 0.5, base: 2}
     - criterion: "Independent assurance"
       weight: 10
       score: 1.5
@@ -480,11 +618,11 @@ category_scores:
 # end Liveness score
 # KYB score: generated by scripts/rescore-kyb.mjs, do not edit
   kyb:
-    score: 1.5
-    unrounded: 1.450
+    score: 1.7
+    unrounded: 1.725
     grade: Fair
     methodology: kyb-1.0
-    scored: '2026-12-14'
+    scored: '2026-12-16'
     breakdown:
     - criterion: "Registry verification"
       weight: 25
@@ -492,12 +630,12 @@ category_scores:
       note: "none found"
     - criterion: "Ownership and people"
       weight: 25
-      score: 1
-      note: "none found"
+      score: 1.5
+      note: "control persons (+0.5)"
     - criterion: "Screening and risk"
       weight: 15
-      score: 2
-      note: "adverse media (+0.5), business risk score (+0.5)"
+      score: 3
+      note: "entity and people screening (+1), adverse media (+0.5), business risk score (+0.5)"
     - criterion: "Ongoing monitoring"
       weight: 15
       score: 2
@@ -515,3 +653,52 @@ category_scores:
       score: 1
       note: "none found"
 # end KYB score
+# KYC score: generated by scripts/rescore-kyc.mjs, do not edit
+  kyc:
+    score: 1.9
+    unrounded: 1.850
+    grade: Fair
+    methodology: kyc-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Risk decision"
+      weight: 25
+      score: 3
+      note: "sanctions lists named (+0.5), adverse media (+0.5), risk rules that route (+1)"
+      evidence: vendor
+    - criterion: "Good customers get through"
+      weight: 10
+      score: 1
+      note: "none found"
+      evidence: vendor
+    - criterion: "Fraud and repeat accounts"
+      weight: 20
+      score: 1.5
+      note: "IDV fraud defense 2 (liveness, no lab letter); repeat accounts 1 (none found)"
+      evidence: mixed
+    - criterion: "File and audit"
+      weight: 15
+      score: 2
+      note: "audit trail (+1)"
+      evidence: vendor
+    - criterion: "Market coverage"
+      weight: 10
+      score: 1
+      note: "none found"
+      evidence: vendor
+    - criterion: "Cost of a full KYC"
+      weight: 5
+      score: 2
+      note: "no published price"
+      evidence: vendor
+    - criterion: "Launch and pilot"
+      weight: 5
+      score: 2
+      note: "hosted or no-code flow (+1)"
+      evidence: vendor
+    - criterion: "Vendor assurance"
+      weight: 10
+      score: 1
+      note: "none found"
+      evidence: vendor
+# end KYC score

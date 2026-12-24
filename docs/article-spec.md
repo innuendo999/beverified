@@ -41,7 +41,7 @@ sponsored_by: "Partner name"               # only for a paid partner article (ow
 
 ## Cover image
 
-Covers never repeat the article title (the card and the page already show it). Design chosen by the owner on 2026-12-09: an article about a jurisdiction gets a dot map on navy with that jurisdiction lit; every other article gets a geometric motif on white (navy shapes, one document blue element). The art comes from the article's own data, never from stock or AI images. Front matter:
+Covers never repeat the article title (the card and the page already show it). Design chosen by the owner on 2026-12-09: an article about a jurisdiction gets a dot map on navy with that jurisdiction lit; every other article gets a geometric motif on the section colour (white text, navy shapes, one white element; owner 2026-12-21). Section colours: guides blue, news violet, comparisons teal, research fuchsia, recaps navy. Never red or green, no brown. Map covers stay navy with the jurisdiction lit in a light tint of the section colour. The art comes from the article's own data, never from stock or AI images. Front matter:
 
 ```yaml
 cover_label: "Allowlists explained"   # 2-4 words, the topic in plain words, not the headline
@@ -52,7 +52,7 @@ cover_regions: [eu]                    # optional: only when the article is abou
 Motifs (pick by what the article is about): `seal` rules and enforcement, `cut` cut off or removed, `scale` prices, amounts, thresholds, `pair` comparisons and mergers, `anomaly` fraud, screening, monitoring, `tiles` lists, registers, checklists, `cycle` ongoing or perpetual checks, `stack` documents and lists of lists, `person` identity, faces, age, `flow` processes, networks, agents, `tree` ownership, `breach` breaches and theft, `columns` banks. The motif is drawn from the slug, so two articles with the same motif still differ.
 
 `cover_regions` codes: `eu` (27 member states) `us` `uk` `br` `hk` `ke` `ci` `sy` `za` `ae` `ca` `au` `ch` `sg` `kr` `jp` `in` `mx` `ng` `pe` (add a code to `REGIONS` in `scripts/covers.mjs` with its ISO 3166 numeric id). A data file name instead of a list (`cover_regions: travelRuleJurisdictions`) lights every `jurisdictions[].code` in that file, so the cover follows the data. A compact area is shown zoomed in; regions far apart show the whole world. Leave it out when the article only mentions a country in passing.
-Then run `npm run covers` (needs Chrome, or `CHROME_PATH`; renders `src/assets/img/covers/<slug>.png`, 1600x900; `--force` re-renders all). The cover is used on the article, on post cards (title + date only), as og:image and as schema `image`. A custom image can be set with `cover: /assets/img/...`.
+Then run `npm run covers` (needs Chrome, or `CHROME_PATH`; renders `src/assets/img/covers/<slug>.png`, 1600x900; `--force` re-renders all). The cover is used on post cards (title + date only), in Editor's choice, as og:image and as schema `image`; Desk article pages do not show it above the body. A custom image can be set with `cover: /assets/img/...`.
 
 ## Body
 
@@ -102,3 +102,9 @@ URL `/recap/<slug>/`, archive `/category/recap/` (tab "Recaps").
 - Data is re-read once a quarter (owner). Change `updated` only after a real re-check, and log what changed.
 - Do not publish the section empty: the archive and the menu link go live with the first recap.
 - Country flags: self-hosted SVGs in `src/assets/img/flags/<iso2>.svg` (flag-icons 7.6.0, MIT, licence file in the same folder; EU = `eu`). Decorative (`alt=""`), always next to the country name; add a file when a recap needs a new country. No emoji flags (Windows shows letters).
+
+## The Verified Desk page (owner 2026-12-21, variant H with folder tabs)
+
+Every article uses it by default (`desk: false` in front matter opts out). The page opens with a navy band: a glow in the section colour, the footer rosette, breadcrumb, H1, lede and byline, then an MRZ strip with the slug and the check date (`updated`, else `published`). Nothing sits beside the H1 and there is no eyebrow or kicker above it. Below the band: "In this article" on the left, then the "Verified by BeVerified" slip (the front matter `takeaways`, a white card with a stamp in the section colour) in place of the Key takeaways box. Each H2 gets a short bar in the section colour followed by microprint. One site menu only: no Desk masthead on posts. The name "The Verified Desk" appears only on /blog/, as the first words of the lede.
+
+/blog/ and the section archives use the same band: H1 and lede on the left, Editor's choice on /blog/ only (`src/_data/editorsChoice.yml`, the owner picks), and the section tabs as folder tabs on the band's bottom edge. Feature guides (`guide-feature.njk`) use the same band. Section colours live in `[data-kind]` in `v3.css` and `HUES` in `scripts/covers.mjs`; keep the two in step.

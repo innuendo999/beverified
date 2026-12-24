@@ -5,10 +5,10 @@ status: published
 seo:
   title: 'Notabene Review 2026: Pricing, Features & Alternatives | BeVerified'
   description: 'Notabene review: hosted Travel Rule network from New York with a free receive-and-respond plan, TRP 1.0 endpoints, four self-hosted wallet checks and a published SLA. Pros, cons, alternatives.'
-  h1: 'Notabene Review 2026: Pricing, Features & Alternatives'
+  h1: 'Notabene Review'
 logo:
-  src: null
-  background: null
+  src: /assets/img/logos/notabene.png
+  background: '#FFFFFF'
   wordmark: /assets/img/wordmarks/notabene.svg
 tagline: Hosted Travel Rule network from New York with a free receive-and-respond plan and a published SLA
 score: 4.0
@@ -19,13 +19,13 @@ categories:
 link:
   url: https://notabene.id
   type: none
-last_verified: '2026-11-04'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Notabene is a hosted Travel Rule network for exchanges, custodians and payment firms that want no software of their own to run. Its free plan answers incoming transfers and sends up to $10,000 a month; the full platform is quoted. TRUST works only through your own membership, and TRP is version 1.0 unless you ask for the current one.'
 what_is:
-- Notabene sells Travel Rule compliance to crypto firms as a hosted service. Before a transfer goes on chain, it works out which institution controls the counterparty wallet, exchanges the originator and beneficiary data that FATF Recommendation 16 requires, and records whether the counterparty accepted. Rules decide which transfers need data, which thresholds apply in each jurisdiction and when a transfer is approved, held or rejected. Notabene says 2,300+ regulated institutions are in its network and that it has 280+ customers; it gives other figures on other pages, and we could not check any of them.
-- Reach comes mainly from Notabene's own network. Notabene says every customer has a live TRP 1.0 endpoint, but not the current version: it says it can add the latest TRP version, which uses the Travel Address, if VASPs ask. The current specification is 3.2.1 (July 2024), mutual TLS has been mandatory since 3.0.0, and 3.x implementations such as Didit's reject requests that lack the 3.x headers. Notabene also says Coinbase does not let outside vendors connect to TRUST, so customers who want TRUST must join it themselves and pass those transfers to Notabene by webhook. Its VerifyVASP page says support is waiting on a security review, and its TRISA page is marked as historical. Notabene's help centre says it moved its focus from protocol interoperability to reachability, and it now backs its own open protocol, TAP, for authorizing payments before settlement. Fireblocks and Ripple Custody both document a built-in Notabene integration.
-- Notabene, Inc. is a Delaware corporation; its services agreement says customers in the EEA, the UK and Switzerland may contract with Notabene ID GmbH under Swiss law instead. Its terms choose New York law, with courts in Kings County. Pelle Braendgaard is co-founder and CEO and Alice Nawfal is COO. Notabene was founded in 2020, went through Y Combinator, raised a $10.2 million Series A in 2021 and a $14.5 million Series B led by DRW VC in November 2024, and announced a strategic investment from Ripple, amount not disclosed, in July 2026. It also runs Notabene Flow, a stablecoin payments product, which this review does not cover.
+- Notabene sells Travel Rule compliance to crypto firms as a hosted service. Before a transfer goes on chain, it works out which institution controls the counterparty wallet, exchanges the originator and beneficiary data that FATF Recommendation 16 requires, and records whether the counterparty accepted. Rules decide which transfers need data, which thresholds apply in each jurisdiction and when a transfer is approved, held or rejected. Notabene says 2,500+ regulated institutions are in its network and that it has 300+ customers; it gives other figures on other pages, and we could not check any of them.
+- 'Reach comes mainly from Notabene''s own network. Notabene says every customer has a live TRP 1.0 endpoint, but not the current version: it says it can add the latest TRP version, which uses the Travel Address, if VASPs ask. The current specification is 3.2.1 (July 2024), mutual TLS has been mandatory since 3.0.0, and 3.x implementations such as Didit''s reject requests that lack the 3.x headers. Notabene also says Coinbase does not let outside vendors connect to TRUST, so customers who want TRUST must join it themselves and pass those transfers to Notabene by webhook. Its VerifyVASP page says support is waiting on a security review, and TRISA support is only being evaluated. Notabene''s help centre says it moved its focus from protocol interoperability to reachability, and it now backs its own open protocol, TAP, for authorizing payments before settlement. Fireblocks and Ripple Custody both document a built-in Notabene integration.'
+- Notabene, Inc. is a Delaware corporation; its services agreement says customers in the EEA, the UK and Switzerland may contract with Notabene ID GmbH under Swiss law instead. Its terms choose New York law, with courts in Kings County. Alice Nawfal is co-founder and CEO, and Pelle Braendgaard is co-founder. Notabene was founded in 2020, went through Y Combinator, raised a $10.2 million Series A in 2021 and a $14.5 million Series B led by DRW VC in November 2024, and announced a strategic investment from Ripple, amount not disclosed, in July 2026. It also runs Notabene Flow, a stablecoin payments product, which this review does not cover.
 features:
 - Hosted Travel Rule platform that identifies the counterparty institution, exchanges originator and beneficiary data and records the outcome before a transfer settles, with jurisdiction thresholds and approval rules you configure.
 - 'Free SafeTransact-Rise plan: receive and respond to unlimited incoming transfers and send up to $10,000 a month, with no protocol integration, through Notabene''s dashboard.'
@@ -73,15 +73,15 @@ facts:
   source: 5
   evidence: vendor
 - label: Headquarters
-  value: Not stated on its site; terms choose New York law and courts in Kings County, New York
-  source: 8
+  value: New York, United States, per Notabene (no street address published)
+  source: 35
   evidence: vendor
 - label: Founded
   value: '2020'
   source: 3
   evidence: vendor
 - label: Leadership
-  value: Pelle Braendgaard (co-founder and CEO), Alice Nawfal (COO)
+  value: Alice Nawfal (co-founder and CEO), Pelle Braendgaard (co-founder)
   source: 3
   evidence: vendor
 - label: Funding
@@ -96,10 +96,10 @@ facts:
   value: None found; a hosted service with a choice of storage regions, and full physical data segregation and customer-managed keys for enterprise customers
   source: 4
   evidence: vendor
-  verified: '2026-11'
+  verified: 2026-11
 - label: Network
-  value: 2,300+ regulated institutions and 280+ customers (vendor-stated; other pages give other figures)
-  source: 3
+  value: 2,500+ regulated institutions and 300+ customers (vendor-stated; other pages give other figures)
+  source: 1
   evidence: vendor
 - label: Networks and protocols
   value: Own network and TRP 1.0 for every customer (current TRP 3.2.1 only on request); TRUST only through the customer's own membership; VerifyVASP pending a security review
@@ -123,10 +123,10 @@ facts:
   evidence: vendor
 pros:
 - Free plan lets a VASP answer unlimited incoming Travel Rule transfers and send up to $10,000 a month with no protocol integration
-- Large hosted network (2,300+ institutions, vendor-stated) and built-in integrations documented by Fireblocks and Ripple Custody
+- Large hosted network (2,500+ institutions, vendor-stated) and built-in integrations documented by Fireblocks and Ripple Custody
 - Published SLA with 99.5% monthly uptime and a 30-minute P1 response, plus vendor-stated ISO/IEC 27001:2022 and SOC 2 Type II
 cons:
-- 'Limited reach beyond its own network: no direct TRUST connection (customers must join TRUST themselves and bridge it by webhook), TRP only in version 1.0 rather than the current 3.x, VerifyVASP support pending, and Notabene''s own TRISA page calls that protocol discontinued'
+- 'Limited reach beyond its own network: no direct TRUST connection (customers must join TRUST themselves and bridge it by webhook), TRP only in version 1.0 rather than the current 3.x, VerifyVASP support pending, and TRISA support only being evaluated'
 - The paid platform has no published price, order forms renew automatically for one-year terms, and Notabene may change fees at each renewal
 - The ISO/IEC 27001 certificate and SOC 2 report are shared only through the Trust Center, with no certification body or auditor named publicly, and there is no customer KYC product
 alternatives:
@@ -165,7 +165,7 @@ faq:
 - q: Can Notabene send Travel Rule data to TRUST members?
   a: Not directly. Notabene's own TRUST page says Coinbase does not let outside vendors connect to TRUST. A Notabene customer that wants TRUST must apply for membership itself, run the TRUST connection in its own systems and pass those transfers to Notabene by webhook. If many of your transfers go to TRUST members, check that path before you sign.
 - q: Which Travel Rule protocols does Notabene support?
-  a: Notabene says every customer has a live TRP 1.0 endpoint, and its main reach is its own network. TRP 1.0 is not the current version (3.2.1, July 2024); Notabene says it can add the latest version if VASPs ask. TRUST works only through the customer's own membership, VerifyVASP support is pending a security review, and Notabene's TRISA page is marked as historical. Its Sygna Bridge page invites firms to connect through Notabene's API but does not say the link is live. Notabene also backs TAP, an open protocol for authorizing payments before settlement.
+  a: Notabene says every customer has a live TRP 1.0 endpoint, and its main reach is its own network. TRP 1.0 is not the current version (3.2.1, July 2024); Notabene says it can add the latest version if VASPs ask. TRUST works only through the customer's own membership, VerifyVASP support is pending a security review, and Notabene says it is evaluating TRISA support. Its Sygna Bridge page invites firms to connect through Notabene's API but does not say the link is live. Notabene also backs TAP, an open protocol for authorizing payments before settlement.
 - q: How does Notabene verify self-hosted wallets?
   a: 'Notabene lists four methods: a signature proof, a micro-transaction (Satoshi test), a screenshot and a self-declaration checkbox. Its developer docs list eight signature types covering Bitcoin, Litecoin, EVM chains, Solana, Tron, XRP, Cardano and Stellar, with named wallets such as Ledger, Trezor, MetaMask and Phantom. Screenshots are reviewed by a compliance officer in the dashboard, and Notabene calls them weaker than signatures or micro-transactions. The VASP chooses which methods to accept.'
 - q: Is Notabene ISO 27001 or SOC 2 certified?
@@ -235,24 +235,30 @@ score_breakdown:
   evidence: independent
   note: Founded in 2020, Notabene raised a Series A in 2021 and a $14.5 million Series B in November 2024, both reported by trade press, and Ripple invested in July 2026. Fireblocks and Ripple Custody integrate it. We found no regulatory actions, breach disclosures or litigation.
 hands_on: null
-product_history:   # dated company and product events, newest first; each from sources[]
+product_history:
+- date: '2026-11-18'
+  text: Announced ISO 20022 support for stablecoin payments.
+  source: 36
+- date: '2026-11-16'
+  text: Deutsche Bank joined the Notabene network for its custody service (vendor announcement).
+  source: 35
 - date: '2026-07-23'
-  text: 'Announced a strategic investment from Ripple; the amount was not disclosed.'
+  text: Announced a strategic investment from Ripple; the amount was not disclosed.
   source: 23
 - date: '2024-11-12'
-  text: 'Raised a $14.5 million Series B led by DRW VC.'
+  text: Raised a $14.5 million Series B led by DRW VC.
   source: 25
 - date: '2022-01-10'
-  text: 'Announced SOC 2 certification (vendor announcement).'
+  text: Announced SOC 2 certification (vendor announcement).
   source: 22
 - date: '2021-11-08'
-  text: 'Raised a $10.2 million Series A.'
+  text: Raised a $10.2 million Series A.
   source: 26
 sources:
 - title: Notabene homepage
   publisher: Notabene
   url: https://notabene.id/
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Pricing
   publisher: Notabene
   url: https://notabene.id/pricing
@@ -260,7 +266,7 @@ sources:
 - title: About us
   publisher: Notabene
   url: https://notabene.id/about-us
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Security and Trust
   publisher: Notabene
   url: https://notabene.id/security
@@ -304,7 +310,7 @@ sources:
 - title: TRISA
   publisher: Notabene
   url: https://notabene.id/travel-rule-messaging-protocols/trisa
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Crypto Wallet ID (self-hosted wallet identification)
   publisher: Notabene
   url: https://notabene.id/wallet-identification
@@ -385,6 +391,14 @@ sources:
   publisher: Didit
   url: https://docs.didit.me/transaction-monitoring/travel-rule-interoperability
   accessed: '2026-11'
+- title: "Deutsche Bank joins the Notabene network"
+  publisher: "Notabene"
+  url: https://notabene.id/post/deutsche-bank-joins-notabene-network
+  accessed: '2026-12'
+- title: "ISO 20022 support for stablecoin payments"
+  publisher: "Notabene"
+  url: https://notabene.id/post/iso-20022-support-for-stablecoin-payments
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -395,6 +409,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: prices, SLA, TRP and TRUST pages unchanged. The TRISA page no longer calls the protocol discontinued. Trust Center lists the ISO 27001 certificate and SOC 2 report behind an access request; the date of the CEO change was not found."
 - 'Record decisions: link.type none (no commercial relationship with Notabene recorded). Notabene competes with TRUST and with 21 Analytics, which contributes Travel Rule guides to BeVerified; that relationship had no influence on this review or the score. Score 4.1 equalled 21 Analytics until 4 Nov 2026; editor lowered it to 4.0 on 4 Nov 2026 (Coverage 4.2 to 4.1) after the TRP version re-check. Categories travel-rule only: the owner removed Notabene from the Crypto KYC ranking on 4 Nov 2026 because it has no customer KYC. Logo: wordmark supplied by the editor on 4 Nov 2026, traced to SVG.'
 - 'Not opened (fetch needed a permission nobody could grant in this run): trust.notabene.id (Trust Center, subprocessors), the certificate of incorporation and IRS good standing PDFs on the Webflow CDN, devx.notabene.id pages beyond search snippets, G2. Re-check 4 Nov 2026: devx API reference opened (three platform references, Postman link; no OpenAPI or sandbox mention on that page) and v2 webhooks page opened (Svix, signed payloads, exponential-backoff retries, EU and US regions, polling). Trust Center re-tried: renders by script, no content readable. G2 re-tried: site refused the request. devx llms.txt not opened.'
 - 'Networks: protocols overview names TRP, TRISA, TRUST, Sygna Bridge, VerifyVASP, OpenVASP, Shyft Veriscope and Netki TransactID with a general aim to integrate live protocols, but does not say which are live. TRP page: every customer has a live TRP 1.0 endpoint. TRUST page: Coinbase does not allow external vendors to interact with TRUST directly; customers apply themselves and connect by webhook; TRUST BBS for incoming. VerifyVASP page: support pending a security review. TRISA page: marked historical, says CipherTrace discontinued it (TRISA itself announced interoperability with Ospree in June 2024, so Notabene''s page looks out of date). Sygna page: invites firms to connect through Notabene''s API, no live status. GTR page did not load. CryptoSwift''s record says it receives transfers from Notabene.'
@@ -440,18 +455,18 @@ networks:
   note: Pending a security review
   evidence: vendor
   source: 12
-# Travel Rule score: generated by scripts/rescore-travel-rule.mjs, do not edit
 category_scores:
+# Travel Rule score: generated by scripts/rescore-travel-rule.mjs, do not edit
   travel-rule:
-    score: 3.4
-    unrounded: 3.42
+    score: 3.3
+    unrounded: 3.32
     grade: Good
     methodology: travel-rule-1.0
-    scored: '2026-12-07'
+    scored: '2026-12-16'
     breakdown:
     - criterion: "Counterparty reach"
       weight: 30
-      score: 2.33
+      score: 2
       note: "Own network 0.25 (own network, no public list); TRUST 0.25 (customer's own membership); no-tool reach 0.5"
     - criterion: "Counterparty identification and due diligence"
       weight: 15

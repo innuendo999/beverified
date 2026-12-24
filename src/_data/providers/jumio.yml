@@ -5,7 +5,7 @@ status: published
 seo:
   title: 'Jumio Review 2026: Pricing, Features & Alternatives | BeVerified'
   description: 'Jumio review: enterprise-scale identity verification with 1B+ transactions processed. See features, pricing, pros & cons, and alternatives.'
-  h1: 'Jumio Review 2026: Pricing, Features & Alternatives'
+  h1: 'Jumio Review'
   price_lead:
     items:
       - { label: 'List price', as: '{v}.' }
@@ -15,7 +15,7 @@ logo:
   background: '#7C4DEA'
   wordmark: /assets/img/wordmarks/jumio.png
 tagline: Enterprise-scale identity verification and AML platform built for high volume
-score: 3.7
+score: 4.3
 methodology: v3.1
 primary_category: identity-verification
 legacy_rank_claim: 'ranked #4 in Identity Verification'
@@ -27,8 +27,8 @@ link:
   url: https://www.jumio.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-11-05'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Jumio is an identity verification platform for high-volume enterprises, with more than 1 billion transactions processed and risk monitoring after onboarding. Rates are quoted by sales; Vendr''s buyer data puts the median annual contract at about $55,850. Integration is heavier for teams without dedicated developers.'
 what_is:
 - Jumio is an identity-verification company founded in 2010 and based in Sunnyvale, California, with offices and representation in North America, Latin America, Europe, Asia Pacific and the Middle East. It says it has processed more than 1 billion transactions across more than 200 countries and territories. It is backed by Centana Growth Partners, Great Hill Partners and Millennium Technology Value Partners, and Mark Lorion became CEO in April 2026. Jumio sells to large enterprises (banks, marketplaces and fintechs) that need document and biometric verification alongside AML screening at global scale.
@@ -158,7 +158,7 @@ faq:
 - q: Is Jumio good for startups?
   a: Jumio is built primarily for enterprise-scale deployments; its sales-quoted, volume-based pricing tends to suit large organizations more than early-stage startups.
 - q: How does Jumio compare to Sumsub?
-  a: Jumio sells to enterprises on quoted contracts, with AML screening, transaction monitoring, video verification and selfie.DONE reusable identity as separate products. Sumsub publishes per-verification prices, offers a self-service trial and adds KYB with UBO checks, which Jumio does not list as a product.
+  a: Jumio sells to enterprises on quoted contracts, with AML screening, video verification and selfie.DONE reusable identity as separate products. Sumsub publishes per-verification prices, offers a self-service trial and adds KYB with UBO checks, which Jumio does not list as a product.
 - q: What is the best alternative to Jumio?
   a: Sumsub suits teams that want published prices and KYB in one platform. Veriff has a smaller self-serve entry point, Persona suits teams that build their own flows, Incode adds live agent video with Level 3 liveness, and Regula fits document forensics with on-premise deployment.
 - q: Who are Jumio's main competitors?
@@ -184,8 +184,9 @@ capabilities:
     source: 6
   transaction_monitoring:
     status: add_on
-    note: separate Transaction Monitoring product
+    note: 'separate Transaction Monitoring product on an undated landing page; not in the current product menu'
     source: 15
+    checked: '2026-12-22'
   nfc:
     status: 'yes'
     note: SDK reads passport and ID chips
@@ -232,10 +233,10 @@ capabilities:
     source: 23
     checked: '2026-11'
   manual_review:
-    status: 'not_disclosed'
-    note: 'human verification experts described only in 2017 to 2019 announcements; nothing current found'
-    hours: null
-    checked: '2026-11'
+    status: 'partial'
+    note: human review described, no hours or turnaround published
+    source: 40
+    checked: '2026-12'
   proof_of_address:
     status: 'yes'
     note: 'Doc Proof: utility bills and bank statements as proof of address'
@@ -296,10 +297,10 @@ capabilities:
     source: 21
     checked: '2026-12-10'
   age_step_up:
-    status: 'not_disclosed'
-    note: not stated on the vendor's age pages
+    status: 'yes'
+    note: estimates age from the selfie, then asks for an ID check when the person looks to be in a younger range
     source: 21
-    checked: '2026-12-10'
+    checked: '2026-12'
   age_liveness:
     status: 'yes'
     note: advanced and premium liveness detection
@@ -396,6 +397,62 @@ capabilities:
     status: 'no'
     note: not found on the vendor's gambling, fraud and docs pages checked on 11 Dec 2026
     checked: '2026-12-11'
+  trust_page:
+    status: 'yes'
+    note: public trust centre
+    source: 41
+    checked: '2026-12'
+  list_coverage:
+    status: 'yes'
+    lists: [ofac, uk, un]
+    note: OFAC, HMT and UN named, with other watchlists
+    source: 14
+    checked: '2026-12'
+  case_management:
+    status: 'yes'
+    note: case management and an audit trail named on the AML screening page
+    source: 14
+    checked: '2026-12'
+  retry_flow:
+    status: 'partial'
+    note: Instant Feedback in the SDK checks each image and asks for a new one; retry is for capture quality
+    source: 42
+    checked: '2026-12-17'
+  fallback_route:
+    status: 'partial'
+    note: Reusable identity flow falls back to an ID scan; no switch from a failed document check to a database, eID or video check described
+    source: 43
+    checked: '2026-12-17'
+  evidence_export:
+    status: 'partial'
+    note: One PDF per transaction from the portal; the page does not say which sections the PDF includes
+    source: 44
+    checked: '2026-12-17'
+  document_list:
+    status: 'partial'
+    note: Public page gives counts and a country list without accepted documents
+    source: 3
+    checked: '2026-12-17'
+  exit_terms:
+    status: 'partial'
+    note: 'Terms v7.2 (April 2024, may not be the latest): customer downloads data before the end and Jumio need not keep it; no customer audit right found'
+    source: 45
+    checked: '2026-12-17'
+  kyc_offer:
+    status: 'yes'
+    note: AML solutions page cites US Bank Secrecy Act, UK and EU duties for financial firms
+    source: 46
+    checked: '2026-12-17'
+  kyc_delivery:
+    status: one_contract
+    note: ID checks and screening in one dashboard. Screening data supplier is ComplyAdvantage; its account is set up by the Jumio account manager (https://documentation.jumio.ai/docs/Integrate/netVerifyv2/idVerification/complyAdvantageScreening)
+    source: 14
+    checked: '2026-12-17'
+  pep_tiers:
+    status: 'yes'
+    note: PEP classes 1 to 4 returned as match categories; relatives and close associates not stated as a feature
+    source: 47
+    checked: '2026-12-17'
 integration:
   checked: '2026-11'
   docs_public:
@@ -422,8 +479,9 @@ integration:
     note: hosted Jumio Web Client
     source: 17
   support_hours:
-    status: not_disclosed
-    note: no support hours published
+    status: 'yes'
+    note: support centres open 24 hours a day, all year; Standard plan tickets answered within eight hours
+    source: 39
   pam_connectors:
     status: 'no'
     note: no PAM platform with a published connector found
@@ -472,14 +530,24 @@ certifications:
   source: 5
 - name: NIST FATE age estimation (NISTIR 8525)
   program: other
-  what: 'Age estimation results listed under the developer name Jumio in the FATE AEV report, checked 10 Dec 2026'
+  what: Age estimation results listed under the developer name Jumio in the FATE AEV report, checked 10 Dec 2026
   status: confirmed
   source: 32
+- name: KJM approval (Germany)
+  program: other
+  what: Age verification, on the German regulator's public list (Jumio Identity Verification, listed December 2020)
+  status: confirmed
+  source: 37
+- name: Kantara IAL2 (NIST SP 800-63-3)
+  program: other
+  what: Jumio Identity Verification, identity proofing component at IAL2, good standing, approved to Mar 2028
+  status: confirmed
+  source: 38
 user_ratings:
 - platform: G2
   rating: 4.1
-  count: 46
-  checked: '2026-11'
+  count: 48
+  checked: '2026-12'
   url: https://www.g2.com/products/jumio/reviews
 - platform: Gartner Peer Insights
   rating: 3.5
@@ -490,8 +558,8 @@ use_case_verdicts: []
 score_breakdown:
 - criterion: "Fraud defense"
   weight: 25
-  score: 4.5
-  note: "PAD Level 2 lab result, NFC"
+  score: 5
+  note: "PAD Level 2 lab result, NIST listing, NFC"
   evidence: independent
 - criterion: "Pricing and total cost"
   weight: 20
@@ -505,18 +573,18 @@ score_breakdown:
   evidence: vendor
 - criterion: "Platform breadth"
   weight: 15
-  score: 4
-  note: "6 of 8 modules: identity verification, sanctions screening, monitoring, video ident, reusable ID, age checks"
+  score: 5
+  note: "7 of 8 modules: identity verification, sanctions screening, monitoring, case management, video ident, reusable ID, age checks"
   evidence: vendor
 - criterion: "Integration and time to launch"
   weight: 15
-  score: 4
-  note: "public API docs, no-code or hosted flow, web, iOS and Android SDKs"
+  score: 5
+  note: "public API docs, no-code or hosted flow, published support hours, web, iOS and Android SDKs"
   evidence: vendor
 - criterion: "Trust and track record"
   weight: 10
-  score: 3.5
-  note: "ISO 27001 or SOC 2 vendor-stated, data residency or on-premises, operating since 2010"
+  score: 5
+  note: "ISO 27001 or SOC 2 vendor-stated, trust framework confirmed, data residency or on-premises, operating since 2010"
   evidence: vendor
 hands_on: null
 sources:
@@ -664,6 +732,50 @@ sources:
   publisher: Jumio
   url: https://www.jumio.com/products/risk-signals/
   accessed: '2026-12'
+- title: "Systems rated positively for closed user groups and age verification"
+  publisher: "KJM (Kommission für Jugendmedienschutz)"
+  url: https://www.kjm-online.de/themen/technischer-jugendmedienschutz/
+  accessed: '2026-12'
+- title: "International Trust Status List"
+  publisher: "Kantara Initiative"
+  url: https://kantarainitiative.org/trust-status-list/
+  accessed: '2026-12'
+- title: Support
+  publisher: Jumio
+  url: https://www.jumio.com/contact/support/
+  accessed: '2026-12'
+- title: Features
+  publisher: Jumio
+  url: https://www.jumio.com/features/
+  accessed: '2026-12'
+- title: Trust center
+  publisher: Jumio
+  url: https://trust.jumio.com/
+  accessed: '2026-12'
+- title: Integration guide
+  publisher: Jumio
+  url: https://documentation.jumio.ai/docs/developer-resources/SDKs/mobile-sdk/mobile-sdk-android-master/docs/integration_guide
+  accessed: '2026-12'
+- title: StepsInvolved
+  publisher: Jumio
+  url: https://documentation.jumio.ai/docs/portals/workflowDesigner/StepsInvolved
+  accessed: '2026-12'
+- title: Viewing transaction details
+  publisher: Jumio
+  url: https://documentation.jumio.ai/docs/portals/explorer/viewing-transaction-details
+  accessed: '2026-12'
+- title: Jumio terms and conditions v7.2.v04222024
+  publisher: Jumio
+  url: https://www.jumio.com/app/uploads/2024/05/jumio-terms-and-conditions-v7.2.v04222024.pdf
+  accessed: '2026-12'
+- title: Aml solutions
+  publisher: Jumio
+  url: https://www.jumio.com/products/aml-solutions/
+  accessed: '2026-12'
+- title: AMLScreening
+  publisher: Jumio
+  url: https://documentation.jumio.ai/docs/references/capabilities/AMLScreening
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -674,10 +786,12 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- Founding year 2010 rests on third-party sources only (Wikipedia; CB Insights also shows 2010). Jumio's homepage and About page do not state it, and no company registry entry was opened.
-- ISO/IEC 27001:2022, SOC 2 Type 2 and PCI DSS are vendor-stated on the Privacy Center page; trust.jumio.com still does not load, and no certificate, audit report or register entry was opened. A 2022 Jumio release names Moss Adams as the SOC 2 auditor.
-- Gartner Peer Insights rating is based on only 2 ratings. Capterra still shows 0 reviews for Jumio, so it is not listed.
-- '2026-12-01: added capabilities liveness_mode (passive, source 30) and liveness_offer (platform, source 31) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
+- "Re-check 2026-12-16: the trust centre only shows Compliant marks for ISO 27001, SOC 2 and PCI DSS. Gartner Peer Insights was not re-read."
+- "Kantara trust status list read in the browser on 16 Dec 2026."
+- "KJM list read in full in the browser on 16 Dec 2026 (17 pages)."
+- "Founding year 2010 rests on third-party sources only (Wikipedia; CB Insights also shows 2010). Jumio's homepage and About page do not state it, and no company registry entry was opened."
+- "Gartner Peer Insights rating is based on only 2 ratings. Capterra still shows 0 reviews for Jumio, so it is not listed."
+- "2026-12-01: added capabilities liveness_mode (passive, source 30) and liveness_offer (platform, source 31) from the vendor's own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged."
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
@@ -701,50 +815,12 @@ liveness:
     checked: '2026-12'
     step: 2.5
 category_scores:
-# IDV score: generated by scripts/rescore-idv.mjs, do not edit
-  identity-verification:
-    score: 3.7
-    grade: Very Good
-    methodology: idv-1.0
-    scored: '2026-11-17'
-    breakdown:
-    - criterion: "Fraud defense"
-      weight: 30
-      score: 4
-      note: "PAD Level 2 lab result"
-      evidence: independent
-    - criterion: "Coverage"
-      weight: 20
-      score: 5
-      note: "200 countries and territories, NFC, document fraud checks, a route without a document"
-      evidence: vendor
-    - criterion: "Pricing and total cost"
-      weight: 15
-      score: 2
-      note: "no published price, quoted by sales"
-      evidence: vendor
-    - criterion: "Integration and user flow"
-      weight: 15
-      score: 4
-      note: "public API docs, web, iOS and Android SDKs, no-code or hosted flow"
-      evidence: vendor
-    - criterion: "Compliance fit"
-      weight: 15
-      score: 2.5
-      note: "ISO 27001 or SOC 2 vendor-stated, data residency or on-premises"
-      evidence: vendor
-    - criterion: "Platform breadth"
-      weight: 5
-      score: 5
-      note: "sanctions and PEP screening, proof of address, facial age estimation, re-verification"
-      evidence: vendor
-# end IDV score
 # eKYC score: generated by scripts/rescore-ekyc.mjs, do not edit
   e-kyc:
     score: 3.6
     grade: Very Good
     methodology: ekyc-1.0
-    scored: '2026-11-30'
+    scored: '2026-12-17'
     breakdown:
     - criterion: "Accepted routes"
       weight: 25
@@ -763,8 +839,8 @@ category_scores:
       evidence: vendor
     - criterion: "Fraud defense"
       weight: 15
-      score: 4.5
-      note: "PAD Level 2 lab result, document fraud checks"
+      score: 5
+      note: "PAD Level 2 lab result, NIST listing, document fraud checks"
       evidence: independent
     - criterion: "Integration and operations"
       weight: 10
@@ -777,59 +853,51 @@ category_scores:
       note: "no published price, quoted by sales"
       evidence: vendor
 # end eKYC score
-# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
-  liveness-detection:
-    score: 3.0
-    grade: Good
-    methodology: liveness-1.1
-    scored: '2026-12-01'
-    unrounded: 2.975
-    evidence_share: {independent: 38, vendor: 34, base: 28}
-    rank_range: [13, 14]
+# IDV score: generated by scripts/rescore-idv.mjs, do not edit
+  identity-verification:
+    score: 4.1
+    grade: Great
+    methodology: idv-1.0
+    scored: '2026-12-17'
     breakdown:
-    - criterion: "Presentation attack defence"
-      weight: 25
+    - criterion: "Fraud defense"
+      weight: 30
       score: 4.5
-      note: "iBeta Level 2 (Sep 2025)"
-      parts: {independent: 4.5, vendor: 0, base: 0}
-    - criterion: "Injection and deepfake defence"
-      weight: 25
-      score: 2.5
-      note: "Injection controls in the Liveness Premium tier"
-      parts: {independent: 0, vendor: 2.5, base: 0}
-    - criterion: "Genuine users"
+      note: "PAD Level 2 lab result, NIST listing"
+      evidence: independent
+    - criterion: "Coverage"
       weight: 20
-      score: 2.5
-      note: "Web capture"
-      parts: {independent: 0, vendor: 0.5, base: 2}
-    - criterion: "Independent assurance"
-      weight: 10
-      score: 1.5
-      note: "No trust framework certification"
-      parts: {independent: 0, vendor: 0, base: 1.5}
-    - criterion: "Biometric data and security"
-      weight: 10
-      score: 3
-      note: "Region choice or on-premises, ISO/IEC 27001 or SOC 2 vendor-stated"
-      parts: {independent: 0, vendor: 1.5, base: 1.5}
-    - criterion: "Integration and reuse"
-      weight: 5
-      score: 3.5
-      note: "Public API docs, web, iOS and Android SDKs, re-verification"
-      parts: {independent: 0, vendor: 2.5, base: 1}
-    - criterion: "Pricing transparency"
-      weight: 5
+      score: 5
+      note: "200 countries and territories, NFC, document fraud checks, a route without a document"
+      evidence: vendor
+    - criterion: "Pricing and total cost"
+      weight: 15
       score: 2
-      note: "Price on request"
-      parts: {independent: 0, vendor: 0, base: 2}
-# end Liveness score
+      note: "no published price, quoted by sales"
+      evidence: vendor
+    - criterion: "Integration and user flow"
+      weight: 15
+      score: 4
+      note: "public API docs, web, iOS and Android SDKs, no-code or hosted flow, human review offered, hours not published"
+      evidence: vendor
+    - criterion: "Compliance fit"
+      weight: 15
+      score: 4
+      note: "ISO 27001 or SOC 2 vendor-stated, confirmed on a register: Kantara IAL2, data residency or on-premises"
+      evidence: independent
+    - criterion: "Platform breadth"
+      weight: 5
+      score: 5
+      note: "sanctions and PEP screening, proof of address, facial age estimation, re-verification"
+      evidence: vendor
+# end IDV score
 # iGaming KYC score: generated by scripts/rescore-igaming.mjs, do not edit
   igaming-kyc:
     score: 3.1
     unrounded: 3.050
     grade: Good
     methodology: igaming-kyc-1.0
-    scored: '2026-12-11'
+    scored: '2026-12-17'
     breakdown:
     - criterion: "Player verification routes"
       weight: 25
@@ -867,3 +935,137 @@ category_scores:
       note: "data residency choice (+0.5)"
       evidence: vendor
 # end iGaming KYC score
+# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
+  liveness-detection:
+    score: 3.2
+    grade: Good
+    methodology: liveness-1.1
+    scored: '2026-12-17'
+    unrounded: 3.175
+    evidence_share: {independent: 42, vendor: 31, base: 27}
+    rank_range: [13, 16]
+    breakdown:
+    - criterion: "Presentation attack defence"
+      weight: 25
+      score: 4.5
+      note: "iBeta Level 2 (Sep 2025)"
+      parts: {independent: 4.5, vendor: 0, base: 0}
+    - criterion: "Injection and deepfake defence"
+      weight: 25
+      score: 2.5
+      note: "Injection controls in the Liveness Premium tier"
+      parts: {independent: 0, vendor: 2.5, base: 0}
+    - criterion: "Genuine users"
+      weight: 20
+      score: 2.5
+      note: "Web capture"
+      parts: {independent: 0, vendor: 0.5, base: 2}
+    - criterion: "Independent assurance"
+      weight: 10
+      score: 3.5
+      note: "Confirmed on a register: Kantara IAL2"
+      parts: {independent: 2, vendor: 0, base: 1.5}
+    - criterion: "Biometric data and security"
+      weight: 10
+      score: 3
+      note: "Region choice or on-premises, ISO/IEC 27001 or SOC 2 vendor-stated"
+      parts: {independent: 0, vendor: 1.5, base: 1.5}
+    - criterion: "Integration and reuse"
+      weight: 5
+      score: 3.5
+      note: "Public API docs, web, iOS and Android SDKs, re-verification"
+      parts: {independent: 0, vendor: 2.5, base: 1}
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 2
+      note: "Price on request"
+      parts: {independent: 0, vendor: 0, base: 2}
+# end Liveness score
+# Age verification score: generated by scripts/rescore-age.mjs, do not edit
+  age-verification:
+    score: 2.8
+    unrounded: 2.775
+    grade: Fair
+    methodology: age-verification-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Accepted methods and fallback"
+      weight: 20
+      score: 4.5
+      note: "3 methods (facial estimation +0.75, photo ID +0.75, database or transactional data +0.75; capped at 3); automatic step-up (+1)"
+      evidence: vendor
+    - criterion: "Robustness against circumvention"
+      weight: 25
+      score: 2.5
+      note: "liveness in age estimation (+1), document forensics (+0.5)"
+      evidence: vendor
+    - criterion: "Independent assurance"
+      weight: 25
+      score: 3
+      note: "NIST FATE AEV results under its name (+1.5), KJM approval confirmed (+0.5)"
+      evidence: mixed
+    - criterion: "Privacy and data minimisation"
+      weight: 15
+      score: 1
+      note: "none found"
+      evidence: mixed
+    - criterion: "Pricing at volume"
+      weight: 5
+      score: 2
+      note: "no published age price; KYC pricing 2 capped at 3 (no published price, quoted by sales)"
+      evidence: vendor
+    - criterion: "Integration, appeals and audit evidence"
+      weight: 10
+      score: 2.5
+      note: "no-code or hosted page (+1), web, iOS and Android SDKs (+0.5)"
+      evidence: vendor
+# end Age verification score
+# KYC score: generated by scripts/rescore-kyc.mjs, do not edit
+  kyc:
+    score: 3.2
+    unrounded: 3.225
+    grade: Good
+    methodology: kyc-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Risk decision"
+      weight: 25
+      score: 4
+      note: "sanctions lists named (+0.5), PEP levels or relatives (+0.5), adverse media (+0.5), proof of address (+0.5), risk rules that route (+1)"
+      evidence: vendor
+    - criterion: "Good customers get through"
+      weight: 10
+      score: 1
+      note: "none found"
+      evidence: vendor
+    - criterion: "Fraud and repeat accounts"
+      weight: 20
+      score: 4.5
+      note: "IDV fraud defense 4.5 (PAD Level 2 lab result, NIST listing); repeat accounts 4 (1:N face search (+2), device or IP linking (+1))"
+      evidence: mixed
+    - criterion: "File and audit"
+      weight: 15
+      score: 2
+      note: "re-check of the person (+0.5), case management (+0.5)"
+      evidence: vendor
+    - criterion: "Market coverage"
+      weight: 10
+      score: 3.5
+      note: "UK data source (+1), US data source (+1), NFC chip reading (+0.5)"
+      evidence: vendor
+    - criterion: "Cost of a full KYC"
+      weight: 5
+      score: 2
+      note: "no published price"
+      evidence: vendor
+    - criterion: "Launch and pilot"
+      weight: 5
+      score: 3.5
+      note: "public API docs (+1), hosted or no-code flow (+1), web, iOS and Android SDKs (+0.5)"
+      evidence: vendor
+    - criterion: "Vendor assurance"
+      weight: 10
+      score: 3
+      note: "public identity scheme: Kantara IAL2 (+1.5), ISO 27001 or SOC 2 stated (+0.5)"
+      evidence: independent
+# end KYC score

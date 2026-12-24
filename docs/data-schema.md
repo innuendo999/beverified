@@ -10,6 +10,7 @@ Fields prefixed `legacy_` hold what the old pages showed. They are kept for refe
 |---|---|---|
 | slug, name, alternate_names | identity; alternate_names e.g. "Entrust Identity Verification" | name filled, alternate_names empty |
 | rebranded_to | the new brand after a real rebrand or acquisition (e.g. "Entrust Identity Verification" for Onfido); shown as "now ..." under the logo. Legal names and product names stay in alternate_names (JSON-LD only) | empty |
+| part_of | `{ slug, since }`: the product is no longer sold under its own name (company merged, brand retired). The page uses `src/_includes/v3/review-retired.njk`: no score, prices, capabilities, pros and cons or sponsor; the record is left out of the KYC Pricing Index. Set `score: null`. First case: Vespia (2026-12-16) | empty |
 | fit.yes[], fit.no[{text, alt}] | review V4 "Who {name} is for": lines start with a verb ("are", "send", "need"), describe the buyer's situation, use only facts already in the record; a "Look elsewhere" line only when 100% certain, `alt` = slug of an alternative with a review (owner, 2026-11-10) | empty (block hidden) |
 | networks[{name, status, note, evidence, source}] | review V4 networks card (Travel Rule). status: built_in, own, live, bridge, via_membership, pending, planned, inbound, claimed (the vendor says it connects, no confirmation from the network), fallback, outdated (offered only in a version current implementations do not accept), not_found | empty |
 | screenshots[{file, width, height, caption, alt, long}], screenshots_meta{origin, provided, product_version, sample_data, environment, note, permission} | product screenshots under `/assets/img/screens/<slug>/` (webp). origin vendor = "Screenshots provided by {name}", beverified = "Captured by BeVerified"; vendor screenshots never turn on "Manually tested". `permission` is internal | empty (block hidden) |
@@ -23,14 +24,15 @@ Fields prefixed `legacy_` hold what the old pages showed. They are kept for refe
 | link.button | `primary` (dark Visit site) or `quiet` ("Official website ↗"), decided per provider by the owner; default primary for paid/affiliate, quiet for none | empty |
 | sources[].type | optional override for the Sources grouping: register, counterparty, certificate, competitor, law, press, listing, vendor; otherwise inferred in `src/_lib/review-v4.js` | empty |
 | status | published / draft | published |
-| seo.title, seo.description, seo.h1 | current meta | filled |
+| seo.title, seo.description, seo.h1 | current meta; `seo.h1` = "{name} Review", no year and no keyword tail (owner, 2026-12-21), the title keeps both | filled |
 | logo.src, logo.background | logo file and tile colour | filled |
 | tagline | one-line positioning | filled |
 | score | editorial score from the provider's own page (single source of truth). The grade word is not stored: `src/_lib/grade.js` derives it (4.5+ Excellent, 4.0 Great, 3.5 Very Good, 3.0 Good, below Fair; `grade` filter in templates) | filled |
 | primary_category, categories | category slugs | filled |
 | link.url, link.type | outbound link; type = affiliate / paid / none (owner decides). affiliate or paid → rel="sponsored noopener" plus a visible "Sponsored link" label; optional link.rel overrides the rel value (used for KYCAID by agreement); optional link.label: false hides the "Sponsored link" label (KYCAID, editor decision); none or empty → rel="nofollow noopener" (filter `outRel`) | url filled, type empty |
 | reviewer.name, reviewer.credential, last_verified | byline | filled |
-| verdict | short answer | filled from "Quick verdict" |
+| verdict | short answer, three parts in this order: who it is for, price, main limit (`scripts/checks/verdicts.mjs`). The review hero shows parts 1 and 3; the price sentence opens the Pricing section (`src/_lib/review-hero.js`) | filled from "Quick verdict" |
+| verdict_full | optional `true`: the whole verdict stays in the hero, for a price sentence that also carries a caveat a buyer must see first | Block Infrastructure |
 | what_is[] | paragraphs | filled |
 | features[] | buyer-language features | filled |
 | pricing.summary, pricing.plans[] | current pricing copy | filled |
@@ -271,3 +273,9 @@ Same shape as other capabilities (`status`, `note`, `source`, `checked`). `statu
 | `kyb_ownership_monitoring` | Alerts when directors or owners change |
 | `kyb_webhooks` | Webhooks for KYB results or monitoring events |
 | `kyb_applicant_flow` | Hosted or no-code onboarding form for business applicants |
+
+## Transaction Monitoring (added 2026-12-22)
+
+- `src/_data/tmEvidence.json`: one entry per candidate. `eligible`, `reason` when out, `fields.<key>` = `{status, note, url, basis, checked}`. `basis`: `docs` (documentation open to anyone, full points), `product_page` (marketing page, three quarters), `search` (looked for and not found), `record` (taken from the provider record). `open` = not looked up yet.
+- `category_scores.transaction-monitoring{score, unrounded, methodology, scored, docs_share, facts{}, breakdown[]}`, written by `node scripts/rescore-tm.mjs --write`. The page reads `docs_share` and `facts` (`rule_testing`, `filing`, `history_import`, `four_eyes`, `case_export`, `segment_rules`, `price`).
+- Category file `price_label: Transaction monitoring`: the page shows only the `pricing.items[]` price with that label, never the record's general "From".

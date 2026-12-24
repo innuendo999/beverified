@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
 import { pathToFileURL } from "node:url";
+import { RUBRIC as FRAUD_RUBRIC, score as fraudScore } from "./rescore-fraud.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const dir = path.join(root, "src/_data/providers");
@@ -26,7 +27,8 @@ export const RUBRICS = {
     ["breadth", "Platform breadth", 15], ["integration", "Integration and time to launch", 15], ["trust", "Trust and track record", 10],
   ],
 };
-const familyOf = (d) => (/^aml/.test(d.primary_category) ? "aml" : d.primary_category === "travel-rule" ? null : "identity");
+// Fraud specialists (primary_category fraud-prevention) take the Fraud 1.0 rubric as their overall score (owner, 2026-12-17).
+const familyOf = (d) => (/^aml/.test(d.primary_category) ? "aml" : d.primary_category === "fraud-prevention" ? "fraud" : d.primary_category === "travel-rule" ? null : "identity");
 
 // Reader-facing labels for breakdown notes (shown on review pages).
 const LABEL = { idv: "identity verification", kyb: "KYB", screening: "sanctions screening", monitoring: "monitoring", case_management: "case management",
@@ -176,13 +178,20 @@ export { fraudDefense, coverage, breadth, integration, pricing };
 const FN = { fraud_defense: fraudDefense, pricing, coverage, breadth, integration, trust, screening, workflow };
 
 // Kept on their v3.0 score until per-category methodologies exist (owner, 2026-11-05).
-export const HOLD = { quantexa: "entity resolution layer", verified: "Nordic eID and AML", verifymy: "age assurance", paravision: "face biometrics engine" };
+// Verified and VerifyMy left the list on 2026-12-17 (owner): AML 1.0 and Age Verification 1.0 exist and their data is complete.
+export const HOLD = { quantexa: "entity resolution layer", paravision: "face biometrics engine" };
 // Grade bands for v3.1 (owner asked to reset them, 2026-11-05).
 import { grade } from "../src/_lib/grade.js";
 export { grade };
 export function score(d) {
   const fam = familyOf(d);
   if (!fam || HOLD[d.slug]) return null;
+  if (fam === "fraud") {
+    const r = fraudScore(d);
+    const confirmed = certs(d).some((c) => c.status === "confirmed" && /27001|SOC 2|PCI DSS/i.test(c.name));
+    const rows = r.parts.map((p) => ({ key: p.key, criterion: p.name, weight: p.weight, score: p.score, note: p.key === "pricing" ? pricing(d)[1] : p.why.map((w) => w.replace(/ \([\d.]+\)$/, "").replace("ownership: changed_disclosed", "new owner")).join(", ") || "no feature described in full", evidence: p.key === "trust" && confirmed ? "independent" : "vendor" }));
+    return { family: fam, rows, total: r.total, coverage: 100, totalAlt: r.total };
+  }
   const rows = RUBRICS[fam].map(([key, name, weight]) => {
     const [s, note, evidence] = FN[key](d, fam);
     return { key, criterion: name, weight, score: s == null ? null : half(s), note, evidence: s == null ? null : evidence };

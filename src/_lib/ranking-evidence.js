@@ -2,6 +2,8 @@
 // Read from the provider record only. Green ("ok") is used only for a confirmed independent check
 // (owner rule, 2026-11-16); vendor claims and gaps are plain.
 
+import { trLinks, trNetworkLine, walletProofs } from "./ranking-tr.js";
+
 const has = (c) => c && ["yes", "add_on", "partial"].includes(c.status);
 const certs = (q) => q?.certifications || [];
 const FRAMEWORKS = [["UK DIATF", /DIATF|DVSTF|Digital Verification Serv|UK DVS/i], ["ISO/IEC TS 29003", /29003/], ["ETSI TS 119 461", /119 ?461/], ["Kantara IAL2", /800-63|IAL ?2/i]];
@@ -11,6 +13,12 @@ export function padLevel(q) {
   const lv = certs(q).filter((c) => /30107/.test(c.name) && c.status === "confirmed")
     .map((c) => +(((c.name + " " + (c.what || "")).match(/Level\s*(\d)/i) || [])[1] || 1));
   return lv.length ? Math.max(...lv) : 0;
+}
+
+// The same, iBeta letters only (IDnow's confirmed PAD letter is from LSTI and has no iBeta level).
+export function ibetaLevel(q) {
+  return Math.max(0, ...certs(q).filter((c) => /iBeta/.test(c.name) && /30107/.test(c.name) && c.status === "confirmed")
+    .map((c) => Math.max(1, ...[...(c.name + " " + (c.what || "")).matchAll(/Level\s*(\d)/gi)].map((m) => +m[1]))));
 }
 
 // Trust frameworks confirmed on a public register, by name.
@@ -238,10 +246,10 @@ export function livenessTools(c, q) {
 }
 
 // Age verification ranking (proposal 2026-12-10, docs/scoring-age-verification.md). Methods from the age_* keys, green only
-// for an age assurance certificate or KJM assessment we opened. Fit flags for the fit filter; no shortlist yet.
+// for an age assurance certificate or KJM assessment we opened. The fit filter went with the full list (16 Dec 2026).
 const AGE_METHODS = [["age_facial_estimation", "Face estimation"], ["age_document", "Photo ID"], ["age_open_banking", "Open banking"],
-  ["age_mobile_operator", "Mobile operator"], ["age_credit_card", "Credit card"], ["age_digital_id", "Digital ID"], ["age_email_estimation", "Email estimation"]];
-const AGE_NO_FACE = ["age_open_banking", "age_mobile_operator", "age_credit_card", "age_email_estimation"];
+  ["age_mobile_operator", "Mobile operator"], ["age_credit_card", "Credit card"], ["age_digital_id", "Digital ID"], ["age_email_estimation", "Email estimation"], ["age_database", "Database check"]];
+const AGE_NO_FACE = ["age_open_banking", "age_mobile_operator", "age_credit_card", "age_email_estimation", "age_database"];
 const AGE_CERT = /27566|ACCS|PAS ?1296/;
 const ageMethods = (q) => AGE_METHODS.filter(([k]) => q?.capabilities?.[k]?.status === "yes").map(([, l]) => l);
 const ageCert = (q) => {
@@ -251,7 +259,7 @@ const ageCert = (q) => {
 export function ageTop3(q) {
   const m = ageMethods(q), cert = ageCert(q);
   return { cols: [
-    { label: "Age checks offered", icon: "id-card", ok: "", text: m.length ? `${m.length} of 7: ${m.join(", ")}` : "None stated" },
+    { label: "Age checks offered", icon: "id-card", ok: "", text: m.length ? `${m.length} of 8: ${m.join(", ")}` : "None stated" },
     { label: "Age assurance certificate", icon: "certificate", ok: cert === "confirmed" ? "Confirmed" : "", text: cert === "vendor" ? "Vendor-stated only" : cert ? "" : "None found" },
   ] };
 }
@@ -263,11 +271,6 @@ export function ageChips(q) {
   if (certs(q).some((c) => /KJM/.test(c.name))) out.push({ label: kjmOk ? "KJM approval (Germany)" : "KJM approval (vendor-stated)", ok: kjmOk, icon: "shield-check" });
   for (const l of ageMethods(q)) out.push({ label: l, ok: false });
   return out.slice(0, 5);
-}
-export function ageTools(q) {
-  const c = q?.capabilities || {}, yes = (k) => c[k]?.status === "yes";
-  // Device and over/under filters wait for age_on_device and age_signal_only (Age Verification 1.0 data pass).
-  return { fit: { noface: AGE_NO_FACE.some((k) => yes(k)), reuse: yes("age_reusable") } };
 }
 
 // iGaming KYC ranking (docs/scoring-igaming-kyc.md). Database routes count only markets with a named source that holds
@@ -298,9 +301,156 @@ export function igamingChips(q) {
   return out.slice(0, 5);
 }
 
+// KYB ranking (KYB 1.0, docs/scoring-kyb.md). Registries count only where the vendor names them (kyb_markets[]).
+const kybEu = (q) => Math.max(0, ...(q?.capabilities?.kyb_markets?.markets || []).map((m) => +((/^EU-(\d+)$/.exec(m.market) || [])[1] || 0)));
+const kybMarket = (q, m) => (q?.capabilities?.kyb_markets?.markets || []).some((x) => x.market === m && x.via === "direct"); // a partner's registry (Socure) gets no mark
+const kybMarkets = (q) => [kybMarket(q, "US") && "US", kybMarket(q, "GB") && "UK", kybEu(q) && (kybEu(q) === 27 ? "all 27 EU countries" : `${kybEu(q)} EU countries`)].filter(Boolean);
+// Registries named, owner change alerts and the published KYB price, for the rows of the full list.
+export function kybFacts(q) {
+  const c = q?.capabilities || {}, p = c.kyb_pricing, o = c.kyb_ownership_monitoring?.status;
+  const amount = p?.status === "yes" && (String(p.note).match(/[$€£][\d.,]*\d/) || [])[0];
+  return {
+    us: kybMarket(q, "US"), uk: kybMarket(q, "GB"), eu: kybEu(q),
+    registries: kybMarkets(q).join(", ") || "None named in the US, UK or EU",
+    alerts: o === "yes" ? "Yes" : o === "partial" ? "Partly" : "None found",
+    price: amount ? `From ${amount} a check` : p?.status === "partial" ? "Partly published" : "Not published",
+  };
+}
+
+// ---- Full list (layout: full). What each category shows beside the score: up to three narrow columns (a mark or a
+// count) and the facts of the top 3 board. Every value comes from the record; a mark means the vendor describes it on its
+// own pages, or for a certificate that we confirmed it. The sentence above the list explains the columns.
+const mark = (label, on, yes = "Yes", no = "Not found") => ({ label, kind: "mark", on: !!on, aria: on ? yes : no });
+const count = (label, n, of) => ({ label, kind: "count", on: n > 0, value: n, aria: n ? `${n} of ${of}` : "None found" });
+const fact = (col) => ({ label: col.label, value: [col.ok, col.text].filter(Boolean).join(", ") });
+const named = (f) => (f?.value && f.value !== "not stated" && f.url ? f.value : null);
+const FULL = {
+  kyb: {
+    lede: "A dot means the vendor names the registry it checks in that market; for the EU we show how many of the 27 countries.",
+    facts: (q) => {
+      const k = kybFacts(q), reg = (label, on) => mark(label, on, "Registry named", "None named");
+      return { ...k, cols: [reg("US", k.us), reg("UK", k.uk), { label: "EU", kind: "count", on: !!k.eu, value: k.eu, aria: k.eu ? `${k.eu} of 27 countries` : "None named" }],
+        top: [{ label: "Registries named", value: k.registries, shared: true }, { label: "Owner alerts", value: k.alerts }, { label: "KYB price", value: k.price, shared: true }] };
+    },
+  },
+  fraud: {
+    lede: "Types shows how many of six kinds of fraud the vendor covers: scams, account takeover, card and payment, check, onboarding and mules. A dot means it describes scam detection, or fraud checks on instant payments.",
+    facts: (q) => ({ cols: [count("Types", list(q, FRAUD_TYPES).length, 6), mark("Scams", on(q?.capabilities?.fraud_scam), "Described", "Not described"), mark("Instant", on(q?.capabilities?.instant_payments), "Described", "Not described")],
+      top: [{ label: "Fraud types", value: `${list(q, FRAUD_TYPES).length} of 6` }] }),
+  },
+  age: {
+    lede: "Checks shows how many of eight age check methods the vendor offers. The other columns show an age assurance certificate we confirmed, and a check that needs no face scan or ID photo.",
+    facts: (q) => ({ cols: [count("Checks", ageMethods(q).length, 8), mark("Certificate", ageCert(q) === "confirmed", "Confirmed", "None confirmed"), mark("No face", AGE_NO_FACE.some((k) => q?.capabilities?.[k]?.status === "yes"), "Offered", "Not found")],
+      top: [{ label: "Age checks", value: `${ageMethods(q).length} of 8` }, { label: "Certificate", value: { confirmed: "Confirmed", vendor: "Vendor-stated only" }[ageCert(q)] || "None found" }] }),
+  },
+  igaming: {
+    lede: "Markets shows how many of six gambling markets have a database check with a named source: Great Britain, the US, Germany, the Netherlands, Ontario and Brazil. A dot means the vendor searches each new face against earlier players, or links accounts by device.",
+    facts: (q) => ({ cols: [count("Markets", igMarkets(q).length, 6), mark("Face", q?.capabilities?.face_search?.status === "yes", "Face search offered"), mark("Device", q?.capabilities?.device_intelligence?.status === "yes", "Device linking offered")],
+      top: [{ label: "Data checks", value: `${igMarkets(q).length} of 6 markets` }, { label: "Bonus abuse", value: `${igAbuse(q).length} of ${IG_ABUSE.length} controls` }] }),
+  },
+  // KYC 1.0: a liveness letter we opened, review by the vendor's own people, and KYB registries.
+  kyc: {
+    lede: "Every provider here sells ID checks and sanctions screening. A dot means we opened a lab letter for its liveness check, its own staff review unclear cases, or it checks companies in official registries. A dash means we have not found it.",
+    facts: (q) => {
+      const c = q?.capabilities || {}, pad = livenessPad(q) || (padLevel(q) ? `iBeta PAD Level ${padLevel(q)}` : "");
+      return { cols: [mark("Lab test", pad, "Letter opened", "No letter found"), mark("Staff review", on(c.manual_review), "Staff review offered", "Not found"), mark("KYB", on(c.kyb_registry), "Registry checks offered", c.kyb_registry?.status === "partial" ? "Partly described" : "Not found")],
+        top: [{ label: "Lab test", value: pad || "No letter found" }] };
+    },
+  },
+  // Identity Verification (IDV 1.0): iBeta level from a letter we confirmed, a public identity scheme entry, chip reading.
+  idv: {
+    lede: "iBeta shows the highest liveness test level we confirmed in a lab letter, from 1 to 3. A dot means an identity scheme entry or certificate we confirmed, such as the UK DVS register, or chip reading from passports and ID cards. A dash means we have not found it.",
+    facts: (q) => {
+      const lv = ibetaLevel(q), fw = frameworks(q);
+      return { cols: [{ label: "iBeta", kind: "count", on: lv > 0, value: lv, aria: lv ? `Level ${lv}` : "None confirmed" }, mark("Scheme", fw.length, fw.join(", "), "None confirmed"), mark("NFC", on(q?.capabilities?.nfc), "Offered", "Not found")],
+        top: [{ label: "Lab test", value: livenessPad(q) || "No letter found" }, { label: "ID scheme", value: fw.join(", ") || "None confirmed" }] };
+    },
+  },
+  // Budget KYC: costs written by scripts/rescore-budget.mjs, never typed.
+  budget: {
+    lede: "Cost of one full check (ID document, liveness and face match) at 100 and 1,000 checks a month, with monthly minimums counted. AML is what one sanctions and PEP screen adds at 1,000 a month. Prices in euros are converted to US dollars.",
+    facts: (q) => {
+      const b = q?.category_scores?.["cheap-kyc"] || {}, usd = (x) => `$${Number(x).toFixed(2)}`;
+      const aml = b.cost_aml == null ? "Not published" : Number(b.cost_aml) === 0 ? "Included" : `${usd(b.cost_aml)} a check`;
+      const cell = (label, v, aria) => ({ label, kind: "count", on: v != null, value: v, aria });
+      return { cols: [cell("At 100", usd(b.cost_s), "a check at 100 a month"), cell("At 1,000", usd(b.cost_m), "a check at 1,000 a month"), cell("AML", b.cost_aml == null ? null : Number(b.cost_aml) === 0 ? "Incl." : usd(b.cost_aml), b.cost_aml == null ? "Price not published" : Number(b.cost_aml) === 0 ? "Included" : "a check")],
+        top: [{ label: "100 a month", value: `${usd(b.cost_s)} a check` }, { label: "1,000 a month", value: `${usd(b.cost_m)} a check` }, { label: "AML", value: aml }] };
+    },
+  },
+  // Travel Rule 1.0: links from networks[], wallet proofs from travelRuleEvidence.yml.
+  "travel-rule": {
+    lede: "Confirmed counts the links that the network or the other vendor also names; the rest are the provider's own statement. A dot means a link to the TRP protocol, not in the old 1.0 version. Wallet checks counts three ways to prove who controls a self-hosted wallet: a signed message, a test transfer, and a photo or video.",
+    facts: (q, { fit, ev } = {}) => {
+      const links = trLinks(q, fit), ok = links.filter((x) => x.confirmed).length, line = trNetworkLine(links) || "None found";
+      return { cols: [{ label: "Confirmed", kind: "count", on: ok > 0, value: ok, aria: ok ? `${ok} confirmed` : "None confirmed" }, mark("TRP", links.some((x) => x.key === "trp" && !x.tag.startsWith("version")), "Linked", "Not found"), count("Wallet checks", walletProofs(ev), 3)],
+        top: [{ label: "Networks", value: trNetworkLine(links, { own: false }) || "None found" }], lines: [{ label: "Networks", value: line }] };
+    },
+  },
+  crypto: {
+    lede: "A dot means the vendor names the data behind its wallet screening, has its own Travel Rule product, or detects VPN, proxy or Tor use.",
+    facts: (q) => {
+      const c = q?.capabilities || {}, src = c.wallet_screening?.status === "yes" && c.wallet_screening.data_source;
+      const data = src && src !== "not_named" ? src.replace(/ \(.*\)$/, "") : "";
+      return { cols: [mark("Wallet data", data, "Source named", "Source not named"), mark("Travel Rule", c.travel_rule?.status === "yes", "Own product", "None found"), mark("VPN", c.vpn_detection?.status === "yes", "Detected", "Not found")],
+        top: [{ label: "Wallet data", value: src === "own (government sanctioned-address lists)" ? "Sanctions lists only" : !data ? "Source not named" : data.includes(",") ? `${data.split(",").length} named providers` : data }] };
+    },
+  },
+  // Transaction Monitoring 1.0: facts and the share of open documentation come from the scorer's block (scripts/rescore-tm.mjs).
+  tm: {
+    lede: "Docs is the share of our evidence that comes from documentation anyone can open; the rest is the vendor's marketing pages. A dot means the vendor says you can test a rule on past or live transactions before it acts, or that it files suspicious activity reports directly with an authority.",
+    facts: (q) => {
+      const b = q?.category_scores?.["transaction-monitoring"] || {}, f = b.facts || {}, full = (k) => f[k] === "yes", share = b.docs_share ?? 0;
+      return { cols: [{ label: "Docs", kind: "count", on: true, value: `${share}%`, aria: `${share}% of the evidence from open documentation` }, mark("Rule test", full("rule_testing"), "Described", f.rule_testing === "partial" ? "Partly described" : "Not found"), mark("Files reports", full("filing"), "Files directly", f.filing === "partial" ? "Prepares the report only" : "Not found")],
+        top: [{ label: "Open docs", value: `${share}% of the evidence` }, { label: "Reports", value: full("filing") ? "Files directly with an authority" : "Prepares the file, you submit it" }] };
+    },
+  },
+  "aml-banks": {
+    lede: "A dot means the vendor names the core banking systems it connects to, says where it files suspicious activity reports (SARs), or offers on-premises deployment.",
+    facts: (q, ev) => {
+      const f = ev?.fit || {}, cores = named(f.core_systems), files = named(f.filing_channel), runs = f.deployment?.value && f.deployment.value !== "not stated" ? f.deployment.value : null;
+      const txt = (v) => (Array.isArray(v) ? v.join(", ") : String(v).replace(/ \(.*\)$/, "")), up = (s) => s[0].toUpperCase() + s.slice(1);
+      return { cols: [mark("Cores", cores, "Core systems named", "Not stated"), mark("SARs", files, "Filing route named", "Not stated"), mark("On-prem", /on-prem/i.test(txt(runs || "")), "Offered", "Not stated")],
+        top: [{ label: "Core systems", value: cores ? txt(cores) : "Not stated" }] };
+    },
+  },
+};
+export function fullFacts(c, q, ctx) {
+  const e = FULL[c.evidence];
+  if (!e) throw new Error(`${c.slug}: layout full needs facts for evidence "${c.evidence}" in src/_lib/ranking-evidence.js`);
+  return e.facts(q, ctx);
+}
+// "By requirement" (KYC, owner approved 2026-12-17): who meets one buyer requirement, names only, read from the records.
+// Scheme rows need a register entry or certificate we confirmed; "partial" never counts.
+const held = (re) => (q) => certs(q).some((x) => x.status === "confirmed" && re.test(x.name));
+const NFC_NARROW = ["hyperverge", "yoti"]; // chip reading for one country's card, or only inside the vendor's own app
+const REQUIREMENTS = {
+  kyc: [
+    { label: "UK DVS register entry", test: held(/DIATF|DVSTF|UK DVS/), note: "Entries we confirmed. Check which service and role each one covers." },
+    { label: "EU certificate for remote ID checks (ETSI TS 119 461)", test: held(/119 ?461/) },
+    { label: "US identity proofing approval (NIST IAL2)", test: held(/IAL2/), note: "On the Kantara Initiative list in good standing." },
+    { label: "More than one data region", test: (q) => on(q.capabilities?.data_residency), note: "At some vendors the choice needs an enterprise plan or a contract term." },
+    { label: "NFC chip reading with iOS and Android SDKs", test: (q) => on(q.capabilities?.nfc) && q.integration?.sdk_ios?.status === "yes" && q.integration?.sdk_android?.status === "yes" && !NFC_NARROW.includes(q.slug), note: "Often a paid extra or switched on by request." },
+    { label: "Data check in Brazil with a named source", test: (q) => on(q.capabilities?.db_verification) && (q.capabilities.db_verification.markets || []).some((m) => m.market === "BR" && m.data_source), note: "Mostly the CPF taxpayer registry." },
+  ],
+};
+// Transaction Monitoring reads the facts in the scorer's block; "partial" never counts.
+const tmHas = (k) => (q) => q.category_scores?.["transaction-monitoring"]?.facts?.[k] === "yes";
+REQUIREMENTS["transaction-monitoring"] = [
+  { label: "Files suspicious activity reports directly with an authority", test: tmHas("filing"), note: "Check that your authority is covered: most name FinCEN." },
+  { label: "Published price per transaction", test: tmHas("price") },
+  { label: "Upload of past transactions", test: tmHas("history_import") },
+  { label: "A second person has to approve before a case closes", test: tmHas("four_eyes") },
+  { label: "Full case export for an auditor or a partner bank", test: tmHas("case_export") },
+  { label: "Different rules or thresholds by customer segment", test: tmHas("segment_rules") },
+];
+export const requirementRows = (c, list) => (REQUIREMENTS[c.slug] || [])
+  .map((r) => ({ label: r.label, note: r.note, list: list.filter((q) => q && r.test(q)) })).filter((r) => r.list.length > 1);
+
+export const fullLede = (c) => FULL[c.evidence]?.lede || "";
+
 export function v2Evidence(c, q, fit) {
   if (c.evidence === "igaming") return { ...igamingTop3(q), chips: igamingChips(q) };
-  if (c.evidence === "age") return { ...ageTop3(q), chips: ageChips(q), tools: ageTools(q) };
+  if (c.evidence === "age") return { ...ageTop3(q), chips: ageChips(q) };
   if (c.evidence === "liveness") return { ...livenessTop3(q), chips: livenessChips(q), tools: livenessTools(c, q) };
   if (c.evidence === "aml") return { ...amlTop3(q), chips: amlChips(q) };
   if (c.evidence === "fraud") return { ...fraudTop3(q), chips: fraudChips(q) };

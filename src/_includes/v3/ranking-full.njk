@@ -1,0 +1,167 @@
+{#- Ranking layout "full" (proposal 2026-12-16, first on KYB). The whole page body below the hero.
+    Each provider appears once in the ranking: 1 to 3 in the navy board, the rest in one table with a sticky header. Two
+    Sponsored slots: under the top 3 and after position 10. Then best pick by use case, other types of tool, the capability
+    columns where the top 10 differ, the explainer, FAQ and related rankings. No filters or sorting, and no commission line in the body: the disclosure is in the footer; sponsor cards
+    carry the Sponsored label only, the rank and score are in the sponsor's own row (owner, 2026-12-16).
+    Data: entries[].full, rankSponsor, listSponsor, otherTools, explainerParts (src/categories.11tydata.js,
+    src/_lib/ranking-full.js). -#}
+{%- macro visit(q, on) %}{% if on and q.link.url %}<a class="rg-btn rg-btn--go" href="{{ q.link.url }}" rel="{{ q.link | outRel }}" target="_blank">Visit website</a>{% if (q.link.type == "paid" or q.link.type == "affiliate") and q.link.label != false %} <span class="paid-note">Sponsored link</span>{% endif %}{% endif %}{% endmacro -%}
+{%- macro ad(sp) %}<aside class="rg-ad" aria-label="Sponsored">
+  <span class="rg-ad__label">Sponsored</span>
+  {% if sp.provider.logo.wordmark %}<img class="rg-logo" src="{{ sp.provider.logo.wordmark }}" alt="{{ sp.provider.name }}">{% else %}<b>{{ sp.provider.name }}</b>{% endif %}
+  <p>{{ sp.entry.tagline }}{% if sp.entry.tagline | last != "." %}.{% endif %}</p>
+  <span class="rg-ad__cta"><a class="rg-btn" href="/providers/{{ sp.slug }}/">{{ sp.provider.name }} review</a><a class="rg-btn rg-btn--go" href="{{ sp.provider.link.url }}" data-ad target="_blank">Visit website</a></span>
+</aside>{% endmacro -%}
+{%- set noun = c.list_noun or "providers" %}
+<div class="rg">
+  <section class="rg-board" aria-labelledby="top3-h">
+    <div class="rg-board__top"><h2 id="top3-h">Top 3 of {{ entries.length }} by {{ c.score_label or "score" }}</h2>{% if fullLines.top3 %}<p>{{ fullLines.top3 }}</p>{% endif %}</div>
+    <ol>
+    {%- for e in entries %}{% if e.rank <= 3 %}
+      <li id="rank-{{ e.rank }}">
+        {#- Strip: the award, else board_label ("Best for", not an award, no badge), else the place. Owner, 2026-12-17. -#}
+        <p class="rg-board__place">{% if e.r.award %}{{ e.r.award }}{% elif e.r.board_label %}{{ e.r.board_label }}{% elif e.rank == 1 %}{% if (e.score | score1) != (entries[1].score | score1) %}Highest {{ c.score_label or "score" }}{% else %}First place{% endif %}{% elif e.rank == 2 %}Second place{% else %}Third place{% endif %}</p>
+        <div class="rg-board__head">{% if e.q.logo.wordmark %}<img{% if e.q.logo.wordmark_solid %} class="is-solid"{% endif %} src="{{ e.q.logo.wordmark }}" alt=""><h3{% if not e.full.icon %} class="visually-hidden"{% endif %}>{{ e.r.name }}</h3>{% else %}<h3>{{ e.r.name }}</h3>{% endif %}<span class="rg-board__score" role="img" aria-label="{{ c.score_label or 'Score' }} {{ e.score | score1 }} out of 5">{{ e.score | score1 }}</span></div>
+        <p class="rg-board__what">{{ e.r.board_line or e.r.tagline }}</p>
+        <dl>
+          {%- for f in e.full.top %}{% if not (f.shared and fullLines.top3) %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endif %}
+          {% endfor %}
+          {%- if c.evidence != "kyb" and c.evidence != "budget" %}<div><dt>Starting price</dt><dd>{{ e.full.price or "Not published" }}</dd></div>{% endif %}
+          <div><dt>Weak point</dt><dd>{{ e.r.board_con or e.full.weak }}</dd></div>
+        </dl>
+        <p class="rg-board__go"><a class="rg-btn" href="/providers/{{ e.q.slug }}/">{{ e.r.name }} review</a> {{ visit(e.q, e.r.site_link) }}</p>
+      </li>
+    {%- endif %}{% endfor %}
+    </ol>
+  </section>
+  {%- if rankSponsor %}{{ ad(rankSponsor) }}{% endif %}
+
+  <section id="list" class="rg-list" aria-labelledby="list-h">
+    <h2 id="list-h">{{ c.list_heading or "More " + noun }}</h2>
+    <p class="rg-lede">{{ fullLines.lede }}</p>
+    <table{% if c.list_show %} id="list-table"{% endif %}{% if c.evidence != "kyb" %} class="rg-cols"{% endif %}>
+      <caption class="visually-hidden">{{ c.breadcrumb_label }}: positions 4 to {{ entries.length }}, with {% if c.evidence == "kyb" %}the registries each one names{% else %}what each one covers{% endif %} and its {{ c.score_label or "score" }}.</caption>
+      <thead><tr><th scope="col"><span class="visually-hidden">Rank</span></th><th scope="col">Provider</th><th scope="col">What it does</th>{% for x in entries[0].full.cols %}<th scope="col" class="rg-m">{{ x.label }}</th>{% endfor %}<th scope="col" class="rg-n">{% if c.evidence == "kyb" %}{{ c.score_label }}{% else %}Score{% endif %}</th><th scope="col"><span class="visually-hidden">Review</span></th></tr></thead>
+      <tbody>
+      {%- for e in entries %}{% if e.rank > 3 %}
+        <tr id="rank-{{ e.rank }}">
+          <td class="rg-rank">{{ e.rank }}</td>
+          <th scope="row" class="rg-name">{% if e.q.logo.wordmark %}<img class="rg-logo" src="{{ e.q.logo.wordmark }}" alt="{{ e.r.name if not e.full.icon }}" loading="lazy">{% if e.full.icon %}<b>{{ e.r.name }}</b>{% endif %}{% else %}<b>{{ e.r.name }}</b>{% endif %}</th>
+          <td class="rg-what">{% if e.r.award %}<b>{{ e.r.award }}</b>{% endif %}<p>{{ e.r.tagline }}</p>{% for l in e.full.lines %}<p class="rg-weak">{{ l.label }}: {{ l.value }}</p>{% endfor %}{% if e.full.weak %}<p class="rg-weak">Weak point: {{ e.full.weak | lowerFirst }}</p>{% endif %}{% if c.evidence != "kyb" and e.full.price %}<p class="rg-weak">Starting price: {{ e.full.price | lowerFirst }}</p>{% endif %}{% if e.full.deductions %}<p class="rg-weak"><a href="{{ e.full.deductions.url }}">{{ e.full.deductions.label }}</a>: {{ e.full.deductions.off }} points off the score</p>{% endif %}</td>
+          {%- for x in e.full.cols %}
+          <td class="rg-m" data-label="{{ x.label }}">{% if x.kind == "count" and x.on %}<span aria-hidden="true">{{ x.value }}</span>{% else %}<span class="{{ 'rg-yes' if x.on else 'rg-no' }}" aria-hidden="true"></span>{% endif %}<span class="visually-hidden">{{ x.aria }}</span></td>
+          {%- endfor %}
+          <td class="rg-n"><strong>{{ e.score | score1 }}</strong><span class="visually-hidden"> out of 5</span></td>
+          <td class="rg-act"><a class="rg-btn rg-go" href="/providers/{{ e.q.slug }}/">{{ e.r.name }} review</a>{{ visit(e.q, e.r.site_link) }}</td>
+        </tr>
+        {%- if listSponsor and e.rank == 10 %}
+        <tr class="rg-adrow"><td colspan="8">{{ ad(listSponsor) }}</td></tr>
+        {%- endif %}
+      {%- endif %}{% endfor %}
+      </tbody>
+    </table>
+    {%- if c.list_show and entries.length > c.list_show %}
+    <p class="rg-more" hidden><button type="button" class="rg-btn" aria-controls="list-table">Show more</button></p>
+    <script>
+    // Rows after the first few are hidden only here, so without JavaScript the whole list shows.
+    (function () {
+      var box = document.currentScript.previousElementSibling, btn = box.firstElementChild, n = {{ c.list_show }};
+      var rows = [].slice.call(document.querySelectorAll("#list-table tr[id^='rank-']")).filter(function (r) { return +r.id.slice(5) > n; });
+      function open(focus) { rows.forEach(function (r) { r.hidden = false; }); box.hidden = true; if (focus) rows[0].querySelector("a").focus(); }
+      function anchor() { if (rows.some(function (r) { return "#" + r.id === location.hash; })) { open(); document.querySelector(location.hash).scrollIntoView(); } }
+      rows.forEach(function (r) { r.hidden = true; });
+      box.hidden = false;
+      btn.addEventListener("click", function () { open(true); });
+      window.addEventListener("hashchange", anchor); window.addEventListener("beforeprint", function () { open(); });
+      anchor();
+    })();
+    </script>
+    {%- endif %}
+    <p class="rg-note">{% if c.score_note %}{{ c.score_note }} {% endif %}<a href="{{ site.v3.methodologyHref }}{{ c.methodology_anchor or "" }}">{{ c.methodology_label or site.v3.methodologyVersion }} methodology</a>{% if c.evidence == "age" %} Certificates and lab letters are in the <a href="/kyc-certification-tracker/">KYC Certification Tracker</a>.{% endif %}</p>
+  </section>
+
+  {%- if budgetCalc and budgetCalc.length %}
+  {% include "v3/budget-calc.njk" %}
+  {%- endif %}
+  {%- if c.slug == "kyc" and costCalc %}
+  {% include "v3/cost-calc-mini.njk" %}
+  {%- endif %}
+
+  {%- if segmentPicks.length %}
+  <section class="rg-split" aria-labelledby="seg-h">
+    <h2 id="seg-h">{{ c.segments_heading or "Best pick by use case" }}</h2>
+    <dl class="rg-picks">
+    {%- for x in segmentPicks %}
+      <div><dt>{{ x.segment }}</dt><dd><a href="/providers/{{ x.q.slug }}/">{{ x.q.name }}</a><p>{{ x.reason }}</p></dd></div>
+    {%- endfor %}
+    </dl>
+  </section>
+  {%- endif %}
+
+  {%- if requirementRows.length %}
+  <section class="rg-split" aria-labelledby="req-h">
+    <div><h2 id="req-h">{{ c.requirements_heading or "By requirement" }}</h2><p>{{ c.requirements_lede or "In ranking order, from our provider records." }}</p></div>
+    <dl class="rg-picks rg-reqs">
+    {%- for x in requirementRows %}
+      <div><dt>{{ x.label }}</dt><dd>{% for q in x.list %}<a href="/providers/{{ q.slug }}/">{{ q.name }}</a>{% if q.tag %} ({{ q.tag }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% if x.note %}<p>{{ x.note }}</p>{% endif %}</dd></div>
+    {%- endfor %}
+    </dl>
+  </section>
+  {%- endif %}
+
+  {%- if otherTools.length %}
+  <section class="rg-split" aria-labelledby="other-h">
+    <div><h2 id="other-h">{{ c.other_tools_heading or "Other types of tool" }}</h2><p>{{ c.other_tools_lede }}</p></div>
+    <div class="rg-other">
+    {%- for g in otherTools %}
+      <h3>{{ g.name }}</h3><p>{{ g.text }}</p>
+      <ul>{% for x in g['items'] %}<li><div><b>{{ x.q.name }}</b><p>{{ x.q.tagline }}</p></div><span class="rg-other__go"><a class="rg-btn" href="/providers/{{ x.q.slug }}/">{{ x.q.name }} review</a>{{ visit(x.q, x.site) }}</span><strong role="img" aria-label="Review score {{ x.q.score | score1 }} out of 5">{{ x.q.score | score1 }}</strong></li>{% endfor %}</ul>
+    {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if matrix and c.capability_table != false %}
+  <section aria-labelledby="cap-h">
+    <h2 id="cap-h">{{ c.matrix_heading or "Capabilities compared" }}</h2>
+    {%- if c.matrix_note %}<p class="rg-lede">{{ c.matrix_note }}</p>{% endif %}
+    {%- set matrixCaption = c.breadcrumb_label + ": capabilities of each ranked provider, with sources." %}
+    {%- include "v3/cap-matrix.njk" %}
+  </section>
+  {%- endif %}
+
+  {%- for p in explainerParts %}
+  <section class="rg-split rg-text" aria-labelledby="{{ p.id }}">
+    <h2 id="{{ p.id }}">{{ p.title | safe }}</h2>
+    <div class="legacy-prose">{{ p.html | cleanHtml | safe }}
+      {%- if p.matrix %}<div class="rg-matrix">{% set matrix = p.matrix %}{% set matrixCaption = p.caption %}{% include "v3/cap-matrix.njk" %}</div>{{ p.after | cleanHtml | safe }}{% endif %}</div>
+  </section>
+  {%- endfor %}
+
+  {%- if c.faq and c.faq.length %}
+  <section class="rg-split" aria-labelledby="faq-h">
+    <h2 id="faq-h">FAQ</h2>
+    <div class="faq">{% for f in c.faq %}<details{% if loop.first %} open{% endif %}><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>{% endfor %}</div>
+  </section>
+  {%- endif %}
+
+  {%- set reading = collections.articles | articlesAbout("categories", c.slug, 3) %}
+  {%- if reading.length %}
+  <section aria-labelledby="rd-h">
+    <h2 id="rd-h">Guides and news</h2>
+    <div class="grid-3">{% for a in reading %}{% include "v3/post-card.njk" %}{% endfor %}</div>
+  </section>
+  {%- endif %}
+
+  {%- if related.length %}
+  <nav class="rg-split rg-rel" aria-labelledby="rel-h">
+    <h2 id="rel-h">Related rankings</h2>
+    <ul>
+    {%- for r in related %}
+      <li><a href="{{ r.url }}"><span class="rg-rel__n">{{ r.name }}</span><span class="rg-rel__l" aria-hidden="true">{% for t in r.top %}{% if t.wordmark %}<img src="{{ t.wordmark }}" alt="" loading="lazy">{% else %}<b>{{ t.name }}</b>{% endif %}{% endfor %}</span></a></li>
+    {%- endfor %}
+      <li><a href="/providers/"><span class="rg-rel__n">All providers, A to Z</span></a></li>
+    </ul>
+  </nav>
+  {%- endif %}
+</div>

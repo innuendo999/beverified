@@ -82,6 +82,18 @@ The dry run showed that the score follows how deep we search: NICE Actimize's pr
 
 One pass over 1 to 3 public pages per vendor plus existing record fields, with the criteria above. AML 1.0 screening fields are missing for NICE Actimize, Feedzai and Quantexa, so their screening scores are too low. Result: ComplyAdvantage 3.4, Napier 2.9, Unit21 2.5, NICE Actimize 2.5, Hawk 2.4, Feedzai 2.4, Quantexa 2.0. The criteria separate providers (sub-score spread 2 to 3 points per criterion), but the order is not final until the evidence protocol has been run in full for every provider.
 
+## AML for Banks 1.1: calibration (approved by the owner and published 2026-12-14)
+
+The owner asked on 2026-12-14 why the #3 provider scores only 2.8. Reason: a criterion reaches 5 only with evidence the market does not publish (data model, change log with approvers, validation pack, list update time), so every provider sits low on the same items, and the numbers look harsh next to rankings where vendors publish more (IDV #1 is 4.6).
+
+Proposal: the calibration rule already approved for Travel Rule 1.0 (2026-12-01). Each criterion gets a top: the most points any eligible provider reached, never below 3 points and never above what the criterion can give (Detection 4, Alerts 3.5, Tuning 3, Validation 3, Integration 3.5, Screening 4, Vendor risk 2.5). Criterion score = 1 + 4 x min(points, top) / top, not rounded. Tops are recomputed only at a full re-score of every provider, never for one provider. Weights, criteria and evidence rules do not change.
+
+Effect in the dry run (`node scripts/dry-run-aml-banks-1.1.mjs`, report `reports/rescore-aml-banks-1.1-dry-run.md`): every score rises by 0.2 to 0.5 and the order barely moves; the #1 goes from 3.3 to 3.8 and #3 from 2.8 to 3.3. A floor of 2 points instead of 3 would add at most 0.3 more; 3 is kept for consistency with Travel Rule 1.0.
+
+Same run fixes the incident lookup in `scripts/rescore-aml-banks.mjs` (it read `incidents` and `provider`, while `incidents.yml` has `items` keyed by `slug`, so no incident was ever deducted). The fix changes no current score.
+
+Owner decisions 2026-12-14: calibration approved with the floor at 3 points (as Travel Rule 1.0); Abrigo and Nasdaq Verafin join the ranking. Published: methodology section `#aml-banks` (calibration paragraph), changelog entry of 14 Dec 2026, every provider re-scored at once by `scripts/rescore-aml-banks.mjs --write` (now 1.1 by default, report `reports/rescore-aml-banks-1.1.csv`, `methodology: aml-banks-1.1`). Awards are not re-fixed: the 2026 awards fixed on 1 Dec stay; Abrigo (#3) and Verafin get no award label (owner to decide).
+
 ## What the score cannot measure
 
 Public evidence cannot show detection rates on your data, false-positive volumes, data quality, how long implementation really takes, or support quality during an exam. The page says so next to the table and keeps a "What to ask in a pilot" block:
@@ -93,7 +105,7 @@ Public evidence cannot show detection rates on your data, false-positive volumes
 
 ## New data fields
 
-Evidence for this rubric lives in one file, `src/_data/amlBanksEvidence.yml`, one entry per provider: each value with its URL and the date checked, plus the `fit` items (no points). The scorer `scripts/rescore-aml-banks.mjs` reads it together with the AML 1.0 fields in the provider record (`capabilities{}`, `integration{}`, `certifications[]`) and `incidents.yml`; where a record has no AML 1.0 screening fields (NICE Actimize, Feedzai, Quantexa), the `screening` block in the evidence file is used. Report `reports/rescore-aml-banks-1.0.csv`; `--write` adds `category_scores["aml/banks"]`.
+Evidence for this rubric lives in one file, `src/_data/amlBanksEvidence.yml`, one entry per provider: each value with its URL and the date checked, plus the `fit` items (no points). The scorer `scripts/rescore-aml-banks.mjs` reads it together with the AML 1.0 fields in the provider record (`capabilities{}`, `integration{}`, `certifications[]`) and `incidents.yml`; where a record has no AML 1.0 screening fields (NICE Actimize, Feedzai, Quantexa), the `screening` block in the evidence file is used. Report `reports/rescore-aml-banks-1.1.csv` (1.0 report kept for history); `--write` adds `category_scores["aml/banks"]`.
 
 Scoring details fixed after the owner's approval on 2026-11-24: the alert reason earns 1 point only when the vendor says the alert shows which rules or risk factors fired (a general "explainable AI" claim earns 0.5); report filing earns 1 point only when the channel is named (FinCEN BSA e-filing, goAML), 0.5 when filing or pre-filled reports are claimed without the channel. Ties are broken by the unrounded score, then by the current order.
 

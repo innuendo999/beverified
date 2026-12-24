@@ -1,0 +1,80 @@
+{
+  "strise": {
+    "sources": [
+      {
+        "title": "Sanctions settings",
+        "publisher": "Strise Docs",
+        "url": "https://docs.strise.ai/settings-pages/sanctions-settings",
+        "accessed": "2026-12"
+      }
+    ],
+    "capabilities": {
+      "fuzzy_matching": {
+        "status": "yes",
+        "note": "minimum fuzzy name match set from 75 to 100% for sanctions hits",
+        "source": "@1",
+        "checked": "2026-12-21"
+      },
+      "calibration_docs": {
+        "status": "yes",
+        "note": "public docs explain name match threshold, field weights and defaults",
+        "source": "@1",
+        "checked": "2026-12-21"
+      }
+    }
+  },
+  "shufti-pro": {
+    "sources": [
+      {
+        "title": "AML Screening API: How It Works",
+        "publisher": "Shufti Developers",
+        "url": "https://developers.shuftipro.com/docs/user_identification_authentication/user_aml_screening/how_it_works",
+        "accessed": "2026-12"
+      }
+    ],
+    "capabilities": {
+      "calibration_docs": {
+        "status": "yes",
+        "note": "public docs explain the match score threshold and recommend 85%",
+        "source": "@1",
+        "checked": "2026-12-21"
+      }
+    }
+  },
+  "amlwatcher": {
+    "sources": [
+      {
+        "title": "Search API: request parameters",
+        "publisher": "AML Watcher Docs",
+        "url": "https://doc.amlwatcher.com/docs/Search/",
+        "accessed": "2026-12"
+      },
+      {
+        "title": "Create Webhook",
+        "publisher": "AML Watcher Docs",
+        "url": "https://doc.amlwatcher.com/docs/Webhooks/create-webhook/",
+        "accessed": "2026-12"
+      }
+    ],
+    "capabilities": {
+      "secondary_identifiers": {
+        "merge": true,
+        "source": "@1",
+        "checked": "2026-12-21"
+      },
+      "calibration_docs": {
+        "merge": true,
+        "source": "@1",
+        "checked": "2026-12-21"
+      }
+    },
+    "integration": {
+      "webhooks": {
+        "merge": true,
+        "note": "webhook when the status of a monitored search changes",
+        "source": "@2",
+        "checked": "2026-12-21"
+      }
+    }
+  }
+}

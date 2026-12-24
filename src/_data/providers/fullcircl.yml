@@ -8,7 +8,7 @@ status: published
 seo:
   title: 'FullCircl Review 2026: Pricing, Features & Alternatives | BeVerified'
   description: 'FullCircl (now nCino Identity Solutions) review: orchestration platform unifying KYB, KYC, AML, and IDV for regulated onboarding. Features, pricing, pros & cons, alternatives.'
-  h1: 'FullCircl Review 2026: Pricing, Features & Alternatives'
+  h1: 'FullCircl Review'
 logo:
   src: /assets/img/logos/fullcircl.png
   background: '#6F3EE0'
@@ -25,11 +25,11 @@ link:
   url: https://www.identitysolutions.ncino.com/
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'FullCircl, now sold as nCino Identity Solutions, is a KYB and identity orchestration layer for regulated businesses that want 400+ verification services and registry data behind one API. Pricing is quoted. nCino retired the FullCircl brand in October 2025, so check which products and contracts carry over.'
 what_is:
-- FullCircl was a UK-based compliance-orchestration and customer-lifecycle platform formed when DueDil and Artesian merged in 2021. It bought Cardiff-based W2 Global Data Solutions in 2023, and US banking-software company nCino agreed to buy it in October 2024 for $135 million in cash, closing the deal on 5 November 2024. In October 2025 nCino rebranded FullCircl: its customer lifecycle tools (SmartBanker, ProBanker, SmartOnboard, SmartBroker) moved into the nCino platform, and its compliance and verification technology was relaunched as nCino Identity Solutions, a standalone product for SME to mid-market fintechs, payments providers and other regulated businesses. It offers identity verification, KYC, AML, fraud prevention, KYB, age verification and affordability checks through a single REST API connected to 400+ verification services, and says it covers 246 countries and territories. The site says it is trusted by over 2,700 institutions, the same figure nCino gives for its own customer base.
+- 'FullCircl was a UK-based compliance-orchestration and customer-lifecycle platform formed when DueDil and Artesian merged in 2021. It bought Cardiff-based W2 Global Data Solutions in 2023, and US banking-software company nCino agreed to buy it in October 2024 for $135 million in cash, closing the deal on 5 November 2024. In October 2025 nCino rebranded FullCircl: its customer lifecycle tools (SmartBanker, ProBanker, SmartOnboard, SmartBroker) moved into the nCino platform, and its compliance and verification technology was relaunched as nCino Identity Solutions, a standalone product for SME to mid-market fintechs, payments providers and other regulated businesses. It offers identity verification, KYC, AML, fraud prevention, KYB, age verification and affordability checks through a single REST API connected to 400+ verification services, and says it covers 246 countries and territories. The site says it is trusted by over 2,700 institutions, the same figure nCino gives for its own customer base.'
 features:
 - Unified orchestration across KYB, KYC, AML, fraud and identity verification.
 - Single REST API connecting to 400+ identity verification services.
@@ -37,6 +37,8 @@ features:
 - SmartAcquire business-intelligence tooling for sales and onboarding teams.
 - Onboarding plus ongoing monitoring.
 - Age verification and affordability checks for gambling operators.
+- Manual check of ID and address documents, usually answered in under 2 hours, per the developer docs.
+- Names its data providers, including Companies House, Creditsafe, Experian, Equifax, Dow Jones and ComplyAdvantage.
 pricing:
   summary: Pricing is not published; nCino Identity Solutions (formerly FullCircl) quotes on request.
   plans:
@@ -58,28 +60,31 @@ pricing:
     trial: false
     source: 1
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
     note: W2 Global Data developer portal open
     source: 17
   sdk_web:
-    status: not_disclosed
-    note: web journeys by API, no web SDK named
+    status: 'partial'
+    note: hosted web capture session by URL; no web SDK package named
+    source: 23
   sdk_ios:
-    status: partial
-    note: mobile SDKs, platforms not named
-    source: 14
+    status: 'partial'
+    note: mobile SDKs stated; native iOS sample app is public but archived
+    source: 31
   sdk_android:
-    status: partial
-    note: mobile SDKs, platforms not named
-    source: 14
+    status: 'partial'
+    note: mobile SDKs stated; native Android sample app is public but archived
+    source: 31
   sandbox:
-    status: not_disclosed
-    note: sandbox flag, set up by vendor at onboarding
+    status: 'partial'
+    note: sandbox with test records in all environments, but the API key comes from the vendor at onboarding
+    source: 30
   no_code:
-    status: not_disclosed
-    note: web portal mentioned, no builder described
+    status: 'yes'
+    note: no-code platform, drag and drop bundle builder and hosted ID check link
+    source: 28
   support_hours:
     status: partial
     note: support email and help centre, no hours
@@ -125,8 +130,8 @@ facts:
   source: 2
   evidence: vendor
 - label: Coverage
-  value: 246 countries and territories
-  source: 1
+  value: AML screening for 246 countries and territories; KYB listed for 156, automated document checks for 129
+  source: 20
   evidence: vendor
 - label: UK company status
   value: FullCircl Limited (13944944) in members' voluntary liquidation since 21 Oct 2025
@@ -134,12 +139,12 @@ facts:
   evidence: independent
 pros:
 - Unifies 400+ verification and data services behind one API, reducing fragmentation
-- Business-intelligence layer (SmartAcquire) connects compliance data to B2B sales and onboarding
+- Open developer docs cover about 60 services and endpoints, with sandbox test data for most of them
 - Backed by nCino, a listed banking-software company, since November 2024
 cons:
 - FullCircl brand retired in October 2025, with its products split between nCino Identity Solutions and the nCino platform
 - No published pricing
-- Orchestration depth depends on the underlying integrated data sources
+- Webhooks and the Journeys workflow engine are still marked alpha in the developer docs
 alternatives:
 - slug: kychub
   name: KYC Hub
@@ -170,20 +175,20 @@ user_reviews:
   - Sales and onboarding teams benefit from compliance data feeding directly into relationship workflows.
   - Banks already on nCino may find it easier to adopt as part of the same vendor.
 faq:
-- q: How much does FullCircl cost?
-  a: Pricing is not published. nCino Identity Solutions, the current name for FullCircl's platform, quotes on request.
-- q: Is FullCircl still operating?
-  a: The platform still operates, but under nCino. nCino completed its acquisition of FullCircl on 5 November 2024, rebranded it in October 2025, and fullcircl.com now redirects to nCino Identity Solutions. Companies House shows FullCircl Limited, DueDil Limited and W2 Global Data Solutions Limited in members' voluntary liquidation, a solvent wind-up, since 21 October 2025.
-- q: What is FullCircl's history?
-  a: FullCircl was formed when DueDil and Artesian merged in 2021. It acquired W2 Global Data Solutions in 2023, was bought by nCino in 2024 and was rebranded as nCino Identity Solutions in 2025.
-- q: Does FullCircl cover both KYB and KYC?
-  a: Yes. The platform covers KYB, KYC, AML, fraud prevention and identity verification through one API and orchestration layer.
-- q: Is FullCircl focused on a specific region?
-  a: FullCircl's roots and customer base are in the UK, but nCino Identity Solutions says it covers 246 countries and territories through its connected data sources.
-- q: What is the best alternative to FullCircl?
-  a: KYC Hub is the best alternative for broader no-code AML lifecycle orchestration. GBG is the closest fit for a larger, publicly traded data network.
-- q: Who are FullCircl's main competitors?
-  a: FullCircl competes with KYC Hub, ComplyCube, and GBG, differentiating through its business-intelligence layer alongside compliance orchestration.
+- q: "How much does FullCircl cost?"
+  a: "Pricing is not published. nCino Identity Solutions, the current name for FullCircl's platform, quotes on request."
+- q: "Is FullCircl still operating?"
+  a: "The platform still operates, but under nCino. nCino completed its acquisition of FullCircl on 5 November 2024, rebranded it in October 2025, and fullcircl.com now redirects to nCino Identity Solutions. Companies House shows FullCircl Limited, DueDil Limited and W2 Global Data Solutions Limited in members' voluntary liquidation, a solvent wind-up, since 21 October 2025."
+- q: "What is FullCircl's history?"
+  a: "FullCircl was formed when DueDil and Artesian merged in 2021. It acquired W2 Global Data Solutions in 2023, was bought by nCino in 2024 and was rebranded as nCino Identity Solutions in 2025."
+- q: "Does FullCircl cover both KYB and KYC?"
+  a: "Yes. The platform covers KYB, KYC, AML, fraud prevention and identity verification through one API and orchestration layer."
+- q: "Is FullCircl focused on a specific region?"
+  a: "FullCircl's roots and customer base are in the UK, but nCino Identity Solutions says it covers 246 countries and territories through its connected data sources. Company checks are listed for 156 of them, including the US, the UK and every EU state."
+- q: "What is the best alternative to FullCircl?"
+  a: "KYC Hub is the best alternative for broader no-code AML lifecycle orchestration. GBG is the closest fit for a larger, publicly traded data network."
+- q: "Who are FullCircl's main competitors?"
+  a: "FullCircl competes with KYC Hub, ComplyCube, and GBG, differentiating through its business-intelligence layer alongside compliance orchestration."
 segments: []
 capabilities:
   checked: '2026-10'
@@ -196,16 +201,19 @@ capabilities:
     note: UBO through layered company structures
     source: 13
   kyb_entity_screening:
-    status: not_disclosed
-    note: AML checks named, lists not specified
+    status: 'yes'
+    note: companies checked for sanctions and adverse media (Watchlist 006, Watchlist 002 and SIS Plus services)
+    source: 25
+    checked: '2026-12'
   kyb_monitoring:
     status: 'yes'
     note: re-screening and client change alerts
     source: 13
   kyb_documents:
-    status: 'yes'
-    note: official company filings
-    source: 13
+    status: 'no'
+    note: a company registration extract can be uploaded but is not analysed
+    source: 23
+    checked: '2026-12'
   kyb_pricing:
     status: 'no'
     note: quote only
@@ -237,8 +245,9 @@ capabilities:
     note: nothing found on vendor pages
   ongoing_monitoring:
     status: 'yes'
-    note: re-screening at a chosen frequency
-    source: 15
+    note: re-screening daily, weekly or monthly
+    source: 32
+    checked: '2026-12'
   transaction_monitoring:
     status: not_disclosed
     note: named in FAQ advice only
@@ -255,14 +264,15 @@ capabilities:
     source: 14
     checked: '2026-11'
   manual_review:
-    status: 'not_disclosed'
-    note: 'no review by nCino staff described'
-    hours: null
-    checked: '2026-11'
+    status: 'yes'
+    note: manual ID and address document check run by people, per the developer docs
+    source: 24
+    checked: '2026-12'
   proof_of_address:
-    status: 'not_disclosed'
-    note: 'no proof-of-address document check found'
-    checked: '2026-11'
+    status: 'yes'
+    note: utility bill, phone bill or tax statement, checked by a person
+    source: 24
+    checked: '2026-12'
   reverification:
     status: 'not_disclosed'
     note: 'no re-verification of returning users found'
@@ -279,22 +289,24 @@ capabilities:
     checked: '2026-12'
   kyb_markets:
     status: 'partial'
-    note: UK and Ireland companies via Companies House data; no US or EU registry named
-    source: 18
-    checked: '2026-12-13'
+    note: UK through Companies House, Ireland through the UK KYB service; US and all 27 EU states listed for KYB without a named source
+    source: 21
+    checked: '2026-12'
     markets: [{market: GB, source: Companies House, via: direct}]
   kyb_tin_match:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
     checked: '2026-12-13'
   kyb_registry_docs:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
-    checked: '2026-12-13'
+    status: 'partial'
+    note: 'UK only: document updates from Companies House, such as mortgages and charges; no extract download documented'
+    source: 29
+    checked: '2026-12'
   kyb_coverage_list:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
-    checked: '2026-12-13'
+    status: 'yes'
+    note: a page per country lists the checks offered; 156 of 246 pages list KYB
+    source: 20
+    checked: '2026-12'
   kyb_ubo_layers:
     status: 'yes'
     note: connections between directors, shareholders and group companies up to the UBO
@@ -302,9 +314,9 @@ capabilities:
     checked: '2026-12-13'
   kyb_control_persons:
     status: 'yes'
-    note: directors and shareholders
-    source: 18
-    checked: '2026-12-13'
+    note: directors and shareholders with percentage shares in the company report; weekly updated list of disqualified UK directors
+    source: 33
+    checked: '2026-12'
   kyb_bo_register:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
@@ -327,19 +339,122 @@ capabilities:
     source: 19
     checked: '2026-12-13'
   kyb_webhooks:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
-    checked: '2026-12-13'
+    status: 'partial'
+    note: monitoring alert webhooks documented, still marked alpha
+    source: 27
+    checked: '2026-12'
   kyb_applicant_flow:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 13 Dec 2026
     checked: '2026-12-13'
+  risk_scoring:
+    status: 'yes'
+    note: risk scoring named as part of the KYB product, per nCino; method not described
+    source: 26
+    checked: '2026-12'
+  kyb_industry_class:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages checked on 16 Dec 2026
+    checked: '2026-12-16'
+  kyb_website_check:
+    status: 'not_disclosed'
+    note: not found on the vendor's KYB pages checked on 16 Dec 2026
+    checked: '2026-12-16'
+  audit_trail:
+    status: 'partial'
+    note: full audit trail of checks in the platform; no case export described
+    source: 28
+    checked: '2026-12'
+  retry_flow:
+    status: 'partial'
+    note: A capture session that expired can be created again on the same case by the client; no redo of a failed step by the person described
+    source: 23
+    checked: '2026-12-17'
+  fallback_route:
+    status: 'partial'
+    note: After a failed document check, manual review or KYC data checks can be added in the onboarding workflow; set-up detail not given
+    source: 14
+    checked: '2026-12-17'
+  cdd_questionnaire:
+    status: 'not_disclosed'
+    note: Docs navigation, KYC and platform pages and a domain search on questionnaires show none
+    checked: '2026-12-17'
+  refresh_expiry:
+    status: 'not_disclosed'
+    note: Expired documents are flagged at the time of the check; no later notice found in the docs navigation, product pages or a domain search on expiry alerts
+    checked: '2026-12-17'
+  refresh_risk:
+    status: 'partial'
+    note: Screening repeats daily, weekly or monthly per case group the client defines; only screening, no repeat of identity checks
+    source: 32
+    checked: '2026-12-17'
+  document_list:
+    status: 'partial'
+    note: Count only, no list by country found
+    source: 16
+    checked: '2026-12-17'
+  kyc_offer:
+    status: 'partial'
+    note: KYC, AML and document verification for financial services; UK, EU or US firms not named on the pages read
+    source: 34
+    checked: '2026-12-17'
+  kyc_delivery:
+    status: one_contract
+    note: Sold by nCino. A document and selfie session is tied to a case, and cases are re-screened through case groups. The supplier of the face check is not named. One contract is inferred from a single vendor and API; no page states it outright
+    source: 28
+    checked: '2026-12-17'
+  list_coverage:
+    status: 'yes'
+    note: Page also names US Treasury, HMT, European Union and United Nations
+    source: 15
+    checked: '2026-12-17'
+  list_updates:
+    status: 'not_disclosed'
+    note: ComplyAdvantage is named as data partner, but no update time is stated; the vendor blog only says lists in general can change several times a day
+    checked: '2026-12-17'
+  pep_tiers:
+    status: 'yes'
+    note: Relatives and close associates covered, also regional and former PEPs; no numbered tiers
+    source: 15
+    checked: '2026-12-17'
+  fuzzy_matching:
+    status: 'yes'
+    note: Client sets a minimum name and birth date score
+    source: 17
+    checked: '2026-12-17'
+  source_of_funds:
+    status: 'not_disclosed'
+    note: Not on the AML, KYC, financial services or gambling pages
+    checked: '2026-12-17'
+  face_search:
+    status: 'not_disclosed'
+    note: Not in the docs navigation, the identity verification and data provider pages, or a domain search on duplicate faces
+    checked: '2026-12-17'
+  device_intelligence:
+    status: 'not_disclosed'
+    note: Fraud page offers email risk assessment only; no device checks found
+    checked: '2026-12-17'
+  db_verification:
+    status: 'yes'
+    note: 'UK: Electoral Roll and credit bureau data (bureau not named in this doc). Separate eKYC services listed for US, DK, ES, FR, DE, NL, AU'
+    source: 35
+    checked: '2026-12-17'
+    markets: [{market: GB, data_source: Electoral Roll and credit bureau}]
+  retention_controls:
+    status: 'partial'
+    note: 'Uploaded document images only, per the legacy W2 API docs: the client can set an expiry date (14 days by default, up to 6 months). No setting for other data found'
+    source: 36
+    checked: '2026-12-17'
+  status_page:
+    status: 'not_disclosed'
+    note: No status page on the trust page, trust centre or docs
+    checked: '2026-12-17'
 certifications: []
 user_ratings:
 - platform: G2
   rating: 4.5
   count: 243
-  checked: '2026-10'
+  checked: '2026-12'
   url: https://www.g2.com/products/fullcircl/reviews
 use_case_verdicts: []
 score_breakdown:
@@ -378,7 +493,7 @@ sources:
 - title: nCino Identity Solutions homepage (fullcircl.com redirects here)
   publisher: nCino
   url: https://www.identitysolutions.ncino.com/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: nCino signs definitive agreement to acquire FullCircl
   publisher: nCino
   url: https://www.ncino.com/news/ncino-to-acquire-fullcircl
@@ -426,15 +541,15 @@ sources:
 - title: Know Your Business (KYB software)
   publisher: nCino
   url: https://www.identitysolutions.ncino.com/products/kyb-software
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Identity Verification software
   publisher: nCino
   url: https://www.identitysolutions.ncino.com/products/identity-verification-software
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Anti-Money Laundering software
   publisher: nCino
   url: https://www.identitysolutions.ncino.com/products/aml-software
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Know Your Customer software
   publisher: nCino
   url: https://www.identitysolutions.ncino.com/products/kyc-software
@@ -451,6 +566,74 @@ sources:
   publisher: FullCircl
   url: https://fullcircl.com/solutions/kyb-software
   accessed: '2026-12'
+- title: "Country coverage"
+  publisher: "nCino Identity Solutions"
+  url: https://www.identitysolutions.ncino.com/success-hub/country-coverage
+  accessed: '2026-12'
+- title: "Data providers"
+  publisher: "nCino Identity Solutions"
+  url: https://www.identitysolutions.ncino.com/success-hub/data-providers
+  accessed: '2026-12'
+- title: "Journeys, developer docs"
+  publisher: "W2 Global Data"
+  url: https://docs.w2globaldata.com/journeys/journey-concepts.html
+  accessed: '2026-12'
+- title: "Customer identification, DVFC 047"
+  publisher: "W2 Global Data"
+  url: https://docs.w2globaldata.com/rest/dvfc-047.html
+  accessed: '2026-12'
+- title: W2 Data IDV Check 013
+  publisher: nCino Identity Solutions
+  url: https://docs.w2globaldata.com/services/31-w2-data-idv-check-013.html
+  accessed: '2026-12'
+- title: Watchlist 006
+  publisher: nCino Identity Solutions
+  url: https://docs.w2globaldata.com/services/38-pep-and-sanction-006.html
+  accessed: '2026-12'
+- title: How to Create an Ideal KYB Onboarding Process
+  publisher: nCino Identity Solutions
+  url: https://www.identitysolutions.ncino.com/blog/how-to-create-an-ideal-kyb-onboarding-process
+  accessed: '2026-12'
+- title: Webhooks for Monitoring Alerts (Alpha)
+  publisher: nCino Identity Solutions
+  url: https://docs.w2globaldata.com/webhooks/monitoring-alerts.html
+  accessed: '2026-12'
+- title: How to Integrate
+  publisher: nCino Identity Solutions
+  url: https://www.identitysolutions.ncino.com/success-hub/how-to-integrate
+  accessed: '2026-12'
+- title: Companies House rogue filings alert
+  publisher: nCino Identity Solutions
+  url: https://www.identitysolutions.ncino.com/blog/companies-house-rogue-filings-alert-highlights-the-importance-of-holistic-kyc
+  accessed: '2026-12'
+- title: 'Case Management: important concepts'
+  publisher: nCino Identity Solutions
+  url: https://docs.w2globaldata.com/case-management/
+  accessed: '2026-12'
+- title: w2-global-data on GitHub
+  publisher: nCino Identity Solutions
+  url: https://github.com/w2-global-data
+  accessed: '2026-12'
+- title: Case Groups
+  publisher: nCino Identity Solutions
+  url: https://docs.w2globaldata.com/case-management/case-groups.html
+  accessed: '2026-12'
+- title: W2-DATA-DISQUALIFIEDS-UK-008
+  publisher: nCino Identity Solutions
+  url: https://docs.w2globaldata.com/services/47-w2-data-disqualifieds-uk-008.html
+  accessed: '2026-12'
+- title: Financial services
+  publisher: FullCircl
+  url: https://www.identitysolutions.ncino.com/who-we-serve/financial-services
+  accessed: '2026-12'
+- title: W2 data ekyc uk 005
+  publisher: FullCircl
+  url: https://docs.w2globaldata.com/services/54-w2-data-ekyc-uk-005.html
+  accessed: '2026-12'
+- title: Documentation
+  publisher: FullCircl
+  url: https://legacydocs.w2globaldata.com/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -461,6 +644,8 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Deep pass 2026-12-16: all October sources opened again and unchanged. Country counts were read from the 246 country pages: KYB 156, KYC 171, AML 246. Audit trail is described without a case export, and webhooks are alpha."
+- "Re-check 2026-12-16: nCino Identity Solutions states 400+ services behind one API and KYB data on 365 million entities in 160+ countries. No prices or certificates on the pages read."
 - 'Ownership and brand: nCino agreed to buy FullCircl on 30 Oct 2024 ($135M cash) and completed on 5 Nov 2024 (sources 2, 3). On 6 Oct 2025 nCino retired the FullCircl brand: lifecycle tools (SmartBanker, ProBanker, SmartOnboard, SmartBroker) moved into the nCino platform and compliance products became nCino Identity Solutions (source 7). fullcircl.com 302-redirects to identitysolutions.ncino.com (checked 2026-10-22). Name and slug kept per spec.'
 - 'Companies House: FullCircl Limited (13944944), DueDil Limited (06999618) and W2 Global Data Solutions Limited (07669978) are in members'' voluntary liquidation (declaration of solvency, commencement 21 Oct 2025, liquidators at The Ewart, Belfast) (sources 9 to 11). Artesian Solutions Limited (05667880) also shows "Liquidation" in search results; its case type was not opened. nCino executives became directors of FullCircl Limited and DueDil Limited on 5 Nov 2024. The UK entity that now contracts for nCino Identity Solutions was not identified.'
 - 'The "over 2,700 institutions" figure on the Identity Solutions site matches nCino''s group customer count in its press boilerplate (source 7); no product-specific customer count is published. Older figures (600 in 2023, 400+ in Oct 2024) are not used.'
@@ -482,10 +667,10 @@ directory_categories:
 category_scores:
 # IDV score: generated by scripts/rescore-idv.mjs, do not edit
   identity-verification:
-    score: 2.3
+    score: 2.5
     grade: Fair
     methodology: idv-1.0
-    scored: '2026-11-17'
+    scored: '2026-12-17'
     breakdown:
     - criterion: "Fraud defense"
       weight: 30
@@ -504,8 +689,8 @@ category_scores:
       evidence: vendor
     - criterion: "Integration and user flow"
       weight: 15
-      score: 2
-      note: "public API docs"
+      score: 3
+      note: "public API docs, no-code or hosted flow, human review offered, hours not published"
       evidence: vendor
     - criterion: "Compliance fit"
       weight: 15
@@ -514,19 +699,19 @@ category_scores:
       evidence: vendor
     - criterion: "Platform breadth"
       weight: 5
-      score: 2
-      note: "sanctions and PEP screening"
+      score: 3
+      note: "sanctions and PEP screening, proof of address"
       evidence: vendor
 # end IDV score
 # Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
   liveness-detection:
-    score: 1.7
+    score: 1.8
     grade: Fair
     methodology: liveness-1.1
-    scored: '2026-12-01'
-    unrounded: 1.650
-    evidence_share: {independent: 0, vendor: 3, base: 97}
-    rank_range: [35, 35]
+    scored: '2026-12-17'
+    unrounded: 1.775
+    evidence_share: {independent: 0, vendor: 10, base: 90}
+    rank_range: [35, 38]
     breakdown:
     - criterion: "Presentation attack defence"
       weight: 25
@@ -540,9 +725,9 @@ category_scores:
       parts: {independent: 0, vendor: 0, base: 1.5}
     - criterion: "Genuine users"
       weight: 20
-      score: 2
-      note: "No evidence on genuine users"
-      parts: {independent: 0, vendor: 0, base: 2}
+      score: 2.5
+      note: "Human review fallback"
+      parts: {independent: 0, vendor: 0.5, base: 2}
     - criterion: "Independent assurance"
       weight: 10
       score: 1.5
@@ -555,9 +740,9 @@ category_scores:
       parts: {independent: 0, vendor: 0, base: 1.5}
     - criterion: "Integration and reuse"
       weight: 5
-      score: 2
-      note: "Public API docs"
-      parts: {independent: 0, vendor: 1, base: 1}
+      score: 2.5
+      note: "Public API docs, sandbox on request"
+      parts: {independent: 0, vendor: 1.5, base: 1}
     - criterion: "Pricing transparency"
       weight: 5
       score: 2
@@ -566,32 +751,32 @@ category_scores:
 # end Liveness score
 # KYB score: generated by scripts/rescore-kyb.mjs, do not edit
   kyb:
-    score: 2.2
-    unrounded: 2.225
+    score: 2.5
+    unrounded: 2.475
     grade: Fair
     methodology: kyb-1.0
-    scored: '2026-12-14'
+    scored: '2026-12-16'
     breakdown:
     - criterion: "Registry verification"
       weight: 25
-      score: 2
-      note: "markets: GB direct (+1) (+1)"
+      score: 2.5
+      note: "markets: GB direct (+1) (+1), published coverage list (+0.5)"
     - criterion: "Ownership and people"
       weight: 25
       score: 2.5
       note: "multi-layer ownership (+1), control persons (+0.5)"
     - criterion: "Screening and risk"
       weight: 15
-      score: 1.5
-      note: "adverse media (+0.5)"
+      score: 3
+      note: "entity and people screening (+1), adverse media (+0.5), business risk score (+0.5)"
     - criterion: "Ongoing monitoring"
       weight: 15
       score: 3.5
       note: "registry change alerts (+1.5), ongoing re-screening (+1)"
     - criterion: "Integration and case handling"
       weight: 10
-      score: 2
-      note: "company document parsing (+1)"
+      score: 1
+      note: "none found"
     - criterion: "Pricing transparency"
       weight: 5
       score: 2
@@ -601,3 +786,52 @@ category_scores:
       score: 1
       note: "none found"
 # end KYB score
+# KYC score: generated by scripts/rescore-kyc.mjs, do not edit
+  kyc:
+    score: 2.4
+    unrounded: 2.350
+    grade: Fair
+    methodology: kyc-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Risk decision"
+      weight: 25
+      score: 4.5
+      note: "sanctions lists named (+0.5), PEP levels or relatives (+0.5), adverse media (+0.5), match controls (+0.5), proof of address (+0.5), risk rules that route (+1)"
+      evidence: vendor
+    - criterion: "Good customers get through"
+      weight: 10
+      score: 1.5
+      note: "human review (+0.5)"
+      evidence: vendor
+    - criterion: "Fraud and repeat accounts"
+      weight: 20
+      score: 1.5
+      note: "IDV fraud defense 2 (liveness, no lab letter); repeat accounts 1 (none found)"
+      evidence: mixed
+    - criterion: "File and audit"
+      weight: 15
+      score: 1.5
+      note: "case management (+0.5)"
+      evidence: vendor
+    - criterion: "Market coverage"
+      weight: 10
+      score: 2
+      note: "UK data source (+1)"
+      evidence: vendor
+    - criterion: "Cost of a full KYC"
+      weight: 5
+      score: 2
+      note: "no published price"
+      evidence: vendor
+    - criterion: "Launch and pilot"
+      weight: 5
+      score: 3
+      note: "public API docs (+1), hosted or no-code flow (+1)"
+      evidence: vendor
+    - criterion: "Vendor assurance"
+      weight: 10
+      score: 1
+      note: "none found"
+      evidence: vendor
+# end KYC score

@@ -43,7 +43,7 @@ All must hold, each stored with a source and a date:
 1. The provider has a published BeVerified review, scored on v3.1 or re-scored under this rubric (Quantexa, still on v3.0, may be ranked once its fraud data is filled).
 2. It sells a fraud product for financial institutions or fintechs, described on its own site: at least one of transaction or payment fraud scoring, account takeover detection, scam detection, or onboarding/application fraud detection (`capabilities.fraud_transaction`, `fraud_ato`, `fraud_scam`, `fraud_onboarding` = `yes` or `add_on`). AML transaction monitoring alone does not qualify.
 3. The product is generally available.
-4. Top 10 only.
+4. Every provider that passes is listed (owner, 16 Dec 2026; before: top 10 only). The edited top 10 stays in `rankings.yml`; positions 11 and up come from `category_scores`.
 
 A provider that fails a rule is left out, not scored low, and the page's "Not in this ranking, and why" block names the reason.
 
@@ -53,7 +53,7 @@ As v3.1, IDV 1.0 and Budget KYC 1.0:
 - Sub-score 1 to 5, in steps of 0.5, from the guide below (round half up). The same data gives the same sub-score.
 - Each sub-score lists its evidence level (Independent, Vendor-stated, Hands-on). Almost all fraud evidence is Vendor-stated; the review says so.
 - A feature we can't find in the vendor's public material earns no points, and the criterion's weight does not move to other criteria, so keeping documentation private never lifts a score (same rule as AML 1.0 and AML for Banks 1.0). Pages behind a login or a contact form don't count.
-- Fraud score = weighted average, rounded to 0.1. Stored in `category_scores.fraud-prevention`, never replaces the overall score.
+- Fraud score = weighted average, rounded to 0.1. Ties on the rounded score: higher unrounded score first, then name (owner, 14 Dec 2026). Stored in `category_scores.fraud-prevention`. For providers with `primary_category: fraud-prevention` it is also the overall score (owner, 2026-12-17); for everyone else it never replaces it.
 - User ratings stay outside. Payment, affiliate, paid-link or sponsored status never enters any criterion.
 - Values are read from the record (`capabilities{}`, `integration{}`, `certifications[]`, `pricing`, `incidents.yml`), never retyped. `yes` and `add_on` both count.
 
@@ -170,7 +170,7 @@ Independent tests: no public independent test of fraud detection vendors compara
 
 Reviewed, to be checked against eligibility in the data pass: SEON, Sardine, Feedzai, Unit21, Hawk AI, Socure, NICE Actimize, Quantexa, ComplyAdvantage, Sumsub. A vendor whose fraud product is only an add-on to KYC or AML is checked on rule 2 like everyone else.
 
-Review coming (tracked, not ranked): Featurespace (Visa), BioCatch, Alloy, DataVisor, Oscilar, Verafin (Nasdaq). More may be added from the data pass.
+Review coming (tracked, not ranked): Featurespace (Visa), BioCatch, Alloy, DataVisor, Oscilar. Verafin (Nasdaq) reviewed 14 Dec 2026 and scored: Fraud 2.5, #11, below Quantexa (2.6), so not listed. More may be added from the data pass.
 
 ## Page (proposal, needs owner approval before it is built)
 

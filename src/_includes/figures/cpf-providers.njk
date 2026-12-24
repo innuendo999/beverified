@@ -1,0 +1,8 @@
+{#- Providers whose own docs name a CPF database check. Data: cpfView.js (capabilities.db_verification.markets[] in each
+provider record). Alphabetical; the Brazil ranking rank is shown as it stands, never changed here. No blank lines inside the markup. -#}
+{%- set cv = cpfView -%}
+<figure class="art-fig amx-fig cpp"><table class="cpp__t"><caption class="visually-hidden">Providers that name a Brazilian CPF database check</caption><thead><tr><th scope="col">Provider</th><th scope="col">Data source named in its docs</th><th scope="col">Brazil ranking</th></tr></thead><tbody>
+{%- for r in cv.rows %}
+<tr><th scope="row"><a href="/providers/{{ r.slug }}/">{{ r.name }}</a></th><td>{% if r.url %}<a href="{{ r.url }}" rel="nofollow noopener" target="_blank">{{ r.label }}</a>{% else %}{{ r.label }}{% endif %}</td><td>{% if r.brazilRank %}#{{ r.brazilRank }}{% else %}<span class="cpp__none">Not ranked</span>{% endif %}</td></tr>
+{%- endfor %}
+</tbody></table><figcaption>{{ cv.count }} of the providers we review name a Brazilian CPF database check in their own documentation, read in {{ cv.checked }}. Data source as each provider words it. Rank is the provider's place in our <a href="/providers/brazil/">Brazil ranking</a>.</figcaption></figure>

@@ -5,13 +5,13 @@ status: published
 seo:
   title: 'KYC360 Review 2026: Pricing, Features & Alternatives | BeVerified'
   description: 'KYC360 review: full-lifecycle AML platform built on deep founder expertise, now part of Experian. Features, pricing, pros & cons, alternatives.'
-  h1: 'KYC360 Review 2026: Pricing, Features & Alternatives'
+  h1: 'KYC360 Review'
 logo:
   src: /assets/img/logos/kyc360.webp
   background: '#5A2FD1'
-  wordmark: null
+  wordmark: /assets/img/wordmarks/kyc360.png
 tagline: Full-lifecycle AML platform built on deep founder expertise, now part of Experian
-score: 3.5
+score: 3.9
 methodology: v3.1
 primary_category: aml
 legacy_rank_claim: 'ranked #9 in AML'
@@ -22,8 +22,8 @@ link:
   url: https://kyc360.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'KYC360 is an AML platform for firms with variable screening volume, now part of Experian. Ad-hoc screening is sold in search credits, from £105 a month for 21 credits. Experian is bringing it into its Ascend platform from 2026, so check which combined features are live in your market.'
 what_is:
 - KYC360 is a KYC and AML platform for regulated businesses, covering onboarding, screening, remediation and customer lifecycle management. It launched in 2015 as an AML knowledge platform, evolved from the RiskScreen product, and is run by founder Stephen Platt, a founder of the International Compliance Association. The operating company, KYC Global Technologies Limited, is registered in St Helier, Jersey, and KYC360 also lists an office in London. Experian announced the acquisition in October 2025 and KYC360 now describes itself as a wholly owned subsidiary of Experian plc. Its ad-hoc screening uses Dow Jones data for sanctions, PEP and watchlist checks, plus live web search for adverse media, and the company says it works with hundreds of organisations worldwide.
@@ -150,12 +150,12 @@ facts:
   source: 11
   evidence: vendor
 pros:
-- Deep AML expertise from founder Stephen Platt, also a founder of the International Compliance Association
+- Match thresholds for first, middle and last names, set per customer group, with birth date, country and ID number used to rule matches out
 - Published per-search credit pricing with unlimited users suits lower, variable screening volumes
 - Now backed by Experian's data network following its October 2025 acquisition
 cons:
 - Smaller team scale than category giants
-- More focused on AML screening and lifecycle than document-first identity verification
+- Does no identity document checks of its own; it adds them through a partner, IDPal
 - Experian announced integration into its Ascend platform from 2026, so the combined offer is still new
 alternatives:
 - slug: complyadvantage
@@ -231,19 +231,23 @@ capabilities:
   checked: '2026-10'
   ongoing_monitoring:
     status: 'yes'
-    note: continuous batch screening of customer names
-    source: 9
+    note: overnight batch re-screening, alerts when source records change
+    source: 15
+    checked: '2026-12-16'
   list_updates:
     status: 'not_disclosed'
-    note: data vendors named, no list update frequency
-    checked: '2026-11-23'
+    note: source changes trigger alerts, no update time stated
+    checked: '2026-12-16'
   pep_tiers:
-    status: not_disclosed
-    note: PEP data, no tiers or RCA described
+    status: 'yes'
+    note: relatives and close associates, switched on per customer group
+    source: 15
+    checked: '2026-12-16'
   fuzzy_matching:
-    status: partial
-    note: name variants across languages, risk-based search settings
-    source: 9
+    status: 'yes'
+    note: first, middle and last name thresholds, set per customer group
+    source: 15
+    checked: '2026-12-16'
   alert_explanation:
     status: not_disclosed
     note: red flag results, no match reason described
@@ -252,9 +256,10 @@ capabilities:
     note: all activity captured for audit
     source: 9
   risk_scoring:
-    status: partial
-    note: risk-based approach, analyst records risk level
-    source: 9
+    status: 'yes'
+    note: risk rules and approval paths in onboarding
+    source: 17
+    checked: '2026-12-16'
   batch_screening:
     status: 'yes'
     note: overnight batch screening at volume
@@ -264,11 +269,11 @@ capabilities:
     note: EU data residency, on-prem option
     source: 11
   list_coverage:
-    status: 'partial'
-    lists: [ofac, eu, un]
-    note: names OFAC, UN and EU; UK list not named
-    source: 9
-    checked: '2026-11-23'
+    status: 'yes'
+    lists: [ofac, eu, uk, un]
+    note: UN, EU, US and UK lists named; OFAC named on the screening page
+    source: 16
+    checked: '2026-12-16'
   data_provenance:
     status: 'yes'
     note: choice of Dow Jones, World-Check or LexisNexis data
@@ -279,18 +284,20 @@ capabilities:
     note: name variants across languages; transliteration not described
     checked: '2026-11-23'
   secondary_identifiers:
-    status: 'not_disclosed'
-    note: not described
-    checked: '2026-11-23'
+    status: 'yes'
+    note: birth or incorporation date, country, passport, ISIN and IMO numbers
+    source: 15
+    checked: '2026-12-16'
   whitelisting:
     status: 'yes'
     note: excludes hits already viewed
     source: 9
     checked: '2026-11-23'
   calibration_docs:
-    status: 'not_disclosed'
-    note: no public documentation of matching settings
-    checked: '2026-11-23'
+    status: 'partial'
+    note: public feature list explains the matching settings, no guide
+    source: 15
+    checked: '2026-12-16'
   alert_reporting:
     status: 'yes'
     note: matches dashboard and real-time reporting of match handling
@@ -299,17 +306,83 @@ capabilities:
   model_validation:
     status: 'not_disclosed'
     note: input data quality tool only
-    checked: '2026-11-23'
+    checked: '2026-12-16'
   transfer_screening:
     status: 'not_disclosed'
     note: not described
-    checked: '2026-11-23'
+    checked: '2026-12-16'
+  cdd_questionnaire:
+    status: 'yes'
+    note: Dynamic forms
+    source: 17
+    checked: '2026-12-17'
+  refresh_expiry:
+    status: 'yes'
+    note: Part of perpetual KYC
+    source: 19
+    checked: '2026-12-17'
+  refresh_risk:
+    status: 'yes'
+    note: Rules on risk or onboarding date start a review or a new request to the customer
+    source: 17
+    checked: '2026-12-17'
+  evidence_export:
+    status: 'partial'
+    note: Onboarding report download; format and whether it holds screening and decision not stated
+    source: 17
+    checked: '2026-12-17'
+  exit_terms:
+    status: 'yes'
+    note: 'Services terms of 8 January 2024, Schedule 3: data return or deletion at the end, and an audit right once a year'
+    source: 20
+    checked: '2026-12-17'
+  kyc_offer:
+    status: 'partial'
+    note: KYC for regulated businesses; UK, EU or US firms not named on the pages read
+    source: 21
+    checked: '2026-12-17'
+  kyc_delivery:
+    status: one_contract
+    note: Identity check and liveness come from ID-Pal, named as sub-processor for KYC360 Verify in the services terms, so it sits under the KYC360 contract
+    source: 18
+    checked: '2026-12-17'
+  source_of_funds:
+    status: 'yes'
+    note: Source of funds and source of wealth information can be collected and assessed at onboarding. An automatic check of the proof is not described
+    source: 22
+    checked: '2026-12-17'
+  proof_of_address:
+    status: 'partial'
+    note: Address check results can be reviewed; a check of an address document is not described
+    source: 17
+    checked: '2026-12-17'
+  db_verification:
+    status: 'partial'
+    note: Address validation against in-country data for the Netherlands through LSEG Risk Intelligence; the ten sources are not named. Experian is also named as a source for checking individuals on the data providers page. No list of markets
+    source: 23
+    checked: '2026-12-17'
+  subprocessors:
+    status: 'yes'
+    note: Services terms of January 2024 name ID-Pal, Global Data Consortium, Acuant, Mailgun and Twilio. May be out of date after the Experian deal
+    source: 20
+    checked: '2026-12-17'
+  retention_controls:
+    status: 'yes'
+    note: Client asks for deletion in settings and a second admin approves
+    source: 24
+    checked: '2026-12-17'
+  liveness:
+    status: 'yes'
+    note: Supplied by ID-Pal. The client can switch whether a pass is required
+    source: 25
+    checked: '2026-12-17'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
-    status: partial
-    note: APIX portal public, key needs a subscription
+    status: 'partial'
+    note: API portal public, key needs a subscription
     source: 14
+    checked: '2026-12-16'
   sdk_web:
     status: not_disclosed
     note: no SDKs listed
@@ -323,8 +396,10 @@ integration:
     status: not_disclosed
     note: credits bought online, no free trial stated
   no_code:
-    status: not_disclosed
-    note: web screening app, no workflow builder described
+    status: 'yes'
+    note: onboarding journeys, rules and approvals set without developers
+    source: 17
+    checked: '2026-12-16'
   support_hours:
     status: not_disclosed
     note: no support hours published
@@ -353,8 +428,8 @@ use_case_verdicts: []
 score_breakdown:
 - criterion: "Screening data and match quality"
   weight: 25
-  score: 4
-  note: "adverse media, configurable fuzzy matching, ongoing re-screening"
+  score: 5
+  note: "PEP tiers, adverse media, configurable fuzzy matching, ongoing re-screening"
   evidence: vendor
 - criterion: "Pricing and total cost"
   weight: 20
@@ -373,8 +448,8 @@ score_breakdown:
   evidence: vendor
 - criterion: "Integration and time to launch"
   weight: 15
-  score: 1
-  note: "none found"
+  score: 2
+  note: "no-code or hosted flow"
   evidence: vendor
 - criterion: "Trust and track record"
   weight: 10
@@ -386,11 +461,11 @@ sources:
 - title: KYC360 homepage
   publisher: KYC360
   url: https://kyc360.com
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Company
   publisher: KYC360
   url: https://kyc360.com/company
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Ad-Hoc Screening (pricing)
   publisher: KYC360
   url: https://kyc360.com/ad-hoc-screening
@@ -418,11 +493,11 @@ sources:
 - title: AML and KYC screening
   publisher: KYC360
   url: https://kyc360.com/solutions/aml-kyc-screening
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Data providers
   publisher: KYC360
   url: https://kyc360.com/platform/dataproviders
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Financial crime compliance
   publisher: KYC360
   url: https://kyc360.com/financial-crime-compliance
@@ -439,6 +514,50 @@ sources:
   publisher: KYC360
   url: https://apix.kyc360.com
   accessed: '2026-11'
+- title: Screening features
+  publisher: KYC360
+  url: https://kyc360.com/solutions/aml-kyc-screening/features
+  accessed: '2026-12'
+- title: Ad-hoc screening features
+  publisher: KYC360
+  url: https://kyc360.com/solutions/aml-kyc-screening/ad-hoc-screening/features
+  accessed: '2026-12'
+- title: Customer onboarding features
+  publisher: KYC360
+  url: https://kyc360.com/solutions/kyc-onboarding-software/features
+  accessed: '2026-12'
+- title: Platform
+  publisher: KYC360
+  url: https://kyc360.com/platform
+  accessed: '2026-12'
+- title: Kyc onboarding software
+  publisher: KYC360
+  url: https://kyc360.com/solutions/kyc-onboarding-software
+  accessed: '2026-12'
+- title: KYC360 Services Terms 080124 1
+  publisher: KYC360
+  url: https://139612483.fs1.hubspotusercontent-eu1.net/hubfs/139612483/Marketing%20files/Attachments/KYC360-Services-Terms-080124%201.pdf
+  accessed: '2026-12'
+- title: Aml compliance software
+  publisher: KYC360
+  url: https://kyc360.com/knowledge-hub/resources/aml-compliance-software
+  accessed: '2026-12'
+- title: Enhanced due diligence software for high risk client management
+  publisher: KYC360
+  url: https://kyc360.com/knowledge-hub/resources/enhanced-due-diligence-software-for-high-risk-client-management
+  accessed: '2026-12'
+- title: How we enabled a gambling operator to validate player addresses efficiently
+  publisher: KYC360
+  url: https://kyc360.com/knowledge-hub/resources/how-we-enabled-a-gambling-operator-to-validate-player-addresses-efficiently
+  accessed: '2026-12'
+- title: How do i delete a record
+  publisher: KYC360
+  url: https://goto.kyc360.com/customers/how-do-i-delete-a-record
+  accessed: '2026-12'
+- title: How do i configure the id pal approval process
+  publisher: KYC360
+  url: https://goto.kyc360.com/customers/how-do-i-configure-the-id-pal-approval-process
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -449,6 +568,8 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: the site now publishes detailed feature lists for screening, ad-hoc screening and onboarding. The ad-hoc list names UN, EU, US, UK, Canada, Australia, Switzerland, China, India, France and Germany. The credit prices were not visible in the part of the page read, so pricing keeps its November date."
+- "ISO 27001: the platform page says ISO 27001 accredited AWS and Azure hosting, so the claim covers the hosts, not clearly KYC360 itself."
 - 'ISO 27001: only the financial crime compliance page (source 11) says "full EU data residency and ISO 27001 accreditation". No certificate, certification body, scope or certified entity found; the company, API and privacy pages do not mention it, and the IAF CertSearch register shows no result without JavaScript. Kept as vendor_stated. A TrustRadius listing describes an "ISO 27001-accredited hosting environment", so the scope (KYC360 or its host) is unclear.'
 - 'User ratings: G2 RiskScreen page (source 12, vendor KYC Global Technologies) shows 4.0 from 2 reviews on 2026-10-22. Capterra RiskScreen shows 0 reviews and "from $900 per user per year", which conflicts with the vendor page and was not used. Praise and criticism themes stay empty.'
 - 'Experian Ascend integration: KYC360 FAQ (source 13, Nov 2025, updated Apr 2026) says integration into Ascend is "planned over the next year"; no page found saying it is live as of 2026-10-22.'
@@ -461,33 +582,33 @@ legacy_reviewer:
 directory_categories:
 - AML
 - AML for Banks
-# AML score: generated by scripts/rescore-aml.mjs, do not edit
 category_scores:
+# AML score: generated by scripts/rescore-aml.mjs, do not edit
   aml:
-    score: 2.8
-    grade: Fair
+    score: 3.7
+    grade: Very Good
     methodology: aml-1.0
-    scored: '2026-11-23'
+    scored: '2026-12-17'
     breakdown:
     - criterion: "Sanctions, PEP and media data"
       weight: 25
-      score: 3
-      note: "3 of 4 core lists named (half), adverse media sources named, data source stated"
+      score: 4.5
+      note: "all four core lists named, PEP tiers or relatives and close associates, adverse media sources named, data source stated"
       evidence: vendor
     - criterion: "Match quality controls"
       weight: 20
-      score: 2.5
-      note: "configurable matching threshold (half), cleared matches suppressed"
+      score: 4
+      note: "configurable matching threshold, secondary identifiers, cleared matches suppressed"
       evidence: vendor
     - criterion: "Calibration, testing and audit"
       weight: 15
-      score: 3.5
-      note: "audit trail, case management (half), alert reporting"
+      score: 4
+      note: "audit trail, case management (half), public calibration documentation (half), alert reporting"
       evidence: vendor
     - criterion: "Ongoing and transfer monitoring"
       weight: 15
-      score: 2
-      note: "re-screening, trigger not stated (half), customer risk scoring (half)"
+      score: 2.5
+      note: "re-screening, trigger not stated (half), customer risk scoring"
       evidence: vendor
     - criterion: "Pricing and total cost"
       weight: 15
@@ -496,7 +617,56 @@ category_scores:
       evidence: vendor
     - criterion: "Integration"
       weight: 10
-      score: 2.5
-      note: "public API docs (half), batch screening"
+      score: 3
+      note: "public API docs (half), batch screening, no-code dashboard"
       evidence: vendor
 # end AML score
+# KYC score: generated by scripts/rescore-kyc.mjs, do not edit
+  kyc:
+    score: 2.8
+    unrounded: 2.800
+    grade: Fair
+    methodology: kyc-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Risk decision"
+      weight: 25
+      score: 5
+      note: "sanctions lists named (+0.5), PEP levels or relatives (+0.5), adverse media (+0.5), match controls (+0.5), source of funds (+0.5), customer questions (+0.5), risk rules that route (+1)"
+      evidence: vendor
+    - criterion: "Good customers get through"
+      weight: 10
+      score: 1
+      note: "none found"
+      evidence: vendor
+    - criterion: "Fraud and repeat accounts"
+      weight: 20
+      score: 1.5
+      note: "IDV fraud defense 2 (liveness, no lab letter); repeat accounts 1 (none found)"
+      evidence: mixed
+    - criterion: "File and audit"
+      weight: 15
+      score: 3.5
+      note: "new check when the document expires (+0.5), new check by risk or time (+0.5), case management (+0.5), audit trail (+1)"
+      evidence: vendor
+    - criterion: "Market coverage"
+      weight: 10
+      score: 1
+      note: "none found"
+      evidence: vendor
+    - criterion: "Cost of a full KYC"
+      weight: 5
+      score: 2.5
+      note: "incomplete official price"
+      evidence: vendor
+    - criterion: "Launch and pilot"
+      weight: 5
+      score: 2
+      note: "hosted or no-code flow (+1)"
+      evidence: vendor
+    - criterion: "Vendor assurance"
+      weight: 10
+      score: 3
+      note: "ISO 27001 or SOC 2 stated (+0.5), public sub-processor list (+0.5), retention controls (+0.5), public exit terms (+0.5)"
+      evidence: vendor
+# end KYC score

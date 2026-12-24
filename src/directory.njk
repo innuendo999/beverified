@@ -6,7 +6,7 @@ layout: v3.njk
 <main id="main" class="container dir">
   <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li class="sep" aria-hidden="true">›</li><li aria-current="page">Providers</li></ol></nav>
   <h1 class="h-display m-28-0-16">All KYC &amp; AML providers</h1>
-  <p class="dir__lede">Every provider we track, A to Z, with its BeVerified score and what it's best for. Providers we haven't reviewed yet are listed without a score.</p>
+  <p class="dir__lede">Every provider we track, A to Z, with its BeVerified score and what it's best for. Providers we haven't reviewed yet are listed without a score. For a ranked shortlist, see the <a href="/providers/kyc/">best KYC providers</a>.</p>
   <div class="dir__tabs" role="group" aria-label="Filter by use case">
     {%- for f in filters %}<button type="button" data-filter="{{ f[0] }}"{% if loop.first %} aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>{{ f[1] }}</button>{% endfor %}
   </div>
@@ -23,10 +23,11 @@ layout: v3.njk
         <span class="dir__name">{% if r.p and r.p.logo.wordmark %}<img src="{{ r.p.logo.wordmark }}" alt="{{ r.name }}" loading="lazy">{% else %}{{ r.name }}{% endif %}</span>
         {%- if r.p and r.p.score != null %}
         <span class="dir__score" role="img" aria-label="{{ r.p.score | score1 }} out of 5"><b>{{ r.p.score | score1 }}</b> <small>/ 5</small></span>
+        {%- elif r.p and r.p.part_of %}<span class="dir__score"><span class="pill c-body">Part of {{ allProviders[r.p.part_of.slug].name }}</span></span>
         {%- else %}<span class="dir__score"><span class="pill c-body">Review coming</span></span>{% endif %}
         <span class="dir__desc">{{ r.p.best_for if (r.p and r.p.best_for) else r.desc }}</span>
         <span class="dir__cats">{% for c in r.cats %}<span class="evidence evidence--sm">{{ c }}</span>{% endfor %}</span>
-        <span class="dir__go">{% if r.p %}<a class="btn btn--secondary btn--sm" href="/providers/{{ r.p.slug }}/">Read review</a>{% endif %}</span>
+        <span class="dir__go">{% if r.p %}<a class="btn btn--secondary btn--sm" href="/providers/{{ r.p.slug }}/">{{ "See status" if r.p.part_of else "Read review" }}</a>{% endif %}</span>
       </li>
       {%- endfor %}
     </ul>

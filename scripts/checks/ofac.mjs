@@ -24,7 +24,9 @@ const page = "_site/publications/ofac-sanctions-lists/index.html";
 if (existsSync(page)) {
   const html = readFileSync(page, "utf8");
   if (!html.includes('id="ofac-check"')) issues.push("OFAC article: name check block missing");
-  if (html.indexOf('id="ofac-check"') > html.indexOf("Key takeaways")) issues.push("OFAC article: name check must sit before the takeaways");
+  // takeaways render as the "Verified by BeVerified" slip on Desk pages (21 Dec 2026), as "Key takeaways" otherwise
+  const kt = [html.indexOf('class="gf-slip"'), html.indexOf("Key takeaways")].filter((i) => i >= 0)[0] ?? -1;
+  if (kt < 0 || html.indexOf('id="ofac-check"') > kt) issues.push("OFAC article: name check must sit before the takeaways");
 }
 for (const i of issues) console.log("  " + i);
 console.log(`ofac name check: ${issues.length} issue(s)`);

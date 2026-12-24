@@ -5,13 +5,13 @@ status: published
 seo:
   title: 'Hawk AI Review 2026: Pricing, Features & Alternatives | BeVerified'
   description: 'Hawk AI review: explainable-AI AML transaction monitoring, screening and fraud detection for banks and fintechs. Features, pricing, pros & cons, alternatives.'
-  h1: 'Hawk AI Review 2026: Pricing, Features & Alternatives'
+  h1: 'Hawk AI Review'
 logo:
   src: /assets/img/logos/hawkai.webp
   background: '#835AEB'
   wordmark: /assets/img/wordmarks/hawkai.png
 tagline: Explainable-AI AML transaction monitoring, screening and fraud detection for banks and fintechs
-score: 3.6
+score: 3.7
 methodology: v3.1
 primary_category: aml/banks
 legacy_rank_claim: 'ranked #4 in AML for Banks'
@@ -22,8 +22,8 @@ link:
   url: https://www.hawk.ai
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Hawk AI is an AML platform for banks and fintechs that want explainable AI on top of rule-based transaction monitoring, plus screening and fraud detection. Pricing is quoted. It suits mid-market and larger institutions rather than very small teams, and it does no document-based identity verification.'
 what_is:
 - Hawk is an AML, screening and fraud-prevention company founded in 2018 in Munich, Germany, by Tobias Schweiger (CEO) and Wolfgang Berner; it was originally known as HAWK:AI and its legal entity is Hawk AI GmbH. In April 2025 it raised a $56 million Series C led by One Peak, with Macquarie Capital, Rabobank, BlackFin Capital Partners and others, and at that point served more than 80 clients from Tier-1 banks to mid-market fintechs. Customers shown on its site include Ecobank, Vakif Bank, Synctera, VR Payment, Ebury and Alviere.
@@ -87,7 +87,7 @@ facts:
 pros:
 - Explainable AI built for regulator-facing audit transparency
 - AML monitoring, screening and fraud detection on one platform with a unified case manager
-- Vendor-reported 70% fewer false alerts and 62% less AML investigation time
+- Reports need four-eyes approval before filing, and SARs and CTRs go directly to FinCEN
 cons:
 - Enterprise/mid-market focus, not built for very small teams
 - No published pricing
@@ -150,18 +150,23 @@ capabilities:
     status: 'yes'
     note: optional explainable AI
     source: 2
+    checked: '2026-12-14'
   case_management:
     status: 'yes'
-    note: unified case manager
-    source: 2
+    four_eyes: 'yes'
+    four_eyes_source: 21
+    note: unified case manager, 4-eye review
+    source: 21
+    checked: '2026-12-16'
   identity_verification:
     status: 'no'
     note: not in product list
     source: 2
   deployment:
-    status: cloud
-    note: SaaS or private cloud
-    source: 2
+    status: cloud_and_on_prem
+    note: SaaS, VPC or on-premises
+    source: 22
+    checked: '2026-12-16'
   published_pricing:
     status: 'no'
     note: quote on request
@@ -201,8 +206,9 @@ capabilities:
     source: 10
   batch_screening:
     status: 'yes'
-    note: batch API and scheduled batch screening
-    source: 8
+    note: batch API, real-time API and on-demand screening
+    source: 18
+    checked: '2026-12-16'
   data_residency:
     status: not_disclosed
     note: SaaS or private cloud, no region choice stated
@@ -217,9 +223,10 @@ capabilities:
     note: integrates common watchlists; provider not named
     checked: '2026-11-23'
   transliteration:
-    status: 'not_disclosed'
-    note: misspellings, phonetics, name inversions and nicknames; transliteration not described
-    checked: '2026-11-23'
+    status: 'yes'
+    note: transliteration and multilingual matching, stated for the Risk Exposure Agent's screening engine
+    source: 23
+    checked: '2026-12-16'
   secondary_identifiers:
     status: 'yes'
     note: date of birth, nationality and gender used to clear hits
@@ -227,9 +234,9 @@ capabilities:
     checked: '2026-11-23'
   whitelisting:
     status: 'yes'
-    note: remembers past analyst decisions; alerts only when customer or list data changes
-    source: 8
-    checked: '2026-11-23'
+    note: past analyst decisions remembered, alerts only on changed data
+    source: 18
+    checked: '2026-12-16'
   calibration_docs:
     status: 'not_disclosed'
     note: self-serve tuning described; no public documentation of the settings
@@ -244,107 +251,112 @@ capabilities:
     checked: '2026-11-23'
   transfer_screening:
     status: 'yes'
-    note: payment screening product
-    source: 9
-    checked: '2026-11-23'
+    note: every payment checked in under 300 ms, per the vendor
+    source: 19
+    checked: '2026-12-16'
   fraud_transaction:
     status: 'yes'
     note: transaction fraud across channels and payment methods
-    source: 11
-    checked: '2026-11-27'
+    source: 15
+    checked: '2026-12-14'
   fraud_ato:
     status: 'yes'
     note: account takeover named
-    source: 11
-    checked: '2026-11-27'
+    source: 14
+    checked: '2026-12-14'
   fraud_scam:
     status: 'yes'
     note: APP scam use case and scam-specific models
     source: 12
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   fraud_check:
     status: 'yes'
     note: check image forensics and cross-channel check protection
-    source: 11
-    checked: '2026-11-27'
+    source: 16
+    checked: '2026-12-14'
   fraud_onboarding:
     status: 'not_disclosed'
     note: not described
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   fraud_mule:
     status: 'yes'
     note: mule detection across incoming and outgoing funds
     source: 12
-    checked: '2026-11-27'
+    checked: '2026-12-14'
   behavioral_biometrics:
     status: 'yes'
     note: behavioural analytics and biometrics
-    source: 11
-    checked: '2026-11-27'
+    source: 14
+    checked: '2026-12-14'
   device_intelligence:
     status: 'partial'
     note: device usage signals only
-    source: 11
-    checked: '2026-11-27'
+    source: 12
+    checked: '2026-12-14'
   graph_analytics:
-    status: 'not_disclosed'
-    note: not described for fraud
-    checked: '2026-11-27'
+    status: 'yes'
+    note: network tracing of payments, relationships and shared devices across accounts
+    source: 12
+    checked: '2026-12-14'
   fraud_consortium:
-    status: 'not_disclosed'
-    note: not described
-    checked: '2026-11-27'
+    status: 'partial'
+    note: Mitek consortium data for check images only
+    source: 16
+    checked: '2026-12-14'
   realtime_decisioning:
     status: 'yes'
     note: 150 ms average
-    source: 11
-    checked: '2026-11-27'
+    source: 14
+    checked: '2026-12-14'
   fraud_rules:
     status: 'yes'
     note: self-serve no-code rule builder
-    source: 11
-    checked: '2026-11-27'
+    source: 14
+    checked: '2026-12-14'
   rule_testing:
-    status: 'partial'
-    note: production-grade sandbox with live data; backtesting not named
-    source: 11
-    checked: '2026-11-27'
+    status: 'yes'
+    note: rules simulated on your own past production data
+    source: 17
+    checked: '2026-12-16'
   payment_interventions:
-    status: 'partial'
-    note: blocking before payments clear; graduated steps not described
-    source: 11
-    checked: '2026-11-27'
+    status: 'yes'
+    note: block, hold and release transactions
+    source: 15
+    checked: '2026-12-14'
   explainability:
     status: 'yes'
     note: reason codes and AI explanations
-    source: 11
-    checked: '2026-11-27'
+    source: 15
+    checked: '2026-12-14'
   ai_investigation:
-    status: 'partial'
-    note: contextual AI explanations for case review
-    source: 11
-    checked: '2026-11-27'
+    status: 'yes'
+    note: Fraud Investigation Agent investigates each alert and recommends the next step
+    source: 15
+    checked: '2026-12-14'
   regulatory_filing:
-    status: 'not_disclosed'
-    note: not described for fraud
-    checked: '2026-11-27'
+    status: 'yes'
+    note: SAR and CTR filed directly with FinCEN, 4-eyes approval before filing
+    source: 20
+    checked: '2026-12-16'
   alert_prioritisation:
-    status: 'not_disclosed'
-    note: not described for fraud
-    checked: '2026-11-27'
+    status: 'partial'
+    note: alert prioritisation listed as a platform use case, not on the fraud pages
+    source: 2
+    checked: '2026-12-14'
   payee_verification:
     status: 'not_disclosed'
     note: not described
     checked: '2026-11-27'
   instant_payments:
-    status: 'not_disclosed'
-    note: no rail named
-    checked: '2026-11-27'
+    status: 'partial'
+    note: RTP given as an example payment type; FedNow and Pix as future rails
+    source: 15
+    checked: '2026-12-14'
   custom_models:
     status: 'yes'
     note: Day One Defense models fine-tuned on the institution's data
-    source: 11
-    checked: '2026-11-27'
+    source: 14
+    checked: '2026-12-14'
   data_orchestration:
     status: 'not_disclosed'
     note: not described
@@ -352,14 +364,15 @@ capabilities:
   named_fi_customers:
     status: 'yes'
     note: Ebury, Alviere
-    source: 13
-    checked: '2026-11-27'
+    source: 2
+    checked: '2026-12-14'
   fraud_pricing:
     status: quote
     note: quote only
-    checked: '2026-11-27'
+    source: 14
+    checked: '2026-12-14'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: not_disclosed
     note: no public API reference found
@@ -432,8 +445,8 @@ score_breakdown:
   evidence: vendor
 - criterion: "Trust and track record"
   weight: 10
-  score: 4
-  note: "ISO 27001 or SOC 2 confirmed, operating since 2018"
+  score: 4.5
+  note: "ISO 27001 or SOC 2 confirmed, data residency or on-premises, operating since 2018"
   evidence: independent
 hands_on: null
 product_history:   # dated company and product events, newest first; each from sources[]
@@ -448,7 +461,7 @@ sources:
 - title: Hawk homepage
   publisher: Hawk
   url: https://hawk.ai/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Imprint (Hawk AI GmbH)
   publisher: Hawk
   url: https://hawk.ai/imprint
@@ -492,7 +505,47 @@ sources:
 - title: Hawk home page
   publisher: Hawk
   url: https://www.hawk.ai/
-  accessed: '2026-11'
+  accessed: '2026-12'
+- title: Fraud
+  publisher: Hawk AI
+  url: https://hawk.ai/solutions/fraud
+  accessed: '2026-12'
+- title: Transaction fraud
+  publisher: Hawk AI
+  url: https://hawk.ai/solutions/fraud/transaction-fraud
+  accessed: '2026-12'
+- title: Check fraud
+  publisher: Hawk AI
+  url: https://hawk.ai/solutions/fraud/check-fraud
+  accessed: '2026-12'
+- title: Production sandbox
+  publisher: Hawk AI
+  url: https://hawk.ai/platform/production-sandbox
+  accessed: '2026-12'
+- title: Customer screening
+  publisher: Hawk
+  url: https://hawk.ai/solutions/screening/customer-screening
+  accessed: '2026-12'
+- title: Payment screening
+  publisher: Hawk
+  url: https://hawk.ai/solutions/screening/payment-screening
+  accessed: '2026-12'
+- title: SAR filing
+  publisher: Hawk
+  url: https://hawk.ai/platform/sar-filing
+  accessed: '2026-12'
+- title: AML transaction monitoring
+  publisher: Hawk
+  url: https://hawk.ai/solutions/aml/transaction-monitoring
+  accessed: '2026-12'
+- title: AML solutions
+  publisher: Hawk
+  url: https://hawk.ai/solutions/aml
+  accessed: '2026-12'
+- title: Risk Exposure Agent
+  publisher: Hawk
+  url: https://hawk.ai/solutions/aml/risk-exposure-agent
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -503,6 +556,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: the site was restructured (our-products pages moved to /solutions and /platform). New since October: Risk Exposure Agent (October 2026) and Fraud Investigation Agent (December 2026). No prices and no list update time."
 - 'Cross-institution pattern-sharing network: not on Hawk''s homepage or about page (sources 1, 2) on 2026-10-22. The only mention found is the undated vendor description on GetApp (getapp.co.uk/software/2052402/hawk-ai: "pattern data pooling and sharing among Hawk''s network"). Kept out of the review until Hawk''s own current pages describe it.'
 - '"Patent-pending" explainable AI: not on Hawk''s own pages; appears only in the same undated GetApp description. Wording stays removed.'
 - 'Client count 80+ is from April 2025 (source 4; Hawk''s Series C press release says the same). No current count on Hawk''s homepage or about page.'
@@ -519,13 +573,70 @@ legacy_reviewer:
 directory_categories:
 - AML for Banks
 - AML
-# AML score: generated by scripts/rescore-aml.mjs, do not edit
 category_scores:
-  aml:
-    score: 3.3
+# AML Banks score: generated by scripts/rescore-aml-banks.mjs, do not edit
+  aml/banks:
+    score: 3.2
     grade: Good
+    methodology: aml-banks-1.1
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Detection"
+      weight: 20
+      score: 2.6
+      note: "typologies named +1; customer risk scoring +0.5; 1.5 of 3.75 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Alert quality and analyst workload"
+      weight: 20
+      score: 3.67
+      note: "alert reason (generic) +0.5; report filing (named_channel) +1; second reviewer +0.5; 2 of 3 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Tuning without depending on the vendor"
+      weight: 15
+      score: 5
+      note: "own rules +1.5; simulation or back-testing +1.5; 3 of 3 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Validation and audit for examiners"
+      weight: 15
+      score: 3
+      note: "change log (log_only) +0.5; alert audit trail +1; 1.5 of 3 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Implementation and data integration"
+      weight: 15
+      score: 1
+      note: "no evidence found; 0 of 3.25 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Sanctions screening of customers and payments"
+      weight: 10
+      score: 4
+      note: "4 core lists +1; payment screening +1; matching (both) +1; 3 of 4 points (calibrated top)"
+      evidence: Vendor-stated
+    - criterion: "Vendor risk and cost transparency"
+      weight: 5
+      score: 3.4
+      note: "confirmed ISO/IEC 27001 or SOC 2 +1.5; 1.5 of 2.5 points (calibrated top)"
+      evidence: Vendor-stated
+# end AML Banks score
+  fraud-prevention:
+    score: 3.9
+    unrounded: 3.85
+    methodology: fraud-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - {key: coverage, criterion: Fraud coverage, weight: 25, score: 4.5}
+    - {key: signals, criterion: Signals, weight: 15, score: 3.5}
+    - {key: decisioning, criterion: Decisioning and control, weight: 15, score: 5}
+    - {key: investigations, criterion: Investigations, weight: 10, score: 4.5}
+    - {key: fit, criterion: Bank and fintech fit, weight: 10, score: 3}
+    - {key: integration, criterion: Integration and openness, weight: 10, score: 2}
+    - {key: trust, criterion: Trust, weight: 10, score: 4}
+    - {key: pricing, criterion: Pricing transparency, weight: 5, score: 2}
+# AML score: generated by scripts/rescore-aml.mjs, do not edit
+  aml:
+    score: 3.5
+    grade: Very Good
     methodology: aml-1.0
-    scored: '2026-11-23'
+    scored: '2026-12-17'
     breakdown:
     - criterion: "Sanctions, PEP and media data"
       weight: 25
@@ -534,13 +645,13 @@ category_scores:
       evidence: vendor
     - criterion: "Match quality controls"
       weight: 20
-      score: 4.5
-      note: "configurable matching threshold, secondary identifiers, cleared matches suppressed, match explanation"
+      score: 5
+      note: "configurable matching threshold, transliteration, secondary identifiers, cleared matches suppressed, match explanation"
       evidence: vendor
     - criterion: "Calibration, testing and audit"
       weight: 15
-      score: 2.5
-      note: "audit trail, case management (half)"
+      score: 3
+      note: "audit trail, case management with approval step"
       evidence: vendor
     - criterion: "Ongoing and transfer monitoring"
       weight: 15
@@ -558,59 +669,18 @@ category_scores:
       note: "batch screening, no-code dashboard"
       evidence: vendor
 # end AML score
-# AML Banks score: generated by scripts/rescore-aml-banks.mjs, do not edit
-  aml/banks:
-    score: 2.7
-    grade: Fair
-    methodology: aml-banks-1.0
-    scored: '2026-11-24'
+  transaction-monitoring:
+    score: 2.9
+    unrounded: 2.903
+    methodology: tm-1.0
+    scored: '2026-12-22'
+    docs_share: 0
+    facts: {rule_testing: 'yes', filing: 'yes', history_import: 'no', four_eyes: 'yes', case_export: 'no', segment_rules: 'no', price: 'no'}
     breakdown:
-    - criterion: "Detection"
-      weight: 20
-      score: 2.5
-      note: "typologies named +1; customer risk scoring +0.5"
-      evidence: Vendor-stated
-    - criterion: "Alert quality and analyst workload"
-      weight: 20
-      score: 3
-      note: "alert reason (generic) +0.5; report filing (named_channel) +1; second reviewer +0.5"
-      evidence: Vendor-stated
-    - criterion: "Tuning without depending on the vendor"
-      weight: 15
-      score: 4
-      note: "own rules +1.5; simulation or back-testing +1.5"
-      evidence: Vendor-stated
-    - criterion: "Validation and audit for examiners"
-      weight: 15
-      score: 2.5
-      note: "change log (log_only) +0.5; alert audit trail +1"
-      evidence: Vendor-stated
-    - criterion: "Implementation and data integration"
-      weight: 15
-      score: 1
-      note: "no evidence found"
-      evidence: Vendor-stated
-    - criterion: "Sanctions screening of customers and payments"
-      weight: 10
-      score: 3.5
-      note: "4 core lists +1; payment screening +1; matching (fuzzy) +0.5"
-      evidence: Vendor-stated
-    - criterion: "Vendor risk and cost transparency"
-      weight: 5
-      score: 2.5
-      note: "confirmed ISO/IEC 27001 or SOC 2 +1.5"
-      evidence: Vendor-stated
-# end AML Banks score
-  fraud-prevention:
-    score: 3.2
-    methodology: fraud-1.0
-    scored: '2026-11-27'
-    breakdown:
-    - {key: coverage, score: 4.5}
-    - {key: signals, score: 2.5}
-    - {key: decisioning, score: 3}
-    - {key: investigations, score: 2.5}
-    - {key: fit, score: 3}
-    - {key: integration, score: 2}
-    - {key: trust, score: 4}
-    - {key: pricing, score: 2}
+    - {key: rules, criterion: Rules and testing, weight: 20, score: 3.25}
+    - {key: alerts, criterion: Alert handling, weight: 25, score: 3.63}
+    - {key: data, criterion: Data and integration, weight: 15, score: 1.19}
+    - {key: detection, criterion: Detection, weight: 15, score: 3.25}
+    - {key: audit, criterion: Reporting and audit, weight: 15, score: 2.88}
+    - {key: pricing, criterion: Pricing, weight: 5, score: 2}
+    - {key: trust, criterion: Trust and support, weight: 5, score: 3}

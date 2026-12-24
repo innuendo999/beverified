@@ -1,0 +1,5 @@
+{#- Our own numbers from the AML Fines Tracker as a tile grid (one tile per action, in tracker order), computed in
+    amlRiskAssessmentView.js; the build fails if the finding stops holding. Same tile language as the guide covers. -#}
+{%- set t = amlRiskAssessmentView.tracker -%}
+<figure class="gf-tiles"><div class="gf-tiles__grid" role="img" aria-label="{{ t.total }} actions in our AML Fines Tracker; {{ t.us | length + t.customer | length }} name the AML risk assessment: {{ t.us | length }} US cease-and-desist orders and {{ t.customer | length }} European cases about customer risk">{% for k in t.tiles %}<i{% if k %} class="is-{{ k }}"{% endif %}></i>{% endfor %}</div>
+<figcaption><dl class="gf-stats"><div><dt>Actions in our tracker searched</dt><dd>{{ t.total }}</dd></div><div><dt><i class="gf-key is-named" aria-hidden="true"></i>Name the AML risk assessment</dt><dd>{{ t.us | length + t.customer | length }}</dd></div><div><dt><i class="gf-key is-us" aria-hidden="true"></i>US orders: cease-and-desist</dt><dd>{{ t.us | length }} of {{ t.us | length }}</dd></div></dl></figcaption></figure>

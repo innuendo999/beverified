@@ -1,0 +1,9 @@
+{#- CPF statuses (situação cadastral) for the guide "How to Verify a Brazilian CPF". Data: src/_data/cpf.yml (statuses).
+Marks read by shape: open ring = continue, half ring = review, bar = do not accept. The onboarding line is our reading,
+not a rule from the Receita. No blank lines inside the markup. -#}
+{%- set st = cpf.statuses -%}
+<figure class="art-fig amx-fig cps"><ul class="cps__list">
+{%- for s in st.items %}
+<li class="cps__row cps__row--{{ s.state }}"><span class="cps__m" aria-hidden="true"></span><div class="cps__who"><strong lang="pt">{{ s.pt }}</strong>{% if s.en != s.pt %}<span class="cps__en">{{ s.en }}</span>{% endif %}</div><p class="cps__what">{{ s.meaning }}</p><p class="cps__do"><span class="visually-hidden">At onboarding: </span>{{ s.onboarding }}</p></li>
+{%- endfor %}
+</ul><figcaption>The six statuses in article 2 of <a href="{{ st.url }}" rel="nofollow noopener" target="_blank">IN RFB nº 2.172/2024</a>, checked {{ st.checked }}. The onboarding column is BeVerified's reading, not a Receita rule; your own risk policy decides.</figcaption></figure>

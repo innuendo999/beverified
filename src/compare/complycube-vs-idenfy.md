@@ -15,7 +15,7 @@ takeaways:
   - "iDenfy can bill only approved verifications for $0.50 more per check, and sells 24/7 manual review by its own team as an add-on; ComplyCube's Starter plan charges only successful verifications."
   - "iDenfy has fuller KYB, with registry, UBO, company document and ongoing business monitoring checks; ComplyCube's company lookup sits on its quoted Growth plan."
   - "ComplyCube's identity service is on the UK DVS register; iDenfy's ISO/IEC 27001 certificate is published. Neither has an iBeta letter we could find, so both liveness claims are vendor-stated."
-  - "ComplyCube lists 13,000+ document types; iDenfy's homepage lists 3,500+ active government documents. Both cover 200+ countries and territories."
+  - "iDenfy lists 16,000+ government documents; ComplyCube's document guide lists 13,000+ document types. Both cover 200+ countries and territories."
 topics: [iDenfy, ComplyCube, Identity Verification, Comparisons]
 provider_slugs: [complycube, idenfy]
 ranking_keys: [identity-verification, kyc, kyb, cheap-kyc]
@@ -62,7 +62,7 @@ iDenfy and ComplyCube are two of the few identity verification vendors that publ
 
 ## Scores side by side
 
-Both are scored on the identity verification rubric of [our methodology](/methodology/). ComplyCube leads on coverage and integration, because it lists more document types and ships a web SDK alongside its mobile SDKs. The two tie on pricing, platform breadth and trust, and both score low on fraud defense, because neither has a liveness lab letter we could confirm.
+Both are scored on the identity verification rubric of [our methodology](/methodology/). ComplyCube leads on coverage and integration; on integration the difference is a web SDK alongside its mobile SDKs. The two tie on pricing, platform breadth and trust, and both score low on fraud defense, because neither has a liveness lab letter we could confirm.
 
 {% set block = "chart" %}{% include "v3/compare-block.njk" %}
 

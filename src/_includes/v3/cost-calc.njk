@@ -2,25 +2,29 @@
     Data: costCalc (src/_data/costCalc.js), the same figures as the Budget KYC calculator. Used in the KYC Pricing Index hero
     (front matter calculator: true) and on the embed page. Set calcEmbed = true before including to drop the internal links. -#}
 <section class="card bcalc pcalc" id="calculator" aria-labelledby="pcalc-h">
-  <div class="bcalc__head">
+  <form class="pcalc__panel" onsubmit="return false">
     {% set hTag = "h1" if calcEmbed else "h2" %}<{{ hTag }} id="pcalc-h" class="h-section m-0">What will KYC cost you?</{{ hTag }}>
-  </div>
-  <form class="bcalc__form" onsubmit="return false">
-    <div class="bcalc__field">
+    <div class="pcalc__volume">
       <label for="pcalc-vol">Verifications a month</label>
-      <input id="pcalc-vol" type="number" min="1" step="50" value="1000" inputmode="numeric">
-      <div class="bcalc__presets" role="group" aria-label="Common volumes">
+      <input id="pcalc-vol" type="text" value="1,000" inputmode="numeric" autocomplete="off" maxlength="11">
+    </div>
+    <div class="pcalc__slider">
+      <input id="pcalc-range" type="range" min="0" max="200" step="1" value="74" aria-label="Verifications a month, slider" aria-valuetext="1,000">
+      <div class="pcalc__ticks" role="group" aria-label="Common volumes">
         {%- for v in [[100, "100"], [1000, "1,000"], [10000, "10,000"], [50000, "50,000"]] %}<button type="button" value="{{ v[0] }}" aria-pressed="{{ 'true' if v[0] == 1000 else 'false' }}">{{ v[1] }}</button>{% endfor %}
       </div>
     </div>
-    <fieldset class="bcalc__field">
+    <fieldset class="pcalc__extras">
       <legend>Add to each check</legend>
-      <label class="bcalc__check"><input id="pcalc-aml" type="checkbox"> AML screening at onboarding</label>
-      <label class="bcalc__check"><input id="pcalc-mon" type="checkbox"> Ongoing monitoring</label>
+      <label class="pcalc__switch" for="pcalc-aml"><span>AML screening at onboarding</span><input id="pcalc-aml" type="checkbox"></label>
+      <label class="pcalc__switch" for="pcalc-mon"><span>Ongoing monitoring</span><input id="pcalc-mon" type="checkbox"></label>
     </fieldset>
   </form>
-  <p class="bcalc__caption" id="pcalc-caption" aria-live="polite">Document, liveness and face match always included. Sorted by your monthly cost, not by our ranking.</p>
-  <ol class="bcalc__list" id="pcalc-list"></ol>
+  <div class="pcalc__summary">
+    <p class="pcalc__lowest" id="pcalc-caption" aria-live="polite"></p>
+    <p class="bcalc__notes m-0">Document, liveness and face match always included. Sorted by your monthly cost, not by our ranking.</p>
+  </div>
+  <ol class="pcalc__list" id="pcalc-list"></ol>
   <p class="pcalc__more" id="pcalc-more-wrap" hidden><button type="button" class="btn btn--secondary" id="pcalc-more" aria-expanded="false">Show all providers with public prices</button></p>
   <p class="bcalc__notes" id="pcalc-unpriced" hidden></p>
   <noscript><p class="fs-14 c-body">The calculator needs JavaScript. The official price table below lists every published price.</p></noscript>
@@ -44,17 +48,29 @@
 &lt;p&gt;&lt;a href="{{ site.url }}/publications/kyc-pricing-index/"&gt;KYC Pricing Index by BeVerified&lt;/a&gt;&lt;/p&gt;</textarea>
   </details>
   {%- endif %}
+  <script type="application/json" id="pcalc-marks">{{ costCalc.marks | dump | safe }}</script>
   <script type="application/json" id="pcalc-data">{{ costCalc.priced | dump | safe }}</script>
 </section>
 <script>
 (function () {
   var data = JSON.parse(document.getElementById("pcalc-data").textContent);
-  var vol = document.getElementById("pcalc-vol"), aml = document.getElementById("pcalc-aml"), mon = document.getElementById("pcalc-mon");
+  var marks = JSON.parse(document.getElementById("pcalc-marks").textContent);
+  var vol = document.getElementById("pcalc-vol"), range = document.getElementById("pcalc-range");
+  var aml = document.getElementById("pcalc-aml"), mon = document.getElementById("pcalc-mon");
   var list = document.getElementById("pcalc-list"), cap = document.getElementById("pcalc-caption");
   var moreWrap = document.getElementById("pcalc-more-wrap"), more = document.getElementById("pcalc-more"), unp = document.getElementById("pcalc-unpriced");
-  var presets = [].slice.call(document.querySelectorAll(".pcalc .bcalc__presets button"));
+  var presets = [].slice.call(document.querySelectorAll(".pcalc__ticks button"));
   var target = {% if calcEmbed %}"_blank"{% else %}null{% endif %};
-  var all = false, TOP = 5;
+  var all = false, TOP = 5, n = 1000, rows = {}, capTimer = null;
+  // The slider is logarithmic: 100 to 50,000 in 200 steps. A step next to a common volume lands on it exactly.
+  var LO = 100, HI = 50000, STEPS = 200;
+  function toStep(v) { return Math.round(STEPS * Math.log(Math.min(HI, Math.max(LO, v)) / LO) / Math.log(HI / LO)); }
+  function fromStep(s) {
+    for (var i = 0; i < presets.length; i++) if (toStep(Number(presets[i].value)) === s) return Number(presets[i].value);
+    var v = LO * Math.pow(HI / LO, s / STEPS), unit = Math.pow(10, Math.floor(Math.log(v) / Math.LN10) - 1);
+    return Math.round(v / unit) * unit;
+  }
+  function count(x) { return x.toLocaleString("en-US"); }
   function money(x) { return x > 0 && x < 10 ? "$" + x.toFixed(2) : "$" + Math.round(x).toLocaleString("en-US"); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function monthly(m, n) {
@@ -64,7 +80,9 @@
     return m.value;
   }
   function render() {
-    var n = Math.max(1, Math.round(Number(vol.value) || 0));
+    range.value = toStep(n);
+    range.style.setProperty("--p", range.value / STEPS);
+    range.setAttribute("aria-valuetext", count(n));
     var wantAml = aml.checked, wantMon = mon.checked;
     presets.forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.value) === n)); });
     var priced = [], unpriced = [];
@@ -83,45 +101,68 @@
       else unpriced.push(p.name + (wantAml && p.opts.every(function (o) { return !o.amlIncl && o.amlAdd == null; }) ? " (no screening price)" : " (no monitoring price)"));
     });
     priced.sort(function (a, b) { return a.best.cost - b.best.cost; });
-    list.textContent = "";
-    (all ? priced : priced.slice(0, TOP)).forEach(function (x) {
+    var top = priced.length ? priced[priced.length - 1].best.cost : 1;
+    var shown = (all ? priced : priced.slice(0, TOP)).map(function (x, i) {
       var o = x.best.o, notes = [];
       if (o.min && !o.minOnTop && n * o.per < o.min) notes.push(o.plan + " minimum of " + money(o.min) + " applies");
       if (o.minOnTop) notes.push(o.plan + " minimum of " + money(o.min) + " added on top");
       if (wantMon && o.monitoring && o.monitoring.kind === "included") notes.push("Monitoring included in " + o.plan);
       else if (wantMon && x.best.monCost) notes.push("Monitoring " + money(x.best.monCost) + " a month");
-      list.appendChild(row(x.p, notes.concat(x.p.notes), money(x.best.cost) + " a month", o.plan + " · " + money(x.best.cost / n) + " per check"));
+      var r = rows[x.p.slug] || (rows[x.p.slug] = row(x.p));
+      r.li.classList.toggle("is-lowest", x.best.cost === priced[0].best.cost);
+      r.bar.style.width = Math.max(1, 100 * x.best.cost / top) + "%";
+      r.month.textContent = money(x.best.cost);
+      r.sub.textContent = money(x.best.cost / n) + " per check";
+      r.plan.textContent = o.plan;
+      r.notes.textContent = notes.concat(r.terms).join(" · ");
+      if (list.children[i] !== r.li) list.insertBefore(r.li, list.children[i] || null);
+      return r.li;
     });
+    while (list.children.length > shown.length) list.removeChild(list.lastChild);
     moreWrap.hidden = priced.length <= TOP;
     more.textContent = all ? "Show the cheapest " + TOP : "Show all " + priced.length + " providers with public prices";
     more.setAttribute("aria-expanded", String(all));
     unp.hidden = !unpriced.length;
     unp.textContent = unpriced.length ? "Not priced for these settings: " + unpriced.join(", ") + "." : "";
     var extras = [wantAml ? "AML screening" : "", wantMon ? "ongoing monitoring" : ""].filter(Boolean).join(" and ");
-    cap.textContent = n.toLocaleString("en-US") + " verifications a month" + (extras ? ", with " + extras : "") + ". Document, liveness and face match always included. Sorted by your monthly cost, not by our ranking.";
+    var lowest = priced.filter(function (x) { return x.best.cost === priced[0].best.cost; });
+    var text = lowest.length
+      ? "Lowest list price for " + count(n) + (n === 1 ? " check" : " checks") + " a month" + (extras ? " with " + extras : "") + ": " + lowest.map(function (x) { return x.p.name; }).join(" and ") + ", " + money(lowest[0].best.cost)
+      : "No provider publishes a full price for these settings.";
+    // Announced once the slider rests, not on every step.
+    clearTimeout(capTimer);
+    if (cap.textContent) capTimer = setTimeout(function () { cap.textContent = text; }, 200); else cap.textContent = text;
   }
-  function row(p, notes, monthlyText, sub) {
-    var li = el("li", "bcalc__row");
-    var main = el("div", "bcalc__main");
-    var top = el("div", "bcalc__top");
-    var a = el("a", "bcalc__name", p.name); a.href = p.url; if (target) a.target = target; top.appendChild(a);
-    main.appendChild(top);
-    var badges = el("div", "bcalc__badges");
+  function row(p) {
+    var r = { li: el("li", "pcalc__row"), terms: p.badges.filter(function (b) { return b.tone === "plain"; }).map(function (b) { return b.label; }).concat(p.notes) };
+    var who = el("div", "pcalc__who"), a = el("a", "pcalc__name"), m = marks[p.slug];
+    a.href = p.url; if (target) a.target = target;
+    if (m) { var img = el("img"); img.src = m.src; img.width = m.w; img.height = m.h; img.alt = m.icon ? "" : p.name; a.appendChild(img); }
+    if (!m || m.icon) a.appendChild(el("span", null, p.name));
+    who.appendChild(a);
     p.badges.forEach(function (b) {
-      var t = (b.tone === "proof" ? "◆ " : "") + b.label;
-      if (b.tone === "proof" && !target) { var l = el("a", "pill fs-12 bcalc__badge bcalc__badge--proof", t); l.href = "/kyc-certification-tracker/#" + p.slug; badges.appendChild(l); }
-      else badges.appendChild(el("span", "pill fs-12 bcalc__badge bcalc__badge--" + b.tone, t));
+      if (b.tone === "plain") return;
+      var t = (b.tone === "proof" ? "◆ " : "") + b.label, e = el(b.tone === "proof" && !target ? "a" : "span", "pcalc__proof pcalc__proof--" + b.tone, t);
+      if (e.tagName === "A") e.href = "/kyc-certification-tracker/#" + p.slug;
+      who.appendChild(e);
     });
-    main.appendChild(badges);
-    if (notes.length) main.appendChild(el("span", "bcalc__notes", notes.join(" · ")));
-    var cost = el("div", "bcalc__cost");
-    cost.appendChild(el("span", "bcalc__monthly", monthlyText));
-    cost.appendChild(el("span", "bcalc__sub", sub));
-    li.appendChild(main); li.appendChild(cost);
-    return li;
+    var mid = el("div", "pcalc__mid"), track = el("div", "pcalc__track");
+    track.setAttribute("aria-hidden", "true");
+    r.bar = el("span", "pcalc__bar"); track.appendChild(r.bar);
+    r.plan = el("span", "pcalc__plan"); r.notes = el("span", "bcalc__notes");
+    mid.appendChild(track); mid.appendChild(r.plan); mid.appendChild(r.notes);
+    var cost = el("div", "pcalc__cost"), line = el("span", "pcalc__month");
+    r.month = el("b"); line.appendChild(r.month); line.appendChild(document.createTextNode(" a month"));
+    r.sub = el("span", "bcalc__sub");
+    cost.appendChild(line); cost.appendChild(r.sub);
+    r.li.appendChild(who); r.li.appendChild(mid); r.li.appendChild(cost);
+    return r;
   }
-  presets.forEach(function (b) { b.addEventListener("click", function () { vol.value = b.value; render(); }); });
-  vol.addEventListener("input", render);
+  function set(v) { n = v; vol.value = count(n); render(); }
+  presets.forEach(function (b) { b.addEventListener("click", function () { set(Number(b.value)); }); });
+  range.addEventListener("input", function () { set(fromStep(Number(range.value))); });
+  vol.addEventListener("input", function () { var v = Number(vol.value.replace(/\D/g, "")); if (v > 0) { n = v; render(); } });
+  vol.addEventListener("blur", function () { vol.value = count(n); });
   [aml, mon].forEach(function (i) { i.addEventListener("change", render); });
   more.addEventListener("click", function () { all = !all; render(); });
   render();

@@ -18,6 +18,9 @@ export default {
             url, ...(d.who.photo ? { image: `${d.site.url}${d.who.photo}` } : {}),
             ...(d.who.linkedin ? { sameAs: [d.who.linkedin] } : {}),
             ...(d.who.expertise?.length ? { knowsAbout: d.who.expertise } : {}),
+            ...(d.who.certificates?.length ? { hasCredential: d.who.certificates.map((c) => ({
+              "@type": "EducationalOccupationalCredential", name: c.name, credentialCategory: c.kind, dateCreated: c.date,
+              recognizedBy: { "@type": "Organization", name: c.issuer } })) } : {}),
             worksFor: { "@id": `${d.site.url}/#organization` } },
           { "@type": "BreadcrumbList", itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: `${d.site.url}/` },

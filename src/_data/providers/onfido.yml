@@ -7,7 +7,7 @@ status: published
 seo:
   title: 'Onfido Review 2026: Pricing, Features & Alternatives | BeVerified'
   description: 'Onfido review: AI document and biometric identity verification, now sold as Entrust Identity Verification. Features, sales-only pricing, pros & cons, and alternatives.'
-  h1: 'Onfido Review 2026: Pricing, Features & Alternatives'
+  h1: 'Onfido Review'
   price_lead:
     items:
       - { label: 'Published pricing', as: '{v}.' }
@@ -29,8 +29,8 @@ link:
   url: https://www.entrust.com/products/identity-verification
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Onfido, now sold as Entrust Identity Verification, is an identity verification platform for enterprise teams that want developer SDKs, broad document coverage and the Workflow Studio no-code builder. Pricing is quoted by sales. Support responsiveness gets mixed reviews.'
 what_is:
 - Onfido is an AI-powered document and biometric identity-verification company founded in 2012, according to Entrust. Oxford University Innovation names its co-founders as Eamon Jubbawy, Ruhul Amin and Husayn Kassai, who started it as an Oxford startup. Its UK company, Onfido Ltd, was incorporated in December 2010 and is registered in London. Entrust completed its acquisition of Onfido in April 2024, when Onfido reported more than $140 million in annual revenue and over 1,200 customers. The product now sits in Entrust's identity-security portfolio as Entrust Identity Verification, described by Entrust as built on Onfido technology.
@@ -123,9 +123,9 @@ pros:
 - 'Near-global document coverage: more than 2,500 document types across 195 countries'
 - Liveness tested by iBeta to ISO/IEC 30107-3, with Level 2 letters for Onfido Liveness (2022)
 cons:
-- No published pricing; quoted via sales only
-- Enterprise focus can be pricier for mid-market teams than some competitors
-- Mixed reviews on support responsiveness
+- "No published pricing; quoted via sales only"
+- "Aimed at large contracts: Vendr buyer data puts the average at about $260,000 a year"
+- "Mixed reviews on support responsiveness"
 alternatives:
 - slug: jumio
   name: Jumio
@@ -199,9 +199,10 @@ capabilities:
     note: Watchlist reports, separate check
     source: 4
   adverse_media:
-    status: add_on
-    note: Watchlist AML report only
+    status: 'add_on'
+    note: in the AML variant of the watchlist report
     source: 20
+    checked: '2026-12-16'
   ongoing_monitoring:
     status: add_on
     note: Ongoing Monitoring on Watchlist reports, enabled per account
@@ -308,8 +309,104 @@ capabilities:
     source: 41
     checked: '2026-12-10'
     url: https://onfido.com/industries/gaming/
+  data_provenance:
+    status: 'yes'
+    note: ComplyAdvantage runs the newer Watchlist Mesh screening
+    source: 20
+    checked: '2026-12-16'
+  retry_flow:
+    status: 'yes'
+    note: Retry task in Workflow Studio returns the person to the previous step; the client sets the limit
+    source: 44
+    checked: '2026-12-17'
+  fallback_route:
+    status: 'yes'
+    note: Country database check first, then document and biometrics in the same Studio workflow
+    source: 45
+    checked: '2026-12-17'
+  cdd_questionnaire:
+    status: 'not_disclosed'
+    note: No page on own questions for individuals in the docs index, search or workflow pages
+    checked: '2026-12-17'
+  refresh_expiry:
+    status: 'not_disclosed'
+    note: Expiry is checked at verification time only; no later notice found
+    checked: '2026-12-17'
+  refresh_risk:
+    status: 'not_disclosed'
+    note: No scheduled or risk-based repeat of identity checks found; only watchlist monitoring
+    checked: '2026-12-17'
+  evidence_export:
+    status: 'yes'
+    note: 'Evidence Folder: one ZIP per workflow run with a signed PDF summary and the captured media; must be enabled for the account'
+    source: 46
+    checked: '2026-12-17'
+  document_list:
+    status: 'yes'
+    note: Public table by country for Document Report Instant, about 131 countries. The larger catalogue behind the full document report is in a page filter that does not load for our reader
+    source: 47
+    checked: '2026-12-17'
+  exit_terms:
+    status: 'yes'
+    note: 'Entrust customer DPA: return or deletion on request after the agreement ends (6.14) and a yearly audit right with 60 days notice (6.12.1)'
+    source: 48
+    checked: '2026-12-17'
+  kyc_offer:
+    status: 'yes'
+    note: US guide offers market ready workflows for financial institutions, including CIP
+    source: 49
+    checked: '2026-12-17'
+  kyc_delivery:
+    status: one_contract
+    note: Document, biometric, data checks and watchlist screening sold by Entrust and available in one workflow
+    source: 50
+    checked: '2026-12-17'
+  list_coverage:
+    status: 'yes'
+    note: Public source list names OFAC SDN, the EU consolidated list and the Bank of England list (described as UN, EU and UK targets)
+    source: 51
+    checked: '2026-12-17'
+  pep_tiers:
+    status: 'partial'
+    note: Close associates covered in Watchlist Mesh; no PEP levels described and relatives not named
+    source: 52
+    checked: '2026-12-17'
+  fuzzy_matching:
+    status: 'partial'
+    note: Matching sensitivity can be set per account, but only through Entrust Support
+    source: 53
+    checked: '2026-12-17'
+  source_of_funds:
+    status: 'not_disclosed'
+    note: Not mentioned in the docs index, search or AML page
+    checked: '2026-12-17'
+  device_intelligence:
+    status: 'yes'
+    note: Device Intelligence report in Workflow Studio; some signals depend on the SDK used
+    source: 54
+    checked: '2026-12-17'
+  doc_reuse:
+    status: 'yes'
+    note: Repeat Attempts compares a document with earlier ones in the client database, to catch the same document with small changes
+    source: 55
+    checked: '2026-12-17'
+  case_management:
+    status: 'partial'
+    note: Workflows can end in a review state handled by the client; the same page recommends a separate case management system for managing applicant status
+    source: 44
+    checked: '2026-12-17'
+  db_verification:
+    status: 'partial'
+    note: US CIP sources named by type only; the Australian Document Verification Service is named (https://documentation.identity.entrust.com/guide/identity-enhanced-report.md). Guides for US driving licence data, Mexico INE and India tax ID exist but were not read
+    source: 49
+    checked: '2026-12-17'
+  retention_controls:
+    status: 'yes'
+    note: Client-set retention for fraud-related data; applicants can be deleted by API with a 20 day default delay
+    source: 56
+    checked: '2026-12-17'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
     note: API reference readable without login
@@ -397,19 +494,24 @@ certifications:
   source: 14
 - name: NIST SP 800-63-3 IAL2
   program: other
-  what: US identity assurance level 2
-  status: vendor_stated
-  source: 14
+  what: Entrust Identity Verification Platform, identity proofing component at IAL2, good standing, approved to Oct 2027
+  status: confirmed
+  source: 43
+- name: KJM approval (Germany)
+  program: other
+  what: Age verification, on the German regulator's public list (Onfido, listed October 2020)
+  status: confirmed
+  source: 42
 user_ratings:
 - platform: G2
   rating: 4.4
-  count: 157
-  checked: '2026-10'
+  count: 161
+  checked: '2026-12'
   url: https://www.g2.com/products/onfido/reviews
 - platform: Capterra
   rating: 4.5
   count: 31
-  checked: '2026-10'
+  checked: '2026-12'
   url: https://www.capterra.com/p/200047/Onfido/reviews/
 - platform: Gartner Peer Insights
   rating: 4.3
@@ -453,15 +555,15 @@ sources:
 - title: Entrust Identity Verification
   publisher: Entrust
   url: https://www.entrust.com/products/identity-verification
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Global ID verification, supported documents
   publisher: Entrust
   url: https://www.entrust.com/products/identity-verification/document-verification/supported-documents/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Document verification solutions
   publisher: Entrust
   url: https://www.entrust.com/products/identity-verification/document-verification
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Watchlist screening and monitoring solutions
   publisher: Entrust
   url: https://www.entrust.com/products/identity-verification/data-verification/watchlist
@@ -505,7 +607,7 @@ sources:
 - title: Entrust Identity Verification to support compliance
   publisher: Entrust
   url: https://www.entrust.com/products/identity-verification/compliance
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'Digital verification services register: Entrust IDV (Onfido Ltd)'
   publisher: GOV.UK
   url: https://www.access-dvs-register.service.gov.uk/register/service-details?serviceId=267
@@ -529,7 +631,7 @@ sources:
 - title: 'Watchlist reports (developer documentation)'
   publisher: Entrust
   url: https://documentation.identity.entrust.com/guide/watchlist-reports
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: API reference (regions, sandbox, support)
   publisher: Entrust
   url: https://documentation.identity.entrust.com/api/latest
@@ -573,11 +675,11 @@ sources:
 - title: eID Verification (developer guide)
   publisher: Entrust
   url: https://documentation.identity.entrust.com/guide/eid-verification/
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: ETSI certified IDV (developer guide)
   publisher: Entrust
   url: https://documentation.identity.entrust.com/guide/etsi-certified-idv/
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Onfido status
   publisher: Entrust
   url: https://status.onfido.com/
@@ -614,6 +716,66 @@ sources:
   publisher: onfido
   url: https://onfido.com/industries/gaming/
   accessed: '2026-12'
+- title: "Systems rated positively for closed user groups and age verification"
+  publisher: "KJM (Kommission für Jugendmedienschutz)"
+  url: https://www.kjm-online.de/themen/technischer-jugendmedienschutz/
+  accessed: '2026-12'
+- title: "International Trust Status List"
+  publisher: "Kantara Initiative"
+  url: https://kantarainitiative.org/trust-status-list/
+  accessed: '2026-12'
+- title: Workflow studio product
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/getting-started/workflow-studio-product.md
+  accessed: '2026-12'
+- title: Identity enhanced report
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/identity-enhanced-report/
+  accessed: '2026-12'
+- title: Etsi certified idv
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/etsi-certified-idv.md
+  accessed: '2026-12'
+- title: Supported documents instant
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/supported-documents-instant.md
+  accessed: '2026-12'
+- title: Dpa entrust acting as processor
+  publisher: Onfido
+  url: https://www.entrust.com/sites/default/files/documentation/licensingandagreements/dpa---entrust-acting-as-processor.pdf
+  accessed: '2026-12'
+- title: Usa
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/usa.md
+  accessed: '2026-12'
+- title: Anti money laundering aml
+  publisher: Onfido
+  url: https://www.entrust.com/use-case/anti-money-laundering-aml
+  accessed: '2026-12'
+- title: Watchlists
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/watchlists.md
+  accessed: '2026-12'
+- title: Watchlist reports
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/watchlist-reports.md
+  accessed: '2026-12'
+- title: Watchlist screening configurations
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/watchlist-screening-configurations.md
+  accessed: '2026-12'
+- title: Device intelligence report
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/device-intelligence-report.md
+  accessed: '2026-12'
+- title: Repeat attempts
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/repeat-attempts.md
+  accessed: '2026-12'
+- title: Data deletion
+  publisher: Onfido
+  url: https://documentation.identity.entrust.com/guide/data-deletion.md
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -624,15 +786,17 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
-- onfido.com redirects to Entrust and link.url points to entrust.com. Owner to decide whether the outbound link type, logo or wordmark should change to Entrust.
-- Office locations beyond the London registered office (old page listed New York, Albuquerque, Lisbon, Singapore) not confirmed on any page opened; still omitted.
-- AWS Marketplace listing could not be opened (robots block); availability there still unconfirmed and not claimed.
-- Entrust's Remote IDV Practice Statement (Dec 2025) says Facial Similarity Motion holds iBeta PAD Level 1 and Level 2; iBeta's public list shows only Level 1 for Motion v2.0 (Jul 2026). Level 2 for Motion not shown as confirmed.
-- ISO/IEC 27001:2022, SOC 2 Type II, ETSI TS 119 461 / EN 319 401 and NIST 800-63-3 IAL2 are vendor-stated; no certificate, audit report or register entry opened.
-- Gartner Peer Insights shows 4.3 from 47 ratings in the identity verification market and 4.4 from 60 on the all-markets product page; the market page is used.
-- 'Certification re-check 2026-11-20: iBeta lists an Entrust Level 2 letter dated 4 Nov 2026 for Facial Similarity Report: Motion v2 (Samsung Galaxy S26, iPhone 17, web on Safari); letter opened, signed by iBeta. Added as a confirmed entry. Highest iBeta level unchanged (Level 2), so no score input changes.'
-- '2026-12-01: added capabilities liveness_mode (active, source 38) and liveness_offer (platform, source 39) from the vendor''s own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged.'
-- '2026-12-01: re-check of liveness fields against a second pass: liveness_offer both (was platform), source 40. Not scored.'
+- "Kantara trust status list read in the browser on 16 Dec 2026."
+- "KJM list read in full in the browser on 16 Dec 2026 (17 pages)."
+- "Re-check 2026-12-16 (entrust.com and its documentation): 2,500+ documents, 195 countries, no prices. ETSI version conflict: the product page says certified to ETSI TS 119 461 v2.1.1, the documentation says v1.1.1; no certificate opened. eID Verification is still described as planned. Watchlist Mesh screening runs on ComplyAdvantage."
+- "onfido.com redirects to Entrust and link.url points to entrust.com. Owner to decide whether the outbound link type, logo or wordmark should change to Entrust."
+- "Office locations beyond the London registered office (old page listed New York, Albuquerque, Lisbon, Singapore) not confirmed on any page opened; still omitted."
+- "AWS Marketplace listing could not be opened (robots block); availability there still unconfirmed and not claimed."
+- "Entrust's Remote IDV Practice Statement (Dec 2025) says Facial Similarity Motion holds iBeta PAD Level 1 and Level 2; iBeta's public list shows only Level 1 for Motion v2.0 (Jul 2026). Level 2 for Motion not shown as confirmed."
+- "Gartner Peer Insights shows 4.3 from 47 ratings in the identity verification market and 4.4 from 60 on the all-markets product page; the market page is used."
+- "Certification re-check 2026-11-20: iBeta lists an Entrust Level 2 letter dated 4 Nov 2026 for Facial Similarity Report: Motion v2 (Samsung Galaxy S26, iPhone 17, web on Safari); letter opened, signed by iBeta. Added as a confirmed entry. Highest iBeta level unchanged (Level 2), so no score input changes."
+- "2026-12-01: added capabilities liveness_mode (active, source 38) and liveness_offer (platform, source 39) from the vendor's own pages for the liveness ranking fit filter. Not scored; score, last_verified and category_scores unchanged."
+- "2026-12-01: re-check of liveness fields against a second pass: liveness_offer both (was platform), source 40. Not scored."
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
@@ -670,50 +834,12 @@ liveness:
     source: 37
     checked: '2026-12'
 category_scores:
-# IDV score: generated by scripts/rescore-idv.mjs, do not edit
-  identity-verification:
-    score: 3.9
-    grade: Very Good
-    methodology: idv-1.0
-    scored: '2026-11-17'
-    breakdown:
-    - criterion: "Fraud defense"
-      weight: 30
-      score: 4
-      note: "PAD Level 2 lab result"
-      evidence: independent
-    - criterion: "Coverage"
-      weight: 20
-      score: 5
-      note: "195 countries and territories, NFC, document fraud checks, a route without a document"
-      evidence: vendor
-    - criterion: "Pricing and total cost"
-      weight: 15
-      score: 2
-      note: "no published price, quoted by sales"
-      evidence: vendor
-    - criterion: "Integration and user flow"
-      weight: 15
-      score: 4
-      note: "public API docs, web, iOS and Android SDKs, no-code or hosted flow, human review offered, hours not published"
-      evidence: vendor
-    - criterion: "Compliance fit"
-      weight: 15
-      score: 4
-      note: "ISO 27001 or SOC 2 vendor-stated, confirmed on a register: UK DIATF, data residency or on-premises"
-      evidence: independent
-    - criterion: "Platform breadth"
-      weight: 5
-      score: 3
-      note: "sanctions and PEP screening, proof of address"
-      evidence: vendor
-# end IDV score
 # eKYC score: generated by scripts/rescore-ekyc.mjs, do not edit
   e-kyc:
     score: 3.6
     grade: Very Good
     methodology: ekyc-1.0
-    scored: '2026-11-30'
+    scored: '2026-12-17'
     breakdown:
     - criterion: "Accepted routes"
       weight: 25
@@ -746,20 +872,58 @@ category_scores:
       note: "no published price, quoted by sales"
       evidence: vendor
 # end eKYC score
+# IDV score: generated by scripts/rescore-idv.mjs, do not edit
+  identity-verification:
+    score: 3.9
+    grade: Very Good
+    methodology: idv-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Fraud defense"
+      weight: 30
+      score: 4
+      note: "PAD Level 2 lab result"
+      evidence: independent
+    - criterion: "Coverage"
+      weight: 20
+      score: 5
+      note: "195 countries and territories, NFC, document fraud checks, a route without a document"
+      evidence: vendor
+    - criterion: "Pricing and total cost"
+      weight: 15
+      score: 2
+      note: "no published price, quoted by sales"
+      evidence: vendor
+    - criterion: "Integration and user flow"
+      weight: 15
+      score: 4
+      note: "public API docs, web, iOS and Android SDKs, no-code or hosted flow, human review offered, hours not published"
+      evidence: vendor
+    - criterion: "Compliance fit"
+      weight: 15
+      score: 4.5
+      note: "ISO 27001 or SOC 2 vendor-stated, confirmed on a register: UK DIATF, Kantara IAL2, data residency or on-premises"
+      evidence: independent
+    - criterion: "Platform breadth"
+      weight: 5
+      score: 3
+      note: "sanctions and PEP screening, proof of address"
+      evidence: vendor
+# end IDV score
 # Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
   liveness-detection:
-    score: 3.3
+    score: 3.4
     grade: Good
     methodology: liveness-1.1
-    scored: '2026-12-01'
-    unrounded: 3.275
-    evidence_share: {independent: 33, vendor: 41, base: 26}
-    rank_range: [7, 10]
+    scored: '2026-12-17'
+    unrounded: 3.375
+    evidence_share: {independent: 35, vendor: 40, base: 25}
+    rank_range: [7, 11]
     breakdown:
     - criterion: "Presentation attack defence"
       weight: 25
       score: 3.5
-      note: "iBeta Level 2 (Jun 2022), tested version 53 months old"
+      note: "iBeta Level 2 (Jun 2022), tested version 54 months old"
       parts: {independent: 3.5, vendor: 0, base: 0}
     - criterion: "Injection and deepfake defence"
       weight: 25
@@ -773,9 +937,9 @@ category_scores:
       parts: {independent: 0, vendor: 1.5, base: 2}
     - criterion: "Independent assurance"
       weight: 10
-      score: 3.5
-      note: "Confirmed on a register: UK DIATF"
-      parts: {independent: 2, vendor: 0, base: 1.5}
+      score: 4.5
+      note: "Confirmed on a register: UK DIATF, Kantara IAL2"
+      parts: {independent: 3, vendor: 0, base: 1.5}
     - criterion: "Biometric data and security"
       weight: 10
       score: 4.5
@@ -792,3 +956,52 @@ category_scores:
       note: "Price on request"
       parts: {independent: 0, vendor: 0, base: 2}
 # end Liveness score
+# KYC score: generated by scripts/rescore-kyc.mjs, do not edit
+  kyc:
+    score: 3.4
+    unrounded: 3.400
+    grade: Good
+    methodology: kyc-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Risk decision"
+      weight: 25
+      score: 2.5
+      note: "sanctions lists named (+0.5), adverse media (+0.5), proof of address (+0.5)"
+      evidence: vendor
+    - criterion: "Good customers get through"
+      weight: 10
+      score: 4.5
+      note: "retry in the same session (+1.5), second route in the same flow (+1.5), human review (+0.5)"
+      evidence: vendor
+    - criterion: "Fraud and repeat accounts"
+      weight: 20
+      score: 4.5
+      note: "IDV fraud defense 4 (PAD Level 2 lab result); repeat accounts 5 (1:N face search (+2), device or IP linking (+1), repeat document detection (+1))"
+      evidence: mixed
+    - criterion: "File and audit"
+      weight: 15
+      score: 3
+      note: "audit trail (+1), export of the full file (+1)"
+      evidence: vendor
+    - criterion: "Market coverage"
+      weight: 10
+      score: 2.5
+      note: "documents listed by country (+1), NFC chip reading (+0.5)"
+      evidence: vendor
+    - criterion: "Cost of a full KYC"
+      weight: 5
+      score: 2
+      note: "no published price"
+      evidence: vendor
+    - criterion: "Launch and pilot"
+      weight: 5
+      score: 3.5
+      note: "public API docs (+1), hosted or no-code flow (+1), web, iOS and Android SDKs (+0.5)"
+      evidence: vendor
+    - criterion: "Vendor assurance"
+      weight: 10
+      score: 4.5
+      note: "public identity scheme: UK DVS, Kantara IAL2 (+1.5), ISO 27001 or SOC 2 stated (+0.5), public sub-processor list (+0.5), retention controls (+0.5), public exit terms (+0.5)"
+      evidence: independent
+# end KYC score

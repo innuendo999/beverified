@@ -2,18 +2,19 @@ slug: fraud-prevention
 url: /providers/fraud-prevention/
 seo:
   title: Best Fraud Prevention Solutions for Banks and Fintechs in 2026 | BeVerified
-  description: 'SEON, Sardine and Unit21 lead our 2026 fraud prevention ranking for banks and fintechs, compared on fraud coverage, signals, decisioning and investigations.'
-  h1: Best Fraud Prevention Solutions for Banks and Fintechs in 2026
+  description: "SEON, DataVisor and Sardine lead our 2026 fraud prevention ranking for banks and fintechs, compared on fraud coverage, signals, decisioning and investigations."
+  h1: Best Fraud Prevention Solutions for Banks and Fintechs
 breadcrumb_label: Best Fraud Prevention Solutions
-quick_answer: 'SEON is our top fraud prevention pick for banks and fintechs: it combines device, behavioural and consortium signals and lets teams backtest a rule before it goes live. Sardine is second for spotting coached and remote-controlled sessions, and Unit21 third for investigations and sub-150 ms payment scoring. We compared 10 providers on fraud coverage, signals, decisioning and investigations.'
-last_verified: '2026-11-27'
-updated: '2026-11-27'
+quick_answer: "SEON is our top fraud prevention pick for banks and fintechs, because it joins device and behaviour signals with rules you can test first. DataVisor suits banks and credit unions that want checks, instant payments and AML cases on one platform, and Sardine those that fight coached scams. We compared 19 providers on fraud coverage, signals, decisioning and investigations."
+last_verified: '2026-12-14'
+updated: '2026-12-17'
 score_source: category
 score_label: Fraud score
 rubric: rubricFraud
 methodology_label: Fraud 1.0
 methodology_anchor: '#fraud-prevention'
-layout: v2
+layout: full
+list_heading: More fraud prevention solutions
 evidence: fraud
 price_source: record
 list_noun: fraud prevention solutions
@@ -23,13 +24,42 @@ explainer_html:
 
   <p>Fraud prevention software scores logins, payments and new accounts before they go through, and decides whether to approve, block, hold or ask for more proof. It draws on the payment itself, the device and how the customer behaves in the session, links between accounts, and fraud data shared across the vendor''s customers. Analysts work the alerts it raises in a case manager.</p>
 
-  <p>The losses have moved. A growing share of fraud now passes through a real login (<a href="/glossary/account-takeover/">account takeover</a>), or comes from a customer talked into sending money (<a href="/glossary/authorised-push-payment-fraud/">authorised push payment fraud</a>), often to a <a href="/glossary/money-mule/">money mule</a> account, so card and password checks alone miss it. In the UK, banks refund most of these scam losses under the <a href="https://www.psr.org.uk/information-for-consumers/app-scams-reimbursement-dashboard/" rel="nofollow">Payment Systems Regulator''s reimbursement rules</a>, and the EU has <a href="https://www.dlapiper.com/en/insights/publications/2026/03/psd3-and-psr" rel="nofollow">agreed similar duties</a> for bank impersonation scams, along with a payee name check (<a href="/glossary/confirmation-of-payee/">Confirmation or Verification of Payee</a>) on every credit transfer.</p>
+  <p>A growing share of fraud now passes through a real login (<a href="/glossary/account-takeover/">account takeover</a>), or comes from a customer talked into sending money (<a href="/glossary/authorised-push-payment-fraud/">authorised push payment fraud</a>), often to a <a href="/glossary/money-mule/">money mule</a> account, so card and password checks alone miss it.</p>'
+- html: '<h2>Fraud detection in banking</h2>
 
-  <h2>Vendors we have not reviewed yet</h2>
+  <p>Fraud detection in banking covers every channel a bank runs: card and account payments, checks, logins, new accounts, and the accounts that receive stolen money. The alerts often go to the same team, or draw on the same data, as AML monitoring, because a mule account is both a fraud case and a laundering case.</p>
 
-  <p>Featurespace, BioCatch, Alloy, DataVisor, Oscilar and Verafin also sell fraud prevention to banks and fintechs. They enter this ranking once their reviews are published, and the ranking is then scored again.</p>
+  <p>Checks still matter for US banks. In the <a href="https://frbservices.org/news/press-releases/042226-financial-institutions-report-rising-fraud-trends-major-payment-channels-criminal-tactics-evolve-risk-officer-survey-finds" rel="nofollow">Federal Reserve Financial Services 2026 Risk Officer Survey</a>, 60% of institutions reported check fraud, with counterfeit checks up 32%, and 75% saw debit card fraud attempts. Banks also run older core systems, some cannot send customer data to a public cloud, and their model risk teams have to review a vendor''s models much like their own (see <a href="/guide/ai-fraud-detection/#rules-that-apply-to-ai-fraud-models">the rules section of our AI fraud detection guide</a>).</p>'
+  matrix_columns: [fraud_check, fraud_scam, fraud_mule, fraud_ato, transaction_monitoring, deployment]
+  matrix_caption: 'Bank fraud coverage of the 19 ranked providers, from each provider''s own pages.'
+  after_html: '<p>DataVisor, Sardine, Hawk AI, ComplyAdvantage, NICE Actimize, Featurespace, Nasdaq Verafin, Abrigo and Mitek describe a <a href="/glossary/check-fraud/">check fraud</a> product; Unit21 lists checks among the rails it watches but does not describe check fraud detection. DataVisor, NICE Actimize, Quantexa, Hawk AI and Mitek offer on-premises deployment. Twelve of the 19 run fraud and AML monitoring in the core product; SEON, Sumsub and ComplyAdvantage sell AML monitoring as an add-on or on a higher plan, Socure describes it only as a separate control, and Experian CrossCore, BioCatch and Mitek describe none.</p>
 
-  <h2>Fraud prevention, AML monitoring and identity verification</h2>
+  <p>Questions a bank can add to its pilot:</p>
+
+  <ul>
+
+  <li>If checks matter to you, send images from your own returned and fraudulent checks and see what the system flags.</li>
+
+  <li>Ask for the model documentation your model risk team needs: the data the model uses, how it was validated, and what changes when the vendor retrains it.</li>
+
+  <li>Ask where customer data is stored and processed, and whether fraud and AML analysts work the same case.</li>
+
+  </ul>
+
+  <p>For AML tools built for banks, see <a href="/providers/aml/banks/">AML software for banks</a>.</p>'
+- html: '<h2>Payment fraud detection for banks</h2>
+
+  <p>Payment fraud detection at a bank scores each outgoing transfer before it leaves, and on instant rails a wrong approval cannot be undone. A FedNow payment settles in seconds and is <a href="https://www.stlouisfed.org/-/media/project/frbstl/stlouisfed/paese/fednow-overview-paese-29-sep-2023.pdf" rel="nofollow">irrevocable</a>, so the check has to run before the money is sent.</p>
+
+  <p>Regulators now make banks carry more of the cost of scams. In the UK, payment firms reimbursed 89% (£392.5m) of the money lost to APP scams in the 21 months to 30 June 2026, on Faster Payments claims, according to the <a href="https://www.psr.org.uk/information-for-consumers/app-scams-reimbursement-dashboard/" rel="nofollow">Payment Systems Regulator''s dashboard</a> updated on 11 December 2026. In the euro area, payment providers have had to offer <a href="https://www.ecb.europa.eu/paym/retail/instant_payments/html/instant_payments_regulation.en.html" rel="nofollow">Verification of Payee</a>, a check of the payee''s name against the account, on every credit transfer, instant or not, since 9 October 2025; in other EU countries the date is 9 July 2027. In the US, 41% of institutions in the Federal Reserve survey above reported ACH scams aimed at account holders.</p>'
+  matrix_columns: [instant_payments, realtime_decisioning, payment_interventions, payee_verification, fraud_scam, behavioral_biometrics]
+  matrix_caption: 'Payment fraud controls of the 19 ranked providers, from each provider''s own pages.'
+  after_html: '<p>Two of the 19 describe a payee name check: Sumsub sells Verification of Payee for SEPA transfers as an add-on, and Experian offers it through CrossCore in the UK service. Sardine, Unit21 and Socure check the receiving account in other ways (ownership, a first-time payee, sanctions), Abrigo checks who owns the receiving account, DataVisor scores its risk, and BioCatch shares risk data on it between member banks. None of these is the payee name check under the UK or EU schemes. Experian also checks who owns a UK bank account through CrossCore. A bank that needs <a href="/glossary/confirmation-of-payee/">Confirmation of Payee</a> in the UK still needs a separate service, and should check that its fraud system can use the result.</p>
+
+  <p>DataVisor, Sardine, Alloy, Unit21, ComplyAdvantage and NICE Actimize name the instant rails they support, NICE Actimize only in a brochure; Nasdaq Verafin describes fraud detection for real-time payments. DataVisor, Oscilar, Alloy, Unit21, Hawk AI, Socure and BioCatch publish a decision time. Sardine, SEON, DataVisor, Oscilar, NICE Actimize, Unit21, Hawk AI, Alloy, Sumsub, Feedzai, Featurespace, Nasdaq Verafin and Abrigo describe more than approve or block: they can hold or flag a payment, step up authentication or warn the customer. Sardine and DataVisor are the only providers here with all four: named instant rails, those graduated responses, scam detection and behavioural biometrics.</p>
+
+  <p>This ranking covers fraud against banks and their customers. Tools that score card payments for online shops, such as Stripe Radar, Signifyd and Forter, are not in it.</p>'
+- '<h2>Fraud prevention, AML monitoring and identity verification</h2>
 
   <p><a href="/guide/transaction-monitoring-a-complete-guide/">AML transaction monitoring</a> looks for money laundering after the fact and leads to suspicious activity reports; fraud prevention tries to stop a loss before it happens. Several vendors here sell both on one platform, which helps when the same mule account shows up in both teams'' queues. Checks on the person at sign-up sit with <a href="/providers/identity-verification/">identity verification providers</a>; for AML tools see <a href="/providers/aml/">AML software</a> and <a href="/providers/aml/banks/">AML software for banks</a>.</p>
 
@@ -50,30 +80,38 @@ explainer_html:
   <p><a href="/methodology/#fraud-prevention">How we score fraud prevention solutions →</a></p>'
 faq:
 - q: What is the best fraud prevention solution for banks and fintechs?
-  a: SEON ranks first on our Fraud score, ahead of Sardine and Unit21. The order comes from public evidence on fraud coverage, signals, decisioning, investigations, fit for banks and fintechs, integration, trust and pricing, set out in our methodology.
+  a: SEON ranks first on our Fraud score, ahead of DataVisor and Sardine. The order comes from public evidence on fraud coverage, signals, decisioning, investigations, fit for banks and fintechs, integration, trust and pricing, set out in our methodology.
 - q: Which fraud prevention tools detect scam payments?
-  a: Sardine, Unit21, Hawk AI, ComplyAdvantage, NICE Actimize, Feedzai and Quantexa describe detection of scams where the customer is manipulated into paying. Feedzai describes delaying the payment, stepping up authentication or warning the customer in the session when a scam is likely.
+  a: SEON, DataVisor, Sardine, Oscilar, NICE Actimize, Hawk AI, Alloy, Unit21, Feedzai, Featurespace, BioCatch, ComplyAdvantage, Experian CrossCore and Quantexa describe detection of scams where the customer is manipulated into paying. Feedzai describes delaying the payment, stepping up authentication or warning the customer in the session when a scam is likely.
 - q: Which vendors cover check fraud?
-  a: Hawk AI, ComplyAdvantage and NICE Actimize describe check and deposit fraud, including mobile deposits and check image analysis in Hawk AI's case. Sardine and Unit21 list checks among the payment rails they monitor.
+  a: DataVisor, Sardine, Hawk AI, ComplyAdvantage, NICE Actimize, Featurespace, Nasdaq Verafin, Abrigo and Mitek describe check and deposit fraud, with check image analysis at Sardine, Hawk AI and Featurespace and mobile deposits at ComplyAdvantage. Unit21 lists checks among the payment rails it monitors.
+- q: Which fraud prevention vendors support FedNow and RTP?
+  a: DataVisor, Sardine, Alloy, Unit21, ComplyAdvantage and NICE Actimize name FedNow and RTP, NICE Actimize in its US real-time payments brochure. Sardine also names SEPA, Zelle and Faster Payments, Unit21 names Zelle, and ComplyAdvantage names Faster Payments. Nasdaq Verafin describes fraud detection for real-time payments. Hawk AI gives RTP only as an example, Oscilar names Zelle but not RTP or FedNow, and the others name no instant rail.
+- q: Do any of these vendors offer Confirmation of Payee or Verification of Payee?
+  a: Three of the 19 ranked providers describe a payee check. Sumsub sells Verification of Payee for SEPA transfers as an add-on, Experian offers Verification of Payee through CrossCore, and Abrigo checks who owns the receiving account for US wires and ACH payments. DataVisor, Sardine, Unit21, Socure and BioCatch check the receiving account in other ways, so a UK bank still needs a separate Confirmation of Payee service.
 - q: Can we test a rule before it blocks real customers?
-  a: SEON, Sardine, Unit21 and NICE Actimize describe testing rules on past data or in shadow mode on live traffic, and Sumsub describes a dry-run mode. For the others we found no such feature on their public pages.
+  a: Twelve of the 19 providers describe testing a rule before it goes live, on past data, in shadow mode or in a dry run. ComplyAdvantage offers only a sandbox for its monitoring rules, Abrigo tests scenarios in its AML product but does not describe it for payment fraud, and Experian CrossCore, Featurespace, Quantexa, Nasdaq Verafin and Mitek describe no rule testing.
 - q: Why are vendor detection rates not in the score?
-  a: Each vendor measures on different data, so their figures can't be compared, and no independent public test of fraud vendors exists that we could use. Run a pilot on your own history instead.
+  a: Vendor detection rates are not in the Fraud score because each vendor measures on its own data and no independent public test compares them. Run a pilot on your own history instead.
 segments_heading: 'Best pick by use case'
 segments:
 - segment: 'Banks and credit unions'
   slug: nice-actimize
-  reason: 'NICE Actimize covers all six fraud types we track, including check and deposit fraud, and can run on premises or in the cloud.'
+  reason: 'NICE Actimize covers all six fraud types we track, including check and deposit fraud, and runs on premises or as SaaS.'
 - segment: 'Neobanks and fintechs'
   slug: seon
   reason: 'SEON publishes a Starter plan, has public API documentation and SDKs, and lets teams backtest rules before they go live.'
-- segment: 'Scam and APP fraud'
+- segment: 'Scams on instant payments'
+  slug: sardine
+  reason: 'Sardine names RTP, FedNow, SEPA and Zelle, detects coached and remote-controlled sessions, and can step up checks instead of only blocking a payment.'
+- segment: 'In-session scam warnings'
   slug: feedzai
   reason: 'Feedzai describes scam detection with behavioural biometrics and can delay a payment, step up authentication or warn the customer in the session.'
 - segment: 'Fraud and AML on one platform'
   slug: unit21
   reason: 'Unit21 runs real-time payment fraud scoring next to AML transaction monitoring, case management and pre-filled SARs.'
 adjacent:
+- transaction-monitoring
 - aml/banks
 - aml
 - identity-verification

@@ -15,7 +15,7 @@ takeaways:
   - "BioCatch joins Visa's Value-Added Services portfolio, and its products will be incorporated into Visa's cyber, fraud, risk and security solutions."
   - "BioCatch is Visa's second fraud vendor purchase in two years, after Featurespace, which Visa bought in December 2024."
 topics: [BioCatch, Visa, Mergers and Acquisitions, Fraud Prevention, Behavioural Biometrics]
-provider_slugs: [seon, sardine, feedzai]
+provider_slugs: [biocatch, seon, sardine, feedzai]
 ranking_keys: [fraud-prevention]
 mention_orgs:
   - name: "Visa"

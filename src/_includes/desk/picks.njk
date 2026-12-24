@@ -1,0 +1,6 @@
+{#- Band card on /blog/ and section archives: picks, picksTitle, pid (heading id), pcls (band or list copy). -#}
+<section class="desk-picks {{ pcls }}" aria-labelledby="{{ pid }}">
+  <h2 id="{{ pid }}">{{ picksTitle }}</h2>
+  <ol>{% for a in picks %}<li data-kind="{{ a.data.section }}"><a href="{{ a.url }}">{% if loop.first and a.data.cover %}<img src="{{ a.data.cover }}" alt="" width="1600" height="900" decoding="async">{% endif %}<strong>{{ a.data.title }}</strong></a></li>{% endfor %}</ol>
+  <p class="desk-picks__mrz" aria-hidden="true"><span>{{ "THE VERIFIED DESK" | mrzLine }}</span><span>{{ ("BEVERIFIED ORG " + (arc.crumb | upper)) | mrzLine }}</span></p>
+</section>

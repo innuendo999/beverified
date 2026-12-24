@@ -3,7 +3,9 @@ layout: v3.njk
 ---
 {#- Provider review page. Travel Rule profiles (reviewProfiles.yml v4: true) use V4/V5; every other review uses
     V6 (owner, 2026-11-27), src/_includes/v3/review-v6.njk. Data: src/_data/providers/<slug>.yml. -#}
-{%- if v4 %}
+{%- if p.part_of %}
+{%- include "v3/review-retired.njk" %}
+{%- elif v4 %}
 {%- include "v3/review-v4.njk" %}
 {%- else %}
 {%- include "v3/review-v6.njk" %}

@@ -1,0 +1,66 @@
+---
+layout: v3.njk
+---
+{#- Feature guide: the custom design for guides built around a tool (owner, 18 to 20 Dec 2026). First used on
+    /guide/aml-risk-assessment/. Calm tinted bands per H2 section, "In this article" on the left as on other guides,
+    an author card under the H1, and the "Verified by BeVerified" receipt in place of the Key takeaways box: the
+    takeaways stay visible as "What we found" next to the sources we opened. No story, no section numbers, no kickers. -#}
+{%- set chapters = content | recapChapters -%}
+{%- set palette = feature_palette or ["mist", "white", "sand", "white", "sage", "white", "lilac"] -%}
+<div class="read-progress" aria-hidden="true"><span class="read-progress__bar"></span></div>
+<div class="rc rc--guide gf desk" data-kind="{{ section }}">
+  {%- include "desk/band.njk" %}
+  {%- if chapters.list.length > 1 %}
+  <nav class="toc rc-toc" aria-label="In this article" data-rc-toc>
+    <div class="toc__title">In this article</div>
+    {%- for c in chapters.list %}<a href="#{{ c.id }}" data-rc-toc-link>{{ c.title }}</a>{% endfor %}
+  </nav>
+  {%- endif %}
+  <main id="main">
+    <section class="rc-ch rc-band--paper rc-intro"><div class="rc-wrap rc-prose">
+      {{ chapters.intro | safe }}
+      {%- include "desk/slip.njk" -%}
+    </div></section>
+    {%- for c in chapters.list %}
+    <section class="rc-ch rc-band--{{ palette[loop.index0 % palette.length] }}" aria-labelledby="{{ c.id }}"><div class="rc-wrap rc-prose">
+      {{ c.html | safe }}
+    </div></section>
+    {%- endfor %}
+    <section class="rc-ch rc-band--paper"><div class="rc-wrap">
+      {%- if feature_next.length %}
+      <h2 id="next" class="rc-h3">Keep going</h2>
+      <ul class="gf-next">{% for n in feature_next %}<li><a href="{{ n.url }}"><strong>{{ n.title }}</strong><span>{{ n.text }}</span></a></li>{% endfor %}</ul>
+      {%- endif %}
+      {%- if faq.length %}
+      <div class="gf-faq rc-gap"><h2 id="faq" class="gf-faq__h">FAQ</h2>
+      <div class="rc-faq">{% for f in faq %}<details{% if loop.first %} open{% endif %}><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>{% endfor %}</div></div>
+      {%- endif %}
+      {%- if au %}
+      <section class="card author-box rc-gap" aria-label="About the author">
+        <img class="avatar avatar--lg" src="{{ au.photo }}" alt="{{ au.name }}">
+        <div>
+          <div class="author-box__name">{{ au.name }}</div>
+          <div class="author-box__role">{{ au.role }}</div>
+          <p>{{ au.bio }}</p>
+          <div class="author-box__meta">{% if au.url %}<a href="{{ au.url }}">Author profile →</a>{% endif %}<a href="{{ site.v3.methodologyHref }}">Editorial standards →</a></div>
+        </div>
+      </section>
+      {%- endif %}
+      {% include "desk/end.njk" %}
+    </div></section>
+  </main>
+</div>
+{%- include "desk/source-cards.njk" -%}
+<script>
+/* "In this article" as on other guides (left, sticky), plus scroll spy. Hidden below 1025px, as on other guides. */
+(function () {
+  var nav = document.querySelector("[data-rc-toc]"); if (!nav || !("IntersectionObserver" in window)) return;
+  var links = [].slice.call(nav.querySelectorAll("[data-rc-toc-link]"));
+  var on = function (id) { links.forEach(function (a) { var y = a.getAttribute("href") === "#" + id; a.classList.toggle("is-on", y); if (y) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); };
+  var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) on(e.target.getAttribute("data-rc-id")); }); }, { rootMargin: "-35% 0px -55% 0px" });
+  var main = document.getElementById("main"), wide = window.matchMedia("(min-width: 1025px)");
+  var edge = function () { nav.classList.toggle("is-gone", wide.matches && main.getBoundingClientRect().bottom < nav.offsetHeight + 140); };
+  window.addEventListener("scroll", edge, { passive: true }); edge();
+  links.forEach(function (a) { var h = document.getElementById(a.getAttribute("href").slice(1)), sec = h && h.closest("section"); if (sec) { sec.setAttribute("data-rc-id", h.id); io.observe(sec); } });
+})();
+</script>

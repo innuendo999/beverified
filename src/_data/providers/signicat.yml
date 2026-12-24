@@ -5,11 +5,11 @@ status: published
 seo:
   title: 'Signicat Review 2026: Pricing, Features & Alternatives | BeVerified'
   description: 'Signicat review: pan-European digital identity platform with 35+ eID methods and wallets, built through years of acquisitions. Features, pricing, pros & cons, alternatives.'
-  h1: 'Signicat Review 2026: Pricing, Features & Alternatives'
+  h1: 'Signicat Review'
 logo:
   src: /assets/img/logos/signicat.png
   background: '#6A3FE8'
-  wordmark: null
+  wordmark: /assets/img/wordmarks/signicat.png
 tagline: Pan-European digital identity platform built through a decade of acquisitions
 score: 3.4
 methodology: v3.1
@@ -22,11 +22,11 @@ link:
   url: https://www.signicat.com
   type: null
   legacy_rel: nofollow sponsored
-last_verified: '2026-10-22'
-updated: '2026-11-27'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-16'
+updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
 verdict: 'Signicat is an eKYC provider for pan-European onboarding, with 35+ mostly European eID methods and wallets, VideoID and e-signing from an EU qualified trust service provider. Pricing is quoted, with setup, subscription and transaction fees and a free developer account. Its strength is concentrated in Europe, and products from many acquisitions can feel less unified.'
 what_is:
-- Signicat is a digital-identity and electronic-trust platform that has operated since 2006, headquartered in Trondheim, Norway, and owned by Nordic Capital since 2019. It covers identity proofing, authentication, electronic signing and trust orchestration, and says more than 21,000 companies use its solutions. It grew through acquisitions including Connectis, Encap, Dokobit, Electronic IDentification, the UK anti-fraud and identity specialist Sphonic (2022) and Inverid, maker of the NFC-based ReadID (2025).
+- "Signicat is a digital-identity and electronic-trust platform that has operated since 2006, headquartered in Trondheim, Norway, and owned by Nordic Capital since 2019. It covers identity proofing, authentication, electronic signing and trust orchestration, and says more than 25,000 customers in over 45 countries use it. It grew through acquisitions including Connectis, Encap, Dokobit, Electronic IDentification, the UK anti-fraud and identity specialist Sphonic (2022) and Inverid, maker of the NFC-based ReadID (2025)."
 features:
 - 35+ electronic-ID (eID) methods and digital wallets, mostly European.
 - ID document and biometric verification, including NFC chip reading through ReadID.
@@ -53,17 +53,17 @@ pricing:
     value: Setup, subscription and transaction fees; quote on request
     kind: official
     source: 2
-    verified: '2026-10'
+    verified: '2026-12'
   - label: Transaction pricing
     value: Depends on identity methods used; volume discounts apply
     kind: official
     source: 2
-    verified: '2026-10'
+    verified: '2026-12'
   - label: Free developer account
     value: Available
     kind: official
     source: 2
-    verified: '2026-10'
+    verified: '2026-12'
 facts:
 - label: From
   value: Custom quote
@@ -81,21 +81,21 @@ facts:
   source: 4
   evidence: vendor
 - label: Regions
-  value: Europe (offices in 12 countries)
-  source: 4
+  value: "Customers in 45+ countries, mostly European eIDs; 16 offices in Europe"
+  source: 41
   evidence: vendor
 - label: Certifications
   value: ISO/IEC 27001:2022 (DNV), EU QTSP
   source: 6
   evidence: independent
 pros:
-- Broad European eID coverage (35+ eID methods and digital wallets)
-- EU Qualified Trust Service Provider (QTSP) status under eIDAS
-- Built comprehensive breadth through acquisitions rather than starting from scratch
+- "Broad European eID coverage (35+ eID methods and digital wallets)"
+- "EU Qualified Trust Service Provider (QTSP) status under eIDAS"
+- "No-code KYC and KYB workflow builder with ownership mapping, PEP, sanctions and adverse-media checks"
 cons:
-- No published pricing
-- Coverage strength is concentrated in Europe rather than global
-- Complexity from multiple acquired product lines can mean less unified UX
+- "No published pricing"
+- "Coverage strength is concentrated in Europe rather than global"
+- "Grew through eight acquisitions; Signicat says its services were assessed by five certification bodies and the move to one is gradual"
 alternatives:
 - slug: idnow
   name: IDnow
@@ -185,9 +185,10 @@ capabilities:
     note: PEP, sanctions, adverse media
     source: 18
   kyb_monitoring:
-    status: add_on
-    note: via Markaaz partner business data
-    source: 20
+    status: 'add_on'
+    note: Ongoing Monitoring product tracks legal status, name and address of organisations
+    source: 40
+    checked: '2026-12-16'
   kyb_documents:
     status: not_disclosed
     note: nothing found on vendor pages
@@ -390,19 +391,84 @@ capabilities:
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
     checked: '2026-12-11'
   kyb_ownership_monitoring:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'add_on'
+    note: Ongoing Monitoring product tracks owners, shareholdings and roles
+    source: 40
+    checked: '2026-12-16'
   kyb_webhooks:
-    status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    status: 'add_on'
+    note: change events sent by webhook in the Ongoing Monitoring product
+    source: 40
+    checked: '2026-12-16'
   kyb_applicant_flow:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
     checked: '2026-12-11'
+  retry_flow:
+    status: 'yes'
+    note: In the Document-based KYC template in Signicat Flow. Clients on the plain API start a new process instead
+    source: 43
+    checked: '2026-12-17'
+  fallback_route:
+    status: 'partial'
+    note: Only a WebID route (Germany and Austria) is described as falling back to video. The Flow template offers a choice of document route, not a second route after failure
+    source: 44
+    checked: '2026-12-17'
+  cdd_questionnaire:
+    status: 'yes'
+    note: KYC questionnaire in the Document-based KYC template, with personal, address, income and tax, and PEP sections; forms are built by the client in Flow. Source of funds is not named
+    source: 43
+    checked: '2026-12-17'
+  refresh_expiry:
+    status: 'not_disclosed'
+    note: No notice or new request when a stored document expires was found
+    checked: '2026-12-17'
+  refresh_risk:
+    status: 'partial'
+    note: Ongoing Monitoring repeats checks of a person's registry data and PEP or sanction status. Rules by risk level or a client-set review date are not described
+    source: 45
+    checked: '2026-12-17'
+  evidence_export:
+    status: 'partial'
+    note: ReadID gives one session file in JSON and PDF for the document part. Flow journeys can be exported as PDF or CSV, but the contents are not described. No single file with screening and decision is stated
+    source: 44
+    checked: '2026-12-17'
+  exit_terms:
+    status: 'yes'
+    note: 'Public DPA: section 11 covers return and deletion of personal data after the agreement ends, section 6 gives the customer an audit right'
+    source: 46
+    checked: '2026-12-17'
+  kyc_offer:
+    status: 'yes'
+    note: Banking page. EU bodies named (EBA); UK and US not named on the page
+    source: 47
+    checked: '2026-12-17'
+  kyc_delivery:
+    status: one_contract
+    note: Screening is bought through Signicat and added to the Signicat agreement; in the KYC template both results show in one journey. Screening provider is Trapets (Acuris and PEP Edge data) and Trapets' own terms also apply. VideoID and ReadID are Signicat's own pr
+    source: 48
+    checked: '2026-12-17'
+  list_coverage:
+    status: 'yes'
+    note: OFAC SDN, UN consolidated, EU consolidated and HM Treasury lists are named, through Trapets
+    source: 48
+    checked: '2026-12-17'
+  list_updates:
+    status: 'not_disclosed'
+    note: No update time for the lists found
+    checked: '2026-12-17'
+  pep_tiers:
+    status: 'yes'
+    note: Relatives and close associates are covered; PEP levels are not described
+    source: 48
+    checked: '2026-12-17'
+  case_management:
+    status: 'yes'
+    note: Case manager in the RiskFlow Orchestration product
+    source: 49
+    checked: '2026-12-17'
 integration:
-  checked: '2026-11'
+  checked: '2026-12'
   docs_public:
     status: 'yes'
     note: developer docs open without login
@@ -425,8 +491,9 @@ integration:
     source: 2
   no_code:
     status: 'yes'
-    note: Signicat Mint no-code journey builder
-    source: 21
+    note: visual editor for KYC and KYB flows
+    source: 18
+    checked: '2026-12-16'
   support_hours:
     status: not_disclosed
     note: support desk linked, no hours found
@@ -488,12 +555,12 @@ user_ratings:
 - platform: G2
   rating: 4.4
   count: 8
-  checked: '2026-10'
+  checked: '2026-12'
   url: https://www.g2.com/products/signicat/reviews
 - platform: Capterra
   rating: 4.0
   count: 1
-  checked: '2026-10'
+  checked: '2026-12'
   url: https://www.capterra.com/p/214440/Signicat/reviews/
 use_case_verdicts: []
 score_breakdown:
@@ -532,7 +599,7 @@ sources:
 - title: About Signicat
   publisher: Signicat
   url: https://www.signicat.com/about
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Signicat pricing
   publisher: Signicat
   url: https://www.signicat.com/pricing
@@ -540,15 +607,15 @@ sources:
 - title: Signicat homepage (products and customers)
   publisher: Signicat
   url: https://www.signicat.com/
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Signicat contact and offices
   publisher: Signicat
   url: https://www.signicat.com/contact
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Signicat Security and Compliance Centre
   publisher: Signicat
   url: https://www.signicat.com/security-trust
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: ISO/IEC 27001:2022 certificate C849517, Signicat AS
   publisher: DNV Business Assurance
   url: https://d2qcmozihn2auk.cloudfront.net/documents/ISO-IEC_27001-ENG-C849517-1-20261012.pdf
@@ -592,7 +659,7 @@ sources:
 - title: ReadID
   publisher: Signicat
   url: https://www.signicat.com/products/identity-proofing/readid
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: Signicat VideoID developer documentation
   publisher: Signicat
   url: https://developer.signicat.com/docs/id-document-and-biometric-verification/provider-specific-integrations/videoid/
@@ -600,11 +667,11 @@ sources:
 - title: 'One platform for the full KYC/KYB lifecycle'
   publisher: Signicat
   url: https://www.signicat.com/kyc-kyb-platform
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'Data Verification'
   publisher: Signicat
   url: https://www.signicat.com/products/identity-proofing/data-verification
-  accessed: '2026-10'
+  accessed: '2026-12'
 - title: 'Signicat and Markaaz partner to strengthen global SMB verification and onboarding (Dec 2025)'
   publisher: Signicat
   url: https://www.signicat.com/press-releases/signicat-and-markaaz-partnership
@@ -616,7 +683,7 @@ sources:
 - title: ID document and biometric verification
   publisher: Signicat
   url: https://www.signicat.com/products/identity-proofing/id-document-and-biometric-verification
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Nordic Capital acquires digital identity firm Signicat (11 Apr 2019)
   publisher: Biometric Update
   url: https://www.biometricupdate.com/201904/nordic-capital-acquires-digital-identity-firm-signicat
@@ -640,7 +707,7 @@ sources:
 - title: Signicat eID Hub
   publisher: Signicat
   url: https://www.signicat.com/products/identity-proofing/eid-hub
-  accessed: '2026-11'
+  accessed: '2026-12'
 - title: Sub-processors v3.0
   publisher: Signicat
   url: https://developer.signicat.com/terms/agreements/appendix-9-sub-processors/version-3.0.html
@@ -685,6 +752,46 @@ sources:
   publisher: Signicat
   url: https://developer.signicat.com/docs/data-verification/data-sources/
   accessed: '2026-12'
+- title: Ongoing Monitoring
+  publisher: Signicat
+  url: https://developer.signicat.com/docs/ongoing-monitoring/
+  accessed: '2026-12'
+- title: Signicat appoints new CEO and Chair
+  publisher: Signicat
+  url: https://www.signicat.com/press-releases/signicat-appoints-new-ceo-and-chairman
+  accessed: '2026-12'
+- title: Signicat consolidates its compliance framework with TÜV Austria
+  publisher: Signicat
+  url: https://www.signicat.com/press-releases/signicat-and-t%C3%BCv-austria-collaboration
+  accessed: '2026-12'
+- title: Llms flow
+  publisher: Signicat
+  url: https://developer.signicat.com/llms-flow.txt
+  accessed: '2026-12'
+- title: Llms id document and biometric verification
+  publisher: Signicat
+  url: https://developer.signicat.com/llms-id-document-and-biometric-verification.txt
+  accessed: '2026-12'
+- title: Ongoing monitoring
+  publisher: Signicat
+  url: https://www.signicat.com/products/identity-proofing/ongoing-monitoring
+  accessed: '2026-12'
+- title: Appendix 6 data processing agreement
+  publisher: Signicat
+  url: https://developer.signicat.com/terms/agreements/appendix-6-data-processing-agreement.html
+  accessed: '2026-12'
+- title: Banking industry
+  publisher: Signicat
+  url: https://www.signicat.com/banking-industry
+  accessed: '2026-12'
+- title: Llms data verification
+  publisher: Signicat
+  url: https://developer.signicat.com/llms-data-verification.txt
+  accessed: '2026-12'
+- title: Riskflow orchestration
+  publisher: Signicat
+  url: https://www.signicat.com/products/trust-orchestration/riskflow-orchestration
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -695,6 +802,8 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- "Re-check 2026-12-16: company counts differ by page: 25,000+ (About and the CEO release), 21,000+ (security and KYC/KYB pages). New CEO Keith Fenner and Chair Pete Daffern announced, replacing Asger Hattel. The security page also cites ISO/IEC 27018:2019, and ISO/IEC 27701 for the former Inverid."
+- "Liveness page mentions deepfake detection; injection attacks are not mentioned, so injection detection stays not disclosed."
 - EU QTSP status (Signicat AS time-stamps NO, Signicat SLU certificates ES, Dokobit UAB validation LT) is still vendor-stated. The EU trusted-list browser is a dynamic app, and the national lists (nkom.no XML/PDF, Spanish ministry TSL) blocked automated access on 2026-10-22. The BSI directory entry ETS 055 that search links to Signicat could not be read.
 - SOC 2 is vendor-stated; the security page still cites Type 1 for 2018 and Type 2 for 2019 and shares the report only with contracted customers. No current report confirmed.
 - Cyber Essentials Plus is vendor-stated; the security page gives no certificate or link, and no IASME register entry was opened.
@@ -710,50 +819,12 @@ directory_categories:
 - eKYC
 - KYB
 category_scores:
-# IDV score: generated by scripts/rescore-idv.mjs, do not edit
-  identity-verification:
-    score: 3.5
-    grade: Very Good
-    methodology: idv-1.0
-    scored: '2026-11-17'
-    breakdown:
-    - criterion: "Fraud defense"
-      weight: 30
-      score: 2
-      note: "liveness, no lab letter"
-      evidence: vendor
-    - criterion: "Coverage"
-      weight: 20
-      score: 5
-      note: "181 countries and territories, NFC, document fraud checks, a route without a document"
-      evidence: vendor
-    - criterion: "Pricing and total cost"
-      weight: 15
-      score: 2
-      note: "no published price, quoted by sales"
-      evidence: vendor
-    - criterion: "Integration and user flow"
-      weight: 15
-      score: 5
-      note: "public API docs, web, iOS and Android SDKs, self-serve sandbox or trial, no-code or hosted flow, human review offered, hours not published"
-      evidence: vendor
-    - criterion: "Compliance fit"
-      weight: 15
-      score: 4.5
-      note: "ISO 27001 or SOC 2 confirmed, confirmed on a register: UK DIATF"
-      evidence: independent
-    - criterion: "Platform breadth"
-      weight: 5
-      score: 3
-      note: "sanctions and PEP screening, re-verification"
-      evidence: vendor
-# end IDV score
 # eKYC score: generated by scripts/rescore-ekyc.mjs, do not edit
   e-kyc:
     score: 4.0
     grade: Great
     methodology: ekyc-1.0
-    scored: '2026-11-30'
+    scored: '2026-12-17'
     breakdown:
     - criterion: "Accepted routes"
       weight: 25
@@ -786,59 +857,51 @@ category_scores:
       note: "no published price, quoted by sales"
       evidence: vendor
 # end eKYC score
-# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
-  liveness-detection:
-    score: 2.4
-    grade: Fair
-    methodology: liveness-1.1
-    scored: '2026-12-01'
-    unrounded: 2.375
-    evidence_share: {independent: 13, vendor: 20, base: 67}
-    rank_range: [20, 20]
+# IDV score: generated by scripts/rescore-idv.mjs, do not edit
+  identity-verification:
+    score: 3.5
+    grade: Very Good
+    methodology: idv-1.0
+    scored: '2026-12-17'
     breakdown:
-    - criterion: "Presentation attack defence"
-      weight: 25
-      score: 1.5
-      note: "No lab letter that counts"
-      parts: {independent: 0, vendor: 0, base: 1.5}
-    - criterion: "Injection and deepfake defence"
-      weight: 25
-      score: 1.5
-      note: "No injection defence documented"
-      parts: {independent: 0, vendor: 0, base: 1.5}
-    - criterion: "Genuine users"
-      weight: 20
-      score: 3
-      note: "Web capture, human review fallback"
-      parts: {independent: 0, vendor: 1, base: 2}
-    - criterion: "Independent assurance"
-      weight: 10
-      score: 3.5
-      note: "Confirmed on a register: UK DIATF"
-      parts: {independent: 2, vendor: 0, base: 1.5}
-    - criterion: "Biometric data and security"
-      weight: 10
-      score: 3.5
-      note: "Region choice or on-premises, ISO/IEC 27001 or SOC 2 confirmed"
-      parts: {independent: 1, vendor: 1, base: 1.5}
-    - criterion: "Integration and reuse"
-      weight: 5
-      score: 4.5
-      note: "Public API docs, web, iOS and Android SDKs, self-serve sandbox, re-verification"
-      parts: {independent: 0, vendor: 3.5, base: 1}
-    - criterion: "Pricing transparency"
-      weight: 5
+    - criterion: "Fraud defense"
+      weight: 30
       score: 2
-      note: "Price on request"
-      parts: {independent: 0, vendor: 0, base: 2}
-# end Liveness score
+      note: "liveness, no lab letter"
+      evidence: vendor
+    - criterion: "Coverage"
+      weight: 20
+      score: 5
+      note: "181 countries and territories, NFC, document fraud checks, a route without a document"
+      evidence: vendor
+    - criterion: "Pricing and total cost"
+      weight: 15
+      score: 2
+      note: "no published price, quoted by sales"
+      evidence: vendor
+    - criterion: "Integration and user flow"
+      weight: 15
+      score: 5
+      note: "public API docs, web, iOS and Android SDKs, self-serve sandbox or trial, no-code or hosted flow, human review offered, hours not published"
+      evidence: vendor
+    - criterion: "Compliance fit"
+      weight: 15
+      score: 4.5
+      note: "ISO 27001 or SOC 2 confirmed, confirmed on a register: UK DIATF"
+      evidence: independent
+    - criterion: "Platform breadth"
+      weight: 5
+      score: 3
+      note: "sanctions and PEP screening, re-verification"
+      evidence: vendor
+# end IDV score
 # iGaming KYC score: generated by scripts/rescore-igaming.mjs, do not edit
   igaming-kyc:
     score: 2.3
     unrounded: 2.325
     grade: Fair
     methodology: igaming-kyc-1.0
-    scored: '2026-12-11'
+    scored: '2026-12-17'
     breakdown:
     - criterion: "Player verification routes"
       weight: 25
@@ -876,13 +939,59 @@ category_scores:
       note: "ISO/IEC 27001 or SOC 2 Type 2 confirmed (+1.5), public subprocessor list (+0.5)"
       evidence: mixed
 # end iGaming KYC score
+# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
+  liveness-detection:
+    score: 2.4
+    grade: Fair
+    methodology: liveness-1.1
+    scored: '2026-12-17'
+    unrounded: 2.375
+    evidence_share: {independent: 13, vendor: 20, base: 67}
+    rank_range: [24, 26]
+    breakdown:
+    - criterion: "Presentation attack defence"
+      weight: 25
+      score: 1.5
+      note: "No lab letter that counts"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Injection and deepfake defence"
+      weight: 25
+      score: 1.5
+      note: "No injection defence documented"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Genuine users"
+      weight: 20
+      score: 3
+      note: "Web capture, human review fallback"
+      parts: {independent: 0, vendor: 1, base: 2}
+    - criterion: "Independent assurance"
+      weight: 10
+      score: 3.5
+      note: "Confirmed on a register: UK DIATF"
+      parts: {independent: 2, vendor: 0, base: 1.5}
+    - criterion: "Biometric data and security"
+      weight: 10
+      score: 3.5
+      note: "Region choice or on-premises, ISO/IEC 27001 or SOC 2 confirmed"
+      parts: {independent: 1, vendor: 1, base: 1.5}
+    - criterion: "Integration and reuse"
+      weight: 5
+      score: 4.5
+      note: "Public API docs, web, iOS and Android SDKs, self-serve sandbox, re-verification"
+      parts: {independent: 0, vendor: 3.5, base: 1}
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 2
+      note: "Price on request"
+      parts: {independent: 0, vendor: 0, base: 2}
+# end Liveness score
 # KYB score: generated by scripts/rescore-kyb.mjs, do not edit
   kyb:
-    score: 2.7
-    unrounded: 2.675
+    score: 2.8
+    unrounded: 2.788
     grade: Fair
     methodology: kyb-1.0
-    scored: '2026-12-14'
+    scored: '2026-12-16'
     breakdown:
     - criterion: "Registry verification"
       weight: 25
@@ -898,8 +1007,8 @@ category_scores:
       note: "entity and people screening (+1), adverse media (+0.5), business risk score (+0.5), website check (+0.25)"
     - criterion: "Ongoing monitoring"
       weight: 15
-      score: 2.75
-      note: "registry change alerts (+0.75), ongoing re-screening (+1)"
+      score: 3.5
+      note: "registry change alerts (+0.75), director and ownership change alerts (+0.5), ongoing re-screening (+1), webhooks (+0.25)"
     - criterion: "Integration and case handling"
       weight: 10
       score: 2.5
@@ -913,3 +1022,52 @@ category_scores:
       score: 3.5
       note: "ISO/IEC 27001 or SOC 2 Type 2 confirmed (+2), public subprocessor list (+0.5)"
 # end KYB score
+# KYC score: generated by scripts/rescore-kyc.mjs, do not edit
+  kyc:
+    score: 2.9
+    unrounded: 2.900
+    grade: Fair
+    methodology: kyc-1.0
+    scored: '2026-12-17'
+    breakdown:
+    - criterion: "Risk decision"
+      weight: 25
+      score: 4
+      note: "sanctions lists named (+0.5), PEP levels or relatives (+0.5), adverse media (+0.5), customer questions (+0.5), risk rules that route (+1)"
+      evidence: vendor
+    - criterion: "Good customers get through"
+      weight: 10
+      score: 3
+      note: "retry in the same session (+1.5), human review (+0.5)"
+      evidence: vendor
+    - criterion: "Fraud and repeat accounts"
+      weight: 20
+      score: 1.5
+      note: "IDV fraud defense 2 (liveness, no lab letter); repeat accounts 1 (none found)"
+      evidence: mixed
+    - criterion: "File and audit"
+      weight: 15
+      score: 2
+      note: "re-check of the person (+0.5), case management (+0.5)"
+      evidence: vendor
+    - criterion: "Market coverage"
+      weight: 10
+      score: 2
+      note: "EU data source (+0.5), NFC chip reading (+0.5)"
+      evidence: vendor
+    - criterion: "Cost of a full KYC"
+      weight: 5
+      score: 2
+      note: "no published price"
+      evidence: vendor
+    - criterion: "Launch and pilot"
+      weight: 5
+      score: 5
+      note: "sandbox or trial (+1.5), public API docs (+1), hosted or no-code flow (+1), web, iOS and Android SDKs (+0.5)"
+      evidence: vendor
+    - criterion: "Vendor assurance"
+      weight: 10
+      score: 4.5
+      note: "public identity scheme: UK DVS (+1.5), ISO 27001 or SOC 2 confirmed (+1), public sub-processor list (+0.5), public exit terms (+0.5)"
+      evidence: independent
+# end KYC score

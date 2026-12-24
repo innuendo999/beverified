@@ -30,7 +30,7 @@
     </table>
   </div>
   <div class="cg-key">{% for l in matrix.legend %}<span>{% if l[0] == "full" %}<span class="cg-m cg-m--yes">{% icon "check" %}</span>{% elif l[0] == "half" %}<span class="cg-m cg-m--half">{% icon "check" %}</span>{% elif l[0] == "empty" %}<span class="cg-m cg-m--no">✕</span>{% else %}<span class="cg-m cg-m--nd"></span>{% endif %}{{ l[1] }}</span>{% endfor %}</div>
-  {%- if c and c.slug %}
+  {%- if c and c.slug and c.layout != "full" %}
   <div class="r2-mrz" aria-hidden="true">{{ ("CAP<<" + c.slug + "<<" + site.v3.awards.year + "<<" + (matrix.cols | length) + "<<FEATURES<<" + (matrix.rows | length) + "<<PROVIDERS") | mrzLine }}</div>
   {%- endif %}
 </div>

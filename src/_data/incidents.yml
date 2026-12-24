@@ -11,13 +11,52 @@
 # sensitivity: high (ID documents, biometrics, national ID numbers) | medium (contact or account data) | low (no personal data reported)
 # status: contained | investigating | disputed | litigation | resolved
 # corrections: [{date, change}]  every accepted correction, newest first (shown on the entry)
-# not_counted_reason (when counted: false): test_system | older_than_24_months | not_reviewed
+# not_counted_reason (when counted: false): test_system | older_than_24_months | not_reviewed | other_business_line
+#   other_business_line (owner, 2026-12-14): a regulatory action against the group's other business (for example a credit
+#   bureau), not against the reviewed product; shown on the tracker and the review, never deducted
 # confirmed_by: who confirms the incident, in a few words, from the sources above (shown in the register row)
 # timeline: [{when, what}] dated steps taken from `occurred`, `since` and the sources; no step without a source
 # customer_actions: steps the vendor itself asked customers to take (shown as "If you use {vendor}"); empty = none published
 # appeal: {received, outcome: pending | upheld | partly_upheld | rejected, decided, note}  a vendor appeal and its result
-checked: '2026-11-05'
+checked: '2026-12-17'
 items:
+- id: equifax-2026-12
+  slug: equifax
+  vendor: Equifax (Equifax Limited, UK)
+  date: '2026-12-17'
+  occurred: 'Feb 11 to Aug 7, 2025; searches ran over 11 weeks after an agreement dated Apr 24, 2025; FCA final notice Dec 17, 2026'
+  type: regulatory
+  sensitivity: medium
+  status: resolved
+  counted: false
+  not_counted_reason: not_reviewed
+  confirmed_by: FCA final notice and press release
+  timeline:
+  - {when: 'Apr 24, 2025', what: Equifax signs a three-party data access agreement it believed included an FCA-authorised claims management company}
+  - {when: 'Jul 24, 2025', what: 'Equifax suspends all activity under the agreement after the claims firm says it never knew of it'}
+  - {when: 'Jul 30, 2025', what: Equifax notifies the FCA}
+  - {when: 'Aug 7, 2025', what: Equifax ends the agreement}
+  - {when: 'Dec 17, 2026', what: 'FCA fines Equifax Limited £781,000 for breaching Principle 2 (skill, care and diligence)'}
+  customer_actions: []
+  title: FCA fine after an unregulated firm ran 61,386 searches of UK credit records
+  summary: The FCA fined Equifax Limited, the UK credit reference agency, £781,000 for failing to act with due skill, care and diligence. Equifax signed an agreement meant to give credit data to an FCA-authorised claims management company, but dealt only with an unregulated technology firm incorporated in the Middle East; the claims firm says it never knew of the agreement. Equifax did not check that the claims firm had approved or signed it. The unregulated firm got direct access to Equifax systems and ran 61,386 searches of consumers' credit records for hire purchase loans opened from January 2007 to October 2024. The FCA says the firm has not returned the data or confirmed it was deleted, which leaves a material risk of misuse.
+  data: [Consumer credit records for historical hire purchase loans]
+  scale: 61,386 searches of consumers' credit records, per the FCA; the number of people affected is not stated
+  response: Equifax says it settled with the FCA on an isolated UK contract implementation matter, that it commissioned a third-party review of its UK contract implementation process and that it has strengthened its policies and procedures. The FCA says Equifax suspended access quickly once the claims firm raised the issue, took remedial steps on due diligence, product governance, contracting and onboarding, and concluded that the unregulated firm acted fraudulently or at least dishonestly.
+  since: The fine of £781,000 includes a 30% discount for early settlement; it would have been £1,115,740 without it. The FCA does not say the data was misused; it says nobody can tell, because the data has not been returned or confirmed deleted. The case concerns Equifax's UK credit bureau, not its IDMatrix identity verification service. Equifax is tracked but not reviewed, so there is no score to deduct from.
+  sources:
+  - title: FCA fines Equifax £781,000 over failures to protect consumer credit data
+    publisher: Financial Conduct Authority
+    url: https://www.fca.org.uk/news/press-releases/fca-fines-equifax-failures-protect-consumer-credit-data
+    accessed: '2026-12'
+  - title: Final Notice to Equifax Limited
+    publisher: Financial Conduct Authority
+    url: https://www.fca.org.uk/publication/final-notices/equifax-limited-2026.pdf
+    accessed: '2026-12'
+  - title: FCA hits Equifax with £781k fine over failure to protect customer data
+    publisher: Mortgage Professional (MPA)
+    url: https://www.mpamag.com/uk/mortgage-industry/market-trends/fca-hits-equifax-with-781k-fine-over-failure-to-protect-customer-data/601662
+    accessed: '2026-12'
 - id: verifyvasp-2026-12
   slug: verifyvasp
   vendor: VerifyVASP (Sygna)
@@ -57,6 +96,50 @@ items:
     publisher: NADA NEWS via Yahoo! News Japan
     url: https://news.yahoo.co.jp/articles/d79aa9079560a0b50682bb9f7c2addff76d61f76
     accessed: '2026-12'
+- id: au10tix-2026-11
+  slug: au10tix
+  vendor: AU10TIX
+  date: '2026-12-05'
+  occurred: "Oct 19 to Nov 25, 2026, the breach dates in Coinbase's filing with the California Attorney General; identified by AU10TIX Nov 25, 2026; vendor update Dec 5, 2026"
+  type: breach
+  sensitivity: high
+  status: contained
+  counted: true
+  confirmed_by: AU10TIX; Coinbase and Saxo name AU10TIX in notices to their customers
+  timeline:
+  - {when: 'Oct 19, 2026', what: 'First breach date in Coinbase''s filing with the California Attorney General'}
+  - {when: 'Nov 25, 2026', what: AU10TIX identifies unauthorised access and fixes the vulnerability within hours}
+  - {when: 'Dec 5, 2026', what: AU10TIX updates its public statement after an outside forensic investigation}
+  - {when: 'Dec 12, 2026', what: 'Press reports that Saxo is warning customers that copies of their ID documents were taken'}
+  - {when: 'Dec 18, 2026', what: 'Coinbase reports the breach to the California Attorney General, writes to affected customers and says it has stopped sending data to AU10TIX'}
+  customer_actions: []
+  title: Attacker reached identity verification data of several AU10TIX customers
+  summary: AU10TIX says an attacker used legitimate verification links issued through one customer account, then exploited a vulnerability in its platform to access identity verification data relating to a limited number of other customer organisations. Two of those organisations have since told their own customers. Security.NL reports that the bank and broker Saxo warned customers that copies of their identity documents were stolen at AU10TIX. Coinbase said on 18 December 2026 that some of its customers' data was involved, that the access happened on AU10TIX's systems and not its own, and that it has stopped providing data to AU10TIX and moved identity verification to another provider, which it did not name.
+  data: [ID document images (Saxo), 'Names and dates of birth (Saxo, Coinbase)', 'National ID and document numbers (Saxo, Coinbase)', Photos and signatures (Saxo), Links to ID images and verification photos (Coinbase)]
+  scale: Not published by AU10TIX, which speaks of a limited number of customer organisations. BleepingComputer reports that Coinbase's filing with the Texas Attorney General lists 17,382 Texans; Coinbase has not given a total
+  response: AU10TIX says it fixed the vulnerability within hours, that an independent firm completed a forensic report and validated the fix, that it added access controls and monitoring, and that it reported the incident to the authorities it must notify. It is contacting affected customers directly. Coinbase says it found no evidence that Social Security numbers, card or bank details, usernames or passwords were taken, and its letters offer affected US customers credit monitoring and identity protection.
+  since: Coinbase filed a breach report with the California Attorney General on 18 December 2026 with breach dates of 19 October and 25 November 2026, so the access may have run for about five weeks before AU10TIX found it; AU10TIX has not said when it began. We found no regulator decision and no update from AU10TIX after 5 December as of 24 December 2026.
+  sources:
+  - title: Security Incident Update
+    publisher: AU10TIX
+    url: https://www.au10tix.com/blog/security-incident-update/
+    accessed: '2026-12'
+  - title: Saxo waarschuwt voor datalek met identiteitsbewijzen van klanten
+    publisher: Security.NL
+    url: https://www.security.nl/posting/965570/Saxo+waarschuwt+voor+datalek+met+identiteitsbewijzen+van+klanten
+    accessed: '2026-12'
+  - title: 'Data Security Breach Reports: Coinbase, Inc., reported 12/18/2026'
+    publisher: California Attorney General
+    url: https://oag.ca.gov/privacy/databreach/list
+    accessed: '2026-12'
+  - title: Coinbase discloses vendor data breach exposing KYC verification info
+    publisher: BleepingComputer
+    url: https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/
+    accessed: '2026-12'
+  - title: Coinbase drops identity verification provider after customer data breach
+    publisher: Decrypt
+    url: https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach
+    accessed: '2026-12'
 - id: abrigo-2026-10
   slug: abrigo
   vendor: Abrigo
@@ -77,7 +160,7 @@ items:
   data: [Not disclosed]
   scale: Not disclosed; Abrigo has not said how many institutions use Sageworks
   response: Abrigo says it is investigating with the support of third-party specialists and that the unauthorised access has been contained. It restored most Sageworks functions on 2 November.
-  since: Borrower-facing features were still offline on 3 November 2026. We found no later public statement from Abrigo on data access as of 14 December 2026. American Banker counts this as Abrigo's third security incident in about 14 months.
+  since: Borrower-facing features were still offline on 3 November 2026. We found no later public statement from Abrigo on data access as of 14 December 2026. With the 2025 Salesloft Drift exposure and the April 2026 data publication, it is Abrigo's third security incident in about 14 months.
   sources:
   - title: Abrigo confirms 'data security incident' caused 3-day outage
     publisher: American Banker
@@ -145,7 +228,7 @@ items:
   - title: 'RelyComply cyber incident: what happened and what you can do'
     publisher: RelyComply
     url: https://relycomply.com/relycomply-cyber-incident-what-happened-and-what-you-can-do/
-    accessed: '2026-11'
+    accessed: '2026-12'
 - id: abrigo-2026-04
   slug: abrigo
   vendor: Abrigo
@@ -161,12 +244,12 @@ items:
   - {when: 'Apr 2026', what: ShinyHunters "pay or leak" extortion attempt}
   - {when: 'May 14, 2026', what: Data set added to Have I Been Pwned}
   customer_actions: []
-  title: Business contact data from Abrigo's Salesforce system published after an extortion attempt
-  summary: In April 2026 the ShinyHunters group targeted Abrigo in a "pay or leak" extortion attempt and then published data it said came from Abrigo's Salesforce instance. Have I Been Pwned loaded 711,100 unique email addresses of Abrigo staff and external contacts, with names, employers, job titles, phone numbers and physical addresses. Have I Been Pwned says this is separate from an earlier compromise of Abrigo's Salesforce data through the Salesloft Drift connector in 2025, which also exposed business contact information. No customer account or banking data is reported.
+  title: Business contact data said to come from Abrigo's Salesforce system published after an extortion attempt
+  summary: In April 2026 the ShinyHunters group targeted Abrigo in a "pay or leak" extortion attempt and then published data it said came from Abrigo's Salesforce instance. Have I Been Pwned loaded about 711,100 email addresses of Abrigo staff and external contacts, with names, employers, job titles, phone numbers and physical addresses. Have I Been Pwned says this is separate from an earlier compromise of Abrigo's Salesforce data through the Salesloft Drift connector in 2025, which also exposed business contact information. No customer account or banking data is reported.
   data: [Names and job titles, Email addresses and phone numbers, Employers and physical addresses]
-  scale: 711,100 email addresses, per Have I Been Pwned
+  scale: 711.1k email addresses, per Have I Been Pwned
   response: We found no public statement from Abrigo about this exposure as of 14 December 2026.
-  since: American Banker counts the 2025 and 2026 Salesforce exposures as Abrigo's first two security incidents in about 14 months, both involving business contact information.
+  since: Have I Been Pwned describes the 2025 Salesloft Drift compromise as a separate, earlier exposure of the same kind of business contact data. We found no Abrigo statement on either exposure.
   sources:
   - title: Abrigo data breach
     publisher: Have I Been Pwned
@@ -289,6 +372,79 @@ items:
     publisher: Sumsub
     url: https://sumsub.com/newsroom/security-incident-update/
     accessed: '2026-11'
+- id: infobelpro-2025-11
+  slug: infobelpro
+  vendor: Infobel (InfobelPRO)
+  date: '2025-11-27'
+  occurred: 'Complaint filed Oct 18, 2023; fine Nov 27, 2025; reduced on appeal Jun 3, 2026'
+  type: regulatory
+  sensitivity: medium
+  status: resolved
+  counted: false
+  not_counted_reason: other_business_line
+  confirmed_by: Belgian Data Protection Authority decision 199/2025 and its update on the appeal
+  timeline:
+  - {when: 'Oct 18, 2023', what: A consumer files a complaint}
+  - {when: 'Nov 27, 2025', what: 'The authority fines Infobel €40,000 and orders it to delete data and notify customers'}
+  - {when: 'Jun 3, 2026', what: 'The Brussels Market Court confirms the breach, annuls both orders and sets the fine at €5,000'}
+  customer_actions: []
+  title: Belgian regulator fined Infobel for reselling consumer data without valid consent
+  summary: The Belgian Data Protection Authority found that Infobel, the company behind InfobelPRO, resold subscriber data from a telecom operator for marketing without valid consent, and fined it €40,000. On appeal the Brussels Market Court confirmed that Infobel had no valid legal basis, reduced the fine to €5,000 and annulled the orders to delete data and notify customers. The case concerned a consumer marketing database, not company register data. No data breach was involved.
+  data: [Names, Addresses, Phone numbers]
+  scale: One complaint; the number of people in the database is not stated in the sources we read
+  response: In the proceedings Infobel said the subscribers had consented through the operator's terms, that it stopped using the database in 2023 and that it deleted the data. We found no public statement from Infobel on the ruling as of 15 December 2026.
+  since: The fine stands at €5,000 after the appeal. Not deducted from InfobelPRO's scores because it concerns consumer marketing data, not the company data we review.
+  sources:
+  - title: Belgian DPA fines data broker
+    publisher: Belgian Data Protection Authority
+    url: https://www.dataprotectionauthority.be/citizen/belgian-dpa-fines-data-broker
+    accessed: '2026-12'
+  - title: GBA legt geldboete op aan gegevensmakelaar (update of 23 June 2026)
+    publisher: Belgian Data Protection Authority
+    url: https://www.gegevensbeschermingsautoriteit.be/burger/gba-legt-geldboete-op-aan-gegevensmakelaar
+    accessed: '2026-12'
+  - title: Decision on the merits 199/2025
+    publisher: Belgian Data Protection Authority
+    url: https://gegevensbeschermingsautoriteit.be/publications/beslissing-ten-gronde-nr.-199-2025.pdf
+    accessed: '2026-12'
+  - title: Challenging a GBA fine at the Marktenhof
+    publisher: ICT Rechtswijzer
+    url: https://www.ictrechtswijzer.be/en/challenging-a-gba-fine-at-the-marktenhof/
+    accessed: '2026-12'
+- id: experian-crosscore-2025-01
+  slug: experian-crosscore
+  vendor: Experian (Experian Information Solutions, Inc.)
+  date: '2025-01-07'
+  occurred: 'Lawsuit filed Jan 7, 2025; conduct alleged in the complaint concerns consumer credit report disputes'
+  type: regulatory
+  sensitivity: medium
+  status: litigation
+  counted: false
+  not_counted_reason: other_business_line
+  confirmed_by: CFPB enforcement action page and Experian's own statement
+  timeline:
+  - {when: 'Jan 7, 2025', what: CFPB files its lawsuit in the US District Court for the Central District of California}
+  - {when: 'Aug 6, 2025', what: Court dismisses the complaint with leave to amend}
+  - {when: 'Aug 22, 2025', what: CFPB files a second amended complaint}
+  - {when: 'Oct 22, 2025', what: Court denies Experian's motion to dismiss}
+  - {when: 'Nov 3, 2025', what: Experian files its answer}
+  - {when: 'Jan 26, 2026', what: 'Court grants in part a CFPB motion to strike some of Experian''s defences; discovery continues'}
+  customer_actions: []
+  title: CFPB lawsuit against Experian's US credit bureau over consumer report disputes
+  summary: The Consumer Financial Protection Bureau sued Experian Information Solutions, Inc., Experian's US consumer reporting agency, alleging that it did not properly investigate consumers' disputes about their credit reports, did not pass all relevant information to the companies that supplied the data, and let deleted information reappear. These are allegations; no court has ruled on them. The case concerns the credit bureau, not CrossCore, but the same company sells CrossCore in the US.
+  data: [Consumer credit report data]
+  scale: Not stated in the CFPB summary
+  response: Experian says the lawsuit concerns matters the industry had been discussing with the CFPB, that it acted in good faith, that the suit is completely without merit, and that it will defend it and does not expect a material impact on its business.
+  since: The CFPB lists the case as pending litigation, with discovery ongoing, as read on 14 December 2026. Not deducted from Experian CrossCore's scores because it concerns another Experian business (owner decision, 14 Dec 2026).
+  sources:
+  - title: Experian Information Solutions, Inc. (enforcement action)
+    publisher: Consumer Financial Protection Bureau
+    url: https://www.consumerfinance.gov/enforcement/actions/experian-information-solutions-inc/
+    accessed: '2026-12'
+  - title: Experian response to CFPB lawsuit
+    publisher: Experian
+    url: https://www.experian.com/blogs/news/2025/01/07/experian-response-to-cfpb-lawsuit/
+    accessed: '2026-12'
 - id: lexisnexis-2024-12
   slug: lexisnexis
   vendor: LexisNexis Risk Solutions

@@ -2,18 +2,22 @@ slug: aml/banks
 url: /providers/aml/banks/
 seo:
   title: Best AML Software for Banks in 2026 | BeVerified
-  description: ComplyAdvantage, Unit21 and Napier lead our 2026 ranking of AML software for banks. Compare monitoring, alerts, tuning and core integration, each claim sourced.
-  h1: Best AML Software for Banks in 2026
+  description: "SEON, ComplyAdvantage and Unit21 lead our 2026 ranking of AML software for banks. Compare detection, alerts, tuning, validation and integration."
+  h1: Best AML Software for Banks
 breadcrumb_label: Best AML Software for Banks
 score_source: category
 score_label: AML for Banks score
 rubric: rubricAmlBanks
-methodology_label: AML for Banks 1.0
+methodology_label: AML for Banks 1.1
 methodology_anchor: '#aml-banks'
-fit_line: aml-banks
-quick_answer: "ComplyAdvantage is our top AML pick for banks: it names all four core sanctions lists and states sub-second monitoring. Unit21 is next for integration, with a public data schema and Fiserv and Jack Henry connectors. Napier follows for tuning, with no-code rules and sandbox tests. We compared 7 providers on detection, alerts, tuning, validation and integration."
-last_verified: '2026-11-24'
-updated: '2026-11-24'
+layout: full
+evidence: aml-banks
+list_noun: AML software providers for banks
+list_heading: More AML software for banks
+capability_table: false
+quick_answer: "SEON is our top AML software pick for banks: rules can be tested on past payments before launch, and reports go straight to FinCEN. ComplyAdvantage suits banks that need sub-second monitoring. Unit21 has a public data schema and Fiserv and Jack Henry connectors. We compared 10 providers on detection, alerts, tuning, validation and integration."
+last_verified: '2026-12-14'
+updated: '2026-12-17'
 legacy_stats:
 - value: '4'
   label: providers compared
@@ -26,7 +30,7 @@ explainer_html:
 
   <p>Banks run AML at a volume and under a level of supervision that most fintech tools are not built for. The usual shortlist questions are: can it monitor transactions in real time across all payment channels, can it screen payments and customers against sanctions lists (see our <a href="/publications/ofac-sanctions-lists/">guide to OFAC sanctions lists</a>) without flooding analysts with alerts, can investigators work cases and file suspicious activity reports in one place, and can the bank explain to an examiner why a model raised or cleared an alert.</p>
 
-  <p>Deployment matters more here than in most categories. In the capabilities table, check the deployment column if your data must stay on your own infrastructure, and check the half-filled dots: some features sit in a separate module or a higher plan.</p>
+  <p>Deployment matters more here than in most categories. If your data must stay on your own infrastructure, check the On-prem column in the list above, and ask each vendor which features sit in a separate module or a higher plan.</p>
 
   <h2>Model governance and explainability</h2>
 
@@ -47,13 +51,13 @@ explainer_html:
   <p>For AML tools across all company sizes, see the <a href="/providers/aml/">main AML software ranking</a>; for the onboarding side, see our guide to <a href="/publications/kyc-automation-for-banks/">KYC automation for banks</a>. <a href="/methodology/">How we evaluate every provider on this list →</a></p>'
 faq:
 - q: How is AML software for banks different from AML software in general?
-  a: Bank deployments need real-time monitoring across all payment channels, sanctions screening on payments as well as customers, case management for investigators, and model documentation an examiner can review. Several tools built for fintechs cover part of this; the providers in this ranking are built for regulated financial institutions.
+  a: Bank deployments need real-time monitoring across all payment channels, sanctions screening on payments as well as customers, case management for investigators, and model documentation an examiner can review. Several tools built for fintechs cover part of this; most providers in this ranking are built for regulated financial institutions, and SEON, which leads it, also sells to fintechs and online businesses.
 - q: Which of these AML platforms can run on premises?
-  a: NICE Actimize and Napier offer cloud and on-premises deployment, per their own pages. Hawk AI, ComplyAdvantage and Feedzai are cloud services, Quantexa sells its AML product for banks as a cloud service, and Unit21 does not say.
+  a: NICE Actimize, Napier and Hawk AI offer cloud and on-premises deployment, per their own pages. SEON, ComplyAdvantage, Feedzai and Nasdaq Verafin are cloud services, Quantexa sells its AML product for banks as a cloud service, and Unit21 and Abrigo do not say.
 - q: Do these platforms include sanctions screening?
-  a: All seven do. ComplyAdvantage, NICE Actimize, Hawk AI, Unit21, Napier and Feedzai include sanctions and PEP screening; for Quantexa it is an add-on.
+  a: All ten do. SEON includes it on the Premium plan. ComplyAdvantage, NICE Actimize, Hawk AI, Unit21, Napier, Feedzai and Abrigo include sanctions and PEP screening, and Nasdaq Verafin scans OFAC, 314(a) and internal lists; for Quantexa it is an add-on.
 - q: How do you rank AML software for banks?
-  a: By a separate AML for Banks score built for banks, credit unions and building societies. It weighs detection, alert quality and analyst workload, tuning without the vendor, validation and audit for examiners, implementation and data integration, sanctions screening, and vendor risk. Only public evidence counts, so a feature a vendor doesn't document earns no points. The score can't show how much a system detects on your data, so test that in a pilot.
+  a: By a separate AML for Banks score built for banks, credit unions and building societies. It weighs detection, alert quality and analyst workload, tuning without the vendor, validation and audit for examiners, implementation and data integration, sanctions screening, and vendor risk. Only public evidence counts, so a feature a vendor doesn't document earns no points. Since version 1.1 each criterion is scored against the best public evidence any ranked provider shows, so a 5 means the best we found in this market, not a perfect product. The score can't show how much a system detects on your data, so test that in a pilot.
 - q: What is model explainability in AML monitoring?
   a: Explainability means the bank can show why a model raised or cleared an alert. In the US, the model risk guidance SR 26-2 (April 2026) covers vendor models as well as in-house ones, so examiners may ask for this evidence during a BSA/AML review.
 - q: When does the EU AMLA start supervising banks?
@@ -70,11 +74,18 @@ segments:
 - segment: 'A ready connection to a Fiserv or Jack Henry core'
   slug: unit21
   reason: 'Unit21 lists integrations with Fiserv Premier and DNA, Jack Henry SilverLake and Finxact, publishes its data schema and files SARs to FinCEN.'
+- segment: 'To test threshold changes before they go live'
+  slug: abrigo
+  reason: 'Abrigo''s Scenario Tuner runs above-the-line and below-the-line testing, and BAM+ files SARs and CTRs directly to FinCEN. It is built for community banks and credit unions.'
+- segment: 'Analytics that draw on other banks'' data'
+  slug: verafin
+  reason: 'Nasdaq Verafin analyses consortium data from more than 2,800 customer institutions and shows a customer''s links beyond your own bank in relationship graphs.'
 - segment: 'To find links across accounts and counterparties'
   slug: quantexa
   reason: 'Quantexa is built on entity resolution and network analytics, which join records from many sources into one view of each customer and the people they deal with.'
 adjacent:
 - aml
+- transaction-monitoring
 - kyb
 - cheap-kyc
 - travel-rule

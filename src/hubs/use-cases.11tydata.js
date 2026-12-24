@@ -1,9 +1,10 @@
 // /use-cases/ hub. Cards come from home.yml → use_cases; counts and top 3 from rankings.yml.
+import { listedCount } from "../_lib/ranking-full.js";
 const GROUPS = ["Identity", "Business", "Financial crime", "Crypto", "Budget"];
 const cards = (d) => (d.home?.use_cases || []).map((u) => {
   const list = d.rankings?.[u.slug]?.providers || [];
   const cat = Object.values(d.categories || {}).find((c) => c.slug === u.slug);
-  return { ...u, url: cat?.url || `/providers/${u.slug}/`, count: list.length,
+  return { ...u, url: cat?.url || `/providers/${u.slug}/`, count: listedCount(u.slug, d.categories, d.rankings, d.providers),
     top: list.slice(0, 3).map((r) => ({ name: r.name, p: d.providers?.[r.slug] || null })) };
 });
 export default {

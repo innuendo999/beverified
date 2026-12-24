@@ -9,6 +9,7 @@ import { profileFor, heroFacts, networkRows, factRows, certRows, incidentRow, fi
 import { fitCheckData, deployHero } from "./_lib/fit-check.js";
 import { isListed as inCertTracker } from "./_lib/cert-tracker.js";
 import { productGroups, keyFacts, bestEvidence, awardsFor, fitBlock, costAtVolume, sourceLinks } from "./_lib/review-v6.js";
+import { reviewHero } from "./_lib/review-hero.js";
 import { shownAwards } from "./_lib/awards.js";
 import { guilloche } from "./_lib/hero.js";
 import { useCaseVerdicts } from "./_lib/use-cases.js";
@@ -138,7 +139,7 @@ export default {
       return {
         year: reviewYear(p),
         g: guilloche(),
-        facts: tr ? trFacts(p, keyFacts(p), deployHero(p, d.travelRuleFit), nets) : keyFacts(p),
+        hero: reviewHero(p, tr ? trFacts(p, keyFacts(p), deployHero(p, d.travelRuleFit), nets) : keyFacts(p)),
         evidence: bestEvidence(p),
         awards: awardsFor(p, awardsAll(), d.rankings),
         fit: fitBlock(p, d.rankings, d.categories, d.providers),
@@ -163,6 +164,17 @@ export default {
         legal: String(p.what_is?.[0] || "").match(/legal name ([^)]+)\)/)?.[1] || null,
         src: sourceLinks(p),
         priceSrc: p.pricing?.model?.source || (p.pricing?.items || []).find((i) => i.source)?.source || null,
+        // Link text for the pricing source (owner, 2026-12-14): "{name}'s pricing page" only when the source is the provider's own
+        // pricing, plans or billing page; "{name}'s site" for another page on its domain; the publisher's name for a third-party page.
+        priceSrcLabel: (() => {
+          const n = p.pricing?.model?.source || (p.pricing?.items || []).find((i) => i.source)?.source;
+          const x = n ? (p.sources || [])[n - 1] : null;
+          if (!x) return null;
+          const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, "").split(".").slice(-2).join("."); } catch { return ""; } };
+          const own = host(x.url) && host(x.url) === host(p.link?.url || "");
+          if (!own) return x.publisher || null;
+          return /pric|plans?\b|billing|cost/i.test(`${x.title || ""} ${x.url || ""}`) ? `${p.name}’s pricing page` : `${p.name}’s site`;
+        })(),
         // In use viewer (owner, 2026-11-27): clips first, then screenshots, in page order; m = position in the viewer.
         clips: (p.clips || []).map((c, i) => ({ ...c, m: i })),
         shots: (p.screenshots || []).map((s, i) => ({ ...s, i, m: (p.clips || []).length + i })),
@@ -210,7 +222,10 @@ export default {
       const graph = [
         {
           "@type": "WebPage", "@id": `${url}#webpage`, url, name: p.seo?.h1 || p.name,
-          about: { "@id": `${url}#software` },
+          about: p.part_of
+            // Not sold any more: the page is about the former company, not about an app
+            ? { "@type": "Organization", name: p.name, parentOrganization: { "@type": "Organization", name: d.providers[p.part_of.slug].name, url: d.providers[p.part_of.slug].link?.url }, ...(p.entity?.same_as?.length ? { sameAs: p.entity.same_as } : {}) }
+            : { "@id": `${url}#software` },
           ...(p.updated || p.last_verified ? { dateModified: [p.updated, p.last_verified].filter(Boolean).sort().pop() } : {}),
         },
         {
@@ -245,6 +260,7 @@ export default {
           } : {}),
         },
       ];
+      if (p.part_of) graph.splice(graph.findIndex((x) => x["@type"] === "SoftwareApplication"), 1);
       if (p.faq?.length) {
         graph.push({
           "@type": "FAQPage",
