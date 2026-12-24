@@ -567,7 +567,7 @@
           },
           {
             "title": "Crypto",
-            "col": 2,
+            "col": 3,
             "items": [
               [
                 "crypto",
@@ -590,7 +590,7 @@
             ]
           }
         ],
-        "preview": "identity-verification",
+        "preview": "kyc",
         "regions": [
           [
             "australia",
@@ -683,13 +683,17 @@
       "tools": {
         "label": "Data & tools",
         "key": "tools",
-        "note": "Owner, 2026-11-27: one dropdown for the trackers and tools, replacing the loose Incidents and Certifications links. Lines are descriptions, no counts. The card shows the newest dated entry across the three trackers (megaMenu.js). The finder item opens the bottom-right widget and is hidden where the widget is off. [label, href, line, navCurrent key]",
-        "items": [
-          ["KYC Certification Tracker", "/kyc-certification-tracker/", "Who holds iBeta, UK DVS, FIDO and ACCS results", "certifications"],
-          ["Vendor Incident Tracker", "/incidents/", "Breaches and regulator actions since 2024", "incidents"],
-          ["AML Fines Tracker", "/aml-fines/", "Bank and fintech penalties since 2025", "aml-fines"],
-          ["KYC cost calculator", "/publications/kyc-pricing-index/#calculator", "Monthly cost at your volume", ""],
-          ["KYC Pricing Index", "/publications/kyc-pricing-index/", "Public list prices, side by side", ""]
+        "note": "Owner, 2026-11-27: one dropdown for the trackers and tools, replacing the loose Incidents and Certifications links. Lines are descriptions, no counts. The card shows the newest dated entry across the three trackers (megaMenu.js). The finder item opens the bottom-right widget and is hidden where the widget is off. [label, href, line, navCurrent key] Grouped into trackers and tools on 2026-12-24.",
+        "groups": [
+          { "title": "Trackers", "items": [
+            ["KYC Certification Tracker", "/kyc-certification-tracker/", "Who holds iBeta, UK DVS, FIDO and ACCS results", "certifications"],
+            ["Vendor Incident Tracker", "/incidents/", "Breaches and regulator actions since 2024", "incidents"],
+            ["AML Fines Tracker", "/aml-fines/", "Bank and fintech penalties since 2025", "aml-fines"]
+          ] },
+          { "title": "Prices and tools", "items": [
+            ["KYC cost calculator", "/publications/kyc-pricing-index/#calculator", "Monthly cost at your volume", ""],
+            ["KYC Pricing Index", "/publications/kyc-pricing-index/", "Public list prices, side by side", ""]
+          ] }
         ],
         "finder": ["Provider finder", "Three questions, up to three matches"]
       },
@@ -698,10 +702,7 @@
         "labelNote": "Renamed from Blog (owner, 2026-11-27). The /blog/ page keeps its own title.",
         "href": "/blog/",
         "key": "blog",
-        "feature": {
-          "url": "/publications/kyc-pricing-index/",
-          "label": "KYC Pricing Index 2026"
-        },
+        "feature": { "url": "/publications/identity-theft-cases/", "label": "Biggest Identity Theft Cases of the Last Decade" },
         "latest": 3,
         "sections": [
           [
@@ -741,6 +742,10 @@
           [
             "AML Fines Tracker",
             "/aml-fines/"
+          ],
+          [
+            "KYC Pricing Index 2026",
+            "/publications/kyc-pricing-index/"
           ]
         ],
         "referenceNote": "Footer only: the header links the trackers in Data & tools (owner, 2026-11-27).",

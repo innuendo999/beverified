@@ -31,7 +31,7 @@
                 {%- for p in it.top %}
                 <a class="mm-pv__row" href="{{ p.href or it.href }}">
                   <span class="mm-pv__rk">{{ p.rank }}</span>
-                  <span class="mm-wm">{% if p.wordmark %}<img src="{{ p.wordmark }}" alt="{{ p.name }}" loading="lazy" decoding="async">{% else %}<b>{{ p.name }}</b>{% endif %}</span>
+                  <span class="mm-wm">{% if p.mark %}<img src="{{ p.mark.src }}" width="{{ p.mark.w }}" height="{{ p.mark.h }}" alt="{{ "" if p.mark.icon else p.name }}" loading="lazy" decoding="async">{% if p.mark.icon %}<b>{{ p.name }}</b>{% endif %}{% else %}<b>{{ p.name }}</b>{% endif %}</span>
                   <span class="mm-pv__sc">{% if p.score != null %}{{ p.score | score1 }}{% endif %}</span>
                 </a>
                 {%- endfor %}
@@ -47,10 +47,9 @@
               {%- endfor %}{% endfor %}
             </div>
             <div class="mm-countries">
-              <p class="mm-h">By country</p>
-              {%- for r in mm.rankings.regions %}<a href="{{ r.href }}">{{ r.label }}</a>{% endfor %}
+              <p class="mm-h mm-h--row"><span>By country</span><span class="mm-alls">{% for l in mm.rankings.links %}<a class="mm-more" href="{{ l[1] }}">{{ l[0] }} <span aria-hidden="true">→</span></a>{% endfor %}</span></p>
+              <div>{%- for r in mm.rankings.regions %}<a href="{{ r.href }}">{% if r.mrz %}<i class="ho-code" aria-hidden="true">{{ r.mrz }}</i>{% endif %}{{ r.label }}</a>{% endfor %}</div>
             </div>
-            <div class="mm-alls">{% for l in mm.rankings.links %}<a class="mm-more" href="{{ l[1] }}">{{ l[0] }} <span aria-hidden="true">→</span></a>{% endfor %}</div>
           </div>
         </div>
       </div>
@@ -59,16 +58,11 @@
         <button type="button" class="mm-top{% if navCurrent == 'reviews' %} is-current{% endif %}" aria-expanded="false" aria-controls="mm-reviews">{{ mm.reviews.label }}{{ chev | safe }}</button>
         <div class="mm-panel" id="mm-reviews">
           <div class="mm-wrap mm-rev">
-            <div>
+            <div class="mm-most">
               <p class="mm-h mm-h--row"><span>Most read reviews</span>{% if mm.reviews.links[0] %}<a class="mm-more" href="{{ mm.reviews.links[0][1] }}">{{ mm.reviews.links[0][0] }} <span aria-hidden="true">→</span></a>{% endif %}</p>
               <div class="mm-cards">
                 {%- for p in mm.reviews.mostRead %}
-                <a class="mm-card{% if loop.first %} mm-card--first{% endif %}" href="{{ p.href }}" aria-label="{{ p.name }} review{% if p.score != null %}, score {{ p.score | score1 }} out of 5{% endif %}">
-                  <span class="mm-card__wm"><img src="{{ p.mark.src }}" alt="" width="{{ p.mark.w }}" height="{{ p.mark.h }}" loading="lazy" decoding="async">{% if p.mark.icon %}<b>{{ p.name }}</b>{% endif %}</span>
-                  {%- if p.score != null %}
-                  <span class="mm-card__sc"><b>{{ p.score | score1 }}</b><span> / 5</span><span class="mm-meter" aria-hidden="true"><span style="width:{{ p.pct }}%"></span></span></span>
-                  {%- endif %}
-                </a>
+                <a class="mm-card" href="{{ p.href }}" aria-label="{{ p.name }} review"><img src="{{ p.mark.src }}" alt="" width="{{ p.mark.w }}" height="{{ p.mark.h }}" loading="lazy" decoding="async">{% if p.mark.icon %}<b>{{ p.name }}</b>{% endif %}</a>
                 {%- endfor %}
               </div>
               {%- if mm.reviews.sponsor %}{% set sp = mm.reviews.sponsor %}
@@ -80,7 +74,7 @@
               {%- endif %}
             </div>
             {%- if mm.reviews.compare.length %}
-            <div>
+            <div class="mm-h2h">
               <p class="mm-h mm-h--row"><span>Head to head</span>{% if mm.reviews.links[1] %}<a class="mm-more" href="{{ mm.reviews.links[1][1] }}">All <span aria-hidden="true">→</span></a>{% endif %}</p>
               <div class="mm-vs-list">
                 {%- for c in mm.reviews.compare %}
@@ -99,14 +93,19 @@
         <button type="button" class="mm-top{% if navCurrent and navCurrent in mm.tools.keys %} is-current{% endif %}" aria-expanded="false" aria-controls="mm-tools">{{ mm.tools.label }}{{ chev | safe }}</button>
         <div class="mm-panel" id="mm-tools">
           <div class="mm-wrap mm-tools">
-            <ul class="mm-tools__list">
-              {%- for t in mm.tools.items %}
-              <li><a href="{{ t[1] }}"{% if t[3] and t[3] == navCurrent %} aria-current="page"{% endif %}><b>{{ t[0] }}</b><span>{{ t[2] }}</span></a></li>
-              {%- endfor %}
-              {%- if mm.tools.finder %}
-              <li data-mm-finder hidden><button type="button"><b>{{ mm.tools.finder[0] }}</b><span>{{ mm.tools.finder[1] }}</span></button></li>
-              {%- endif %}
-            </ul>
+            {%- for g in mm.tools.groups %}
+            <div>
+              <p class="mm-h">{{ g.title }}</p>
+              <ul class="mm-tools__list">
+                {%- for t in g.items %}
+                <li><a href="{{ t[1] }}"{% if t[3] and t[3] == navCurrent %} aria-current="page"{% endif %}><b>{{ t[0] }}</b><span>{{ t[2] }}</span></a></li>
+                {%- endfor %}
+                {%- if loop.last and mm.tools.finder %}
+                <li data-mm-finder hidden><button type="button"><b>{{ mm.tools.finder[0] }}</b><span>{{ mm.tools.finder[1] }}</span></button></li>
+                {%- endif %}
+              </ul>
+            </div>
+            {%- endfor %}
             {%- if mm.tools.latest %}{% set l = mm.tools.latest %}
             <a class="mm-tools__card" href="{{ l.href }}">
               <span class="mm-tools__k">Latest entry · <time datetime="{{ l.date }}">{{ l.day }}</time></span>

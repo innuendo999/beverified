@@ -49,8 +49,14 @@
 <script>
 (function () {
   var h = document.querySelector('.site-header'), b = document.querySelector('.nav-toggle');
+  // Phone menu covers the page; the page behind it does not scroll.
+  function setNav(open) {
+    h.classList.toggle('is-open', open); document.documentElement.classList.toggle('nav-open', open);
+    b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.textContent = open ? 'Close' : 'Menu';
+  }
+  if (h && b) window.matchMedia('(min-width: 861px)').addEventListener('change', function (e) { if (e.matches) setNav(false); });
   if (h && b) b.addEventListener('click', function () {
-    var open = h.classList.toggle('is-open'); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    setNav(!h.classList.contains('is-open'));
   });
   // Mega menu: click or hover opens a panel, Escape or a click outside closes it.
   // Without this script the panels still open on hover and keyboard focus (CSS).
@@ -89,6 +95,7 @@
       if (e.key !== 'Escape') return;
       var open = items.filter(function (i) { return i.classList.contains('is-open'); })[0];
       if (open) { closeAll(); open.querySelector('.mm-top').focus(); }
+      else if (b && h.classList.contains('is-open')) { setNav(false); b.focus(); }
     });
     document.addEventListener('click', function (e) { if (!h.contains(e.target)) closeAll(); });
     // Data & tools: "Provider finder" opens the bottom-right widget; hidden on pages and screens where the widget is off.
@@ -96,8 +103,7 @@
     if (fItem && fLaunch && fLaunch.getClientRects().length) {
       fItem.hidden = false;
       fItem.querySelector('button').addEventListener('click', function () {
-        closeAll(); h.classList.remove('is-open');
-        var t = h.querySelector('.nav-toggle'); if (t) t.setAttribute('aria-expanded', 'false');
+        closeAll(); if (b) setNav(false);
         if (fLaunch.getAttribute('aria-expanded') !== 'true') fLaunch.click();
         fLaunch.focus();
       });
