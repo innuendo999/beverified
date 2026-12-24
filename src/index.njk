@@ -1,291 +1,234 @@
 ---
 layout: v3.njk
+hideFinder: true   # the first screen already picks a ranking or a provider; the floating widget would cover the sponsored row
 ---
-{#- Homepage. Design: design/Homepage V3 - BeVerified (Desktop).dc.html. Content: src/_data/home.yml -#}
-<main id="main">
-<section class="hero" aria-labelledby="hero-h1">
-  {#- Guilloche: the security-print line pattern of ID documents. Decoration only. Built in index.11tydata.js. -#}
-  <svg class="hero__guilloche" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">{% for g in guilloche %}<path d="{{ g.d }}"{% if g.strong %} class="is-strong"{% endif %}/>{% endfor %}</svg>
-  <div class="hero__inner">
-    <div class="hero__copy">
-      <h1 id="hero-h1" class="hero__h1">{{ home.h1 }}</h1>
-      <p class="hero__lede">{{ home.lede }}</p>
-      <div class="cta-row">
-        <a class="btn btn--primary" href="{{ home.hero.cta.href }}">{{ home.hero.cta.label }}</a>
-        <a class="btn btn--secondary" href="#use-case">Browse by use case</a>
-      </div>
-      <div class="hero__evidence">
-        <span>Evidence we use</span>
-        <ul>{% for e in home.hero.evidence %}<li><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 1.5h6l3 3v10H4z"/><path d="M6.5 8.5l1.5 1.5 2.5-3"/></svg>{{ e }}</li>{% endfor %}</ul>
+{#- Homepage, built around what visitors come for (24 Dec 2026: GSC, GA4): pick a type of check, look up a provider by name,
+    or get in touch as a provider. Copy: src/_data/home.yml. Data: index.11tydata.js. -#}
+<main id="main" class="ho">
+<section class="art-band ho-top" aria-labelledby="hero-h1">
+  <div class="container">
+    <div class="ho-intro">
+      <div>
+        <h1 id="hero-h1" class="rvp-h1">{{ home.h1 | replace("& AML", "& AML") }}</h1>
+        <p>{{ home.lede }}</p>
       </div>
     </div>
-
-    <section class="card idcard" aria-labelledby="idc-h">
-      <div class="idcard__head">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path class="idcard__frame" d="M2 11V5a3 3 0 0 1 3-3h6M29 2h6a3 3 0 0 1 3 3v6M38 29v6a3 3 0 0 1-3 3h-6M11 38H5a3 3 0 0 1-3-3v-6" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="16" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 31c1.6-4.6 5.1-7 9.5-7s7.9 2.4 9.5 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <div>
-          <h2 id="idc-h">Top {{ hero.rows.length }} in our {{ hero.label }} ranking</h2>
-          <p>{{ hero.total }} providers compared{% if hero.rubric %} · rubric {{ hero.rubric }}{% endif %}</p>
-        </div>
+    <div class="ho-pick" id="use-case" data-pick>
+      <h2>What do you need to check?</h2>
+      <div class="ho-tabs" role="group" aria-label="Type of check" hidden>
+        {%- for u in checks %}<button type="button" data-pick-tab="{{ u.id }}" aria-controls="ho-{{ u.id }}" aria-pressed="{{ "true" if loop.first else "false" }}">{{ u.name }}</button>{% endfor %}
       </div>
-      <ol class="idcard__list">
-        {%- for r in hero.rows %}
-        <li>
-          <a class="idcard__row" href="/providers/{{ r.slug }}/">
-            <span class="idcard__rank" aria-hidden="true">{{ r.rank | pad2 }}</span>
-            <span class="idcard__who">
-              <span class="idcard__logo">{% if r.wordmark %}<img src="{{ r.wordmark }}" alt="" width="130" height="20">{% endif %}<span{% if r.wordmark %} class="visually-hidden"{% endif %}>#{{ r.rank }} {{ r.name }}</span></span>
-              {%- if r.checks.length or r.prices %}
-              <span class="idcard__checks">{% for c in r.checks %}<span class="check-chip"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>{{ c }}</span>{% endfor %}{% if r.prices %}<span class="check-chip check-chip--plain">Published prices</span>{% endif %}</span>
-              {%- endif %}
-            </span>
-            {%- if r.score != null %}
-            <span class="idcard__score"><span class="score-lbl">{{ hero.scoreLabel }}</span><span><b>{{ r.score | score1 }}</b><small> / 5</small></span>
-              <span class="meter meter--sm" aria-hidden="true">{% for w in (r.score | meter) %}<span><i class="w-{{ w }}"></i></span>{% endfor %}</span>
-            </span>
-            {%- endif %}
-          </a>
-        </li>
-        {%- endfor %}
-      </ol>
-      {%- if hero.sponsor %}
-      {%- set sp = hero.sponsor %}
-      <div class="idcard__sp">
-        <div>
-          <p class="idcard__sp-name"><span class="sp-tag"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6.5v3h2.5L9 12.5v-9L4.5 6.5z"/><path d="M11.5 6a3 3 0 0 1 0 4"/></svg>Sponsored</span><a href="/providers/{{ sp.slug }}/">{{ sp.name }}</a></p>
-          <p class="idcard__sp-meta">#{{ sp.rank }} in {{ hero.label }} · {{ hero.scoreLabel }} {{ sp.score | score1 }} / 5 · Paid placement, it does not change the ranking</p>
-        </div>
-        <a class="btn btn--secondary btn--sm" href="{{ sp.url }}" data-ad target="_blank">Visit site <span aria-hidden="true">↗</span></a>
-      </div>
-      {%- endif %}
-      <p class="idcard__mrz" aria-hidden="true">{{ hero.mrz[0] }}<br>{{ hero.mrz[1] }}</p>
-      <a class="idcard__more" href="{{ hero.url }}">See all {{ hero.total }} →</a>
-    </section>
-  </div>
-
-  <nav class="hero__counts" aria-label="Reviews by category">
-    <ul>
-      {%- for c in heroCounts.cells %}
-      <li><a href="{{ c.url }}"><span>{{ c.name }}</span><span><b>{{ c.count }}</b> reviews</span></a></li>
+      {%- for u in checks %}
+      <section class="ho-panel" id="ho-{{ u.id }}" aria-label="{{ u.name }}: top 3" data-pick-panel="{{ u.id }}">
+        <h3 class="ho-panel__h">{{ u.name }}</h3>
+        <ol class="ho-top3">
+          {%- for t in u.top %}
+          <li><a href="{{ t.url }}">
+            <span class="ho-place">{{ t.award or ("First place" if t.rank == 1 else ("Second place" if t.rank == 2 else "Third place")) }}</span>
+            <span class="ho-head">{% if t.mark and not t.mark.icon %}<img src="{{ t.mark.src }}" width="{{ t.mark.w }}" height="{{ t.mark.h }}" alt="{{ t.name }}">{% else %}<b>{{ t.name }}</b>{% endif %}{% if t.score != null %}<span class="ho-score"><span class="visually-hidden">Score </span>{{ t.score | score1 }}<span class="visually-hidden"> out of 5</span></span>{% endif %}</span>
+            <span class="ho-line">{{ t.line }}</span>
+          </a></li>
+          {%- endfor %}
+        </ol>
+        {%- if u.sponsor %}{% set sp = u.sponsor %}
+        <a class="ho-ad" href="{{ sp.url }}"><span class="ho-ad__tag">Sponsored</span>{% if sp.mark and not sp.mark.icon %}<img src="{{ sp.mark.src }}" width="{{ sp.mark.w }}" height="{{ sp.mark.h }}" alt="{{ sp.name }}">{% else %}<b>{{ sp.name }}</b>{% endif %}<span class="ho-ad__line">{{ sp.line }}</span><span class="ho-ad__rank">#{{ sp.rank }} in this ranking, {{ sp.score | score1 }} / 5</span></a>
+        {%- endif %}
+        <p class="ho-all"><a class="ho-btn" href="{{ u.url }}">Compare all {{ u.total }} {{ u.name }} providers</a><a href="/use-cases/">All rankings</a></p>
+      </section>
       {%- endfor %}
-      <li class="is-all"><a href="/providers/"><span>All reviews</span><span><b>{{ heroCounts.total }}</b> reviews</span></a></li>
-    </ul>
-  </nav>
+    </div>
+  </div>
 </section>
 
-<section id="use-case" class="container home-section" aria-labelledby="uc-h">
-  <div class="section-head"><div><h2 id="uc-h" class="h-plain">KYC &amp; AML rankings by use case</h2><p class="section-sub">Each ranking compares providers for one job and is ordered by score.</p></div><a class="section-link" href="/use-cases/">All use cases →</a></div>
-  {#- Variant C (owner, 2026-11-24). Data: index.11tydata.js → useCaseTabs (top 3 from rankings.yml, sponsor from placements.yml).
-      Without JS every panel is shown in a plain list under its own heading and the tab rows stay hidden. With JS (.is-live):
-      category buttons, then the use cases of that category, then one panel. Buttons use aria-pressed + aria-controls. -#}
-  <div class="ucc" data-ucc>
-    <div class="ucc__nav" hidden>
-      <div class="ucc__cats" role="group" aria-label="Category">
-        {%- for c in useCaseTabs %}
-        <button type="button" class="ucc__cat" aria-pressed="false" data-ucc-cat="{{ c.id }}" data-ucc-first="{{ c.items[0].id }}">{{ c.label }}</button>
-        {%- endfor %}
-      </div>
-      {%- for c in useCaseTabs %}
-      <div class="ucc__subs" role="group" aria-label="{{ c.label }} use cases" data-ucc-subs="{{ c.id }}">
-        {%- for u in c.items %}
-        <button type="button" class="ucc__sub" aria-pressed="false" aria-controls="uc-p-{{ u.id }}" data-ucc-tab="{{ u.id }}" data-ucc-in="{{ c.id }}">{{ u.name }}</button>
-        {%- endfor %}
+<section class="container ho-sec ho-cost" id="cost" aria-labelledby="ct-h">
+  <div class="ho-cost__text">
+    <h2 id="ct-h">What will KYC cost you?</h2>
+    <p>Set your monthly volume to see what each provider charges for a document, liveness and face check, minimum fees included.</p>
+    <p class="ho-quiet">Only providers that publish a full price are listed. Prices checked on {{ checked | displayDate }}.</p>
+    <p class="ho-more"><a href="/publications/kyc-pricing-index/">Open the KYC Pricing Index</a></p>
+  </div>
+  <div class="ho-calc" data-calc>
+    <div class="ho-calc__set"><label for="hc-r">Verifications a month</label><output for="hc-r" data-calc-n>1,000</output>
+      <input id="hc-r" type="range" min="0" max="100" step="1" value="37" aria-valuetext="1,000"></div>
+    <ol data-calc-list></ol>
+    <noscript><p class="ho-calc__no"><a href="/publications/kyc-pricing-index/">See the prices in the KYC Pricing Index</a></p></noscript>
+  </div>
+</section>
+
+<section class="ho-world" id="region" aria-labelledby="rg-h">
+  <div class="container">
+    <h2 id="rg-h">Rankings by country</h2>
+    <div class="ho-map" data-map>
+      <canvas aria-hidden="true"></canvas>
+      {%- for r in countries %}
+      <button type="button" class="ho-pin{% if r.left %} is-left{% endif %}" style="left:{{ r.x }}%;top:{{ r.y }}%" data-map-pin="{{ loop.index0 }}" data-map-code="{{ r.code }}" aria-pressed="false"><i class="ho-code" aria-hidden="true">{{ r.mrz }}</i><span>{{ r.name if r.name != "European Union" and r.name != "United Kingdom" else r.short }}</span></button>
+      {%- endfor %}
+    </div>
+    <div class="ho-cards">
+      {%- for r in countries %}
+      <div class="ho-country" data-map-card="{{ loop.index0 }}">
+        <h3><a href="{{ r.url }}"><i class="ho-code" aria-hidden="true">{{ r.mrz }}</i>{{ r.name }}</a></h3>
+        <ul>{% for t in r.top %}<li><a href="{{ t.url }}">{% if t.mark and not t.mark.icon %}<img src="{{ t.mark.src }}" width="{{ t.mark.w }}" height="{{ t.mark.h }}" alt="{{ t.name }}" loading="lazy">{% else %}{{ t.name }}{% endif %}</a></li>{% endfor %}</ul>
       </div>
       {%- endfor %}
     </div>
-    {%- for c in useCaseTabs %}{% for u in c.items %}
-    <section class="ucc__panel" id="uc-p-{{ u.id }}" aria-labelledby="uc-h-{{ u.id }}" data-ucc-panel="{{ u.id }}">
-      <div class="ucc__head">
-        <h3 id="uc-h-{{ u.id }}" class="ucc__title">{{ u.name }}</h3>
-        <p>{{ u.def }}</p>
-        <a class="ucc__more" href="{{ u.url }}">See the full ranking<span class="visually-hidden"> for {{ u.name }}</span> →</a>
-      </div>
-      <ol class="ucc__cards">
-        {%- for t in u.top %}
-        <li>
-          {%- if t.url %}<a class="ucc__card{% if loop.first %} ucc__card--first{% endif %}" href="{{ t.url }}">{% else %}<div class="ucc__card">{% endif %}
-            <span class="ucc__top">
-              <span class="ucc__brand">
-                {%- if t.mark %}<img src="{{ t.mark.src }}" width="{{ t.mark.w }}" height="{{ t.mark.h }}" alt="{% if not t.mark.icon %}{{ t.name }}{% endif %}" loading="lazy" decoding="async">{% endif %}
-                {%- if not t.mark or t.mark.icon %}<span class="ucc__name">{{ t.name }}</span>{% endif %}
-              </span>
-              <span class="ucc__rank"><span class="visually-hidden">Rank </span>#{{ t.rank }}</span>
-            </span>
-            <span class="ucc__award{% if t.award == "Editor's Choice" %} ucc__award--ec{% endif %}">
-              {%- if t.award == "Editor's Choice" %}<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M5.2 8.2l1.9 1.9 3.7-4"/></svg>{% endif %}{{ t.award }}</span>
-            <span class="ucc__foot">
-              {%- if t.score != null %}
-              <span class="ucc__score"><span class="visually-hidden">{{ u.scoreLabel }} </span><b>{{ t.score | score1 }}</b><small> / 5{% if u.scoreSuffix %} {{ u.scoreSuffix }}{% endif %}</small>
-                <span class="meter meter--sm" aria-hidden="true">{% for w in (t.score | meter) %}<span><i class="w-{{ w }}"></i></span>{% endfor %}</span>
-              </span>
-              {%- else %}<span></span>{% endif %}
-              {%- if t.url %}<span class="ucc__go">Read review →</span>{% endif %}
-            </span>
-          {% if t.url %}</a>{% else %}</div>{% endif %}
-        </li>
-        {%- endfor %}
-      </ol>
-      {%- if u.sponsor %}
-      {%- set sp = u.sponsor %}
-      <div class="ucc__sp">
-        <p class="ucc__sp-note"><span class="sp-tag"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6.5v3h2.5L9 12.5v-9L4.5 6.5z"/><path d="M11.5 6a3 3 0 0 1 0 4"/></svg>Sponsored</span>Paid placement. It does not change the ranking above.</p>
-        <a class="ucc__sp-row" href="{{ sp.url }}">
-          <span class="ucc__brand">{% if sp.mark %}<img src="{{ sp.mark.src }}" width="{{ sp.mark.w }}" height="{{ sp.mark.h }}" alt="{% if not sp.mark.icon %}{{ sp.name }}{% endif %}" loading="lazy" decoding="async">{% endif %}{% if not sp.mark or sp.mark.icon %}<span class="ucc__name">{{ sp.name }}</span>{% endif %}</span>
-          {%- if sp.line %}<span class="ucc__line">{{ sp.line }}</span>{% endif %}
-          <span class="ucc__sp-meta">#{{ sp.rank }} in our {{ u.name }} ranking · {{ u.scoreLabel }} {{ sp.score | score1 }} / 5<span class="ucc__go">Read review →</span></span>
-        </a>
-      </div>
-      {%- endif %}
-    </section>
-    {%- endfor %}{% endfor %}
   </div>
-  <p class="ucc__note">Rank and score come from our <a href="/methodology/">methodology</a>. Payment never changes scores or ranking order. <a href="/placement-options/">For providers</a></p>
-  <script>
-  (function () {
-    var box = document.querySelector('[data-ucc]');
-    if (!box) return;
-    var q = function (s) { return [].slice.call(box.querySelectorAll(s)); };
-    var cats = q('[data-ucc-cat]'), subs = q('[data-ucc-tab]'), rows = q('[data-ucc-subs]'), panels = q('[data-ucc-panel]');
-    if (!cats.length || !subs.length) return;
-    function show(id) {
-      var tab = box.querySelector('[data-ucc-tab="' + id + '"]');
-      if (!tab) return;
-      var cat = tab.getAttribute('data-ucc-in');
-      cats.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ucc-cat') === cat)); });
-      rows.forEach(function (r) { r.hidden = r.getAttribute('data-ucc-subs') !== cat; });
-      subs.forEach(function (b) { b.setAttribute('aria-pressed', String(b === tab)); });
-      panels.forEach(function (p) { p.hidden = p.getAttribute('data-ucc-panel') !== id; });
-    }
-    cats.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-ucc-first')); }); });
-    subs.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-ucc-tab')); }); });
-    box.querySelector('.ucc__nav').hidden = false;
-    box.classList.add('is-live');
-    show(subs[0].getAttribute('data-ucc-tab'));
-  })();
-  </script>
 </section>
 
-<section id="region" class="container home-section" aria-labelledby="rg-h">
-  <div class="section-head"><div><h2 id="rg-h" class="h-plain">Rankings by country</h2><p class="section-sub">Each ranking looks at the local checks that matter in that country.</p></div><a class="section-link" href="/regions/">All regions →</a></div>
-  {#- Pixel map: land grid from src/_data/regionGrid.json (scripts/region-map.mjs), pins and cards from index.11tydata.js → regionMap.
-      Without JS the pins and cards are plain links; the script draws the map and moves the open card. -#}
-  <div class="card rmap" data-rmap>
-    <div class="rmap__stage">
-      <canvas class="rmap__canvas" aria-hidden="true"></canvas>
-      {%- for r in regionMap %}
-      <a class="rmap__pin{% if loop.first %} is-on{% endif %}" href="{{ r.url }}" style="left:{{ r.x }}%;top:{{ r.y }}%" data-rmap-pin="{{ r.code }}"><span>{{ r.name }}</span></a>
-      {%- endfor %}
-      <div class="rmap__cards">
-        {%- for r in regionMap %}
-        <a class="rmap__card{% if loop.first %} is-on{% endif %}{% if r.flip %} rmap__card--flip{% endif %}" href="{{ r.url }}" style="--x:{{ r.x }}%;--y:{{ r.y }}%" data-rmap-card="{{ r.code }}">
-          <b>{{ r.name }} <span>· {{ r.reg }}</span></b>
-          {%- if r.top.length %}
-          <span class="rmap__logos">{% for p in r.top %}<span class="rmap__logo{% if not p.logo %} rmap__logo--wm{% elif p.fit == 'contain' %} rmap__logo--contain{% endif %}"{% if p.logo and p.bg != '#FFFFFF' %} style="background:{{ p.bg }}"{% endif %}>{% if p.logo %}<img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy" decoding="async">{% elif p.wordmark %}<img src="{{ p.wordmark }}" alt="{{ p.name }}" loading="lazy" decoding="async">{% else %}<span>{{ p.name }}</span>{% endif %}</span>{% endfor %}</span>
-          {%- endif %}
-          <span class="rmap__more">See the ranking →</span>
-        </a>
-        {%- endfor %}
-      </div>
+<section class="container ho-sec" id="reviews" aria-labelledby="rv-h">
+  <div class="ho-h"><h2 id="rv-h">Provider reviews</h2>
+      <form class="ho-find" role="search" action="/providers/" data-find>
+        <label class="visually-hidden" for="ho-q">Find a provider</label>
+        <div><input id="ho-q" type="text" placeholder="Find a provider" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit" aria-label="Open review"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></div>
+        <div class="ho-find__list" id="ho-list" role="listbox" aria-label="Providers" hidden></div>
+        <p class="visually-hidden" aria-live="polite" data-find-live></p>
+      </form>
+  </div>
+  <ul class="ho-logos">
+    {%- for r in readRow %}<li{% if r.sponsor %} class="is-ad"{% endif %}><a href="{{ r.url }}">{% if r.mark and not r.mark.icon %}<img src="{{ r.mark.src }}" width="{{ r.mark.w }}" height="{{ r.mark.h }}" alt="{{ r.name }}" loading="lazy">{% else %}{% if r.mark %}<img src="{{ r.mark.src }}" width="{{ r.mark.w }}" height="{{ r.mark.h }}" alt="" loading="lazy">{% endif %}<b>{{ r.name }}</b>{% endif %}</a>{% if r.sponsor %}<span><b>Sponsored</b> #{{ r.rank }} in {{ r.ranking }}, {{ r.score | score1 }} / 5</span>{% endif %}</li>{% endfor %}
+  </ul>
+  <p class="ho-more"><a href="/providers/">All {{ lookup.length }} reviews, A to Z</a></p>
+</section>
+
+<section class="container ho-sec" id="record" aria-labelledby="rc-h">
+  <h2 id="rc-h">Before you sign with a vendor</h2>
+  <div class="ho-rec">
+    <div class="ho-cert">
+      <h3><a href="/kyc-certification-tracker/">KYC Certification Tracker</a></h3>
+      <p>Green means we found the certificate with the lab or register that issued it. "Vendor says" means we have only the vendor's word for it.</p>
+      <table>
+        <caption class="visually-hidden">Certificates of six KYC providers</caption>
+        <thead><tr><th scope="col">Provider</th>{% for c in certs.cols %}<th scope="col">{{ c.label }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for r in certs.rows %}<tr><th scope="row"><a href="/providers/{{ r.slug }}/">{{ r.name }}</a></th>{% for c in r.cells %}<td class="is-{{ c.kind }}">{% if c.kind == "ok" %}{{ c.text }}{% elif c.kind == "stated" %}Vendor says{% elif c.kind == "progress" %}In progress{% else %}None{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table>
+      <p class="ho-more"><a href="/kyc-certification-tracker/">See all {{ certs.total }} providers</a></p>
+    </div>
+    <div class="ho-inc">
+      <h3><a href="/incidents/">Vendor Incident Tracker</a></h3>
+      <ol>{% for i in incidentsTop %}<li><a href="/incidents/#{{ i.id }}"><b>{{ i.vendor | replace(" (Equifax Limited, UK)", "") }}</b><span>{{ i.title }}</span></a><time datetime="{{ i.date }}">{{ i.date | displayDate }}</time></li>{% endfor %}</ol>
+      <p class="ho-more"><a href="/incidents/">All incidents</a></p>
     </div>
   </div>
-  <script type="application/json" id="rmap-grid">{{ regionGrid | json | safe }}</script>
-  <script>
-  (function () {
-    var box = document.querySelector('[data-rmap]'), data = document.getElementById('rmap-grid');
-    if (!box || !data) return;
-    var g = JSON.parse(data.textContent), cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
-    var pins = [].slice.call(box.querySelectorAll('[data-rmap-pin]')), cards = [].slice.call(box.querySelectorAll('[data-rmap-card]'));
-    var codes = pins.map(function (p) { return p.getAttribute('data-rmap-pin'); });
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, active = 0, paused = false, raf = 0, seen = false;
-    box.classList.add('is-live');
-    function show(i) {
-      active = i;
-      pins.forEach(function (p, j) { p.classList.toggle('is-on', j === i); });
-      cards.forEach(function (c, j) { c.classList.toggle('is-on', j === i); });
-    }
-    function draw(now) {
-      var dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
-      if (!W) return;
-      if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      var cw = W / g.cols, ch = H / g.rows, s = Math.min(cw, ch) * 0.72, rr = s * 0.28, t = still ? 0 : now / 1000, on = codes[active];
-      for (var r = 0; r < g.rows; r++) {
-        var row = g.grid[r];
-        for (var c = 0; c < g.cols; c++) {
-          var v = row.charAt(c);
-          if (v === '.') continue;
-          if (v === '0') ctx.fillStyle = 'rgba(11,23,48,' + (0.1 + 0.07 * (0.5 + 0.5 * Math.sin(c * 0.09 - r * 0.05 + t * 0.6))) + ')';
-          else if (v === on) ctx.fillStyle = 'rgba(31,79,216,' + (0.6 + 0.4 * (0.5 + 0.5 * Math.sin(c * 0.5 + r * 0.3 - t * 3.2))) + ')';
-          else ctx.fillStyle = 'rgba(31,79,216,0.32)';
-          ctx.beginPath();
-          if (ctx.roundRect) ctx.roundRect(c * cw + (cw - s) / 2, r * ch + (ch - s) / 2, s, s, rr); else ctx.rect(c * cw + (cw - s) / 2, r * ch + (ch - s) / 2, s, s);
-          ctx.fill();
-        }
-      }
-    }
-    function loop(now) { draw(now); if (!still && seen) raf = requestAnimationFrame(loop); }
-    pins.forEach(function (p, i) {
-      p.addEventListener('mouseenter', function () { paused = true; show(i); if (still) draw(0); });
-      p.addEventListener('focus', function () { paused = true; show(i); if (still) draw(0); });
-      p.addEventListener('mouseleave', function () { paused = false; });
-    });
-    cards.forEach(function (c) { c.addEventListener('mouseenter', function () { paused = true; }); c.addEventListener('mouseleave', function () { paused = false; }); });
-    setInterval(function () { if (!paused && seen && !still) show((active + 1) % pins.length); }, 4200);
-    // Draw only while the map is on screen
-    new IntersectionObserver(function (es) {
-      seen = es[0].isIntersecting; cancelAnimationFrame(raf);
-      if (seen) { if (still) draw(0); else raf = requestAnimationFrame(loop); }
-    }).observe(box);
-    window.addEventListener('resize', function () { draw(performance.now()); });
-  })();
-  </script>
+  <a class="ho-fines" href="/aml-fines/"><span class="ho-fines__n">{{ fines.usdShort }}</span><span class="ho-fines__t"><b>in AML penalties so far in {{ fines.year }}</b><span>{{ fines.largest.firm }} is the largest case, at {{ fines.largest.usdText }}. The AML Fines Tracker lists {{ fines.all }} actions since 2025, each with its source.</span></span><span class="ho-btn">Open the tracker</span></a>
 </section>
 
-<section id="top-rated" class="container home-section" aria-labelledby="tr-h">
-  <div class="section-head"><div><h2 id="tr-h" class="h-plain">Highest scores across all reviews</h2><p class="section-sub">Editorial scores from our methodology, highest first.</p></div><a class="section-link" href="/providers/">All providers A to Z →</a></div>
-  <ol class="grid-4 top-grid">
-    {%- for p in topRated %}
-    <li>
-      <a class="card top-card{% if loop.first %} top-card--first{% endif %}" href="/providers/{{ p.slug }}/" aria-label="{{ p.name }}: {{ p.score | score1 }} out of 5. Read review">
-        <div class="top-card__head">{% if p.logo.wordmark %}<img src="{{ p.logo.wordmark }}" alt="" loading="lazy">{% else %}<b class="top-card__wm">{{ p.name }}</b>{% endif %}<span>{{ loop.index | pad2 }}</span></div>
-        {%- if loop.first %}<span class="pill pill--dark self-start mt-12">◆ Editor's choice</span>{% endif %}
-        <div class="top-card__name">{{ p.name }}</div>
-        <div class="top-card__score" aria-hidden="true"><span class="score-lbl">Score</span><b>{{ p.score | score1 }}</b><small>/ 5</small></div>
-        <div class="meter meter--sm" aria-hidden="true">{% for w in (p.score | meter) %}<span><i class="w-{{ w }}"></i></span>{% endfor %}</div>
-        {%- if p.best_for %}<span class="pill self-start mt-16">Best for · {{ p.best_for }}</span>{% endif %}
-        <p class="top-card__reason">{{ p.tagline }}</p>
-        <span class="top-card__go">Read review →</span>
-      </a>
-    </li>
+<section class="container ho-sec" id="latest" aria-labelledby="la-h">
+  <div class="ho-h"><h2 id="la-h">Research and guides</h2><a href="/blog/">All articles</a></div>
+  <div class="ho-mat">
+    {%- for a in collections.articles | pickUrls(home.materials) %}
+    <a class="ho-m{% if loop.first %} ho-m--big{% endif %}" href="{{ a.url }}"><img src="{{ a.data.cover }}" width="1600" height="900" alt="" loading="lazy" decoding="async"><b>{{ a.data.title }}</b>{% if loop.first %}<span>{{ home.materials_line }}</span>{% endif %}</a>
     {%- endfor %}
-  </ol>
-</section>
-
-<section id="latest" class="container home-section" aria-labelledby="la-h">
-  <div class="section-head"><div><h2 id="la-h" class="h-plain">Latest articles</h2><p class="section-sub">News, guides and research, newest first.</p></div><a class="section-link" href="/blog/">All articles →</a></div>
-  {#- Newest 3 from collections.articles (guide, news, publications, compare; sorted by published date in eleventy.config.js). Same card as the blog. -#}
-  <div class="grid-3 post-grid">{% for a in collections.articles %}{% if loop.index <= 3 %}{% include "v3/post-card.njk" %}{% endif %}{% endfor %}</div>
-</section>
-
-<section id="faq" class="container home-section home-uc" aria-labelledby="faq-h">
-  <div class="home-uc__intro"><h2 id="faq-h" class="h-plain">Questions buyers ask</h2></div>
-  <div class="faq">{% for f in faqs %}<details{% if loop.first %} open{% endif %}><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>{% endfor %}</div>
-</section>
-
-<section id="for-providers" class="container home-section" aria-labelledby="fp-h">
-  <div class="hfp">
-    <div class="hfp__main">
-      <h2 id="fp-h">Is your company reviewed here?</h2>
-      <p class="hfp__lede">Claim your profile to fix a wrong fact or send us evidence we missed. Your score changes only when the evidence does.</p>
-      <div class="hfp__acts"><a class="hfp__btn" href="/placement-options/submit/">Claim your profile <span aria-hidden="true">→</span></a><a class="hfp__link" href="/methodology/">How we review providers</a></div>
-    </div>
-    <ul class="hfp__list">
-      <li><span class="hfp__ic">{% icon "source", "", 20 %}</span><div><b>Correct a fact</b><span>Send the page or document that shows it. We check it against the source before anything changes.</span></div></li>
-      <li><span class="hfp__ic">{% icon "certificate", "", 20 %}</span><div><b>Add evidence</b><span>Lab letters, register entries, certificates and price lists. A test counts as confirmed when the issuer names your company.</span></div></li>
-      <li><span class="hfp__ic">{% icon "award", "", 20 %}</span><div><b>Use your award badge</b><span>Providers in the top 3 of a ranking can <a href="/about/#awards">embed their award badge</a>. Badges are never sold.</span></div></li>
-    </ul>
-    <p class="hfp__pol"><span>{{ site.v3.disclosure }}</span><a class="hfp__link" href="/methodology/#advertising">Advertising policy</a></p>
-    <div class="hfp__mrz" aria-hidden="true">P&lt;BVO&lt;&lt;PROVIDER&lt;&lt;CLAIM&lt;&lt;PROFILE&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
   </div>
+  <div class="ho-news"><h3>News</h3>
+    <ol>{% for a in collections.articles | ofSection("news", 4) %}<li><time datetime="{{ a.data.published | iso }}">{{ a.data.published | displayDate }}</time><a href="{{ a.url }}">{{ a.data.title }}</a></li>{% endfor %}</ol>
+  </div>
+</section>
+
+<section class="ho-vendor" id="for-providers" aria-labelledby="fp-h">
+  <div class="container">
+    <div><h2 id="fp-h">Is your company reviewed here?</h2>
+      <p>Claim your profile to fix a wrong fact or send us evidence we missed. Your score changes only when the evidence does.</p></div>
+    <p class="ho-acts"><a class="ho-btn" href="/placement-options/submit/">Claim your profile</a><a class="ho-btn ho-btn--line" href="/placement-options/">Advertise on BeVerified</a></p>
+  </div>
+</section>
+
+<section class="container ho-sec ho-faq" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions buyers ask</h2>
+  <div class="faq">{% for f in faqs %}<details><summary><h3>{{ f.q }}</h3></summary><p>{{ f.a }}</p></details>{% endfor %}</div>
 </section>
 </main>
+<script type="application/json" id="hc-data">{{ calc | json | safe }}</script>
+<script type="application/json" id="hm-data">{{ regionGrid | json | safe }}</script>
+<script type="application/json" id="ho-data">{{ lookup | json | safe }}</script>
+<script>
+(function () {
+  // Type of check: switches the top 3 in place. Without JS every ranking's top 3 shows under its own heading.
+  var pick = document.querySelector('[data-pick]');
+  if (pick) {
+    var tabs = [].slice.call(pick.querySelectorAll('[data-pick-tab]')), pans = [].slice.call(pick.querySelectorAll('[data-pick-panel]'));
+    var open = function (k) {
+      tabs.forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-pick-tab') === k)); });
+      pans.forEach(function (p) { p.hidden = p.getAttribute('data-pick-panel') !== k; });
+    };
+    pick.querySelector('.ho-tabs').hidden = false; pick.classList.add('is-live');
+    tabs.forEach(function (t) { t.addEventListener('click', function () { open(t.getAttribute('data-pick-tab')); }); });
+    open(tabs[0].getAttribute('data-pick-tab'));
+  }
+  // Cost: same maths as the KYC Pricing Index (list price, minimum either covers checks or comes on top)
+  var calc = document.querySelector('[data-calc]'), cd = document.getElementById('hc-data');
+  if (calc && cd) {
+    var P = JSON.parse(cd.textContent), r = calc.querySelector('input'), out = calc.querySelector('[data-calc-n]'), list = calc.querySelector('[data-calc-list]');
+    var vol = function (v) { var n = 100 * Math.pow(500, v / 100), st = n < 1000 ? 50 : n < 10000 ? 100 : 1000; return Math.round(n / st) * st; };
+    var usd = function (x) { return '$' + (x < 10 ? x.toFixed(2) : Math.round(x).toLocaleString('en-US')); };
+    var run = function () {
+      var n = vol(Number(r.value)), rows = [];
+      out.textContent = n.toLocaleString('en-US'); r.setAttribute('aria-valuetext', out.textContent); r.style.setProperty('--v', r.value + '%');
+      P.forEach(function (p) {
+        if (p.q && n > p.q) return;
+        rows.push([p, Math.min.apply(null, p.o.map(function (o) { return o[2] ? n * o[0] + o[1] : Math.max(n * o[0], o[1]); }))]);
+      });
+      rows.sort(function (a, b) { return a[1] - b[1]; }); rows = rows.slice(0, 5); list.textContent = '';
+      var top = rows[rows.length - 1][1];
+      rows.forEach(function (x) {
+        var li = document.createElement('li'), a = document.createElement('a'), bar = document.createElement('i'), c = document.createElement('b'), e = document.createElement('small');
+        a.href = x[0].u;
+        if (x[0].m && !x[0].m.icon) { var im = new Image(); im.src = x[0].m.src; im.width = x[0].m.w; im.height = x[0].m.h; im.alt = x[0].n; a.appendChild(im); } else a.textContent = x[0].n;
+        bar.style.width = Math.max(4, x[1] / top * 100) + '%'; c.textContent = usd(x[1]); e.textContent = usd(x[1] / n) + ' a check';
+        var w = document.createElement('span'); w.appendChild(bar); li.appendChild(a); li.appendChild(w); li.appendChild(c); li.appendChild(e); list.appendChild(li);
+      });
+    };
+    r.addEventListener('input', run); run();
+  }
+  // World map: choose a country, its card opens below the map's left corner. Nothing moves by itself.
+  var map = document.querySelector('[data-map]'), gd = document.getElementById('hm-data');
+  if (map && gd) {
+    var g = JSON.parse(gd.textContent), cv = map.querySelector('canvas'), cx = cv.getContext('2d');
+    var pins = [].slice.call(map.querySelectorAll('[data-map-pin]')), cards = [].slice.call(document.querySelectorAll('[data-map-card]')), on = '';
+    var paint = function () {
+      var k = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
+      cv.width = Math.round(W * k); cv.height = Math.round(H * k); cx.setTransform(k, 0, 0, k, 0, 0);
+      var cw = W / g.cols, ch = H / g.rows, d = Math.min(cw, ch) * 0.74;
+      for (var y = 0; y < g.rows; y++) for (var x = 0; x < g.cols; x++) {
+        var v = g.grid[y].charAt(x); if (v === '.') continue;
+        cx.fillStyle = v === '0' ? '#CBD5E6' : v === on ? '#1F4FD8' : '#8FA9EA';
+        cx.beginPath(); cx.arc(x * cw + cw / 2, y * ch + ch / 2, d / 2, 0, 7); cx.fill();
+      }
+    };
+    var show = function (i) {
+      pins.forEach(function (p, j) { p.setAttribute('aria-pressed', String(i === j)); if (i === j) on = p.getAttribute('data-map-code') || '-'; });
+      cards.forEach(function (c, j) { c.hidden = i !== j; }); paint();
+    };
+    map.parentNode.classList.add('is-live');
+    pins.forEach(function (p, i) { p.addEventListener('click', function () { show(i); }); });
+    show(pins.length - 1);
+    window.addEventListener('resize', paint);
+  }
+  // Lookup by name
+  var f = document.querySelector('[data-find]'), src = document.getElementById('ho-data');
+  if (!f || !src) return;
+  var D = JSON.parse(src.textContent), q = f.querySelector('input'), box = f.querySelector('.ho-find__list'), live = f.querySelector('[data-find-live]'), hits = [], at = -1;
+  var norm = function (s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+  D.forEach(function (r) { r.k = norm(r.n).replace(/ /g, ''); r.w = ' ' + norm(r.n + ' ' + r.a); });
+  q.setAttribute('role', 'combobox'); q.setAttribute('aria-expanded', 'false'); q.setAttribute('aria-controls', 'ho-list'); q.setAttribute('aria-autocomplete', 'list');
+  function close() { box.hidden = true; at = -1; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); }
+  function mark(i) { at = i; [].forEach.call(box.querySelectorAll('[role=option]'), function (o, j) { o.setAttribute('aria-selected', String(i === j)); }); if (i >= 0) q.setAttribute('aria-activedescendant', 'ho-o' + i); }
+  function draw() {
+    var s = norm(q.value), j = s.replace(/ /g, '');
+    if (!s) return close();
+    var a = D.filter(function (r) { return r.k.indexOf(j) === 0; }), b = D.filter(function (r) { return r.k.indexOf(j) !== 0 && r.w.indexOf(' ' + s) >= 0; });
+    hits = a.concat(b).slice(0, 6); box.textContent = '';
+    hits.forEach(function (r, i) { var o = document.createElement('a'); o.href = r.u; o.id = 'ho-o' + i; o.tabIndex = -1; o.setAttribute('role', 'option'); o.textContent = r.n; box.appendChild(o); });
+    if (!hits.length) { var n = document.createElement('a'); n.href = '/providers/'; n.textContent = 'Not reviewed yet. See all providers'; box.appendChild(n); }
+    box.hidden = false; q.setAttribute('aria-expanded', 'true'); live.textContent = hits.length ? hits.length + ' found' : 'Not reviewed yet'; mark(hits.length ? 0 : -1);
+  }
+  q.addEventListener('input', draw);
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') return close();
+    if (box.hidden || !hits.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mark((at + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length); }
+  });
+  f.addEventListener('submit', function (e) { e.preventDefault(); location.href = !box.hidden && at >= 0 ? box.querySelectorAll('[role=option]')[at].href : f.action; });
+  document.addEventListener('click', function (e) { if (!f.contains(e.target)) close(); });
+  f.addEventListener('focusout', function (e) { if (e.relatedTarget && !f.contains(e.relatedTarget)) close(); });
+})();
+</script>

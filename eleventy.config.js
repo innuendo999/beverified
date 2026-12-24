@@ -112,6 +112,8 @@ export default function (eleventyConfig) {
     return hash ? `${url}?v=${hash}` : url;
   });
   eleventyConfig.addFilter("iso", isoDate);
+  eleventyConfig.addFilter("pickUrls", (list, urls) => urls.map((u) => { const a = (list || []).find((x) => x.url === u); if (!a && (list || []).length) throw new Error(`home.yml materials: no article at ${u}`); return a; }).filter(Boolean));
+  eleventyConfig.addFilter("ofSection", (list, s, n) => (list || []).filter((a) => a.data.section === s).slice(0, n));
   eleventyConfig.addFilter("cheapestRows", cheapestRows);
   // Recap downloads (CSV, CC BY 4.0): src/_lib/recap-travel-rule.js
   eleventyConfig.addFilter("rowsToCsv", rowsToCsv);
