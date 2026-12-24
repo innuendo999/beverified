@@ -98,6 +98,10 @@
   </section>
   {%- endif %}
 
+  {%- if kybCover %}
+  {% include "v3/kyb-cover.njk" %}
+  {%- endif %}
+
   {%- if requirementRows.length %}
   <section class="rg-split" aria-labelledby="req-h">
     <div><h2 id="req-h">{{ c.requirements_heading or "By requirement" }}</h2><p>{{ c.requirements_lede or "In ranking order, from our provider records." }}</p></div>

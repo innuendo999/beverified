@@ -90,6 +90,8 @@ faq:
   a: 'There is no standard time for a KYB check, and our reviews do not list a verified KYB completion time for any provider in this ranking. Time depends mostly on the company: a single-layer business with an online registry record is the simple case, while foreign holding companies, trusts, registries without online access, missing documents and screening hits all add manual review. Ask vendors for times measured on your own customer mix.'
 - q: 'What is perpetual KYB?'
   a: 'Perpetual KYB is ongoing monitoring of business customers: the provider watches registry status, directors, ownership and screening results and raises an alert when something changes, instead of waiting for a scheduled review. In this ranking, iDenfy sells a product called Perpetual KYB, Middesk sends webhooks when registrations, watchlist results, bankruptcies or TINs change, Shufti Pro flags ownership changes and sends webhooks on registry and director changes, AiPrise checks registries on a schedule for new directors and owners, and Sumsub runs risk-based rechecks.'
+- q: 'Which KYB providers cover registry documents, ownership, owner KYC and screening?'
+  a: 'Ten of the 26 providers describe all four in their public pages: Shufti Pro, Sumsub, AiPrise, Zyphe, iDenfy, Persona, Signzy, SmartSearch, Trulioo and Socure. Coverage still differs by country: Signzy names registries only in the US and SmartSearch only in the UK, while Socure gets ownership data and filed documents through Kyckr.'
 - q: 'Which KYB providers publish their prices?'
   a: 'Few do. Didit prices registry checks per country and tier in its docs, from $2.00 a check. Zyphe prices an AI agent''s company and UBO review at $3.00 but does not list KYB itself on its rate card. Shufti Pro includes KYB in its Essentials plan without a separate price. AiPrise lists a KYB starting price on G2 but not on its own site, and the other providers in our top 10 quote on request.'
 - q: 'Which KYB providers cover only the US?'
@@ -99,8 +101,16 @@ faq:
 - q: 'Do US companies still report their beneficial owners to FinCEN?'
   a: 'No. FinCEN''s March 2025 interim final rule exempted US companies and their beneficial owners from reporting under the Corporate Transparency Act, and a final rule effective 14 August 2026 made the exemption permanent. Foreign companies registered to do business in a US state or tribal jurisdiction must still report unless another exemption applies. Banks still collect ownership details from business customers under FinCEN''s customer due diligence rule.'
 list_heading: 'More KYB providers'
+requirements_heading: By requirement
+requirements_lede: Four checks on one business customer, and which ranked providers describe each in their own public pages. Names in bold describe all four.
 segments_heading: 'Best pick by use case'
 segments:
+- segment: 'Companies in the US, the UK and the EU'
+  slug: shufti-pro
+  reason: 'Shufti Pro names the registry for the US, the UK and all 27 EU countries, and flags ownership changes later. Sumsub, AiPrise, Zyphe, iDenfy and Didit name registries in all three too.'
+- segment: 'A hosted form, with little or no code'
+  slug: aiprise
+  reason: 'AiPrise has a hosted or embedded form for business customers that fills in details from the registry. Zyphe and iDenfy also offer hosted flows without code.'
 - segment: 'SMEs that want a published KYB price'
   slug: didit
   reason: 'Didit prices KYB registry checks per country and tier in its docs, from $2.00 a check.'

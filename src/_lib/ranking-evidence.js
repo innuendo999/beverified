@@ -2,6 +2,7 @@
 // Read from the provider record only. Green ("ok") is used only for a confirmed independent check
 // (owner rule, 2026-11-16); vendor claims and gaps are plain.
 
+import { wordmarkBox } from "./wordmark.js";
 import { trLinks, trNetworkLine, walletProofs } from "./ranking-tr.js";
 
 const has = (c) => c && ["yes", "add_on", "partial"].includes(c.status);
@@ -445,6 +446,25 @@ REQUIREMENTS["transaction-monitoring"] = [
 ];
 export const requirementRows = (c, list) => (REQUIREMENTS[c.slug] || [])
   .map((r) => ({ label: r.label, note: r.note, list: list.filter((q) => q && r.test(q)) })).filter((r) => r.list.length > 1);
+
+// KYB requirements with the example company chart. Yes and add-on count, partial does not.
+export function kybCover(list) {
+  const has = (q, ...ks) => ks.every((k) => ["yes", "add_on"].includes(q.capabilities?.[k]?.status));
+  const REQ = [
+    { key: "docs", label: "Registry documents", ks: ["kyb_registry_docs"], text: "The vendor gets the extract or filing from the register, so your customer does not have to upload it." },
+    { key: "layers", label: "Ownership in layers", ks: ["kyb_ubo_layers"], text: "It follows holding companies down to the people behind them.", note: "Signzy describes this for eight Asia-Pacific markets." },
+    { key: "people", label: "KYC on owners", ks: ["kyb_ubo_kyc"], text: "Each owner is then checked as a person in the same case.", note: "Ask if that means an ID and a selfie or only a database match." },
+    { key: "screen", label: "Sanctions and adverse media", ks: ["kyb_entity_screening", "adverse_media"], text: "The company and its owners are screened against lists and news.", note: "At some vendors screening costs extra." },
+  ];
+  const all = list.filter((q) => REQ.every((r) => has(q, ...r.ks)));
+  return {
+    rows: REQ.map((r) => {
+      const l = list.filter((q) => has(q, ...r.ks)), out = list.filter((q) => !l.includes(q));
+      return { ...r, list: l.map((q) => ({ slug: q.slug, name: q.name, all: all.includes(q) })), missing: out.length && out.length < 3 ? out.map((q) => q.name).join(" and ") : null };
+    }),
+    all: all.map((q) => ({ slug: q.slug, name: q.name, box: wordmarkBox(q.logo?.wordmark, { area: 2700, minH: 18, maxH: 30, maxW: 124 }), markets: [kybMarket(q, "US") && "US", kybMarket(q, "GB") && "UK", kybEu(q) === 27 && "all 27 EU countries"].filter(Boolean).join(", ") || "None named directly" })),
+  };
+}
 
 export const fullLede = (c) => FULL[c.evidence]?.lede || "";
 
