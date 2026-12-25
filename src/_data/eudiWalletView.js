@@ -31,13 +31,12 @@ export default function () {
     .map((c) => ({
       ...c, id: c.name.toLowerCase(), label: GROUPS[c.group].label, whenText: c.when || "No public date", testers: testers(c.code),
       left: c.window ? pct(c.window[0]) : 0, width: c.window ? pct(c.window[1] - c.window[0]) : 0,
-      basis: c.source + (c.level === "press" ? ", press report" : ""),
       dots: map.c[c.code].d, x: (NUDGE[c.code] || [map.c[c.code].x])[0], y: (NUDGE[c.code] || [0, map.c[c.code].y])[1], small: SMALL.has(c.code),
     }));
   const inTest = d.providers.filter((p) => p.group === "test");
   const month = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   return {
-    countries, total: d.countries.length, providersTotal: d.providers.length,
+    countries, total: d.countries.length, providersTotal: d.providers.filter((p) => p.group !== "planned").length,
     map: { w: map.W, h: map.H, other: map.other },
     ticks: [[1, "2027"], [7, "Jul"], [13, "2028"], [19, "Jul"]].map(([m, t]) => ({ left: pct(m), t })), accept: pct(ACCEPT),
     filters: [...order.map((k) => ({ k, label: GROUPS[k].short, n: countries.filter((c) => c.group === k).length })),
@@ -45,7 +44,7 @@ export default function () {
     beforeDeadline: countries.filter((c) => c.window && c.window[1] < ACCEPT).map((c) => c.name),
     columns: d.wallet_columns.map((code) => ({ code, name: names[code] })),
     matrix: inTest.map((p) => ({ name: p.name, cells: d.wallet_columns.map((c) => ((p.wallets || []).includes(c) ? "yes" : (p.demo_wallets || []).includes(c) ? "demo" : "")) })),
-    sandbox: d.providers.filter((p) => p.group === "sandbox"), planned: d.providers.filter((p) => p.group === "planned").sort((a, b) => a.name.localeCompare(b.name)),
+    sandbox: d.providers.filter((p) => p.group === "sandbox"),
     changes: d.changes.map((c) => { const [, m, day] = c.date.split("-").map(Number); return { ...c, day: `${day} ${month[m - 1]}`,
       html: c.text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>') }; }),
   };
