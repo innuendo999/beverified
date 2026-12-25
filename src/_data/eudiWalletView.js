@@ -45,7 +45,7 @@ export default function () {
     beforeDeadline: countries.filter((c) => c.window && c.window[1] < ACCEPT).map((c) => c.name),
     columns: d.wallet_columns.map((code) => ({ code, name: names[code] })),
     matrix: inTest.map((p) => ({ name: p.name, cells: d.wallet_columns.map((c) => ((p.wallets || []).includes(c) ? "yes" : (p.demo_wallets || []).includes(c) ? "demo" : "")) })),
-    planned: d.providers.filter((p) => p.group === "planned"), unconfirmed: d.providers.filter((p) => p.group === "unconfirmed"),
+    sandbox: d.providers.filter((p) => p.group === "sandbox"), planned: d.providers.filter((p) => p.group === "planned").sort((a, b) => a.name.localeCompare(b.name)),
     changes: d.changes.map((c) => { const [, m, day] = c.date.split("-").map(Number); return { ...c, day: `${day} ${month[m - 1]}`,
       html: c.text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>') }; }),
   };
