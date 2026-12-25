@@ -1,0 +1,23 @@
+{#- EUDI Wallet guide: dates to plan for and the acceptance check. The check shows with JS only; its default answer is in the list. -#}
+<div class="euw euw-dd"><dl class="euw-tl">
+<div><dt>Now</dt><dd>A business registers in the EU country where it is established before it asks a wallet for data. If your provider offers to help, check whose name goes on the registration.</dd></div>
+<div><dt>10 July 2027</dt><dd>The <a href="/guide/amlr-2027/">EU Anti-Money Laundering Regulation</a> starts to apply. Firms can verify a person with an identity document or with eID at the substantial or high level.</dd></div>
+<div><dt>24 December 2027</dt><dd>Private firms that must use strong user authentication, banks included, have to accept the wallet when a customer asks. This is our reading of <a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj/eng">Article 5f(2)</a>. Micro and small enterprises are exempt.</dd></div></dl>
+<section class="euw-ck" data-euw-check hidden aria-label="Acceptance check"><h3>Do you have to accept it?</h3>
+<label for="euw-auth">Does a law or contract require you to use strong user authentication (login with two factors)?</label><select id="euw-auth"><option value="y">Yes (banks, payment firms)</option><option value="n">No</option><option value="u">Not sure</option></select>
+<label for="euw-size">Company size</label><select id="euw-size"><option value="m">Medium or large</option><option value="s">Micro or small</option></select>
+<div class="euw-ans" aria-live="polite"><b></b><span></span></div></section></div>
+<script>
+(function () {
+  var box = document.querySelector("[data-euw-check]"); if (!box) return; box.hidden = false;
+  var a = document.getElementById("euw-auth"), s = document.getElementById("euw-size"), h = box.querySelector(".euw-ans b"), t = box.querySelector(".euw-ans span");
+  function run() {
+    var r = a.value === "n" ? ["No fixed date from this rule", "Article 5f(2) covers private firms that must use strong user authentication. Very large platforms have their own rule."]
+      : s.value === "s" ? ["Likely exempt", "Micro and small enterprises are outside Article 5f(2)."]
+      : a.value === "u" ? ["Check this first", "If a law or contract requires strong user authentication, the date is 24 December 2027 on our reading."]
+      : ["Yes, by 24 December 2027", "This is our reading of Article 5f(2). It applies when a customer asks to use a wallet."];
+    h.textContent = r[0]; t.textContent = r[1];
+  }
+  a.addEventListener("change", run); s.addEventListener("change", run); run();
+})();
+</script>
