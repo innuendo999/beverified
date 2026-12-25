@@ -1,0 +1,365 @@
+# EUDI Wallet guide (/guide/eudi-wallet-kyc/): provider support and status of the 27 EU countries.
+# Read by src/_data/eudiWalletView.js. The page shows no links to providers and no "Source" links (owner, 25 Dec 2026):
+# every url here is the evidence for the row. Change `checked` only after a real re-check, together with `updated` in the guide.
+# group: live = national wallet open, not certified | jan = January 2027 | y27 | y28 | none = no public date
+# window: months from 1 December 2026, the period the source names (0 = Dec 2026, 1 = Jan 2027, 13 = Jan 2028)
+# level: official | press | pilot (EU pilot project page)
+checked: 2026-12-25
+wallet_columns: [FR, DE, AT, DK, PL]
+providers:
+  - slug: persona
+    name: "Persona"
+    group: test
+    wallets: [DK, FR, DE, PL]
+    note: "Sandboxes for Denmark, France, Germany and Poland. Each goes live when the country launches its wallet."
+    url: "https://withpersona.com/product/verifications/digital-id/eudi/"
+  - slug: regula
+    name: "Regula"
+    group: test
+    wallets: [DE, FR]
+    demo_wallets: [AT]   # A-SIT Valera, not ID Austria
+    note: "Says it tested Germany's d-you, the France Identité playground and Austria's A-SIT Valera wallet."
+    url: "https://regulaforensics.com/news/regula-adds-eudi-wallet-credential-support-to-its-identity-verification-solutions/"
+  - slug: idnow
+    name: "IDnow"
+    group: test
+    wallets: [FR, DE, AT]
+    note: "Says clients can test the wallet step with the French, German and Austrian wallets."
+    url: "https://idnow.io/insights/blog/eudi-wallet-goes-live"
+  - slug: onfido
+    name: "Entrust (Onfido)"
+    group: test
+    wallets: [FR]
+    note: "Says it is a listed verifier in the France Identité sandbox."
+    url: "https://www.entrust.com/blog/2026/10/from-verification-to-reusable-identity-preparing-for-the-eudi-wallet-and-what-comes-after"
+  - slug: gbg
+    name: "GBG"
+    group: test
+    wallets: [FR]
+    note: "Supports France Identité in its test environment only."
+    url: "https://docs.go.gbgplc.com/docs/digital-id-portal/supported-digital-ids/overview"
+  - slug: sumsub
+    name: "Sumsub"
+    group: planned
+    note: "Sandbox with test wallets. Plans production in 2027, country by country."
+    url: "https://sumsub.com/eudi-wallet/"
+  - slug: seon
+    name: "SEON"
+    group: planned
+    note: "Test environment only."
+    url: "https://docs.seon.io/identity/electronic-id"
+  - slug: alloy
+    name: "Alloy"
+    group: planned
+    note: "Plans to add each wallet when it opens for production."
+    url: "https://uk.alloy.com/eudi-wallet-eid-verification"
+  - slug: ondato
+    name: "Ondato"
+    group: planned
+    note: "Announced support through Trinsic in October 2026."
+    url: "https://www.biometricupdate.com/202610/ondato-partners-with-trinsic-for-eudi-wallet-verification-as-hopae-expands-testing"
+    level: press
+  - slug: signicat
+    name: "Signicat"
+    group: planned
+    note: "Coming soon."
+    url: "https://www.signicat.com/products/identity-proofing/eid-hub"
+  - slug: didit
+    name: "Didit"
+    group: planned
+    note: "Coming soon."
+    url: "https://docs.didit.me/core-technology/id-verification/digital-id-wallets.md"
+  - slug: daon
+    name: "Daon"
+    group: planned
+    note: "Planned, as of November 2026."
+    url: "https://www.daon.com/resource/daon-addresses-europes-shifting-identity-requirements-with-trustx/"
+  - slug: fourthline
+    name: "Fourthline"
+    group: planned
+    note: "Plans first integrations in 2027."
+    url: "https://www.fourthline.com/eu-digital-identity-wallet"
+  - slug: shufti-pro
+    name: "Shufti Pro"
+    group: unconfirmed
+    note: "Says it accepts EUDI Wallets and shows Germany as available. The German wallet opens on 2 January 2027."
+    url: "https://shuftipro.com/eudi-wallet/"
+  - slug: zyphe
+    name: "Zyphe"
+    group: unconfirmed
+    note: "Says support is in production, but names no wallet."
+    url: "https://zyphe.com/resources/blog/eidas-2-eu-digital-identity-wallet-kyc-compliance-guide"
+countries:
+  - code: DK
+    name: "Denmark"
+    wallet: "AltID"
+    group: live
+    when: "No EU version date"
+    status: "The app opened on 3 June 2026 with an age proof and an ID card. It needs MitID."
+    level: official
+    source: "Danish Agency for Digital Government"
+    url: "https://digst.dk/nyheder/nyhedsarkiv/2026/juni/nu-kan-du-downloade-altid/"
+  - code: IT
+    name: "Italy"
+    wallet: "IT-Wallet"
+    group: live
+    when: "No EU version date"
+    status: "Open since 23 November 2026 to every citizen and resident with an electronic ID card, inside the IO app."
+    level: official
+    source: "Department for Digital Transformation"
+    url: "https://innovazione.gov.it/notizie/articoli/it-wallet-al-via-il-portafoglio-pubblico-con-nuovi-documenti-digitali-e-maggiore-sicurezza"
+  - code: DE
+    name: "Germany"
+    wallet: "d-you"
+    group: jan
+    window: [1, 1.1]
+    when: "2 January 2027"
+    status: "The Bundesrat approved the law on 20 November 2026. The security agency BSI did not object to a launch at the \"substantial\" level, with conditions."
+    kyc: "EU anti-money laundering rules that start on 10 July 2027 accept eID at the substantial or high level."
+    level: official
+    source: "Bundesrat, 20 Nov 2026"
+    url: "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1070/1070-node.html"
+    more: ["https://www.biometricupdate.com/202612/germanys-digital-id-wallet-gets-conditional-clearance-but-falls-short-of-eus-high-assurance-level"]
+  - code: RO
+    name: "Romania"
+    wallet: "RO Wallet"
+    group: jan
+    window: [1.43, 1.5]
+    when: "14 January 2027"
+    status: "The app starts without full EU certification. Users need a Romanian electronic ID card."
+    level: official
+    source: "RO Wallet project, 3 Dec 2026"
+    url: "https://rowallet.gov.ro/noutati/ro-wallet-10-mituri-verificate"
+    more: ["https://rowallet.gov.ro/en/despre-proiect"]
+  - code: BG
+    name: "Bulgaria"
+    wallet: "BG Wallet"
+    group: jan
+    window: [1, 4]
+    when: "January to March 2027"
+    status: "Parliament passed the wallet law on 16 December 2026."
+    level: official
+    source: "BG Wallet project roadmap"
+    url: "https://wallet.gov.bg/bg/project"
+    more: ["https://midt.gov.bg/bg/news/1639"]
+  - code: BE
+    name: "Belgium"
+    wallet: "MyGov.be"
+    group: y27
+    window: [1, 13]
+    when: "2027, no month given"
+    status: "The MyGov.be app exists. Its EU version slipped to 2027, and the digital identity card has no date."
+    level: press
+    source: "RTBF, Dec 2026"
+    url: "https://www.rtbf.be/article/digitalisation-mygov-be-repousse-a-2027-la-carte-d-identite-numerique-reste-sans-date-11834142"
+  - code: LU
+    name: "Luxembourg"
+    wallet: "Walletz"
+    group: y27
+    window: [1, 13]
+    when: "2027, if the law passes"
+    status: "The government named the app on 22 December 2026. It cannot launch before the law passes."
+    level: official
+    source: "Luxembourg government, 22 Dec 2026"
+    url: "https://gouvernement.lu/fr/actualites/agenda/22-walletz.html"
+    more: ["https://en.paperjam.lu/article/walletz-luxembourg-prepares-its-digital-identity-wallet"]
+  - code: FI
+    name: "Finland"
+    wallet: "Suomi.fi Wallet"
+    group: y27
+    window: [1, 13]
+    when: "2027, no month given"
+    status: "The launch moved to 2027."
+    level: official
+    source: "Digital and Population Data Services Agency"
+    url: "https://dvv.fi/eurooppalainen-digitaalinen-identiteettilompakko"
+    more: ["https://idtechwire.com/finlands-digital-wallet-legislation-takes-effect-ahead-of-2027-launch/"]
+  - code: SE
+    name: "Sweden"
+    wallet: "State wallet (Digg)"
+    group: y27
+    window: [1, 13]
+    when: "Wider launch in 2027"
+    status: "The agency Digg planned a test version for December 2026 and expects certification in 2029."
+    level: official
+    source: "Agency for Digital Government (Digg)"
+    url: "https://www.digg.se/digitala-tjanster/digital-identitetsplanbok/tidplan-for-stegvis-utveckling-av-digital-identitetsplanbok"
+  - code: LV
+    name: "Latvia"
+    wallet: "EDIM"
+    group: y27
+    window: [0, 7]
+    when: "By mid-2027 at the latest"
+    status: "The agency gives two dates for the first version: December 2026 and mid-2027."
+    kyc: "Works only inside Latvia until it is certified, in late 2027 or early 2028."
+    level: official
+    source: "State Digital Development Agency"
+    url: "https://www.vdaa.gov.lv/lv/eiropas-digitalas-identitates-maks"
+  - code: CZ
+    name: "Czechia"
+    wallet: "Valetka"
+    group: y27
+    window: [1, 13]
+    when: "By the end of 2027"
+    status: "The state picked a supplier in November 2026."
+    kyc: "The agency says banks and some other companies must accept it from the end of 2027."
+    level: official
+    source: "Digital and Information Agency (DIA), 24 Nov 2026"
+    url: "https://www.dia.gov.cz/cs/aktuality/stat-vybral-dodavatele-evropske-penezenky-digitalni-identity"
+  - code: AT
+    name: "Austria"
+    wallet: "ID Austria"
+    group: y27
+    window: [1, 13]
+    when: "By the end of 2027"
+    status: "The Chancellor described a phased rollout in July 2026. One press report puts the full set of functions at the end of 2027."
+    kyc: "ID Austria already works as a national eID."
+    level: press
+    source: "KOSMO, 10 Dec 2026"
+    url: "https://www.kosmo.at/id-austria-wird-zur-eu-wallet-das-aendert-sich-bis-ende-2027/"
+    more: ["https://www.parlament.gv.at/dokument/XXVIII/AB/5451/imfname_1769922.pdf"]
+  - code: FR
+    name: "France"
+    wallet: "France Identité"
+    group: y27
+    window: [1, 13]
+    when: "During 2027"
+    status: "The national app is live. The state digital directorate, DINUM, set 24 December 2026 for opening its register of businesses that want to accept the wallet."
+    kyc: "Firms established in France have to register there first."
+    level: press
+    source: "InCyber, Nov 2026"
+    url: "https://incyber.org/article/la-france-est-elle-prete-a-accueillir-le-portefeuille-europeen-didentite-numerique/"
+  - code: IE
+    name: "Ireland"
+    wallet: "Government Digital Wallet"
+    group: none
+    status: "The pilot passed 10,000 sign-ups and closed to new users. A wider release is planned."
+    level: official
+    source: "Government of Ireland, pilot page"
+    url: "https://www.gov.ie/en/department-of-public-expenditure-infrastructure-public-service-reform-and-digitalisation/campaigns/welcome-to-the-government-digital-wallet/"
+  - code: EE
+    name: "Estonia"
+    wallet: "Digikukkur"
+    group: y28
+    window: [13, 25]
+    when: "2028"
+    status: "The government sent the bill to parliament in October 2026."
+    kyc: "Key private sectors must accept other certified wallets from the end of 2027, before Estonia has its own."
+    level: official
+    source: "Ministry of Justice and Digital Affairs"
+    url: "https://www.justdigi.ee/uudised/valitsus-kiitis-heaks-seaduseelnou-euroopa-liidu-digiidentiteedikukru-kasutuselevotuks"
+  - code: NL
+    name: "Netherlands"
+    wallet: "NL Wallet"
+    group: none
+    when: "Later than planned, no date"
+    status: "The government blames unfinished EU specifications and certification rules."
+    level: official
+    source: "NL Digital Government"
+    url: "https://www.nldigitalgovernment.nl/overview/identity/id-wallet/"
+  - code: PL
+    name: "Poland"
+    wallet: "mObywatel Europa"
+    group: none
+    status: "The lower house passed the wallet law in December 2026. The Senate votes next."
+    level: official
+    source: "Ministry of Digital Affairs"
+    url: "https://www.gov.pl/web/cyfryzacja/sejm-uchwalil-ustawe-o-europejskim-portfelu-tozsamosci-cyfrowej"
+  - code: ES
+    name: "Spain"
+    wallet: "Cartera Digital"
+    group: none
+    status: "Spain told the Commission that development is finished and certification is under way."
+    level: official
+    source: "Commission candidate list, Spain"
+    url: "https://eidas.ec.europa.eu/efda/wallet-candidate/certified-wallet/es"
+    more: ["https://digital.gob.es/ministerio/participacion-proyectos-normativos/informacion-publica/2026-09-30"]
+  - code: HR
+    name: "Croatia"
+    wallet: "HR EUDI"
+    group: none
+    status: "A 2025 government decision gave AKD the job of building the wallet and set no end date."
+    level: official
+    source: "Official Gazette NN 121/2025"
+    url: "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2025_09_121_1725.html"
+    more: ["https://eidas.ec.europa.eu/efda/wallet-candidate/certified-wallet/hr"]
+  - code: GR
+    name: "Greece"
+    wallet: "Gov.gr Wallet"
+    group: none
+    status: "The national app works only inside Greece. The EU pilot project page still says the end of 2026."
+    level: pilot
+    source: "APTITUDE, Greece page"
+    url: "https://aptitude.digital-identity-wallet.eu/countries/greece/"
+  - code: CY
+    name: "Cyprus"
+    wallet: "Digital Citizen"
+    group: none
+    status: "The state is buying an upgrade of its Digital Citizen app that adds the EU wallet."
+    level: official
+    source: "EU tender notice 609805-2026"
+    url: "https://ted.europa.eu/en/notice/-/detail/609805-2026"
+    more: ["https://ncca.cy/certification/eudi-wallet/"]
+  - code: HU
+    name: "Hungary"
+    group: none
+    status: "A state project to build an EU-compatible wallet is due to end on 31 December 2026."
+    level: official
+    source: "IdomSoft project page"
+    url: "https://idomsoft.hu/projektek/dimop_plusz-1-3-1/"
+  - code: LT
+    name: "Lithuania"
+    group: none
+    status: "Pilot partners tried a test app in April 2026."
+    level: official
+    source: "State Digital Solutions Agency (VSSA), Apr 2026"
+    url: "https://vssa.lrv.lt/lt/naujienos/eudi-dekles-bandomaja-aplinka-isbande-aptitude-partneriai-jVX/"
+  - code: MT
+    name: "Malta"
+    group: none
+    status: "Bids for a supplier were due in December 2026."
+    level: official
+    source: "EU tender notice 671205-2026"
+    url: "https://ted.europa.eu/en/notice/671205-2026/pdf"
+  - code: PT
+    name: "Portugal"
+    wallet: "gov.pt"
+    group: y27
+    window: [1, 13]
+    when: "Full EU alignment by 2027"
+    status: "The national app has been live since December 2024."
+    level: pilot
+    source: "APTITUDE, Portugal page"
+    url: "https://aptitude.digital-identity-wallet.eu/countries/portugal/"
+  - code: SK
+    name: "Slovakia"
+    group: y27
+    window: [1, 7]
+    when: "First half of 2027"
+    status: "The date comes from the Interior Ministry and depends on certification."
+    level: press
+    source: "TouchIT, 26 Nov 2026"
+    url: "https://touchit.sk/obciansky-v-mobile-uz-ma-fungovat-aj-bez-internetu-na-itapa-sme-si-vyskusali-novu-digitalnu-penazenku/946024/"
+    more: ["https://ncca.nbu.gov.sk/narodna-certifikacna-schema-europskej-penazenky-digitalnej-identity-obcana-nadobudla-ucinnost/"]
+  - code: SI
+    name: "Slovenia"
+    wallet: "eDenarnica"
+    group: y27
+    window: [7, 8]
+    when: "July 2027"
+    status: "Businesses should be able to test it in spring 2027, according to press reports."
+    level: press
+    source: "Portal24, Dec 2026"
+    url: "https://portal24.si/izteka-se-evropski-rok-za-uvedbo-digitalne-denarnice-slovenija-naj-bi-jo-dobila-julija-2027/"
+    more: ["https://www.gov.si/dogodki/2026-06-09-strokovni-dogodek-o-vkljucevanju-edenarnice-v-digitalne-storitve/"]
+changes:
+  - date: 2026-12-24
+    text: "The deadline for every EU country to offer a wallet passed. The [rules on registering businesses that accept wallets](https://eur-lex.europa.eu/eli/reg_impl/2025/848/oj/eng) took effect."
+  - date: 2026-12-23
+    text: "Belgium moved the EU wallet version of MyGov.be to 2027, [RTBF reports](https://www.rtbf.be/article/digitalisation-mygov-be-repousse-a-2027-la-carte-d-identite-numerique-reste-sans-date-11834142)."
+  - date: 2026-12-22
+    text: "Germany's security agency [did not object to the d-you launch](https://www.biometricupdate.com/202612/germanys-digital-id-wallet-gets-conditional-clearance-but-falls-short-of-eus-high-assurance-level), with conditions. Luxembourg named its app Walletz."
+  - date: 2026-12-18
+    text: "Poland's lower house [passed its wallet law](https://www.gov.pl/web/cyfryzacja/sejm-uchwalil-ustawe-o-europejskim-portfelu-tozsamosci-cyfrowej). The Senate is next."
+  - date: 2026-12-16
+    text: "Bulgaria's parliament [passed its wallet law](https://midt.gov.bg/bg/news/1639)."

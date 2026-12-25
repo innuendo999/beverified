@@ -163,6 +163,8 @@ The [full report](https://ec.europa.eu/digital-building-blocks/sites/download/at
 
 ## Where member states stand in November 2026
 
+This table is a snapshot from 13 November 2026. For the latest dates in all 27 countries, see [EUDI Wallet status by country](/guide/eudi-wallet-kyc/#status-by-country).
+
 There is no official EU-wide status table. The list below covers only countries where we could open a government page or a named report; "secondary" marks press reports.
 
 | Country | Status as of 13 November 2026 | Source |

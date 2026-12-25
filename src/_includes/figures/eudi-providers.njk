@@ -1,0 +1,9 @@
+{#- EUDI Wallet guide: which national wallets each provider says it can test. No links to providers here (owner, 25 Dec 2026). -#}
+{%- set ew = eudiWalletView -%}
+<div class="euw">
+<table class="euw-mx"><caption>Wallets each provider says it can test</caption><thead><tr><th scope="col">Provider</th>{% for c in ew.columns %}<th scope="col"><abbr title="{{ c.name }}">{{ c.code }}</abbr></th>{% endfor %}</tr></thead>
+<tbody>{% for p in ew.matrix %}<tr><th scope="row">{{ p.name }}</th>{% for c in p.cells %}<td>{% if c == "yes" %}<span class="euw-dot"></span><span class="visually-hidden">In test</span>{% elif c == "demo" %}<span class="euw-dot euw-dot--demo"></span><span class="visually-hidden">Demo wallet</span>{% else %}<span class="visually-hidden">Not named</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+<p class="euw-key"><span class="euw-dot"></span>In test <span class="euw-dot euw-dot--demo"></span>Austrian demo wallet (A-SIT Valera), not ID Austria</p>
+<div class="euw-pg"><section><h3>Testing without a named country, or planning</h3><ul class="euw-two">{% for p in ew.planned %}<li><b>{{ p.name }}</b><span>{{ p.note }}</span></li>{% endfor %}</ul></section>
+<section><h3>Claims we could not confirm</h3><ul>{% for p in ew.unconfirmed %}<li><b>{{ p.name }}</b><span>{{ p.note }}</span></li>{% endfor %}</ul></section></div>
+</div>
