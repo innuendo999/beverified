@@ -6,8 +6,8 @@
 <div class="euw-bar" data-euw-js data-euw-bar hidden role="group" aria-label="Filter countries"><button type="button" data-euw-f="all" aria-pressed="true">All <b>{{ ew.total }}</b></button>{% for f in ew.filters %}<button type="button" data-euw-f="{{ f.k }}" aria-pressed="false">{% if f.k != "test" %}<i class="euw-{{ f.k }}"></i>{% endif %}{{ f.label }} <b>{{ f.n }}</b></button>{% endfor %}</div>
 <p class="visually-hidden" data-euw-live aria-live="polite"></p>
 <div class="euw-hd" aria-hidden="true"><span></span><span class="euw-ax">{% for t in ew.ticks %}<u style="left:{{ t.left }}%">{{ t.t }}</u>{% endfor %}<u class="euw-due" style="left:{{ ew.accept }}%">24 Dec 2027: banks must accept</u></span><span></span></div>
-{% for c in ew.countries %}<details class="euw-rw" id="{{ c.id }}" data-euw-g="{{ c.group }}" data-euw-t="{{ 1 if c.testers.length else 0 }}"><summary><span class="euw-cc" aria-hidden="true"><i class="euw-{{ c.group }}"></i>{{ c.code }}</span><span class="euw-nm"><b>{{ c.name }}</b><small>{{ c.wallet or "Wallet not named" }}</small></span><span class="euw-ax" aria-hidden="true">{% for t in ew.ticks %}<i class="euw-tk" style="left:{{ t.left }}%"></i>{% endfor %}<i class="euw-dl" style="left:{{ ew.accept }}%"></i>{% if c.window %}<i class="euw-br euw-{{ c.group }}" style="left:{{ c.left }}%;width:max(10px,{{ c.width }}%)"></i>{% elif c.group == "live" %}<i class="euw-br euw-live" style="left:0;width:10px"></i><em style="left:18px">Open now</em>{% else %}<em style="left:0">No date</em>{% endif %}</span><span class="euw-wh"><b>{{ c.whenText }}</b><span class="visually-hidden">{{ c.label }}</span></span></summary>
-<dl><div><dt>Status</dt><dd>{{ c.status }}</dd></div>{% if c.kyc %}<div><dt>For KYC</dt><dd>{{ c.kyc }}</dd></div>{% endif %}{% if c.testers.length %}<div><dt>Can test it</dt><dd>{{ c.testers | join(", ") }}</dd></div>{% endif %}<div class="euw-basis"><dt>Based on</dt><dd>{{ c.basis }}</dd></div></dl></details>
+{% for c in ew.countries %}<details class="euw-rw" id="{{ c.id }}" data-euw-g="{{ c.group }}" data-euw-t="{{ 1 if c.testers.length else 0 }}"><summary><span class="euw-cc" aria-hidden="true"><i class="euw-{{ c.group }}"></i>{{ c.code }}</span><span class="euw-nm"><b>{{ c.name }}</b><small>{{ c.wallet or "Wallet not named" }}</small></span><span class="euw-ax" aria-hidden="true">{% for t in ew.ticks %}<i class="euw-tk" style="left:{{ t.left }}%"></i>{% endfor %}<i class="euw-dl" style="left:{{ ew.accept }}%"></i>{% if c.window %}<i class="euw-br euw-{{ c.group }}" style="left:{{ c.left }}%;width:max(10px,{{ c.width }}%)"></i>{% elif c.group == "live" %}<i class="euw-br euw-live" style="left:0;width:10px"></i><em style="left:18px">Open now</em>{% endif %}</span><span class="euw-wh"><b>{{ c.whenText }}</b><span class="visually-hidden">{{ c.label }}</span></span></summary>
+<dl><div><dt>Status</dt><dd>{{ c.status }}</dd></div>{% if c.kyc %}<div><dt>For KYC</dt><dd>{{ c.kyc }}</dd></div>{% endif %}{% if c.testers.length %}<div><dt>Can test it</dt><dd>{{ c.testers | join(", ") }}</dd></div>{% endif %}</dl></details>
 {% endfor %}
 <p class="euw-note">A bar covers the whole period a country has named. A long bar means a vague date.</p>
 </div>
@@ -17,6 +17,9 @@
   var $ = function (s) { return root.querySelector(s); }, all = function (s, r) { return [].slice.call((r || root).querySelectorAll(s)); };
   var rows = all(".euw-rw"), spots = all(".euw-ct"), card = $("[data-euw-card]"), bar = $("[data-euw-bar]"), svg = $("[data-euw-map]"), f = "all", cur;
   all("[data-euw-js]").forEach(function (e) { e.hidden = false; });
+  // The browser can keep the keyboard focus ring after a mouse click on a row: show it for keyboard use only.
+  root.addEventListener("pointerdown", function () { root.classList.add("is-pointer"); }, true);
+  document.addEventListener("keydown", function () { root.classList.remove("is-pointer"); }, true);
   function row(id) { return document.getElementById(id); }
   function pick(id) {
     var r = row(id); if (!r) return; cur = id;
@@ -27,7 +30,7 @@
     add("p", "euw-n", name); add("p", "euw-wn", r.querySelector(".euw-nm small").textContent);
     var st = add("p", "euw-st"); st.appendChild(r.querySelector(".euw-cc i").cloneNode()); st.appendChild(document.createTextNode(r.querySelector(".euw-wh .visually-hidden").textContent));
     add("p", "euw-wt", r.querySelector(".euw-wh b").textContent);
-    var dl = r.querySelector("dl").cloneNode(true), b = dl.querySelector(".euw-basis"); if (b) b.remove(); card.appendChild(dl);
+    card.appendChild(r.querySelector("dl").cloneNode(true));
     var a = document.createElement("a"); a.href = "#" + id; a.textContent = "See " + name + " on the timeline"; add("p", "euw-lk").appendChild(a);
   }
   function show(id) { var r = row(id); if (!r) return; if (r.hidden) set("all"); r.open = true; r.scrollIntoView({ block: "center" }); }

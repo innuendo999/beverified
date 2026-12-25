@@ -1,9 +1,9 @@
-{#- EUDI Wallet guide: which national wallets each provider says it can test. No links to providers here (owner, 25 Dec 2026). -#}
+{#- EUDI Wallet guide: one table for all providers. First the wallets each says it can test, then testing without a named country. Plans are not shown (owner). No links to providers here (owner, 25 Dec 2026). -#}
 {%- set ew = eudiWalletView -%}
+{%- macro rest(title, list) %}<tbody><tr class="euw-gr"><th scope="colgroup" colspan="{{ ew.columns.length + 1 }}">{{ title }}</th></tr>{% for p in list %}<tr><th scope="row">{{ p.name }}</th><td class="euw-tx" colspan="{{ ew.columns.length }}">{{ p.note }}</td></tr>{% endfor %}</tbody>{% endmacro -%}
 <div class="euw">
-<table class="euw-mx"><caption>Wallets each provider says it can test</caption><thead><tr><th scope="col">Provider</th>{% for c in ew.columns %}<th scope="col"><abbr title="{{ c.name }}">{{ c.code }}</abbr></th>{% endfor %}</tr></thead>
-<tbody>{% for p in ew.matrix %}<tr><th scope="row">{{ p.name }}</th>{% for c in p.cells %}<td>{% if c == "yes" %}<span class="euw-dot"></span><span class="visually-hidden">In test</span>{% elif c == "demo" %}<span class="euw-dot euw-dot--demo"></span><span class="visually-hidden">Demo wallet</span>{% else %}<span class="visually-hidden">Not named</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
-<p class="euw-key"><span class="euw-dot"></span>In test <span class="euw-dot euw-dot--demo"></span>Austrian demo wallet (A-SIT Valera), not ID Austria</p>
-<div class="euw-pg"><section><h3>Testing without a named country, or planning</h3><ul class="euw-two">{% for p in ew.planned %}<li><b>{{ p.name }}</b><span>{{ p.note }}</span></li>{% endfor %}</ul></section>
-<section><h3>Claims we could not confirm</h3><ul>{% for p in ew.unconfirmed %}<li><b>{{ p.name }}</b><span>{{ p.note }}</span></li>{% endfor %}</ul></section></div>
+<table class="euw-mx"><caption class="visually-hidden">EUDI Wallet support of {{ ew.providersTotal }} KYC providers</caption>
+<thead><tr><th scope="col">Can test these national wallets</th>{% for c in ew.columns %}<th scope="col"><abbr title="{{ c.name }}"><span class="euw-lg">{{ c.name }}</span><span class="euw-sm">{{ c.code }}</span></abbr></th>{% endfor %}</tr></thead>
+<tbody>{% for p in ew.matrix %}<tr><th scope="row">{{ p.name }}</th>{% for c in p.cells %}<td>{% if c == "yes" %}<span class="euw-dot"></span><span class="visually-hidden">In test</span>{% elif c == "demo" %}<span class="euw-dot euw-dot--demo"></span><span class="visually-hidden">Demo wallet</span>{% else %}<span class="visually-hidden">Not named</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}<tr class="euw-key"><td colspan="{{ ew.columns.length + 1 }}"><span class="euw-dot euw-dot--demo"></span>Austrian demo wallet (A-SIT Valera), not ID Austria</td></tr></tbody>
+{{ rest("Testing, no country named", ew.sandbox) }}</table>
 </div>

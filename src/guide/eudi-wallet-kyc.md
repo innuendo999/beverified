@@ -1,8 +1,8 @@
 ---
 title: "Which KYC Providers Support the EUDI Wallet?"
 seoTitle: "EUDI Wallet Tracker for KYC: Providers and Country Status"
-seoDescription: "Which of 15 KYC providers support the EUDI Wallet, which national wallets they can test, and where all 27 EU countries stand. Checked 25 December 2026."
-lede: "None can take a certified wallet yet, because on 25 December 2026 we found no EU country that has one. Five of the 15 providers we checked say which national wallets they can test: Persona, Regula, IDnow, Entrust and GBG. All five list France."
+seoDescription: "Seven KYC providers can already test the EUDI Wallet. See which national wallets they name and where all 27 EU countries stand. Checked 25 December 2026."
+lede: "None can take a certified wallet yet, because on 25 December 2026 we found no EU country that has one. We found seven providers that already work with test versions: Persona, Regula, IDnow, Entrust, GBG, Sumsub and SEON. The first five name the countries, and all five list France."
 section: guide
 layout: guide-feature.njk
 cover_label: "EUDI Wallet tracker"
@@ -18,7 +18,7 @@ takeaways:
   - "Germany plans to open its d-you wallet on 2 January 2027 and Romania its RO Wallet on 14 January."
   - "On our reading of the regulation, banks have to accept the wallet from 24 December 2027 when a customer asks."
 topics: [EUDI Wallet, eIDAS 2, Reusable Identity, Identity Verification]
-provider_slugs: [persona, regula, idnow, onfido, gbg, sumsub, seon, alloy, ondato, signicat, didit, daon, fourthline, shufti-pro, zyphe]
+provider_slugs: [persona, regula, idnow, onfido, gbg, sumsub, seon]
 ranking_keys: [eu]
 about_terms: [eidas-2, reusable-digital-identity, know-your-customer]
 mention_orgs:
