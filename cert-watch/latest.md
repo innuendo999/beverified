@@ -1,8 +1,8 @@
-# Certification watch, 2026-12-24
+# Certification watch, 2026-12-25
 
 ## Sources
 
-- ibeta_pad: ok, 294 rows
+- ibeta_pad: **failed**: fetch: fetch failed (UND_ERR_CONNECT_TIMEOUT); curl: curl: (28) Connection timed out after 60002 milliseconds
 - uk_dvs: ok, 67 rows
 - fido: ok, 4 rows
 - rivr: ok
@@ -27,10 +27,10 @@ None.
 - paravision: Disclosed RIVR alias no longer found on the results page (normalised "padp9"): https://mdtf.org/rivr/Results
 - paravision: Disclosed RIVR alias no longer found on the results page (normalised "mtds12"): https://mdtf.org/rivr/Results
 - shufti-pro: Disclosed RIVR alias no longer found on the results page (normalised "mtds15"): https://mdtf.org/rivr/Results
-- au10tix: bixelab: "AU10TIX breach exposes the risks of concentrated identity data" (https://www.biometricupdate.com/companies/bixelab). Open the lab letter before changing the record.
-- au10tix: ingenium: "AU10TIX breach exposes the risks of concentrated identity data" (https://www.biometricupdate.com/tag/ingenium-biometrics). Open the lab letter before changing the record.
-- au10tix: iad: "AU10TIX breach exposes the risks of concentrated identity data" (https://www.biometricupdate.com/tag/iad-certification). Open the lab letter before changing the record.
 - ondato: ACCS registry page changed: https://accscheme.com/registry/?reg_search=Ondato
+- paravision: ACCS registry page changed: https://accscheme.com/registry/age-estimation/paravision-inc/
+- sumsub: ACCS registry page changed: https://accscheme.com/registry/id-assurance-certification/sum-and-substance-ltd/
+- verifymy: ACCS registry page changed: https://accscheme.com/registry/age-assurance/kyc-avc-uk-ltd-verify-my-age/
 - yoti: ACCS registry page changed: https://accscheme.com/registry/?reg_search=Yoti+Ltd
 
 ## Ending within 60 days or already ended (0)
