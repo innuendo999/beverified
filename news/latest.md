@@ -1,17 +1,14 @@
-# News candidates, 2026-12-24
+# News candidates, 2026-12-25
 
-New this run: 7 kept (news 6, incident 1, record-check 0, research-check 0, digest 0), 120 skipped.
+New this run: 4 kept (news 1, incident 3, record-check 0, research-check 0, digest 0), 145 skipped.
 Open candidates in total: 66.
 
 ## news
 
-- [Whistleblower Incentives and Protections](https://www.federalregister.gov/documents/2026/12/23/2026-26205/whistleblower-incentives-and-protections) (FinCEN in the Federal Register, 2026-12-23)
-- [Germany’s digital ID wallet gets conditional clearance but falls short of EU’s ‘high’ assurance level](https://www.biometricupdate.com/202612/germanys-digital-id-wallet-gets-conditional-clearance-but-falls-short-of-eus-high-assurance-level) (Biometric Update, 2026-12-23) · find primary source
-- [Luxembourg’s EUDI Wallet awaits legislative approval as EU deadline looms](https://www.biometricupdate.com/202612/luxembourgs-eudi-wallet-awaits-legislative-approval-as-eu-deadline-looms) (Biometric Update, 2026-12-23) · find primary source
-- [Kazakhstan expands biometric digital ID services for citizens and foreign nationals](https://www.biometricupdate.com/202612/kazakhstan-expands-biometric-digital-id-services-for-citizens-and-foreign-nationals) (Biometric Update, 2026-12-23) · find primary source
-- [Zimbabwe eyes 2027 digital ID rollout as it builds sovereign digital infrastructure](https://www.biometricupdate.com/202612/zimbabwe-eyes-2027-digital-id-rollout-as-it-builds-sovereign-digital-infrastructure) (Biometric Update, 2026-12-23) · find primary source
-- [OpenID Foundation to debut digital identity conference with focus on scaling trust](https://www.biometricupdate.com/202612/openid-foundation-to-debut-digital-identity-conference-with-focus-on-scaling-trust) (Biometric Update, 2026-12-23) · find primary source
+- [US House bill seeks NIST standards for privacy-preserving age verification](https://www.biometricupdate.com/202612/us-house-bill-seeks-nist-standards-for-privacy-preserving-age-verification) (Biometric Update, 2026-12-24) · find primary source
 
 ## incident
 
-- [Equifax stock faces UK FCA fine over consumer data access](https://news.google.com/rss/articles/CBMitwFBVV95cUxPbG5GeFZuc0VBbERxeUc2STFrS3FERndLdlpUcndKeUt4ZkdBQ19qWjlqNDloa0FDY0tsdzB0aTVkRm9tbmxzRzBXZndBWlgyV29aZ0xwSzBwRzM4ODMwdGN0VTJiVXlwdHMwWi1ycEpqSmo5a0NMa2dGU251TG9aeTZZVGo3dVFFZHFiSWI3QWdGOC1tYWtkTlFiaHVRdlBlME45SUNPZHJSdG5HZWpCVXlmNWJTaWM?oc=5) (AD HOC NEWS, 2026-12-24) · find primary source
+- [Equifax fined £781,000 after overseas firm accessed UK data](https://news.google.com/rss/articles/CBMilwFBVV95cUxOdjQzbklxWVB0RkpPV19LMVhHUGpTNnhONHIwS2xLMTJfVmtVaEVzLUREWjdDMkY1MU1ud3YtYmtnQ29WRHV3SGhRZzl2ci1Yel9NRlNqQnVFN1JpVHhlV1otWlBlZmxrYmlPLUsyVDF6V21tT2hCZXV3d3V2aEdpakM4NnVIS3N4TVFEaDBwc1BNUVkzd0g0?oc=5) (FinTech Global, 2026-12-21) · find primary source
+- [You Have 1 Week Left to Claim Up to $280 From Equifax’s Record-Breaking Lawsuit Settlement](https://news.google.com/rss/articles/CBMihwFBVV95cUxOeGF0Y1RUWGpXX2hhWmtDZ1FxM3FtcjB6NGs5OWRmZWE0X3IxeVFXbHppN3lsOWlVQ1pBU1NHSFBWLW5YM1RRV0hsX3dhbEswQlpZOWl4VjdqdVdUdlJIcUR0cm9rXzBCdm84UVVJckx2OEk3U0VDUzFWNXI0YWozNmdPRmk4Qjg?oc=5) (AOL.ca, 2026-12-21) · find primary source
+- [Equifax fined for giving unregulated overseas firm access to consumer records](https://news.google.com/rss/articles/CBMijgFBVV95cUxPTHhOVndNR2xGZTdxWXpCenF0R3VPMU9BSGU3enBQV0ROeHMzSjROQWw5SUVTMGNSVUxXalJ2V3AyaWZHaGxLdHJpejZOdkJiRHVUcmgtN0taNlFIb19PUUZCRUZRMzZKaFQxa1NnUUVUel9vUklNLUExX2hWNUIzSl9TSzVualgzYWVMWUR3?oc=5) (AOL.com, 2026-12-18) · find primary source
