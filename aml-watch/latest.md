@@ -1,4 +1,4 @@
-# AML watch 2026-12-24
+# AML watch 2026-12-25
 
 153 of 170 pages read for 18 providers in the AML ranking.
 
@@ -72,10 +72,8 @@ A term is not a point. Read the passage on the page; change the record only if i
 
 ## Changes since the last run
 
-Lists, terms or stated update times added (+) or removed (-) on a page since the previous read.
+None (or first run).
 
-- Shufti Pro (shufti-pro-1d558f): terms +fuzzy_matching -secondary_identifiers -transfer_screening -ongoing_trigger; update times -15 minute refresh -15-minute data refresh -15-minute refresh -within minutes. https://shuftipro.com/aml-screening/
-- Strise (strise-d2d022): terms +webhooks -secondary_identifiers; update times +every 15 minutes. https://strise.ai/product/screening-and-alert-triage
 
 ## Pages we could not read
 
