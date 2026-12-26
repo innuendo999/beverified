@@ -1,8 +1,8 @@
-# Certification watch, 2026-12-25
+# Certification watch, 2026-12-26
 
 ## Sources
 
-- ibeta_pad: **failed**: fetch: fetch failed (UND_ERR_CONNECT_TIMEOUT); curl: curl: (28) Connection timed out after 60002 milliseconds
+- ibeta_pad: ok, 294 rows
 - uk_dvs: ok, 67 rows
 - fido: ok, 4 rows
 - rivr: ok
