@@ -6,14 +6,14 @@ alternate_names:
 status: published
 seo:
   title: 'Navexa AgeCheck Review 2026: Pricing, Features & Alternatives | BeVerified'
-  description: 'Navexa AgeCheck review: age checks for US online stores at $0.49 per passed check, tested in our own account. Pricing, limits, pros & cons, alternatives.'
+  description: 'Navexa AgeCheck review: age checks for US online stores at $0.49 per passed check, tried in test mode. Pricing, limits, pros & cons, alternatives.'
   h1: 'Navexa AgeCheck Review'
 logo:
   src: /assets/img/logos/navexa.png
   background: '#FFFFFF'
   wordmark: /assets/img/wordmarks/navexa.png
 tagline: Age checks for US online stores, with a records check first and a photo ID and selfie when that fails
-score: 2.6
+score: 2.7
 methodology: v3.1
 primary_category: age-verification
 categories:
@@ -25,17 +25,17 @@ link:
   button: primary
 last_verified: '2026-12-28'
 updated: '2026-12-28'   # last content edit; last_verified = last fact re-check
-verdict: 'Navexa AgeCheck is an age verification service for US online stores that ship age-restricted products, such as vapes, and need a yes or no before an order leaves. It costs $0.49 per passed check, or $0.10 for a repeat buyer, with no monthly fee. It covers US addresses only, holds no security or age assurance certificate, and relies on Didit for both of its checks.'
+verdict: "Navexa AgeCheck is an age verification service for US online stores that sell vapes and other age-restricted products and must check the buyer's age before shipping. It costs $0.49 per passed check, or $0.10 for a repeat buyer, with no monthly fee. It covers US addresses only, has no security or age assurance certificate that we could find, and another company, Didit, runs both of its checks."
 what_is:
-- Navexa AgeCheck checks a shopper's age before an online order ships. The shopper first enters a date of birth, which is compared with commercial records together with their name and home address. Anyone the records cannot confirm photographs an ID and takes a selfie. Didit, a provider we also review, runs both checks for Navexa.
+- Navexa AgeCheck checks a shopper's age before an online order ships. The shopper first enters a date of birth, which is compared with commercial records together with their name and home address, if the order ships to that address. Anyone the records cannot confirm, or whose order ships elsewhere, photographs an ID and takes a selfie. Didit, a provider we also review, runs both checks for Navexa.
 - We opened our own account and ran four test checks on 22 and 28 December 2026. When the records check did not confirm our made-up shopper, the page moved her to the photo ID step by itself. A date of birth under 21 failed at once. We then tried to pass that under-age result by hand from the dashboard, and AgeCheck refused. Test mode takes no photos and simulates the results, so we cannot say how accurate the live checks are.
-- Navexa LLC was founded by Conrad Kurth and also sells shipping software and nicotine tax software. It told us in December 2026 that it is a California company, started in 2025, and that about a dozen stores use AgeCheck.
+- Navexa LLC was founded by Conrad Kurth and also offers shipping software and nicotine tax software. It told us in December 2026 that it is a California company, started in 2025, and that about a dozen stores use AgeCheck.
 features:
-- Records check on name, date of birth and home address, with no ID upload and no Social Security number.
+- Records check on name, date of birth and home address for orders shipped to that address, with no ID upload and no Social Security number.
 - Photo ID and selfie check for shoppers the records cannot confirm, or for every shopper if the store prefers.
 - Minimum age of 18, 19 or 21, set per store.
 - Clearance call before shipping, which says yes once per order and only when the ship-to address matches.
-- Repeat buyers recognised by store account or an emailed code, for 90 days by default.
+- Repeat buyers recognized by store account or an emailed code, for 90 days by default.
 - WooCommerce and Medusa plugins, a hosted page, emailed links and an API with signed webhooks.
 - Manual override with a written reason, refused when the shopper was found to be under age.
 pricing:
@@ -47,8 +47,8 @@ pricing:
     extra: No card needed
   - tier: Live checks
     price: $0.49 per passed check
-    note: $0.10 when an earlier pass clears a repeat buyer
-    extra: No monthly fee; card required
+    note: $0.10 when a repeat buyer has already passed. A pass is billed even if the shopper then leaves
+    extra: No monthly fee; card required. Invoiced at $25 of usage or every three months, plus sales tax
   legacy_verified_note: null
   verified: '2026-12'
   index_exclude: 'Prices are for age checks on store orders, not for KYC checks'
@@ -124,23 +124,19 @@ coverage:
   document_types:
     value: null
     note: driver's license, state ID or passport; no digital IDs
-    source: 6
+    source: 1
   non_doc:
     status: 'yes'
     note: records check on name, date of birth and home address, run by Didit
-    source: 1
+    source: 4
 track_record:
   ownership:
     status: stable
-    note: founder-run; no sale found
+    note: founded by Conrad Kurth; no sale found
     source: 9
 facts:
 - label: From
   value: $0.49 per passed check
-  source: 2
-  evidence: vendor
-- label: Repeat buyer
-  value: $0.10
   source: 2
   evidence: vendor
 - label: Founded
@@ -154,12 +150,12 @@ facts:
   value: US addresses only
   source: 1
   evidence: vendor
-- label: Check provider
+- label: Who runs the checks
   value: Didit, for the records check and the ID and selfie check
   source: 4
   evidence: vendor
 - label: Limits for new accounts
-  value: 25 ID sessions and 25 records checks a day until the first paid invoice
+  value: 25 ID checks and 25 records checks a day until the first paid invoice
   source: 1
   evidence: vendor
 - label: Data location
@@ -168,12 +164,12 @@ facts:
   evidence: vendor
 pros:
 - Published price of $0.49 per passed check, with no monthly fee and nothing to pay for failed or abandoned checks
-- ID photos and selfies are not kept, by Navexa or by Didit, according to its biometric policy
-- Under-age results stay failed. AgeCheck refused when we tried to override one in our test account
+- Navexa's biometric policy says neither Navexa nor Didit keeps ID photos or selfies
+- Staff cannot override an underage result. AgeCheck refused when we tried it in our test account
 cons:
-- No SOC 2, ISO/IEC 27001 or age assurance certificate. Navexa says a SOC 2 program is in progress
-- New accounts get 25 ID sessions and 25 records checks a day, and all accounts share about 300 ID checks and 500 records checks a day
-- US addresses only, with no Shopify app and no support for mobile driver's licenses
+- At WooCommerce checkout the name on the ID is not compared with the order, so a different adult can pass the check
+- New accounts are limited to 25 ID checks and 25 records checks a day until the first paid invoice, and all Navexa customers together share about 300 ID checks and 500 records checks a day
+- No SOC 2, ISO/IEC 27001 or age assurance certificate found
 alternatives:
 - slug: didit
   name: Didit
@@ -186,14 +182,14 @@ alternatives:
   best_for: Selling in Several Countries
 choose_instead:
 - slug: didit
-  need: The same checks without a middleman
-  text: you have developers and want to build the flow yourself on the provider that runs AgeCheck's checks.
+  need: Direct access to the company that runs the checks
+  text: you have developers and want to build your own flow on Didit, the company behind AgeCheck's checks.
 - slug: verifymy
   need: An age assurance certificate
   text: you need a provider certified to ISO/IEC 27566-1, or your store runs on Shopify.
 - slug: veriff
   need: Checks in more than one country
-  text: you ship beyond the US and want records, selfie and ID checks in one flow.
+  text: you sell in several countries and want a selfie age estimate with an ID check as the next step.
 user_reviews:
   legacy_note: null
   praise: []
@@ -201,24 +197,28 @@ user_reviews:
   by_profile:
   - Small US stores on WooCommerce that sell vapes or nicotine pouches can start without a monthly fee.
   - Stores with more than 25 shoppers a day going to the ID step should ask Navexa to raise the limit before launch.
-  - Stores on Shopify, or shipping outside the US, need another provider.
+  - Stores on Shopify need their own integration or another provider, and stores shipping outside the US need another provider.
 faq:
 - q: How much does Navexa AgeCheck cost?
   a: Navexa AgeCheck costs $0.49 per passed check and $0.10 when an earlier pass clears a repeat buyer. There is no monthly fee, and failed, abandoned and expired checks are free. A pass is billed even if the shopper then leaves the checkout. Sales tax is added.
 - q: How does Navexa AgeCheck verify a shopper's age?
-  a: It first compares the shopper's name, date of birth and home address with commercial records. If the records cannot confirm the shopper, they photograph an ID and take a selfie on a page Navexa hosts. A store can also ask every shopper for an ID.
+  a: It first compares the shopper's name, date of birth and home address with commercial records, if the order ships to that address. A shopper the records cannot confirm photographs an ID and takes a selfie on a page Navexa hosts. Didit runs both checks. A store can also ask every shopper for an ID.
+- q: Does Navexa AgeCheck check the name on the ID?
+  a: Not at WooCommerce checkout. There the pass is tied to the order's shipping address, not to the buyer's name. When the check belongs to an order already placed, the last name on the ID must match the billing name. First names and the address on the ID are never compared.
+- q: Can a shopper who failed try again?
+  a: Yes, in some cases. At WooCommerce checkout, the next click on Place order can start a new check, within hourly limits. For an order already placed, a shopper found to be underage cannot retry. Staff can pass other failed checks with a written reason, but not an underage one.
 - q: Does Navexa AgeCheck keep ID photos?
-  a: No, according to its biometric policy of 21 December 2026. Photos pass through Navexa's servers in memory, and Didit is told to store nothing. Names, birth dates and addresses are kept for longer. If a pass clears an order, they stay until the end of the fourth year after it, the record-keeping period of the PACT Act.
+  a: No, according to its biometric policy of 21 December 2026. Photos pass through Navexa's servers in memory, and Didit is told to store nothing. Names, birth dates and addresses are kept for longer. For an order cleared by a pass, that is until the end of the fourth year after it, the record-keeping period of the PACT Act.
 - q: Does Navexa AgeCheck work with Shopify?
-  a: No. Navexa has plugins for WooCommerce and Medusa, and no Shopify app. Other stores can connect through the API or send shoppers to the hosted page.
+  a: No. AgeCheck has plugins for WooCommerce and Medusa, but no Shopify app. Other stores can connect through the API or send shoppers to the hosted page.
 - q: Does Navexa AgeCheck make a store PACT Act compliant?
-  a: Navexa says it does not guarantee compliance with any law. It checks age before an order ships and has no step at the door, so the signature and ID check at delivery are not covered. Ask your own lawyer what your products and states require.
+  a: No, not on its own. Navexa's terms do not promise that a check meets the Act's age verification rules, and its records are commercial, not government ones. It also does not cover the signature and ID check at delivery. Ask your own lawyer what your products and states require.
 - q: Is Navexa AgeCheck SOC 2 certified?
   a: No. Navexa's security page says it holds neither SOC 2 nor ISO 27001 and that a SOC 2 program is in progress. We found no age assurance certificate either.
-- q: Can a store approve a shopper who failed the check?
-  a: Yes, with a written reason that goes to the audit log, unless the shopper was found to be under age. We tried to override an under-age result in our test account and AgeCheck refused.
+- q: How many stores use Navexa AgeCheck?
+  a: About a dozen, Navexa told us in December 2026. On 28 December 2026 its WooCommerce plugin showed fewer than 10 active installs and no reviews on WordPress.org.
 - q: What is the best alternative to Navexa AgeCheck?
-  a: Didit suits teams with developers, because it runs the checks behind AgeCheck. VerifyMy has a Shopify app and an ISO/IEC 27566-1 certificate. Veriff fits stores that sell in several countries.
+  a: It depends on what you need. Didit runs the checks behind AgeCheck and suits teams with developers. VerifyMy has a Shopify app and an ISO/IEC 27566-1 certificate. Veriff fits stores that sell in several countries.
 segments: []
 capabilities:
   checked: '2026-12'
@@ -227,8 +227,8 @@ capabilities:
     note: photo ID and selfie confirm age only; not sold for KYC
     source: 6
   liveness:
-    status: partial
-    note: run by Didit on the ID and selfie route; Navexa has no liveness product of its own
+    status: 'yes'
+    note: run by Didit on the ID and selfie route
     source: 6
   injection_detection:
     status: not_disclosed
@@ -266,7 +266,7 @@ capabilities:
     source: 4
   retention_controls:
     status: partial
-    note: fixed schedule; PACT record keeping can be turned off on request
+    note: fixed schedule; 90 days instead of four years on request, only for passes that cleared no order
     source: 4
   audit_trail:
     status: 'yes'
@@ -323,7 +323,7 @@ capabilities:
     source: 1
   age_signal_only:
     status: 'yes'
-    note: the store learns pass or fail, not which detail matched
+    note: the store learns pass or fail with a coarse reason, ID type and issuing state, not the age or birth date
     source: 5
   age_image_retention:
     status: 'yes'
@@ -353,8 +353,8 @@ use_case_verdicts: []
 score_breakdown:
 - criterion: "Fraud defense"
   weight: 25
-  score: 1.5
-  note: "no liveness product"
+  score: 2
+  note: "liveness, no lab letter"
   evidence: vendor
 - criterion: "Pricing and total cost"
   weight: 20
@@ -395,7 +395,7 @@ sources:
   publisher: Navexa
   url: https://agecheck.navexa.co/docs
   accessed: '2026-12'
-- title: AgeCheck Data Processing Addendum, version 2026-12-22
+- title: AgeCheck Data Processing Addendum, version 2026-12-22, effective 1 January 2027
   publisher: Navexa
   url: https://agecheck.navexa.co/legal/agecheck-dpa
   accessed: '2026-12'
@@ -427,6 +427,10 @@ sources:
   publisher: WordPress.org
   url: https://wordpress.org/plugins/navexa-agecheck-for-woocommerce/
   accessed: '2026-12'
+- title: AgeCheck Terms
+  publisher: Navexa
+  url: https://agecheck.navexa.co/legal/agecheck-terms
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -442,21 +446,21 @@ verification_notes:
 - 'Docs say a test shopper with the last name Match passes the database check; in our run on 28 Dec 2026 the data check did not confirm her and sent her to the ID step. Reported to nobody yet; not on the page.'
 - 'age_liveness is partial by the Regula precedent: liveness on the ID route only. age_appeal is partial: review by the store, not by Navexa.'
 - 'WordPress.org on 28 Dec 2026: version 1.1.1, fewer than 10 active installs, no reviews. Not tested: a live camera check, the WooCommerce and Medusa plugins.'
-- 'identity_verification is no and liveness partial, so the KYC row does not read as covered: Navexa sells an age check, and the engine is Didit''s.'
+- 'liveness is yes through Didit, as for Ondato and FaceTec; identity_verification is no, because the product is not sold for KYC.'
 - 'BigCommerceService is in the API reference but no BigCommerce app is described on the site, so it is not listed.'
 screenshots:
 - file: /assets/img/screens/navexa/01-data-check.webp
   width: 626
-  height: 684
+  height: 648
   caption: The records check
-  alt: Navexa AgeCheck shopper page in test mode asking for a date of birth, with a note that Didit checks name, date of birth and home address against commercial records
-  long: The shopper sees this first. The page says who checks the details and offers an ID instead.
+  alt: Navexa AgeCheck shopper page with a made-up date of birth, a note that Didit checks the details against commercial records, and buttons to agree or to use an ID instead
+  long: The shopper sees this first, and can show an ID instead.
 - file: /assets/img/screens/navexa/02-id-consent.webp
   width: 626
   height: 604
   caption: Consent before the ID check
   alt: Navexa AgeCheck page explaining the photo ID and selfie check, which says neither Navexa nor Didit keeps the photos or biometric data
-  long: AgeCheck moved our test shopper here by itself after the records check did not confirm her.
+  long: Shoppers come here when the records do not confirm them, or when they choose to show an ID.
 - file: /assets/img/screens/navexa/03-simulator.webp
   width: 624
   height: 504
@@ -466,9 +470,15 @@ screenshots:
 - file: /assets/img/screens/navexa/04-under-age.webp
   width: 624
   height: 276
-  caption: What an under-age shopper sees
+  caption: When the ID shows an underage shopper
   alt: Navexa AgeCheck result page saying the order could not be verified and the shopper must be 21 or older
-  long: The page gives the reason and offers no second try.
+  long: The page gives the reason. When we typed an underage birth date instead, the page gave none.
+- file: /assets/img/screens/navexa/07-override-refused.webp
+  width: 528
+  height: 419
+  caption: Override refused
+  alt: Navexa AgeCheck override window with an error saying a verification that failed because the shopper is under age cannot be overridden
+  long: We tried to pass an underage result by hand, and AgeCheck refused.
 - file: /assets/img/screens/navexa/08-settings.webp
   width: 704
   height: 405
@@ -476,29 +486,17 @@ screenshots:
   alt: Navexa AgeCheck settings with a minimum age of 21 or older and a choice between data match first and ID only
   long: One minimum age per store, and a choice between records first and ID for everyone.
 - file: /assets/img/screens/navexa/05-verifications.webp
-  width: 1168
-  height: 498
+  width: 885
+  height: 210
   caption: Verification log
-  alt: Navexa AgeCheck verifications list with two passed and two failed test checks, filters and an Export CSV button
-  long: Our four test checks. The list can be filtered and exported to CSV.
-- file: /assets/img/screens/navexa/06-evidence.webp
-  width: 1136
-  height: 292
-  caption: Evidence for one check
-  alt: Navexa AgeCheck evidence panel showing the reason, ID type, minimum age, pass policy and name check for a test verification
-  long: The store sees why a check passed, without the shopper's name, birth date or address.
-- file: /assets/img/screens/navexa/07-override-refused.webp
-  width: 528
-  height: 419
-  caption: Override refused
-  alt: Navexa AgeCheck override window with an error saying a verification that failed because the shopper is under age cannot be overridden
-  long: We tried to pass an under-age result by hand, and AgeCheck refused.
+  alt: Table of four Navexa AgeCheck test verifications, two passed by photo ID and two failed, with their order numbers
+  long: Our four test checks, two passed and two failed.
 screenshots_meta:
   origin: beverified
   provided: '2026-12-28'
   environment: Navexa AgeCheck's test mode
   sample_data: true
-  note: "We used our own test account and a made-up shopper. Test results are simulated, so these screens show how the product works, not how accurate the checks are."
+  note: "We ran four checks in our own test account with a made-up shopper, on 22 and 28 December 2026. When the records check did not confirm her, the page sent her to the ID step. A birth date under 21 failed at once. Test mode takes no photos and simulates the results, so we cannot say how accurate the live checks are. We did not test a live camera check or the plugins."
   permission: given by Conrad Kurth by email, 23 Dec 2026 (test check and dashboard)
 application_category: Age Verification Software
 author: andrii-klymenko

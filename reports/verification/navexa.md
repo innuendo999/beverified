@@ -4,8 +4,8 @@ New record. Paid fast-track review. Payment changes the date and the links only.
 
 ## Scores
 
-- v3.1: **2.6** (`scripts/rescore.mjs`).
-- Age Verification 1.0: **2.1** (2.050), #15 of 15; #14 Regula 2.7.
+- v3.1: **2.7** (`scripts/rescore.mjs`).
+- Age Verification 1.0: **2.1** (2.050), #15 of 15; #14 Regula 2.5 as stored (2.7 if the scorer were run for every record today).
 
 | Age Verification 1.0 criterion | Score | Why |
 |---|---|---|
@@ -34,3 +34,10 @@ Not tested: live camera check, a records check that passes, WooCommerce and Medu
 
 - The docs say the test last name Match passes the database check; ours did not.
 - The cost page says the dashboard has no export of verification records; the dashboard has one.
+
+## Independent review, 28 Dec 2026 (facts, copy, scoring, screenshots)
+
+- Fixed: the name on the ID is not compared at WooCommerce checkout (now the first con); the underage page differs by route; the records check needs an order shipped to the home address; when the daily caps end; PACT Act and Shopify answers.
+- `liveness` changed from partial to yes, run by Didit (Ondato and FaceTec precedent): overall 2.6 to 2.7. Age score unchanged.
+- Rank #15 holds under every single-key alternative (age score 1.9 to 2.4).
+- Open for all records, not changed here: Daon is eligible but not listed (PR #473); stored age scores of Yoti, Ondato, Regula and Socure are older than their data.

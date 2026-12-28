@@ -75,6 +75,8 @@ export function useCaseVerdicts(p, rankings, categories) {
     const rank = rankIn(p, uc, rankings, categories);
 
     let verdict = rank ? "ranked" : ORDER.find((s) => coreKinds.includes(s)) || null;
+    // Liveness inside an age check is not KYC: a record that says identity verification is not offered reads "Not offered".
+    if (!rank && uc.id === "kyc" && kind(p, "identity_verification") === "no") verdict = "no";
     if (!verdict && uc.networks && nets.length) verdict = by.yes.length ? "yes" : "partial";
     if (!verdict) continue;
 
