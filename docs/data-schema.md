@@ -28,7 +28,7 @@ Fields prefixed `legacy_` hold what the old pages showed. They are kept for refe
 | logo.src, logo.background | logo file and tile colour | filled |
 | tagline | one-line positioning | filled |
 | score | editorial score from the provider's own page (single source of truth). The grade word is not stored: `src/_lib/grade.js` derives it (4.5+ Excellent, 4.0 Great, 3.5 Very Good, 3.0 Good, below Fair; `grade` filter in templates) | filled |
-| primary_category, categories | category slugs | filled |
+| primary_category, categories | category slugs. `primary_category` = the product the vendor puts first on its own site (owner, 2026-12-28); never a price level (`cheap-kyc`) or a country (`uk`), and never picked by the highest score. It decides the rubric of the overall score (`scripts/rescore.mjs`) | filled |
 | link.url, link.type | outbound link; type = affiliate / paid / none (owner decides). affiliate or paid → rel="sponsored noopener" plus a visible "Sponsored link" label; optional link.rel overrides the rel value (used for KYCAID by agreement); optional link.label: false hides the "Sponsored link" label (KYCAID, editor decision); none or empty → rel="nofollow noopener" (filter `outRel`) | url filled, type empty |
 | reviewer.name, reviewer.credential, last_verified | byline | filled |
 | verdict | short answer, three parts in this order: who it is for, price, main limit (`scripts/checks/verdicts.mjs`). The review hero shows parts 1 and 3; the price sentence opens the Pricing section (`src/_lib/review-hero.js`) | filled from "Quick verdict" |
