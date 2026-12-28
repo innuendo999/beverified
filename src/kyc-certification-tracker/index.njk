@@ -70,7 +70,7 @@ layout: v3.njk
               <summary>
                 <span class="ct-name">{% icon "chevron-down", "", 16 %}<b>{{ r.name }}</b></span>
                 {%- for c in r.cells %}
-                <span class="ct-cell ct-cell--{{ c.kind }}"><span class="visually-hidden">{{ columns[loop.index0].label }}: </span>{% if c.kind == 'ok' %}{% icon "check", "", 16 %}{{ c.text }}{% elif c.kind == 'stated' %}<span class="ct-chip">Vendor says</span>{% elif c.kind == 'progress' %}<span class="ct-chip">In progress</span>{% else %}<span class="ct-dot" aria-hidden="true">·</span><span class="visually-hidden">{{ c.text }}</span>{% endif %}</span>
+                <span class="ct-cell ct-cell--{{ c.kind }}"><span class="visually-hidden">{{ columns[loop.index0].label }}: </span>{% if c.kind == 'ok' %}{% icon "check", "", 16 %}{{ c.text }}{% elif c.kind == 'stated' %}<span class="ct-chip">Vendor says</span>{% elif c.kind == 'nda' %}<span class="ct-chip">Seen under NDA</span>{% elif c.kind == 'progress' %}<span class="ct-chip">In progress</span>{% else %}<span class="ct-dot" aria-hidden="true">·</span><span class="visually-hidden">{{ c.text }}</span>{% endif %}</span>
                 {%- endfor %}
               </summary>
               <div class="ct-entry">

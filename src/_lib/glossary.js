@@ -38,7 +38,7 @@ export const termForCapability = (terms) => {
 
 // Providers whose record shows the capability (core, add-on, partial; for certificates: confirmed or vendor-stated).
 // Order: core or confirmed first, then score. Only providers with a recorded value are listed.
-const ORDER = { yes: 0, confirmed: 0, add_on: 1, partial: 1, vendor_stated: 1, in_progress: 2 };
+const ORDER = { yes: 0, confirmed: 0, seen_under_nda: 0, add_on: 1, partial: 1, vendor_stated: 1, in_progress: 2 };
 export const providersFor = (key, allProviders) => {
   if (!key || !CAP_LABELS[key]) return null;
   const rows = [];
@@ -65,7 +65,7 @@ export const providersFor = (key, allProviders) => {
 
 // The sentence above the "Providers that offer it" table. Counts come from the rows, so "All N offer it"
 // is said only when every recorded answer is core or add-on; partial and "no" answers are counted out loud.
-const FULL = new Set(["yes", "add_on", "confirmed"]);
+const FULL = new Set(["yes", "add_on", "confirmed", "seen_under_nda"]);
 const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
 export const offerSummary = (rows, recorded, label, cert) => {
   if (cert) return `${n(rows.length, "reviewed provider has", "reviewed providers have")} a result on record for ${label}.`;

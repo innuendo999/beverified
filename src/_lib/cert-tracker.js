@@ -16,11 +16,12 @@ export const COLUMNS = [
   { key: "soc2", label: "SOC 2", filter: null, programs: ["soc2"] },
 ];
 
-const RANK = { confirmed: 3, vendor_stated: 2, not_found: 1 };
+const RANK = { confirmed: 3, seen_under_nda: 2.5, vendor_stated: 2, not_found: 1 };
 const inProgress = (c) => /progress/i.test(c.name || "");
 const maxLevel = (l) => (Array.isArray(l) ? Math.max(...l) : l || 0);
 const STATUS = {
   confirmed: "Confirmed",
+  seen_under_nda: "Seen by BeVerified under NDA",
   vendor_stated: "Stated by vendor",
   not_found: "Not found",
   in_progress: "In progress",
@@ -31,7 +32,7 @@ const entries = (p) => {
   const src = (n) => (n && p.sources?.[n - 1]) || null;
   const list = (p.certifications || []).map((c) => ({
     name: c.name, what: c.what || "", program: c.program, level: c.level ?? null,
-    status: inProgress(c) ? "in_progress" : c.status, source: src(c.source),
+    status: inProgress(c) ? "in_progress" : c.status === "confirmed" && c.seen_under_nda ? "seen_under_nda" : c.status, source: src(c.source),
   }));
   for (const r of p.independent_tests?.rivr || [])
     list.push({ name: `DHS RIVR, ${r.track}`, what: `Alias ${r.alias}. ${r.note || ""}`.trim(), program: "rivr",
@@ -57,6 +58,7 @@ const cell = (col, list) => {
     return { kind: "ok", text: "Confirmed" };
   }
   const best = [...hits].sort((a, b) => (RANK[b.status] || 0) - (RANK[a.status] || 0))[0];
+  if (best.status === "seen_under_nda") return { kind: "nda", text: "Seen under NDA" };
   if (best.status === "vendor_stated") return { kind: "stated", text: "Stated by vendor" };
   if (best.status === "in_progress") return { kind: "progress", text: "In progress" };
   return { kind: "none", text: "Not found" };
