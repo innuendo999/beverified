@@ -46,6 +46,10 @@ First real run (manual, 20 Nov 2026): FIDO parsed 8 rows with empty vendor names
 
 The drafting step is a scheduled Claude task (weekdays): it reads `cert-watch/latest.md`, opens each new letter or register entry, checks that it names the provider, and opens one PR with record changes and, where needed, `certTracker.yml` (`checked`, `changes`). The owner merges. The deploy workflow also runs daily (03:41 UTC) so dated content goes live without a merge.
 
+### FIDO address change (2026-12-28)
+
+On 17 Dec 2026 the old FIDO address began to serve the FIDO Device Onboard list. The watcher read its 4 rows as a good run and reported Veriff and iProov as removed. The address in `certWatch.yml` is updated, and a FIDO run now needs at least one Face Verification or Document Authenticity row: otherwise the source fails, the snapshot is kept, and the report says the register may have moved. A stored snapshot of another list counts as no baseline. Test: `--fixtures scripts/cert-watch/fixtures/fido-other-list`.
+
 ### Liveness additions (2026-12-01)
 
 For the Liveness methodology (`docs/scoring-liveness.md`) the watcher also:

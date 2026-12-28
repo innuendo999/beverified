@@ -163,6 +163,6 @@ How many real attacks a product stops in production, its conversion rate with yo
 4. Entrust 2026 Identity Fraud Report, press release (vendor research, 18 Nov 2025). https://www.entrust.com/company/newsroom/deepfakes-social-engineering-and-injection-attacks-on-the-rise
 5. iProov 2026 Threat Intelligence Report, via The Paypers (vendor research). https://thepaypers.com/fraud-and-fincrime/news/iproovs-2026-threat-intelligence-report-flags-surge-in-ai-driven-identity-attacks
 6. Yoti research on injection attacks in 2025, via NHI Mgmt Group (vendor research). https://nhimg.org/articles/deepfake-injection-attacks-are-testing-liveness-controls-in-2025/
-7. FIDO Alliance, certified Face Verification products. https://fidoalliance.org/certification/identity-verification/face-verification/fido-certified-products/
+7. FIDO Alliance, certified Face Verification products. https://fidoalliance.org/certification/identity-verification/face-verification/fido-certified-identity-verification-products/
 8. EBA Guidelines on remote customer onboarding (EBA/GL/2022/15), as cited on the liveness ranking page.
 9. iBeta, ISO/IEC 30107-3 PAD confirmation letters. https://www.ibeta.com/iso-30107-3-presentation-attack-detection-confirmation-letters/
