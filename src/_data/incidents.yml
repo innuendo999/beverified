@@ -144,23 +144,25 @@ items:
   slug: abrigo
   vendor: Abrigo
   date: '2026-11-03'
-  occurred: 'Irregular activity detected Oct 30, 2026; confirmed as unauthorised access Nov 3, 2026'
-  type: security_incident
-  sensitivity: medium
-  status: investigating
+  occurred: 'Suspicious activity identified Oct 30, 2026; confirmed as unauthorised access Nov 3, 2026; notices to affected people filed with the Massachusetts regulator Dec 15 and Dec 18, 2026'
+  type: breach
+  sensitivity: high
+  status: contained
   counted: true
-  confirmed_by: Abrigo statement to American Banker
+  confirmed_by: Abrigo statement to American Banker; Abrigo's notice letter and breach reports filed in Massachusetts
   timeline:
-  - {when: 'Oct 30, 2026', what: Sageworks taken offline after irregular activity}
+  - {when: 'Oct 30, 2026', what: Abrigo identifies suspicious activity in its Sageworks Analyst environment and takes Sageworks offline}
   - {when: 'Nov 2, 2026', what: Most Sageworks services restored except borrower-facing features}
   - {when: 'Nov 3, 2026', what: Abrigo confirms a data security incident involving unauthorised access}
+  - {when: 'Dec 15, 2026', what: 'SCU Credit Union (Sharon and Crescent United) reports to the Massachusetts regulator that 231 residents were affected'}
+  - {when: 'Dec 18, 2026', what: 'Abrigo (Banker''s Toolbox, Inc.) reports to the Massachusetts regulator that 3,398 residents were affected'}
   customer_actions: []
-  title: Unauthorised access to the Sageworks lending platform caused a three-day outage
-  summary: Abrigo took its Sageworks lending platform offline on 30 October 2026 after it found irregular activity in its environment. The outage hit Sageworks Analyst, the Sageworks API and Online Portal Now. On 3 November Abrigo told American Banker it was investigating a data security incident involving unauthorised access to Sageworks, which it said had been contained. Sageworks holds the documents behind commercial and small business loans, such as borrowers' tax returns and financial statements; Abrigo has not said whether any data was taken. BAM+, Abrigo's AML product, is not named among the affected services.
-  data: [Not disclosed]
-  scale: Not disclosed; Abrigo has not said how many institutions use Sageworks
-  response: Abrigo says it is investigating with the support of third-party specialists and that the unauthorised access has been contained. It restored most Sageworks functions on 2 November.
-  since: Borrower-facing features were still offline on 3 November 2026. We found no later public statement from Abrigo on data access as of 14 December 2026. With the 2025 Salesloft Drift exposure and the April 2026 data publication, it is Abrigo's third security incident in about 14 months.
+  title: Unauthorised access to the Sageworks lending platform exposed personal data of borrowers at banks and credit unions
+  summary: Abrigo took its Sageworks lending platform offline on 30 October 2026 after it found suspicious activity in its Sageworks Analyst environment. The outage hit Sageworks Analyst, the Sageworks API and Online Portal Now. On 3 November Abrigo told American Banker it was investigating a data security incident involving unauthorised access to Sageworks, which it said had been contained. In December Abrigo began writing to affected people. Its notice letter says an unauthorised actor gained access to the platform and may have accessed certain customers' information, meaning data that banks and credit unions held about their own clients in Sageworks Analyst. Breach reports in Massachusetts list Social Security numbers and financial account numbers. BAM+, Abrigo's AML product, is not named in the notice or among the affected services.
+  data: ['Names and Social Security numbers (Massachusetts reports)', 'Financial account numbers (Massachusetts reports)', 'Driver''s licence numbers (SCU Credit Union''s report)']
+  scale: 'Abrigo has not published a total. The Massachusetts reports list 3,398 residents in Abrigo''s own report and 231 in SCU Credit Union''s. OpenClassActions reports that a Texas Attorney General filing by Abrigo lists 526,807 people in total; we could not open the Texas register to check it'
+  response: Abrigo says it shut down the platform, investigated with third-party cybersecurity specialists, notified federal law enforcement and has taken steps to strengthen security. It says it is not aware of any misuse of the information. Its letter offers affected people 24 months of credit monitoring through Kroll.
+  since: As of 28 December 2026 Abrigo has not said when the access began or how long it lasted; its letter gives only the date it found the activity. Other banks and credit unions that use Sageworks may file their own notices. With the 2025 Salesloft Drift exposure and the April 2026 data publication, it is Abrigo's third security incident in about 14 months.
   sources:
   - title: Abrigo confirms 'data security incident' caused 3-day outage
     publisher: American Banker
@@ -169,6 +171,18 @@ items:
   - title: Fintech platform Sageworks taken offline after suspected cyberattack
     publisher: BleepingComputer
     url: https://www.bleepingcomputer.com/news/security/fintech-platform-sageworks-taken-offline-after-suspected-cyberattack/
+    accessed: '2026-12'
+  - title: Abrigo notice letter, filed by Sharon and Crescent United Credit Union (breach 2026-2244)
+    publisher: Massachusetts Office of Consumer Affairs and Business Regulation
+    url: https://www.mass.gov/doc/2026-2244-sharon-and-crescent-united-credit-union/download
+    accessed: '2026-12'
+  - title: Data Breach Notification Report 2026 (breaches 2026-2244 and 2026-2292)
+    publisher: Massachusetts Office of Consumer Affairs and Business Regulation
+    url: https://www.mass.gov/doc/data-breach-report-2026/download
+    accessed: '2026-12'
+  - title: Abrigo Sageworks data breach
+    publisher: OpenClassActions
+    url: https://openclassactions.com/news/data-breaches/abrigo-sageworks-data-breach-2026.php
     accessed: '2026-12'
 - id: chainalysis-2026-10
   slug: chainalysis
