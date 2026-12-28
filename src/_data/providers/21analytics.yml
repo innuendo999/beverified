@@ -25,8 +25,8 @@ link:
   rel: noopener   # owner, 2026-11-10: followed link (review page and travel-rule listing)
   button: primary   # owner, 2026-11-10: full "Visit site" button on the review
   sticky: true      # owner, 2026-11-11: sticky "Visit site" bar at the bottom of the review
-last_verified: '2026-12-17'
-updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-28'
+updated: '2026-12-28'   # last content edit; last_verified = last fact re-check
 verdict: '21 Analytics is self-hosted Travel Rule software for regulated VASPs, brokers and banks that must keep Travel Rule data on their own servers; it is the only interoperability partner on Coinbase''s TRUST page. Its pricing page shows tiers but no prices, and G2 and Capterra list a CHF 900 monthly Starter. You run and patch the software yourself, and we found no SOC 2 report.'
 what_is:
 - 21 Analytics sells 21 Travel Rule, software that VASPs install in their own data centre or cloud account to exchange originator and beneficiary data with other VASPs under FATF Recommendation 16 and the EU Transfer of Funds Regulation. It ships as containers with a PostgreSQL database and talks to counterparties over TRP and TRUST. VASPs without a Travel Rule solution get encrypted email. A Compliance Dashboard and a GraphQL API handle review and integration, and an AOPP portal collects proofs that a customer controls a self-hosted wallet. 21 Analytics says it cannot access customer data, logs or configuration in a deployment. Support works by screen sharing or log upload. Its other products are 21 Virtual Counter and 21 Sunrise, for requesting data from VASPs that have no Travel Rule tool.
@@ -312,10 +312,10 @@ sources:
   publisher: Coincub
   url: https://coincub.com/blog/fatf-travel-rule-compliance-tools/
   accessed: '2026-10'
-- title: 'Open standards TRP and TRISA: now interoperable'
-  publisher: 21 Analytics
-  url: https://21analytics.ch/blog/protocols-trp-trisa-interoperable/
-  accessed: '2026-10'
+- title: 'FAQ for TRISA network members, October 2026'
+  publisher: OpenVASP Association
+  url: https://www.openvasp.org/trisa-openvasp-faq
+  accessed: '2026-12'
 - title: Reference deployment (version 8.3.0)
   publisher: 21 Analytics
   url: https://docs.21analytics.ch/8.3.0/deployment/deployment.html
@@ -464,6 +464,14 @@ sources:
   publisher: "21 Analytics"
   url: https://www.21analytics.co/travel-rule-automation/
   accessed: '2026-12'
+- title: "Pakistan's Travel Rule: what VASPs need to know"
+  publisher: "21 Analytics"
+  url: https://www.21analytics.co/blog/pakistan-travel-rule-what-vasps-need-to-know/
+  accessed: '2026-12'
+- title: "Integration client SDK 0.5.0, rules engine example"
+  publisher: "21 Analytics on JSR"
+  url: https://jsr.io/@21analytics/integration-client/0.5.0/examples/rulesengine.ts
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -474,6 +482,9 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- 'Re-check 2026-12-28 in the browser: site sitemap searched by keyword, main pages, docs 8.4.0 (still the latest), JSR SDK, Compliance Centre, Coinbase TRUST, OpenVASP, SourceForge, G2. Prices, networks and certificate unchanged. The old TRP and TRISA bridge post now returns 404, so source 14 is the OpenVASP Association FAQ (TRISA and TRP interoperable since 2023); the 8.4.0 docs do not mention TRISA. Capterra not opened.'
+- 'G2, 28 Dec 2026: first review (8 Dec 2026, 5 of 5, seller invite), while the page header still shows 0 of 5, so no G2 rating is shown. Starter still CHF 900 a month there.'
+- 'Travel Rule 1.0, owner decision 2026-12-28: missing data detection counted on the vendor statement in source 52. The public rules engine example (source 53) has rules for amount, risk score and country, none for missing data, so the configurable decision stays at zero.'
 - 'Deep pass 2026-12-17: 20 site pages, the 8.4.0 docs (15 pages and a search of the full print version) and Coinbase''s TRUST page read in the browser. The docs describe no rule for missing Travel Rule data and no country thresholds, so those Travel Rule 1.0 fields stay at zero.'
 - '8.4.0 (7 October 2026): wallet proofs on Optimism, Arbitrum, Base, Avalanche and Gnosis, Phantom for Solana, signed container images, role permissions in the API on Enterprise.'
 - 'Re-check 2026-12-16: the pricing page still lists Essentials and Enterprise without prices. Latest release is 8.4.0 (7 October 2026).'
@@ -516,7 +527,7 @@ networks:
   source: 47
 - name: TRISA
   status: bridge
-  note: Through the TRP and TRISA bridge
+  note: Through the TRP and TRISA bridge, in place since 2023 per OpenVASP
   evidence: vendor
   source: 14
 - name: Email
@@ -593,6 +604,8 @@ pricing_calc:   # V5 pricing calculator. Every figure is read from pricing.items
     includes: [Pricing model, Enterprise, { item: 'Platform support, both tiers', label: Platform support }]
     source: 21 Analytics' pricing page
 changes:
+- date: '2026-12-28'
+  text: Facts re-checked. Travel Rule score now counts its statement on finding transfers with incomplete data.
 - date: '2026-12-17'
   text: Audit logs marked as Enterprise only, release and patch schedule added, TRUST partner entry checked again.
 - date: '2026-11-10'
@@ -602,11 +615,11 @@ changes:
 category_scores:
 # Travel Rule score: generated by scripts/rescore-travel-rule.mjs, do not edit
   travel-rule:
-    score: 3.6
-    unrounded: 3.64
+    score: 3.8
+    unrounded: 3.77
     grade: Very Good
     methodology: travel-rule-1.0
-    scored: '2026-12-16'
+    scored: '2026-12-28'
     breakdown:
     - criterion: "Counterparty reach"
       weight: 30
@@ -622,8 +635,8 @@ category_scores:
       note: "shw_methods 2.5"
     - criterion: "Country rules, missing data and audit trail"
       weight: 10
-      score: 2.33
-      note: "audit_export 1"
+      score: 3.67
+      note: "missing_data_detect 1; audit_export 1"
     - criterion: "Data protection in transit and at rest"
       weight: 10
       score: 5
