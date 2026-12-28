@@ -180,7 +180,8 @@ export function parseAccs(html) {
 const report = { date: TODAY, sources: {}, newRows: [], removedRows: [], changedRows: [], toCheck: [], candidates: [], expiring: [], errors: [] };
 const checked = readJson(path.join(stateDir, 'checked.json'), {});
 
-async function runSource(id, fn) {
+// `belongs(row)` says whether a row can come from this register at all. When no row does, the address now serves another list.
+async function runSource(id, fn, belongs = null) {
   try {
     const rows = await fn();
     const file = path.join(stateDir, 'snapshots', `${id}.json`);
@@ -188,9 +189,12 @@ async function runSource(id, fn) {
     // A snapshot whose vendor names hold no letters came from a parser bug: treat this run as a new baseline.
     if (prev?.rows && prev.rows.length && prev.rows.every((r) => !/[a-z0-9]/i.test(r.vendor || ''))) prev = null;
     if (prev && prev.schema !== SCHEMA) prev = null;
+    // A snapshot of another list (FIDO, 17 to 28 Dec 2026) is no baseline to compare with.
+    if (belongs && prev?.rows && !prev.rows.some(belongs)) prev = null;
     if (Array.isArray(rows)) {
       if (!rows.length) throw new Error('parsed 0 rows: page structure may have changed');
       if (rows.every((r) => !/[a-z0-9]/i.test(r.vendor || ''))) throw new Error('rows parsed without vendor names: page structure may have changed');
+      if (belongs && !rows.some(belongs)) throw new Error('the page lists other products: the register may have moved to a new address');
       if (prev && prev.rows.length > 10 && rows.length < prev.rows.length * 0.5) throw new Error(`parsed ${rows.length} rows, previous run had ${prev.rows.length}: page structure may have changed`);
       if (prev) {
         const before = new Set(prev.rows.map((r) => r.key)), now = new Set(rows.map((r) => r.key));
@@ -225,7 +229,8 @@ await runSource('uk_dvs', async () => {
   if (!rows.length) throw new Error(`CSV header not recognised: ${csv.split(/\r?\n/)[0].slice(0, 200)}`);
   return rows;
 });
-await runSource('fido', async () => parseFido(await get('fido', cfg.sources.fido_face.url)));
+await runSource('fido', async () => parseFido(await get('fido', cfg.sources.fido_face.url)),
+  (r) => /Face Verification|Document Authenticity/i.test(r.component));
 await runSource('rivr', async () => {
   const text = toText(await get('rivr', cfg.sources.rivr.url));
   if (text.length < 500) throw new Error('page returned almost no text (script-rendered); check it in a browser');

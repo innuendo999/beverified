@@ -76,7 +76,7 @@ Earlier (accessed 1 Dec 2026):
 - Biometric Update, Oz Forensics passes Level 3 PAD by BixeLab: https://www.biometricupdate.com/202603/oz-forensics-passes-level-3-biometric-pad-evaluation-by-bixelab-with-no-errors
 - Biometric Update, BixeLab testing activity (Verichains Level 3, Advance.AI IAD): https://www.biometricupdate.com/202606/bixelab-testing-activity-highlights-expansion-of-biometric-assurance
 - Biometric Update, Paravision Level 3 PAD by Ingenium: https://www.biometricupdate.com/202508/paravision-biometric-liveness-detection-reaches-pad-level-3-in-ingenium-evaluation
-- FIDO certified Face Verification products: https://fidoalliance.org/certification/identity-verification/face-verification/fido-certified-products/
+- FIDO certified Face Verification products: https://fidoalliance.org/certification/identity-verification/face-verification/fido-certified-identity-verification-products/
 - FIDO Biometrics Requirements v5.0 review draft (Sep 2026): https://fidoalliance.org/specs/biometric/requirements/Biometrics-Requirements-v5.0-rd02-20260901.pdf
 - DHS RIVR results: https://mdtf.org/rivr/Results
 - Identy.io RIVR release (5% active BPCER threshold), via Biometric Update: https://www.biometricupdate.com/202603/identy-biometric-pad-incode-and-microblink-document-validation-among-rivr-winners
