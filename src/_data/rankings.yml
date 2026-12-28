@@ -1539,6 +1539,27 @@ kyb:
     legacy_price_shown: Custom pricing
     price_from: false
     segments: []
+  - slug: aiprise
+    board_label: Best for Ownership Change Alerts
+    board_line: "Registers named for the US, UK and all 27 EU states"
+    board_con: "No self-serve sandbox; AiPrise's team sets it up"
+    card_con: 1
+    name: AiPrise
+    tagline: Company checks against the register of each country, ownership traced to people, and alerts
+      when directors, shareholders or owners change.
+    coverage: 200+ countries (per AiPrise)
+    size: null
+    pros:
+    - Docs name the register for every US state, the UK and all 27 EU member states, with the data each
+      one returns
+    - Traces ownership through every holding layer and runs KYC and screening on each owner in the same case
+    - Scheduled registry checks flag changes in status, directors, shareholders and UBOs
+    cons:
+    - No self-serve sandbox; AiPrise's team sets it up
+    - KYB prices are not on its own site; G2 shows a starting price only
+    - No native iOS or Android SDK in its docs; native apps load the flow in a WebView
+    price_from: false
+    segments: []
   - slug: sumsub
     board_line: "KYB, KYC, AML screening and monitoring"
     board_con: "Some reviewers report false-positive flags"
@@ -1558,27 +1579,6 @@ kyb:
     - Some reviewers report occasional false-positive flags
     - No alerts on ownership changes described in its docs
     legacy_price_shown: Custom pricing
-    price_from: false
-    segments: []
-  - slug: aiprise
-    board_label: Best for Ownership Change Alerts
-    board_line: "Registers named for the US, UK and all 27 EU states"
-    board_con: "No self-serve sandbox; AiPrise's team sets it up"
-    card_con: 1
-    name: AiPrise
-    tagline: Company checks against the register of each country, ownership traced to people, and alerts
-      when directors, shareholders or owners change.
-    coverage: 200+ countries (per AiPrise)
-    size: null
-    pros:
-    - Docs name the register for every US state, the UK and all 27 EU member states, with the data each
-      one returns
-    - Traces ownership through every holding layer and runs KYC and screening on each owner in the same case
-    - Scheduled registry checks flag changes in status, directors, shareholders and UBOs
-    cons:
-    - No self-serve sandbox; AiPrise's team sets it up
-    - KYB prices are not on its own site; G2 shows a starting price only
-    - SOC 2 Type II is vendor-stated, with no report opened
     price_from: false
     segments: []
   - slug: zyphe
@@ -2780,6 +2780,9 @@ kyc:
     legacy_price_shown: Free (10/mo); from $1.50/verification
   - slug: complycube
     name: ComplyCube
+  - slug: aiprise
+    name: AiPrise
+    card_con: 3
   - slug: persona
     card_con: 2
     name: Persona
@@ -2811,9 +2814,6 @@ kyc:
     - 'ISO/IEC 27001 and eIDAS certification shown without a certifier or certificate number'
     legacy_price_shown: 'From €0.50/verification'
     segments: []
-  - slug: aiprise
-    name: AiPrise
-    card_con: 3
   - slug: zyphe
     name: Zyphe
   - slug: socure
@@ -2972,7 +2972,6 @@ kyc:
     name: IDMERIT
   - slug: horuscheck
     name: HorusCheck
-
 uk:
   title: Best KYC & AML Providers for the UK in 2026
   # Only providers with a service on the UK DVS register (owner, 2026-11-10). Register checked 10 Nov 2026:

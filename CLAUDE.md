@@ -129,3 +129,4 @@ Humanizer never adds facts. If style and provenance conflict, provenance wins. D
 ## Git
 
 - `main` deploys to production. Work on feature branches; open a PR.
+- Content plan: lives only in the desk (crm.beverified.org → Content → Plan, owner 2026-12-28). A PR that finishes a plan task says `Plan #<task number>` in its body; after the merge the desk closes the task by itself. Do not write "Plan #N" for a task the PR only starts.

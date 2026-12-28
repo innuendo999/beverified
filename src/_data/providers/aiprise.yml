@@ -11,9 +11,9 @@ logo:
   background: '#8A5CF0'
   wordmark: /assets/img/wordmarks/aiprise.png
 tagline: Unified KYC/KYB API built for emerging markets, with AI agents that prepare cases for review
-score: 2.8
+score: 3.5
 methodology: v3.1
-primary_category: identity-verification
+primary_category: kyb
 legacy_rank_claim: 'ranked #18 in Identity Verification'
 categories:
 - identity-verification
@@ -23,8 +23,8 @@ link:
   type: null
   legacy_rel: nofollow sponsored
 last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
-verdict: 'AiPrise is an identity verification provider for businesses that want KYC and KYB through one API across 200+ countries, many of them emerging markets. Prices are quoted; its own site lists none. It is young (Y Combinator, Summer 2022; $12.5M Series A in October 2025), and native mobile apps load its flow in a WebView.'
+updated: '2026-12-28'   # last content edit; last_verified = last fact re-check
+verdict: 'AiPrise is a KYB provider for businesses that want company checks and KYC through one API across 200+ countries, many of them emerging markets. Prices are quoted; its own site lists none. It is young (Y Combinator, Summer 2022; $12.5M Series A in October 2025), and native mobile apps load its flow in a WebView.'
 what_is:
 - AiPrise is a KYC/KYB verification company based in San Francisco, founded in 2022 by Chaitanya Sarda (CEO) and Rushabh Shah (Co-CEO) and part of Y Combinator's Summer 2022 batch. It raised a $12.5M Series A led by Headline in October 2025. It provides identity and business verification across 200+ countries, with government eKYC checks in 70+ countries. Its docs name the company register behind each country's KYB check, and AI agents prepare cases for compliance reviewers.
 features:
@@ -505,7 +505,9 @@ certifications:
 - name: SOC 2 Type II
   program: soc2
   what: Security controls report
-  status: vendor_stated
+  status: confirmed
+  seen_under_nda: '2026-12-28'
+  note: Seen by the BeVerified editor under NDA; issuer and period are covered by the NDA and not stored
   source: 8
 user_ratings:
 - platform: G2
@@ -522,8 +524,8 @@ use_case_verdicts: []
 score_breakdown:
 - criterion: "Fraud defense"
   weight: 25
-  score: 2
-  note: "liveness, no lab letter"
+  score: 4
+  note: "KYB guide"
   evidence: vendor
 - criterion: "Pricing and total cost"
   weight: 20
@@ -537,8 +539,8 @@ score_breakdown:
   evidence: vendor
 - criterion: "Platform breadth"
   weight: 15
-  score: 4
-  note: "5 of 8 modules: identity verification, KYB, sanctions screening, monitoring, case management"
+  score: 5
+  note: "5 of 5 kyb modules: registry checks, UBO discovery, entity screening, ongoing monitoring, company documents"
   evidence: vendor
 - criterion: "Integration and time to launch"
   weight: 15
@@ -547,9 +549,9 @@ score_breakdown:
   evidence: vendor
 - criterion: "Trust and track record"
   weight: 10
-  score: 2
-  note: "ISO 27001 or SOC 2 vendor-stated"
-  evidence: vendor
+  score: 3
+  note: "ISO 27001 or SOC 2 confirmed"
+  evidence: independent
 hands_on: null
 sources:
 - title: AiPrise homepage
@@ -782,6 +784,8 @@ verification_notes:
 - '2026-12-16: re-check after the vendor claimed the profile (A. Parikh, AiPrise, 15 Dec 2026). Pages opened in Chrome; changes in reports/verification/aiprise.md. Capterra stopped on a human check, so its rating and trial line keep the October date. SOC 2 Type II stays vendor-stated until the report is opened through the Trust Center.'
 - '2026-12-16: conflict on mobile: the Onboarding SDK page says native iOS and Android SDKs, the developer docs tell native apps to load the flow in a WebView and the React Native SDK installs react-native-webview. The docs are followed.'
 - '2026-12-16: conflict on the sandbox: the vendor wrote by email that engineers set it up before use; the Onboarding SDK page says most teams run a flow in a sandbox the same day. No self-serve signup found.'
+- '2026-12-28: the editor opened the SOC 2 Type II report sent by the vendor (A. Parikh, 16 Dec 2026). Status confirmed, seen_under_nda; nothing else from the document is stored. Rescored: v3.1 2.9 on the identity guide, KYB 4.1 (4.125), KYC 3.6 (3.575), IDV 2.8, liveness 1.9. Other facts not re-read, last_verified unchanged.'
+- '2026-12-28: primary_category identity-verification to kyb (owner): aiprise.com puts KYB first in its headline and product menu (read 28 Dec 2026). The overall score now uses the KYB guide of v3.1: 2.9 to 3.5. Category scores unchanged.'
 application_category: Identity Verification Software
 author: andrii-klymenko
 legacy_reviewer:
@@ -790,98 +794,19 @@ legacy_reviewer:
 directory_categories:
 - Identity Verification
 - KYB
+changes:
+- date: '2026-12-28'
+  text: SOC 2 Type II report seen by BeVerified under NDA. Main category changed to KYB, and scores recalculated.
+- date: '2026-12-16'
+  text: 'Full fact re-check: registers named per country, ownership and monitoring features, G2 rating and prices.'
 category_scores:
-# IDV score: generated by scripts/rescore-idv.mjs, do not edit
-  identity-verification:
-    score: 2.7
-    grade: Fair
-    methodology: idv-1.0
-    scored: '2026-12-17'
-    breakdown:
-    - criterion: "Fraud defense"
-      weight: 30
-      score: 2
-      note: "liveness, no lab letter"
-      evidence: vendor
-    - criterion: "Coverage"
-      weight: 20
-      score: 4
-      note: "200 countries and territories, document fraud checks, a route without a document"
-      evidence: vendor
-    - criterion: "Pricing and total cost"
-      weight: 15
-      score: 2
-      note: "no published price, quoted by sales"
-      evidence: vendor
-    - criterion: "Integration and user flow"
-      weight: 15
-      score: 3.5
-      note: "public API docs, 1 of 3 SDKs, no-code or hosted flow"
-      evidence: vendor
-    - criterion: "Compliance fit"
-      weight: 15
-      score: 2
-      note: "ISO 27001 or SOC 2 vendor-stated"
-      evidence: vendor
-    - criterion: "Platform breadth"
-      weight: 5
-      score: 3
-      note: "sanctions and PEP screening, proof of address"
-      evidence: vendor
-# end IDV score
-# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
-  liveness-detection:
-    score: 1.8
-    grade: Fair
-    methodology: liveness-1.1
-    scored: '2026-12-17'
-    unrounded: 1.825
-    evidence_share: {independent: 0, vendor: 12, base: 88}
-    rank_range: [34, 35]
-    breakdown:
-    - criterion: "Presentation attack defence"
-      weight: 25
-      score: 1.5
-      note: "No lab letter that counts"
-      parts: {independent: 0, vendor: 0, base: 1.5}
-    - criterion: "Injection and deepfake defence"
-      weight: 25
-      score: 1.5
-      note: "No injection defence documented"
-      parts: {independent: 0, vendor: 0, base: 1.5}
-    - criterion: "Genuine users"
-      weight: 20
-      score: 2.5
-      note: "Web capture"
-      parts: {independent: 0, vendor: 0.5, base: 2}
-    - criterion: "Independent assurance"
-      weight: 10
-      score: 1.5
-      note: "No trust framework certification"
-      parts: {independent: 0, vendor: 0, base: 1.5}
-    - criterion: "Biometric data and security"
-      weight: 10
-      score: 2
-      note: "ISO/IEC 27001 or SOC 2 vendor-stated"
-      parts: {independent: 0, vendor: 0.5, base: 1.5}
-    - criterion: "Integration and reuse"
-      weight: 5
-      score: 2.5
-      note: "Public API docs, sandbox on request"
-      parts: {independent: 0, vendor: 1.5, base: 1}
-    - criterion: "Pricing transparency"
-      weight: 5
-      score: 2
-      note: "Price on request"
-      parts: {independent: 0, vendor: 0, base: 2}
-# end Liveness score
 # KYB score: generated by scripts/rescore-kyb.mjs, do not edit
   kyb:
     score: 4.1
-    unrounded: 4.050
+    unrounded: 4.125
     grade: Great
     methodology: kyb-1.0
-    scored: '2026-12-16'
+    scored: '2026-12-28'
     breakdown:
     - criterion: "Registry verification"
       weight: 25
@@ -909,16 +834,16 @@ category_scores:
       note: "quote only"
     - criterion: "Security assurance"
       weight: 5
-      score: 1.5
-      note: "security certificate vendor-stated (+0.5)"
+      score: 3
+      note: "ISO/IEC 27001 or SOC 2 Type 2 confirmed (+2)"
 # end KYB score
 # KYC score: generated by scripts/rescore-kyc.mjs, do not edit
   kyc:
-    score: 3.5
-    unrounded: 3.525
+    score: 3.6
+    unrounded: 3.575
     grade: Very Good
     methodology: kyc-1.0
-    scored: '2026-12-17'
+    scored: '2026-12-28'
     breakdown:
     - criterion: "Risk decision"
       weight: 25
@@ -957,7 +882,91 @@ category_scores:
       evidence: vendor
     - criterion: "Vendor assurance"
       weight: 10
-      score: 2
-      note: "ISO 27001 or SOC 2 stated (+0.5), retention controls (+0.5)"
-      evidence: vendor
+      score: 2.5
+      note: "ISO 27001 or SOC 2 confirmed (+1), retention controls (+0.5)"
+      evidence: independent
 # end KYC score
+# IDV score: generated by scripts/rescore-idv.mjs, do not edit
+  identity-verification:
+    score: 2.8
+    grade: Fair
+    methodology: idv-1.0
+    scored: '2026-12-28'
+    breakdown:
+    - criterion: "Fraud defense"
+      weight: 30
+      score: 2
+      note: "liveness, no lab letter"
+      evidence: vendor
+    - criterion: "Coverage"
+      weight: 20
+      score: 4
+      note: "200 countries and territories, document fraud checks, a route without a document"
+      evidence: vendor
+    - criterion: "Pricing and total cost"
+      weight: 15
+      score: 2
+      note: "no published price, quoted by sales"
+      evidence: vendor
+    - criterion: "Integration and user flow"
+      weight: 15
+      score: 3.5
+      note: "public API docs, 1 of 3 SDKs, no-code or hosted flow"
+      evidence: vendor
+    - criterion: "Compliance fit"
+      weight: 15
+      score: 3
+      note: "ISO 27001 or SOC 2 confirmed"
+      evidence: independent
+    - criterion: "Platform breadth"
+      weight: 5
+      score: 3
+      note: "sanctions and PEP screening, proof of address"
+      evidence: vendor
+# end IDV score
+# Liveness score: generated by scripts/rescore-liveness.mjs, do not edit
+  liveness-detection:
+    score: 1.9
+    grade: Fair
+    methodology: liveness-1.1
+    scored: '2026-12-28'
+    unrounded: 1.875
+    evidence_share: {independent: 5, vendor: 9, base: 86}
+    rank_range: [37, 38]
+    breakdown:
+    - criterion: "Presentation attack defence"
+      weight: 25
+      score: 1.5
+      note: "No lab letter that counts"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Injection and deepfake defence"
+      weight: 25
+      score: 1.5
+      note: "No injection defence documented"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Genuine users"
+      weight: 20
+      score: 2.5
+      note: "Web capture"
+      parts: {independent: 0, vendor: 0.5, base: 2}
+    - criterion: "Independent assurance"
+      weight: 10
+      score: 1.5
+      note: "No trust framework certification"
+      parts: {independent: 0, vendor: 0, base: 1.5}
+    - criterion: "Biometric data and security"
+      weight: 10
+      score: 2.5
+      note: "ISO/IEC 27001 or SOC 2 confirmed"
+      parts: {independent: 1, vendor: 0, base: 1.5}
+    - criterion: "Integration and reuse"
+      weight: 5
+      score: 2.5
+      note: "Public API docs, sandbox on request"
+      parts: {independent: 0, vendor: 1.5, base: 1}
+    - criterion: "Pricing transparency"
+      weight: 5
+      score: 2
+      note: "Price on request"
+      parts: {independent: 0, vendor: 0, base: 2}
+# end Liveness score

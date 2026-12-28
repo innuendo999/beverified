@@ -36,11 +36,11 @@
               <p class="rvp-score"><span class="visually-hidden">BeVerified score </span><b class="num">{{ p.score | score1 }}</b><span class="rvp-score__of">/ 5</span>{% if gw %}<span class="rvp-score__grade">{{ gw }}</span>{% endif %}</p>
               {%- endif %}
             </div>
-            {%- if p.rebranded_to or v.awards.headline or v.evidence or (p.score and not gw) %}
+            {%- if p.rebranded_to or v.awards.headline or v.evidence or v.nda.length or (p.score and not gw) %}
             <div class="rvp-notes">
               {%- if p.rebranded_to %}<span>Now {{ p.rebranded_to }}</span>{% endif %}
               {%- if v.awards.headline %}<a href="#awards">{{ v.awards.headline }}</a>{% endif %}
-              {%- if v.evidence %}<span class="rvp-notes__ok">{{ v.evidence }}</span>{% endif %}
+              {%- if v.evidence %}<span class="rvp-notes__ok">{{ v.evidence }}</span>{% elif v.nda.length %}<span>{{ v.nda[0].name }} seen by BeVerified under NDA</span>{% endif %}
               {%- if p.score and not gw %}<span class="rvp-notes__old">Method {{ p.methodology }}, re-score pending</span>{% endif %}
             </div>
             {%- endif %}
@@ -298,18 +298,22 @@
       <div class="rv6-doc__head">
         <span class="rv6-seal" aria-hidden="true">BV</span>
         <div><p class="rv6-doc__kicker">{{ v.legal or p.name }}{% for f in p.facts %}{% if f.label == "HQ" or f.label == "Headquarters" or f.label == "Founded" %} · {% if v.src[f.source] %}<a href="{{ v.src[f.source] }}" rel="nofollow noopener" target="_blank">{% endif %}{% if f.label == "Founded" %}founded {% endif %}{{ f.value }}{% if v.src[f.source] %}</a>{% endif %}{% endif %}{% endfor %}</p>
-        <p class="rv6-doc__title">{{ v.confirmed.length }} confirmed with the issuer · {{ v.claimed.length }} vendor claim{% if v.claimed.length != 1 %}s{% endif %} · {{ v.incidents.length }} incident{% if v.incidents.length != 1 %}s{% endif %}</p></div>
+        <p class="rv6-doc__title">{{ v.confirmed.length }} confirmed with the issuer · {% if v.nda.length %}{{ v.nda.length }} seen under NDA · {% endif %}{{ v.claimed.length }} vendor claim{% if v.claimed.length != 1 %}s{% endif %} · {{ v.incidents.length }} incident{% if v.incidents.length != 1 %}s{% endif %}</p></div>
       </div>
       <div class="rv6-doc__body">
         {%- if v.confirmed.length %}
         <div><h3 class="rv6-doc__h">Confirmed with the issuer</h3>
         <div class="rv6-certs">{% for c in v.confirmed %}<div><span class="rv6-ok">✓ {% if v.src[c.source] %}<a href="{{ v.src[c.source] }}" rel="nofollow noopener" target="_blank">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</span>{% if c.what %}<span>{{ c.what }}</span>{% endif %}</div>{% endfor %}</div></div>
         {%- endif %}
+        {%- if v.nda.length %}
+        <div><h3 class="rv6-doc__h">Seen by BeVerified under NDA</h3>
+        <div class="rv6-certs">{% for c in v.nda %}<div><span class="c-ink">{{ c.name }}</span><span>{% if c.what %}{{ c.what }}, seen{% else %}Seen{% endif %} <time datetime="{{ c.seen_under_nda }}">{{ c.seen_under_nda | displayDate }}</time></span></div>{% endfor %}</div></div>
+        {%- endif %}
         {%- if v.claimed.length %}
         <div><h3 class="rv6-doc__h">{{ p.name }} says it holds <span class="c-muted">(no register entry or letter found)</span></h3>
         <div class="rv6-chips">{% for c in v.claimed %}<span>◇ {{ c.name }}</span>{% endfor %}</div></div>
         {%- endif %}
-        {%- if not v.confirmed.length and not v.claimed.length %}<p class="rv6-p">No security certificate or independent test is published or claimed.</p>{% endif %}
+        {%- if not v.confirmed.length and not v.nda.length and not v.claimed.length %}<p class="rv6-p">No security certificate or independent test is published or claimed.</p>{% endif %}
         {%- for x in v.incidents %}
         <div class="rv6-inc"><span class="num"><time datetime="{{ x.date | iso }}">{{ x.date | displayDate }}</time></span><div><b>{{ x.title }}</b><p>{{ x.summary }} <a href="/incidents/#{{ x.id }}">Full entry and vendor reply</a></p></div></div>
         {%- endfor %}
