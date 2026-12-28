@@ -57,6 +57,8 @@ Keirans and Woods worked together at a hot dog cart in Albuquerque in 1988. Soon
 
 The story is usually told as a crime story. We read it as a list of identity checks, and almost all of them gave the wrong answer.
 
+<figure class="art-fig art-fig--img"><a href="/assets/img/guides/keirans/eighth-circuit-opinion-caption.webp"><img src="/assets/img/guides/keirans/eighth-circuit-opinion-caption.webp" width="1255" height="858" loading="lazy" decoding="async" alt="First page of the appeals court ruling, No. 25-1339: United States of America v. Matthew David Keirans, also known as William Donald Woods, also known as William D. Woods"></a><figcaption>Even the court file lists him under both names. US Court of Appeals for the Eighth Circuit, 23 April 2026, page 1. Captured by BeVerified, December 2026.</figcaption></figure>
+
 ## The documents were issued by real offices
 
 In June 2012 Keirans got a ticket in Wisconsin for driving without a licence. The next day Kentucky's vital statistics office issued a copy of William Donald Woods' birth certificate. Keirans had obtained it with family details he found on a genealogy site. On 16 July Wisconsin gave him a licence as William David Woods.
@@ -74,6 +76,8 @@ This is the weak side of a [database check](/glossary/database-verification/). I
 In August 2019 the real Woods, who was homeless at the time, went to a bank branch in Los Angeles. He had found accounts in his name and wanted to close them. He showed his Social Security card and a California ID.
 
 The number on his card matched the accounts, but the address on file was in Wisconsin. Then he could not answer the security questions: Keirans had opened the accounts, not he. The branch called the phone number on file. It was Keirans' number, and he answered the questions correctly, as the [appeals court's ruling](https://ecf.ca8.uscourts.gov/opndir/26/04/251339P.pdf) describes.
+
+<figure class="art-fig art-fig--img"><a href="/assets/img/guides/keirans/eighth-circuit-opinion-bank-visit.webp"><img src="/assets/img/guides/keirans/eighth-circuit-opinion-bank-visit.webp" width="1506" height="1006" loading="lazy" decoding="async" alt="Excerpt from the ruling: Woods entered a bank branch in August 2019 and his social security number matched the accounts, but the address was in Wisconsin and he could not answer the security questions. The manager called the number on the accounts and Keirans answered. After he answered the questions correctly, the manager called the police"></a><figcaption>The bank visit as the appeals court describes it, page 2. Select the image to enlarge it. Captured by BeVerified, December 2026.</figcaption></figure>
 
 The bank called the police. Keirans told them by phone that nobody in California had permission to use his accounts, then faxed copies of a Social Security card, a driver's licence and a birth certificate, all in the name William Woods. Police arrested the real one. He was charged under the name Matthew Keirans, and spent 428 days in jail and 147 days in a mental hospital. In March 2021 he pleaded no contest and was released, and the court ordered him to use only his "true name", Matthew Keirans.
 
