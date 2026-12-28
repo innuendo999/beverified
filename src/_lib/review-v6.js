@@ -75,7 +75,8 @@ export function keyFacts(p) {
   else out.push({ label: "Price", value: "Not published", sub: "quoted by sales" });
   const cov = p.coverage?.countries;
   const reg = f("Regions") || f("Coverage");
-  if (cov?.value) out.push({ label: "Coverage", value: `${cov.value}+ countries`, sub: "vendor-stated" });
+  // One country: "1+ countries" would mislead, so the record's own coverage fact is shown.
+  if (cov?.value && !(cov.value === 1 && reg)) out.push({ label: "Coverage", value: `${cov.value}+ countries`, sub: "vendor-stated" });
   else if (reg) out.push({ label: "Coverage", value: reg.value, sub: reg.evidence === "independent" ? "" : "vendor-stated" });
   const founded = f("Founded");
   const hq = f("HQ") || f("Headquarters");
