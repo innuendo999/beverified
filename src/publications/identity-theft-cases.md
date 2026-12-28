@@ -176,7 +176,7 @@ Matthew Keirans lived as William Woods, a former coworker from a hot dog cart in
 
 In 2019 the real Woods walked into a bank in Los Angeles with his own Social Security card and a genuine California ID, and asked to close accounts he had not opened. He could not answer the security questions. Keirans, reached by phone, faxed over false documents. Police arrested Woods. He spent 428 days in jail and 147 days in a mental hospital, and a court ordered him to use only the name Matthew Keirans.
 
-A detective settled it with a DNA test in 2023. Keirans was sentenced to 12 years in January 2025, and an appeals court [upheld the sentence](https://www.cbsnews.com/minnesota/news/matthew-keirans-coworker-identity-theft-sentence-william-woods-wisconsin/) in April 2026.
+A detective settled it with a DNA test in 2023. Keirans was sentenced to 12 years in January 2025, and an appeals court [upheld the sentence](https://www.cbsnews.com/minnesota/news/matthew-keirans-coworker-identity-theft-sentence-william-woods-wisconsin/) in April 2026. We went through the case [check by check](/publications/matthew-keirans-identity-theft/) in a separate article.
 
 ### North Korean laptop farms
 
