@@ -17,7 +17,7 @@ const articleUrls = ["guide", "news", "publications", "compare", "recap"].flatMa
   const d = path.join(root, "src", s);
   return fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith(".md")).map((f) => `/${s}/${f.replace(/\.md$/, "")}/`) : [];
 });
-const urls = new Set(["/", "/providers/", "/use-cases/", "/regions/", "/methodology/", "/about/", "/blog/", "/glossary/",
+const urls = new Set(["/", "/providers/", "/use-cases/", "/regions/", "/methodology/", "/about/", "/blog/", "/glossary/", "/kyc-certification-tracker/",
   ...Object.keys(providers).map((p) => `/providers/${p}/`), ...catUrls, ...articleUrls, ...all.map((s) => `/glossary/${s}/`)]);
 const names = Object.entries(providers).map(([slug, p]) => [slug, p.name]).filter(([, n]) => n && n.length > 3);
 const words = (s) => String(s || "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").split(/\s+/).filter(Boolean).length;
