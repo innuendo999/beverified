@@ -8,7 +8,7 @@ import { reviewSponsor, shortLabel } from "./_lib/placements.js";
 import { profileFor, heroFacts, networkRows, factRows, certRows, incidentRow, fitRows, questions, sourceGroups, reviewYear, pricingCalc, productJobs } from "./_lib/review-v4.js";
 import { fitCheckData, deployHero } from "./_lib/fit-check.js";
 import { isListed as inCertTracker } from "./_lib/cert-tracker.js";
-import { productGroups, keyFacts, bestEvidence, awardsFor, fitBlock, costAtVolume, sourceLinks } from "./_lib/review-v6.js";
+import { productGroups, keyFacts, bestEvidence, underNda, awardsFor, fitBlock, costAtVolume, sourceLinks } from "./_lib/review-v6.js";
 import { reviewHero } from "./_lib/review-hero.js";
 import { shownAwards } from "./_lib/awards.js";
 import { guilloche } from "./_lib/hero.js";
@@ -154,7 +154,8 @@ export default {
         // Travel Rule records describe the product as buyer jobs (product_jobs) or features; the identity capability groups do not fit
         groups: tr ? [] : productGroups(p),
         notDisclosed: tr ? [] : productGroups(p).flatMap((g) => g.unknown),
-        confirmed: (p.certifications || []).filter((c) => c.status === "confirmed"),
+        confirmed: (p.certifications || []).filter((c) => c.status === "confirmed" && !underNda(c)),
+        nda: (p.certifications || []).filter(underNda),
         claimed: (p.certifications || []).filter((c) => c.status === "vendor_stated"),
         incidents: (d.incidents?.items || []).filter((x) => x.slug === p.slug).sort((a, b) => b.date.localeCompare(a.date)),
         // Travel Rule keeps only company facts in the trust record; product facts already show in reach, pricing and jobs

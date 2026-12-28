@@ -85,9 +85,14 @@ export function keyFacts(p) {
   return out.slice(0, 4);
 }
 
+// A document the editor saw under NDA (certifications[].seen_under_nda) scores as confirmed, but it is not a public
+// issuer entry: it is never shown green or as "confirmed with the issuer" (docs/data-schema.md, owner 2026-12-07).
+export const underNda = (c) => c.status === "confirmed" && !!c.seen_under_nda;
+const publicProof = (c) => c.status === "confirmed" && !underNda(c);
+
 // The one piece of independent evidence the score card names: best confirmed certificate, else none.
 export function bestEvidence(p) {
-  const conf = (p.certifications || []).filter((c) => c.status === "confirmed");
+  const conf = (p.certifications || []).filter(publicProof);
   const pad = conf.filter((c) => /30107/.test(c.name))
     .map((c) => ({ c, lvl: +((c.name.match(/Level\s*(\d)/i) || [])[1] || 0) })).sort((a, b) => b.lvl - a.lvl)[0];
   if (pad) return `Liveness tested by iBeta, Level ${pad.lvl || "confirmed"}`.replace("by iBeta", /ibeta/i.test(pad.c.name) ? "by iBeta" : "in a lab");
@@ -145,7 +150,7 @@ export function costAtVolume(p) {
 export function sourceLinks(p) {
   const all = p.sources || [];
   const order = [
-    ...(p.certifications || []).filter((c) => c.status === "confirmed").map((c) => c.source),
+    ...(p.certifications || []).filter(publicProof).map((c) => c.source),
     ...(p.facts || []).filter((f) => f.evidence === "independent").map((f) => f.source),
     p.pricing?.model?.source || (p.pricing?.items || []).find((i) => i.source)?.source,
   ].filter((n) => Number.isInteger(n) && all[n - 1]?.url);

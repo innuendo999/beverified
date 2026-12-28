@@ -35,7 +35,7 @@ const NOTE_IF = { realtime_decisioning: (v) => /\d+\s*ms\b/.test(v.note || ""), 
 export const CAP_STATUS = {
   yes: ["full", "Yes"], add_on: ["half", "Add-on"], no: ["empty", "No"], not_disclosed: ["unknown", "Not disclosed"],
   partial: ["half", "Partial"], cloud: ["", "Cloud"], on_prem: ["", "On-premises"], cloud_and_on_prem: ["", "Cloud and on-premises"], private_cloud: ["", "Cloud or private cloud"],
-  confirmed: ["full", "Confirmed"], vendor_stated: ["half", "Vendor-stated"], in_progress: ["unknown", "In progress"],
+  confirmed: ["full", "Confirmed"], seen_under_nda: ["full", "Seen under NDA"], vendor_stated: ["half", "Vendor-stated"], in_progress: ["unknown", "In progress"],
   beta: ["half", "Beta"], planned: ["unknown", "Planned"],
 };
 const isKya = (k) => k.startsWith("kya_");
@@ -56,7 +56,7 @@ export const certCell = (key, certs = []) => {
   if (key === "soc2" || key === "iso_27001") {
     const c = best(ok.filter((x) => (key === "soc2" ? /SOC 2/i : /27001/).test(x.name)));
     if (!c) return { status: "not_disclosed" };
-    return { status: prog(c) ? "in_progress" : c.status, source: c.source };
+    return { status: prog(c) ? "in_progress" : c.status === "confirmed" && c.seen_under_nda ? "seen_under_nda" : c.status, source: c.source };
   }
   if (key === "liveness_pad") {
     const pads = ok.filter((x) => /30107/.test(x.name));
