@@ -7,6 +7,7 @@ import { guillocheLines } from "../_lib/aml-fines-page.js";
 export default {
   permalink: "/kyc-certification-tracker/",
   navCurrent: "certifications",
+  hideFinder: true, // the page has its own provider search; the floating widget covered the filters
   seoTitle: "KYC Certification Tracker: iBeta, UK DVS, FIDO and SOC 2 | BeVerified",
   seoDescription: "Which KYC and identity verification providers hold an iBeta liveness letter, UK DVS certification, FIDO IDV, ACCS, ISO/IEC 27001 or SOC 2, checked against the issuers' own registers.",
   eleventyComputed: {
@@ -21,12 +22,11 @@ export default {
       const ok = l.filter((r) => r.cells.some((c) => c.kind === "ok")).length;
       return {
         guilloche: guillocheLines(),
-        cols: COLUMNS.map((c) => ({ ...c, ok: l.filter((r) => r.cells.some((x) => x.key === c.key && x.kind === "ok")).length })),
+        cols: COLUMNS.map((c) => ({ ...c, ok: l.filter((r) => r.cells.some((x) => x.key === c.key && x.kind === "ok")).length,
+          nda: l.filter((r) => r.cells.some((x) => x.key === c.key && x.kind === "nda")).length })),
         okProviders: ok, noOk: l.length - ok,
         nConfirmed: all.filter((e) => e.status === "confirmed").length,
         nStated: all.filter((e) => e.status === "vendor_stated").length,
-        has: Object.fromEntries(l.map((r) => [r.slug, r.cells.filter((c) => c.kind !== "none").map((c) => c.key).join(" ")])),
-        okAny: Object.fromEntries(l.map((r) => [r.slug, r.cells.filter((c) => c.kind === "ok").map((c) => c.key).join(" ")])),
       };
     },
     sourcesMain: (d) => (d.certTracker?.sources || []).filter((s) => !s.checked),
