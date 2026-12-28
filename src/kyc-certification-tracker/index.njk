@@ -44,7 +44,7 @@ layout: v3.njk
     <label class="ct-must">Must hold
       <select data-ct-must>
         <option value="any">Any or none</option>
-        {%- for f in filters %}<option value="{{ f.key }}"{% if f.nda %} data-nda{% endif %}>{{ f.label }} ({{ f.count }})</option>{% endfor %}
+        {%- for f in filters %}<option value="{{ f.key }}"{% if f.nda %} data-ct-nda{% endif %}>{{ f.label }} ({{ f.count }})</option>{% endfor %}
       </select>
     </label>
     <label class="ct-claims" data-ct-claims-label hidden><input type="checkbox" data-ct-claims> Include unconfirmed claims</label>
@@ -180,7 +180,7 @@ layout: v3.njk
     const n = on.length;
     status.hidden = !(q || cert);
     let t = `${n} of ${rows.length} providers`;
-    if (cert) t += `: ${cert}, confirmed${"nda" in must.selectedOptions[0].dataset ? " or seen under NDA" : ""}${claims.checked ? " or claimed" : ""}`;
+    if (cert) t += `: ${cert}, confirmed${"ctNda" in must.selectedOptions[0].dataset ? " or seen under NDA" : ""}${claims.checked ? " or claimed" : ""}`;
     if (n === 1 && on[0].alias) t += `. ${on[0].r.label} is also known or listed as ${on[0].alias}`;
     shown.textContent = t;
     empty.hidden = n > 0;

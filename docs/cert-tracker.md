@@ -71,7 +71,7 @@ For the Liveness methodology (`docs/scoring-liveness.md`) the watcher also:
 
 - One filter, "Must hold": counts and rows are evidence we saw (confirmed, or read under NDA); "Include unconfirmed claims" adds vendor-stated rows. iBeta Level 2 or higher and Level 3 are filters of their own (`filterKeys()`, `filters()` in `cert-tracker.js`).
 - Search also finds other names: `alternate_names`, register names from `certWatch.yml`, and `also_search` in `certTracker.yml`.
-- From 1100 px the column header sticks under the site header. Below 1100 px rows are a list (name, confirmed results, number of vendor claims) with no sideways scrolling.
+- From 1120 px the column header sticks under the site header. Below 1120 px rows are a list (name, confirmed results, number of vendor claims) with no sideways scrolling.
 - A higher level confirmed at another lab is shown with the lab's name next to the iBeta level. The floating finder is off on this page (`hideFinder`).
 - `#check-a-letter` = "How to check an iBeta letter".
 

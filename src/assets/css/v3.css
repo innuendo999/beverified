@@ -2572,21 +2572,21 @@ td > .cg-v:first-child { margin-left: 0; }
 .ct-st--confirmed { color: var(--ok); }
 .ct-notes, .ct-bottom { margin-top: 56px; }
 .ct-claims { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: var(--body); cursor: pointer; }
-.ct-claims[hidden], .ct-status[hidden] { display: none; }
+.ct .ct-tools[hidden], .ct-claims[hidden], .ct-status[hidden] { display: none; }
 .ct-claims input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
 .ct-status { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 10px; font-size: 15px; font-weight: 600; color: var(--ink); }
 .ct-status p { margin: 0; }
 .ct-clear { min-height: 44px; padding: 0 4px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .ct-legend__how { margin-left: auto; color: var(--accent); font-weight: 500; }
 .ct-short, .ct-sum { display: none; }
-@media (min-width: 1100px) {
+@media (min-width: 1120px) {
   .ct .ct-scroll { overflow: visible; }
   .ct .ct-cols { position: sticky; top: var(--header-h); z-index: 5; }
   .ct .ct-row { scroll-margin-top: calc(var(--header-h) + 104px); }
   .ct .ct-row:last-of-type details[open] .ct-entry { border-radius: 0 0 13px 13px; }
 }
 /* Below the full table width every row is a list item: name, then the confirmed results. No sideways scrolling. */
-@media (max-width: 1099px) {
+@media (max-width: 1119px) {
   .ct .ct-table { min-width: 0; }
   .ct .ct-cols, .ct .ct-cell--none, .ct .ct-cell--stated, .ct .ct-cell--progress, .ct-legend > .ct-legend__wide { display: none; }
   .ct .ct-row summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 10px 16px 12px; }
