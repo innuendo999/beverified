@@ -132,7 +132,7 @@ How common are these controls among the providers we review? Of the {{ pad.total
 
 ## Why synthetic identity fraud is hard to detect
 
-The Fed's 2019 paper [Synthetic Identity Fraud in the U.S. Payment System](https://fedpaymentsimprovement.org/wp-content/uploads/frs-synthetic-identity-payments-fraud-white-paper-july-2019.pdf) gives the main reasons. With ordinary identity theft, the real person usually notices and complains. A synthetic identity has no such person, and some lenders book the eventual loss as a credit loss rather than fraud. The paper also notes that the Social Security Administration began assigning numbers at random on 25 June 2011, so checks based on where a number was issued no longer work for newer numbers.
+The Fed's 2019 paper [Synthetic Identity Fraud in the U.S. Payment System](https://fedpaymentsimprovement.org/wp-content/uploads/frs-synthetic-identity-payments-fraud-white-paper-july-2019.pdf) gives the main reasons. With ordinary identity theft, the real person usually notices and complains, even if [nobody believes him at first](/publications/matthew-keirans-identity-theft/). A synthetic identity has no such person, and some lenders book the eventual loss as a credit loss rather than fraud. The paper also notes that the Social Security Administration began assigning numbers at random on 25 June 2011, so checks based on where a number was issued no longer work for newer numbers.
 
 {% include "figures/sdf-lifecycle.njk" %}
 
