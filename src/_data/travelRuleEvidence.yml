@@ -31,7 +31,7 @@ _lists:   # public lists of participants by name, counted for option B (reachabl
   shw_detection: {value: no, note: 're-check 2026-12-07: no wallet-type field on a transaction in the GraphQL schema (TravelTxType SENT, RECEIVED); the docs leave the step to the integrator', url: 'https://docs.21analytics.ch/8.4.0/api/schema.graphql', checked: '2026-12-07'}
   shw_proof_stored: {value: no, note: 'proofs are kept and exported in a Proofs Overview by customer, not stored with the transfer record (docs and sandbox, 2026-12-01)', url: 'https://docs.21analytics.ch/8.4.0/gui/self-hosted_wallets/index.html'}
   country_rules: {value: no, url: 'https://www.21analytics.co/products-overview/'}
-  missing_data_detect: {value: no, url: 'https://docs.21analytics.ch/8.4.0/gui/transactions/index.html'}
+  missing_data_detect: {value: stated, pts: 1, note: 'owner decision 2026-12-28: a vendor page naming the product says it has controls to identify transfers with incomplete, unavailable or unreliable data before they proceed (blog, 28 Sep 2026); same reading as CODE. The 8.4.0 docs and the public rules engine example describe no such check', url: 'https://www.21analytics.co/blog/pakistan-travel-rule-what-vasps-need-to-know/', checked: '2026-12-28'}
   missing_data_actions: {value: no, note: 'approve, decline, cancel by hand; no rule for missing data stated', url: 'https://docs.21analytics.ch/8.4.0/gui/transactions/index.html'}
   audit_export: {value: yes, pts: 1, note: 'Export Transactions plus event history per transaction', url: 'https://docs.21analytics.ch/8.4.0/gui/transactions/export_transactions.html'}
   e2e_or_no_transit: {value: yes, pts: 1.5, note: 'self-hosted; "cannot access PII data, logging data or configuration data"', url: 'https://docs.21analytics.ch/8.4.0/security.html'}
@@ -58,7 +58,7 @@ notabene:
   shw_detection: {value: yes, pts: 0.5, note: 're-check 2026-12-07: per-transfer "Non-custodial beneficiary wallet" checkbox', url: 'https://intercom.help/helpnotabene/en/articles/7956372-sending-to-self-hosted-wallets', checked: '2026-12-07'}
   shw_proof_stored: {value: yes, pts: 0.5, note: 'proof sent in the transfer (beneficiaryProof) and reviewed in the dashboard', url: 'https://devx.notabene.id/v2.0/docs/self-hosted-wallet-verification-1'}
   country_rules: {value: yes, pts: 1, note: '"automate compliance thresholds per jurisdiction"', url: 'https://notabene.id/travel-rule-compliance'}
-  missing_data_detect: {value: no}
+  missing_data_detect: {value: stated, pts: 1, note: 'owner decision 2026-12-28: a vendor post of 11 Oct 2024 says the platform helps businesses automatically detect missing or incomplete data and requests clarification; same reading as CODE and 21 Analytics', url: 'https://notabene.id/post/why-its-so-critical-to-respond-to-travel-rule-messages', checked: '2026-12-28'}
   missing_data_actions: {value: no, note: 'approve or decline, configurable risk rules; not tied to missing data'}
   audit_export: {value: yes, pts: 1, note: '"Every action is logged and exportable"', url: 'https://notabene.id/security'}
   e2e_or_no_transit: {value: unclear, note: 're-check 2026-12-01: "encrypted end to end, at rest and in transit", but PII is held in escrow by Notabene''s managed PII service unless the customer encrypts it with its own keys; not stated that Notabene cannot read it. Owner to confirm 0', url: 'https://notabene.id/security'}
@@ -176,6 +176,7 @@ ospree:
   shw_methods: {value: [signed message (wallet-control challenge)], pts: 1, url: 'https://www.ospree.io/docs/learn/self-hosted-wallet'}
   shw_detection: {value: declared, pts: 0.5, note: 'Ospree records self-hosting as the customer''s declaration about the wallet', url: 'https://www.ospree.io/docs/learn/self-hosted-wallet', checked: '2026-12-07'}
   country_rules: {value: yes, pts: 1, note: 're-check 2026-12-01: rule TransferThresholdByCountry with a default threshold per country and dashboard overrides', url: 'https://www.ospree.io/docs/developers/rule-engine'}
+  missing_data_detect: {value: stated, pts: 1, note: 'owner decision 2026-12-28: docs say data pre-validation APIs identify missing or invalid information before submission; same reading as CODE, 21 Analytics and Notabene', url: 'https://www.ospree.io/docs/developers/travel-rule/interoperability/ospree', checked: '2026-12-28'}
   missing_data_actions: {value: no, note: 're-check 2026-12-01: the rule engine documents only the country threshold rule (breach and a webhook); accept or reject is manual; no rule for missing data', url: 'https://www.ospree.io/docs/developers/rule-engine'}
   audit_export: {value: yes, pts: 1, note: 'plans page lists compliance activity reports and CSV and JSON export on every tier', url: 'https://www.ospree.io/plans', checked: '2026-12-16'}
   e2e_or_no_transit: {value: no, url: 'https://www.ospree.io/blog/ospree-security-features'}
