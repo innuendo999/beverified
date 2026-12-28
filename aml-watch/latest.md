@@ -1,6 +1,6 @@
-# AML watch 2026-12-27
+# AML watch 2026-12-28
 
-153 of 170 pages read for 18 providers in the AML ranking.
+155 of 172 pages read for 18 providers in the AML ranking.
 
 ## Record claims the cited page no longer supports
 
@@ -45,9 +45,8 @@ The record cites this page for the field, but the list or term is no longer on i
 - **Napier** (napier) `capabilities.model_validation`: term for model_validation not found. https://www.napier.ai/client-screening
 - **Strise** (strise) `capabilities.secondary_identifiers`: term for secondary_identifiers not found. https://strise.ai/product/screening-and-alert-triage
 - **SmartSearch** (smartsearch) `capabilities.case_management.four_eyes`: term for four_eyes not found. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
-- **SmartSearch** (smartsearch) `capabilities.list_updates`: no stated update time found on the page. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
-- **SmartSearch** (smartsearch) `capabilities.transliteration`: term for transliteration not found. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
 - **SmartSearch** (smartsearch) `capabilities.transfer_screening`: term for transfer_screening not found. https://www.smartsearch.com/solutions/sanctions-and-pep-sip-rca-screening
+- **SmartSearch** (smartsearch) `capabilities.list_updates`: no stated update time found on the page. https://www.smartsearch.com/solutions/ongoing-monitoring
 - **SmartSearch** (smartsearch) `capabilities.alert_reporting`: term for alert_reporting not found. https://www.smartsearch.com/solutions/configurability-and-automation
 
 ## Candidates: terms found where the record says not disclosed
@@ -63,7 +62,6 @@ A term is not a point. Read the passage on the page; change the record only if i
 - **KYCAID** (kycaid) `capabilities.model_validation`: "teps. The system is specifically trained to recognise these test files. Environments Test When you upload a test document using a"
 - **KYC360** (kyc360) `capabilities.transliteration`: "uage name matching Yes Select name aliases held in multiple scripts (for example Cyrillic and Japanese) from flagged Dow Jones"
 - **Napier** (napier) `capabilities.calibration_docs`: "e layers. Multi-configuration screening lets your team tune thresholds and rules per customer risk profile first, cutting out the"
-- **SmartSearch** (smartsearch) `capabilities.list_coverage`: lists named on a watched page but not in the record: ofac
 - **SmartSearch** (smartsearch) `capabilities.calibration_docs`: "ge. Names, aliases, and supporting identifying information. Fuzzy matching to identify potential name variations. Review pote"
 - **Sardine** (sardine) `capabilities.whitelisting`: "cument Verification","pages":[]},{"group":"Blocklist \u0026 Allowlist","pages":[]},{"group":"Custom List","pages":[]},{"group":"F"
 - **Sardine** (sardine) `capabilities.calibration_docs`: "ions risk faster with real-time AI screening & configurable thresholds --- **Quick links:** [Human page](https://www.sardine.ai/s"
@@ -72,8 +70,9 @@ A term is not a point. Read the passage on the page; change the record only if i
 
 ## Changes since the last run
 
-None (or first run).
+Lists, terms or stated update times added (+) or removed (-) on a page since the previous read.
 
+- KYCAID (kycaid-6c8a5a): lists -ofac -uk -un; terms -fuzzy_matching. https://kycaid.com/blog/cdd-sdd-edd-differences-requirements-and-review-frequency
 
 ## Pages we could not read
 
