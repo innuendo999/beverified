@@ -123,3 +123,4 @@ Trigger: emails from Anjal Parikh (AiPrise) of 23 Nov and 15 Dec 2026. Every pag
 - The vendor sent its SOC 2 Type II report by email on 16 Dec 2026. The editor opened it on 28 Dec 2026: it names AiPrise, the standard, the issuing auditor and a valid period. Status `vendor_stated` to `confirmed` with `seen_under_nda: 2026-12-28`. Nothing else from the document is stored.
 - Scores: v3.1 2.8 to 2.9; KYB 4.050 to 4.125 (#3 to #2, Sumsub 4.063); KYC 3.525 to 3.575 (#10 to #8, tied with Persona, name order); IDV 2.7 to 2.8; liveness 1.8 to 1.9.
 - Only AiPrise was rescored. Other facts were not re-read, so `last_verified` stays 16 Dec 2026.
+- Main category changed from identity verification to KYB (owner): aiprise.com puts KYB first in its headline and product menu, read 28 Dec 2026. Overall v3.1 score on the KYB guide: 3.5. Category scores and places unchanged.
