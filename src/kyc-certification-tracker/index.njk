@@ -13,7 +13,7 @@ layout: v3.njk
       <header class="af-hero">
         <div class="af-hero__text">
           <h1 class="af-hero__title">KYC Certification Tracker</h1>
-          <p class="af-hero__sub">Independent test results and certifications for {{ list.length }} KYC and identity verification providers we review. A green check means we found the provider on the issuer’s register or letter. Everything else is the vendor’s own claim.</p>
+          <p class="af-hero__sub">Independent test results and certifications for {{ list.length }} KYC and identity verification providers we review. A green check means we found the provider on the issuer’s register or letter. Claims we could not confirm are marked as the vendor’s own.</p>
           <p class="af-hero__cta"><a class="btn btn--primary" href="#matrix">Compare the {{ list.length }} providers</a><a class="btn btn--secondary" href="#reuse">Download the data</a></p>
           <p class="af-hero__meta num">Checked <time datetime="{{ certTracker.checked | iso }}">{{ certTracker.checked | displayDate }}</time> against
             {%- for s in sourcesMain %}{% if not loop.first %}{% if loop.last %} and{% else %},{% endif %}{% endif %} <a href="{{ s.url }}" rel="noopener">{{ s.name }}</a>{% if loop.last %}.{% endif %}{% endfor %}
@@ -43,35 +43,38 @@ layout: v3.njk
     <input id="ct-q" class="af-search ct-q" type="search" autocomplete="off" spellcheck="false" placeholder="Find a provider">
     <label class="ct-must">Must hold
       <select data-ct-must>
-        <option value="any">Any certification</option>
-        {%- for c in columns %}<option value="{{ c.key }}">{{ c.label }}</option>{% endfor %}
+        <option value="any">Any or none</option>
+        {%- for f in filters %}<option value="{{ f.key }}"{% if f.nda %} data-ct-nda{% endif %}>{{ f.label }} ({{ f.count }})</option>{% endfor %}
       </select>
     </label>
-    <div class="af-seg" role="group" aria-label="Show">
-      <button type="button" aria-pressed="true" data-ct-seg="all">All providers</button><button type="button" aria-pressed="false" data-ct-seg="ok">With a confirmed result</button>
-    </div>
+    <label class="ct-claims" data-ct-claims-label hidden><input type="checkbox" data-ct-claims> Include unconfirmed claims</label>
   </div>
+  <div class="ct-status" data-ct-status hidden><p class="num" aria-live="polite" data-ct-shown></p><button type="button" class="ct-clear" data-ct-clear>Clear</button></div>
   <div class="ct-legend">
     <span class="ct-cell--ok">{% icon "check", "", 16 %}Confirmed on the issuer’s register or letter</span>
-    <span><span class="ct-chip">Vendor says</span>stated by the vendor only</span>
-    <span><span class="ct-dot" aria-hidden="true">·</span>none found</span>
-    <span class="ct-shown num" aria-live="polite" data-ct-shown>All {{ list.length }} providers</span>
+    <span class="ct-legend__wide"><span class="ct-chip">Vendor says</span>stated by the vendor only</span>
+    <span><span class="ct-chip">Seen under NDA</span>report not public</span>
+    <span class="ct-legend__wide"><span class="ct-dot" aria-hidden="true">·</span>none found</span>
+    <a class="ct-legend__how" href="#check-a-letter">How to check an iBeta letter</a>
   </div>
 
   <section id="matrix" aria-labelledby="ct-h">
     <h2 id="ct-h" class="visually-hidden">Providers and their checks</h2>
     <div class="ct-scroll">
       <div class="ct-table">
-        <div class="ct-cols" aria-hidden="true"><span>Provider</span>{% for c in ct.cols %}<span>{{ c.label }}<em class="num">{{ c.ok }} confirmed</em></span>{% endfor %}</div>
+        <div class="ct-cols" aria-hidden="true"><span>Provider</span>{% for c in ct.cols %}<span>{{ c.label }}<em class="num">{% if not c.ok and c.nda %}{{ c.nda }} under NDA{% else %}{{ c.ok }} confirmed{% endif %}</em></span>{% endfor %}</div>
         <ol class="ct-list">
           {%- for r in list %}
-          <li id="{{ r.slug }}" class="ct-row" data-ct-name="{{ r.name | lower }}" data-ct-ok="{{ ct.okAny[r.slug] }}" data-ct-has="{{ ct.has[r.slug] }}">
+          <li id="{{ r.slug }}" class="ct-row" data-ct-name="{{ r.name | lower }}" data-ct-label="{{ r.name }}" data-ct-alias="{{ r.aliases | join("|") }}" data-ct-ok="{{ r.keys.ok | join(" ") }}" data-ct-has="{{ r.keys.has | join(" ") }}">
             <details>
               <summary>
                 <span class="ct-name">{% icon "chevron-down", "", 16 %}<b>{{ r.name }}</b></span>
                 {%- for c in r.cells %}
-                <span class="ct-cell ct-cell--{{ c.kind }}"><span class="visually-hidden">{{ columns[loop.index0].label }}: </span>{% if c.kind == 'ok' %}{% icon "check", "", 16 %}{{ c.text }}{% elif c.kind == 'stated' %}<span class="ct-chip">Vendor says</span>{% elif c.kind == 'nda' %}<span class="ct-chip">Seen under NDA</span>{% elif c.kind == 'progress' %}<span class="ct-chip">In progress</span>{% else %}<span class="ct-dot" aria-hidden="true">·</span><span class="visually-hidden">{{ c.text }}</span>{% endif %}</span>
+                <span class="ct-cell ct-cell--{{ c.kind }}"><span class="visually-hidden">{{ columns[loop.index0].label }}: </span>{% if c.kind == 'ok' %}{% icon "check", "", 16 %}{% if c.key != "ibeta" or c.text == "Confirmed" %}<span class="ct-short" aria-hidden="true">{{ c.short }}</span>{% endif %}<span{% if c.text == "Confirmed" %} class="ct-word"{% endif %}>{{ c.text }}</span>{% elif c.kind == 'stated' %}<span class="ct-chip">Vendor says</span>{% elif c.kind == 'nda' %}<span class="ct-short" aria-hidden="true">{{ c.short }}</span><span class="ct-chip">Seen under NDA</span>{% elif c.kind == 'progress' %}<span class="ct-chip">In progress</span>{% else %}<span class="ct-dot" aria-hidden="true">·</span><span class="visually-hidden">{{ c.text }}</span>{% endif %}</span>
                 {%- endfor %}
+                {%- if r.claims %}
+                <span class="ct-sum" aria-hidden="true">{{ r.claims }} vendor claim{{ "s" if r.claims != 1 }}</span>
+                {%- endif %}
               </summary>
               <div class="ct-entry">
                 <ul class="ct-cards">
@@ -85,7 +88,7 @@ layout: v3.njk
           </li>
           {%- endfor %}
         </ol>
-        <p class="ct-empty" data-ct-empty hidden><span data-ct-empty-text></span> Clear the search or pick another certification. The tracker lists only providers we review. <a href="/providers/">See all reviews</a></p>
+        <p class="ct-empty" data-ct-empty hidden><span data-ct-empty-text></span> <button type="button" class="ct-clear" data-ct-show-claims hidden>Show unconfirmed claims</button></p>
       </div>
     </div>
     <p class="ct-note">Sorted A to Z. The tracker does not rank providers and has no effect on their scores. A dot means we found no public claim.</p>
@@ -151,44 +154,57 @@ layout: v3.njk
 <script>
 (() => {
   const root = document.querySelector("[data-ct]");
+  const $ = (k) => root.querySelector(`[data-ct-${k}]`);
   const rows = [...root.querySelectorAll(".ct-row")];
-  const segs = [...root.querySelectorAll("[data-ct-seg]")];
-  const must = root.querySelector("[data-ct-must]");
   const input = document.getElementById("ct-q");
-  const shown = root.querySelector("[data-ct-shown]");
-  const empty = root.querySelector("[data-ct-empty]");
-  const emptyText = root.querySelector("[data-ct-empty-text]");
+  const must = $("must"), claims = $("claims"), claimsLabel = $("claims-label"), shown = $("shown"), status = $("status"), empty = $("empty"), emptyText = $("empty-text"), showClaims = $("show-claims");
   const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-  let seg = "all";
+  const list = rows.map((el) => ({ el, name: norm(el.dataset.ctName), label: el.dataset.ctLabel,
+    aliases: el.dataset.ctAlias ? el.dataset.ctAlias.split("|") : [], ok: el.dataset.ctOk.split(" "), has: el.dataset.ctHas.split(" ") }));
   const apply = () => {
-    const nq = norm(input.value.trim());
-    const m = must.value;
-    let n = 0;
-    rows.forEach((r) => {
-      const ok = r.dataset.ctOk ? r.dataset.ctOk.split(" ") : [];
-      const has = r.dataset.ctHas ? r.dataset.ctHas.split(" ") : [];
-      const byF = seg === "ok" ? (m === "any" ? ok.length > 0 : ok.includes(m)) : (m === "any" || has.includes(m));
-      const byQ = !nq || norm(r.dataset.ctName).includes(nq);
-      r.hidden = !(byF && byQ);
-      if (!r.hidden) n++;
+    const q = input.value.trim(), nq = norm(q), m = must.value;
+    const cert = m === "any" ? "" : must.selectedOptions[0].textContent.replace(/ \(\d+\)$/, "");
+    claimsLabel.hidden = !cert;
+    const on = [];
+    let stated = 0;
+    list.forEach((r) => {
+      const byName = !nq || r.name.includes(nq);
+      const alias = byName ? "" : r.aliases.find((a) => norm(a).includes(nq)) || "";
+      const byQ = byName || !!alias;
+      const ok = !cert || r.ok.includes(m);
+      if (byQ && !ok && r.has.includes(m)) stated++;
+      const vis = byQ && (ok || (claims.checked && r.has.includes(m)));
+      r.el.hidden = !vis;
+      if (vis) on.push({ r, alias });
     });
-    segs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ctSeg === seg)));
-    shown.textContent = n === rows.length ? `All ${rows.length} providers` : `${n} of ${rows.length} providers shown`;
+    const n = on.length;
+    status.hidden = !(q || cert);
+    let t = `${n} of ${rows.length} providers`;
+    if (cert) t += `: ${cert}, confirmed${"ctNda" in must.selectedOptions[0].dataset ? " or seen under NDA" : ""}${claims.checked ? " or claimed" : ""}`;
+    if (n === 1 && on[0].alias) t += `. ${on[0].r.label} is also known or listed as ${on[0].alias}`;
+    shown.textContent = t;
     empty.hidden = n > 0;
-    if (!n) emptyText.textContent = "No provider matches.";
+    showClaims.hidden = n > 0 || !stated;
+    if (!n) emptyText.textContent = stated ? `No confirmed result here. ${stated} ${stated === 1 ? "provider makes" : "providers make"} the claim without one.`
+      : cert ? "No provider matches. Try another certification or clear the search."
+      : "No provider by that name among those we review. To see who holds a certificate, use “Must hold”.";
   };
-  segs.forEach((b) => b.addEventListener("click", () => { seg = b.dataset.ctSeg; apply(); }));
+  const clear = () => { input.value = ""; must.value = "any"; claims.checked = false; apply(); };
   must.addEventListener("change", apply);
+  claims.addEventListener("change", apply);
   input.addEventListener("input", apply);
+  $("clear").addEventListener("click", () => { clear(); input.focus(); });
+  showClaims.addEventListener("click", () => { claims.checked = true; apply(); claims.focus(); });
   const open = (id) => {
     const li = document.getElementById(id);
     if (!li || !li.classList.contains("ct-row")) return;
-    if (li.hidden) { seg = "all"; must.value = "any"; input.value = ""; apply(); }
+    if (li.hidden) clear();
     li.querySelector("details").open = true;
     li.scrollIntoView({ block: "start" });
   };
   if (location.hash) open(location.hash.slice(1));
   window.addEventListener("hashchange", () => open(location.hash.slice(1)));
-  root.querySelector("[data-ct-tools]").hidden = false;
+  $("tools").hidden = false;
+  apply(); // the browser may restore the search box and the filter on Back
 })();
 </script>

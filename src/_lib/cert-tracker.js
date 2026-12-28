@@ -7,12 +7,12 @@ const ID_PROGRAMS = ["ibeta_pad", "uk_dvs", "fido_face", "fido_docauth", "rivr",
 
 // Table columns, in the order of the approved design. `programs` = certifications[].program values.
 export const COLUMNS = [
-  { key: "ibeta", label: "Liveness (ISO/IEC 30107-3)", filter: "iBeta letter", programs: ["ibeta_pad", "pad_other"] },
-  { key: "dvs", label: "UK DVS register", filter: "UK DVS register", programs: ["uk_dvs"] },
-  { key: "fido", label: "FIDO IDV", filter: "FIDO IDV", programs: ["fido_face", "fido_docauth"] },
-  { key: "rivr", label: "DHS RIVR", filter: "DHS RIVR", programs: ["rivr"] },
+  { key: "ibeta", label: "Liveness (ISO/IEC 30107-3)", short: "Liveness", filter: "iBeta letter", programs: ["ibeta_pad", "pad_other"] },
+  { key: "dvs", label: "UK DVS register", short: "UK DVS", filter: "UK DVS register", programs: ["uk_dvs"] },
+  { key: "fido", label: "FIDO IDV", short: "FIDO", filter: "FIDO IDV", programs: ["fido_face", "fido_docauth"] },
+  { key: "rivr", label: "DHS RIVR", short: "RIVR", filter: "DHS RIVR", programs: ["rivr"] },
   { key: "accs", label: "ACCS", filter: "ACCS", programs: ["accs"] },
-  { key: "iso", label: "ISO/IEC 27001", filter: "ISO/IEC 27001", programs: ["iso27001"] },
+  { key: "iso", label: "ISO/IEC 27001", short: "ISO 27001", filter: "ISO/IEC 27001", programs: ["iso27001"] },
   { key: "soc2", label: "SOC 2", filter: null, programs: ["soc2"] },
 ];
 
@@ -48,7 +48,12 @@ const cell = (col, list) => {
     if (col.key === "ibeta") {
       const ib = conf.filter((e) => e.program === "ibeta_pad");
       // iBeta letters show their level; another lab's confirmed PAD result (IDnow, LSTI) shows as confirmed only.
-      return ib.length ? { kind: "ok", text: `iBeta L${Math.max(...ib.map((e) => maxLevel(e.level)))}`, ibeta: true } : { kind: "ok", text: "Confirmed" };
+      if (!ib.length) return { kind: "ok", text: "Confirmed" };
+      const top = Math.max(...ib.map((e) => maxLevel(e.level)));
+      // A higher level confirmed at another lab is shown next to the iBeta level (FaceTec, HyperVerge: BixeLab). Labs' scales differ, so the lab is named.
+      const other = conf.filter((e) => e.program === "pad_other" && maxLevel(e.level) > top && /\(([^)]+)\)$/.test(e.name))
+        .map((e) => `${e.name.match(/\(([^)]+)\)$/)[1]} L${maxLevel(e.level)}`);
+      return { kind: "ok", text: [`iBeta L${top}`, ...other].join(", "), ibeta: true };
     }
     if (col.key === "fido") {
       const face = conf.find((e) => e.program === "fido_face"), doc = conf.find((e) => e.program === "fido_docauth");
@@ -69,15 +74,34 @@ export const isListed = (p) =>
   (p.certifications || []).some((c) => ID_PROGRAMS.includes(c.program) && c.status === "confirmed" && !inProgress(c)) ||
   (p.independent_tests?.rivr || []).length > 0;
 
+// Filter keys of one row: column keys, plus ibeta-2 / ibeta-3 for "that iBeta level or higher".
+// `ok` = we saw the evidence (confirmed, or read under NDA); `has` = also stated by the vendor only.
+const filterKeys = (cells, list) => {
+  const levels = (ok) => {
+    const l = Math.max(0, ...list.filter((e) => e.program === "ibeta_pad" && (ok ? e.status === "confirmed" : ["confirmed", "vendor_stated"].includes(e.status))).map((e) => maxLevel(e.level)));
+    return [2, 3].filter((n) => l >= n).map((n) => `ibeta-${n}`);
+  };
+  return {
+    ok: [...cells.filter((c) => c.kind === "ok" || c.kind === "nda").map((c) => c.key), ...levels(true)],
+    has: [...cells.filter((c) => ["ok", "nda", "stated"].includes(c.kind)).map((c) => c.key), ...levels(false)],
+  };
+};
+
+// Other names the search box finds: the record's alternate names, names on the registers (certWatch.yml) and certTracker.yml `also_search`.
+const aliases = (d, p) => [...new Set([
+  ...(p.alternate_names || []), ...Object.values(d.certWatch?.names?.[p.slug] || {}).flat(), ...(d.certTracker?.also_search?.[p.slug] || []),
+])].filter((n) => n && n !== p.name);
+
 export const rows = (d) =>
   Object.values(d.allProviders || {})
     .filter((p) => p.status === "published" && isListed(p))
     .map((p) => {
       const list = entries(p);
       if (!list.length) return null;
-      const cells = COLUMNS.map((col) => ({ key: col.key, ...cell(col, list) }));
+      const cells = COLUMNS.map((col) => ({ key: col.key, short: col.short || col.label, ...cell(col, list) }));
       return {
-        slug: p.slug, name: p.name, cells,
+        slug: p.slug, name: p.name, cells, keys: filterKeys(cells, list), aliases: aliases(d, p),
+        claims: cells.filter((c) => c.kind === "stated").length,
         // The "iBeta letter" filter needs an iBeta letter, not any confirmed PAD result.
         okKeys: cells.filter((c) => c.kind === "ok" && (c.key !== "ibeta" || c.ibeta)).map((c) => c.key).join(" "),
         entries: [...list]
@@ -88,10 +112,13 @@ export const rows = (d) =>
     .filter(Boolean)
     .sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
 
-export const filters = (list) => [
-  { key: "all", label: "All providers", count: list.length },
-  ...COLUMNS.filter((c) => c.filter).map((c) => ({ key: c.key, label: c.filter, count: list.filter((r) => r.okKeys.split(" ").includes(c.key)).length })),
-];
+// Options of the "Must hold" filter, counts = confirmed or read under NDA.
+export const filters = (list) => {
+  const n = (k) => list.filter((r) => r.keys.ok.includes(k)).length;
+  const col = (c) => ({ key: c.key, label: c.key === "ibeta" ? "Liveness, any lab" : c.label, count: n(c.key), nda: list.some((r) => r.cells.some((x) => x.key === c.key && x.kind === "nda")) });
+  const [live, ...rest] = COLUMNS;
+  return [col(live), { key: "ibeta-2", label: "iBeta Level 2 or higher", count: n("ibeta-2") }, { key: "ibeta-3", label: "iBeta Level 3", count: n("ibeta-3") }, ...rest.map(col)];
+};
 
 // Flat export: one line per entry, with the source. Same data as the page.
 export const exportRows = (list) =>
