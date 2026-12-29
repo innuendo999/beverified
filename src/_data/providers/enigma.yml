@@ -20,8 +20,8 @@ categories:
 link:
   url: https://www.enigma.com
   type: none
-last_verified: '2026-12-16'
-updated: '2026-12-16'   # last content edit; last_verified = last fact re-check
+last_verified: '2026-12-29'
+updated: '2026-12-29'   # last content edit; last_verified = last fact re-check
 verdict: "Enigma is a KYB API for teams onboarding US small businesses, checking about 103 million legal entities across all 52 US jurisdictions. It costs $1.50 or $2.50 per match, with no charge when nothing matches. KYB covers the US only, so plan on another vendor for other countries."
 what_is:
 - Enigma Technologies is a New York data company founded in 2011 by Hicham Oudghiri and Marc DaCosta. It started out publishing public government data and now sells data on the identity and financial health of US small and medium businesses. It raised a $95 million round in September 2018 led by NEA, with BB&T, Capital One Growth Ventures, MetLife and Third Point among the new investors. Its products cover KYB (Identify and Verify), sanctions and PEP screening for customers and transactions, enrichment and card revenue data for underwriting and sales, and a government records archive.
@@ -29,6 +29,7 @@ what_is:
 features:
 - KYB Identify confirms a business is real and operating; KYB Verify adds the full Secretary of State record and registration status.
 - Business registration data across 52 US jurisdictions (50 states, DC and Puerto Rico), 103M legal entities, per Enigma.
+- Officers, directors and registered agents named on state registrations, and a person check that compares an applicant with them.
 - Optional TIN/EIN and SSN verification, plus watchlist screening against OFAC, UN, World Bank and PEP lists.
 - Transaction screening for wires, ACH, Zelle and similar payments.
 - Card revenue, operating status, location and firmographic data for underwriting and sales targeting.
@@ -146,7 +147,7 @@ integration:
     note: no mobile SDK found
   sandbox:
     status: 'partial'
-    note: No separate sandbox; a non-billable API key returns mock TIN results. API access needs Pro ($20 a month) or higher
+    note: No separate KYB sandbox; a non-billable API key returns mock TIN results. The separate screening service has a sandbox for testing rules (screening page). API access needs Pro ($20 a month) or higher
     source: 38
   no_code:
     status: partial
@@ -213,7 +214,7 @@ pros:
 - Modern access options, including a GraphQL API, Console, MCP server and partner platforms such as Alloy
 cons:
 - KYB covers US businesses only; a beta search of foreign registries exists for AI agents, outside the KYB API
-- No ownership shares or beneficial owner register data, and no webhooks for results
+- The KYB API docs describe officers and registered agents, not a company's beneficial owners or ownership shares, and there are no webhooks for results
 - SOC 2 Type 2 is vendor-stated with no auditor or report date named, and there are almost no public user reviews
 alternatives:
 - slug: trulioo
@@ -248,7 +249,7 @@ faq:
 - q: "What is the difference between KYB Identify and KYB Verify?"
   a: "KYB Identify confirms that a business is real and operating, and suits high-volume sign-up flows. KYB Verify adds the full Secretary of State record, including registration status, for teams that need checks a regulator will accept."
 - q: "Does Enigma provide beneficial ownership (UBO) data?"
-  a: "Only partly. Enigma returns officers, directors and people linked to a business, and links parent and affiliated companies. Its docs describe no ownership shares."
+  a: "Only partly. Enigma's KYB API returns the officers, directors and registered agents named on state registrations, and Enigma links parent and affiliated companies. Its data model can show the owner of a sole proprietorship. A May 2026 post on its blog says beneficial ownership tracing is possible through its graph, but the docs we read on 29 December 2026 describe no field for the beneficial owners of a company and no ownership shares. Collect owners from the applicant and screen each one separately."
 - q: "Is Enigma SOC 2 certified?"
   a: "Enigma says it is SOC 2 Type 2 compliant for the security, availability and confidentiality criteria. The auditor and report date are not published, so we list it as vendor-stated."
 - q: "Does Enigma offer sanctions screening?"
@@ -264,9 +265,9 @@ capabilities:
     source: 20
   kyb_ubo:
     status: 'partial'
-    note: officers, directors and linked people; no ownership shares
-    source: 4
-    checked: '2026-12'
+    note: officers, directors and registered agents from state registrations; owner shown for sole proprietorships only; no ownership shares
+    source: 26
+    checked: '2026-12-29'
   kyb_entity_screening:
     status: add_on
     note: watchlist add-on, businesses and persons
@@ -365,16 +366,17 @@ capabilities:
     status: 'partial'
     note: Links parent, subsidiary and affiliated companies; no shareholder percentages or tracing to people documented
     source: 33
-    checked: '2026-12'
+    checked: '2026-12-29'
   kyb_control_persons:
     status: 'yes'
     note: officers and registered persons from Secretary of State registrations
-    source: 25
-    checked: '2026-12-11'
+    source: 26
+    checked: '2026-12-29'
   kyb_bo_register:
     status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    note: blog posts name beneficial ownership submissions as a source; no register lookup or field in the docs checked on 29 Dec 2026
+    source: 41
+    checked: '2026-12-29'
   kyb_discrepancy:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
@@ -390,13 +392,13 @@ capabilities:
     checked: '2026-12-11'
   kyb_ownership_monitoring:
     status: 'not_disclosed'
-    note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
-    checked: '2026-12-11'
+    note: not found on the vendor's KYB pages and docs checked on 29 Dec 2026
+    checked: '2026-12-29'
   kyb_webhooks:
     status: 'no'
     note: No webhooks; background results such as negative news are polled
     source: 32
-    checked: '2026-12'
+    checked: '2026-12-29'
   kyb_applicant_flow:
     status: 'not_disclosed'
     note: not found on the vendor's KYB pages and docs checked on 11 Dec 2026
@@ -409,9 +411,9 @@ capabilities:
   list_coverage:
     status: 'yes'
     lists: [ofac, un]
-    note: OFAC SDN and non-SDN, UN and World Bank lists named; EU and UK lists not named in the KYB API
+    note: OFAC SDN and non-SDN, UN and World Bank lists named; EU and UK lists not named in the KYB API. The screening MCP guide mentions EU sanctions, but its list groups hold only OFAC and Enigma's own lists
     source: 28
-    checked: '2026-12'
+    checked: '2026-12-29'
 certifications:
 - name: SOC 2 Type 2
   program: soc2
@@ -458,6 +460,12 @@ score_breakdown:
   evidence: vendor
 hands_on: null
 product_history:   # dated company and product events, newest first; each from sources[]
+- date: '2026-05'
+  text: 'Added person resolution, which links records of the same officer or agent across states.'
+  source: 27
+- date: '2025-12'
+  text: 'Announced a new KYB API with two packages, Identify and Verify.'
+  source: 42
 - date: '2018-09'
   text: 'Raised a $95 million round led by NEA.'
   source: 11
@@ -614,6 +622,22 @@ sources:
   publisher: Enigma
   url: https://documentation.enigma.com/reference/kyb-api/checks/tin-and-ssn/
   accessed: '2026-12'
+- title: LegalEntity
+  publisher: Enigma
+  url: https://documentation.enigma.com/reference/graphql/subject/legal-entity/
+  accessed: '2026-12'
+- title: "Python SDK reference"
+  publisher: Enigma
+  url: https://documentation.enigma.com/guides/python-sdk/reference/
+  accessed: '2026-12'
+- title: Proof and Enigma partner on a verified business identity and authorization layer
+  publisher: Enigma
+  url: https://www.enigma.com/resources/blog/proof-and-enigma-verified-business-identity-authorization-layer-for-businesses
+  accessed: '2026-12'
+- title: Announcement of the new Enigma KYB API
+  publisher: Enigma
+  url: https://www.enigma.com/resources/blog/announcement-new-enigma-kyb-api
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -624,7 +648,13 @@ entity:
   - https://twitter.com/enigma_data
 legacy_issues: []
 legacy_editorial_note: null
+changes:
+- date: '2026-12-29'
+  text: 'Facts on Enigma''s own site re-checked: owner data, sanctions lists, prices and SOC 2. Clearer answer on beneficial owners.'
 verification_notes:
+- 'Re-check 2026-12-29 (Chrome; 208 documentation pages searched, plus product, pricing, security, privacy, terms, status and blog pages). Unchanged: plans, rate card, SOC 2 Type 2 stated without auditor or date, servers in the US, no webhooks, status page. Not re-opened: G2, Wikipedia, FinTech Global, BIIA, Biometric Update.'
+- 'Beneficial owners 2026-12-29: registrations[].persons holds officers, directors and registered agents (source 26). LegalEntity.persons is the person behind a sole proprietorship (source 39) and is "almost always empty for a company" (source 40). Against that, the May 2026 blog post says "Beneficial ownership tracing" is possible through the graph (source 27) and the Proof post lists beneficial ownership submissions as a data source (source 41). Asked Enigma: not yet; which field, which source. KYB ranking rule 3 is still not met.'
+- 'Terms of Service (effective 25 Feb 2020) forbid publishing performance information or benchmarks of the service: get written permission before any hands-on test is published.'
 - "Deep pass 2026-12-16: the documentation was rebuilt and old links redirect. The KYB FAQ is gone, and with it the lines on no plans outside the US and no document retrieval."
 - "Re-check 2026-12-16: plans and KYB, screening, TIN and bankruptcy rates on the rate card are unchanged."
 - 'link.type set to none: Enigma asked to be reviewed and no commercial relationship is recorded.'
