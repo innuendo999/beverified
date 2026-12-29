@@ -41,3 +41,11 @@ Not tested: live camera check, a records check that passes, WooCommerce and Medu
 - `liveness` changed from partial to yes, run by Didit (Ondato and FaceTec precedent): overall 2.6 to 2.7. Age score unchanged.
 - Rank #15 holds under every single-key alternative (age score 1.9 to 2.4).
 - Open for all records, not changed here: Daon is eligible but not listed (PR #473); stored age scores of Yoti, Ondato, Regula and Socure are older than their data.
+
+## Re-check of the name match limit, 2026-12-29
+
+- https://navexa.co/age-verification: with the WooCommerce plugin, the check at Place order does not compare names; the pass is tied to the checkout and its ship-to address. A check for a held or already placed order compares the last name on the ID with the billing name.
+- https://agecheck.navexa.co/docs: `DOCUMENT_NAME_CHECK_NONE`, the setting for a check started before the order exists, is described as letting any adult's ID pass. A check created after the order always compares the name.
+- WordPress.org plugin page (1.1.1): the check before payment is the default.
+- Limits of this check: read in the vendor's documentation, not tried in a WooCommerce store. It concerns the photo ID route only; the data check uses the billing name. The selfie must match the ID, so the other adult has to take part.
+- Con 1 and the FAQ answer reworded to say this. No score change.

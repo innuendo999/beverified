@@ -167,7 +167,7 @@ pros:
 - Navexa's biometric policy says neither Navexa nor Didit keeps ID photos or selfies
 - Staff cannot override an underage result. AgeCheck refused when we tried it in our test account
 cons:
-- At WooCommerce checkout the name on the ID is not compared with the order, so a different adult can pass the check
+- When a shopper shows an ID at WooCommerce checkout, the default setup, the name on it is not compared with the order, so a different adult can pass. A check after payment does compare the last name
 - New accounts are limited to 25 ID checks and 25 records checks a day until the first paid invoice, and all Navexa customers together share about 300 ID checks and 500 records checks a day
 - No SOC 2, ISO/IEC 27001 or age assurance certificate found
 alternatives:
@@ -204,7 +204,7 @@ faq:
 - q: How does Navexa AgeCheck verify a shopper's age?
   a: It first compares the shopper's name, date of birth and home address with commercial records, if the order ships to that address. A shopper the records cannot confirm photographs an ID and takes a selfie on a page Navexa hosts. Didit runs both checks. A store can also ask every shopper for an ID.
 - q: Does Navexa AgeCheck check the name on the ID?
-  a: Not at WooCommerce checkout. There the pass is tied to the order's shipping address, not to the buyer's name. When the check belongs to an order already placed, the last name on the ID must match the billing name. First names and the address on the ID are never compared.
+  a: Not at WooCommerce checkout, which is the default. There the pass is tied to the order's shipping address, not to the buyer's name. A store can move the check to after payment, and then the last name on the ID must match the billing name. First names and the address on the ID are never compared.
 - q: Can a shopper who failed try again?
   a: Yes, in some cases. At WooCommerce checkout, the next click on Place order can start a new check, within hourly limits. For an order already placed, a shopper found to be underage cannot retry. Staff can pass other failed checks with a written reason, but not an underage one.
 - q: Does Navexa AgeCheck keep ID photos?
