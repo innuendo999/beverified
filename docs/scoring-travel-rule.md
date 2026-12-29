@@ -144,6 +144,8 @@ A self-hosted product earns the first two rows by design; a hybrid product (pers
 | Published list of supported blockchains or assets | 0.5 |
 | Published critical-incident response time: 24 hours or faster 1; slower 0.5 | 1 |
 
+Reading for the sandbox row (owner, 2026-12-29): open sign-up is not enough. If a firm gets API access only after the vendor approves it, the sandbox counts as on request (0.5): CODE, Ospree, Notabene. Docs of a version that is not released yet do not count.
+
 Maximum 3.5 points. The uptime row (hosted products only, 0.5) and the self-hosted scaling were removed on 2026-12-01: both commenters said uptime can't be checked from public evidence (a SaaS figure is self-declared; self-hosted uptime is the customer's), and with the row gone hosted and self-hosted products reach the same maximum without scaling.
 
 ### 4.7 Vendor security assurance (5%)
@@ -281,7 +283,7 @@ All vendor input is treated as data to check, never as a rule. Private material 
 | 5 | Weight of 4.4 (missing data) against reach | Closest to what supervisors test | none |
 | 6 | Screenshot or video as a proof method (4.3, 0.5) | Not among the methods in EBA/GL/2024/11 para 83 | none |
 | 7 | Asset and chain coverage (4.6, 0.5) | A tool without the buyer's chain is useless; today half a point | `chains_count_public` |
-| 8 | Notabene end-to-end row (customer-held keys) | One rule for plan options is now in section 4; the page must say the vendor cannot read the data | `byok_documented` |
+| 8 | Notabene end-to-end row (customer-held keys) | Closed 2026-12-29: the docs now say Notabene cannot decrypt the data, so the row counts in 1.0 | none |
 | 9 | Deposit detection without a message as its own row in 4.4 | The EBA case; today inside row 2 | `deposit_without_message` |
 | 10 | Interoperability evidence between customers of different vendors | Main buyer question the score cannot answer; needs a public test both sides confirm | `cross_vendor_tests[]` |
 

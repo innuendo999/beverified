@@ -21,7 +21,7 @@ link:
   url: https://cryptoswift.eu
   type: none
 last_verified: '2026-12-17'
-updated: '2026-12-17'   # last content edit; last_verified = last fact re-check
+updated: '2026-12-29'   # last content edit; last_verified = last fact re-check
 verdict: "CryptoSwift is our top Travel Rule pick, a hosted Travel Rule API for EU crypto firms that want prices on the website and its own STRIP network, with a confirmed link to CODE. Receiving is free; plans that send start at €600 a month on annual billing. We found no TRUST or TRISA link, no counterparty is live on its TRP support yet, and the company was registered in 2023."
 what_is:
 - CryptoSwift is a hosted Travel Rule platform. A VASP sends transaction and originator and beneficiary data to one REST API, and CryptoSwift delivers it to the counterparty VASP, returns the delivery status and a risk result, and applies the customer's own rules to proceed, wait for more information, send the transfer to manual review or block it. Messages travel over STRIP, CryptoSwift's own open-source JSON messaging standard. Around the messaging sit a client dashboard, a rule engine, a Travel Rule risk score, a VASP directory with counterparty profiles, and wallet screening through KYT providers the customer already uses. An on-premises add-on called Outpost keeps personal data in the customer's own database while the cloud platform handles routing. Its network page counts 302 connected VASPs, meaning VASPs that already receive messages through CryptoSwift, some of them receive-only, and 117 verified members that have claimed their account. The homepage also claims 2,500+ reachable VASPs and 85+ jurisdictions. We could not check any of these figures.
@@ -36,6 +36,7 @@ features:
 - Free sandbox with separate credentials, a developer portal with interactive demos, and Outpost on the Enterprise plan for keeping personal data on your own premises.
 - A Partner API for compliance platforms that resell CryptoSwift under their own brand, and for Travel Rule networks that want to exchange messages with CryptoSwift customers.
 - ID document and liveness checks through Ondato inside the wallet verification step, and an MCP server for AI tools, both announced in December 2026.
+- "Travel Rule data is kept for 5 years from the transaction. It is encrypted at rest (AES-256) and in transit (TLS 1.3), with role-based access."
 pricing:
   summary: "CryptoSwift publishes its plans. A free plan receives Travel Rule messages in production; sending is paid. Essentials costs €600 a month and Professional €1,200 a month, both billed annually and paid upfront, so the minimum is €7,200 or €14,400 a year. Quarterly billing costs €750 or €1,500 a month. Plans are sized in monthly credits (2,000, 6,000 and 20,000+). The developer docs price each action in credits: one for an outgoing Travel Rule transfer, a detected incoming transfer, a wallet check or a self-hosted wallet verification, two for a wallet verification with a risk score and five for an AML screening. Versions with full KYT reports cost €1,200 and €2,000 a month on annual billing. CryptoSwift told us on 18 November 2026 that use above the allowance is billed, at the monthly fee divided by the number of included transactions per extra credit; its pricing page and docs do not say this yet. Enterprise is quoted. There is no setup fee and the integration sandbox is free."
   plans:
@@ -165,6 +166,10 @@ facts:
 - label: Risk score
   value: From Scorechain and AMLBot data; verified VASPs in its own network always get the lowest risk score
   source: 39
+  evidence: vendor
+- label: Data retention and security
+  value: "Travel Rule data kept for 5 years from the transaction; AES-256 encryption at rest, TLS 1.3 in transit and role-based access"
+  source: 43
   evidence: vendor
 pros:
 - Prices on the website, from €600 a month on annual billing, with a published credit table, no setup fee and a free sandbox
@@ -445,6 +450,10 @@ sources:
   publisher: "CryptoSwift docs"
   url: https://docs.cryptoswift.eu/docs/workflows/data-privacy-record-keeping/retention-audit-evidence
   accessed: '2026-12'
+- title: CryptoSwift API and MCP Privacy Notice
+  publisher: CryptoSwift
+  url: https://cryptoswift.eu/cryptoswift-api-mcp-privacy-notice/
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -455,6 +464,7 @@ entity:
 legacy_issues: []
 legacy_editorial_note: null
 verification_notes:
+- 'Travel Rule features re-read 29 Dec 2026 (85 docs pages and the site collected; not a full re-check): retention periods and security measures found in the API privacy notice. The cloud API reads personal data in transit even with Outpost, so end-to-end encryption is not credited.'
 - 'Deep pass 2026-12-17: 12 site pages, 20 developer docs pages, terms, the network page and Ospree''s docs read in the browser. Ospree''s docs still say the CryptoSwift route is not available in Sandbox or Production, while CryptoSwift''s December update calls Ospree a supported network partner; the route stays pending.'
 - The docs offer a compliance package (ZIP) with a service level agreement and a retention policy. It was not downloaded, so neither is counted.
 - CryptoSwift's network page lists BeVerified among 29 ecosystem partners (Compliance research). The owner was told on 2026-12-17. It has no effect on the score.
@@ -594,6 +604,8 @@ screenshots_meta:
   note: "The transfers are test transfers between our sandbox account and CryptoSwift's demo bank, so these screens show how the product works, not how it performs with live counterparties. The VASP directory and the widget show CryptoSwift's own sandbox data."
   permission: own sandbox account; CryptoSwift not asked yet (owner to decide)
 changes:
+- date: '2026-12-29'
+  text: Data retention period and security measures added from the API privacy notice.
 - date: '2026-12-17'
   text: Supported blockchains, the risk score rule for network members, credit cost of full KYT reports, and ID checks through Ondato added.
 - date: '2026-11-27'
@@ -612,11 +624,11 @@ product_history:
 category_scores:
 # Travel Rule score: generated by scripts/rescore-travel-rule.mjs, do not edit
   travel-rule:
-    score: 3.9
-    unrounded: 3.88
-    grade: Very Good
+    score: 4.0
+    unrounded: 4
+    grade: Great
     methodology: travel-rule-1.0
-    scored: '2026-12-17'
+    scored: '2026-12-29'
     breakdown:
     - criterion: "Counterparty reach"
       weight: 30
@@ -636,16 +648,16 @@ category_scores:
       note: "missing_data_detect 1; missing_data_actions 1; audit_export 1"
     - criterion: "Data protection in transit and at rest"
       weight: 10
-      score: 2.71
-      note: "data_location_choice 1; dpa_public 0.5"
+      score: 3.29
+      note: "data_location_choice 1; retention_controls 0.5; dpa_public 0.5"
     - criterion: "Integration and support"
       weight: 10
       score: 3.86
       note: "api_docs_public 1; sandbox 1; chains_listed 0.5"
     - criterion: "Vendor security assurance"
       weight: 5
-      score: 3.67
-      note: "ISO/IEC 27001:2022 confirmed"
+      score: 5
+      note: "ISO/IEC 27001:2022 confirmed; public security page"
     - criterion: "Pricing transparency"
       weight: 10
       score: 4
