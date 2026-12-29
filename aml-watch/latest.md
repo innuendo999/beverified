@@ -1,4 +1,4 @@
-# AML watch 2026-12-28
+# AML watch 2026-12-29
 
 155 of 172 pages read for 18 providers in the AML ranking.
 
@@ -70,9 +70,8 @@ A term is not a point. Read the passage on the page; change the record only if i
 
 ## Changes since the last run
 
-Lists, terms or stated update times added (+) or removed (-) on a page since the previous read.
+None (or first run).
 
-- KYCAID (kycaid-6c8a5a): lists -ofac -uk -un; terms -fuzzy_matching. https://kycaid.com/blog/cdd-sdd-edd-differences-requirements-and-review-frequency
 
 ## Pages we could not read
 
