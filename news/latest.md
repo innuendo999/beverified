@@ -1,12 +1,13 @@
-# News candidates, 2026-12-28
+# News candidates, 2026-12-29
 
-New this run: 2 kept (news 1, incident 1, record-check 0, research-check 0, digest 0), 128 skipped.
-Open candidates in total: 44.
-
-## news
-
-- [Sri Lanka eyes Q1 digital ID launch with Infosys ahead of full SLUDI rollout](https://www.biometricupdate.com/202612/sri-lanka-eyes-q1-digital-id-launch-with-infosys-ahead-of-full-sludi-rollout) (Biometric Update, 2026-12-27) · find primary source
+New this run: 3 kept (news 0, incident 2, record-check 0, research-check 1, digest 0), 150 skipped.
+Open candidates in total: 41.
 
 ## incident
 
-- [Equifax Settles 100 Million Dollar Credit Score Lawsuit | 100 million credit score settlement - YouTube](https://news.google.com/rss/articles/CBMiO0FVX3lxTE13MkFRQjNjZDE5ZnU2T3I3MHJsYmtNa1FBa1VFYXlIaWFPeWJKaDM1VHNQbUJHdFhFY2hR?oc=5) (Howl.link, 2026-12-27) · find primary source
+- [Abrigo Data Breach Lawsuit Investigation](https://news.google.com/rss/articles/CBMic0FVX3lxTE55OE03MG5XWDNUZ3ZrYklhRGlJTjI1MG1jMjVXb0tWWEY3ZUFmNDljbUExbW5Dd3JTcVcxNjRtazgwbEVCdUdockhDOUdDb05wcUZKTHNvbWxCcFh0SzlmZjNpZzY1NWpmWVhLeERjMXdrY0E?oc=5) (Claim Depot, 2026-12-28) · find primary source
+- [Abrigo Data Breach Exposes Social Security Numbers of Customers](https://news.google.com/rss/articles/CBMiY0FVX3lxTE54UVFUUk8yZVhNQ1l5RnlPeHIxSG1UdGFOWkRna0NzMTYtclFaUG5IV3hJeXZVREpXamgtVF9DSjJVazZrbWQtQ3N4NjctMWNCV1VVR2tvMEQ3NnMtTEpzRGNsOA?oc=5) (Claim Depot, 2026-12-28) · find primary source
+
+## research-check
+
+- [Suprema brings iBeta Level 2-compliant face biometrics to new access control devices](https://www.biometricupdate.com/202612/suprema-brings-ibeta-level-2-compliant-face-biometrics-to-new-access-control-devices) (Biometric Update, 2026-12-28) · find primary source
