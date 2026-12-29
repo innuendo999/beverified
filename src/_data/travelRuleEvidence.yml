@@ -13,7 +13,7 @@ _lists:   # public lists of participants by name, counted for option B (reachabl
   cryptoswift_strip: {count: 253, note: '253 connected VASPs receiving messages, 114 verified members; paginated list by name', url: 'https://cryptoswift.network/', checked: '2026-11-25'}
   code: {count: null, note: 'alliance list by name over 14 pages (20 on page 1), includes non-VASPs such as ACAMS, CertiK, Blockaid; full count still to do; homepage states 350+', url: 'https://www.codevasp.com/en/alliances', checked: '2026-11-25'}
   sygna: {count: 39, note: 'Sygna Alliance members by name; part of VerifyVASP since Apr 2026', url: 'https://www.sygna.io/client/', checked: '2026-11-25'}
-  verifyvasp: {count: null, note: 'alliance page shows no names (150+ and 130+ in metadata)', url: 'https://www.verifyvasp.com/en/alliance/', checked: '2026-11-25'}
+  verifyvasp: {count: 135, note: 'entries tagged Member in the public directory, loaded by script on scroll; several firms once per country; 9 more tagged Unverified', url: 'https://www.verifyvasp.com/en/alliance/', checked: '2026-12-29'}
   trisa: {count: null, note: 'no public list by name found; GDS lookup is for members', url: 'https://trisacrypto.github.io/reference/faq/index.html', checked: '2026-11-25'}
   notabene: {count: null, note: 'directory data is for signed-up VASPs; vendor figures only', url: 'https://notabene.id/travel-rule-messaging-protocols', checked: '2026-11-25'}
   openvasp_trp: {names: [21 Analytics, Blockchain Intelligence Group, Ospree], url: 'https://www.openvasp.org/trp', checked: '2026-11-25'}
@@ -103,6 +103,7 @@ cryptoswift:
 verifyvasp:
   pricing_level: {value: 2, note: 'no pricing page and no figures', url: 'https://www.verifyvasp.com/en', checked: '2026-12-07'}
   checked: '2026-12-01'
+  reach_fix: {own_list: yes, note: 'public member directory by name; earlier checks read the page without its script', url: 'https://www.verifyvasp.com/en/alliance/', checked: '2026-12-29'}
   discovery: {value: yes, pts: 1, note: 'member directory with contact details (record)', url: 'https://www.verifyvasp.com/en/products/travel-rule'}
   vasp_dd: {value: yes, pts: 1, note: 'assists with counterparty due diligence of members; sanctions screening', url: 'https://www.verifyvasp.com/en/products/travel-rule'}
   network_dd: {value: [own], pts: 1, note: 'due diligence phase before joining; Wolfsberg questionnaire for unlicensed applicants', url: 'https://www.verifyvasp.com/en/company/faq'}
@@ -122,8 +123,8 @@ verifyvasp:
   api_docs_public: {value: yes, pts: 1, note: 'API reference and change log public', url: 'https://docs.verifyvasp.com/reference/welcome', checked: '2026-12-17'}
   sandbox: {value: on_request, pts: 0.5, note: 'team assists with sandbox testing', url: 'https://www.verifyvasp.com/en/company/faq'}
   chains_listed: {value: yes, pts: 0.5, note: 'table of network names accepted by the API', url: 'https://docs.verifyvasp.com/reference/network-standard', checked: '2026-12-17'}
-  critical_response_hours: {value: no}
-  uptime_sla: {value: no, url: 'https://www.sygna.io/bridge/'}
+  critical_response_hours: {value: 2, pts: 1, note: 'terms, Schedule 1: Severity 1 within 30 minutes on business days, 2 hours outside, 24x7x365', url: 'https://www.verifyvasp.com/en/terms-of-service', checked: '2026-12-29'}
+  uptime_sla: {value: yes, note: '99.9% monthly availability target with service credits; not scored', url: 'https://www.verifyvasp.com/en/terms-of-service', checked: '2026-12-29'}
   security_page: {value: no}
 
 trp:
