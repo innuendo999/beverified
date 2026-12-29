@@ -20,7 +20,7 @@ link:
   url: https://www.ospree.io
   type: none
 last_verified: '2026-12-16'
-updated: '2026-12-28'   # last content edit; last_verified = last fact re-check
+updated: '2026-12-29'   # last content edit; last_verified = last fact re-check
 verdict: 'Ospree is a hosted Travel Rule platform for exchanges, payment firms and OTC desks that want Travel Rule messaging and wallet screening in one API, reaching counterparties over its own network and TRP. Prices are not published, and its three plans show the same features. It makes no SOC 2 or ISO/IEC 27001 claim and has no route to TRUST, GTR, Sygna or CODE yet.'
 what_is:
 - Ospree is a hosted compliance platform for digital asset firms. Its Travel Rule module, which the website calls Travel Rule Atlas, collects originator and beneficiary data, sends it to the counterparty VASP and records the result. The same API screens wallet addresses and transactions with data from blockchain analytics partners, and a rule engine can flag, block or escalate a transfer based on that risk and on jurisdiction thresholds. An Accounts Directory stores customer and counterparty records, and a Reporting Hub exports Travel Rule and analytics reports as CSV or JSON. Firms can integrate through the full REST API or through embeddable ready-made screens. Ospree says its VASP directory lists 1,600+ VASPs and that 120+ projects are connected; we could not check either figure.
@@ -33,6 +33,7 @@ features:
 - Rule engine that turns your policy into automated decisions, such as flagging, blocking or escalating a transfer, with alert notifications.
 - Self-hosted wallet ownership checks by a signed attestation that the customer completes through a link Ospree generates. Ospree says the signature uses CAIP-122 message signing off-chain, so no funds move and no gas is paid.
 - VASP directory with a request flow that invites a missing counterparty by email, plus a sandbox environment and a jurisdictions page with Travel Rule rules for 12 markets.
+- "Data is stored in Frankfurt by default. Ospree says it can host data in the US or another jurisdiction when required."
 pricing:
   summary: Ospree publishes no prices. Its plans page lists Foundation, Scale and Enterprise tiers, each with a "Contact sales" button and the same feature list (Travel Rule, blockchain analytics, rule engine, reports and marketplace connectors), so it does not show how the tiers differ. Volume limits, minimums, setup fees and trial terms are not published, and G2 shows no pricing either.
   plans:
@@ -130,6 +131,18 @@ facts:
 - label: Support and uptime
   value: 99.9% monthly uptime with service credits and a 4-hour critical response where the contract includes the SLA; 24/7 only with paid Priority Support
   source: 35
+  evidence: vendor
+- label: Data location
+  value: "Frankfurt by default; Ospree says data can be hosted in the US or another jurisdiction when required"
+  source: 38
+  evidence: vendor
+- label: Counterparty review
+  value: Ospree reviews each invited VASP and approves or rejects it before it can exchange data
+  source: 39
+  evidence: vendor
+- label: Blockchains for wallet checks
+  value: "Ethereum and EVM-compatible networks, Solana, Bitcoin and Tron"
+  source: 40
   evidence: vendor
 pros:
 - One hosted API covers Travel Rule messaging, wallet and transaction screening and a rule engine, with TRM Labs, Crystal and Global Ledger data built in
@@ -391,6 +404,18 @@ sources:
   publisher: "Ospree docs"
   url: https://www.ospree.io/docs/developers/travel-rule/interoperability/ospree
   accessed: '2026-12'
+- title: Ospree in 10 minutes
+  publisher: Ospree
+  url: https://www.ospree.io/blog/ospree-in-10-minutes
+  accessed: '2026-12'
+- title: Request a VASP
+  publisher: Ospree
+  url: https://www.ospree.io/docs/dashboard/accounts-directory/vasps/request-a-vasp
+  accessed: '2026-12'
+- title: Self-hosted wallet
+  publisher: Ospree
+  url: https://www.ospree.io/docs/learn/self-hosted-wallet
+  accessed: '2026-12'
 entity:
   wikidata: null
   kg_mid: null
@@ -400,8 +425,12 @@ entity:
   - https://x.com/Ospree_io
   - https://www.g2.com/products/ospree/reviews
 legacy_issues: []
+changes:
+- date: '2026-12-29'
+  text: Data location options, the review of invited VASPs and the blockchains for wallet checks added.
 legacy_editorial_note: null
 verification_notes:
+- 'Travel Rule features re-read 29 Dec 2026 (218 pages collected; not a full re-check). The network directory page is back (last updated 18 Nov 2026) but says a listed company may not be reachable today, so it is not a list of participants. The FAQ says Ospree connects to CryptoSwift today, while the interoperability table says not yet available; the route stays pending.'
 - 'Travel Rule 1.0, owner decision 2026-12-28: missing data detection counted on source 37 (docs: data pre-validation APIs identify missing or invalid information before submission). The rule engine documents only country thresholds, so the configurable decision stays at zero.'
 - "Re-check 2026-12-16: /llms.txt claims five live protocols, but the docs pages still mark TRISA and CryptoSwift as not available. G2 rating block not read."
 - 'Record decisions: link.type none (suggested by 21 Analytics, a partner ranked in Travel Rule; no commercial relationship with Ospree recorded, and the suggestion has no influence on the score). Categories travel-rule only: Ospree screens wallets and transactions with partner data but has no customer KYC of its own, so crypto KYC is left as a suggestion for the editor. Grade "Good" for 3.5 is an editor decision (no existing record sits at 3.5 or 3.6; 3.4 is Fair, 3.7 Good). Logo: wordmark supplied by the editor on 4 Nov 2026 (white PNG, traced to SVG and set in dark ink for light cards). Not confused with Ospree Duty Free (Singapore travel retail, unrelated).'
@@ -468,11 +497,11 @@ networks:
 category_scores:
 # Travel Rule score: generated by scripts/rescore-travel-rule.mjs, do not edit
   travel-rule:
-    score: 2.8
-    unrounded: 2.78
-    grade: Fair
+    score: 3.1
+    unrounded: 3.12
+    grade: Good
     methodology: travel-rule-1.0
-    scored: '2026-12-28'
+    scored: '2026-12-29'
     breakdown:
     - criterion: "Counterparty reach"
       weight: 30
@@ -480,8 +509,8 @@ category_scores:
       note: "Own network 0.25 (own network, no public list); TRISA 0 (not available yet, per the provider's own docs or the other side); TRP 1 (confirmed); CryptoSwift 0 (not available yet, per the provider's own docs or the other side); Email 0.5 (no-tool fallback)"
     - criterion: "Counterparty identification and due diligence"
       weight: 15
-      score: 2.14
-      note: "discovery 1; network_dd 0 (TRISA not live)"
+      score: 3.29
+      note: "discovery 1; network_dd 1"
     - criterion: "Self-hosted wallet verification"
       weight: 10
       score: 2.71
@@ -492,12 +521,12 @@ category_scores:
       note: "country_rules 1; missing_data_detect 1; audit_export 1"
     - criterion: "Data protection in transit and at rest"
       weight: 10
-      score: 1.57
-      note: "dpa_public 0.5"
+      score: 2.71
+      note: "data_location_choice 1; dpa_public 0.5"
     - criterion: "Integration and support"
       weight: 10
-      score: 3.86
-      note: "api_docs_public 1; sandbox 0.5; critical_response_hours 1"
+      score: 4.43
+      note: "api_docs_public 1; sandbox 0.5; chains_listed 0.5; critical_response_hours 1"
     - criterion: "Vendor security assurance"
       weight: 5
       score: 2.33
