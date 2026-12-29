@@ -22,7 +22,7 @@ link:
   type: none
 last_verified: '2026-12-29'
 updated: '2026-12-29'   # last content edit; last_verified = last fact re-check
-verdict: 'VerifyVASP is a members-only Travel Rule network for firms whose counterparties are mostly in Asia-Pacific, above all South Korea, Singapore and, since it bought Sygna in April 2026, Japan. Prices are not published; it charges a subscription plus API usage. Its SOC 2 Type II claim names no auditor, and we found no TRUST, TRP or GTR link.'
+verdict: 'VerifyVASP is a members-only Travel Rule network for firms whose counterparties are mostly in Asia-Pacific, above all South Korea, Singapore and, since it bought Sygna in April 2026, Japan. Prices are not published; it charges a subscription plus API usage. We found no TRUST, TRP or GTR link and no ISO/IEC 27001 certificate.'
 what_is:
 - VerifyVASP sells Travel Rule messaging to VASPs. Members exchange the originator and beneficiary data that FATF Recommendation 16 requires through its TravelRule API, and only VASPs that pass VerifyVASP's due diligence can join. VerifyVASP describes the network as peer to peer, with personal data encrypted end to end by the sending VASP and no central storage of it. In its 2024 response to an EBA consultation it described central servers in the cloud and Travel Rule data held in enclave servers that member VASPs manage, and Notabene calls it a closed, centralized protocol. Two other products sit beside it. VerifyName checks whether the sender and recipient of a first-party transfer are the same person, for jurisdictions where the Travel Rule does not apply yet. VerifyWallet checks that a customer controls a self-hosted wallet through signature challenges and small test payments. VerifyVASP is also a GLEIF Validation Agent, so it can issue Legal Entity Identifiers to VASPs.
 - The company is VerifyVASP Pte. Ltd. of Singapore, founded in 2019 according to The Block and its G2 profile. In April 2026 it described itself as a subsidiary of Upbit Global Pte. Ltd., a Singapore holding company that also owns Upbit's exchanges in Singapore, Indonesia and Thailand. Upbit told Byline Network in March 2026 that Upbit Global uses the Upbit brand but has no equity link to Dunamu, the Korean operator of Upbit. Shih Yun Chia is CEO. VerifyVASP raised a USD 5 million Series A at a USD 100 million valuation in September 2022, led by FTX Ventures. It says it had processed more than USD 550 billion in Travel Rule transfers by June 2026, with about 16% of its traffic going to other Travel Rule solutions. We could not check either figure.
@@ -134,7 +134,7 @@ facts:
   source: 17
   evidence: independent
 - label: Certifications
-  value: SOC 2 Type II for 1 Feb 2025 to 31 Jan 2026 (vendor-stated, auditor not named); no ISO/IEC 27001 certificate found
+  value: SOC 2 Type II for 1 Feb 2025 to 31 Jan 2026 (vendor-stated; auditor PwC, per VerifyVASP); no ISO/IEC 27001 certificate found
   source: 10
   evidence: vendor
 - label: Deployment
@@ -159,7 +159,7 @@ pros:
 - Published support terms, with a 99.9% monthly availability target and a 2-hour or faster response to critical errors, 24/7
 cons:
 - No prices published; the terms describe only a subscription plus usage fee
-- SOC 2 Type II is vendor-stated with no auditor named, and we found no ISO/IEC 27001 certificate
+- We found no ISO/IEC 27001 certificate, and the SOC 2 Type II report is not public, so its result is vendor-stated
 - We found no TRUST, TRP or GTR link, and CODE says its VerifyVASP link covers transfers inside South Korea only
 alternatives:
 - slug: 21analytics
@@ -197,7 +197,7 @@ faq:
 - q: Which networks and protocols can VerifyVASP reach?
   a: VerifyVASP members reach each other and, since November 2026, Sygna members. CODE, the Korean Travel Rule solution, says it is integrated with VerifyVASP, GTR and Sygna, and a Korean report from May 2022 describes a partial VerifyVASP and CODE link from April 2022. VerifyVASP says about 16% of its traffic goes to other Travel Rule solutions, but does not name them all. We found no direct VerifyVASP connection to TRUST, the open TRP protocol, GTR or Notabene's network. Notabene says VerifyVASP cannot send transfers to non-members.
 - q: Is VerifyVASP SOC 2 or ISO 27001 certified?
-  a: VerifyVASP says its platform passed a SOC 2 Type II assessment covering security, availability and processing integrity from 1 February 2025 to 31 January 2026, its fourth year in a row. It does not name the auditor, and the report is sent on request. Its homepage shows an ISO logo, but we found no ISO certificate, number or scope for VerifyVASP. Sygna said Sygna Bridge was ISO/IEC 27001 certified by SGS in 2021 and that all its products were certified in 2022, and its homepage still says so. We did not see a current certificate. Ask for the SOC 2 report and any certificate with its scope and dates.
+  a: VerifyVASP says its platform passed a SOC 2 Type II assessment covering security, availability and processing integrity from 1 February 2025 to 31 January 2026, its fourth year in a row. VerifyVASP told us in December 2026 that PwC issued its reports for the past three years. The report is shared only in due diligence, and we have not seen it. Its homepage shows an ISO logo, but we found no ISO certificate, number or scope for VerifyVASP. Sygna said Sygna Bridge was ISO/IEC 27001 certified by SGS in 2021 and that all its products were certified in 2022, and its homepage still says so. We did not see a current certificate. Ask for the SOC 2 report and any certificate with its scope and dates.
 - q: How does VerifyVASP verify self-hosted wallets?
   a: VerifyWallet asks the customer to sign a challenge with the wallet's key (ECDSA or Ed25519 with a nonce) and can also use small test payments. VerifyVASP names MetaMask, Ledger, Trezor and Phantom among supported wallets but publishes no wallet or chain list. Sygna also offers a Wallet Address Filter with Elliptic that tells you whether an address is hosted or self-hosted, which is not a proof of ownership.
 - q: Are VerifyVASP's API docs public?
@@ -211,7 +211,7 @@ capabilities: {}
 certifications:
 - name: SOC 2 Type II
   program: soc2
-  what: Security, availability and processing integrity for the VerifyVASP platform, 1 Feb 2025 to 31 Jan 2026; auditor not named, report on request
+  what: Security, availability and processing integrity for the VerifyVASP platform, 1 Feb 2025 to 31 Jan 2026; auditor PwC, per VerifyVASP; report shared in due diligence
   status: vendor_stated
   source: 10
 user_ratings:
@@ -225,7 +225,7 @@ score_breakdown:
 - criterion: Compliance & certifications
   weight: 25
   score: 3.9
-  note: VerifyVASP names its Singapore entity and says it has held SOC 2 Type II for four years running, the latest for February 2025 to January 2026, and GLEIF lists it as a Validation Agent. But the SOC 2 auditor is not named, the report is only sent on request, there is no ISO/IEC 27001 certificate for VerifyVASP.
+  note: VerifyVASP names its Singapore entity and says it has held SOC 2 Type II for four years running, the latest for February 2025 to January 2026, and GLEIF lists it as a Validation Agent. It told us PwC issued the reports for the past three years. But we have not seen the report, and we found no ISO/IEC 27001 certificate for VerifyVASP.
   evidence: vendor
 - criterion: Coverage
   weight: 20
@@ -469,10 +469,11 @@ legacy_issues: []
 legacy_editorial_note: null
 changes:
 - date: '2026-12-29'
-  text: VerifyVASP's reply on the Sygna Gate leak added. The leak no longer lowers the score, and Sygna's own features and certificates no longer count for VerifyVASP. New facts on members, volume, audit records, support and the team. We also corrected two mistakes of ours, because VerifyVASP does publish a member directory and support response times. Its API check for deposits without a verification now counts too.
+  text: VerifyVASP's reply on the Sygna Gate leak added. The leak no longer lowers the score, and Sygna's own features and certificates no longer count for VerifyVASP. New facts on members, volume, audit records, support and the team. We also corrected two mistakes of ours, because VerifyVASP does publish a member directory and support response times. Its API check for deposits without a verification now counts too. PwC added as the SOC 2 auditor, as VerifyVASP told us.
 - date: '2026-12-17'
   text: API docs found to be public with a change log, Sygna members reachable from the same integration since November 2026, data deletion settings and service levels added.
 verification_notes:
+- 'Second reply from corporate@verifyvasp.com, 29 Dec 2026, 12:37, to our two questions: SOC 2 Type II reports for the past three years issued by PwC; the latest covers Security, Availability and Processing Integrity, 1 Feb 2025 to 31 Jan 2026; interoperable with CODE and Sygna, further networks later after assessment. Report not seen, so the status stays vendor_stated and no score changes. The networks match the record.'
 - 'Reply from corporate@verifyvasp.com, 29 Dec 2026: no statement on the incident; it concerns Sygna Inc., VerifyVASP systems not affected; acquisition announced 30 Apr 2026 (releases carry 29 Apr in UK time and a 30 Apr Singapore dateline), handover 15 May 2026, transition in progress; Sygna is a separate legal entity on its own platform. Other data (SOC 2 report, members, networks, missing data, support, prices) declined: shared only in due diligence with members and prospects. Owner decision 29 Dec 2026: incident not deducted (separate_company); Sygna treated as a separate network and company, so its TRISA bridge and ISO claim left the record and Sygna Bridge is a provider-stated live connection (docs). v3.0 Track record 3.1 back to 4.1, overall 3.765, shown 3.8.'
 - 'Site and LinkedIn pass 29 Dec 2026, in the browser: product pages, FAQ, about, all news posts listed on 5 pages, docs incl. Sygna pages, LinkedIn About and recent posts. New: over USD 550 billion by June 2026 and about 16% interoperable traffic (MAS post, 20 Jul 2026); 22 million-plus verifications (Thailand post, 1 Sep 2026); named members; Verification Statement (Sep 2024); Slack support channel. Not used: DIGIs 2026 award (marketing); zero-incident claim; Big Four review of FATF answers in 2023, firm not named; Law Enforcement Solutions, a tracing tool for the public sector; MoU with ADI Foundation (Feb 2026); Bonanza Factory as Korean partner (Aug 2026); lead investor in Recoveris (CHF 1 million seed, Sep 2025). '
 - 'Second pass 29 Dec 2026, corrections: (1) the alliance page loads its member directory by script and more names on scroll; earlier checks read only the static page and recorded no names. Counted in the browser: 135 entries tagged Member, CodeVASP listed separately, 9 tagged Unverified (among them FTX, FTX US, BITFRONT, Haru Invest). (2) Terms of service, Schedule 1: 99.9% monthly availability, credits of 10% (99.0 to 99.8%) and 20% (below 99.0%) of the base fee as the only remedy, hours 9 to 18 Singapore time for general questions, Severity 1 within 30 minutes on business days and 2 hours outside, 24x7x365; "commercially reasonable efforts" and "endeavour". Also read: fee clauses (unchanged), privacy policy, G2 (4.5 from 1, unclaimed), CODE docs (VerifyVASP link domestic only), sygna.io (no notice, no mention of VerifyVASP), Sygna status page. acrawatch.sg did not load; the Singapore FinTech Association page confirms UEN 201921674H and 2019.'
