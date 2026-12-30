@@ -13,7 +13,7 @@ _lists:   # public lists of participants by name, counted for option B (reachabl
   cryptoswift_strip: {count: 253, note: '253 connected VASPs receiving messages, 114 verified members; paginated list by name', url: 'https://cryptoswift.network/', checked: '2026-11-25'}
   code: {count: null, note: 'alliance list by name over 14 pages (20 on page 1), includes non-VASPs such as ACAMS, CertiK, Blockaid; full count still to do; homepage states 350+', url: 'https://www.codevasp.com/en/alliances', checked: '2026-11-25'}
   sygna: {count: 39, note: 'Sygna Alliance members by name; part of VerifyVASP since Apr 2026', url: 'https://www.sygna.io/client/', checked: '2026-11-25'}
-  verifyvasp: {count: null, note: 'alliance page shows no names (150+ and 130+ in metadata)', url: 'https://www.verifyvasp.com/en/alliance/', checked: '2026-11-25'}
+  verifyvasp: {count: 135, note: 'entries tagged Member in the public directory, loaded by script on scroll; several firms once per country; 9 more tagged Unverified', url: 'https://www.verifyvasp.com/en/alliance/', checked: '2026-12-29'}
   trisa: {count: null, note: 'no public list by name found; GDS lookup is for members', url: 'https://trisacrypto.github.io/reference/faq/index.html', checked: '2026-11-25'}
   notabene: {count: null, note: 'directory data is for signed-up VASPs; vendor figures only', url: 'https://notabene.id/travel-rule-messaging-protocols', checked: '2026-11-25'}
   openvasp_trp: {names: [21 Analytics, Blockchain Intelligence Group, Ospree], url: 'https://www.openvasp.org/trp', checked: '2026-11-25'}
@@ -31,7 +31,7 @@ _lists:   # public lists of participants by name, counted for option B (reachabl
   shw_detection: {value: no, note: 're-check 2026-12-07: no wallet-type field on a transaction in the GraphQL schema (TravelTxType SENT, RECEIVED); the docs leave the step to the integrator', url: 'https://docs.21analytics.ch/8.4.0/api/schema.graphql', checked: '2026-12-07'}
   shw_proof_stored: {value: no, note: 'proofs are kept and exported in a Proofs Overview by customer, not stored with the transfer record (docs and sandbox, 2026-12-01)', url: 'https://docs.21analytics.ch/8.4.0/gui/self-hosted_wallets/index.html'}
   country_rules: {value: no, url: 'https://www.21analytics.co/products-overview/'}
-  missing_data_detect: {value: no, url: 'https://docs.21analytics.ch/8.4.0/gui/transactions/index.html'}
+  missing_data_detect: {value: stated, pts: 1, note: 'owner decision 2026-12-28: a vendor page naming the product says it has controls to identify transfers with incomplete, unavailable or unreliable data before they proceed (blog, 28 Sep 2026); same reading as CODE. The 8.4.0 docs and the public rules engine example describe no such check', url: 'https://www.21analytics.co/blog/pakistan-travel-rule-what-vasps-need-to-know/', checked: '2026-12-28'}
   missing_data_actions: {value: no, note: 'approve, decline, cancel by hand; no rule for missing data stated', url: 'https://docs.21analytics.ch/8.4.0/gui/transactions/index.html'}
   audit_export: {value: yes, pts: 1, note: 'Export Transactions plus event history per transaction', url: 'https://docs.21analytics.ch/8.4.0/gui/transactions/export_transactions.html'}
   e2e_or_no_transit: {value: yes, pts: 1.5, note: 'self-hosted; "cannot access PII data, logging data or configuration data"', url: 'https://docs.21analytics.ch/8.4.0/security.html'}
@@ -51,22 +51,22 @@ notabene:
   reach_fix: {no_tool: yes, note: 'counterparties without a solution can send and receive (free plan, dashboard)', url: 'https://notabene.id/travel-rule-compliance'}
   discovery: {value: yes, pts: 1, note: 'VASP incorporation, regulatory and Travel Rule information; wallet identification', url: 'https://notabene.id/travel-rule-compliance'}
   vasp_dd: {value: yes, pts: 1, note: 'regulatory information plus sanctions screening', url: 'https://notabene.id/travel-rule-compliance'}
-  network_dd: {value: no, note: 'profiles marked verified or pending; no check before joining documented'}
+  network_dd: {value: [own], pts: 1, note: 'an entity must be verified on the network before it can create an API credential; the network agreement (notabene.id/agreements/eula-network) says incorporation details and documents are reviewed', url: 'https://devx.notabene.id/v2.0/docs/authentication', checked: '2026-12-29'}
   sunrise: {value: no, note: 'no-tool reach counted under reach'}
   directory_freshness: {value: real_time, pts: 0.5, note: 'counterparty information "updated in real time"', url: 'https://notabene.id/travel-rule-compliance'}
   shw_methods: {value: [signature, micro-transaction, screenshot, self-declaration], pts: 2.5, url: 'https://devx.notabene.id/v2.0/docs/self-hosted-wallet-verification-1'}
   shw_detection: {value: yes, pts: 0.5, note: 're-check 2026-12-07: per-transfer "Non-custodial beneficiary wallet" checkbox', url: 'https://intercom.help/helpnotabene/en/articles/7956372-sending-to-self-hosted-wallets', checked: '2026-12-07'}
   shw_proof_stored: {value: yes, pts: 0.5, note: 'proof sent in the transfer (beneficiaryProof) and reviewed in the dashboard', url: 'https://devx.notabene.id/v2.0/docs/self-hosted-wallet-verification-1'}
   country_rules: {value: yes, pts: 1, note: '"automate compliance thresholds per jurisdiction"', url: 'https://notabene.id/travel-rule-compliance'}
-  missing_data_detect: {value: no}
+  missing_data_detect: {value: stated, pts: 1, note: 'owner decision 2026-12-28: a vendor post of 11 Oct 2024 says the platform helps businesses automatically detect missing or incomplete data and requests clarification; same reading as CODE and 21 Analytics', url: 'https://notabene.id/post/why-its-so-critical-to-respond-to-travel-rule-messages', checked: '2026-12-28'}
   missing_data_actions: {value: no, note: 'approve or decline, configurable risk rules; not tied to missing data'}
   audit_export: {value: yes, pts: 1, note: '"Every action is logged and exportable"', url: 'https://notabene.id/security'}
-  e2e_or_no_transit: {value: unclear, note: 're-check 2026-12-01: "encrypted end to end, at rest and in transit", but PII is held in escrow by Notabene''s managed PII service unless the customer encrypts it with its own keys; not stated that Notabene cannot read it. Owner to confirm 0', url: 'https://notabene.id/security'}
+  e2e_or_no_transit: {value: yes, pts: 1.5, note: 'end-to-end option: when both institutions hold their own keys, Notabene keeps no copy and passes the data on without being able to decrypt it; by default Notabene holds the keys', url: 'https://devx.notabene.id/v2.0/docs/encryption-scenarios', checked: '2026-12-29'}
   data_location_choice: {value: yes, pts: 1, note: 'US or EU region', url: 'https://notabene.id/security'}
   retention_controls: {value: documented, pts: 0.5, note: 'encrypted PII stored up to five years', url: 'https://notabene.id/travel-rule-compliance'}
   dpa_public: {value: gdpr_statement, pts: 0.5, note: 'aligned with EU GDPR and Singapore PDPA', url: 'https://notabene.id/security'}
   api_docs_public: {value: yes, pts: 1, url: 'https://devx.notabene.id/reference'}
-  sandbox: {value: self_serve, pts: 1, url: 'https://devx.notabene.id/v2.0/docs/automated-testing'}
+  sandbox: {value: on_request, pts: 0.5, note: 'sign-up is open, but API access follows verification and a request to support (was self_serve); docs v2.1 are not released yet and are not used', url: 'https://devx.notabene.id/v2.0/docs/creating-your-account', checked: '2026-12-29'}
   chains_listed: {value: yes, pts: 0.5, note: 'signature proof chains listed', url: 'https://devx.notabene.id/v2.0/docs/self-hosted-wallet-verification-1'}
   critical_response_hours: {value: 0.5, pts: 1, note: 'P1 30 minutes, 24/7', url: 'https://notabene.id/agreements/service-level-agreement'}
   uptime_sla: {value: '99.5%', pts: 0.5, url: 'https://notabene.id/agreements/service-level-agreement'}
@@ -91,18 +91,19 @@ cryptoswift:
   audit_export: {value: yes, pts: 1, note: 'audit history; search, filter and export transaction data', url: 'https://cryptoswift.eu/product/'}
   e2e_or_no_transit: {value: no, note: 'encryption mentioned, end-to-end not stated', url: 'https://cryptoswift.eu/product/'}
   data_location_choice: {value: enterprise_only, pts: 1, note: 'Outpost keeps PII in your own database (Enterprise)', url: 'https://cryptoswift.eu/product/'}
-  retention_controls: {value: no, note: 'privacy notice covers website and account data only'}
+  retention_controls: {value: documented, pts: 0.5, note: 'Travel Rule transaction and counterparty data kept 5 years from the transaction date; with Outpost (Enterprise) the customer sets it', url: 'https://cryptoswift.eu/cryptoswift-api-mcp-privacy-notice/', checked: '2026-12-29'}
   dpa_public: {value: gdpr_statement, pts: 0.5, url: 'https://cryptoswift.eu/privacy-policy/'}
   api_docs_public: {value: yes, pts: 1, url: 'https://docs.cryptoswift.eu/en/docs/resources/faq'}
   sandbox: {value: self_serve, pts: 1, url: 'https://docs.cryptoswift.eu/en/docs/resources/faq'}
   chains_listed: {value: yes, pts: 0.5, note: 'docs page names the chains per wallet check: EVM networks, Bitcoin, Solana, TRON and TON, plus a list endpoint', url: 'https://docs.cryptoswift.eu/docs/integration-guides/self-hosted-wallet-verification/supported-blockchains', checked: '2026-12-17'}
   critical_response_hours: {value: no}
   uptime_sla: {value: no, note: '"99.9% uptime" badge without SLA terms', url: 'https://cryptoswift.eu/product/'}
-  security_page: {value: no}
+  security_page: {value: yes, pts: 1, note: 'security section of the API privacy notice: AES-256 at rest, TLS 1.3 in transit, role-based and least-privilege access, MFA for administrators', url: 'https://cryptoswift.eu/cryptoswift-api-mcp-privacy-notice/', checked: '2026-12-29'}
 
 verifyvasp:
   pricing_level: {value: 2, note: 'no pricing page and no figures', url: 'https://www.verifyvasp.com/en', checked: '2026-12-07'}
   checked: '2026-12-01'
+  reach_fix: {own_list: yes, note: 'public member directory by name; earlier checks read the page without its script', url: 'https://www.verifyvasp.com/en/alliance/', checked: '2026-12-29'}
   discovery: {value: yes, pts: 1, note: 'member directory with contact details (record)', url: 'https://www.verifyvasp.com/en/products/travel-rule'}
   vasp_dd: {value: yes, pts: 1, note: 'assists with counterparty due diligence of members; sanctions screening', url: 'https://www.verifyvasp.com/en/products/travel-rule'}
   network_dd: {value: [own], pts: 1, note: 'due diligence phase before joining; Wolfsberg questionnaire for unlicensed applicants', url: 'https://www.verifyvasp.com/en/company/faq'}
@@ -112,18 +113,18 @@ verifyvasp:
   shw_detection: {value: no, note: 're-check 2026-12-07: proof of ownership only, no wallet-type field found', url: 'https://www.verifyvasp.com/en/products/verify-wallet', checked: '2026-12-07'}
   shw_proof_stored: {value: no}
   country_rules: {value: yes, pts: 1, note: 'per-member trigger rules by jurisdiction (record)', url: 'https://www.verifyvasp.com/en/products/travel-rule'}
-  missing_data_detect: {value: no}
+  missing_data_detect: {value: yes, pts: 1, note: 'owner decision 2026-12-29: the Enclave API looks a deposit up by transaction hash, shows when no verification exists and checks candidates with the sender; same level as CODE', url: 'https://docs.verifyvasp.com/reference/travelrule-enclave-check-transaction-status', checked: '2026-12-29'}
   missing_data_actions: {value: no}
   audit_export: {value: yes, pts: 1, note: 'verification results can be listed and read back through the API by status, period, asset and counterparty; records sit in your own database', url: 'https://docs.verifyvasp.com/reference/travelrule-enclave-list-verification-result', checked: '2026-12-17'}
   e2e_or_no_transit: {value: yes, pts: 1.5, note: 'only the beneficiary VASP can decrypt; central infrastructure stores no PII', url: 'https://www.verifyvasp.com/en/company/faq'}
   data_location_choice: {value: yes, pts: 1, note: 'region-specific nodes', url: 'https://www.verifyvasp.com/en/company/faq'}
   retention_controls: {value: documented, pts: 0.5, note: 'setting for automatic deletion of old verification records after a chosen number of days', url: 'https://docs.verifyvasp.com/reference/travelrule-maintenance', checked: '2026-12-17'}
   dpa_public: {value: dpa_with_members, pts: 0.5, note: 'all members sign DPAs', url: 'https://www.verifyvasp.com/en/company/faq'}
-  api_docs_public: {value: yes, pts: 1, note: 'API reference and change log public; Sygna Bridge developer center too', url: 'https://docs.verifyvasp.com/reference/welcome', checked: '2026-12-17'}
+  api_docs_public: {value: yes, pts: 1, note: 'API reference and change log public', url: 'https://docs.verifyvasp.com/reference/welcome', checked: '2026-12-17'}
   sandbox: {value: on_request, pts: 0.5, note: 'team assists with sandbox testing', url: 'https://www.verifyvasp.com/en/company/faq'}
   chains_listed: {value: yes, pts: 0.5, note: 'table of network names accepted by the API', url: 'https://docs.verifyvasp.com/reference/network-standard', checked: '2026-12-17'}
-  critical_response_hours: {value: no}
-  uptime_sla: {value: no, url: 'https://www.sygna.io/bridge/'}
+  critical_response_hours: {value: 2, pts: 1, note: 'terms, Schedule 1: Severity 1 within 30 minutes on business days, 2 hours outside, 24x7x365', url: 'https://www.verifyvasp.com/en/terms-of-service', checked: '2026-12-29'}
+  uptime_sla: {value: yes, note: '99.9% monthly availability target with service credits; not scored', url: 'https://www.verifyvasp.com/en/terms-of-service', checked: '2026-12-29'}
   security_page: {value: no}
 
 trp:
@@ -136,16 +137,17 @@ trp:
   sunrise: {value: no, note: 'email fallback counted under reach'}
   shw_methods: {value: [Satoshi test, signature challenge, email self-attestation], pts: 2, note: 're-check 2026-12-01: Satoshi test guide plus "Optional signature challenge" for wallet owners on the custodial vs non-custodial page; email self-attestation earns nothing', url: 'https://docs.travel-rule.com/pages/custodial-vs-non-custodial'}
   shw_detection: {value: declared, pts: 0.5, note: 're-check 2026-12-07: isSelfHosted declaration recorded for the wallet (not credited before; same reading as Ospree)', url: 'https://docs.travel-rule.com/pages/custodial-vs-non-custodial', checked: '2026-12-07'}
-  country_rules: {value: no}
+  country_rules: {value: no, note: 'claimed on the marketing page /automation/ only; the docs describe no thresholds and the page names networks the docs do not have; to ask TRP', url: 'https://www.travel-rule.com/automation/', checked: '2026-12-29'}
   missing_data_detect: {value: no}
   missing_data_actions: {value: no}
   audit_export: {value: yes, pts: 1, note: 'Transfer Inbox with CSV export; every transfer, party, comment and AML check kept', url: 'https://docs.travel-rule.com/pages/dashboard', checked: '2026-12-16'}
   e2e_or_no_transit: {value: no, note: 'HTTPS between VASPs only', url: 'https://docs.travel-rule.com/'}
-  data_location_choice: {value: no}
-  dpa_public: {value: not_checked, note: 'homepage unreachable'}
+  data_location_choice: {value: no, note: 'the Germany page offers residency options; the docs say the contract governs hosting regions and retention', url: 'https://docs.travel-rule.com/pages/data-and-security', checked: '2026-12-29'}
+  dpa_public: {value: gdpr_statement, pts: 0.5, note: 'UK and EU GDPR rights and transfers covered', url: 'https://www.travel-rule.com/privacy-policy/', checked: '2026-12-29'}
   api_docs_public: {value: yes, pts: 1, url: 'https://docs.travel-rule.com/'}
   sandbox: {value: self_serve, pts: 1, note: 'test keys on the same host, one free transfer per project per day', url: 'https://docs.travel-rule.com/pages/sandbox', checked: '2026-12-16'}
   security_page: {value: no}
+  chains_listed: {value: yes, pts: 0.5, note: 'networks for the Satoshi test listed: bitcoin, ethereum, trc20 (TRON); same reading as CODE', url: 'https://docs.travel-rule.com/pages/satoshi-test-guide', checked: '2026-12-29'}
 
 blockpass:
   pricing_level: {value: 4, note: 'Envoy USD 375 a month flat on a 12-month plan, 6-month minimum option, no per-message fee, sold without a KYC plan (was 2, unpriced)', url: 'https://www.blockpass.org/crypto-travel-hub/travel-rule-solution/', checked: '2026-12-16'}
@@ -159,7 +161,7 @@ blockpass:
   audit_export: {value: no, note: 'transaction history lookup, no export stated', url: 'https://www.blockpass.org/crypto-travel-hub/travel-rule-solution/'}
   e2e_or_no_transit: {value: no, note: 'hosted Envoy node; PII access not stated'}
   data_location_choice: {value: no, note: 'Netherlands, no choice', url: 'https://www.blockpass.org/privacy/'}
-  dpa_public: {value: no, note: 'privacy policy does not name GDPR', url: 'https://www.blockpass.org/privacy/'}
+  dpa_public: {value: processing_terms, pts: 0.5, note: 'merchant terms, clause 9: processor duties under UK GDPR', url: 'https://www.blockpass.org/merchant-terms/', checked: '2026-12-29'}
   api_docs_public: {value: no, note: 'no public Envoy API reference'}
   sandbox: {value: no, note: '7-day trial, no sandbox'}
   security_page: {value: no}
@@ -171,19 +173,20 @@ ospree:
   reach_fix: {own_list: no, note: 're-check 2026-12-01: the public network directory page (docs.ospree.io/learn/network-directory.md) is gone; the new docs have only the in-dashboard VASP directory', not_available: [TRISA, CryptoSwift], not_available_note: 'Ospree Interoperability page: TRISA and CryptoSwift "Not yet available in Sandbox or Production"; TRP available once Ospree sets it up; Sumsub, Fireblocks, TRUSTHubs, GTR on the roadmap', url: 'https://www.ospree.io/docs/developers/travel-rule/interoperability'}
   discovery: {value: yes, pts: 1, url: 'https://docs.ospree.io/dashboard/accounts-directory/vasps/request-a-vasp'}
   vasp_dd: {value: no, note: 'address screening only; directory has names and country, no licence data', url: 'https://docs.ospree.io/learn/network-directory.md'}
-  network_dd: {value: [TRISA], pts: 1, url: 'https://trisacrypto.github.io/joining-trisa/index.html'}
+  network_dd: {value: [own], pts: 1, note: 'Ospree collects due diligence information, reviews each registration and approves or rejects it before the VASP is activated (was TRISA, which is not live)', url: 'https://www.ospree.io/docs/dashboard/accounts-directory/vasps/request-a-vasp', checked: '2026-12-29'}
   directory_freshness: {value: no, note: 're-check 2026-12-01: the page that said "continuously reviewed and updated" is gone'}
   shw_methods: {value: [signed message (wallet-control challenge)], pts: 1, url: 'https://www.ospree.io/docs/learn/self-hosted-wallet'}
   shw_detection: {value: declared, pts: 0.5, note: 'Ospree records self-hosting as the customer''s declaration about the wallet', url: 'https://www.ospree.io/docs/learn/self-hosted-wallet', checked: '2026-12-07'}
   country_rules: {value: yes, pts: 1, note: 're-check 2026-12-01: rule TransferThresholdByCountry with a default threshold per country and dashboard overrides', url: 'https://www.ospree.io/docs/developers/rule-engine'}
+  missing_data_detect: {value: stated, pts: 1, note: 'owner decision 2026-12-28: docs say data pre-validation APIs identify missing or invalid information before submission; same reading as CODE, 21 Analytics and Notabene', url: 'https://www.ospree.io/docs/developers/travel-rule/interoperability/ospree', checked: '2026-12-28'}
   missing_data_actions: {value: no, note: 're-check 2026-12-01: the rule engine documents only the country threshold rule (breach and a webhook); accept or reject is manual; no rule for missing data', url: 'https://www.ospree.io/docs/developers/rule-engine'}
   audit_export: {value: yes, pts: 1, note: 'plans page lists compliance activity reports and CSV and JSON export on every tier', url: 'https://www.ospree.io/plans', checked: '2026-12-16'}
   e2e_or_no_transit: {value: no, url: 'https://www.ospree.io/blog/ospree-security-features'}
-  data_location_choice: {value: no, url: 'https://www.ospree.io/blog/ospree-security-features'}
+  data_location_choice: {value: yes, pts: 1, note: 'Frankfurt by default; the vendor says data can be hosted in the US or another jurisdiction when required', url: 'https://www.ospree.io/blog/ospree-in-10-minutes', checked: '2026-12-29'}
   dpa_public: {value: gdpr_statement, pts: 0.5, url: 'https://www.ospree.io/legal/privacy'}
   api_docs_public: {value: yes, pts: 1, url: 'https://docs.ospree.io/llms.txt'}
   sandbox: {value: on_request, pts: 0.5, note: 'sandbox environment in the record; no docs page'}
-  chains_listed: {value: api_only, note: 'tokens listed through an API endpoint'}
+  chains_listed: {value: yes, pts: 0.5, note: 'chains for wallet proofs listed: Ethereum and EVM-compatible, Solana, Bitcoin, Tron', url: 'https://www.ospree.io/docs/learn/self-hosted-wallet', checked: '2026-12-29'}
   security_page: {value: yes, pts: 1, url: 'https://www.ospree.io/blog/ospree-security-features'}
   critical_response_hours: {value: 4, pts: 1, note: 'SLA of 25 Sep 2026: critical response 4 hours, 24/7 with paid Priority Support', url: 'https://www.ospree.io/legal/service-level-agreement', checked: '2026-12-16'}
   uptime_sla: {value: '99.9%', url: 'https://www.ospree.io/legal/service-level-agreement', checked: '2026-12-16'}
@@ -218,7 +221,7 @@ codevasp:
   missing_data_detect: {value: yes, pts: 1, note: 'post-transaction flow identifies origin VASP and requests missing data', url: 'https://www.codevasp.com/en'}
   e2e_or_no_transit: {value: yes, pts: 1.5, note: '"CODE cannot access the user''s personal information"', url: 'https://docs-en.codevasp.com/'}
   data_location_choice: {value: yes, pts: 1, note: 'VASP connects its own server and keeps its keys and customer data', url: 'https://www.codevasp.com/en'}
-  dpa_public: {value: no}
+  dpa_public: {value: gdpr_statement, pts: 0.5, note: 'GDPR appendix in the privacy policy', url: 'https://www.codevasp.com/en/privacy-policy', checked: '2026-12-29'}
   api_docs_public: {value: yes, pts: 1, url: 'https://docs-en.codevasp.com/'}
   sandbox: {value: after_approval, pts: 0.5}
   security_page: {value: partial, note: 'security section on the homepage, no page'}

@@ -11,9 +11,12 @@
 # sensitivity: high (ID documents, biometrics, national ID numbers) | medium (contact or account data) | low (no personal data reported)
 # status: contained | investigating | disputed | litigation | resolved
 # corrections: [{date, change}]  every accepted correction, newest first (shown on the entry)
-# not_counted_reason (when counted: false): test_system | older_than_24_months | not_reviewed | other_business_line
+# not_counted_reason (when counted: false): test_system | older_than_24_months | not_reviewed | other_business_line | separate_company
 #   other_business_line (owner, 2026-12-14): a regulatory action against the group's other business (for example a credit
 #   bureau), not against the reviewed product; shown on the tracker and the review, never deducted
+#   separate_company (owner, 2026-12-29): the incident hit an acquired company that is a separate legal entity on its own
+#   platform; shown on the tracker and the owner's review, not deducted, and then none of that company's features may earn
+#   the owner points. If the reviewed product's own systems turn out to be affected, the entry is counted again
 # confirmed_by: who confirms the incident, in a few words, from the sources above (shown in the register row)
 # timeline: [{when, what}] dated steps taken from `occurred`, `since` and the sources; no step without a source
 # customer_actions: steps the vendor itself asked customers to take (shown as "If you use {vendor}"); empty = none published
@@ -59,26 +62,30 @@ items:
     accessed: '2026-12'
 - id: verifyvasp-2026-12
   slug: verifyvasp
-  vendor: VerifyVASP (Sygna)
+  vendor: Sygna Inc. (owned by VerifyVASP)
   date: '2026-12-10'
   occurred: 'Service stopped Nov 30, 2026; data leak disclosed Dec 10, 2026; when the access began is not disclosed'
   type: breach
   sensitivity: high
   status: investigating
-  counted: true
+  counted: false
+  not_counted_reason: separate_company
   confirmed_by: Notices from CoinTrade's operator Mercury and its parent Ceres
   timeline:
   - {when: 'Oct 25, 2022', what: CoinTrade starts using Sygna Gate}
-  - {when: 'Apr 29, 2026', what: VerifyVASP announces it has bought Sygna}
-  - {when: 'Nov 30, 2026', what: Sygna stops the service citing a system failure}
+  - {when: 'Apr 30, 2026', what: VerifyVASP announces it has bought Sygna}
+  - {when: 'May 15, 2026', what: 'Sygna is handed over to VerifyVASP, per VerifyVASP'}
+  - {when: 'Nov 30, 2026', what: 'Sygna stops the service citing a system failure; its status page opens an entry for the Gate database, still marked as being investigated on Dec 29'}
   - {when: 'Dec 10, 2026', what: Mercury discloses the leak found by Sygna's investigation}
   customer_actions: []
   title: Unauthorised access to Sygna Gate leaked Travel Rule data on 3,553 people
-  summary: Mercury, which runs the Japanese exchange CoinTrade, said on 10 December 2026 that a third party gained unauthorised access to Sygna Gate, the Travel Rule service it used, and that personal data in Travel Rule records was leaked. Sygna, which VerifyVASP bought in April 2026, stopped the service on 30 November citing a system failure, and its own investigation then found the leak. The leaked records cover CoinTrade's use of the service from 25 October 2022 to 30 November 2026 and include customers of other exchanges who sent or received transfers with CoinTrade users. CoinTrade says its own systems were not accessed and that no login data or balances were leaked.
+  summary: Mercury, which runs the Japanese exchange CoinTrade, said on 10 December 2026 that a third party gained unauthorised access to Sygna Gate, the Travel Rule service it used, and that personal data in Travel Rule records was leaked. Sygna Inc., which VerifyVASP bought in 2026, stopped the service on 30 November citing a system failure, and its own investigation then found the leak. The leaked records cover CoinTrade's use of the service from 25 October 2022 to 30 November 2026 and include customers of other exchanges who sent or received transfers with CoinTrade users. CoinTrade says its own systems were not accessed and that no login data or balances were leaked. VerifyVASP says its systems were not affected.
   data: [Names or entity names, Addresses and dates of birth, Nationality or country of residence, ID numbers and customer IDs, Wallet addresses and some transaction details]
   scale: 6,581 transaction records and 2,554 CoinTrade customer records, covering 3,553 unique people including customers of other exchanges, per CoinTrade; the split between CoinTrade and other exchanges is still being confirmed
-  response: We found no statement from Sygna or VerifyVASP on their websites as of 14 December 2026. CoinTrade says it reported the leak to the relevant authorities, is working with Sygna on the cause and on preventing a repeat, and is reviewing what data it shares and how it uses the service.
-  since: Sygna Gate was still suspended on 10 December 2026, so CoinTrade's transfers to and from other Japanese exchanges did not complete. Other Japanese exchanges reported delays on Sygna services from 30 November; none of the notices we read reports a leak of its own customers' data as of 14 December 2026. No root cause published.
+  response: VerifyVASP told us by email on 29 December 2026 that the incident concerns Sygna Inc. and that VerifyVASP's own systems were not affected. It says Sygna is a separate legal entity with its own platform and infrastructure, and that the transition after the purchase is still in progress. It will not issue a statement or answer our questions about the cause and scope, because Sygna is dealing directly with its members and the relevant authorities. CoinTrade says it reported the leak to the relevant authorities, is working with Sygna on the cause and on preventing a repeat, and is reviewing what data it shares and how it uses the service.
+  since: Sygna Gate was still suspended on 10 December 2026, so CoinTrade's transfers to and from other Japanese exchanges did not complete. Other Japanese exchanges reported delays on Sygna services from 30 November; none of the notices we read reports a leak of its own customers' data as of 14 December 2026. No root cause published. VerifyVASP already owned Sygna when the service was stopped. The entry does not lower VerifyVASP's score, because the leak hit Sygna's own service, which VerifyVASP says runs on a separate platform, and because Sygna's own features no longer earn VerifyVASP points.
+  corrections:
+  - {date: '2026-12-29', change: "At VerifyVASP's request the entry is now listed under Sygna Inc. We added VerifyVASP's reply and the handover date, and changed the announcement date from 29 to 30 April 2026, the date in the Singapore release. The entry no longer lowers VerifyVASP's score."}
   sources:
   - title: 当社が利用する外部サービスの不正アクセスに起因する、お客さまの個人情報の流出について
     publisher: CoinTrade (Mercury)
@@ -87,6 +94,10 @@ items:
   - title: 【重要】外部サービスへの不正アクセスによる個人情報漏えいに関するお知らせ
     publisher: Ceres
     url: https://ceres-inc.jp/news/detail/20261210-2/
+    accessed: '2026-12'
+  - title: Sygna Status, incident history
+    publisher: Sygna
+    url: https://sygna1.statuspage.io/history
     accessed: '2026-12'
   - title: VerifyVASP acquires Sygna, consolidating the global Travel Rule network
     publisher: VerifyVASP via PR Newswire
