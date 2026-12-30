@@ -75,12 +75,16 @@ export function useCaseVerdicts(p, rankings, categories) {
     const rank = rankIn(p, uc, rankings, categories);
 
     let verdict = rank ? "ranked" : ORDER.find((s) => coreKinds.includes(s)) || null;
+    // Liveness inside an age check is not KYC: a record that says identity verification is not offered reads "Not offered".
+    const notForKyc = !rank && uc.id === "kyc" && kind(p, "identity_verification") === "no" && verdict && verdict !== "no";
+    if (notForKyc) verdict = "no";
     if (!verdict && uc.networks && nets.length) verdict = by.yes.length ? "yes" : "partial";
     if (!verdict) continue;
 
     // Reason: what the record says the provider covers, plainly; for "Not offered", what it does not.
     const parts = [];
-    if (verdict === "no") parts.push(`${cap(list(by.no.map((k) => LABEL[k])))} not offered`);
+    if (notForKyc) parts.push("ID and selfie checks are not sold for KYC");
+    else if (verdict === "no") parts.push(`${cap(list(by.no.map((k) => LABEL[k])))} not offered`);
     else {
       if (by.yes.length) parts.push(cap(list(by.yes.map((k) => LABEL[k]))));
       if (by.partial.length) parts.push(`partly ${list(by.partial.map((k) => LABEL[k]), 2)}`);
